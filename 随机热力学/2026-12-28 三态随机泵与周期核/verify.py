@@ -1,7 +1,7 @@
 """Reconstruct a pump from P and J. Check it against the forward equation.
 
-Only the reference quadratures use arbitrary precision. The script does not
-infer a rigorous bound from floating-point minimization or sampling.
+The reference quadratures and the count-preserving pulse tests use arbitrary
+precision. Numerical root fits do not certify an exact match or a minimum.
 """
 from pathlib import Path
 import csv
@@ -295,6 +295,124 @@ def tighter_budget():
     return rows
 
 
+# Four signed loops in the flux variables, each made of two rectangles
+# related by central inversion. They have the same oriented area.
+# Coordinates are AB, BA, BC, CB, CA, AC in that order.
+LOOPS = [(0,2), (2,4), (4,0), (3,1)]
+RECT_A = (1,0,-1,0,-1,0,1,0)
+RECT_B = (0,1,0,-1,0,-1,0,1)
+
+
+def loop_checks():
+    """Check the two vanishing moments, bracket coefficient and rank over Q."""
+    for shape in (RECT_A, RECT_B):
+        assert sum(shape) == sum(j*v for j,v in enumerate(shape)) == 0
+    area = sum(F(RECT_A[i]*RECT_B[j],32**2) for i in range(8) for j in range(i+1,8))
+    assert area == F(1,512)
+    directions = [pair for i,j in EDGES for pair in ((i,j),(j,i))]
+    rows = []
+    for a,b in LOOPS:
+        (i,j),(mid,k) = directions[a],directions[b]
+        assert j == mid and len({i,j,k}) == 3
+        v = [F(0)]*6
+        v[directions.index((i,k))] = F(1)
+        v[a] = v[b] = F(-1)
+        net = [v[n]-v[n+1] for n in (0,2,4)]
+        assert len(set(net)) == 1
+        rows.append([net[0]]+[v[n]+v[n+1] for n in (0,2,4)])
+    determinant = sum((-1)**sum(s[i]>s[j] for i in range(4) for j in range(i+1,4))
+                      * rows[0][s[0]]*rows[1][s[1]]*rows[2][s[2]]*rows[3][s[3]]
+                      for s in permutations(range(4)))
+    assert abs(determinant) == 8
+
+
+def split_cell(M, p, amounts):
+    """Palindromic split of six flux amounts. Apply exact two-state blocks."""
+    for e,half in [(0,2),(1,2),(2,1),(1,2),(0,2)]:
+        a,b = EDGES[e]
+        f,g = amounts[2*e]/half, amounts[2*e+1]/half
+        l,h = p[a],p[b]
+        q = f-g
+        assert f>0 and g>0 and l>q and h>-q
+        if q:
+            trace = (-f*mp.log1p(-q/l)+g*mp.log1p(q/h))/q
+        else:
+            trace = f/l+g/h
+        shrink = -mp.expm1(-trace)
+        x,y = (q+shrink*h)/(l+h),(-q+shrink*l)/(l+h)
+        assert 0<x<1 and 0<y<1
+        for row in range(3):
+            diff = x*M[row,a]-y*M[row,b]
+            M[row,a] -= diff
+            M[row,b] += diff
+        p[a] -= q
+        p[b] += q
+
+
+def closure_example(ell,level):
+    """Fit just the four independent entries with all directed counts fixed."""
+    c = mp.mpf(1)/3
+    kappa = mp.mpf(1)/50
+    flux = [mp.mpf(1)/15,mp.mpf(1)/30]*3
+    Q = mp.matrix([[-3,2,1],[1,-3,2],[2,1,-3]])/10
+    target = mp.expm(Q)
+    baseline = mp.log(2)/10
+    repeats = int(64/ell**2)
+    block = mp.eye(3)
+    p = [c,c,c]
+    split_cell(block,p,[f*(1-ell)/repeats for f in flux])
+    assert max(abs(v-c) for v in p)<mp.mpf('1e-43')
+    background = block**repeats
+    def cells(z):
+        for t,(a,b) in enumerate(LOOPS):
+            for u,v in zip(RECT_A,RECT_B):
+                w = flux.copy()
+                w[a] += kappa*u
+                w[b] += kappa*v*z[t]
+                yield [f*ell/32 for f in w]
+    def run(z):
+        M = background.copy()
+        p = [c,c,c]
+        for amounts in cells(z):
+            split_cell(M,p,amounts)
+        return M
+    def residual(*z):
+        delta = run(z)-target
+        return tuple(delta[i,j]*512/(kappa*ell)**2 for i in range(2) for j in range(2))
+    zero = (0,)*4
+    before = max(abs(t) for t in run(zero)-target)
+    z = mp.findroot(residual,zero,tol=mp.mpf("1e-28"),maxsteps=14)
+    # Recheck with the values actually printed in the table.
+    params = [mp.nstr(t,28) for t in z]
+    z = [mp.mpf(t) for t in params]
+    err = max(abs(t) for t in run(z)-target)
+    totals = [f*(1-ell) for f in flux]
+    cost = baseline*(1-ell)
+    for amounts in cells(z):
+        totals = [x+y for x,y in zip(totals,amounts)]
+        cost += sum((f-g)*mp.log(f/g) for f,g in zip(amounts[::2],amounts[1::2]))
+    delta = max(abs(x-y) for x,y in zip(totals,flux))
+    lower = F(3,5)*sum(F(1,3**(2*n)*(2*n-1)) for n in range(1,level+1))
+    approx = mp.mpf(lower.numerator)/lower.denominator
+    assert max(map(abs,z))<1 and err<mp.mpf('1e-30') and delta<mp.mpf('1e-40')
+    assert 0<approx<baseline<cost
+    return dict(ell=mp.nstr(ell,12),kappa="0.02",background_cells=repeats,
+                strokes=5*(repeats+32),**{f"z{i+1}":x for i,x in enumerate(params)},
+                before=mp.nstr(before,16),max_kernel_error=mp.nstr(err,16),
+                max_directed_count_error=mp.nstr(delta,16),entropy=mp.nstr(cost,28),
+                excess=mp.nstr(cost-baseline,20),level=level,
+                lower_fraction=str(lower),lower_gap=mp.nstr(baseline-approx,16))
+
+
+def closure_examples():
+    loop_checks()
+    with mp.workdps(55):
+        rows = [closure_example(mp.mpf(1)/(4*n),n) for n in (1,2,4,8,16,32)]
+        for r,s in zip(rows,rows[1:]):
+            assert mp.mpf(r["excess"])>mp.mpf(s["excess"])
+        return rows
+
+
 def main():
     mp.mp.dps = 55
     rational_checks()
@@ -349,9 +467,15 @@ def main():
     table("orders.csv",orders)
     table("positive.csv",leaks)
     table("budget.csv",tighter_budget())
+    splits = closure_examples()
+    table("closure.csv",splits)
     info = dict(method="deterministic reference quadrature and independent forward equation",
                 mp_digits_reference=55,mp_digits_budget=60,n_pairs=len(pairs),ode_runs=len(kernels),orders=len(orders),
                 checked_constants=True,highest_max_abs_error=float(maxerr),strictly_positive_fits=len(leaks),
+                loop_area="1/512",absolute_bracket_determinant=8,mp_digits_closure=55,
+                count_preserving_fits=len(splits),
+                closure_kernel_error=max(float(d["max_kernel_error"]) for d in splits),
+                closure_count_error=max(float(d["max_directed_count_error"]) for d in splits),
                 certified_star_range="0 < J <= 0.0001, closed gates allowed, B >= A_star",
                 equal_balance_limit=np.log(42)-3*np.log(14/5))
     (BASE/"checks.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf8",newline="\n")

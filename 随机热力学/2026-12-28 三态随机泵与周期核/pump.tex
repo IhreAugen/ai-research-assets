@@ -43,7 +43,11 @@
 \newcommand{\norm}[1]{\left\lVert #1\right\rVert}
 \begin{abstract}
 A three-state pump is observed once per period at a fixed phase. We know its
-transition matrix, net winding and an upper bound on mean jumps. Two explicit
+transition matrix, net winding and an upper bound on mean jumps. For any
+such data, allowing generators that violate instantaneous detailed
+balance leaves the infimum unchanged when gates can close. Four local
+variations correct the full matrix while preserving all six directed
+counts. This yields a convergent sequence of global lower bounds. Two explicit
 families match in the last two data, the invariant distribution and even the
 determinant of the matrix. Their minimum entropy productions differ at first
 order in the winding, by about 21\% of the smaller value. To solve the harder
@@ -52,7 +56,6 @@ inversions to a linear statistic of the measured matrix. A one-dimensional
 problem per edge then gives a matching protocol and an exact budget derivative.
 We give a finite range for the result with switchable gates and prove equality
 of the infima for strictly positive rates at sufficiently small winding.
-A separate bound needs no choice of gate order or small-current assumption.
 \end{abstract}
 
 \section{Which experiment fixes a thermodynamic cost?}
@@ -65,7 +68,7 @@ integrable, periodic rates. Normalize the period to one. The data are
 \]
 Here $\pi P=\pi$, $p(t)=\pi M(t)$, and $\pi$ is strictly positive. We take
 $P$ irreducible so $\pi$ follows from the data. Periodicity makes $J$ independent
-of $e$. Orient for $J>0$. On edge $e=ij$ set
+of $e$. Choose the orientation for $J\ge 0$. On edge $e=ij$ set
 \begin{align}
  f_e=p_i Q_{ij},\quad g_e=p_j Q_{ji},\quad
  a_e=f_e+g_e,\quad j_e=f_e-g_e,\quad r_e=j_e/a_e, \nonumber\\
@@ -83,7 +86,8 @@ At each time there must exist a positive reversible distribution for $Q(t)$.
 It may change in time. A gate can close in both directions. Section~\ref{pos}
 also treats rates positive throughout the cycle. In either case the infimum
 $V(P,J,B)$ is over all protocols producing the specified data exactly. We
-restrict to feasible data. A protocol chosen in advance can be written using
+focus on feasible data and use value $+\infty$ if no finite-cost realization
+exists. A protocol chosen in advance can be written using
 its deterministic ensemble probabilities $p(t)$.
 
 Periodically driven inference from observed jumps and waiting times
@@ -93,6 +97,8 @@ minimizes a cost of motion between marginal distributions, which here coincide.
 Factoring a stochastic matrix into elementary gates \cite{robert} does not
 prescribe winding, activity or the entropy price of a factor. Our question is
 which costs remain possible on a single fiber of the period map.
+Sections~\ref{recipe}--\ref{pos} give closed formulas on two families.
+Section~\ref{general} treats arbitrary kernels by a limit of finite problems.
 
 \section{Bounds without a gate ansatz}
 
@@ -102,7 +108,7 @@ Since $\phi''(r)=4/(1-r^2)^2$, Jensen's inequality gives
  \sig\ \ge\ A\,\phi(3J/A)\ \ge\
  \sig_0(J,B)=6J\at(3J/B). \label{base}
 \end{equation}
-The perspective decreases strictly with $A$. Finite cost requires $B>3J$.
+For $J>0$ the perspective decreases strictly with $A$. Finite cost requires $B>3J$.
 Equality requires all active $r_e=3J/B$ almost everywhere and $A=B$.
 If $P$ is free, repeat the order $123$ sufficiently many times, sending
 $J/n$ along each edge in each round while holding $r_e$ at this value.
@@ -156,8 +162,9 @@ entries in $h_e$. Replacing its initial-label distribution by the unit vector
 at the source thus incurs an integrated error at most $L^2/(m_0-L)$.
 With this replacement the result is exactly $\int a_e$. Jensen on each
 edge now gives the objective in \eqref{test} at the unknown true activities.
-Each summand is strictly decreasing and convex. Equalizing the unconstrained
+For $J>0$ each summand is strictly decreasing and convex. Equalizing the unconstrained
 coordinates and clipping to the intervals minimizes their sum.
+At $J=0$ interpret each summand as zero.
 \end{proof}
 
 For $P=I+O(J)$, fixed interior $\pi$ and bounded $B/J$, the intervals have
@@ -554,6 +561,354 @@ bias on all three edges simultaneously, violating the zero cycle
 affinity of a reversible generator. These prove nonattainment.
 \end{proof}
 
+\section{Arbitrary period kernels}\label{general}
+
+Can rapid switching between reversible gates replace a generator with a
+nonzero cycle affinity? Ordinary trajectory approximation
+\cite{relax} can move the measured matrix off its prescribed value.
+The following construction keeps even the six directed counts
+$N_{ij}=\int p_i Q_{ij}\,\dd t$ fixed. We first establish the endpoint
+claim and then give finite-dimensional tests using only $P,J,B$.
+
+\subsection{Correcting the full matrix without spending more jumps}
+
+Write $V_{\rm free}$ for the infimum with the instantaneous detailed
+balance condition removed, keeping all measured data. We use the same
+extended entropy integrand as in \eqref{def}.
+
+\begin{theorem}[Exact endpoints]\label{closure}
+For three states with switchable gates, $V=V_{\rm free}$. More precisely,
+every finite-cost unrestricted protocol has a sequence of reversible
+protocols with identical $P$ and identical $N_{ij}$ at every step,
+and entropy tending to its entropy. If all six fluxes are positive
+simultaneously on a set of positive measure, the sequence can even use
+strictly positive rates everywhere.
+\end{theorem}
+\begin{proof}
+Use integrated total escape rate divided by $D$ as the clock. Intervals
+with zero escape can be dropped. Each rate in the new clock is bounded
+by $D$ and the sum of the six rates is $D$ almost everywhere. This
+change preserves the propagator, directed counts, entropy and detailed
+balance wherever imposed, by homogeneity and substitution. At all times
+$p_i\ge \pi_i\exp(-D)$ by the contribution from no jumps. Thus the six
+directed fluxes $v_{ij}=p_iQ_{ij}$ are bounded and we can use them as
+controls. In the perturbations below the clock is fixed and the sum
+of rates need no longer be constant. Rates are recovered from the
+resulting masses. If the six fluxes are all positive together only
+on a null set, finite cost
+pairs the directions and the active graph is a forest almost everywhere.
+Solving the balance ratios along each tree gives detailed balance already.
+
+\paragraph{Four independent effects of changing order.}
+Keep $S=\operatorname{diag}(\pi)M$ and use the six running counts $N$.
+The row sums of $S$ are fixed. Its column sums are
+$p_i=\pi_i+\sum_{j\ne i}(N_{ji}-N_{ij})$. Thus six counts and the upper
+left $2\times2$ block of $S$ are ten affine coordinates. In these
+coordinates a unit flux generates $Y_{ij}=(X_{ij},\mathbf e_{ij})$,
+where $X_{ij}$ is the field from Section~\ref{proof} and $\mathbf e_{ij}$
+adds one count. For distinct $i,j,k$, the bracket in the convention
+of \eqref{bracket} is
+\begin{equation}
+ [Y_{ij},Y_{jk}]
+ =\left(\frac{X_{ik}-X_{ij}-X_{jk}}{p_j},0\right).
+ \label{directed}
+\end{equation}
+Indeed only the incoming flux changes $u_j$. The six $X_{ij}$ are
+independent on the space of matrices with zero row sums, since the
+columns $u_i$ form an invertible matrix. Here $S$ is invertible by
+Liouville's formula. In the $X$ basis a vector with zero column sums
+has equal signed net coefficients on the three edges. Its coordinates
+can therefore be taken as that common net and the three sums of
+opposite coefficients. With the factor $1/p_j$ stripped off, the
+brackets for the triples $ABC,BCA,CAB,CBA$ give the rows
+\[
+ \begin{pmatrix}
+ -1&-1&-1& 1\\
+ -1& 1&-1&-1\\
+ -1&-1& 1&-1\\
+  1&-1&-1& 1
+ \end{pmatrix}.
+\]
+The absolute determinant is eight. Call these four bracket fields
+$Z_1,\ldots,Z_4$ including their factors. They span the kernel of the
+count projection. Together with the six $Y$ they form a basis. We
+implement these second-order directions explicitly, in the spirit of
+endpoint variations in control theory \cite{endpoint}.
+
+\paragraph{Local variations with both signs.}
+Choose an interior Lebesgue point $t_0$ with $v_0=v(t_0)$ strictly
+positive in every component. On the block $t=t_0+\ell s$, $0\le s\le1$,
+let $G$ be the set where every component is at least half the smallest
+component of $v_0$. Its measure in $s$ tends to one. On each of four
+successive quarters make a pair of shapes $(a,b)$ taking values
+\[
+ (1,0),\ (0,1),\ (-1,0),\ (0,-1),\
+ (-1,0),\ (0,-1),\ (1,0),\ (0,1)
+\]
+on eight equal pieces, zero outside that quarter. Each shape has
+zero mean and first moment. The signed integral
+$\int_{s<t}a(s)b(t)\,\dd s\,\dd t$ is $2/32^2=1/512$.
+Replace each shape $h$ by
+$\widetilde h=\1_G(h-|G|^{-1}\int_G h)$, changing it by $o(1)$
+in $L^1$ while preserving zero mean exactly.
+
+Take $(x,z)\in[-1,1]^6\times[-1,1]^4$. Add
+$\ell\kappa x\,\1_G$ to the six fluxes. For quarter $r$ with triple
+$ijk$ add $\kappa\widetilde a_r$ on $ij$ and
+$\kappa z_r\widetilde b_r$ on $jk$. Fix $\kappa>0$ small enough to
+keep every perturbed flux on $G$ uniformly positive. Outside the block
+use the original fluxes. Masses stay uniformly positive for small
+$\ell$ by conservation. Entropy changes by $O(\ell)$ uniformly,
+since only fluxes on $G$ change and there they lie in a compact
+subset of the positive orthant.
+
+The displacement at the end of the block from the unperturbed state is
+\begin{equation}
+ \ell^2\left(\kappa\sum_d x_d Y_d+
+             \frac{\kappa^2}{512}\sum_{r=1}^4 z_r Z_r\right)
+       +o(\ell^2), \label{loops}
+\end{equation}
+uniformly on the cube, with fields evaluated at the block start and
+$d$ ranging over directed edges. To see this, for rescaled controls
+$w$ the first two terms of the flow increment are
+\[
+ \ell\sum_d Y_d\int_0^1 w_d+
+ \ell^2\sum_{d,e} D Y_e\,Y_d
+       \int_{s<t}w_d(s)w_e(t)\,\dd s\,\dd t .
+\]
+The remainder is $O(\ell^3)$ by two iterations of the integral
+equation with bounded controls and bounded field derivatives on the
+mass region. In the first term the shapes cancel exactly. In the
+second term one may replace the background by $v_0$ and the shapes
+by their unmodified versions by $L^1$ convergence. Cross terms with
+$v_0$ vanish by the two moments. Different quarters give zero cross
+terms by disjoint order and zero means. Within each quarter the two
+ordered integrals have opposite signs, giving \eqref{loops}.
+
+\paragraph{From a variation to an admissible protocol.}
+The remaining flow with the original prescribed fluxes has invertible
+derivative in the ten coordinates, by the linear variational equation
+on a neighborhood with positive masses. It converges in $C^1$ to the
+flow starting at $t_0$ as $\ell\downarrow0$ there. Thus the full
+endpoint displacement is $\ell^2 T(x,z)+o(\ell^2)$ for an invertible
+linear map $T$. The endpoints include all counts.
+
+Now average the perturbed directed fluxes on a fine mesh and, per
+cell, use one edge at a time for a third of the cell with its two
+fluxes tripled. The counts at cell ends are unchanged. Each pair is
+either absent or present in both directions by finite cost. The
+single-pair generator is reversible. The endpoint error is uniformly
+$O(\text{mesh})$ by matching first integrals in each cell, bounded
+derivatives and Gronwall's inequality. The mass error inside a cell is
+also $O(\text{mesh})$. Entropy cannot increase under averaging by
+convexity, and splitting preserves it by homogeneity. For fixed $\ell$,
+entropy after averaging tends uniformly to the pre-averaging value as
+the mesh vanishes. Indeed for nested dyadic meshes Jensen gives
+monotone increase, and differentiation of integrals and Fatou's lemma
+give the limit. Each averaged cost is continuous on the parameter cube
+since a cell meeting $G$ in positive measure has positive averages
+in all directions, and other cells are unchanged in the parameters.
+The limiting cost is continuous by the uniform bounds on $G$.
+Uniform convergence follows by Dini's theorem.
+
+For the positive-rate variant, freeze a finite mesh first. On a nonempty
+stroke keep its two fluxes and put reversible weights on the active
+pair as in Section~\ref{pos}. Add rates $\epsilon\beta_j$ on the other
+pairs. On an empty stroke use all symmetric rates $\epsilon$.
+For fixed mesh the active fluxes, when present, have a common positive
+lower bound on the cube. Hence the perturbed endpoints and costs
+converge uniformly to their zero-leakage values by continuous dependence
+and bounded leakage ratios. Counts now include leakage.
+
+Choose mesh and then leakage so the additional endpoint errors are
+$o(\ell^2)$ and cost errors are $o(1)$. All endpoint maps are continuous
+on the cube. Apply $T^{-1}/\ell^2$ to the final displacement from the
+target, obtaining $F(y)=y+o(1)$ uniformly for $y=(x,z)$. For small
+$\ell$, $y\mapsto y-F(y)$ maps the cube to itself. Brouwer's theorem
+gives a zero of $F$. This achieves the exact data at every step as
+$\ell\downarrow0$ and the entropy converges as claimed. Without leakage,
+the count equations force $x=0$, so only the four loop parameters
+need to be found.
+\end{proof}
+
+\subsection{A convergent sequence of global lower bounds}
+
+Let $d=\det P>0$ and take any finite $H\ge-\log d$, for example
+$H=d^{-1}-1$. Use an integer $n\ge\max(1,H)$, $\Delta=1/n$ and
+\[
+ \phi_n(r)=2\sum_{k=1}^n\frac{r^{2k}}{2k-1},\qquad
+ \Psi_n(f,g)=(f+g)\phi_n\left(\frac{f-g}{f+g}\right),
+ \qquad\Psi_n(0,0)=0 .
+\]
+These continuous convex perspectives increase to the entropy integrand
+including its infinite one-sided values.
+
+In each cell $s=0,\ldots,n-1$ introduce a rate matrix $U_s$ and six
+nonnegative fluxes $F^s_{ij}$, $i\ne j$. Take stochastic matrices $M_s$
+and probability rows $p^s$ at grid points. With the maximum absolute
+row sum norm impose
+\begin{align}
+ &M_0=I,\quad M_{s+1}=M_s(I+\Delta U_s),\quad
+      \norm{M_n-P}\le 2H^2\Delta,\qquad -\operatorname{tr} U_s\le H,
+      \nonumber\\
+ &p^0=p^n=\pi,\qquad p_i^s\ge\pi_i d,\qquad
+ p_i^{s+1}=p_i^s+\Delta\sum_{j\ne i}(F^s_{ji}-F^s_{ij}),\nonumber\\
+ &|F^s_{ij}-p^s_i(U_s)_{ij}|\le H\Delta (U_s)_{ij},\qquad
+ \Delta\sum_{s,i\ne j}F^s_{ij}\le B,\nonumber\\
+ &\Delta\sum_s(F^s_{ij}-F^s_{ji})=J\qquad(ij=AB,BC,CA).
+ \label{outer}
+\end{align}
+Define $L_n$ as the global minimum of
+$\Delta\sum_s\sum_{ij=AB,BC,CA}\Psi_n(F^s_{ij},F^s_{ji})$ under
+\eqref{outer}, taking $+\infty$ on an empty set. Detailed balance
+is omitted in these finite problems.
+
+\begin{theorem}[Value at an arbitrary feasible kernel]\label{limit}
+For an irreducible three-state $P$ with $d>0$ and switchable gates,
+including $J=0$,
+\[
+ L_n\le V(P,J,B),\qquad
+ \lim_{n\to\infty} L_n=V(P,J,B).
+\]
+When the limit is finite, any weak-star accumulation point of optimal
+cell rates is an unrestricted minimizer. It gives a reversible protocol
+or an approximating sequence by Theorem~\ref{closure}. If there is no
+finite-cost realization the limit is infinite. For algebraic data
+and algebraic $H$, each bound is a compact semialgebraic optimization
+when feasible.
+\end{theorem}
+\begin{proof}
+Take any unrestricted finite-cost protocol in the bounded clock
+of Theorem~\ref{closure}. Use its cell means for rates and fluxes,
+its exact masses at the grid points and the Euler recursion for $M_s$.
+The mass variation in a cell is at most $H\Delta$ per coordinate.
+For the exact transition matrix the row norm of the derivative is at
+most $2H$. Replacing it inside the integral equation by its cell-start
+value therefore costs at most
+$\int_0^\Delta 4H^2t\,\dd t=2H^2\Delta^2$ per cell. The Euler factors
+are stochastic and do not amplify the accumulated error. All constraints
+hold and Jensen's inequality proves the lower bound.
+
+Conversely consider a subsequence approaching a finite lower limit
+and choose global minimizers. The feasible sets are compact since all
+variables are bounded and constraints closed. Regard $U,F$ as step
+functions. They are bounded in $L^\infty$, so pass to weak-star limits
+$Q,v$. Linear interpolants of the two state recursions have uniformly
+bounded slopes and converge uniformly along a further subsequence.
+Their left-end step functions have the same limits. Passing to the
+integral equations gives $\dot M=MQ$ and $v_{ij}=p_iQ_{ij}$ by
+\eqref{outer}, since the multipliers converge uniformly. Then
+$p=\pi M$, $M(1)=P$, and the linear count and budget constraints hold.
+For fixed $m$, the integral of $\sum_e\Psi_m$ is weakly lower
+semicontinuous by convexity, for instance by writing it as the supremum
+of the costs on finite interval averages. This gives a lower bound on
+the subsequential limit of $L_n$ for every $m$. Monotone convergence
+now yields the full entropy at the limit control. Theorem~\ref{closure}
+proves equality and the minimizer assertion, also ruling out a bounded
+subsequence when no finite-cost realization exists. The same argument
+applies to any accumulation point in the finite case.
+Finally, the zero-traffic convention and the rational formula elsewhere
+give a semialgebraic graph for each $\Psi_n$.
+\end{proof}
+
+The running maximum of the $L_n$ gives monotone lower bounds. In
+particular, for $0<3J<B$ the precise criterion for an extra price is
+\[
+ V>\sig_0(J,B)\quad\Longleftrightarrow\quad
+        L_n>\sig_0(J,B)\ \text{for some finite } n .
+\]
+Equivalently, equality with the baseline holds exactly when some
+unrestricted realization spends all of $B$ and has the common ratio
+$3J/B$ on every active edge. This follows from existence of a minimizing
+limit control and strict Jensen equality. One can test the latter
+condition by adding $\sum_{s,i\ne j}\Delta F^s_{ij}=B$ and
+$B(F^s_{ij}-F^s_{ji})=3J(F^s_{ij}+F^s_{ji})$ on oriented pairs to
+\eqref{outer}. Feasibility at arbitrarily large levels is necessary and
+sufficient by the same compactness argument. Thus every strict gap
+has a finite infeasibility witness using only polynomial constraints.
+
+This result gives no general convergence rate. The programs contain bilinear
+constraints. A local solver value cannot certify their global lower
+bounds. Replacing the last two count constraints by all six prescribed
+$N_{ij}$ works by the same proof, with the activity equality implied
+by those counts.
+
+\begin{corollary}[All rates strictly positive]\label{strictlimit}
+Let $V_+$ denote the infimum when all six rates must be positive,
+with no prescribed uniform floor. Add $(U_s)_{ij}\ge 1/m$ for $i\ne j$
+to \eqref{outer} to obtain $L_{n,m}$. Then
+\[
+ V_+(P,J,B)=\lim_{m\to\infty}\lim_{n\to\infty} L_{n,m}.
+\]
+The limits are ordered. A fixed-floor bound need not bound $V_+$
+from below.
+\end{corollary}
+\begin{proof}
+For fixed $m$ the inner limit is the minimum without detailed balance, with
+$Q_{ij}\ge 1/m$ and $-\operatorname{tr}Q\le H$ almost everywhere, in
+the fixed unit clock. Use the proof of Theorem~\ref{limit} without
+changing that clock. The floor passes to means and weak-star limits.
+The minima decrease as $m$ increases. Every finite one is at least
+$V_+$ by the positive-rate part of Theorem~\ref{closure}, which allows
+the lower bound on rates to change in the approximation.
+
+Conversely, apply that part of Theorem~\ref{closure} to any finite-cost
+strictly positive protocol. Each approximant has finitely many strokes,
+rates bounded above and all six rates bounded away from zero, with
+bounds depending on the approximant. This follows from the fixed
+positive leakage, positive masses and the finite list of active
+pairs with their positive fluxes. Changing to the constant total
+escape clock preserves a positive lower bound for each approximant
+and ensures the ceiling $H$. It therefore competes in some inner
+problem. Taking limits proves the reverse inequality. This also
+gives a test for finite-cost strict realizability, namely a finite
+inner limit for some $m$.
+\end{proof}
+
+The two formulas do not assume that $V_+=V$ for all data. Equality
+holds, for instance, if all six fluxes of one unrestricted minimizer
+are positive together on a set of positive measure. For the sparse optima in
+Section~\ref{pos} we used a different argument.
+
+\subsection{An example with a persistent microscopic bias}
+
+Take the target
+\[
+ P=\exp\left[\frac1{10}
+ \begin{pmatrix}-3&2&1\\1&-3&2\\2&1&-3\end{pmatrix}\right],
+ \qquad J=1/30,\qquad B=3/10.
+\]
+The constant unrestricted generator inside the exponential has uniform
+stationary distribution, fluxes $(1/15,1/30)$ on every edge and ratio
+$1/3$. It has nonzero cycle affinity. By \eqref{base} and
+Theorem~\ref{closure}, both the switchable and strictly positive
+reversible infima are $\log(2)/10$. The latter cannot be attained,
+since all three ratios would have to be positive at once.
+With $H=1$ constant rates and fluxes give feasible cells for every
+$n\ge1$. Jensen's inequality and the decrease of
+$A\phi_n(3J/A)$ in $A$ give the exact finite bounds
+\[
+ L_n=\frac35\sum_{k=1}^n\frac{3^{-2k}}{2k-1}.
+\]
+
+For a numerical test of the construction take $n=1,2,4,8,16,32$,
+$\ell=1/(4n)$ and $\kappa=1/50$. Place the 32-piece correction block
+last and use $64/\ell^2$ equal background cells. In each cell,
+including each correction piece, split the flux amounts in the
+palindromic order $1,2,3,2,1$, dividing repeated edges equally.
+For directed amounts $f,g$ on one stroke let $q=f-g$. Its integrated
+escape rate is
+$[-f\log(1-q/l)+g\log(1+q/h)]/q$, with continuous value $f/l+g/h$
+at zero. Exponentiate its negative for the determinant and use
+\eqref{gate} with transfer $q$. Repeated background cells start at
+the same masses, so one matrix power suffices.
+Solve the four upper-left endpoint equations in $z$ and re-evaluate
+the printed parameters at 55-digit precision. The largest residual
+over all nine entries and six runs is below $1.5\times10^{-36}$.
+The entropy excess falls from $1.10\times10^{-3}$ to
+$3.43\times10^{-5}$. The fits are diagnostics. Exact matching follows
+from Theorem~\ref{closure}, independently of the chosen finite meshes.
+
 \section{Data resolution and numerical tests}
 
 At $J=10^{-4}$ we find $D_*\simeq0.00189995316$ and
@@ -621,13 +976,13 @@ and quadrature errors in the tables are independent of the analytic
 optimality argument.
 
 \paragraph{Scope.}
-The explicit family supplies measured kernels with a proved,
-attainable gap even after controlling the determinant. The proof
-uses a strict ordering of switching preferences. For general matrices
-that ordering may be cyclic, the data need not admit three strokes,
-and \eqref{test} need not be sharp. We leave a global classification
-of such fibers and the minimum for arbitrarily tight feasible budgets
-open.
+The explicit families exhibit an attainable gap even after controlling
+the determinant. Other kernels need not admit three strokes and
+\eqref{test} need not be sharp. The limit formulas still apply. They
+do not bound the number of
+switches, classify optimal orders or settle when the two infima agree
+on all boundary cases. A prescribed rate cap or a switching cost
+would change the problem.
 
 \begin{thebibliography}{9}\small
 \bibitem{har} P. E. Harunari, C. E. Fiore and A. C. Barato,
@@ -641,5 +996,11 @@ balance and Wasserstein distance for continuous-time Markov processes,
 \doi{10.1088/1751-8121/ac4ac0}.
 \bibitem{robert} L. Robert, Bang--bang representation of $3\times3$
 embeddable stochastic matrices, \arxiv{2608.08242}.
+\bibitem{relax} B. Ingalls, E. D. Sontag and Y. Wang,
+An infinite-time relaxation theorem for differential inclusions,
+introduction on finite intervals, \doi{10.1090/S0002-9939-02-06539-5}.
+\bibitem{endpoint} M. J\'o\'zwikowski and B. Sikorski,
+Higher derivatives of the end-point map of a linear control system
+via adapted coordinates, \arxiv{2110.01966}.
 \end{thebibliography}
 \end{document}
