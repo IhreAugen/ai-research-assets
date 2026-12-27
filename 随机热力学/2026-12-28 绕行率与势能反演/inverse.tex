@@ -61,7 +61,8 @@ of one twisted eigenvalue along a path of holomorphic differentials and
 prove the needed large-parameter inverse estimate on the closed surface.
 Adding a single winding variance identifies explicit families of nonconstant
 targets against arbitrary smooth competitors. Any finite list of
-cumulants or real tilts can miss pairs of different energies. The statements concern
+cumulants or real tilts can miss pairs of different energies. Under a
+spatial regularity bound we give a finite-order test against zero. The statements concern
 exact data and do not presume access to other spectral bands.
 \end{abstract}
 
@@ -349,6 +350,39 @@ analytic perturbation, invertible at zero. Analytic Fredholm theory
 \cite{analytic} makes the exceptional parameters discrete. Join zero
 to the first good segment by a compact path avoiding them. This proves
 Lemma~\ref{path}. \hfill$\square$
+
+
+\paragraph{A refinement for finite-order measurements.}
+We will use the stronger estimate
+$\norm{R_z}=O(\log(2+|z|)/(1+|z|))$ on the same path, with
+$R_z=A_z^{-1}$ on the mean-zero space. Here are details to control
+the logarithm. In the first and second estimates of \eqref{osc} the
+respective factors can be replaced, for $n\ge 3$, by
+$C\sqrt{\log n}/n$ and $C\log n/n$. Use the same disks and the
+bound $\norm h_p\le C\sqrt p\,\norm h_{H^1}$ from Moser--Trudinger
+\cite{moser}, with $p=\max(8,\log n)$. Indeed expanding the exponential
+gives the bound for even $p$ by the factorial estimate, then use
+monotonicity. The disk terms are bounded by
+$C\sqrt p\,\delta^{2-2/p}$ and $C p\,\delta^{2-4/p}$ respectively.
+
+In the outer integral integrate by parts once as before, leaving the
+terms where one derivative hits an input. For a smooth amplitude
+times one $H^1$ input they cost $O(\sqrt{\log n}/n)$ by
+$\norm Y_2$. For two $H^1$ inputs use
+$\norm{Y}_{2p/(p-2)}\le C\sqrt{\log n}$, by radial integration from
+$\delta$ and $\delta^{-4/(p-2)}=O(1)$. Thus the cost is $O(\log n/n)$.
+On the remaining term containing $\operatorname{div}Y$ integrate by
+parts once more, differentiating no input twice. A second vector
+field agreeing with $\nabla\theta/|\nabla\theta|^2$ on the first
+cutoff support gives coefficients bounded by $C n^{-2}r^{-4}$ on
+undifferentiated products and $C n^{-2}r^{-3}$ on first derivatives.
+For the former, H\"older with one or two $L^p$ factors gives
+$C n^{-2}p^{j/2}\delta^{-2-2j/p}$, $j=1,2$. For the latter, one
+derivative in $L^2$ and zero or one other $L^p$ factor cost
+$C n^{-2}p^{j/2}\delta^{-2-2j/p}$, $j=0,1$ (smooth factors and
+their derivatives are bounded). This proves the improvements including
+all cutoff terms. Now $|t|\le C\sqrt{\log n}\norm{f}_2$ in the correction
+above and $\norm{v}_{H^{-1}}\le C(\log n)\norm{f}_2/n$ as claimed.
 
 \section{Reading the Dirichlet energy from one branch}
 
@@ -655,6 +689,179 @@ For example, the full covariance in the special metric above does
 identify that point. The order at which a pair on the constructed
 curve separates need not be bounded independently of the finite list.
 
+\subsection{How many cumulants exclude a flat potential?}
+
+A useful distinction is whether the goal is recovery of any two
+potentials, or detection of a departure from zero. We give an order
+and error bound for the second goal. Write
+\[
+ \lambda_U(z\alpha)=\sum_{j\ge1} c_j z^j,\qquad
+ r=\norm{R_{z_*}},\qquad q=q_U,\quad E=\en(U).
+\]
+The $c_j$ are known complex linear combinations of order-$j$ joint
+cumulants divided by factorials. They all vanish for Brownian motion.
+$z_*\ne0$ is a point on the path of Lemma~\ref{path}. No measured
+value at that complex point will be needed.
+
+\begin{theorem}[A finite-order Brownian test]\label{order}
+Assume known bounds $\norm q_\infty\le K$ and
+$\norm{Qq}_2^2\le C E$ with $Qq=q-\av q$. Choose $z_*$ so
+$rK\le1/4$ and $r C\le1/16$. There are explicit finite constants
+$L,H\ge1$ defined below, using only the known bounds, operator norms
+and the geometry. For any integer $N\ge1$ with $LH\,2^{-N}\le1/16$,
+put $P_N(z)=\sum_{j=1}^N c_j z^j$. Then
+\begin{equation}
+ E\ \le\ 16 L H_1\sum_{j=1}^N|c_j| (2|z_*|)^j
+ \quad\text{if}\quad
+ \sum_{j=1}^N|c_j|(2|z_*|)^j\le1 .
+ \label{jetbound}
+\end{equation}
+Here $H_1$ is also given below. Thus a finite jet suffices at the flat
+target on this class, with a potentially large amplification of error.
+For coefficient estimates use $|c_j|\le|\widehat c_j|+\delta_j$ when
+the absolute errors are bounded by $\delta_j$.
+\end{theorem}
+\begin{proof}
+Put $Z=2|z_*|$, $A_0=-\lap$. On the mean-zero space define
+\[
+ D(z,\lambda)=I+T(z,\lambda)
+   =Q(A_z+q-\lambda)A_0^{-1}.
+\]
+Take $P$ the first $d$ positive Laplacian modes, including multiplicities,
+$P^\perp=I-P$ there, and choose $d\ge1$ so
+\[
+ 2Z\|\alpha\|_\infty/\sqrt{\mu_{d+1}}+(K+2)/\mu_{d+1}\le1/2
+\]
+with $\mu_j$ the positive eigenvalues. This bounds
+$\norm{T P^\perp}$ on $|z|\le Z,|\lambda|\le2$ by integration by
+parts. The high block $D_{hh}$ on $P^\perp$ is invertible with norm of
+its inverse at most two. Use $l,h$ as low and high block indices.
+Write $a=\mu_1^{-1}$,
+$M=1+2Z\norm{\alpha}_\infty/\sqrt{\mu_1}+(K+2)a$,
+$B=M+2M^2$, and $W=1+2M$.
+
+Normalize the unknown as $u_0+A_0^{-1}y$ with $u_0$ constant.
+The full operator in mean and mean-zero blocks is
+\[
+ \begin{pmatrix}
+ \av q-\lambda& b\\
+ c &D
+ \end{pmatrix},\qquad b y=\av{q A_0^{-1}y},\quad c=Qq .
+\]
+Eliminate its high block. The resulting $(d+1)$-square matrix has
+corner $\av q-\lambda-b_hD_{hh}^{-1}c_h$, row
+$b_l-b_hD_{hh}^{-1}D_{hl}$, column $c_l-D_{lh}D_{hh}^{-1}c_h$
+and block $G=D_{ll}-D_{lh}D_{hh}^{-1}D_{hl}$. Denote its holomorphic
+determinant by $F(z,\lambda)$. This eliminates the \emph{entire} high
+subspace. No spectral truncation of the model has been made.
+The block $G$ has norm at most $B$, the row and column norms are at
+most $aW\norm{c}_2$ and $W\norm{c}_2$ respectively (here
+$\norm{c}_2=\|Qq\|_{L^2}$ denotes a vector norm). Expanding the bordered
+determinant and using $\|\operatorname{adj}G\|\le B^{d-1}$ yields
+\begin{align*}
+ \sup_{|z|\le Z}|F(z,0)|&\le H E,
+ &H&=1+(1/4+2a C)B^d+aW^2 C B^{d-1},\\
+ \sup_{|z|\le Z,|\lambda|\le2}|F(z,\lambda)|&\le H_1,
+ &H_1&=1+(K+2+2a K^2)B^d+a W^2 K^2 B^{d-1}.
+\end{align*}
+We used $\av q=E/4$. Cauchy's estimate bounds $|\partial_\lambda F|$
+by $H_1$ for $|\lambda|\le1$.
+
+At $(z_*,0)$ the full mean-zero block is invertible since $rK\le1/4$.
+Let $L=\max(1,2\norm{A_0 R_{z_*}})^d$. The inverse of $D$
+$D^{-1}=A_0 R_{z_*}(I+Qq R_{z_*})^{-1}$, where $Qq R_{z_*}$ here
+means projection after multiplication, has norm at most $L^{1/d}$.
+Thus $\norm{G^{-1}}\le L^{1/d}$ by compression, so
+$|\det G|\ge 1/L$. The remaining scalar Schur complement at this point
+differs from $E/4$ by at most $2r\norm{Qq}_2^2\le E/8$. Consequently
+$|F(z_*,0)|\ge E/(8L)$.
+
+Near zero $F(z,\lambda_U(z\alpha))=0$. The first $N+1$ Taylor
+coefficients of $F(z,P_N(z))$ through degree $N$ therefore vanish,
+even if the actual branch cannot be continued to $z_*$. Write
+$\delta=\sum_{j=1}^N|c_j| Z^j\le1$. On the radius-$Z$ disk
+$|F(z,P_N)-F(z,0)|\le H_1\delta$. The Schwarz lemma for a zero
+of order at least $N+1$ gives
+\[
+ E/(8L)\le |F(z_*,0)|\le
+ H_1\delta+2^{-N-1}(H E+H_1\delta).
+\]
+Using the prescribed $N$ and $N\ge1$ proves \eqref{jetbound}.
+\end{proof}
+
+For example a fixed Laplacian band limit $\mu_{\max}$ and a known
+gradient bound $G_0$ allow $C=(\sqrt{\mu_{\max}}/2+G_0/4)^2$ by
+\eqref{sch}. A bounded coefficient set then supplies $K$ as well.
+There is also an absolute version with only the prior
+$\norm q_\infty\le K$. With $rK\le1/4$ and the same $L,H_1$, replace
+the two bounds involving $C E$ by $K^2$. This gives, for $\delta\le1$,
+\[
+ E/4 \le 2r K^2+ L H_1(\delta+2^{-N-1}).
+\]
+Choose $z_*$ first, then $N$, then the tolerance. In principle this can
+exclude any preassigned positive energy gap on the bounded class.
+These constants can be very conservative. Theorem~\ref{finite} explains
+why this procedure cannot separate every pair by a fixed finite list.
+
+\begin{corollary}[Exact matching through order $N$]\label{rate}
+For fixed $K$ and the selected pair of currents, if $c_1,\ldots,c_N$
+all vanish (in particular, if the joint cumulant tensors agree with the
+Brownian ones through order $N$), then
+\[
+ \en(U)\ \le\ C_{X,\alpha,K}\,\frac{\log(2+N)}{\sqrt N},
+ \qquad \norm{q_U}_\infty\le K .
+\]
+No optimality of the rate is claimed.
+\end{corollary}
+\begin{proof}
+Here $\delta=0$. We detail the dimension dependence to avoid an
+artificial extra logarithm in choosing $Z$. Take $d=O(1+Z^2)$
+satisfying the high block condition by Weyl's law
+\cite[Ch.~14]{zworski}. The tail estimates on modes above $j-1$
+give, by the minimax formula for singular values,
+\[
+ s_j(T)\le C(1+Z)/\sqrt j,\qquad
+ s_j(G-I)\le C'(1+Z)/\sqrt j .
+\]
+Indeed $G-I=T_{ll}-T_{lh}D_{hh}^{-1}T_{hl}$
+factors through $T P$ (restricted to low inputs) followed by
+a row operator of norm at most two since $\norm{T_{lh}}\le1/2$.
+Thus determinants and adjugate norms of $G$ are bounded by
+$\prod_{j\le d}(1+C'(1+Z)/\sqrt j)\le\exp(C''(1+Z)^2)$, by summing
+$\log(1+x)\le x$. This bounds $H_1$ in the absolute estimate with
+a possibly changed exponential constant, using the same row and
+column estimates as above.
+
+For the reciprocal determinant at $(z_*,0)$, $G^{-1}-I$ is the
+low compression of
+\[
+ D^{-1}-I=\big[2 z_* \alpha^\sharp\cdot\nabla-Q q\big]\,
+     R_{z_*}(I+Q q R_{z_*})^{-1}.
+\]
+Here $Q q$ means projection after multiplication. Crucially,
+$\nabla R_{z_*}$ and $R_{z_*}$ are each sums of a rank at most $g-1$
+map and an operator with singular values bounded by $C/\sqrt j$.
+Indeed in Section~\ref{large}, before the correction, $h$ depends
+boundedly on $f$ into $H^1$ uniformly on the chosen frame patches.
+The embedding into $L^2$ has singular values $O(j^{-1/2})$ by Weyl's
+law for the form Laplacian. Multiplication on either side by $E^{\pm n}$
+is unitary in $L^2$. The inverse of $\pb$ on its range, extended by
+projection, is bounded $L^2\to H^1$ and the remaining correction
+has range dimension at most $g-1$. Hence after the first $g-1$ values
+the singular values of $G^{-1}-I$ are bounded by
+$C(1+Z)/\sqrt{j-g+1}$ for $j\ge g$. For the first $g-1$ use
+$\norm{\nabla R_{z_*}}\le C(1+\sqrt{\log(2+Z)})$ from the corrected
+$v$ in $L^2$ and the elliptic estimate. This yields
+$|\det G|^{-1}\le\exp(C(1+Z)^2)$ by the same product bound.
+
+Thus the factor $L H_1$ in the absolute estimate can be replaced by
+$\exp(C(1+Z)^2)$ with a fixed constant. For large $N$, choose
+$Z=c\sqrt N$ with $c>0$ sufficiently small, and take $|z_*|=Z/2$
+on the continuous path. Then $rK\le1/4$, the Taylor remainder including
+this factor decays exponentially in $N$, and the refined inverse estimate
+gives the stated rate. Bounded $N$ are absorbed since $E\le4K$.
+\end{proof}
+
 \section{A genus-two check}\label{example}
 
 Let $z=x+\ii y$ on the square torus, $a=1/4$, and
@@ -738,20 +945,15 @@ with 512 periodic nodes agrees with the variance ratio in 51 cases
 to $3.6\times10^{-15}$. These are numerical comparisons of prescribed
 formulas. They do not certify continuation from noisy data.
 
-\section{What remains open}
-
-An exact analytic germ carries infinitely many cumulants. An inverse
-bound on a complex path does not bound the error of continuing a
-noisy real germ. Inequality~\eqref{support} controls the potential
-once energy and variance are known, and makes no such continuation
-claim. We have not classified the full first-order null space on
-asymmetric surfaces or produced an inequivalent equal-rate pair.
-The path yields one scalar limit. To separate arbitrary nonconstant
-potentials of equal energy one would need more information. In
-particular equality of ordinary winding variances alone cannot justify
-equating the two real analytic germs in Theorem~\ref{energy}.
+\paragraph{Open questions.}
+The finite-order test assumes explicit priors. Inequality~\eqref{support}
+needs the energy and variance. Neither gives stable continuation of
+noisy data. We have not classified the first-order null space on
+asymmetric surfaces, separated arbitrary small potentials of equal
+energy or produced an inequivalent equal-rate pair.
 
 \begin{thebibliography}{9}\small
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
 \bibitem{gm} A. Galkin and M. Mariani, Asymptotic properties of random
 homology induced by diffusion processes, \arxiv{2406.17683}.
 \bibitem{taim} I. A. Taimanov, Floquet--Bloch functions on non-simply
@@ -763,7 +965,7 @@ the Schr\"odinger operator on Riemann surfaces, \arxiv{0904.3804}.
 \arxiv{1805.06405}.
 \bibitem{zworski} M. Zworski,
 \href{https://math.jhu.edu/~lindblad/633/Zworski_final.pdf}{Semiclassical
-Analysis}, Ch.~3, stationary phase.
+Analysis}, Chs.~3 and 14, stationary phase and Weyl's law.
 \bibitem{analytic} E. Y. Jaffe,
 \href{https://r-grande.github.io/Expository/Analytic\%20Fredholm\%20Theory.pdf}{Analytic Fredholm Theory}, Theorem~1.1.
 \bibitem{moser} S. Bronstein, On the Moser--Trudinger inequality for
