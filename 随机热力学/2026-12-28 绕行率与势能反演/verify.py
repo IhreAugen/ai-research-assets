@@ -1,0 +1,172 @@
+"""Genus two checks. No simulated paths, fitting, or random inputs.
+
+Use the normalization of the double cover y^2=F(z) of the square torus,
+F(z)=theta(z-a) theta(z+a) / theta(z)^2, a=1/4. See the paper for
+the projection matrix and the distinction between a limiting frame at
+integer s and the actual kernel there.
+"""
+import csv
+import json
+from pathlib import Path
+import numpy as np
+from scipy.special import roots_legendre, i0
+
+BASE = Path(__file__).resolve().parent
+A = .25
+M = 7
+FREQ = np.array([1,2,3,4,5,8,9,12,15,16,21,24,31,32,41,48,55,64,79,80,95,96,127,128])
+SHIFTS = [0., .23, .5j]
+PI = np.pi
+
+
+def table(name, rows):
+    with (BASE/name).open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def th(z, der=0, M=M):
+    # theta_1(pi z | i), derivatives with respect to z
+    result = 0.
+    for i in range(M):
+        a = (2*i+1)*PI
+        result += 2*(-1)**i*np.exp(-PI*(i+.5)**2)*a**der*np.sin(a*z+der*PI/2)
+    return result
+
+
+def F(z):
+    return th(z-A)*th(z+A)/th(z)**2
+
+
+def b(z,s):
+    # w=bar(z) -> w-i contributes exp(-2*pi*s) from the theta ratio.
+    return np.exp(2*PI*s*z.imag)*th(z.conjugate()+1j*s)/th(z.conjugate())
+
+
+def check_form():
+    worst = 0.
+    for z in [.137+.071j, .38-.11j, -.217+.13j, -.29-.24j]:
+        for s in SHIFTS:
+            for shift in [1,1j]:
+                worst = max(worst,abs(b(z+shift,s)-b(z,s)),abs(F(z+shift)-F(z)))
+            # Fourth order finite difference in the interior, independent of the multiplier check.
+            h = .00004
+            def derivative(k):
+                return sum(c*b(z+d*h*k,s) for d,c in [(-2,1),(-1,-8),(1,8),(2,-1)])/(12*h)
+            res = (derivative(1)-1j*derivative(1j))/2 + 1j*PI*s*b(z,s)
+            worst = max(worst,abs(res))
+    assert worst<8e-9
+    return worst
+
+
+def limit(n,s):
+    # Integral over one base torus. The cover multiplies this and its limit by two.
+    slope = abs(th(0.,1)*th(2*A)/th(A)**2)
+    return sum(b(x+0j,s)*np.exp(-2j*PI*n*x) for x in [A,-A])/slope
+
+
+def sector_nodes(angular, panels, radial=12):
+    """Eight Duffy triangles per rectangle. Split radial variable into panels.
+
+    Center the two rectangles at the critical values +a,-a, with side lengths
+    1/2,1. Each corner is opposite the center of one pair of triangles.
+    The singularity of |F|^{-1} at the center cancels the Jacobian.
+    """
+    x,w=roots_legendre(radial)
+    r=(((x+1)/2)[None,:]+np.arange(panels)[:,None]).ravel()/panels
+    wr=np.tile(w/(2*panels),panels)
+    x,w=roots_legendre(angular)
+    u=(x+1)/2
+    wu=w/2
+    for center in [A,-A]:
+        for sx in [-1,1]:
+            for sy in [-1,1]:
+                for tri in [0,1]:
+                    if tri==0:
+                        z=center+r[:,None]*(sx*.25+1j*sy*.5*u[None,:])
+                    else:
+                        z=center+r[:,None]*(sx*.25*u[None,:]+1j*sy*.5)
+                    weight=(wr*r*.125)[:,None]*wu[None,:]
+                    yield tri,z,weight
+
+
+def coefficients(angular,panels,radial):
+    total = np.zeros((len(FREQ),len(SHIFTS)),complex)
+    area = 0.
+    for tri,z,weight in sector_nodes(angular,panels,radial):
+        freq=FREQ[:,None]
+        w = weight/np.abs(F(z))
+        area += weight.sum()
+        vals=np.stack([b(z,s)*w for s in SHIFTS],axis=-1)
+        if tri==0:
+            total += np.exp(-2j*PI*freq*z[:,0].real) @ vals.sum(axis=1)
+        else:
+            total += np.exp(-2j*PI*freq*z.real.ravel()[None,:]) @ vals.reshape(-1,len(SHIFTS))
+    assert abs(area-1)<5e-13
+    return total*FREQ[:,None]
+
+
+def variance():
+    rows = []
+    # Independent minimization on the one-dimensional Fourier subspace.
+    # The exact weighted harmonic representative lies in its closure.
+    for t in np.r_[0,2.**(-np.arange(10,0,-1,dtype=float)),np.linspace(.55,2.5,40)]:
+        x=np.arange(512)/512
+        h=np.sin(2*PI*x)
+        z=np.exp(-t*h)
+        freq = 2*PI*x[:,None]*np.arange(1,21)[None,:]
+        D=np.column_stack([np.cos(freq),np.sin(freq)])
+        mat=D.T@(D*z[:,None])/len(x)
+        rhs=-D.T@z/len(x)
+        c=np.linalg.solve(mat,rhs)
+        Bx=np.mean(z*(1+D@c)**2)
+        By=z.mean()
+        R=By/Bx
+        assert abs(R-i0(t)**2)<2e-12
+        e=2*np.mean((t*2*PI*np.cos(2*PI*x))**2)
+        assert abs(e-4*PI**2*t*t)<5e-12
+        rows.append(dict(t=t,ratio=R,exact=i0(t)**2,energy_integral=e,
+                         ratio_second_coefficient=(R-1)/t**2 if t else .5,
+                         ratio_error=abs(R-i0(t)**2)))
+    return rows
+
+
+def main():
+    error = check_form()
+    reference = coefficients(160,16,14)
+    repeat = coefficients(144,14,12)
+    rows=[]
+    for k,n in enumerate(FREQ):
+        for j,s in enumerate(SHIFTS):
+            v=reference[k,j]
+            pred=limit(int(n),s)
+            rows.append(dict(n=n,s=s,real=v.real,imag=v.imag,modulus=abs(v),
+                             limit_real=pred.real,limit_imag=pred.imag,limit_modulus=abs(pred),
+                             asymptotic_error=abs(v-pred),refinement_gap=abs(v-repeat[k,j])))
+    var=variance()
+    gap = max(row["refinement_gap"] for row in rows)
+    last = max(row["asymptotic_error"] for row in rows if row["n"]>=95)
+    assert gap<2e-7, gap
+    assert last<.01, last
+    assert all(abs(limit(n,0))<1e-12 for n in FREQ if n%2==1)
+    assert all(abs(limit(n,.23))>.01 for n in FREQ)
+    assert all(abs(limit(n,.5j))<1e-12 for n in FREQ if n%2==0)
+    table("projection.csv",rows)
+    table("variance.csv",var)
+    info = dict(phase="theta=2 pi Re(z)",critical_values=[-.25,.25],
+                theta_terms=M,frequencies=FREQ.tolist(),offsets=[str(s) for s in SHIFTS],
+                tests=len(rows),genus=2,form_residual=float(error),
+                quadrature="Duffy, (angular, radial panels, order) = (160,16,14) vs (144,14,12)",
+                max_refinement_gap=float(gap),max_asymptotic_error_n_ge_95=float(last),
+                variance_checks=len(var),max_variance_ratio_error=float(max(x["ratio_error"] for x in var)),
+                expected_limit={"s=0, n odd":0,"s=0.5j, n even":0},
+                note="Numerical comparisons only. The analytic theorem does not use quadrature.")
+    (BASE/"checks.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf8",newline="\n")
+    print(gap,last,error,info["max_variance_ratio_error"])
+    for row in rows[-6:]:
+        print(row)
+
+
+if __name__=="__main__":
+    main()
