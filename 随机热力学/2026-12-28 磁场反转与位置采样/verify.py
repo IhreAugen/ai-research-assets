@@ -206,6 +206,571 @@ def radial_checks():
     return dict(k=k, alpha=alpha, b0=b0, b2=b2, omega=omega, m=m, temp=T, checks=result)
 
 
+PULSE_CENTRE = ("0.182996442731276136807913686582",
+                "5.275655666906996666842042945244",
+                "0.372042723235951428430714638705")
+PULSE_INV = (("-0.00087814451517","-0.00975432553931","-0.15161889109422"),
+             ("0.01210681687703","-0.00702293112633","-0.01210681687703"),
+             ("-0.00156665741119","-0.00851294712303","-0.30846894528544"))
+
+
+RECT_CENTRE = ("1.750736703180406688163288516920",
+               "5.018964499966855011916137599155")
+RECT_INV = (("3.37042748848914","4.85081963081222"),
+            ("0.19740681977625","0.98230864986195"))
+
+
+def pulse_certificate(*, rectangular=False):
+    """Rational interval contraction check. No floating point or numerical root finder.
+
+    Interval endpoints are Fractions. Every elementary arithmetic result is
+    rounded outward to a fixed decimal grid. Complex boxes are (real,imag).
+    Exponentials are bounded by an absolutely convergent Taylor series.
+    """
+    from fractions import Fraction as Fr
+    scale=10**48
+
+    class Ball:
+        def __init__(self,x,y=None):
+            if isinstance(x,Ball):
+                self.l,self.h=x.l,x.h
+                return
+            u,v=Fr(x),Fr(y if y is not None else x)
+            assert u<=v
+            self.l=Fr((u*scale)//1,scale)
+            self.h=Fr(-((-v*scale)//1),scale)
+
+        def __add__(self,b):
+            b=Ball(b)
+            return Ball(self.l+b.l,self.h+b.h)
+
+        __radd__=__add__
+
+        def __neg__(self):
+            return Ball(-self.h,-self.l)
+
+        def __sub__(self,y):
+            return self+(-Ball(y))
+
+        def __rsub__(self,y):
+            return Ball(y)+(-self)
+
+        def __mul__(self,b):
+            b=Ball(b)
+            a=[i*j for i in (self.l,self.h) for j in (b.l,b.h)]
+            return Ball(min(a),max(a))
+
+        __rmul__=__mul__
+
+        def bound(self):
+            return max(abs(self.l),abs(self.h))
+
+        def reciprocal(self):
+            assert self.l>0
+            return Ball(1/self.h,1/self.l)
+
+    def add(z,w):
+        return z[0]+w[0],z[1]+w[1]
+
+    def mul(z,w):
+        return z[0]*w[0]-z[1]*w[1],z[0]*w[1]+z[1]*w[0]
+
+    def times(z,t):
+        return z[0]*t,z[1]*t
+
+    one=Ball(1),Ball(0)
+    deg=144
+    # |z|<=12. For k>=145 the ratio is below 1/10.
+    tail=Fr(12**(deg+1)*10,math.factorial(deg+1)*9)
+    assert tail < Fr(1,10**80)
+
+    def ebox(z):
+        assert sum(x.bound()**2 for x in z)<=144
+        # Center the argument first to avoid interval cancellations.
+        mid=tuple(Ball((x.h+x.l)/2) for x in z)
+        for x in mid:
+            assert x.h==x.l
+        delta=sum(max(abs(x.l-y.l),abs(x.h-y.l)) for x,y in zip(z,mid))
+        assert delta<Fr(1,10**8)
+        t=one
+        for i in range(deg,0,-1):
+            t=add(one,times(mul(mid,t),Fr(1,i)))
+        # |exp(z)-exp(mid)| <= exp(12)*delta, and e < 3.
+        error=tail+3**12*delta
+        return tuple(x+Ball(-error,error) for x in t)
+
+    def pieces(b,x,s):
+        g=Ball(1),Ball(-b)
+        H=Ball((1-b*b)/(1+b*b)),Ball(2*b/(1+b*b))
+        pos,neg=ebox(times(g,x)),ebox(times(g,-x))
+        co=times(add(pos,neg),Fr(1,2))
+        si=times(add(pos,times(neg,-1)),Fr(1,2))
+        As=mul(H,add(co,times(one,-1)))
+        Ax=times(mul(H,mul(g,si)),s)
+        Bs=x+mul(H,add(neg,times(one,-1)))[0]
+        Bx=s*(1-mul(H,mul(g,neg))[0])
+        return add(H,times(As,s)),H[0]+s*Bs,As,Ax,Bs,Bx
+
+    def eqs(U):
+        s,y,t=U
+        a,d,ds,_,hs,_=pieces(Fr(1,2),Ball(6),s)
+        b,e,dt,dy,ht,hy=pieces(Fr(2),y,t)
+        return [a[0]-b[0],a[1]-b[1],d-e],[
+            [ds[0],-dy[0],-dt[0]],[ds[1],-dy[1],-dt[1]],[hs,-hy,-ht]]
+
+    def rect(b,x):
+        g=Ball(1),Ball(-b)
+        H=Ball((1-b*b)/(1+b*b)),Ball(2*b/(1+b*b))
+        z=times(g,x)
+        pos,neg=ebox(z),ebox(times(g,-x))
+        co=times(add(pos,neg),Fr(1,2))
+        si=times(add(pos,times(neg,-1)),Fr(1,2))
+        # 2 H / (g x)^2 = 2 H^2 / [(1+b^2)x^2]
+        d=times(mul(H,H),2/(1+b*b)*(x*x).reciprocal())
+        A=mul(d,add(co,times(one,-1)))
+        diff=add(mul(d,mul(g,si)),times(A,-2*x.reciprocal()))
+        B=x*Fr(1,3)+mul(d,add(add(neg,times(one,-1)),z))[0]
+        return A,diff,B
+
+    def rect_eqs(U):
+        A,dx,_=rect(Fr(1,2),U[0])
+        D,dy,_=rect(Fr(2),U[1])
+        return [A[0]-D[0],A[1]-D[1]],[[dx[0],-dy[0]],[dx[1],-dy[1]]]
+
+    mid,inv,equations=(RECT_CENTRE,RECT_INV,rect_eqs) if rectangular else (
+                        PULSE_CENTRE,PULSE_INV,eqs)
+    radius=Fr(1,10**16)
+    center=[Ball(x) for x in mid]
+    box=[v+Ball(-radius,radius) for v in center]
+    base,_=equations(center)
+    _,deriv=equations(box)
+    B=[[Ball(x) for x in row] for row in inv]
+    err=max(sum(b*f for b,f in zip(row,base)).bound() for row in B)
+    lips=max(sum((int(i==j)-sum(b*f for b,f in zip(row,col))).bound()
+                 for j,col in enumerate(zip(*deriv))) for i,row in enumerate(B))
+    assert err<radius/10 and lips<Fr(1,10)
+    result=dict(radius=str(radius),center=mid,inverse=inv,
+                precision_grid=str(scale),taylor_degree=deg,tail_bound=str(tail),
+                center_residual_norm_upper=str(err),derivative_norm_upper=str(lips),
+                passed=True)
+    if rectangular:
+        gap=rect(Fr(2),box[1])[2]-rect(Fr(1,2),box[0])[2]
+        assert Fr(6726,10000)<gap.l<=gap.h<Fr(6727,10000)
+        result['variance_shift_interval']=[str(gap.l),str(gap.h)]
+    return result
+
+
+def shutter_tests():
+    """Prony inversion, independent real quadrature, and the matched-pulse pair."""
+    import mpmath as mp
+    from fractions import Fraction as Fr
+    certificate=pulse_certificate()
+    a,b=map(Fr,[certificate['center_residual_norm_upper'],certificate['derivative_norm_upper']])
+    assert a<Fr(1,10**17) and b<Fr(1,10)
+    mp.mp.dps=70
+    Ij=mp.j
+
+    def model(m,lam,k,b,w,T,x,s=None):
+        g=1-Ij*b
+        K=k-Ij*w
+        p=-2*K/(g+mp.sqrt(g*g-4*m*K))
+        q=-g/m-p
+        var=T/(k+b*w-m*w*w)
+        a=(Ij*w-q)/(p-q)
+        def avg(v,j):
+            z=m*x*v
+            if not x:
+                f=1
+            elif s is None:
+                f=(mp.sinh(z/2)/(z/2))**2 if j else 2*(mp.expm1(z)-z)/z**2
+            else:
+                f=1+s*((mp.cosh(z) if j else mp.exp(z))-1)
+            return f*mp.exp(j*m*lam*v)
+        result=[var*(a*avg(p,j)+(1-a)*avg(q,j)) for j in range(5)]
+        result[0]=result[0].real
+        return result
+
+    def quadrature(m,lam,k,b,w,T,x,s=None):
+        # Real state-space propagator averaged over the lag distribution,
+        # with no use of scalar roots or the complex shutter multipliers.
+        m,lam,k,b,w,T,x=map(float,(m,lam,k,b,w,T,x))
+        A=np.block([[O,m*I],[-k*I+w*J,-I+b*J]])
+        S=stationary(m,k,b,w,T)
+        if s is None:
+            nodes,weights=np.polynomial.legendre.leggauss(28)
+            nodes=(nodes+1)/2
+            weights=weights*(1-nodes)
+        else:
+            nodes,weights=[0,1],[1-float(s),float(s)]
+        # Positive lags use the mean of both offsets. At lag zero,
+        # negative lags require the transpose, hence the real projection.
+        E,F=expm(lam*A),np.zeros_like(A)
+        C0=0.
+        for t,ww in zip(nodes,weights):
+            plus=expm(t*x*A)
+            F+=ww*(plus+expm(-t*x*A))/2
+            C0+=ww*complexpart((plus@S)[:2,:2]).real
+        return [C0]+[complexpart((np.linalg.matrix_power(E,j)@F@S)[:2,:2])
+                      for j in range(1,5)]
+
+    def poles(C,h):
+        _,a,b,c,d=C
+        tr,dete=mp.lu_solve(mp.matrix([[b,-a],[c,-b]]),mp.matrix([c,d]))
+        diff=mp.sqrt(tr**2-4*dete)
+        r,t=sorted([(tr+diff)/2,(tr-diff)/2],key=abs,reverse=True)
+        assert abs(r)>abs(t)
+        return (mp.log(r)/h,-mp.log(abs(dete)),(b-t*a)/(r*(r-t)),(b-r*a)/(t*(t-r)))
+
+    def recover(C,C2,h):
+        pp,lam,slow,fast=poles(C,h)
+        pm,_,slow2,fast2=poles(C2,h)
+        m=h/lam
+        b=(-Ij*(pp-pm)*(1+m*(pp+pm))/(pp+pm)).real
+        K=-m*pp**2-(1-Ij*b)*pp
+        k,w=K.real,-K.imag
+        if abs(mp.im(pp**2))<abs(mp.im(pm**2)):
+            pp,slow,fast,b0=pm,slow2,fast2,-b
+        else:
+            b0=b
+        qq=-(1-Ij*b0)/m-pp
+        a=(Ij*w-qq)/(pp-qq)
+        normalized=slow/a
+        def U(p,t):
+            z=m*p*t/2
+            return (mp.sinh(z)/z)**2 if t else 1
+        if abs(pp.imag)>mp.mpf('1e-27'):
+            def test(t):
+                return mp.sign((pp**2).imag)*(mp.arg(U(pp,t))-mp.arg(normalized))
+        else:
+            ratio=(fast/(1-a))/normalized
+            def test(t):
+                return (U(qq,t)/U(pp,t)-ratio).real
+        if abs(test(0))<mp.mpf('1e-40'):
+            x=mp.mpf(0)
+        elif abs(test(lam))<mp.mpf('1e-40'):
+            x=lam
+        else:
+            l,r=mp.mpf(0),lam
+            assert test(l)<0<test(r)
+            for _ in range(138):
+                x=(l+r)/2
+                if test(x)<0:
+                    l=x
+                else:
+                    r=x
+        temp=(normalized/U(pp,x)).real*(k+b0*w-m*w*w)
+        return [m,b,k,w,temp,x,lam]
+
+    def displacement(C,lam,m,b,x,s=None):
+        g=1-Ij*b
+        H=mp.conj(g)/g
+        if s is None:
+            A=H*(mp.sinh(g*x/2)/(g*x/2))**2 if x else H
+        else:
+            A=H*(1+s*(mp.cosh(g*x)-1))
+        h=lam*m
+        # Add a shared-frame variance intentionally. At lag one it is subtracted.
+        noise=mp.mpf('.01')
+        z0=2*(C[0]-C[1].real+noise)/h
+        z1=(2*C[1]-C[2]-C[0]-noise)/h
+        z2,z3=[(2*C[j]-C[j+1]-C[j-1])/h for j in (2,3)]
+        R=z3/z2
+        F=z2/(R*(1-R)**2)
+        G=z1+(2-R)*z2/(1-R)**2
+        P=z0/2+(G-R*F).real
+        return P,lam*F/P,lam*G.imag/P,abs(R-mp.exp(-g*lam)),A,H.imag
+
+    results=[]
+    lam=mp.mpf(1)
+    for b,w in [(mp.mpf(0),mp.mpf(0)),(mp.mpf(0),mp.mpf('.5')),
+                (mp.mpf(1),mp.mpf('.8')),(1+2*mp.pi,mp.mpf('.1')),
+                (-1-2*mp.pi,mp.mpf('-.1'))]:
+        for m in map(mp.mpf,('1e-3','1e-5','1e-8')):
+            for eta in ['0','.25','.7','1']:
+                x=lam*mp.mpf(eta)
+                temp,k=mp.mpf('1.3'),mp.mpf(3)
+                C=model(m,lam,k,b,w,temp,x)
+                D=model(m,lam,k,-b,w,temp,x)
+                ref=quadrature(m,lam,k,b,w,temp,x)
+                gap=max(abs(complex(cc)-q) for cc,q in zip(C,ref))
+                fitted=recover(C,D,m*lam)
+                err=max(abs(u-v) for u,v in zip(fitted,[m,b,k,w,temp,x,lam]))
+                P,F,G,e,A,H=displacement(C,lam,m,b,x)
+                assert gap < 2e-10 and err<mp.mpf('1e-26'),(gap,err)
+                results.append(dict(m=float(m),b=float(b),omega=float(w),k=float(k),temp=float(temp),
+                                    lam=float(lam),fraction=float(eta),quadrature_gap=gap,
+                                    recovered_b=float(fitted[1]),recovered_temp=float(fitted[4]),
+                                    recovered_width=float(fitted[5]),prony_gap=float(err),
+                                    P_error=float(abs(P-temp/(1+b*b))),A_error=float(abs(A-F)),
+                                    imag_H_error=float(abs(H-G)),R_error=float(e)))
+    write_csv('shutters.csv',results)
+
+    # Diagnostic with the rational box centre at 70 decimal digits.
+    # Covariance subtractions are made before conversion to binary64.
+    def blocks(C):
+        def entry(a,b):
+            i,j=a//2,b//2
+            v=C[abs(i-j)]
+            if i<j:
+                v=mp.conj(v)
+            return v.real if a%2==b%2 else (v.imag if a%2 else -v.imag)
+        M=mp.matrix(10)
+        for i in range(10):
+            for j in range(10):
+                M[i,j]=entry(i,j)
+        return M
+
+    def transform(M,m,ell):
+        D=mp.eye(10)
+        for i in range(2,10):
+            D[i,i-2]=-1
+        diag=mp.diag([1/mp.sqrt(1+ell**2)]*2+[1/mp.sqrt(m+ell**2)]*8)
+        return diag*D*(M+ell**2*mp.eye(10))*D.T*diag
+
+    s,y,t=map(mp.mpf,PULSE_CENTRE)
+    lam=8*mp.pi/3
+    pairs=[]
+    for xi in [mp.mpf(1),mp.sqrt(2)]:
+        for power in range(2,18):
+            m=mp.mpf(10)**(-power)
+            worlds=[]
+            maxgap=0.
+            for b,x,a in [(mp.mpf('.5'),mp.mpf(6),s),(mp.mpf(2),y,t)]:
+                temp=1+b*b
+                w=temp/(4*b)
+                k=temp+m*w*w
+                cov=[]
+                for sign in (1,-1):
+                    C=model(m,lam*xi,k,sign*b,w,temp,x,a)
+                    if power in (2,5,8):
+                        Q=quadrature(m,lam*xi,k,sign*b,w,temp,x,a)
+                        maxgap=max(maxgap,max(abs(complex(u)-v) for u,v in zip(C,Q)))
+                    cov.append(blocks(C))
+                worlds.append(cov)
+            assert maxgap<1e-9
+            for ell in [mp.mpf('0'),mp.mpf('.1')]:
+                kl=mp.mpf(0)
+                gapblocks=np.zeros(3)
+                for P,Q in zip(*worlds):
+                    X=transform(P,m,ell)
+                    Y=transform(Q,m,ell)
+                    diff=X-Y
+                    gapblocks=np.maximum(gapblocks,[float(mp.norm(A)) for A in
+                                          (diff[:2,:2],diff[:2,2:],diff[2:,2:])])
+                    C0=mp.inverse(Y)*X
+                    kl+=(sum(C0[j,j]-1 for j in range(10))-mp.log(mp.det(C0)))/2
+                S,V=1+ell**2,m+ell**2
+                assert kl>0
+                pairs.append(dict(rate_factor=float(xi),m=float(m),ell=float(ell),
+                                  pos=gapblocks[0],cross=gapblocks[1],incr=gapblocks[2],
+                                  kl=float(kl),kl_scaled_unknown=float(kl*S*V/m**2),
+                                  kl_scaled_two_rate=float(kl*V**2/m**2),
+                                  quadrature_gap=maxgap if power in (2,5,8) else ''))
+    write_csv('pulses.csv',pairs)
+    assert max(x['A_error'] for x in results if x['m']==1e-8)<1e-3
+    for xi in [1.,float(mp.sqrt(2))]:
+        grid=[q for q in pairs if q['rate_factor']==xi and not q['ell']]
+        name='kl_scaled_unknown' if xi==1. else 'kl_scaled_two_rate'
+        assert abs(grid[-1][name]/grid[-2][name]-1)<.001,grid[-2:]
+    # Unknown width and unknown localization variance can trade against
+    # one another. Compare keeping the variance versus applying the shift.
+    rect_cert=pulse_certificate(rectangular=True)
+    def rect_B(b,x):
+        g=1-Ij*b
+        z=g*x
+        return x/3+(2*mp.conj(g)/g*(mp.expm1(-z)+z)/z**2).real
+
+    x1,x2=map(mp.mpf,RECT_CENTRE)
+    shift=rect_B(mp.mpf(2),x2)-rect_B(mp.mpf('.5'),x1)
+    rc=[]
+    for power in (2,4,6,8,10,12,14,16,17):
+        m=mp.mpf(10)**(-power)
+        worlds=[]
+        for b,x in [(mp.mpf('.5'),x1),(mp.mpf(2),x2)]:
+            temp=1+b*b
+            w=temp/(4*b)
+            k=temp+m*w*w
+            worlds.append([blocks(model(m,lam,k,sign*b,w,temp,x)) for sign in (1,-1)])
+        for compensated in (False,True):
+            v1=m
+            v2=m*(1+shift*compensated)
+            # Use the same invertible coordinates for both models.
+            kl=mp.mpf(0)
+            for P,Q in zip(*worlds):
+                X=transform(P,m,mp.sqrt(v1))
+                Y=transform(Q+(v2-v1)*mp.eye(10),m,mp.sqrt(v1))
+                M=mp.inverse(Y)*X
+                kl+=(sum(M[j,j]-1 for j in range(10))-mp.log(mp.det(M)))/2
+            assert kl>0
+            rc.append(dict(m=float(m),lam=float(lam),x1=float(x1),x2=float(x2),
+                           compensated=int(compensated),var1=float(v1),var2=float(v2),
+                           shift=float(shift),kl=float(kl),kl_over_m=float(kl/m)))
+    write_csv('rectangle_noise.csv',rc)
+    for compensated in (False,True):
+        vv=[r['kl_over_m' if compensated else 'kl'] for r in rc if r['compensated']==compensated]
+        assert abs(vv[-1]/vv[-2]-1)<.001
+
+    # Exact missing modes. At equilibrium p=-1-i, q=-(1-i)/u.
+    # All pulse times in these examples are in units of pi*u.
+    # Convolve a two-point killing law with masses on 0,2,4.
+    def killer(t):
+        return mp.exp(-t)/(1+mp.exp(-t))
+
+    def convolve(A,B):
+        return [(x+y,p*q) for x,p in A for y,q in B]
+
+    def eq_moments(u,r,t):
+        a=1/(1-Ij*u)
+        z=killer(mp.pi)
+        pulses=convolve([(0,1-z),(1,z)],[(0,1-r-t),(2,r),(4,t)])
+        def avg(f):
+            return sum(w*v*f((j-k)*mp.pi) for j,w in pulses for k,v in pulses)
+        slow=a*avg(lambda d:mp.exp(-u*(1+Ij)*d))
+        var0=avg(lambda d:(a*mp.exp(-u*(1+Ij)*abs(d))+
+                           (1-a)*mp.exp(-(1-Ij)*abs(d))).real)
+        fast=avg(lambda d:mp.exp(-(1-Ij)*d))
+        return slow, var0, abs(fast)
+
+    aliases=[]
+    r0,t0,offset=map(mp.mpf,('.05','.04','.2'))
+    for u in map(mp.mpf,('.01','.001','1e-5','1e-8')):
+        u2=u+u*u*offset
+        h=6*mp.pi*u
+        assert 5*mp.pi*u2<h
+        A,M,f0=eq_moments(u,r0,t0)
+        def eqs(r,t):
+            B,N,_=eq_moments(u2,r,t)
+            return (mp.arg(B/A)/u**2,(N/abs(B)-M/abs(A))/u)
+        r,t=mp.findroot(eqs,(r0,t0),tol=mp.mpf('1e-46'))
+        B,N,f1=eq_moments(u2,r,t)
+        V2=abs(A/B)
+        gap=max(abs(A-B*V2),abs(M-N*V2))
+        assert 0<r and 0<t and r+t<1 and gap<mp.mpf('1e-44')
+        assert max(f0,f1)<mp.mpf('1e-55')
+        m,m2=u/(1+u),u2/(1+u2)
+        aliases.append(dict(u=float(u),h=float(h),offset=float(offset),r1=float(r0),t1=float(t0),
+                            r2=mp.nstr(r,62),t2=mp.nstr(t,62),V2=mp.nstr(V2,62),
+                            m1=float(m),m2=float(m2),V2_shift=mp.nstr(V2-1,26),
+                            scaled_dm=float((m2-m)/u**2),zero_slow_gap=float(gap),
+                            fast_multiplier_max=float(max(f0,f1))))
+    write_csv('invisible.csv',aliases)
+
+    # A nonequilibrium exposure can annihilate both fast poles, too.
+    # The calibration uses the slow poles from positive lags only.
+    driven=[]
+    for m in map(mp.mpf,('.001','1e-5','1e-8')):
+        h=m*9
+        k,w,b,temp=map(mp.mpf,('3','.8','1','1.3'))
+        modes=[]
+        pulses=[(0,1)]
+        for sign in (1,-1):
+            g=1-Ij*sign*b
+            K=k-Ij*w
+            p=-2*K/(g+mp.sqrt(g*g-4*m*K))
+            q=-g/m-p
+            modes.append((p,q))
+            d=mp.pi/abs(q.imag)
+            z=killer(-d*q.real)
+            pulses=convolve(pulses,[(0,1-z),(d,z)])
+        assert max(t for t,v in pulses)<h
+        def transfer(q):
+            return sum(s*t*mp.exp(q*(x-y)) for x,s in pulses for y,t in pulses)
+        ps=[]
+        for p,q in modes:
+            assert abs(transfer(q))<mp.mpf('1e-55')
+            a=(Ij*w-q)/(p-q)
+            def amp(j):
+                return a*transfer(p)*mp.exp(h*j*p)+(1-a)*transfer(q)*mp.exp(h*j*q)
+            ps.append(mp.log(amp(2)/amp(1))/h)
+        pp,pm=ps
+        D=pp-pm
+        B0=-Ij*D/(pp+pm)
+        mh=B0.imag/D.real
+        bh=(B0-Ij*mh*D).real
+        Kh=-mh*pp**2-(1-Ij*bh)*pp
+        err=max(abs(mh-m),abs(bh-b),abs(Kh-K))
+        assert err<mp.mpf('1e-54')
+        driven.append(dict(m=float(m),k=3,b=1,omega=.8,temp=1.3,lam=9,
+                           shutter=[(float(x/m),float(s)) for x,s in pulses],
+                           difference_real=float(D.real),max_error=float(err)))
+
+    # A pulse pattern which suppresses the fast pole at leading order.
+    # Keep the slow cross-moment and the adjacent displacement term.
+    # On this submodel the omitted correction is of order m.
+    nulls=[]
+    lam=mp.mpf(4)
+    x=mp.pi
+    s=1/(1+mp.cosh(x))
+    k,w,temp=map(mp.mpf,('3','.8','1.3'))
+    assert abs(1+s*(mp.cosh((1-Ij)*x)-1))<mp.mpf('1e-65')
+    for m in map(mp.mpf,('1e-3','1e-5','1e-8')):
+        h=m*lam
+        C,D=[model(m,lam,k,sign,w,temp,x,s) for sign in (1,-1)]
+        pp,pm=[(Q[2]-Q[1])/(h*Q[1].real) for Q in (C,D)]
+        bh=(-Ij*(pp-pm)/(pp+pm)).real
+        Kh=-(1-Ij*bh)*pp
+        Th=C[1].real*(Kh.real-bh*Kh.imag)
+        G=(2*C[1]-C[2]-C[0])/h
+        lh=Th/(1+bh**2)*(2*bh/(1+bh**2))/G.imag
+        z2=(2*C[2]-C[3]-C[1])/h
+        err=max(abs(bh-1),abs(Kh-(k-Ij*w)),abs(Th-temp),abs(lh-lam))
+        nulls.append(dict(m=float(m),lam=4,b=1,k=3,omega=.8,temp=1.3,x=float(x),s=float(s),
+                          z2_abs=float(abs(z2)),lambda_est=float(lh),field_est=float(bh),
+                          k_est=float(Kh.real),omega_est=float(-Kh.imag),temp_est=float(Th),
+                          max_error=float(err)))
+        assert err<100*m and abs(z2)<100*m
+    assert nulls[-1]['max_error']<1e-6
+
+    # Randomized probe under full rectangular exposure. Integrate the
+    # step response of the augmented real system independently of the
+    # two-pole expression for the averaged position covariance.
+    active=[]
+    nodes,weights=np.polynomial.legendre.leggauss(28)
+    nodes=(nodes+1)/2
+    weights=weights*(1-nodes)/2
+    for m0 in ('1e-3','1e-5','1e-8'):
+        m=mp.mpf(m0)
+        for b in (-1,1):
+            for w0 in ('0','.8'):
+                w=mp.mpf(w0)
+                rate=2*w*w/(k+b*w-m*w*w)
+                for x in (0,lam):
+                    C=model(m,lam,k,b,w,temp,x)
+                    response=0.
+                    for t,weight in zip(nodes,weights):
+                        for sign in (-1,1):
+                            r=float(lam)+sign*t*float(x)
+                            data=exact(float(m),r,float(k),b,float(w),float(temp))[1]
+                            response+=weight*r/float(lam)*data['response']
+                    raw=float(C[1].imag/(m*lam))
+                    area=raw+float(temp)*response
+                    d2=float((m*x)**2/12)
+                    M=2*float(C[0])
+                    coef=M+2*float(temp/m)*d2
+                    rhs=4*area**2/float(temp)
+                    bound=2*rhs/(coef+np.sqrt(coef**2+4*d2*float(temp)*rhs))
+                    assert 0<=bound<=float(rate)+1e-12
+                    if not w:
+                        assert abs(area)<5e-13
+                    elif m0=='1e-8':
+                        assert abs(bound-float(rate))<1e-7
+                    active.append(dict(m=float(m),lam=float(lam),b=b,k=3,omega=float(w),
+                                       temp=1.3,fraction=float(x/lam),ell=0.,M=M,d2=d2,raw=raw,
+                                       response=response,area=area,rate=float(rate),bound=bound))
+    write_csv('blurred_probe.csv',active)
+    equilibrium=max(abs(q['area']) for q in active if not q['omega'])
+    gap=max(abs(q['bound']-q['rate']) for q in active if q['m']==1e-8)
+    return dict(certificate=certificate,mpmath=mp.__version__,precision=mp.mp.dps,
+                rectangles=len(results),pulse_pairs=len(pairs),pulse_center=PULSE_CENTRE,
+                rect_certificate=rect_cert,rectangle_noise_cases=len(rc),
+                equilibrium_aliases=len(aliases),driven_invisible=driven,
+                missing_pole=nulls,active_cases=len(active),active_equilibrium_error=equilibrium,
+                active_final_abs_gap=gap,
+                rectangle_quadrature_error=max(x['quadrature_gap'] for x in results),
+                prony_max_error=max(x['prony_gap'] for x in results),
+                pulse_quadrature_error=max(x['quadrature_gap'] for x in pairs if x['quadrature_gap']!=''))
+
+
 def main():
     scan, aliases, info = [], [], []
     for b in (-1., 1.):
@@ -278,6 +843,7 @@ def main():
     equilibrium = max(abs(x['corrected']) for x in scan if x['omega']==0)
     assert equilibrium < 1e-8
     summary = dict(python=platform.python_version(), numpy=np.__version__, scipy=scipy.__version__,
+                   shutter_tests=shutter_tests(),
                    max_fitted_error=max(r['fitted_max_error'] for r in fits),
                    max_initializer_error=max(r['initial_max_error'] for r in fits),
                    max_forward_check=max(r['forward_check'] for r in fits),
@@ -290,7 +856,9 @@ def main():
                    max_field_error_fine=max(abs(x['field_est']-x['b']) for x in fine),
                    max_temp_error_fine=max(abs(x['temp_est']-x['temp']) for x in fine))
     Path("checks.json").write_text(json.dumps(summary, indent=2)+'\n', encoding="ascii", newline="\n")
-    print({k: v for k, v in summary.items() if k != "radial"})
+    print({k: v for k, v in summary.items() if k not in ("radial","shutter_tests")})
+    print({k: v for k, v in summary["shutter_tests"].items() if k not in
+           ("certificate","rect_certificate","pulse_center","missing_pole","driven_invisible")})
 
 
 if __name__ == "__main__":
