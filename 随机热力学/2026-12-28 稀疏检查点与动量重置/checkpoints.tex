@@ -41,15 +41,17 @@
 We classify when regular subsampling makes a stationary Gaussian
 heavy-ball iteration time reversible. The answer is a pairwise resonance
 test in the Hessian eigenbasis. Three checkpoint lags suffice in any
-dimension, and two can fail. On the same positive quadratic loss, two
-scalar learning rates with and without momentum can produce identical,
-irreversible checkpoint processes, even under batch changes held constant
-within each sampling block. A reset made exactly at the checkpoint can
-also fail. A paired replay of the last update identifies the momentum
-coefficient and separates the update noise from memory without Gaussianity.
-We give explicit models, exact arithmetic tests and a finite-sample
-simulation. Irreversibility here refers to the order of weights, with
-no heat-bath interpretation.
+dimension, and two can fail. On a common positive quadratic loss
+with different noise covariances, seven is the shortest stride at
+which scalar-step optimizers with and without momentum can have
+identical irreversible checkpoint laws. Two optimizers with the same
+positive momentum and different steps permit an example at six.
+We derive the sample cost near resonance. Two independent archives
+at coprime strides recover the update from four lags each, without
+Gaussianity or a known mode basis. Alternatively, varying the final
+batch or resetting the buffer just before saving can identify the
+parameters from endpoint marginals on a known loss. Irreversibility
+here refers to the order of weights, with no heat-bath interpretation.
 \end{abstract}
 
 \section{What could a stored sequence reveal?}
@@ -275,6 +277,385 @@ $0.035465$ nats per update. Their saved relative entropy rates are
 identical because their entire saved laws agree. Assigning heat to
 these numbers would require additional physics.
 
+\section{Recovering momentum from the saved process}\label{sec:trace}
+
+The same calculation gives an inverse test even when the Hessian is
+unknown. The rest of this section only uses second moments of the
+stationary model with white innovations. Let $F_i=C_{ik}$, $F_0=V$,
+and $\langle D,E\rangle_F=\operatorname{tr}(D^\tr E)$.
+
+\begin{theorem}[A scalar diagnostic without a mode basis]\label{th:trace}
+Define
+\[
+ d_0=\|F_1\|_F^2-\langle V,F_2\rangle_F,\qquad
+ d_1=\|F_2\|_F^2-\langle F_1,F_3\rangle_F .
+\]
+Then $d_0\ge0$ and $d_1=\beta^k d_0$. If $d_0>0$ the momentum
+is $(d_1/d_0)^{1/k}$. If $d_0=0$, either there is no momentum or
+$B_{k-1}(A)=0$ in \emph{all} modes. In the latter case
+$F_1 V^{-1}$ is symmetric with square $\beta^k I$, so there is
+at most one positive candidate. This is a finite ambiguity, even
+for a single stride.
+\end{theorem}
+\begin{proof}
+Put $T=T_k(A)$ with scalar polynomial $T_k(x)=\operatorname{tr}M_x^k$,
+and $d=\beta^k$. We have $F_{i+2}=T F_{i+1}-d F_i$ for $i\ge0$.
+Since $T$ is symmetric,
+\[
+ F_2^\tr F_2-F_1^\tr F_3
+ =d(F_1^\tr F_1-V F_2).
+\]
+Taking traces gives the identity. In the mode basis, the entrywise
+calculation \eqref{eq:disc} works for diagonal and repeated modes
+as well. Including the factors $V_{ij}^2$ gives
+\begin{equation}
+ d_0=\frac{\beta}{1-\beta^2}
+         \sum_{i} B_{k-1}(a_i)^2 (VQ)_{ii}.
+ \label{eq:trace}
+\end{equation}
+Every $(VQ)_{ii}=\sum_j V_{ij}^2 D(a_i,a_j)/(1-\beta^2)$
+is strictly positive, as the diagonal term alone is positive.
+Thus a positive momentum is invisible to this statistic precisely
+at simultaneous scalar resonance. In this case $F_1=B_k(A)V$
+and $B_k(A)^2=\beta^k I$. For zero momentum $F_1=A^k V$.
+\end{proof}
+
+Consequently two independent archives for the same stationary model
+at coprime strides identify $\beta$ without any interventions.
+Indeed a positive momentum cannot have simultaneous scalar resonance
+at both strides, even in a single mode. No cross-covariances between
+archives need to be observed. For near resonances, \eqref{eq:trace}
+also shows why estimating the ratio can be difficult. The relevant
+amplitudes enter as squares.
+
+\subsection{Two separate archives recover the entire update}
+
+\begin{theorem}[Coprime archives]\label{th:two}
+For a common stationary model \eqref{eq:hb} with $Q>0$, observe
+$V$ and the first four lag covariances at each of two coprime strides
+$k,l$, in the same weight coordinates. They determine $\beta,A,Q$
+uniquely. Three lags at each stride suffice under the rank test below.
+The two archives may come from independent runs. The loss Hessian
+need not be known. No Gaussian assumption is necessary. The product
+$\eta H$ is determined, with $\eta$ and $H$ separately determined
+only given a scale calibration.
+\end{theorem}
+\begin{proof}
+The preceding diagnostic gives $\beta$. For $\beta=0$, at least
+one stride $s$ is odd. Then $A$ is the unique symmetric odd root
+of $C_s V^{-1}$. Suppose $\beta>0$. For either stride $s=k,l$
+write $F_i=C_{is}$, $d=\beta^s$. Recover $T_s(A)$ from
+\[
+ T_s(A)[F_1\ F_2\ F_3]=[F_2+dV\ \ F_3+dF_1\ \ F_4+dF_2].
+\]
+The left block row has full row rank. Indeed for $W$ the sum
+of the column spaces of $F_1,F_2$, $W+T_s(A)W$ contains every
+column of $dV$, and is contained in the sum of the three column
+spaces by the recurrence. If $[F_1\ F_2]$ already has full row
+rank for each stride, the fourth lag is unnecessary.
+
+Simultaneously diagonalize the two symmetric commuting trace
+matrices. On each joint eigenspace $E$ consider the possible
+scalar eigenvalues $x$ of $A$. For $|x|\ge 2\sqrt\beta$ write
+$x=\pm2\sqrt\beta\cosh u$, $u\ge0$. Then
+$T_s(x)=(\pm1)^s 2\beta^{s/2}\cosh(su)$. For $u>0$ the odd
+stride identifies $x$ uniquely. At the endpoints the same is true
+because an interior candidate would require both of its angles
+$k\theta,l\theta$ to be multiples of $\pi$, impossible by
+coprimality.
+
+For the interior write $x=2\sqrt\beta\cos\theta$, $0<\theta<\pi$.
+Then $T_s(x)=2\beta^{s/2}\cos(s\theta)$. Another compatible angle
+$\phi$ must satisfy $s\phi=\pm s\theta$ modulo $2\pi$ at each
+stride. Equal sign choices force $\phi=\theta$ by coprimality and
+the range of angles. Opposite choices give at most one additional
+angle, since two solutions with the same signs agree modulo $2\pi$,
+and flipping both signs just negates the solution. A second angle
+is possible only when neither $\sin(k\theta)$ nor $\sin(l\theta)$
+vanishes, as otherwise one sign can be chosen freely.
+
+Suppose there are two candidates $x,y$ on $E$ and write $P_x,P_y$
+for their unknown orthogonal spectral projections there, possibly
+zero. Let $P_E$ denote the known projection on $E$. We know
+\begin{align}
+ P_E\big(C_s-\tfrac12 T_s(A)V\big)
+   &= B_{s-1}(x)P_x R+B_{s-1}(y)P_y R,\quad s=k,l,
+        \label{eq:two}\\
+ R&=U-\tfrac12 AV
+    =\frac{(1+\beta^2)AV-2\beta VA}{2(1-\beta^2)} .\nonumber
+\end{align}
+The two-by-two coefficient matrix is nonsingular. The sine formula
+for $B_{s-1}$ gives opposite signs in the ratios between columns at
+the two strides. We obtain $P_x R,P_y R$ by linear inversion.
+For $x\ne0$ the column space of $P_x R$ equals the range of $P_x$,
+since $P_x R P_x=x(1-\beta)P_x V P_x/[2(1+\beta)]$ is definite on
+that space. One of the two candidates is nonzero, and the other
+projection follows by subtraction. Thus $A$ is recovered, including
+multiplicities. Finally \eqref{eq:u}--\eqref{eq:q} give $U,Q$.
+\end{proof}
+
+This construction uses no fine lags formed by pairing the two grids.
+In simultaneous coprime sampling one can instead use cross-grid
+differences to access short lags \cite{coprime}. Here the independent
+runs have no such information. For instance, the two angles
+$\pi/6,5\pi/6$ have the same pair of traces at strides $2,3$.
+The sine in \eqref{eq:two} changes sign between these angles at
+stride two and retains its sign at stride three. A reconstruction using
+only the traces would leave these modes unresolved.
+
+\paragraph{Why coprimality matters.}
+When $H$ is unknown, the common divisor criterion is sharp for
+uniform identification over this class. At any common even divisor
+the two memoryless transitions $\pm I/2$ with identical $Q$
+are indistinguishable. At any common odd divisor $g>1$, take
+$0<r<1$, $\beta=r^2$, $A=2r\cos(\pi/g)I$, $V=I$ and compare
+with $\beta'=0$, $A'=-rI$, $V'=I$. Both are stable. Their
+$g$-step transitions are $-r^g I$, independent of the incoming
+buffer. The covariances from \eqref{eq:q} are positive definite.
+For Gaussian innovations the full laws on that grid agree, hence
+so do both archives. These counterexamples allow different losses.
+The distinction is essential in the minimum-stride theorem below.
+
+\paragraph{Using only three lags.}
+If the mode basis is given, for example by a known $H$, three
+lags per archive suffice. Indeed from each pair of diagonal
+recurrences the numbers $(F_1)_{ii},(F_2)_{ii}$ cannot both be zero,
+since $dV_{ii}>0$ for positive momentum. Thus the diagonal of
+$T_s(A)$ follows by scalar division. The same applies if one
+archive passes the three-lag rank test and its recovered $T_s(A)$
+has simple spectrum, since then its orthonormal eigenvectors
+give a mode basis. More generally it suffices that on each
+eigenspace of a recovered trace matrix the projections of the
+first two lag matrices for the other archive have columns spanning
+the eigenspace. The unknown trace preserves that space and its
+action there is given by the projected recurrence.
+
+The rank test can genuinely fail in two dimensions. Set $\beta=1/2$,
+choose $t\in(0.09,0.1)$ solving
+\[
+ P(t)=64t^4-224t^3+252t^2-98t+7=0,
+\]
+and use $A=\operatorname{diag}(\sqrt t,-\sqrt t)$, $V$ with
+diagonal one and off-diagonal $\rho=(4t-5)/(3(4t-3))$.
+The signs at the endpoints of the interval are opposite.
+Equation~\eqref{eq:d} gives diagonal $(9/4-t)/3>0.71$ and
+off-diagonal $(3/4+3t)\rho$ between zero and $0.62$ in $Q$.
+Direct recursion gives
+\[
+ (1,1)C_3=0,\qquad
+ (1,1)C_6=\frac{P(t)}{12(4t-3)}(1,1).
+\]
+Thus at stride three the two-block row is rank deficient.
+The failure concerns this linear solve. We do not claim a fourth
+lag is information-theoretically necessary.
+
+\subsection{How short can an irreversible alias be?}
+
+Here the loss $H$ is common to both models. The step is a positive
+scalar, while the innovation covariances may differ.
+We call two distinct triples $(\eta,\beta,Q)$ an irreversible alias
+if their \emph{entire} stationary Gaussian checkpoint laws coincide
+and that common law is time irreversible.
+
+\begin{theorem}[Minimum strides on a common loss]\label{th:minimum}
+An irreversible alias with one memoryless model requires $k\ge7$,
+and exists for every odd $k\ge7$. No even stride works for this
+comparison. If both models can use positive momentum, the minimum
+is six. At that minimum their momenta agree.
+\end{theorem}
+\begin{proof}
+In the common Hessian basis let $h_i$ be the curvatures. There must
+be at least two distinct curvatures coupled by $V$. With $\beta=0$
+in both models, equality of $F_1 V^{-1}$ requires
+$(1-\eta h_i)^k=(1-\eta' h_i)^k$ for every $i$. Different steps
+would require even $k$ and $(\eta+\eta')h_i=2$ for every $i$,
+which is impossible. With two positive momenta, Theorem~\ref{th:trace}
+forces them to agree, including when $d_0=0$. Then $\eta=\eta'$
+would force equal $Q$ by \eqref{eq:q}.
+
+First suppose one momentum is zero and the other is $\beta=r^2>0$.
+All modes of the latter must be resonant by Theorem~\ref{th:trace}.
+For even $k$, the memoryless $k$th power is positive semidefinite,
+so the common transition must be $r^k I$, which is reversible.
+For odd $k$, the memoryless one-step eigenvalues must be $r,-r$,
+both present, corresponding to curvatures in increasing order.
+The two momentum modes have angles $i\pi/k,j\pi/k$ with
+$1\le i<j\le k-1$, $i$ even, $j$ odd. Set $u=\cos(i\pi/k)$,
+$v=\cos(j\pi/k)$. Equality of curvature ratios is equivalent to
+\begin{equation}
+ r^2-(u+v)r+1-u+v=0.\label{eq:short}
+\end{equation}
+There is no such pair at $k=1,3$. At $k=5$ only $(2,3)$ is
+possible, with $u+v=0$, $u-v<1$. The construction in
+Sec.~\ref{sec:seven} attains every odd $k\ge7$.
+
+Now let the momentum be common and positive. We show that
+\emph{each coupled distinct pair} must have both modes resonant
+for two different step sizes to agree. For a diagonal mode $x$
+write $f_s=(C_s)_{ii}/V_{ii}$. Then $f_k^2-f_{2k}$ is the
+right side of \eqref{eq:disc} with $y=x$. If nonzero, the first
+three lags determine $T_k(x)$ by the scalar recurrence since
+$f_k,f_{2k}$ cannot both vanish. Moreover
+\[
+ f_k-T_k(x)/2=B_{k-1}(x)\frac{(1-\beta)x}{2(1+\beta)}.
+\]
+The squared right side divided by $f_k^2-f_{2k}$ is a positive
+constant depending on $\beta$ times $x^2/[(1+\beta)^2-x^2]$.
+Hence the competing mode must be $x'=-x\ne0$ for different steps.
+Odd $k$ is impossible by the displayed identity and parity.
+At even $k$, compare the off-diagonal entry $ij$ using
+$f_k-T_k(x)/2=B_{k-1}(x)(p-x/2)$ from the proof of
+Theorem~\ref{th:blind}, now with $p=(x-\beta y)/(1-\beta^2)$.
+Since $B_{k-1}$ is odd, agreement forces $y'=-y$ whenever
+$V_{ij}\ne0$. This would require
+$(\eta+\eta')h_i=(\eta+\eta')h_j=2(1+\beta)$,
+impossible for distinct curvatures. Thus every pair responsible
+for the common arrow must resonate at both steps.
+
+Order such a pair by increasing curvature. In either model the
+two resonance indices lie in $\{1,\ldots,k-1\}$ in increasing
+order. They have opposite parity because the saved cross entries
+differ. Increasing the step strictly increases both indices and
+preserves each parity. For $k\le5$ the only possibility is
+$k=5$, $(1,2)\mapsto(3,4)$. Put $z=r+1/r>2$ and let
+$c_j=2\cos(j\pi/k)$. The two ratios of step sizes must agree,
+\[
+ \frac{z-c_3}{z-c_1}=\frac{z-c_4}{z-c_2}.
+\]
+At $k=5$ the identities $c_3=-c_2$, $c_4=-c_1$ contradict this
+since $c_1^2\ne c_2^2$.
+
+At $k=6$ take the same index pairs with $z=3+2\sqrt3$ and
+$r$ the smaller root of $r+1/r=z$. Then
+\[
+ A=r\operatorname{diag}(\sqrt3,1),\quad
+ A'=r\operatorname{diag}(0,-1),\quad
+ H=(1+r^2)I-A,\quad \eta=1,\quad
+ \eta'=z/(z-\sqrt3) .
+\]
+The step ratios agree. Both saved transitions are
+$r^6\operatorname{diag}(-1,1)$. Choose $V$ with unit diagonal
+and $\rho=1/8$ off the diagonal. The two innovation matrices
+given by \eqref{eq:d} are positive definite. Indeed $1/7<r<1/6$
+puts the diagonal entries between $0.9$ and $1$ and both off-diagonal
+entries between $0.9\rho$ and $1.1\rho$. The saved laws agree by the
+same argument as in Proposition~\ref{pr:pair} and have nonzero arrow
+$-2\rho r^6$. Even the microscopic rates differ. Their ratio,
+first over second, is less than $(\sqrt3-1)^2(1.1/0.9)/0.79<1$
+by the two-mode rate formula and the determinant bounds.
+\end{proof}
+
+The six-step example uses scalar steps throughout. Its saved arrow
+is only about $-3.98\times10^{-6}$. For one adjacent pair of
+saved weights $X,Y$, Wick's formula gives
+$\operatorname{Var}(Y_1X_2-Y_2X_1)=2(1-\rho^2)+2r^{12}(1+\rho^2)$.
+About $1.24\times10^{11}$ independent such pairs would be needed
+just for the empirical mean's standard error to equal the signal.
+This comparison concerns one statistic, with no optimality claim.
+
+\subsection{How many checkpoints near a resonance?}\label{sec:near}
+
+We next quantify the loss of information, allowing the observation
+to be \emph{one} stationary record of $n$ consecutive checkpoints.
+The result is local to a specified family. It permits the random
+gradients of two optimizers to have different covariances.
+
+Let $\theta_0=2\pi/7$, $\theta=\theta_0+\delta$,
+$r=\sqrt\beta$, $x=2r\cos\theta$, $A=\operatorname{diag}(x,-x)$
+and $H=(1+\beta)I-A$. Use step one in the momentum model.
+Compare to the memoryless step $1/(1+\beta)$ on the same loss,
+with transition $D=A/(1+\beta)$. As before fix $V$ with unit
+diagonal and $|\rho|\le1/8$ off the diagonal. Choose $\beta$
+near $2\cos\theta_0-1$ to satisfy
+\begin{equation}
+ \cos(7\theta)+\frac{1-\beta}{1+\beta}\cot\theta\sin(7\theta)
+       =\left(\frac{2\cos\theta}{1+\beta}\right)^7 .
+ \label{eq:curve}
+\end{equation}
+This is a smooth curve for small $|\delta|$ by the implicit function
+theorem. The derivative of left minus right in $\beta$ at resonance
+is $7/(1+\beta)>0$. The two $Q$'s obtained from \eqref{eq:q}
+remain positive definite by the strict margins at resonance.
+This choice matches both one-checkpoint marginal variances and
+both lag-one diagonal entries on the saved grid.
+
+\begin{theorem}[Local sample cost]\label{th:near}
+Let $\mathcal P_n,\mathcal P_n^0$ denote the momentum and memoryless
+laws just specified at stride seven. For $n\ge3$, uniformly as
+$\delta\to0$ and $|\rho|\le1/8$,
+\begin{equation}
+ D_{\rm KL}(\mathcal P_n\Vert\mathcal P_n^0)
+   \asymp n(\rho^2\delta^2+\delta^4).
+ \label{eq:scale}
+\end{equation}
+Vanishing probability of error in both directions is possible
+exactly when the right side diverges. The sufficient test also
+works against all memoryless models with symmetric transition
+in a fixed compact stable class with positive definite noise.
+Here the alternatives are separated from the null by the specified
+scale, which may be used to choose the test threshold.
+\end{theorem}
+\begin{proof}
+Write $f_j=(C_{7j})_{11}$ and $z=(x/(1+\beta))^7$.
+As in \eqref{eq:disc}, setting $u=(1-\beta)\cot\theta/(1+\beta)$,
+\[
+ f_j=r^{7j}\{\cos(7j\theta)+u\sin(7j\theta)\},\qquad f_1=z.
+\]
+The memoryless entry is $z^j$. At $j=2$,
+$f_1^2-f_2$ is a strictly positive smooth factor times
+$B_6(x)^2$, of order $\delta^2$. At $j=1$ the $12$ entry
+differs from its competitor by
+\begin{equation}
+ \Delta=\rho B_6(x)\frac{2\beta x}{1-\beta^2}.
+ \label{eq:cross}
+\end{equation}
+Indeed the two initial ratios at unit lag are $x/(1-\beta)$
+and $x/(1+\beta)$ for the cross and diagonal entries. Since
+$B_6(x)=r^6\sin(7\theta)/\sin\theta$, $|\Delta|$ is comparable
+to $|\rho\delta|$. Thus the squared Frobenius distance between
+the covariance matrices of the two records is bounded below by
+a constant times $(n-1)\rho^2\delta^2+(n-2)\delta^4$.
+
+For the upper bound $f_j-z^j$ vanishes with its first derivative
+at $\delta=0$ for every $j$, by $z=f_1$ and the sine formula.
+Uniformly it is bounded by $C j^2 a^j\delta^2$ for some $a<1$,
+by differentiating twice on a small closed interval. The other
+diagonal differs only by a sign for odd $j$. The extra cross term
+as in \eqref{eq:cross} involves $B_{7j-1}$ in place of $B_6$,
+hence is bounded by $C j a^j|\rho\delta|$ after enlarging $a<1$.
+Summing squares over the block diagonals proves the upper bound.
+
+Both record covariances have eigenvalues in a common compact
+subinterval of $(0,\infty)$, independently of $n$. Indeed the
+microscopic spectral densities are given by filtering $Q$ through
+$(I-Az'+\beta {z'}^2 I)^{-1}$ on $|z'|=1$, uniformly bounded with
+bounded inverse by stability. Parseval gives the bounds on any
+finite covariance matrix and taking a principal submatrix preserves
+them. On this interval Gaussian relative entropy is comparable
+to squared covariance distance by the scalar inequality
+$t-1-\log t\asymp(t-1)^2$ on the resulting generalized eigenvalue
+interval. This finite-record proof needs no interchange with
+an entropy-rate limit \cite{spectral}.
+
+A bounded relative entropy on a subsequence precludes vanishing
+errors by binary data processing. Conversely estimate $V,F_1,F_2$
+by averaging all available lag products. The errors are uniformly
+$O_{\Pp}(n^{-1/2})$ since Gaussian fourth moments reduce their
+covariances to products of geometrically decaying correlations.
+For every symmetric memoryless model $F_1 V^{-1}$ is symmetric
+and $d_0=0$. In the momentum model the $12$ minus $21$ entry
+of $F_1 V^{-1}$ is $2\Delta/(1-\rho^2)$, while
+$d_0\asymp\delta^2$ by \eqref{eq:trace}. Compare the sum of
+their absolute empirical values to a sufficiently small constant
+times $|\rho\delta|+\delta^2$. The errors vanish under the stated
+divergence, proving sufficiency.
+\end{proof}
+
+At fixed nonzero $\rho$ the test needs $n\delta^2\to\infty$.
+At $\rho=0$ it needs $n\delta^4\to\infty$. The extra signal comes
+from the cross entries of the \emph{regression} matrix. Raw lag
+asymmetry on its own can occur even with zero momentum.
+
 \section{What a reset measures}
 
 At iteration $t$, erase the velocity by setting $X_{t-1}=X_t$ in the
@@ -376,6 +757,129 @@ with transition $\operatorname{diag}(-1/2,1/2)$ and innovation
 $V-D_3VD_3$ for that transition $D_3$. The common arrow at stride
 three is $-1/16$. The verification file records all three rates.
 
+\subsection{Changing only the batch or the marginal reset law}
+
+Let $H$ be known with at least two different eigenvalues. Work in
+its eigenbasis, put $h_i=H_{ii}$, $t_i=\eta h_i$, and let
+$\Sigma=Q/\eta^2$ denote the covariance of the random gradient
+before step scaling at the original batch size. Neither the following
+identities nor the recovery procedures require Gaussianity.
+
+\begin{proposition}[Two curvatures]\label{pr:twoh}
+Under the stationary white-innovation assumptions either of the
+following single interventions suffices at the population level,
+at any checkpoint stride.
+\begin{enumerate}
+\item Change only the batch of the final update, multiplying its
+innovation covariance by a known $c>0$, $c\ne1$. Comparing endpoint
+covariances identifies $Q,\eta,\beta$.
+\item Clear the velocity just before the final update and keep the
+usual gradient distribution. Comparing endpoint variances detects
+whether $\beta>0$. If so it also identifies $\eta,\beta,Q$.
+The original and reset trials need not share their randomness.
+\end{enumerate}
+Each trial starts with the ordinary stationary law, including the
+unseen buffer. Only the original and intervened endpoint marginals
+are used.
+\end{proposition}
+\begin{proof}
+The first experiment gives $Q$ by dividing the covariance change
+by $c-1$. On the diagonal \eqref{eq:d} gives the affine relation
+\begin{equation}
+ \frac{Q_{ii}}{h_i V_{ii}}
+    =2(1-\beta)\eta-\frac{1-\beta}{1+\beta}\eta^2 h_i
+    =a-bh_i .
+ \label{eq:batch}
+\end{equation}
+Two distinct curvatures give the intercept $a$ and slope $-b$.
+Thus $\beta=\sqrt{1-a^2/(4b)}$ and $\eta=a/[2(1-\beta)]$.
+For the second experiment let $W$ be the reset endpoint covariance.
+It equals $(I-\eta H)V(I-\eta H)+Q$. Substitution gives
+\begin{equation}
+ \frac{V_{ii}-W_{ii}}{2h_i V_{ii}}
+      =\beta\eta-\frac{\beta\eta^2}{1+\beta}h_i=e-fh_i .
+ \label{eq:resetline}
+\end{equation}
+For positive momentum $e^2/f=\beta(1+\beta)$ is strictly increasing,
+and $\eta=e/\beta$. Then \eqref{eq:q} gives $Q$. Both coefficients
+vanish precisely at zero momentum, for which this reset does nothing.
+\end{proof}
+
+The inverses clarify the meaning of a common loss in our examples.
+If the \emph{same} gradient covariance $\Sigma$ is required at the
+same batch size, already the common static $V$ forces the same
+$(\eta,\beta)$ whenever there are two distinct curvatures. Indeed,
+dividing \eqref{eq:batch} by $\eta^2$ gives slope
+$-(1-\beta)/(1+\beta)$ and intercept $2(1-\beta)/\eta$.
+Thus the alias constructions necessarily use different gradient
+noise, not merely different scalings by the step. The forward
+stationary-variance dependence is familiar from \cite{liu}.
+
+With only one curvature, the reset can be invisible at positive
+momentum when $t=1+\beta$. Even a joint pair of endpoints alone
+can leave a two-fold ambiguity. Take $H=I$, $V=I$ and use either
+$(\beta,\eta)=(1/4,10/17)$ or $(1/2,3/17)$ with the respective
+$Q$ from \eqref{eq:batch}. For the two endpoints $Y,Z$ from
+the same input and innovation let $L=Y-Z$. Both Gaussian models have
+\[
+ \operatorname{Cov}Y=I,\quad
+ \operatorname{Cov}L=I/17,\quad
+ \E[ZL^\tr]=14 I/289 .
+\]
+Indeed in one such mode the last two entries divided by $V_{ii}$
+are $2\beta^2 t/(1+\beta)$ and $\beta t(1-t)/(1+\beta)$,
+respectively. This counterexample uses the single paired marginal.
+Its scope does not include the ordinary temporal covariances.
+
+\subsection{Endpoint replay without a known loss}
+
+\begin{proposition}[Combining interventions and archives]\label{pr:pairend}
+Suppose the matched endpoints $Y,Z$ are available, as well as
+$V,C_k,C_{2k},C_{3k}$ from the ordinary unmodified process. Under
+the stationary model \eqref{eq:hb} with $Q>0$, if the momentum is
+positive, these data identify $\beta,A,Q$, even on an isotropic
+loss and without knowing $H$. If the momentum is zero this fact
+is also identified.
+\end{proposition}
+\begin{proof}
+Let $W_L=\E[(Y-Z)(Y-Z)^\tr]$. It is zero exactly for $\beta=0$,
+by \eqref{eq:reset} and positive definite fresh noise. For $\beta>0$
+use Theorem~\ref{th:trace}, including its unique positive candidate
+when $d_0=0$. Then
+\[
+ W_L=\beta^2(2V-U-U^\tr),\qquad
+ AV+VA=(1+\beta)(2V-W_L/\beta^2).
+\]
+The latter follows from \eqref{eq:u}. This is a Sylvester equation
+with a unique symmetric solution since the eigenvalues of $V$ are
+positive. Equation~\eqref{eq:q} finishes the reconstruction.
+\end{proof}
+
+Even without temporal covariances, the matched endpoint marginal
+often suffices. To state the exact exception, assume $W_L\ne0$.
+Solve $GV+VG=W_L$. Then $G=\beta^2\eta H/(1+\beta)$ by the
+same argument. In the eigenbasis of this now known matrix,
+write $g_i=G_{ii}$ and $j_i=\E[Z_i L_i]/(g_i V_{ii})$. Then
+\begin{equation}
+ j_i=\frac{1}{\beta}-\frac{1+\beta}{\beta^3}g_i .
+ \label{eq:replayline}
+\end{equation}
+This is the scalar identity just used for the counterexample.
+Two distinct $g_i$ therefore determine $\beta$ by the intercept,
+and determine $A,Q$ in turn. If $G=gI$, all $j_i$ equal $j$.
+The equation for $u=1/\beta>1$ is $j=u-g(u^3+u^2)$, strictly
+concave with negative second derivative, hence with at most two
+admissible roots. For this isotropic case the equation exhausts
+the pair information at second order. Indeed $\E[Z L^\tr]=jgV$,
+$W_L=2gV$, and $Q$ is a positive multiple of $V$ whenever
+$0<t=g(1+\beta)/\beta^2<2(1+\beta)$. Under Gaussianity the two
+admissible roots in the example give identical joint laws.
+
+If $\beta=0$, all endpoint resets are inert. An even stride can
+still leave the sign of $A$ unknown, for instance $A=\pm I/2$
+with identical $Q$. A known Hessian and two curvatures or one odd
+stride avoid this last ambiguity using the ordinary lag covariance.
+
 \section{When the sampler itself remembers}
 
 If gradient noise is temporally correlated, even the entire microscopic
@@ -413,6 +917,44 @@ innovation covariance error below $0.003$ in Frobenius norm. These
 checks test the formulas and the implementation. They supply no
 generalization guarantee for nonstationary neural training.
 
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{archives.pdf}
+\caption{Two inverse problems. (a) Relative entropy on a single
+stationary trajectory for the two nearby optimizers in
+\eqref{eq:curve}. The two steeper curves scale quartically with
+detuning. (b) Numerical inversion on 226 models from exact population
+moments evaluated in double precision. Each error is the maximum
+of absolute momentum error and the Frobenius errors in $A,Q$.
+The last row contains only one example.}
+\label{fig:archives}
+\end{figure}
+
+Figure~\ref{fig:archives} checks the distinction between precision of
+the observation and precision of the inverse. For the 192 Gaussian
+comparisons we used detunings $\pm10^{-j}$, $2\le j\le9$,
+$n=3,8,24,64$, and $\rho=0,1/8,|\delta|$. Form the covariance
+differences at 65 decimal digits, whiten by the memoryless
+covariance, and evaluate the relative entropy by summing
+$(v-\log(1+v))/2$ over the whitened difference eigenvalues $v$.
+For $|v|<10^{-3}$ use the series through order six.
+At $n=64$, $\delta=10^{-3}$ the two values at $\rho=0,1/8$
+are $6.29\times10^{-16}$ and $1.78\times10^{-9}$ nats.
+These values compare two processes, as distinct from reversing
+one process in \eqref{eq:rate}.
+
+The archive tests solve the companion Lyapunov system before fitting
+the two stride recurrences in randomly rotated coordinates. Seed
+314161 gives 180 ordinary tests in dimensions 2, 3 and 5, 15
+double trace collisions, 15 simultaneous resonances at one stride,
+15 repeated-root cases and the rank failure above. The largest
+matrix error is below $4.4\times10^{-12}$. The tolerances for
+grouping close roots in this calculation are not a proposed
+statistical model selection method. In 12 rational intervention
+tests on the loss of Fig.~\ref{fig:reset}, 11 realizable covariance
+choices passed. At $(\eta,\beta)=(1,3/4)$ the prescribed $V$
+would require $\det Q=-32209/200704$ and is rejected.
+
 The finite-lag classification requires Gaussianity. In a non-Gaussian
 system a nonsymmetric covariance still witnesses an arrow but symmetric
 covariances may miss it. A nonstationary drift adds a term to the
@@ -441,5 +983,12 @@ Statistica Sinica \textbf{15}, 495--504 (2005).
 \bibitem{tank} A. Tank, E. B. Fox and A. Shojaie, \emph{Identifiability
 and estimation of structural vector autoregressive models for
 subsampled and mixed frequency time series}. \arxiv{1704.02519}.
+\bibitem{coprime} P. P. Vaidyanathan and P. Pal,
+\emph{Coprime sampling and arrays in one and multiple dimensions},
+Multiscale Signal Analysis and Modeling, 105--137 (2013).
+\href{https://doi.org/10.1007/978-1-4614-4145-8_5}{doi\,10.1007/978-1-4614-4145-8\_5}.
+\bibitem{spectral} A. Ferrante, C. Masiero and M. Pavon,
+\emph{Time and spectral domain relative entropy. A new approach to
+multivariate spectral estimation}. \arxiv{1103.5602}.
 \end{thebibliography}
 \end{document}

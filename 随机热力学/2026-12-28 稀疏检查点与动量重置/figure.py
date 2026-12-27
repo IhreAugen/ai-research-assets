@@ -52,3 +52,48 @@ for axis, title in ((ax,'(a)  Saving every sixth step erases the arrow'),
     axis.set_title(title, loc='left', color=ink, fontsize=10.4, weight='bold', pad=12)
 fig.savefig('reset.pdf', metadata={'CreationDate':None, 'ModDate':None})
 fig.savefig('reset.png', dpi=175)
+plt.close(fig)
+
+# Relative entropy is for a whole dependent record, not independent lags.
+with open('near.csv',encoding='ascii') as f:
+    near=list(csv.DictReader(f))
+with open('archives.csv',encoding='ascii') as f:
+    archives=list(csv.DictReader(f))
+fig,(ax,bx)=plt.subplots(1,2,figsize=(9.6,3.9))
+fig.subplots_adjust(left=.092,right=.965,top=.848,bottom=.19,wspace=.39)
+for tag,color,marker,label in [('fixed',sea,'o',r'$\rho=1/8$'),
+                               ('shrinking',ink,'^',r'$\rho=\delta$'),
+                               ('zero',red,'s',r'$\rho=0$')]:
+    pts=sorted((float(u['delta']),float(u['kl'])) for u in near
+               if u['n']=='64' and u['sign']=='1' and u['rho_case']==tag)
+    x,y=zip(*pts)
+    ax.loglog(x,y,lw=2,marker=marker,color=color,ms=4.5,label=label)
+ax.legend(loc='upper left',handlelength=1.6)
+ax.set_xticks([1e-9,1e-7,1e-5,1e-3])
+ax.set_yticks([1e-40,1e-32,1e-24,1e-16,1e-8])
+ax.set(xlabel=r'Detuning  $\delta$  (radians)',ylabel='Relative entropy (nats)',
+       xlim=(5e-10,.021),ylim=(2e-41,5e-6))
+settings=[('random','Random'),('double_trace','Double alias'),
+          ('resonance','Resonant'),('root_boundary','Repeated root'),
+          ('short_rank_failure','Rank loss')]
+for j,(name,lab) in enumerate(settings):
+    pts=[u for u in archives if u['name']==name]
+    y=np.array([max(float(v['A_gap']),float(v['Q_gap']),float(v['beta_gap'])) for v in pts])
+    q=np.array([np.quantile(y,p) for p in (.5,1)])
+    bx.hlines(j,*q,lw=2,color=grey)
+    bx.scatter(q,[j,j],color=[sea,red],s=28,zorder=3)
+bx.set_xscale('log')
+bx.set_yticks(range(5),[lab for _,lab in settings])
+bx.invert_yaxis()
+bx.set(xlabel='Maximum parameter error per model',xlim=(1e-16,1.45e-10),ylim=(4.6,-1.23))
+bx.set_xticks([1e-16,1e-14,1e-12,1e-10])
+bx.scatter([],[],color=sea,s=32,label='Median')
+bx.scatter([],[],color=red,s=32,label='Largest')
+bx.legend(loc='upper center',ncol=2,columnspacing=1.1)
+for axis,title in ((ax,'(a)  Near resonance, 64 saved weights'),
+                   (bx,'(b)  Recovery from two archives')):
+    axis.grid(True,axis='y' if axis==ax else 'x',color='#DCE6E5',lw=.7)
+    axis.set_title(title,loc='left',color=ink,fontsize=10.8,weight='bold',pad=11)
+fig.savefig('archives.pdf',metadata={'CreationDate':None,'ModDate':None})
+fig.savefig('archives.png',dpi=170)
+plt.close(fig)
