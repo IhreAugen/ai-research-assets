@@ -1,0 +1,376 @@
+% Research manuscript for internal review. No authorship or submission assigned.
+% Run tectonic arrow_of_time.tex in the directory containing the accompanying figures.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Sharp limits on the probability of mistaking the arrow of time},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\KL}{D_{\rm KL}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+
+\begin{document}
+\title{Sharp limits on the probability of mistaking the arrow of time}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+A stationary process is shown forward or backward with equal probabilities. For continuous-time Markov jumps and elliptic diffusions with time-even states we show that the optimal error is at least $\tfrac12\operatorname{erfc}(\sqrt{\sigma T}/2)$, where $\sigma T$ is mean entropy production. Equality in a diffusion occurs precisely for spatially constant local entropy production rate. The bound sharpens the constraint from the detailed fluctuation theorem. Across observation times the error must be a positive mixture of decaying exponentials. Every normalized mixture can be approximated by finite irreducible chains when the rates are unrestricted. A family of Hermitian entropy tilts also gives sharp bounds for conditional entropy and other posterior uncertainties. We derive a five-frame test for hidden dynamics and exhibit a two-symbol record whose optimal discrimination advantage begins at cubic order in time.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A single movie drawn from a steady state is shown in an unknown direction. How much energy must the underlying system dissipate for a viewer to identify the direction correctly in $99\%$ of the trials? How should the optimal error change when the movie is made twice as long? These questions concern the overlap of entire path measures. The log likelihood of time reversal measures entropy production \cite{seif,parr}, the information in one decision is a Jensen--Shannon divergence \cite{feng}, and the sequential version has been studied by Rold\'an \textit{et al.} \cite{roldan}. Bounds for classifiers and statistical decisions based on stochastic trajectories have also been developed \cite{hase1,hase2}.
+
+The detailed fluctuation theorem by itself gives a sharp bound on the frequency of negative entropy production with ties counted at half weight \cite{salazar}. For positive mean entropy the extremal law has just two opposite entropy values. There is additional information in the possibility of cutting a stationary Markov movie at \emph{any} time and joining the pieces at their common state. We exploit it to obtain a stronger, attainable error bound, as well as restrictions coupling all observation times. Current fluctuations and their generating functions have well-known parabolic bounds \cite{pig,piet,finite}. The quantity of interest here involves a discontinuous decision, and we work along a complex line of the generating function.
+
+Let $\Prob_T$ be the stationary path law, $\Prob_T^R$ its reversal, with equal prior odds. Use natural logarithms and set $k_{\rm B}=1$. Write
+\begin{align}
+ S_T&=\log(\dd\Prob_T/\dd\Prob_T^R),\quad
+ \E S_T=\sigma T,\nonumber\\
+ B(T)&=2P_{\rm err}(T)=1-\|\Prob_T-\Prob_T^R\|_{\rm TV}\nonumber\\
+ &=\E\min(1,\ee^{-S_T})\nonumber\\
+ &=2\Prob_T(S_T<0)+\Prob_T(S_T=0).
+ \label{eq:bay}
+\end{align}
+The last line uses the detailed fluctuation theorem. Equal priors fix the threshold at zero. The factor two makes $B(0)=1$.
+
+We consider time-homogeneous, fully observed processes with states even under time reversal, starting in stationarity. The following two models suffice throughout.
+\begin{enumerate}
+\item A finite irreducible continuous-time Markov chain with bidirectional edges. Parallel transitions are allowed if their labels and their reversed partners are recorded.
+\item A smooth uniformly elliptic diffusion on a compact connected manifold without boundary. The invariant law is the positive smooth probability volume $\pi$. In invariant notation its backward generator is
+\begin{equation}
+ L=\tfrac12\operatorname{div}_{\pi}D\dd+u\cdot\dd,\qquad
+ \operatorname{div}_{\pi}u=0 .
+ \label{eq:L}
+\end{equation}
+Here $D$ is the covariance rate and $u$ the stationary current velocity. The divergence is relative to $\pi$. On functions $u\cdot\dd$ denotes differentiation along $u$.
+\end{enumerate}
+With hidden transition labels, $\sigma$ defined from the visible path law can differ from the physical heat dissipation. Identifying the two requires the appropriate local detailed balance and resolved channels.
+
+\begin{theorem}[Sharp error and its time dependence]\label{th:main}
+For either model, there is a probability measure $\rho$ on $[0,\infty)$ such that for all $T\ge0$,
+\begin{equation}
+ \boxed{\quad B(T)=\int\ee^{-rT}\dd\rho(r)
+ \ \ge\ \operatorname{erfc}(\sqrt{\sigma T}/2).\quad}
+ \label{eq:main}
+\end{equation}
+For $\sigma>0$ and $T>0$ the inequality is strict for every finite chain. For the diffusion it is an equality at any one positive time exactly when $|u|_{D^{-1}}^2$ is spatially constant, in which case it holds with equality at all times. A constant drift on a circle attains the bound when its continuous trajectory, including windings, is observed.
+
+Conversely, the closure of the chain profiles $B$ under uniform convergence on compact time intervals consists of \emph{all} normalized completely monotone functions continuous at zero. In this converse, the rates and $\sigma$ may vary along the approximating sequence.
+\end{theorem}
+
+For an arbitrary antisymmetric statistic $Z$ of a movie with $|Z|\le1$, total variation bounds $|\E Z|$. Consequently
+\begin{equation}
+ \sigma T\ \ge\ 4\big[\operatorname{erf}^{-1}(|\E Z|)\big]^2 .
+ \label{eq:statistic}
+\end{equation}
+The same lower bound uses $|\E Z|=1-2p$ if a playback rule has error $p\le1/2$. It remains valid for a degraded camera that commutes with reversal, by data processing. In particular, $99\%$ accuracy costs at least $10.82$ natural units of mean entropy. The temporal representation in Eq.~\eqref{eq:main}, in contrast, can fail upon observation of only part of a Markov state. We use this distinction below.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.98\textwidth]{arrow_profiles.pdf}
+ \caption{\label{fig:window}Entropy and time constraints on a playback decision. (a) The four-state ring of Sec.~\ref{sec:camera}, the homogeneous ring with its mean jump rate and direction bias, and constant drift diffusion have the same mean production rate. The dotted curve uses only the detailed fluctuation theorem \cite{salazar}. (b) Five equally spaced frames give the overlap $B_4$. Three frames at the same spacing give $B_2$. A Markov movie must lie above the horizontal line. Observing only parity, or parity together with a weak three-state current, violates this constraint. Dots show unit spacing. The figure uses stationary word probabilities and full-path transforms.}
+\end{figure*}
+
+\section{The entropy connection}\label{sec:ent}
+
+The main observation is that the midpoint of the fluctuation symmetry supplies a full family of Hermitian operators. Define
+\begin{equation}
+ U_y(T)f(x)=\E_x[\ee^{(-1/2+\ii y)S_T}f(X_T)],
+ \qquad y\in\R ,
+ \label{eq:tilt}
+\end{equation}
+where $S_T$ always uses the stationary density for its endpoint term, even when conditioning on $X_0=x$. It is additive across a cut. Thus $U_y$ is a semigroup. Reversing trajectories proves self-adjointness in $L^2(\pi)$: exchanging the endpoints reverses the phase and preserves the geometric mean of forward and backward probabilities. Cauchy--Schwarz gives
+\[
+ |\braket{g}{U_y(T)f}_\pi|
+ \le(\E_{\Prob_T}|g(X_0)|^2)^{1/2}
+     (\E_{\Prob_T^R}|f(X_T)|^2)^{1/2}.
+\]
+The semigroup is contractive. In either model strong continuity also follows directly from the generators below. Thus $U_y(T)=\exp(-TK_y)$ with $K_y$ self-adjoint and nonnegative. If $\nu_y$ is its spectral measure at the unit vector $\one$, then
+\begin{align}
+ H_y(T)&\equiv\E\ee^{(-1/2+\ii y)S_T}
+     =\int_0^\infty \ee^{-rT}\dd\nu_y(r),\label{eq:spec}\\
+ H_y(T)&\ge \exp[-T\braket{\one}{K_y\one}_\pi].
+ \label{eq:jensen}
+\end{align}
+This is stronger than the reality of the transform. Its nonnegativity is already visible from $H_y(T)=\|U_y(T/2)\one\|_\pi^2$. The scalar Jensen step in Eq.~\eqref{eq:jensen} is an equality at $T>0$ precisely when $\one$ belongs to one eigenspace of $K_y$.
+
+\subsection{Jumps}
+
+Write $k_{ij}$ for the rates, $F_{ij}=\pi_i k_{ij}$, $a_{ij}=\log(F_{ij}/F_{ji})$, and $k^R_{ij}=F_{ji}/\pi_i$. Temporarily suppress the edge labels. The reversed and forward exit rates coincide, so $S_T$ is the sum of $a_{ij}$ over jumps. Then
+\begin{equation}
+ (K_y f)_i=k_i^{\rm out}f_i
+ -\sum_{j\ne i}\sqrt{k_{ij}k^R_{ij}}\,\ee^{\ii ya_{ij}} f_j .
+ \label{eq:graph}
+\end{equation}
+Each directed jump carries a phase. The product around a loop measures its affinity. A nonnegative diagonal term remains in addition to the magnetic graph Laplacian. At $y=0$ this term is half the squared distance between the vectors of square roots of the forward and reversed rates out of each state.
+
+Orient each pair $e$ so $a_e\ge0$ and put $s_e=\sqrt{F_{ij}F_{ji}}$. Direct substitution gives
+\begin{align}
+ \sigma&=\sum_e 2s_e a_e\sinh(a_e/2), \nonumber\\
+ b(y)&=\braket{\one}{K_y\one}_\pi\nonumber\\
+ &=\sum_e 2s_e[\cosh(a_e/2)-\cos(ya_e)]\nonumber\\
+ &\le (1/4+y^2)\sigma .
+ \label{eq:graphenergy}
+\end{align}
+The nonoscillating difference obeys $\cosh(a/2)-1\le(a/4)\sinh(a/2)$ by $\tanh(a/4)\le a/4$. Also $1-\cos(ya)\le y^2 a^2/2\le y^2a\sinh(a/2)$. The first inequality is strict for every positive $a$.
+
+There is a stronger interpretation of $b(y)$. Replace the actual jumps by independent signed Poisson events, with rates $F_{ij}$ and $F_{ji}$ for each pair and entropies $\pm a_e$. The resulting transform equals $\exp[-Tb(y)]$. Thus at fixed mean directed traffic on all channels this Poisson benchmark is more discriminable than, or as discriminable as, the original process for every score considered below. No state conservation is imposed on the independent counters. Their entropy law can nevertheless be realized on a product of three-state rings with homogeneous directional rates, one ring per pair.
+
+\subsection{Diffusions}
+
+Put $w=D^{-1}u$ and $s(x)=2w(u)$. The stationary entropy and its mean rate are
+\begin{equation}
+ S_T=2\int_0^T w\circ\dd X,\qquad \sigma=\int s\,\dd\pi .
+\end{equation}
+These follow by comparing the drifts $u$ and $-u$ relative to the same symmetric diffusion. In particular the It\^o correction of the symmetric part is $\operatorname{div}_\pi(Dw)=0$. The martingale part of $S$ has quadratic variation $2\int_0^T s(X_t)\,\dd t$. It\^o's product rule gives the generator at a general exponential tilt $z$,
+\begin{equation}
+ L_z=L+2z\,u\cdot\dd+z(1+z)s .
+ \label{eq:tiltdiff}
+\end{equation}
+At $z=-1/2+\ii y$ the form of $K_y=-L_z$ is
+\begin{align}
+ \braket{f}{K_y f}_\pi
+ &=\tfrac12\int|\dd f+2\ii y w f|_D^2\,\dd\pi
+       +\tfrac14\int s|f|^2\,\dd\pi,\nonumber\\
+ K_y\one&=(1/4+y^2)s .
+ \label{eq:mag}
+\end{align}
+The one-form that transports the entropy thus supplies an imaginary connection at every Fourier frequency. Its norm fixes the remaining killing term. Here the mean spectral rate is \emph{exactly} $(1/4+y^2)\sigma$. Constancy of $s$ characterizes the equality case in Eq.~\eqref{eq:jensen}. If $s$ is constant, the entropy process is Brownian with drift $\sigma$ and variance rate $2\sigma$, even for a nonuniform state process.
+
+\section{A classification of uncertainty scores}\label{sec:score}
+
+\subsection{Fourier positivity}
+
+For equal priors let $M=(\Prob_T+\Prob_T^R)/2$ and let $p=(1+\ee^{-S_T})^{-1}$ be the posterior probability of forward playback. A symmetric posterior uncertainty $R(p)=R(1-p)$ gives
+\begin{align}
+ U_R(T)&=\E_M R(p)=\E[\ee^{-S_T/2}g(S_T)],\nonumber\\
+ g(s)&=\cosh(s/2) R\big((1+\ee^{-s})^{-1}\big).
+ \label{eq:score}
+\end{align}
+For a general even bounded continuous $g$ use the last expectation as the definition. When $g$ is positive definite, it is the Fourier transform of a finite positive measure $\omega$, in the convention $g(s)=\int \ee^{\ii ys}\dd\omega(y)$. Hence
+\begin{align}
+ U_R(T)&=\int H_y(T)\dd\omega(y)
+       =\iint\ee^{-rT}\dd\nu_y(r)\dd\omega(y)\nonumber\\
+ &\ge\int\ee^{-T\sigma(1/4+y^2)}\dd\omega(y).
+ \label{eq:all}
+\end{align}
+The measure on $r$ has total mass $g(0)$. The last expression is the score for entropy $N(\sigma T,2\sigma T)$. In particular all derivatives for $T>0$ have alternating signs. The spectral measures are measurable in $y$ since their Laplace transforms are continuous in $y$.
+
+For $R=2\min(p,1-p)$, $g(s)=\exp(-|s|/2)$. Its Fourier measure is the probability density $[2\pi(y^2+1/4)]^{-1}$. The normal law gives Eq.~\eqref{eq:main} by Eq.~\eqref{eq:bay}. Equations \eqref{eq:jensen}--\eqref{eq:mag} give the strictness assertions. In particular the detailed-fluctuation bound
+\begin{equation}
+ B(T)\ge 1-\tanh(a/2),\qquad a\tanh(a/2)=\sigma T ,
+ \label{eq:dft}
+\end{equation}
+from Ref.~\cite{salazar} is strictly weaker for positive finite $\sigma T$. One direct proof conditions on $|S_T|$. Then $1-B=\E\tanh(|S_T|/2)$ and $\E[|S_T|\tanh(|S_T|/2)]=\sigma T$. The map $r\mapsto2r\operatorname{artanh}r$ is strictly convex on $[0,1)$, and the Gaussian extremizer of Eq.~\eqref{eq:main} has nonconstant absolute value.
+
+\begin{table}[b]
+ \caption{\label{tab:scores}Posterior uncertainties with positive Fourier measures. $h(p)=-p\log p-(1-p)\log(1-p)$. The last entry is a point mass of weight one.}
+ \begin{ruledtabular}
+ \begin{tabular}{lll}
+ $R(p)$ & $g(s)$ & $\dd\omega(y)$\\ \hline
+ $2\min(p,1-p)$ & $\ee^{-|s|/2}$ & $\frac{\dd y}{2\pi(y^2+1/4)}$\\[3pt]
+ $4p(1-p)$ & $\sech(s/2)$ & $\frac{\dd y}{\cosh(\pi y)}$\\[3pt]
+ $h(p)$ & $\cosh(s/2) h(p(s))$ & $\frac{\dd y}{(1+4y^2)\cosh(\pi y)}$\\[3pt]
+ $2\sqrt{p(1-p)}$ & $1$ & $\delta_0(\dd y)$
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:scores} includes a normalized mean square error, the conditional entropy $\log 2-\operatorname{JS}(\Prob_T,\Prob_T^R)$, and the Hellinger affinity $H_0$. For the entropy row, applying $1/4-\partial_s^2$ to the middle entry gives $\tfrac14\sech(s/2)$. This and the Fourier transform of the hyperbolic secant give the stated density. The total mass in that row is $\log 2$. Positive homogeneous kernels of this type are also used in explicit feature representations \cite{kernel}. The time dependence here is obtained from the Markov property of the underlying trajectories.
+
+\begin{proposition}[One Gaussian test]\label{prop:test}
+Suppose $g$ is real, even, continuous and integrable, and its Fourier transform is integrable. The score in Eq.~\eqref{eq:score} is completely monotone for every model in Theorem~\ref{th:main} if and only if it is so for one circle diffusion with constant nonzero drift. These statements are equivalent to positive definiteness of $g$.
+\end{proposition}
+\begin{proof}
+For a constant positive entropy rate, the middle expression in Eq.~\eqref{eq:all} is the Laplace transform of the pushforward of the signed Fourier density under $y\mapsto\sigma(1/4+y^2)$. Complete monotonicity implies that this pushforward is positive by Bernstein's theorem and uniqueness of the Laplace transform. Since the density is even and the map is injective on the nonnegative half-line, it is nonnegative. Equation~\eqref{eq:all} proves sufficiency.
+\end{proof}
+
+This also marks a statistical boundary. With unequal prior odds the optimal error need not be completely monotone. In the constant-drift example, the decision threshold is then a nonzero constant in entropy. As $T\downarrow0$ the improvement over guessing the more likely direction is exponentially small in $1/T$ by the Gaussian tail. Its derivative at zero vanishes, whereas the error eventually tends to zero. A nonconstant decreasing convex function cannot have this initial slope.
+
+\subsection{How restrictive is the spectral shape?}
+
+Write $F$ for any score in Table~\ref{tab:scores} divided by its value at zero. Complete monotonicity means $(-1)^n F^{(n)}(T)\ge0$ for every integer $n\ge0$ and $T>0$. In particular $F(T+S)\ge F(T)F(S)$ by positive association of two decreasing functions of $r$, and
+\begin{equation}
+ -\frac{\dd}{\dd T}\log F(T)=\E_T r,\qquad
+ \frac{\dd^2}{\dd T^2}\log F(T)=\Var_T r ,
+ \label{eq:hazard}
+\end{equation}
+where $\dd\rho_T\propto\exp(-rT)\dd\rho$. Surviving uncertainty is progressively enriched in slower spectral modes.
+
+\begin{proof}[Proof of the closure statement]
+Every continuous normalized completely monotone profile is the Laplace transform of a probability on $[0,\infty)$. Truncate and discretize that probability to approximate the profile on any fixed compact interval. It remains to realize a finite mixture $\sum_i b_i\exp(-r_i T)$ with $b_i>0$.
+
+Introduce a layer $i$ and a phase $k\in\mathbb Z/3\mathbb Z$. At fixed $i$, the phase jumps clockwise at rate $r_i+\delta$ and counterclockwise at rate $\delta>0$. Independently of the phase, $i\to j$ at rate $\eps b_j$ for $j\ne i$. The irreducible chain has stationary law $b_i/3$. With probability at least $1-(\eps+2\delta)T$, the layer has stayed fixed and neither added clock of rate $\delta$ has rung. In the limit, the only common paths of the forward and reversed movies in a layer are those with no jump, of mass $\exp(-r_i T)$. Coupling each movie to its limit bounds the overlap error by $2(\eps+2\delta)T$. A diagonal sequence proves local uniform approximation, including a possible atom at zero.
+
+For the opposite inclusion, a locally uniform limit is continuous at zero with value one. The defining probability measures are tight: for $R>0$, their mass above $R$ is at most $[1-B(1/R)]/(1-\ee^{-1})$. Subsequential weak limits therefore represent the limiting function.
+\end{proof}
+
+The same construction simultaneously approaches the \emph{same} normalized curve for the other three scores. Indeed for a fixed layer
+\[
+ H_y(T)=\exp[-T(r_i+2\delta-
+ 2\sqrt{\delta(r_i+\delta)}\cos(ya_i))],
+\]
+where $a_i=\log[(r_i+\delta)/\delta]$. This converges uniformly in $y$ on any bounded time interval to $\exp(-r_iT)$. The switching perturbation of the tilted generator has operator norm $O(\eps)$ because it is reversible. This argument does not prescribe four different profiles simultaneously.
+
+One useful time scale is $\tau=\int_0^\infty F(t)\dd t$, assumed finite. The error at a specified horizon obeys the sharp upper bound
+\begin{equation}
+ F(T)\le
+ \begin{cases}
+ \ee^{-T/\tau},&T\le\tau,\\
+ \tau/(\mathrm e T),&T\ge\tau.
+ \end{cases}
+ \label{eq:envelope}
+\end{equation}
+To see it, put $x=1/r$, of mean $\tau$. The least concave majorant of $\exp(-T/x)$ on $x\ge0$ is the straight line from zero to $x=T$ followed by the original curve. Apply Jensen's inequality. A single atom or a two-point mixture with one lifetime tending to zero achieves the respective supremum. These limits also hold among chains. Approximate each fixed mixture with strictly positive $r_i$ as above. The midpoint operator is bounded below by $\min_i(\sqrt{r_i+\delta}-\sqrt{\delta})^2$, so the scores have a common integrable tail for small $\delta$. A final uniform rescaling of rates fixes $\tau$ exactly.
+
+\section{A test for hidden dynamics}\label{sec:camera}
+
+\subsection{Five frames}
+
+Even if only discrete frames are available, a version of the theorem survives. Let $P$ be the transition matrix of a stationary finite chain in discrete time, with symmetric support, and let $B_n$ refer to $n$ steps, i.e., $n+1$ frames. Define
+\[
+ (M_y)_{ij}=\sqrt{P_{ij}P^R_{ij}}\,\ee^{\ii ya_{ij}},
+ \qquad a_{ij}=\log(P_{ij}/P_{ij}^R)
+\]
+on allowed edges, zero otherwise. Then $M_y$ is a self-adjoint contraction on $L^2(\pi)$. Its eigenvalues can be negative. The spectral integral for $B_n$ is now a moment $\int_{-1}^1 x^n\dd\rho(x)$ of a single probability on $[-1,1]$. In particular
+\begin{equation}
+ B_{n+m}^2\le B_{2n}B_{2m},
+ \qquad B_{2n}\ge B_n^2 .
+ \label{eq:word}
+\end{equation}
+The first inequality is Cauchy--Schwarz for $x^n$ and $x^m$, the second sets $m=0$. The even subsequence has nonnegative alternating finite differences. The test is independent of the size of the state space.
+
+As an example, take four states $i=0,1,2,3$ modulo four, with jumps to $i+1$ and $i-1$ at rates $p q_i$ and $(1-p)q_i$. Write $(q_0,q_1,q_2,q_3)=(a,b,c,d)$ and $Z=\sum_i q_i^{-1}$. The stationary probabilities are $1/(Zq_i)$ and the flux per edge is $J=(2p-1)/Z$. A camera sees only the parity of $i$. A stationary binary time series has reversible three-symbol probabilities. For example, $\Pr(001)=\Pr(100)$ follows by equating the two marginals of $00$. Thus $B_2=1$ for this camera whether or not the binary series is Markovian.
+
+Take $q=(1.10,1.10,0.16,0.16)$, $p=0.995$, and unit frame spacing. The word $00011$ has probability $0.043470$ and its reverse has probability $0.037355$. This resolves the time direction at five frames and already contradicts Eq.~\eqref{eq:word}. To obtain a signal with time asymmetry also at short lags, add an independent three-state ring of total rate one and clockwise probability $0.52$. Record its full state together with parity. The six-symbol recorder violates the same inequality although $B_2<1$ (Table~\ref{tab:cam}).
+
+\begin{table}[h]
+ \caption{\label{tab:cam}Exact matrix-exponential enumeration, rounded to six places. In the last row the added observable is independent of the hidden ring.}
+ \begin{ruledtabular}
+ \begin{tabular}{lrrr}
+ Recorded variables & $B_2$ & $B_4$ & $B_4-B_2^2$ \\ \hline
+ All four states & 0.707443&0.547217&0.046741\\
+ Parity &1.000000&0.961377&$-0.038623$\\
+ Parity and extra ring &0.986776&0.947459&$-0.026267$
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+One does not need to estimate five-frame total variation with a potentially large upward bias. Fix a test $z$ on five-frame words with $z(w^R)=-z(w)$ and $|z|\le1$, for example from independent training data. On $N$ independent stationary movies let $\widehat T$ be its empirical mean and $\widehat d$ the empirical total variation between the first three frames and their reversal. Put
+\begin{equation}
+ r=\sqrt{2\log(2/\alpha)/N},\quad d=\min(1,\widehat d+r).
+ \label{eq:rad}
+\end{equation}
+A level-$\alpha$ rejection rule for the stationary Markov null with even variables is
+\begin{equation}
+ \widehat T-r>2d-d^2 .
+ \label{eq:reject}
+\end{equation}
+Indeed $\E z\le 1-B_4$ and $\E\widehat d\ge1-B_2$ by convexity. Replacing one sample changes $\widehat d$ by at most $2/N$. The bounded differences inequality and Hoeffding's bound give $1-B_2\le d$ and $\widehat T-r\le1-B_4$ simultaneously with probability at least $1-\alpha$. Apply Eq.~\eqref{eq:word}. The same samples may be used for both estimates. A reproducible synthetic example with $N=500\,000$ and $\alpha=0.01$ using the last row of Table~\ref{tab:cam} has a positive rejection margin of $0.01174$. This test rules out a proposed observation model. Nonstationarity and an incorrect time-reversal convention are alternative explanations of a violation.
+
+\subsection{A cubic delay with continuous observation}
+
+The loss of the Markov signature in the hidden example persists when every observed change is time stamped. Write $B_{\rm par}(T)$ for overlap of the whole parity record. The recording map preserves every jump time. It discards only the distinction between the two microscopic states of a given parity. Then
+\begin{equation}
+ 1-B_{\rm par}(T)=\tfrac12|J(a-c)(b-d)|\,T^3+O(T^4).
+ \label{eq:cubic}
+\end{equation}
+Thus the initial gain in accuracy vanishes to second order, although the gain subsequently becomes positive. Such delayed onset is forbidden by Eq.~\eqref{eq:hazard}.
+
+Here is the sector calculation. Denote holding times, including censored first and last intervals, by $u,v,w,\ldots$. Subtract the density of the reversed record from the density starting at even parity. For one jump the difference is
+\[
+ J(\ee^{-au}-\ee^{-cu})(\ee^{-bv}-\ee^{-dv}).
+\]
+For two jumps it is
+\[
+ J(b\ee^{-bv}-d\ee^{-dv})
+   (\ee^{-au-cw}-\ee^{-cu-aw}).
+\]
+Only microscopic paths with distinct endpoints contribute to the latter. For three jumps set the holding factors to one at leading order. The difference is $-J(a-c)(b-d)+O(T)$, obtained by subtracting the odd and even three-jump intensities. For example the constant is the row vector $(1/a,-1/b,1/c,-1/d)$ times the cube of the off-diagonal rate matrix times $\one/Z$. The leading absolute contributions for odd starts are identical. They cancel the factor $1/2$ in the definition of total variation. The simplex integrals of $uv$, $|u-w|$, and $1$ in the respective sectors all equal $T^3/6$. Four or more jumps have probability $O(T^4)$ by bounded rates. This proves Eq.~\eqref{eq:cubic} and exhibits how the time of a jump can encode a hidden direction.
+
+\section{Discussion}
+
+A fixed mean dissipation imposes a best possible accuracy for continuous-time Markov dynamics. It provides no positive lower bound on the \emph{advantage} of a detector over random guessing. For example choose a homogeneous three-state ring with affinity $a$ per jump and total rate $\sigma/[a\tanh(a/2)]$. The no-jump path alone forces $B(T)\to1$ at any fixed $T$ as $a\to\infty$. At the opposite end, $a\downarrow0$ gives the Brownian optimum. This follows directly by expanding $b(y)$ at fixed $y$ and using dominated convergence in Eq.~\eqref{eq:all}. Intermediate overlaps follow by continuity.
+
+This range concerns a single duration. The entire curve of overlaps is more constrained. The same spectral representation that yields the sharp error floor also forces a decreasing rate of loss of uncertainty. An observer with partial information may miss the first events that indicate the direction of time \cite{coarseobs,har}. Failure of the resulting shape inequalities can be detected without constructing a hidden-state model. A successful test does not certify absence of hidden dissipation \cite{skinner}.
+
+Several distinctions matter for applications. A forced time-dependent protocol need not satisfy the semigroup argument. Under momentum reversal the endpoint operation in the midpoint transform includes an involution, and the self-adjoint contraction used here requires a new justification. A stopping-time test \cite{roldan} makes a different decision from a deterministic-duration movie. Finally, the distribution-free converse in Theorem~\ref{th:main} changes the available rates. Describing the entire set of profiles under simultaneous restrictions on entropy, activity and state count would require additional conditions.
+
+\appendix
+\section{Numerical procedure}\label{app:numeric}
+
+For a common positive jump entropy $a_0=\log[p/(1-p)]$ in the clockwise direction, the spectrum in Eq.~\eqref{eq:graph} is periodic in $\theta=a_0 y$. The pushforward of the Cauchy weight in Eq.~\eqref{eq:main} modulo $2\pi$ has density
+\[
+ \frac{1-z^2}{2\pi(1-2z\cos\theta+z^2)},\qquad z=\ee^{-a_0/2}.
+\]
+The independent-jump curve of Fig.~\ref{fig:window}(a) uses the difference of Poisson counts with means $4pT/Z$ and $4(1-p)T/Z$. For the full ring we conjugate $K_y$ by $\diag(\sqrt{\pi_i})$ to form an ordinary Hermitian matrix. Doubling the 256-angle quadrature changes the overlap by less than $3\times10^{-14}$ on the plotted grid. Independent uniformization at rate $\max_i q_i$, retaining the signed count and truncating the Poisson tail below $10^{-14}$, agrees to the same tolerance at 31 times. These are numerical cross-checks.
+
+For Fig.~\ref{fig:window}(b), let $E_j$ be the diagonal projector onto states emitting label $j$, $P=\exp(\Delta L)$, and $\pi$ a row. A word $w=(i_0,\ldots,i_n)$ has probability
+\[
+ p_w=\pi E_{i_0}P E_{i_1}\cdots P E_{i_n}\one .
+\]
+We sum $\min(p_w,p_{w^R})$ over words. The synthetic test samples from the six-symbol word probabilities, with sign statistic fixed by the known alternative before sampling. The accompanying Python script \texttt{time\_arrow.py} regenerates the figure, numerical diagnostics and rejection example on a CPU. No external data were used.
+
+\begin{thebibliography}{99}
+\bibitem{seif} Udo Seifert, \href{https://doi.org/10.1088/0034-4885/75/12/126001}{Stochastic thermodynamics, fluctuation theorems and molecular machines}, Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+
+\bibitem{parr} J. M. R. Parrondo, C. Van den Broeck, and R. Kawai, \href{https://doi.org/10.1088/1367-2630/11/7/073008}{Entropy production and the arrow of time}, New J. Phys. \textbf{11}, 073008 (2009).
+
+\bibitem{feng} Edward H. Feng and Gavin E. Crooks, \href{https://doi.org/10.1103/PhysRevLett.101.090602}{Length of Time's Arrow}, Phys. Rev. Lett. \textbf{101}, 090602 (2008).
+
+\bibitem{roldan} Édgar Roldán, Izaak Neri, Meik Dörpinghaus, Heinrich Meyr, and Frank Jülicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+
+\bibitem{hase1} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers}, arXiv:2605.24365 (2026).
+
+\bibitem{hase2} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2610.26617}{Statistical decision theory in thermodynamics}, arXiv:2610.26617 (2026).
+
+\bibitem{salazar} Domingos S. P. Salazar, \href{https://doi.org/10.1103/PhysRevE.104.L062101}{Detailed fluctuation theorem bound for apparent violations of the second law}, Phys. Rev. E \textbf{104}, L062101 (2021).
+
+\bibitem{pig} Todd R. Gingrich, Jordan M. Horowitz, Nikolay Perunov, and Jeremy L. England, \href{https://doi.org/10.1103/PhysRevLett.116.120601}{Dissipation Bounds All Steady-State Current Fluctuations}, Phys. Rev. Lett. \textbf{116}, 120601 (2016).
+
+\bibitem{piet} Patrick Pietzonka, Andre C. Barato, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.93.052145}{Universal bounds on current fluctuations}, Phys. Rev. E \textbf{93}, 052145 (2016).
+
+\bibitem{finite} Patrick Pietzonka, Felix Ritort, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.96.012101}{Finite-time generalization of the thermodynamic uncertainty relation}, Phys. Rev. E \textbf{96}, 012101 (2017).
+
+\bibitem{kernel} A. Vedaldi and A. Zisserman, \href{https://doi.org/10.1109/TPAMI.2011.153}{Efficient Additive Kernels via Explicit Feature Maps}, IEEE Trans. Pattern Anal. Mach. Intell. \textbf{34}, 480--492 (2012).
+
+\bibitem{coarseobs} Cai Dieball and Aljaž Godec, \href{https://doi.org/10.1063/5.0251089}{Perspective: Time irreversibility in systems observed at coarse resolution}, J. Chem. Phys. \textbf{162}, 090901 (2025).
+
+\bibitem{har} Pedro E. Harunari, Annwesha Dutta, Matteo Polettini, and Édgar Roldán, \href{https://doi.org/10.1103/PhysRevX.12.041026}{What to Learn from a Few Visible Transitions' Statistics?}, Phys. Rev. X \textbf{12}, 041026 (2022).
+
+\bibitem{skinner} Dominic J. Skinner and Jörn Dunkel, \href{https://doi.org/10.1073/pnas.2024300118}{Improved bounds on entropy production in living systems}, Proc. Natl. Acad. Sci. U.S.A. \textbf{118}, e2024300118 (2021).
+\end{thebibliography}
+\end{document}
