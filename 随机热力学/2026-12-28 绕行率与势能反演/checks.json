@@ -48,5 +48,49 @@
     "s=0, n odd": 0,
     "s=0.5j, n even": 0
   },
-  "note": "Numerical comparisons only. The analytic theorem does not use quadrature."
+  "genus_three_quartic_sections_exact": [
+    {
+      "s": "-2",
+      "det": "4",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "-1/1000",
+      "det": "1/500",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "0",
+      "det": "0",
+      "rank": 3,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1/1000",
+      "det": "-1/500",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1/10",
+      "det": "-1/5",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1",
+      "det": "-2",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "2",
+      "det": "-4",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    }
+  ],
+  "note": "Exact quartic rank tests. Numerical genus-two comparisons. No theorem uses quadrature."
 }

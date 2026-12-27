@@ -1,4 +1,4 @@
-"""Genus two checks. No simulated paths, fitting, or random inputs.
+"""Genus two and three checks. No simulated paths, fitting, or random inputs.
 
 Use the normalization of the double cover y^2=F(z) of the square torus,
 F(z)=theta(z-a) theta(z+a) / theta(z)^2, a=1/4. See the paper for
@@ -132,6 +132,55 @@ def variance():
     return rows
 
 
+def quartic_checks():
+    """Exact complex rational arithmetic for the genus-three sections.
+
+    x runs through the roots of a monic quartic. Test the bilinear
+    residue identity, and the real rank of the Hermitian equations.
+    """
+    from fractions import Fraction as Rat
+    from itertools import permutations
+    from math import prod
+
+    def mul(v,w):
+        a,b=v
+        c,d=w
+        return a*c-b*d, a*d+b*c
+
+    def inv(v):
+        a,b=v
+        return (a/(a*a+b*b),-b/(a*a+b*b))
+
+    def det(mat):
+        return sum((-1)**sum(p[i]>p[j] for i in range(4) for j in range(i+1,4))
+                   *prod(mat[i][p[i]] for i in range(4)) for p in permutations(range(4)))
+
+    def complex_sum(words):
+        return tuple(sum(v[i] for v in words) for i in (0,1))
+
+    results = []
+    for s in [Rat(-2),Rat(-1,1000),Rat(0),Rat(1,1000),Rat(1,10),Rat(1),Rat(2)]:
+        xs = [(Rat(j),s if j==2 else Rat(0)) for j in [-1,0,1,2]]
+        weights = []
+        for x,y in xs:
+            slope = (Rat(1),Rat(0))
+            for a,b0 in xs:
+                if (x,y)!=(a,b0):
+                    slope = mul(slope,(x-a,y-b0))
+            weights.append(inv(slope))
+        for _ in range(3):
+            assert complex_sum(weights)==(0,0)
+            weights = [mul(w,t) for w,t in zip(weights,xs)]
+        H = [[1,x,y,x*x+y*y] for x,y in xs]
+        # The minor from rows 0,1,2 and columns 0,1,3 is always nonzero.
+        assert [x[3] for x in H[:3]]==[1,0,1]
+        value=det(H)
+        assert abs(value)==2*abs(s)
+        results.append(dict(s=str(s),det=str(value),rank=4 if value else 3,
+                            bilinear_residues_zero=True))
+    return results
+
+
 def main():
     error = check_form()
     reference = coefficients(160,16,14)
@@ -154,6 +203,7 @@ def main():
     assert all(abs(limit(n,.5j))<1e-12 for n in FREQ if n%2==0)
     table("projection.csv",rows)
     table("variance.csv",var)
+    quartics = quartic_checks()
     info = dict(phase="theta=2 pi Re(z)",critical_values=[-.25,.25],
                 theta_terms=M,frequencies=FREQ.tolist(),offsets=[str(s) for s in SHIFTS],
                 tests=len(rows),genus=2,form_residual=float(error),
@@ -161,7 +211,8 @@ def main():
                 max_refinement_gap=float(gap),max_asymptotic_error_n_ge_95=float(last),
                 variance_checks=len(var),max_variance_ratio_error=float(max(x["ratio_error"] for x in var)),
                 expected_limit={"s=0, n odd":0,"s=0.5j, n even":0},
-                note="Numerical comparisons only. The analytic theorem does not use quadrature.")
+                genus_three_quartic_sections_exact=quartics,
+                note="Exact quartic rank tests. Numerical genus-two comparisons. No theorem uses quadrature.")
     (BASE/"checks.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf8",newline="\n")
     print(gap,last,error,info["max_variance_ratio_error"])
     for row in rows[-6:]:
