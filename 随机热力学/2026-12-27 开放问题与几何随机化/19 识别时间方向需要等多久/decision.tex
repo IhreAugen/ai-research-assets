@@ -1,0 +1,389 @@
+% Compile with tectonic decision.tex or pdfLaTeX / BibTeX / pdfLaTeX twice.
+% Complete proofs and finite-sum verification are in decision_proofs.tex.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{RGB}{17,84,114}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Optimal Decision Times under Intermittent Entropy Production},pdfauthor={}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\raggedbottom
+\begin{document}
+\title{Optimal Decision Times under Intermittent Entropy Production}
+\date{28 December 2026, research draft}
+\begin{abstract}
+How long must one observe a stationary trajectory to tell which way time runs?
+We construct smooth driven diffusions with a fixed mean entropy production rate
+and an arbitrarily long wait for informative motion.
+The mean time of a likelihood threshold contains a contribution set by
+the long-time entropy variance, with a bounded remainder uniform in the
+clock profile and in thresholds bounded away from zero. We determine the
+fastest physical decision time at prescribed error, uniformly down to
+vanishing errors. For a single concentrated region and fixed error $\eps$, an optimal protocol
+saves a fraction $2\eps$ of the waiting time relative to the corresponding
+likelihood threshold. With several such regions the optimal allocation is
+set by the lower quantiles of their waiting timescales.
+We also derive a noncentral chi-square limit for decisions at exponentially
+small error, including the rare incorrect decisions.
+\end{abstract}
+\maketitle
+
+A particle can dissipate steadily on average while spending almost the entire
+record in a region of very slow motion. An observer who starts recording
+at a typical instant then faces two costs. The first is the wait for motion
+that carries evidence. The second is the time needed to accumulate enough
+evidence to answer reliably. These costs enter differently when the observer
+is free to decide when to stop.
+
+The log likelihood for the direction of time is the stochastic entropy
+production~\cite{Roldan,Neri17}. Its drift and noise define a random entropic
+time~\cite{Pigolotti}. For continuous observations the sequential probability
+ratio test (SPRT) uses information optimally in a precise sense~\cite{Info}.
+The classical mean sample size theorem concerns independent, identically
+distributed observations~\cite{Wald}. For dependent observations, asymptotic
+optimality at small error under appropriate regularity conditions is a
+different statement~\cite{Neri22,Info}. In particular, a steady-state
+mean decision time can include an excess entropy term determined by
+the states visited at the decision~\cite{Roldan}.
+
+Here we evaluate that term uniformly for a class of smooth diffusions.
+We solve the physical time optimization to leading order for an
+increasingly concentrated clock, allowing arbitrary sequential rules.
+An explicitly summable example demonstrates a strict gain in speed
+already at fixed parameters. We distinguish error rates over repeated
+decisions from a requirement on the posterior confidence of every answer.
+
+\emph{Experiment.}---Let $M$ be a closed connected Riemannian manifold of
+dimension at least two with normalized volume $\mu$.
+Integrals without a measure use $\mu$.
+Let $u$ be a fixed smooth divergence-free field, nonzero somewhere.
+For a smooth $r>0$ with $\int r=1$, observe a continuous trajectory of
+one of two diffusions
+\begin{equation}
+ L_\pm=\mc L_\pm/r,\qquad
+ \mc L_\pm=\Delta/2\pm u\cdot\nabla .
+ \label{gen}
+\end{equation}
+Both start from $\nu=r\mu$ and are stationary time reversals of each
+other. In the original time a particle $Y$ follows $\mc L_\pm$.
+The laboratory clock advances by $r(Y_v)\dd v$ during $\dd v$.
+The paths recorded in the laboratory are denoted by $X$.
+With $k_{\rm B}=1$, the log likelihood is
+\begin{equation}
+ S_t=\log\frac{\dd P_+}{\dd P_-}\bigg|_{\mc F_t}
+     =2\int_0^t u^\flat\circ\dd X.
+\end{equation}
+Girsanov's formula gives, under $P_\pm$,
+\begin{align}
+ \pm S_t&=\sg A_t+M_t^\pm,\qquad [M^\pm]_t=2\sg A_t,\nonumber\\
+ \sg&=2\int |u|^2,\quad q=2|u|^2/\sg,\quad
+ A_t=\int_0^t\frac{q(X_v)}{r(X_v)}\,\dd v .
+ \label{mart}
+\end{align}
+Thus $\E_\pm A_t=t$. All clock profiles have the same mean dissipation
+rate $\sg$. The field may vanish on open sets.
+
+The symmetric SPRT stops at $\tau_a=\inf\{t:|S_t|=a\}$, $a>0$,
+and answers according to the sign. Continuity and the entropy martingale
+give, for either hypothesis and even from a prescribed point,
+\begin{equation}
+ e_a=\frac{1}{1+\e^a},\qquad
+ \sg\E_{\pm,x} A_{\tau_a}=D(a)=a\tanh(a/2),
+ \label{error}
+\end{equation}
+where $e_a$ is the probability of error~\cite{Neri17,Stop}.
+
+\emph{Uniform waiting cost.}---Let $V_r=\lim_{t\to\infty}
+\var_+(S_t)/t$. For every $a_0>0$ we obtain
+\begin{equation}
+ \boxed{\displaystyle \E_\pm\tau_a
+ = \frac{D(a)}{\sg}+W_r+O(1),\qquad
+ W_r=\frac{V_r-2\sg}{2\sg^2}.}
+ \label{wait}
+\end{equation}
+The remainder is bounded by a constant depending only on $M,u,a_0$,
+simultaneously for all $a\ge a_0$ and all $r$.
+Continuing to collect evidence can make $D(a)$ arbitrarily large.
+Equation~\eqref{wait} still resolves the excess waiting cost
+with bounded additive error. Starting instead from $\mu$ removes
+$W_r$ from this formula.
+
+To understand this result, let $R_\pm=(-\mc L_\pm)^{-1}$ on centered
+functions, with $R_\pm 1=0$, and set $g_\pm=R_\pm(r-q)$.
+The stopped Poisson equation gives
+\begin{equation}
+ \E_{\pm,x}\tau_a=D(a)/\sg+g_\pm(x)
+                    -\E_{\pm,x}g_\pm(X_{\tau_a}).
+ \label{poisson}
+\end{equation}
+The same equation in fixed laboratory time writes $S_t-\sg t$
+as a bounded endpoint difference for fixed $r$ plus a martingale with
+noise field $(2u-\sg\nabla g_+)/\sqrt r$.
+The cross term integrates to zero. Consequently
+\begin{equation}
+ W_r=\tfrac12\int|\nabla g_+|^2=\int(r-q)g_\pm .
+\end{equation}
+The two signs agree by adjointness. Also $\int qg_\pm=O(1)$ since
+$R_\mp(q-1)$ is fixed and bounded.
+
+The key estimate is a uniform bound on the potential at a decision,
+$\sup_{a\ge a_0,r,x}\E_{\pm,x}|g_\pm(X_{\tau_a})|<\infty$.
+For a threshold $h\in[a_0,2a_0]$, the Green potential is controlled
+by the expected laboratory time elapsed in the first unit of original
+time \emph{after} the crossing. A crossing within original time $t\ll1$
+requires a fluctuation of order one in the first half of that interval
+or a fluctuation of order one viewed backward in the last half.
+The two heat-kernel estimates both give an integrable bound
+$Ct^{-\dim M/2}\exp(-b_0/t)$, uniformly in the terminal weighting $r$.
+At long times the survival probability decays exponentially.
+To reach any $a\ge a_0$ one can partition the evidence axis into equal
+steps $h$ in the specified range. Equation~\eqref{error} makes the step
+directions independent with probabilities bounded away from zero.
+Conditioning on the sign of the final step costs a bounded factor.
+This proves~\eqref{wait}. Detailed estimates are given in~\cite{Supp}.
+
+\emph{Concentrating the clock.}---Write $G=(-\Delta)^{-1}$, $G1=0$,
+and define
+\begin{equation}
+ c^{-1}=\int (r-1)G(r-1),\qquad \phi=cG(r-1).
+ \label{capacity}
+\end{equation}
+We consider $c\to0$. Concentrating most of the clock density on a
+small region can make a typical stationary observation arbitrarily slow. The normalization
+implies $\int\phi=0$, $\int r\phi=1$ and $\int|\nabla\phi|^2=c$.
+In fact $\nn{\phi}_{L^2(\mu)}=o(\sqrt c)$.
+The fields $\phi/\sqrt c$ are bounded in $H^1$ and every weak limit
+is centered and harmonic. Compactness gives the assertion.
+Testing the equation for $cg_\pm$ against $\phi$ now gives
+\begin{equation}
+ c W_r\longrightarrow 2
+ \label{two}
+\end{equation}
+without any further shape assumption. Thus the mean wait for every
+fixed confidence diverges like $2/c$, despite constant $\sg$.
+
+For the optimal time we assume in addition
+\begin{equation}
+                   \sup_M\phi\longrightarrow 1 .
+ \label{shape}
+\end{equation}
+This includes smooth probability bumps in shrinking two-dimensional
+disks and angularly uniform thin spherical shells in higher dimensions,
+with a vanishing positive uniform background~\cite{Supp}.
+The Green kernel is bounded below. Its potential becomes flat in
+the region sampled at stationarity, $\nn{\phi-1}_{L^2(\nu)}\to0$.
+A compact elliptic perturbation argument yields
+$\nn{cg_\pm-2\phi}_\infty=o(1)$~\cite{Supp}.
+In particular even the largest mean residual wait is at most
+$(2+o(1))/c$ beyond the cost of acquiring evidence.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{decisions.pdf}
+\caption{Physical time at a prescribed error and the distribution of threshold times.
+(a) Exact finite Fourier sum on the unit three-torus. Both policies have the
+same error under either direction. At $\eps=0.20$ selecting one of two
+positive thresholds saves $6.98\%$ of the mean laboratory time. The selection
+uses an initial coordinate with the same law under both hypotheses.
+(b) Limiting survival functions for $ca\to b$ under~\eqref{shape}. All
+fixed thresholds share the exponential limit. The other curves correspond to
+errors exponentially small in $1/c$.}
+\label{fig}
+\end{figure*}
+
+\emph{Fastest decisions.}---Let $\E_{\rm m}$ and $\Prob_{\rm m}$ denote an equal
+mixture of the two experiments. A rule chooses a stopping time $T$ in the
+observed filtration and a decision at $T$. Define $\mc T_r(\eps)$ as the
+infimum of $\E_{\rm m}T$ over rules with average error at most $\eps$.
+Use $a_\eps=\log[(1-\eps)/\eps]$. Our main result is
+\begin{equation}
+ \boxed{\displaystyle
+ \mc T_r(\eps)=\frac{D(a_\eps)}{\sg}
+             +\frac{2(1-2\eps)+o(1)}{c}.}
+ \label{optimal}
+\end{equation}
+Under~\eqref{shape} the remainder $o(1)$ in the numerator is uniform on
+$0<\eps\le1/2$. The same expansion holds when both errors are required
+to be at most $\eps$ and the larger of the two means is minimized.
+Only the original path data are needed to attain this precision.
+
+The distinction between the two time measures is already visible in the
+posterior. At a finite stopping time the smaller posterior probability is
+$\ell(S_T)=1/(1+\e^{|S_T|})$. Every admissible rule has
+$\E_{\rm m}\ell(S_T)\le\eps$. Equation~\eqref{mart} and the stopped
+likelihood identity imply
+\begin{equation}
+ \sg\E_{\rm m}A_T=\E_{\rm m}D(|S_T|)\ge D(a_\eps),
+ \label{enttime}
+\end{equation}
+by convexity and monotonic decrease of
+$(1-2p)\log[(1-p)/p]$ on $(0,1/2]$.
+The SPRT attains equality. It also stops at the earliest possible instant
+if the posterior error of \emph{each} answer must be at most $\eps$.
+The constraint in~\eqref{optimal} concerns repeated decisions.
+At fixed $\eps\in(0,1/2)$ the SPRT uses $(2+o(1))/c$ laboratory time.
+A fraction $2\eps$ of this time can be saved by allowing heterogeneous
+confidence across records.
+
+For a lower bound, compare $T$ with an arbitrary $\tau_a$.
+On $F=\{T<\tau_a\}$ the smaller posterior exceeds $1/(1+\e^a)$.
+Hence $\Prob_{\rm m}(F)\le(1+\e^a)\eps$.
+If we continue observing on $F$, the conditional expected additional
+entropic time is bounded by $(a-S_T)/\sg$ under $P_+$ and by
+$(a+S_T)/\sg$ under $P_-$. Averaging with the posterior and using
+the potential difference in~\eqref{poisson} yields
+\begin{align}
+ \E_{\rm m}(\tau_a-T)_+
+ &\le \frac{2+o(1)}{c}\Prob_{\rm m}(F)\nonumber\\
+ &\quad+\frac{1}{\sg}\E_{\rm m}\big[{\bf1}_F(a-D(|S_T|))\big].
+ \label{residual}
+\end{align}
+The estimate is uniform in the rule. For $\eps$ tending to a positive
+limit, use $\E_{\rm m}T\ge\E_{\rm m}\tau_a-\E_{\rm m}(\tau_a-T)_+$.
+Multiply by $c$, take the clock limit at fixed $a>0$, then send $a$
+to zero. This gives the lower bound in~\eqref{optimal}.
+
+If $\eps\to0$, set $d=\min(a_\eps/2,c^{-1/2})$ and $a=a_\eps-d$.
+Then $\Prob_{\rm m}(F)\le 2\e^{-d}$. The last expectation
+in~\eqref{residual} is $O(\e^{-d})$ even when $a_\eps$ is arbitrarily
+large. Indeed $x-D(x)$ is bounded for $x\ge0$,
+$(a-x)_+\le\e^{a-x}$ and $\E_{\rm m}\e^{-|S_T|}\le2\eps$.
+Since $D(a_\eps)-D(a)=O(d)=o(1/c)$ this proves the required additive
+precision. The argument for every convergent sequence of errors yields
+uniformity by compactness.
+
+For $\eps\to0$ the SPRT itself attains~\eqref{optimal} to the stated
+precision. For a positive limiting error, choose a strict threshold
+$h\to\infty$ with $ch\to0$. Partition the initial state space into
+two sets of equal $\nu$ mass with total mass
+$(\eps-e_h)/(1/2-e_h)$ and their complement. Give opposite immediate
+answers on the two sets and run the strict test on the complement.
+Both errors are exactly $\eps$ by~\eqref{error}. The uniform bound
+on $cg_\pm$ gives the upper bound for both mean times.
+A common deadline gives a second implementation described below.
+
+\emph{Finite example with no immediate answers.}---Take the unit
+three-torus, $u=(4,0,0)$, and a positive trigonometric polynomial
+\begin{equation}
+ r=\tfrac18+\tfrac78 F_{32}(x_2)F_{32}(x_3),\qquad
+ F_N(s)=\frac{\sin^2(\pi N s)}{N\sin^2(\pi s)}.
+ \label{finite}
+\end{equation}
+Here $\sg=32$. The original-time threshold is the exit of the lifted
+longitudinal displacement from $(-a/8,a/8)$.
+The transverse Brownian motion is independent of this exit.
+For transverse Fourier coefficients $r_m$ and
+$\omega_m=\sqrt{1+\pi^2|m|^2/4}$ one obtains
+\begin{align}
+ M(a):=\E_\pm\tau_a&=\frac{D(a)}{32}\nonumber\\
+ &+\sum_{m\ne0}\frac{|r_m|^2}{2\pi^2|m|^2}
+ \left[1-\frac{\cosh(a/2)}{\cosh(a\omega_m/2)}\right].
+ \label{finiteM}
+\end{align}
+Only $|m_j|<32$ contribute. At error $1/5$, a common threshold
+$a=\log4$ gives $M(a)\simeq0.43158916$.
+Choose $a=\log(11/9)$ when $X_1(0)<3/8$ and $a=\log19$ otherwise.
+The initial longitudinal coordinate is uniform and independent of the
+waiting dynamics. Both hypotheses still have error
+$(3/8)(9/20)+(5/8)(1/20)=1/5$ and the new mean is
+$0.40147439$ to eight decimal places. This comparison
+[Fig.~\ref{fig}(a)] uses continuous monitoring, deterministic rules,
+and positive observation times for every record almost surely.
+Numerical enclosures and an independent boundary-value check
+are given in~\cite{Supp}.
+
+\emph{First-passage law.}---Under~\eqref{shape}, for any $a=a_r\ge a_0>0$
+with $ca\to b<\infty$, we find
+\begin{equation}
+ c\tau_a \ \Longrightarrow\  \chi'^2_2(b/\sg).
+ \label{cdf}
+\end{equation}
+This is the noncentral chi-square distribution with two degrees of
+freedom and noncentrality $b/\sg$ [Fig.~\ref{fig}(b)].
+All positive moments converge, and the limit is the same conditional on
+either decision. In particular, the variance of $c\tau_a$ tends to
+$4(1+b/\sg)$. The ordinary exponential law at $b=0$ applies to every
+fixed positive threshold. We also compute the prelimit transforms
+on $\mathbb S^1\times\mathbb S^2$ for smooth clock profiles with
+a known Green energy. Direct radial resolvents approach the three
+predicted laws without fitting parameters~\cite{Supp}.
+
+The mechanism is an initial waiting time sampled from stationarity,
+followed by independent visits to the slow region.
+For $x>0$ the clock $C_x=c\int_0^{x/c}r(Y_v)\dd v$ satisfies
+\begin{equation}
+ \lim \E_\nu\e^{-\lambda C_x}
+ =\frac{1}{1+2\lambda}
+   \exp\!\left[-\frac{x\lambda}{1+2\lambda}\right].
+ \label{lawC}
+\end{equation}
+One obtains~\eqref{lawC} by resolving the generator
+$\mc L_\pm/c-\lambda r$ and testing against $1$ and $\phi$.
+The first factor comes from the starting distribution $r\mu$.
+The second describes a compound Poisson process of rate $1/2$
+and independent exponential jumps of mean $2$.
+For $b>0$ the original exit time multiplied by $c$ concentrates at
+$b/\sg$. At $b=0$ the initial factor survives even though the original
+scaled time vanishes. A uniform short-time comparison is essential
+here~\cite{Supp}. The stopped likelihood on a specified decision
+has constant value, allowing even exponentially unlikely wrong answers
+to be evaluated under the reversed experiment.
+
+For fixed $\eps$ one may now run a strict test $h\to\infty$, $ch\to0$,
+with a deadline $t/c$. At the deadline take the more likely direction.
+The limiting upper bound on average error is $\e^{-t/2}/2$.
+The scaled mean time tends to $2(1-\e^{-t/2})$. Approaching
+$t=-2\log(2\eps)$ from above attains the leading optimum
+using only elapsed time and accumulated evidence.
+
+
+\emph{Several slow regions.}---The saving need not be proportional to
+the fraction of early answers. Suppose $r=\sum_i w_i r_i$ is a finite
+mixture of normalized profiles with fixed $w_i>0$, each obeying
+\eqref{capacity}--\eqref{shape} with its own $c_i,\phi_i$.
+Assume $\int r_i\phi_j\to0$ for $i\ne j$, as for traps around distinct
+centers, and put $h_i=\lim cw_i/c_i>0$. Then $\sum_i w_i h_i=1$.
+The optimal time becomes
+\begin{align}
+ \mc T_r(\eps)&=\frac{D(a_\eps)}{\sg}
+     +\frac{2Q(1-2\eps)+o(1)}{c},\nonumber\\
+ Q(p)&=\min_{\substack{0\le f_i\le1\\\sum_iw_i f_i=p}}
+                \sum_i w_i h_i f_i .
+ \label{quant}
+\end{align}
+At fixed error one can retain the cheapest fraction $1-2\eps$ for
+strict testing, selecting it by the initial potential $\phi(X_0)$.
+The mixture label need never be observed. For the converse, before a
+small evidence threshold the expected potential from any other trap
+is $o(1)$ conditional on the initial region. The stopped Poisson
+equation applied to each component gives this estimate and permits
+the residual bound~\eqref{residual} to be priced separately in each
+region~\cite{Supp}.
+
+For example, with equal weights and $h_1=1/2$, $h_2=3/2$, at error
+$1/5$ the limiting scaled optimum is $0.8$. Allocating early answers
+uniformly over both regions would cost $1.2$, and the common threshold
+costs $2$. The same weights and time scales enter the measurable
+fixed-threshold survival law
+$\sum_i w_i\exp[-t/(2h_i)]$ for $c\tau_a$.
+A mixture of waiting times in ordinary threshold data thus predicts
+the leading gain from an adaptive stopping protocol.
+
+The results identify two distinct experimental regimes.
+At fixed error, waiting for a uniformly high confidence across records
+can waste an order-one fraction of laboratory time. At very small error,
+the threshold rule recovers the optimal mean to additive $o(1/c)$.
+The scale at which the cost of further evidence competes with the wait
+is set by $c\log(1/\eps)/\sg$.
+The bound~\eqref{wait} makes this crossover accessible through fixed-time
+measurements of the entropy variance.
+
+\bibliography{decision_refs}
+\end{document}

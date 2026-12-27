@@ -1,0 +1,1196 @@
+% Companion analysis. Compile with tectonic decision_proofs.tex or pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,fancyhdr}
+\definecolor{ink}{HTML}{123B54}
+\definecolor{accent}{HTML}{16675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={},
+ pdftitle={Proofs and verification for Optimal Decision Times under Intermittent Entropy Production}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Optimal decision times under intermittent entropy production}
+\fancyhead[R]{\small\color{ink} Companion analysis}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mD}{\mathsf D}
+\newcommand{\calL}{\mathcal L}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\bfseries\color{accent} RESEARCH DRAFT\quad / \quad PROOFS AND VERIFICATION}\\[7pt]
+{\LARGE\bfseries\color{ink} Optimal Decision Times under\\[3pt] Intermittent Entropy Production}\\[7pt]
+{\small 28 December 2026}
+\end{center}
+
+A stationary experiment can have long periods of negligible evidence at a
+fixed mean rate of dissipation. These notes prove a uniform estimate on
+the state sampled at an evidence threshold, identify the resulting delay
+from the entropy variance, and optimize the mean laboratory time over
+sequential tests. They include full proofs of the first-passage limit,
+a many-region extension, a finite Fourier calculation and an independent diffusion check. All quantities
+are defined here so the arguments can be read independently.
+
+\section{Experiment, clocks and the stopping criterion}
+
+Let $M$ be a smooth closed connected Riemannian manifold of dimension
+$d\ge2$, with normalized Riemannian volume $\mu$. Unlabeled integrals
+and $L^p$ norms use $\mu$. Fix a smooth vector field $u$ with
+$\divg u=0$ and $u\not\equiv0$. The clock density $r$ is smooth and
+strictly positive with $\int r=1$. Its derivatives and ellipticity bounds
+need not be uniform across experiments. Set
+\[
+ \calL_\pm=\Delta/2\pm u\cdot\nabla,\qquad
+ L_\pm=\calL_\pm/r,\qquad \nu=r\mu,\qquad
+ \sg=2\int |u|^2,\qquad q=2|u|^2/\sg .
+\]
+The sign convention is $\Delta\le0$. In original time $v$ let $Y$ have
+generator $\calL_\pm$. Its laboratory time is
+$B_v=\int_0^v r(Y_s)\,\dd s$. Then $X_t=Y_{B^{-1}(t)}$ has generator
+$L_\pm$. Under either hypothesis the starting distribution is $\nu$
+unless a different one is explicitly indicated. Thus $X$ is stationary.
+The two hypotheses are stationary time reversals since
+$\calL_+^*=\calL_-$ in $L^2(\mu)$ and $L_+^*=L_-$ in $L^2(\nu)$.
+
+Write $P_\pm$ for the path laws and $\mc F_t$ for the observed
+filtration. With $k_{\rm B}=1$, Girsanov's identity and the vanishing
+divergence give
+\begin{equation}
+ S_t=\log\left.\frac{\dd P_+}{\dd P_-}\right|_{\mc F_t}
+    =2\int_0^t u^\flat\circ\dd X,\qquad
+ A_t=\int_0^t\frac{q(X_s)}{r(X_s)}\,\dd s .
+ \label{eq:entropy}
+\end{equation}
+Here $\flat$ is metric duality. One can first compute the likelihood in
+the original time and then change time, since $B_v$ is a common
+path functional and its inverse at fixed $t$ is bounded for fixed
+$r,t$. Under $P_\pm$ the evidence in favor of the true hypothesis has
+the form
+\begin{equation}
+ \pm S_t=\sg A_t+M_t^\pm,\qquad
+ [M^\pm]_t=2\sg A_t,\qquad \E_\pm A_t=t .
+ \label{eq:ito}
+\end{equation}
+In particular the dissipation rate is the same for all $r$.
+The time-change and likelihood viewpoints are classical
+\cite{Roldan,Neri17,Pigolotti,Stop}. The conclusions below concern
+laboratory durations.
+
+For $a>0$ define $\tau_a=\inf\{t:|S_t|=a\}$, and denote by
+$\zeta_a$ its original-time counterpart. Put
+$\widetilde S_v=S_{B_v}$. Then
+\begin{equation}
+ \tau_a=\int_0^{\zeta_a}r(Y_v)\,\dd v,\qquad
+ A_{\tau_a}=\int_0^{\zeta_a}q(Y_v)\,\dd v .
+ \label{eq:two}
+\end{equation}
+Several estimates will use fixed, original-time transition kernels
+$p_v^\pm(x,y)$ with respect to $\mu$. We record their required bounds
+to clarify uniformity. For constants depending only on $M,u$,
+\begin{equation}
+ \sup_{x,y}p_v^\pm(x,y)\le C v^{-d/2}\ (0<v\le 2),\qquad
+ \sup_{x,y}|p_v^\pm(x,y)-1|\le C\e^{-\kappa v}\ (v\ge1).
+ \label{eq:heat}
+\end{equation}
+For the first bound one may apply the compact-manifold Nash inequality
+$\nn f_2^{2+4/d}\le C(\nn{\nabla f}_2^2+\nn f_2^2)\nn f_1^{4/d}$
+to $P_v^\pm f$. The drift drops out of the $L^2$ energy and both
+semigroups are $L^1$ contractions. Integration gives the
+$L^1\to L^2$ bound $Cv^{-d/4}$, and duality and composition give the
+kernel estimate. For the second bound use the Poincar\'e inequality on
+mean-zero functions, with a fixed smoothing interval at each end.
+
+For each $0<s<1$ the original-time expectation
+$\E_{\pm,x}\exp(\mp s\widetilde S_v)$ is bounded by $C_s\e^{-\kappa_s v}$.
+Indeed the tilted operator is
+$\Delta/2\pm(1-2s)u\cdot\nabla-\sg s(1-s)q$. The form
+$\nn{\nabla f}_2^2/2+\sg s(1-s)\int q|f|^2$ has a positive lower
+bound on the $L^2$ unit sphere by compactness, connectedness and
+$\int q=1$. Smoothing at one fixed positive time gives the uniform
+pointwise bound. In particular
+\begin{equation}
+ \sup_x \Prob_{\pm,x}(\zeta_a>v)\le C_s\e^{sa-\kappa_s v}.
+ \label{eq:exitTail}
+\end{equation}
+All finite thresholds are hit with finite mean for each $r$. Optional
+stopping of $\exp(\mp S_t)$, bounded before exit, and of the
+square-integrable stopped martingale in~\eqref{eq:ito} gives
+\begin{equation}
+ \Prob_{\pm,x}(\pm S_{\tau_a}=-a)=e_a=\frac1{1+\e^a},\qquad
+ \sg\E_{\pm,x} A_{\tau_a}=D(a)=a\tanh(a/2).
+ \label{eq:splits}
+\end{equation}
+Neither quantity depends on the starting point.
+
+\paragraph{Admissible tests.}
+A sequential test consists of a stopping time $T$ and
+an $\mc F_T$-measurable decision $\widehat H\in\{+,-\}$. Independent
+randomization may be included but will be unnecessary. We require finite
+means under both hypotheses. Write $P_{\rm m}=(P_++P_-)/2$ for the
+mixture on observations and set
+\[
+ \mathcal E(T,\widehat H)
+   =\tfrac12[P_+(\widehat H=-)+P_-(\widehat H=+)].
+\]
+Let $\mc T_r(\eps)$ be the infimum of $\E_{\rm m}T$ subject to
+$\mathcal E\le\eps$. Let $\mc T_r^{\max}(\eps)$ be the infimum of
+$\max(\E_+T,\E_-T)$ subject to both individual errors at most $\eps$.
+The former is a lower bound on the latter.
+
+At $T$, the posterior odds for $+$ versus $-$ are $\exp(S_T)$.
+To justify the stopped likelihood, restrict events of $\mc F_T$ to
+$\{T\le n\}$, use bounded stopping and let $n\to\infty$ under the two
+laws. The smaller posterior probability is
+$\ell(S_T)=1/(1+\exp|S_T|)$. In particular,
+$\E_{\rm m}\ell(S_T)\le\mathcal E(T,\widehat H)$. Since $q/r$ is bounded
+for fixed $r$,~\eqref{eq:ito} implies
+\begin{equation}
+ \sg\E_{\rm m}A_T
+  =\tfrac12(\E_+S_T-\E_-S_T)
+  =\E_{\rm m}D(|S_T|)
+  \ge D(a_\eps),\qquad a_\eps=\log[(1-\eps)/\eps].
+ \label{eq:entropyOptimal}
+\end{equation}
+Here $0<\eps\le1/2$ and $x\mapsto(1-2x)\log[(1-x)/x]$ is decreasing
+and strictly convex on $(0,1/2]$, with second derivative
+$1/[x^2(1-x)^2]$. The symmetric threshold attains equality.
+This agrees with information optimality for continuous likelihoods
+\cite{Info}. The independent-observation theorem~\cite{Wald} and
+small-error asymptotics for fixed dependent processes~\cite{Neri22}
+have different hypotheses from the joint limit below.
+
+\section{A uniform bound on the state sampled at exit}
+
+Let $R_\pm=(-\calL_\pm)^{-1}$ on mean-zero functions, extended by
+$R_\pm1=0$, and write $g_\pm=R_\pm(r-q)$. The Poisson equation and
+\eqref{eq:two}--\eqref{eq:splits} imply
+\begin{equation}
+ \E_{\pm,x}\tau_a
+ = D(a)/\sg + g_\pm(x)-\E_{\pm,x}g_\pm(Y_{\zeta_a}).
+ \label{eq:poisson}
+\end{equation}
+The starting potential can be arbitrarily large. The terminal
+potential admits a uniform bound.
+
+\begin{lem}\label{lem:terminal}
+For each $a_0>0$ there is a finite $C=C(M,u,a_0)$ such that
+\[
+ g_\pm(x)\ge-C,\qquad
+ \sup_{a\ge a_0,r,x}\E_{\pm,x}|g_\pm(Y_{\zeta_a})|\le C .
+\]
+The supremum ranges over all smooth positive $r$ with $\int r=1$.
+\end{lem}
+\begin{proof}
+Omit the sign when unambiguous. By the integral representation
+$g=\int_0^\infty P_t(r-q)\,\dd t$ and~\eqref{eq:heat},
+\[
+ -C\le g(y),\qquad |g(y)|\le C+\int_0^1 P_t r(y)\,\dd t .
+\]
+First take $h\in[a_0,2a_0]$. By the strong Markov property and Tonelli's
+theorem it suffices to bound
+\begin{equation}
+ \E_x\int_{\zeta_h}^{\zeta_h+1} r(Y_t)\,\dd t
+  =\int_0^\infty
+    \E_x[r(Y_t)\one_{\{\zeta_h\le t\le\zeta_h+1\}}]\,\dd t .
+ \label{eq:window}
+\end{equation}
+For $t\ge2$ the integrand is at most
+$C\Prob_x(\zeta_h\ge t-1)$ by the heat kernel over the last unit of
+time, hence uniformly integrable by~\eqref{eq:exitTail}.
+For $1\le t\le2$ one uses~\eqref{eq:heat} directly.
+
+For $0<t\le1$, the event $\{\zeta_h\le t\}$ requires at least one of
+\[
+ E_1=\left\{\sup_{v\le t/2}|\widetilde S_v|\ge a_0/3\right\},
+ \qquad
+ E_2=\left\{\sup_{v\le t/2}
+       |\widetilde S_t-\widetilde S_{t-v}|\ge a_0/3\right\}.
+\]
+Otherwise all changes relative to the midpoint in the second half
+are smaller than $2a_0/3$. The original-time drift and quadratic
+variation densities of the entropy are bounded independently of $r$.
+The exponential martingale maximal inequality gives
+$\sup_x\Prob_{\pm,x}(E_1)\le C\e^{-b_0/t}$ for some $b_0>0$,
+increasing $C$ for $t$ bounded away from zero. Conditioning at $t/2$
+then gives
+$\E_{\pm,x}[r(Y_t)\one_{E_1}]\le Ct^{-d/2}\e^{-b_0/t}$.
+For $E_2$ first bound the density at $t/2$ by $Ct^{-d/2}$.
+The remaining half is integrated from the stationary original law $\mu$.
+Reverse that half, which changes the drift sign and reverses the line
+integral. The factor $r(Y_t)$ becomes an initial density. Thus
+\[
+ \E_{\pm,x}[r(Y_t)\one_{E_2}]
+ \le Ct^{-d/2}\int r(y)\Prob_{\mp,y}(E_1)\,\dd\mu(y)
+ \le Ct^{-d/2}\e^{-b_0/t}.
+\]
+Both bounds are integrable. This proves~\eqref{eq:window} uniformly for
+$h\in[a_0,2a_0]$.
+
+For general $a\ge a_0$ take $n=\lfloor a/a_0\rfloor$ and $h=a/n$.
+Successively stop whenever the evidence changes by $\pm h$ from its
+previous stopped value. The signs form an independent nearest-neighbor
+walk by~\eqref{eq:splits} and the strong Markov property.
+Both transition probabilities are bounded below by
+$p_0=(1+\e^{2a_0})^{-1}$. Conditional on the past and on either step
+sign, the expected absolute potential at the end of that step is at
+most $C/p_0$. The event that this is the final step is determined by
+the past and that sign. Summing over the disjoint possible final steps
+at first arrival at $\pm n$ proves the bound with no factor of $n$.
+\end{proof}
+
+\section{The waiting cost, the entropy variance and a Green potential}
+
+\begin{thm}\label{thm:wait}
+Write $V_r=\lim_{t\to\infty}\var_+(S_t)/t$. For all $a\ge a_0>0$,
+\begin{align}
+ W_r&=\frac{V_r-2\sg}{2\sg^2}
+    =\int(r-q)g_\pm=\tfrac12\nn{\nabla g_\pm}_2^2,\\
+ \E_\pm\tau_a&=D(a)/\sg+W_r+O_{M,u,a_0}(1).
+ \label{eq:uniformMean}
+\end{align}
+Starting at $\mu$ instead of $\nu$ changes the last formula to
+$D(a)/\sg+O_{M,u,a_0}(1)$.
+\end{thm}
+\begin{proof}
+The equation $L_\pm g_\pm=q/r-1$ converts the centered entropy into
+the endpoint difference $\sg[g_\pm(X_t)-g_\pm(X_0)]$ plus a martingale
+with noise field $(\pm2u-\sg\nabla g_\pm)/\sqrt r$.
+For each fixed $r$ the endpoint is bounded, so its variance and its
+covariance with the martingale contribute $o(t)$.
+Averaging the quadratic variation under $\nu$ and integrating the
+cross term by parts gives $V_r=2\sg+\sg^2\int|\nabla g_\pm|^2$.
+The energies agree by $R_+^*=R_-$. Next,
+$\int q g_\pm=\int(r-q)R_\mp(q-1)=O(1)$ since $q$ is fixed.
+Averaging~\eqref{eq:poisson} and applying Lemma~\ref{lem:terminal} gives
+the result, using $\int g_\pm=0$ for the alternative initial law.
+\end{proof}
+
+Let $G=(-\Delta)^{-1}$ with $G1=0$. For a sequence $r$ define
+\begin{equation}
+ c^{-1}=\int (r-1)G(r-1),\qquad \phi=cG(r-1),\qquad c\to0.
+ \label{eq:c}
+\end{equation}
+At each index $r$ is nonconstant. The Green kernel is bounded below
+by a fixed $-C$. For example, integrate the heat kernel minus its
+stationary density, using nonnegativity for $t\le1$ and exponential
+mixing thereafter. It follows that
+\begin{equation}
+ \phi\ge-Cc,\quad \int\phi=0,\quad \int r\phi=1,\quad
+ \nn{\nabla\phi}_2^2=c,\quad \nn{\phi}_2=o(\sqrt c).
+ \label{eq:phi}
+\end{equation}
+For the last assertion $\phi/\sqrt c$ is bounded in $H^1$, and its
+Laplacian tends to zero against smooth functions since $\int r=1$.
+Every weak limit is harmonic and centered. Compactness gives the
+stated strong limit.
+
+\begin{lem}\label{lem:shape}
+Along any sequence satisfying~\eqref{eq:c}, $cW_r\to2$. If moreover
+$\sup_M\phi$ stays bounded, then
+\begin{equation}
+ \nn{c g_\pm-2\phi}_\infty\to0 .
+ \label{eq:shape}
+\end{equation}
+When $\sup\phi\to1$ we have $\nn{\phi-1}_{L^2(\nu)}\to0$.
+\end{lem}
+\begin{proof}
+Let $w=cg_\pm$. Since $-\calL_\pm w=c(r-q)$, the energy identity and
+\eqref{eq:phi} give
+\[
+ \tfrac12\nn{\nabla w}_2^2
+  = \int\nabla\phi\cdot\nabla w-c\int(q-1)w
+  \le(\sqrt c+Cc)\nn{\nabla w}_2 .
+\]
+Testing instead against $\phi$, the drift term is
+$O(\nn\phi_2\nn{\nabla w}_2)=o(c)$. Thus
+\[
+ \tfrac c2\int r w=\tfrac12\int\nabla\phi\cdot\nabla w
+ =c\int(r-q)\phi+o(c)=c+o(c).
+\]
+This gives $cW_r\to2$.
+
+On the centered continuous functions define the compact operator
+$K_\pm f=\pm 2G\divg(uf)$. Indeed the fixed elliptic operator maps the
+divergence of an $L^p$ field continuously into $W^{1,p}$, which embeds
+compactly into continuous functions when $p>d$. A fixed point is a
+centered $\calL_\pm$-harmonic function and vanishes by elliptic
+regularity and connectedness. The Fredholm alternative shows
+$I-K_\pm$ has a bounded inverse. As
+$(I-K_\pm)w=2\phi-2cG(q-1)$, bounded $\sup\phi$ gives a uniform
+supremum bound on $w$. Moreover $w\to0$ in $L^2(\mu)$, hence
+$K_\pm w$ tends weakly to zero as a distribution. Compactness gives
+uniform convergence to zero and proves~\eqref{eq:shape}.
+The last assertion follows from $\int r\phi=1$ and
+$-Cc\le\phi\le 1+o(1)$.
+\end{proof}
+
+\paragraph{Explicit profiles.}
+Let $V$ be the unnormalized volume. In a smooth coordinate ball about
+the diagonal the Green kernel relative to $\mu$ has leading term
+$[V/(2\pi)]\log(1/\rho)$ with bounded remainder in $d=2$, and
+$\gamma_d\rho^{2-d}(1+o(1))$ for $d\ge3$, where
+$\rho$ is the geodesic distance and
+$\gamma_d=V/[(d-2)|\mathbb S^{d-1}|]$. These local asymptotics follow
+by integrating the leading small-time heat kernel in normal
+coordinates. In the integral the smooth leading coefficient tends
+to one, the next term has an extra factor of time and the part away
+from the diagonal is bounded. The estimates are uniform by compactness.
+
+In two dimensions take smooth probability densities in disks of
+radius $\eta$ bounded by $C\eta^{-2}$ in coordinates. On the disk the
+potential is $[V/(2\pi)]\log(1/\eta)+O(1)$, with the same upper bound
+globally. For the upper bound rescale distances below $\eta$ and use
+local integrability of the logarithm. In higher dimensions use a smooth
+angularly uniform distribution in normal coordinates with radii in
+$[(1-\delta)\eta,(1+\delta)\eta]$, $\delta\to0$. The Euclidean spherical
+average of $|x-R\omega|^{2-d}$ is $\max(|x|,R)^{2-d}$ by the mean value
+property. The local metric distortion is uniformly small even for
+neighboring points. The potential is thus
+$\gamma_d\eta^{2-d}(1+o(1))$ on the shell with the same global upper
+bound. To see the latter, first fix a small normal neighborhood and
+bound the far region uniformly, then send the neighborhood size to zero.
+For either construction, mixing in a vanishing weight of $\mu$ makes
+$r$ strictly positive, preserves the leading self-energy and gives
+$\sup\phi\to1$. For comparison a uniformly filled Euclidean ball in
+$d\ge3$ has interior Newton potential
+$d/2-(d-2)|x|^2/2$ at unit radius. Its maximum divided by its mean is
+$(d+2)/4>1$, so the filled-ball construction generally has a different
+limit.
+
+\section{Physical time optimization}
+
+For a sequence of profiles satisfying~\eqref{eq:c}, assume first
+\begin{equation}
+                       \sup_M\phi\to1 .
+ \label{eq:flat}
+\end{equation}
+For $0<\eps\le1/2$ the following uniform statement includes errors
+tending to zero arbitrarily fast.
+\begin{thm}\label{thm:opt}
+For either $J_r=\mc T_r$ or $J_r=\mc T_r^{\max}$,
+\[
+ \sup_{0<\eps\le1/2}
+ \left|c\left[J_r(\eps)-\frac{D(a_\eps)}{\sg}\right]
+               -2(1-2\eps)\right|\longrightarrow0 .
+\]
+\end{thm}
+\begin{proof}
+For any admissible test and any $a>0$ let $F=\{T<\tau_a\}$.
+The posterior risk bound gives
+\begin{equation}
+ \Prob_{\rm m}(F)\le(1+\e^a)\eps .
+ \label{eq:risk}
+\end{equation}
+On $F$ the mean amount of \emph{additional} $A$ to reach either
+boundary is at most $(a-S_T)/\sg$ under $P_+$ and $(a+S_T)/\sg$
+under $P_-$. This follows by optional stopping of~\eqref{eq:ito} after
+$T$. The remaining thresholds are at distances at most $2a$, so the
+conditional expected duration is finite. The Poisson equation then
+adds $g_\pm(X_T)$ minus the expected final potential to the mean
+laboratory time. By Lemmas~\ref{lem:terminal} and~\ref{lem:shape}
+this difference is bounded above by $(2+o(1))/c$ uniformly in $T,a$.
+Only the uniform \emph{lower} bound on the final potential is used.
+Averaging given the history at $T$ gives
+\begin{align}
+ \E_{\rm m}T&\ge \E_{\rm m}\tau_a-\E_{\rm m}(\tau_a-T)_+ ,\nonumber\\
+ \E_{\rm m}(\tau_a-T)_+
+ &\le\frac{2+o(1)}c\Prob_{\rm m}(F)
+     +\frac1{\sg}\E_{\rm m}\big[\one_F(a-D(|S_T|))\big].
+ \label{eq:residual}
+\end{align}
+If $\eps\to\eps_0>0$, use any fixed $a>0$ in~\eqref{eq:residual},
+multiply by $c$, use~\eqref{eq:uniformMean} and take the limit.
+Letting $a\downarrow0$ after this limit gives
+$\liminf c\E_{\rm m}T\ge2(1-2\eps_0)$. The uniformity
+in~\eqref{eq:uniformMean} near $a=0$ is neither assumed nor needed.
+
+If $\eps\to0$, write $A=a_\eps$ and set
+$d_1=\min(A/2,c^{-1/2})$, $a=A-d_1$. Then $d_1\to\infty$ and
+$\Prob_{\rm m}(F)\le2\e^{-d_1}$. To keep an additive estimate even
+for superexponentially small errors, use
+$x-D(x)=2x/(1+\e^x)\le C$ for $x\ge0$ and
+\[
+ \E_{\rm m}(a-|S_T|)_+\le
+  \e^a \E_{\rm m}\e^{-|S_T|}
+ \le 2\e^a\E_{\rm m}\ell(S_T)\le2\e^{-d_1}.
+\]
+The second term of~\eqref{eq:residual} is therefore $O(\e^{-d_1})$,
+while the first is $o(1/c)$. As $D$ has bounded derivative,
+$D(A)-D(a)=O(d_1)=o(1/c)$. The lower bound follows. This part of the
+argument needs only a uniform bound on $\sup\phi$.
+
+For the upper bound in the latter regime use $\tau_{a_\eps}$
+itself. If $\eps\to\eps_0>0$, take $h\to\infty$ with $ch\to0$.
+For sufficiently small $c$, define
+$\lambda=(\eps-e_h)/(1/2-e_h)\in[0,1]$.
+Partition $M$ into two measurable sets of $\nu$ mass $\lambda/2$
+each and their complement. This is possible because $\nu$ is
+nonatomic. Answer immediately with opposite signs on the two sets and
+run the threshold $h$ on the complement. Each error equals
+$\lambda/2+(1-\lambda)e_h=\eps$.
+By~\eqref{eq:poisson} and the uniform potential estimates the mean
+duration on each retained starting point is bounded above by
+$(2+o(1))/c$. This gives the asserted upper bound for both means.
+Taking convergent subsequences of arbitrary error sequences proves
+uniformity.
+\end{proof}
+
+The option of immediate decisions is dispensable. One may retain the prescribed answers on
+the two sets, deliver them after a small deterministic delay and
+ignore the intervening data. A common deadline using the evidence
+alone is given in Section~\ref{sec:passage}.
+
+\section{First-passage laws and the order of limits}\label{sec:passage}
+
+We start without~\eqref{eq:flat}. On $L^2(\nu)$ define
+\[
+ Hf=cG(rf),\qquad
+ \int F(h)\,\dd m_r(h)=\ip{1}{F(H)1}_{L^2(\nu)}.
+\]
+For each $r$ the operator is compact, self-adjoint and nonnegative.
+The kernel need not be pointwise nonnegative. Positivity of the quadratic
+form follows from the positive inverse of $-\Delta$ on centered functions.
+We have $H1=\phi$, $\int\dd m_r=1$ and $\int h\,\dd m_r=1$.
+Take any subsequence with $m_r\Rightarrow m$.
+Such subsequences always exist by the mean bound and
+$\int h\,\dd m\le1$. Define
+\begin{equation}
+ \chi(\lambda)=\lambda\int_{[0,\infty)}
+           \frac{\dd m(h)}{1+2\lambda h},\qquad \lambda\ge0.
+ \label{eq:chi}
+\end{equation}
+Let $D_0$ be obtained by drawing $h$ from $m$ and waiting an independent
+exponential time of mean $2h$, taking zero if $h=0$.
+Independently let $L$ be a subordinator (a nondecreasing L\'evy process)
+of Laplace exponent $\chi$, with drift $m(\{0\})$ and jump measure
+\[
+ \Pi(\dd s)=\left[\int_{h>0}
+      \frac{\e^{-s/(2h)}}{(2h)^2}\,\dd m(h)\right]\dd s,\qquad s>0 .
+\]
+The L\'evy integrability condition follows from
+$\int s\,\Pi(\dd s)=m((0,\infty))$. Direct integration verifies
+\eqref{eq:chi}. In particular $\E L_x=x$ and
+$\E\e^{-\lambda D_0}=\chi(\lambda)/\lambda$ for $\lambda>0$.
+This is the stationary residual-life initialization of the inverse
+clock, including the atom at zero when there is drift. Related stationary
+initializations, resolvent limits and Green-operator Laplace transforms
+are discussed in~\cite{Inv,TZ,Sz}.
+
+\begin{lem}\label{lem:clock}
+In original time define $C_x=c\int_0^{x/c}r(Y_v)\,\dd v$,
+starting from $\nu$. For all strictly positive times jointly, in
+finite-dimensional distributions,
+\[
+                     C_x\ \Longrightarrow\ D_0+L_x .
+\]
+The delay $D_0$ is common to all these observations. At $x=0$ the
+prelimit process starts at zero, so no such assertion is made there.
+\end{lem}
+\begin{proof}
+Write $\calL$ for either original generator. For fixed $b>0$ and
+$\lambda\ge0$ consider
+$v=(b-\calL/c+\lambda r)^{-1} f$ for $\nn f_2\le1$.
+The energy equation gives
+$\nn v_2=O(1)$, $\nn{\nabla v}_2=O(\sqrt c)$,
+and $\lambda\nn{v}_{L^2(\nu)}^2=O(1)$. Put $\bar v=\int v$.
+For $\lambda>0$ take $g=(I+2\lambda H)^{-1}y$,
+$\nn{y}_{L^2(\nu)}\le1$, and $w=Hg$. We have
+\[
+ -\Delta w=c\left(rg-\int rg\right),\qquad
+ \nn{\nabla w}_2^2=c\ip{g}{Hg}_{L^2(\nu)}=O_\lambda(c).
+\]
+The last estimate uses the boundedness of $h/(1+2\lambda h)^2$
+on $h\ge0$. Also $\nn w_2=o(\sqrt c)$ uniformly over these $y$.
+Indeed any violating sequence would give a bounded sequence
+$w/\sqrt c$ in $H^1$ whose only possible weak limit is centered and
+harmonic, since $\int r|g|\le1$. Compactness gives a contradiction.
+
+Test the resolvent against $w$ in volume measure. The drift contribution
+is bounded by $C\nn w_2\nn{\nabla v}_2/c=o(1)$. The terms involving
+$f$ and $bv$ are also $o(1)$. Thus
+\[
+ \tfrac12\ip{g}{v-\bar v}_{L^2(\nu)}
+     +\lambda\ip{Hg}{v}_{L^2(\nu)}=o(1).
+\]
+By duality
+$\nn{v-\bar v(I+2\lambda H)^{-1}1}_{L^2(\nu)}=o(1)$.
+If $\lambda=0$, testing only with $w=\phi$ gives
+$\int rv=\bar v+o(1)$, which is all that is required.
+The remaining test against $1$ gives $b\bar v+\lambda\int rv=\int f$.
+Consequently, uniformly over the input unit ball,
+\begin{equation}
+ \left\|v-\frac{\int f}{b+\chi(\lambda)}\right\|_2=o(1),\qquad
+ \int rv=\frac{\int f}{b+\chi(\lambda)}\,
+        \E\e^{-\lambda D_0}+o(1).
+ \label{eq:twoMeans}
+\end{equation}
+
+Take consecutive positive interval lengths $t_j$, partial sums
+$x_j=\sum_{i\le j}t_i$, $x_0=0$, and nonnegative $\lambda_j$.
+Integrate the joint Laplace transform of the increments
+$C_{x_j}-C_{x_{j-1}}$ against $\prod_j\e^{-b_j t_j}\dd t_j$.
+By Feynman--Kac and the Markov property this is the product of the
+corresponding resolvents, applied to $1$ and integrated against $\nu$.
+Equation~\eqref{eq:twoMeans}, used from right to left, gives the limit
+\[
+        \E\e^{-\lambda_1D_0}\prod_j(b_j+\chi(\lambda_j))^{-1}.
+\]
+To recover deterministic intervals, take
+$\lambda_j=\sum_{i\ge j}\theta_i$ with $\theta_i\ge0$. The integrands
+are then the transforms of the cumulative variables $C_{x_i}$, hence
+nonincreasing in each interval length. The limiting transform after
+inversion is continuous at strictly positive lengths. To justify
+inversion, weight the bounded integrands by $\exp(-\sum_j t_j)$.
+These finite measures are tight and their Laplace transforms converge
+to those of the claimed limit, so averages on rectangles converge.
+A point at strictly positive lengths is squeezed between averages on
+rectangles immediately above and below it. This proves the
+finite-dimensional convergence.
+\end{proof}
+
+\begin{thm}\label{thm:clock}
+For $a_r\ge a_0>0$ and $ca_r\to b\in[0,\infty)$, under either hypothesis,
+\begin{equation}
+ c\tau_{a_r}\Longrightarrow D_0+L_{b/\sg},\qquad
+ c\,\E_\pm\tau_{a_r}\longrightarrow 2+b/\sg.
+ \label{eq:joint}
+\end{equation}
+The distributional limit holds also conditional on either decision
+sign. The unconditional statement holds jointly for finitely many such
+thresholds, with the same $D_0,L$. If $\sup\phi$ stays bounded, every
+positive moment converges under each of the stated laws.
+\end{thm}
+\begin{proof}
+The mean follows from Theorem~\ref{thm:wait} and
+Lemma~\ref{lem:shape}. First let $b>0$. On bounded original scaled
+intervals,
+\[
+ \sup_{x\le K}|c\widetilde S_{x/c}\mp\sg x|\to0
+ \quad\text{in probability under }P_\pm .
+\]
+The martingale bound is immediate from bounded $q$. For the drift term,
+solve $\calL_\pm p=1-q$ and apply It\^o's formula and the martingale
+maximal inequality. This argument is uniform in the starting point.
+Thus $c\zeta_{a_r}\to b/\sg$ in probability. Monotonicity squeezes
+$C_{c\zeta_{a_r}}$ between $C_{b/\sg-\delta}$ and $C_{b/\sg+\delta}$
+with high probability. Lemma~\ref{lem:clock} and stochastic continuity
+of $L$ give the result, jointly for any finite set of positive $b$.
+
+The edge $b=0$ requires a different estimate. For any fixed $x>0$,
+\begin{align}
+ \E_\pm C_x
+ &=x+c\int rR_\pm(r-1)
+       -c\int_{x/c}^{\infty}\left[\int rP_v^\pm r-1\right]\dd v
+ \longrightarrow x+2 .
+ \label{eq:Cmean}
+\end{align}
+Here the middle term is $cW_r+O(c)$, by the centering convention and
+boundedness of $R_\pm(q-1)$ and $R_\mp(q-1)$. The last integral is
+controlled by~\eqref{eq:heat}. For $ca_r\to0$,
+\[
+ \E_\pm(c\tau_{a_r}-C_x)_+
+ =c\int_{x/c}^\infty
+   \E_\pm[r(Y_v)\one_{\{\zeta_{a_r}>v\}}]\,\dd v
+ \le C c\,\e^{s a_r-\kappa_s(x/c-1)}\to0 .
+\]
+As in Lemma~\ref{lem:terminal}, remove the last unit of original time
+and apply the heat-kernel upper bound, followed by~\eqref{eq:exitTail}.
+The known means therefore imply
+$\lim\E_\pm|c\tau_{a_r}-C_x|=x$.
+Letting $x\downarrow0$ after taking the clock limit proves
+\eqref{eq:joint} at $b=0$ and gives the common delay for any number of
+such thresholds. This argument does not interchange weak convergence
+and expectations. In fact the limiting mean is
+$2\int h\,\dd m+b/\sg$, which can be strictly smaller than $2+b/\sg$.
+
+For the conditional statements first consider bounded thresholds
+$a_r\in[a_0,A_0]$. For a fixed small original time $\delta>0$ put
+$C^{\rm in}_\delta=c\int_0^\delta r(Y_s)\,\dd s$.
+By the same integrated kernel identity as in~\eqref{eq:Cmean},
+$\E C^{\rm in}_\delta\to2$ since $\delta$ is fixed
+and the integral from $\delta$ to infinity is uniformly bounded.
+Furthermore $\E(c\tau_{a_r}-C^{\rm in}_\delta)_+=O_{\delta,A_0}(c)$
+by the kernel bound on $[\delta,2]$ and the exponential tail beyond
+two. Thus the difference tends to zero in $L^1$ at fixed $\delta$.
+As $\delta\downarrow0$, the probability of a crossing before $\delta$
+and the probability of a fixed nonzero change of evidence by $\delta$
+both vanish uniformly. On survival, conditional on the history up to
+$\delta$ the probability of the upper decision under the forward law is
+\[
+      \frac{\e^{a_r}-\e^{-\widetilde S_\delta}}
+           {\e^{a_r}-\e^{-a_r}} .
+\]
+It differs from $1-e_{a_r}$ by $o(1)$ in $L^1$ as $\delta\downarrow0$
+uniformly on this threshold interval. Testing bounded Lipschitz
+functions of $C^{\rm in}_\delta$ proves asymptotic independence of
+time and sign. The reverse law is identical after reversing the sign.
+
+For $a_r\to\infty$ use the stopped likelihood. For a specified sign
+the conditional law of $\tau_{a_r}$ is exactly the same under $P_+$
+and $P_-$, since the likelihood is constant on that decision.
+Choose the law under which the specified sign is correct. Its probability
+tends to one. This proves convergence even for exponentially rare errors.
+Subsequences cover thresholds that do not tend to a single limit.
+
+It remains to justify moments when $\sup\phi$ is bounded.
+By Lemma~\ref{lem:shape} and the bounded solution for $q-1$ we have
+$\nn{cR_\pm(r-1)}_\infty\le C$. Therefore
+$\sup_x\E_{\pm,x} C_1\le K_0$ by the integrated Poisson equation.
+The Markov property and expansion over ordered times give
+$\sup_x\E_{\pm,x} C_1^n\le n!K_0^n$. By iteration over unit intervals,
+$\sup_x\E_{\pm,x}\exp(2\theta C_n)\le2^n$ for
+$2\theta K_0\le1/2$ and integers $n\ge1$.
+For $ca_r\le B$ choose an integer $n_0$ with
+$\kappa_s n_0>2sB$. On
+$\{n<c\zeta_{a_r}\le n+1\}$ the scaled laboratory duration is at most
+$C_{n+1}$. By Cauchy--Schwarz the tail of the exponential moment for
+$n\ge n_0$ is bounded by
+\[
+ C\sum_{n\ge n_0}2^{(n+1)/2}\exp[-\kappa_s n/(4c)].
+\]
+This gives an exponential moment bound uniform in small $c$.
+Conditioning on the more probable sign under the corresponding law
+costs at most a factor of two. Uniform integrability follows for all
+positive moments.
+\end{proof}
+
+\begin{cor}\label{cor:chi}
+Under~\eqref{eq:flat} the law in~\eqref{eq:joint} is noncentral
+chi-square with two degrees of freedom and noncentrality $b/\sg$.
+Its mean is $2+b/\sg$ and its variance is $4(1+b/\sg)$.
+\end{cor}
+\begin{proof}
+By Lemma~\ref{lem:shape},
+$\int(h-1)^2\,\dd m_r=\nn{\phi-1}_{L^2(\nu)}^2\to0$.
+Thus $m=\delta_1$ and $\chi(\lambda)=\lambda/(1+2\lambda)$.
+The Laplace transform of the limiting time is
+\[
+ (1+2\lambda)^{-1}
+       \exp\left[-\frac{b}{\sg}\frac{\lambda}{1+2\lambda}\right].
+\]
+This is the stated chi-square transform. Equivalently the time is the
+sum of $1+N$ independent exponentials of mean two, with independent
+$N\sim{\rm Poisson}(b/(2\sg))$.
+\end{proof}
+
+\paragraph{An implementation using a deadline.}
+For a fixed $\eps\in(0,1/2)$ let $h\to\infty$ with $ch\to0$, stop at
+$\min(\tau_h,t/c)$ and select the more likely sign. On the deadline
+event the posterior error is at most $1/2$. Thus the average error
+is at most $e_h+\frac12\Prob_{\rm m}(\tau_h>t/c)$, with limit superior
+at most $\e^{-t/2}/2$. The scaled mean duration tends to
+$\E\min(D_0,t)=2(1-\e^{-t/2})$ by Corollary~\ref{cor:chi}.
+Fix $t>-2\log(2\eps)$ and then approach the boundary from above.
+This attains the optimum in Theorem~\ref{thm:opt} to leading order
+using only evidence and a timer. For separate error constraints a fair
+independent guess on timeout gives the same leading cost.
+
+\section{How to distribute an error budget over several slow regions}
+
+Single-region optimality has a geometric extension. We allow the number
+of profiles and their weights to change. At each index suppose
+\begin{equation}
+ r=\sum_{i=1}^n w_i r_i,\qquad \nu_i=r_i\mu,\qquad
+ h_i=\frac{c w_i}{c_i},\qquad
+ \phi_i=c_iG(r_i-1),\qquad
+ c_i^{-1}=\int(r_i-1)G(r_i-1),
+ \label{eq:array}
+\end{equation}
+where all weights are positive with sum one and all $r_i$ are
+nonconstant smooth positive probability densities. Assume
+\begin{equation}
+ c\to0,\qquad \max_i c_i\to0,\qquad
+ \max_i(\sup\phi_i-1)\to0,\qquad
+ \sum_iw_i h_i\to1 .
+ \label{eq:separate}
+\end{equation}
+The last condition is the small total interaction condition. It can
+be checked directly from the self-energies. For finitely many fixed
+positive weights and bounded $h_i$, it follows from
+$\int r_i\phi_j\to0$ whenever $i\ne j$.
+Define $m^{\rm a}=\sum_iw_i\delta_{h_i}$, and for $0\le p\le1$ write
+\begin{equation}
+ Q_r(p)=\min\left\{\sum_i w_i h_i f_i:
+          0\le f_i\le1,\quad \sum_i w_i f_i=p\right\}.
+ \label{eq:allocation}
+\end{equation}
+Equivalently $Q_r(p)$ is the integral from $0$ to $p$ of the increasing
+quantile of $m^{\rm a}$. An exchange between any two out-of-order
+fractions proves this identity. The value is an unnormalized first
+moment, so retaining a fraction $p$ of the sample costs $2Q_r(p)$
+in scaled time.
+
+\begin{thm}\label{thm:array}
+Under~\eqref{eq:separate} the spectral measures $m_r$ and
+$m^{\rm a}$ have the same weak subsequential limits along the same
+subsequences. For either $J_r=\mc T_r$ or $\mc T_r^{\max}$ and each
+fixed $\eps_0>0$,
+\[
+ \sup_{\eps_0\le\eps\le1/2}
+    \left|c J_r(\eps)-2Q_r(1-2\eps)\right|\longrightarrow0.
+\]
+If $\sup_M\phi$ stays bounded, also
+\begin{equation}
+ \sup_{0<\eps\le1/2}
+    \left|c\left[J_r(\eps)-\frac{D(a_\eps)}{\sg}\right]
+              -2Q_r(1-2\eps)\right|\longrightarrow0.
+ \label{eq:fullArray}
+\end{equation}
+The initial mixture label is not supplied to the observer.
+\end{thm}
+\begin{proof}
+\emph{Approximation at the initial time.}
+For analysis only, draw $I$ with law $w_i$, then $X_0$ with law
+$\nu_i$ conditional on $I=i$. Set $p_i(x)=w_i r_i(x)/r(x)$.
+These are the conditional label probabilities given position.
+We have $\phi=\sum_i h_i\phi_i$ exactly and
+$\sum_i h_i c_i=c$. All estimates for an individual component in
+Lemma~\ref{lem:shape} are uniform over $i$ by~\eqref{eq:separate}
+and a subsequence argument. In particular
+\[
+ \max_i\int|\phi_i-1|\,\dd\nu_i=o(1),\qquad
+ \max_i\nn{c_i R_\pm(r_i-q)-2\phi_i}_\infty=o(1).
+\]
+By $\phi_j\ge-Cc_j$ the weighted off-diagonal absolute contribution
+is bounded by
+\[
+ \sum_i w_i\int\sum_{j\ne i} h_j|\phi_j|\,\dd\nu_i
+ \le \int\phi\,\dd\nu-\sum_iw_ih_i+2Cc=o(1).
+\]
+It follows that, in this joint initial sampling,
+\begin{equation}
+ \E|\phi(X_0)-h_I|=o(1),\qquad
+ \E|cg_\pm(X_0)-2h_I|=o(1).
+ \label{eq:initialLabel}
+\end{equation}
+For the second assertion one can also use the following decomposition
+which will be needed at stopping times. Define
+\[
+  g_{i,\pm}=R_\pm(r_i-q),\qquad
+  d_{i,\pm}=c\sum_{j\ne i} w_j g_{j,\pm}.
+\]
+The lower bound in Lemma~\ref{lem:terminal} gives
+$d_{i,\pm}\ge-Cc$. By Lemma~\ref{lem:shape},
+\[
+ \sum_iw_i\int d_{i,\pm}\,\dd\nu_i
+   =c\int rg_\pm-\sum_i w_i h_i c_i\int r_i g_{i,\pm}=o(1).
+\]
+Thus the absolute off-diagonal part is $o(1)$ on average. The
+diagonal part is $h_i c_i g_{i,\pm}$, asymptotic to $2h_i$ in weighted
+mean absolute error.
+
+\emph{Connection with the measured survival law.}
+We have $H p_i=h_i\phi_i$. For fixed $\lambda>0$ let
+$t_i=(1+2\lambda h_i)^{-1}$, $v=\sum_i p_i t_i$ and
+$R=(I+2\lambda H)^{-1}$. Then
+\[
+ (I+2\lambda H)v-1=2\lambda\sum_i h_i t_i(\phi_i-p_i).
+\]
+Its $L^1(\nu)$ norm tends to zero. To see this, at a sample with label
+$I$ replace $p_i$ by $\one_{\{I=i\}}$ and use conditional Jensen
+given $X_0$. The diagonal and off-diagonal estimates above control
+the resulting terms. The test vector $R1$ is uniformly bounded even
+when $\nn H$ is unbounded. In fact $f=R1$ solves
+\[
+ (-\Delta+2\lambda c r)f=2\lambda c\int r f .
+\]
+The right side is positive because
+$\int r f=\ip1{R1}_{L^2(\nu)}>0$. The maximum principle gives $f\ge0$,
+and $f=1-2\lambda Hf$, together with the lower Green bound, gives
+$f\le1+2\lambda Cc$ as $\nn R\le1$.
+Pairing the residual with $f$ gives
+\[
+ \int\frac{\dd m_r(h)}{1+2\lambda h}
+      =\int r f=\sum_iw_i t_i+o(1).
+\]
+Both measures are tight by their first moments. Uniqueness of the
+Stieltjes transform proves the assertion about subsequences.
+
+\emph{Lower bound.}
+Let $a>0$ be fixed, $\Theta=T\wedge\tau_a$ and $F=\{T<\tau_a\}$.
+Conditional on starting from $\nu_i$, the actual process after
+initialization always uses the full $r$. In original time $\Theta$
+is a stop bounded by $\zeta_a$. Since
+$\calL_\pm d_{i,\pm}=c\sum_{j\ne i}w_j(q-r_j)\le c\nn q_\infty$,
+optional stopping and~\eqref{eq:exitTail} show that
+\[
+ \sum_i w_i\E_{\pm,\nu_i}|d_{i,\pm}(X_\Theta)|=o(1).
+\]
+Indeed the signed expectation increases by at most $O_a(c)$ and
+the negative part is bounded by $Cc$. For the diagonal contribution
+$c_i g_{i,\pm}\le2+o(1)$ uniformly. The conditional estimate leading
+to~\eqref{eq:residual}, applied with these separate potentials, now
+gives
+\[
+ c\E_{\rm m}(\tau_a-T)_+
+       \le 2\sum_i w_i h_i\,\Prob_{{\rm m},\nu_i}(F)+o(1).
+\]
+All errors here are uniform over the rule, at fixed $a$.
+Use $c\E_{\rm m}\tau_a=2+o(1)$,
+$\sum_iw_ih_i=1+o(1)$ and~\eqref{eq:risk}. The resulting lower bound
+on $c\E_{\rm m}T$ is
+$2Q_r((1-(1+\e^a)\eps)_+)+o(1)$.
+For $\eps\ge\eps_0>0$ the relevant quantiles are uniformly bounded
+because the mean of $m^{\rm a}$ is bounded and the largest quantile
+used is at most $1-2\eps_0$. Hence one can let $a\downarrow0$ after
+taking the clock limit.
+
+\emph{Upper bound without the label.}
+Choose $h\to\infty$, $ch\to0$. Retain a set $B$ of initial
+$\nu$ mass $p=(1-2\eps)/(1-2e_h)$ on which $\phi$ has the smallest
+values. Ties are split using nonatomicity of $\nu$. On $B$ use the
+strict test. Split its complement into two sets of equal mass giving
+opposite immediate answers. Both errors are exactly $\eps$.
+The lower partial moment of the initial potential satisfies
+\[
+ \left|\int_B\phi\,\dd\nu-Q_r(p)\right|
+             \le\E|\phi(X_0)-h_I|=o(1).
+\]
+For one direction compare with the same event $X_0\in B$ under the
+joint sampling of $I,X_0$. For the other use an optimal fraction
+depending on $I$ in~\eqref{eq:allocation} and condition it on $X_0$.
+Among all fractional selections depending on $X_0$ the lowest
+$\phi$ quantile minimizes the integral. Now use~\eqref{eq:poisson},
+$g_\pm\ge-C$ and~\eqref{eq:initialLabel}. The scaled mean under
+either hypothesis is bounded by $2Q_r(p)+o(1)$. Uniformly for
+$\eps\ge\eps_0$ the difference from $2Q_r(1-2\eps)$ tends to zero.
+
+Finally, if $\sup\phi$ stays bounded then
+$h_i\le\int\phi\,\dd\nu_i+Cc$ uniformly, by the lower bounds on the
+other component potentials. The functions $Q_r$ are therefore uniformly
+Lipschitz and $Q_r(1)\to1$. For $\eps\to0$ use the high-accuracy part
+of the proof of Theorem~\ref{thm:opt}, which needed only this uniform
+bound on $\sup\phi$. This proves~\eqref{eq:fullArray}.
+\end{proof}
+
+\paragraph{Reading an optimal curve from threshold data.}
+For fixed $n,w_i$ and $h_i\to h_i^\circ>0$, the law $m$ has weights
+$w_i$ at $h_i^\circ$. The survival function of $c\tau_a$ for fixed $a$
+therefore tends to $\sum_i w_i\exp[-t/(2h_i^\circ)]$. Its Laplace
+mixture identifies the positive weights and depths up to permutations
+and merging equal depths. Equation~\eqref{eq:allocation} only uses
+the resulting probability measure. The theorem assumes full observation
+of $X$ and a known model when implementing the selection. It does not
+supply a stable finite-sample reconstruction method for nearly
+coincident exponential rates.
+
+\paragraph{A singular example.}
+On the flat two-torus take two separated disk profiles with
+$w_2\downarrow0$, $w_1=1-w_2$, $h_1^\circ=w_2$,
+$h_2^\circ=(1-w_1 w_2)/w_2$. Choose a nominal scale $d_0=w_2^3$,
+disk radii $\exp[-2\pi h_i^\circ/(d_0 w_i)]$ and a uniform background
+of weight $d_0$ in each component. The logarithmic estimates of
+Section~3 give $c_i\sim d_0w_i/h_i^\circ$, $c\sim d_0$ and
+\eqref{eq:separate}. Then $m=\delta_0$. At any fixed threshold
+$c\tau_a$ tends in probability to zero, while its mean tends to
+two. For any fixed positive error the optimum scaled mean tends to
+zero. The vanishing stationary mass on the very slow component still
+contributes to the unrestricted mean. This illustrates why uniform
+accuracy statements in the unbounded case need additional control.
+
+\section{A finite, smooth counterexample to minimum physical time}
+
+Consider the unit torus $\mathbb T^3=\mathbb R^3/\mathbb Z^3$, let
+$u=(v,0,0)$ and put
+\[
+ r(x)=\delta+(1-\delta)F_N(x_2)F_N(x_3),\qquad
+ F_N(x)=\frac1N\left|\sum_{j=0}^{N-1}\e^{2\pi i j x}\right|^2 .
+\]
+For $v=4,N=32,\delta=1/8$, the profile is a strictly positive
+trigonometric polynomial with $\sg=2v^2=32$ and $q=1$. No small-scale
+approximation is used in the comparison below. The longitudinal
+coordinate of $Y$ lifted to the line has drift $\pm v$ and unit Brownian
+noise, independent of the two transverse coordinates. The evidence
+is $2v$ times its displacement. Writing $b=a/(2v)$, the original
+decision time is the first exit $\zeta_a$ of this displacement from
+$(-b,b)$. Solving the scalar drifted Brownian boundary problem gives
+\begin{equation}
+ \E\e^{-\lambda\zeta_a}
+  =\frac{\cosh(vb)}{\cosh(b\sqrt{v^2+2\lambda})},\qquad
+ \E\zeta_a=D(a)/(2v^2).
+ \label{eq:exitLap}
+\end{equation}
+The initial transverse law is weighted by $r$. Averaging
+$r(Y_s)$ over this law and the independent transverse Brownian motion
+gives
+\[
+ \E r(Y_s)=1+\sum_{m\in\mathbb Z^2\setminus\{0\}}
+ |r_m|^2\,\e^{-2\pi^2|m|^2s},\qquad
+ r_m=(1-\delta)\prod_{j=1}^2 (1-|m_j|/N)_+\quad(m\ne0).
+\]
+The time integral up to the independent exit in~\eqref{eq:exitLap}
+therefore yields the exact mean under either direction,
+\begin{equation}
+ M(a)=\frac{D(a)}{2v^2}
+ +\sum_{m\ne0}\frac{|r_m|^2}{2\pi^2|m|^2}
+ \left[1-\frac{\cosh(a/2)}
+ {\cosh\big((a/2)\sqrt{1+4\pi^2|m|^2/v^2}\big)}\right].
+ \label{eq:exact}
+\end{equation}
+The finite sum of the prefactors is exactly $W_r=2/c$ in this example.
+The longitudinal initial coordinate is uniform, independent of the
+transverse starting position and all future increments.
+Use threshold $a_{\rm w}=\log(11/9)$ for $X_1(0)<3/8$,
+threshold $a_{\rm s}=\log19$ otherwise. Both are positive. Either
+hypothesis has the same error as the common threshold $a=\log4$,
+\[
+ (3/8)(9/20)+(5/8)(1/20)=1/5 .
+\]
+The rule is measurable in the observed trajectory and uses no external
+randomness. In particular it gives a strictly smaller mean under
+\emph{both} hypotheses, at identical errors and continuous monitoring.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Protocol & Error per hypothesis & Mean laboratory time\\
+\midrule
+Common threshold $\log4$ & $0.20$ & $0.43158915846$\\
+Common threshold $\log(11/9)$ & $0.45$ & $0.09844553979$\\
+Common threshold $\log19$ & $0.05$ & $0.58329169220$\\
+Two thresholds chosen by $X_1(0)$ & $0.20$ & $0.40147438505$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The comparison follows from~\eqref{eq:exact} directly. The companion
+script \texttt{decision\_checks.py} evaluates the finite expression by
+interval arithmetic at 35 and 70 decimal digits, using rational Fourier
+weights. At both precisions the common and mixed means lie respectively
+in $(0.43158915,0.43158917)$ and $(0.40147438,0.40147439)$.
+As a separate numerical check the script solves, for each distinct
+$|m|^2$ including zero, the backward problem
+\[
+ \tfrac12 f_m''+v f_m'-2\pi^2|m|^2 f_m=-1,\qquad
+ f_m(-b)=f_m(b)=0 .
+\]
+It combines $f_m(0)$ with the same squared Fourier weights,
+using $r_0=1$. Centered finite differences on $4096$ intervals give
+a maximum absolute deviation below $4.4\times10^{-9}$ across the
+three thresholds. The calculation compares explicit policies. It does
+not identify the exact finite-parameter optimum.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{decisions.pdf}
+\caption{Left, the trigonometric example and the chord obtained by
+assigning positive thresholds at errors $0.45$ and $0.05$. Right,
+the noncentral chi-square distributions of Corollary~\ref{cor:chi}
+under the separate concentration hypothesis~\eqref{eq:flat}.
+Both panels plot analytic formulas.}
+\end{figure}
+
+\section{Independent transform check on a spherical cross section}
+\label{sec:sphere}
+
+To check the crossover in Corollary~\ref{cor:chi} directly in the
+prelimit diffusion, take $M=\mathbb S^1\times\mathbb S^2$ with a unit
+sphere and a constant longitudinal drift $v=1/8$ along arc length on the
+circle. Then $q=1$ and $\sg=2v^2$. The radial variable
+$x=(1-\cos\theta)/2$ on the sphere is uniform on $[0,1]$ under normalized
+area. On radial functions $\Delta f=[x(1-x)f']'$. Use the smooth
+strictly positive profile
+\begin{equation}
+ r_k(x)=\frac{k(1-x)^{k-1}+k^{-1}}{1+k^{-1}},\qquad k=2^m.
+ \label{eq:sphere}
+\end{equation}
+For $H_j=\sum_{l=1}^j 1/l$ the exact geometric quantities are
+\[
+ c^{-1}=\frac{2H_k-H_{2k-1}-1}{(1+1/k)^2},\qquad
+ \sup\phi=\frac{(1+1/k)(H_k-1)}{2H_k-H_{2k-1}-1}\longrightarrow1 .
+\]
+To see this, put $p(x)=x(1-x)$. Integrating the Poisson equation once
+gives $-p(G r_k)'=[(1-x)-(1-x)^k]/(1+1/k)$. Integrating its square
+divided by $p$ gives the energy and centering the primitive gives its
+maximum at zero. Thus $c$ tends to zero logarithmically in $k$.
+
+The original-time exit $\zeta_a$ is independent of the transverse
+motion and still has transform~\eqref{eq:exitLap}. For a measured
+Laplace parameter $s>0$ put
+\[
+ \mathcal A=-\tfrac12\partial_x(p\partial_x)+sc r_k,\qquad
+ F(z)=\frac{\cosh(vb)}{\cosh(b\sqrt{v^2+2z})},\qquad b=\frac{a}{2v}.
+\]
+Feynman--Kac followed by averaging over the exit time gives
+$\E\e^{-sc\tau_a}=\ip{r_k}{F(\mathcal A)1}_{L^2([0,1])}$.
+The positive spectral weights sum to one because
+$\mathcal A1=sc r_k$. This is a calculation of the original model
+without the limiting subordinator.
+
+In the coordinate $t=\log(x/(1-x))$ the gradient form is
+$\frac12\int |\partial_t f|^2\dd t$, and the two volume elements
+are $p\,\dd t$ and $pr_k\,\dd t$. The program uses natural end conditions
+on $[-\log k-28,28]$ and midpoint masses normalized separately for
+the two measures. For stability it evaluates
+$x(1-x)^k=x\exp[-k\log(1+\exp t)]$. With midpoint mass matrices $M,R$
+and the nearest-neighbor stiffness matrix $K$, a resolvent of the
+discrete operator is applied by solving
+\[
+     (K+scR+\ell M)y=\ell M f .
+\]
+The same positive spectral-weight identity holds for the discrete
+operator because $K1=0$.
+
+For completeness, the time integration can be performed without
+ill-conditioned eigenvectors on such a stretched grid. The infinite
+product for $\cosh$ gives
+\[
+ F(z)=\prod_{j=0}^\infty(1+z/\ell_j)^{-1},\qquad
+ \ell_j=\tfrac12\left[v^2+\frac{\pi^2(j+1/2)^2}{b^2}\right].
+\]
+Use the first $N$ resolvents, then approximate the sum of the remaining
+independent exponential times by an Erlang variable of shape $J$ with
+the same mean $d=D(a)/\sg-\sum_{j<N}\ell_j^{-1}$. This adds $J$
+identical resolvents of rate $J/d$.
+For any nonnegative variable $U$ of mean $m_0$,
+\[
+ |\E\e^{-zU}-\e^{-zm_0}|\le z^2\var(U)/2,\qquad z\ge0 .
+\]
+Apply this twice to the two tails. The first $N$ factors absorb $z^2$
+using the quadratic term of their reciprocal polynomial. The total
+approximation error on the nonnegative real spectrum is bounded by
+\begin{equation}
+ \frac{(2b^2/\pi^2)^2/[3(N-1/2)^3]+d^2/J}
+      {(\sum_{j<N}\ell_j^{-1})^2-\sum_{j<N}\ell_j^{-2}} .
+ \label{eq:product}
+\end{equation}
+Here the integral test bounds $\sum_{j\ge N}\ell_j^{-2}$.
+By positivity and normalization of the weights,
+\eqref{eq:product} also bounds the transform error for the discrete
+operator in exact arithmetic.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.97\linewidth]{sphere_check.pdf}
+\caption{Direct numerical calculation for the smooth profiles
+\eqref{eq:sphere}. Points come from radial diffusion resolvents.
+Dashed lines are the independent predictions
+$(1+2\lambda)^{-1}\exp[-\beta\lambda/(1+2\lambda)]$,
+where $\beta=\lim ca/\sg$ and $\lambda=s$.}
+\label{fig:sphere}
+\end{figure}
+
+The program \texttt{sphere\_check.py} uses $N=384$, $J=192$,
+$m\in\{16,32,64,128,256,512\}$, $s\in\{0.1,0.5\}$,
+and either $a=1$ or $a=\beta\sg/c$ with $\beta=2,6$.
+Over all 36 choices, the largest bound~\eqref{eq:product} is
+$2.0\times10^{-6}$ rounded upward. The maximum change of the numerical
+transform between mesh sizes $1/8$ and $1/16$ is below
+$7.5\times10^{-6}$. This comparison is a convergence diagnostic. Spatial discretization,
+domain truncation and floating-point errors remain uncertified. At $m=512$ the largest difference from the
+limiting transform among the six measured pairs is $0.00518$ rounded
+upward. The calculation tests convergence of an exact model transform
+independently of the analytic proof. It does not explore rare paths by
+direct trajectory sampling.
+
+\section{Scope and relation to earlier results}
+
+The stopping identity~\eqref{eq:poisson} is a continuous-state
+Poisson-equation version of the excess term in
+Rold\'an et al.~\cite{Roldan}. The entropy clock and its relation
+to entropy fluctuations appear in Pigolotti et al.~\cite{Pigolotti}.
+Stopping-time fluctuation identities and exact splitting laws are
+established tools~\cite{Neri17,Stop}. We use these facts as inputs.
+The added estimate is the uniform terminal bound in
+Lemma~\ref{lem:terminal}. It converts a state-dependent correction
+to the measurable variance term in~\eqref{eq:uniformMean} with a
+bounded error independent of the clock and upper threshold.
+
+Wald and Wolfowitz~\cite{Wald} address independent identically
+distributed observations. D\"orpinghaus et al.~\cite{Info} discuss
+the distinction between information and time criteria, while
+Neri~\cite{Neri22} treats small-error asymptotics for a fixed
+process under appropriate convergence assumptions. The finite example
+compares physical times at fixed nonzero error in one smooth stationary
+diffusion. Theorems~\ref{thm:opt} and~\ref{thm:array} address optimization
+uniformly over moving accuracy targets in the indicated classes.
+Nothing here changes the information bound~\eqref{eq:entropyOptimal}.
+
+Resolvent limits to subordinators are well established. For example,
+Taillefumier and \v{Z}itkovi\'c~\cite{TZ} give a general criterion
+using a recurrent resetting point. Such a point is unavailable for
+ordinary elliptic diffusions in dimension at least two. Sznitman's
+Brownian interlacement formula~\cite[Prop.~2.6]{Sz} has a related
+Green resolvent for a different occupation process. Stationary
+initializations for inverse subordinators are discussed in~\cite{Inv}.
+Here the initial delay arises from sampling at laboratory stationarity.
+The additional statements concern the likelihood threshold, the order
+of the two time limits, conditioning on rare wrong decisions and the
+optimization over all path-based stopping rules.
+
+The observer is assumed to know the two candidate laws and to see
+the continuous path. Detector bandwidth, partial observation and the
+time cost of starting a fresh experiment are not included in the
+criterion. Adding a separate restart cost would affect the interpretation
+of early termination.
+
+\begin{thebibliography}{20}
+\bibitem{Roldan}
+\'E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr, and F. J\"ulicher,
+Decision making in the arrow of time,
+\href{https://doi.org/10.1103/PhysRevLett.115.250602}{Phys. Rev. Lett.
+\textbf{115}, 250602 (2015)}.
+\bibitem{Neri17}
+I. Neri, \'E. Rold\'an, and F. J\"ulicher,
+Statistics of infima and stopping times of entropy production and applications
+to active molecular processes,
+\href{https://doi.org/10.1103/PhysRevX.7.011019}{Phys. Rev. X
+\textbf{7}, 011019 (2017)}.
+\bibitem{Pigolotti}
+S. Pigolotti, I. Neri, \'E. Rold\'an, and F. J\"ulicher,
+Generic properties of stochastic entropy production,
+\href{https://doi.org/10.1103/PhysRevLett.119.140604}{Phys. Rev. Lett.
+\textbf{119}, 140604 (2017)}.
+\bibitem{Info}
+M. D\"orpinghaus, I. Neri, \'E. Rold\'an, and F. J\"ulicher,
+Optimal information usage in binary sequential hypothesis testing,
+\href{https://doi.org/10.1137/S0040585X97T991295}{Theory Probab. Appl.
+\textbf{68}, 77 (2023)}.
+\bibitem{Wald}
+A. Wald and J. Wolfowitz,
+Optimum character of the sequential probability ratio test,
+\href{https://doi.org/10.1214/aoms/1177730197}{Ann. Math. Stat.
+\textbf{19}, 326 (1948)}.
+\bibitem{Neri22}
+I. Neri, Universal tradeoff relation between speed, uncertainty, and
+dissipation in nonequilibrium stationary states,
+\href{https://doi.org/10.21468/SciPostPhys.12.4.139}{SciPost Phys.
+\textbf{12}, 139 (2022)}.
+\bibitem{Stop}
+I. Neri, \'E. Rold\'an, S. Pigolotti, and F. J\"ulicher,
+Integral fluctuation relations for entropy production at stopping times,
+\href{https://doi.org/10.1088/1742-5468/ab40a0}{J. Stat. Mech.
+(2019) 104006}.
+\bibitem{TZ}
+T. Taillefumier and G. \v{Z}itkovi\'c,
+\href{https://doi.org/10.1016/j.spa.2026.105148}{A functional limit theorem for additive functionals},
+Stochastic Process. Appl., article 105148, available online 2 December 2026.
+See also \href{https://arxiv.org/abs/2410.06383}{arXiv:2410.06383}, Theorem 2.1.
+\bibitem{Sz}
+A.-S. Sznitman, \href{https://doi.org/10.1007/s00574-013-0025-7}{On scaling limits and Brownian interlacements},
+\href{https://arxiv.org/abs/1209.4531}{arXiv:1209.4531}, Proposition 2.6.
+\bibitem{Inv}
+M. Magdziarz and R. L. Schilling,
+\href{https://arxiv.org/abs/1311.6043}{Asymptotic properties of Brownian motion delayed by inverse subordinators},
+arXiv:1311.6043, Eq.~(14) and its preceding initialization.
+\end{thebibliography}
+\end{document}
