@@ -1,0 +1,742 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,xcolor}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={A blind sampling interval for pairwise irreversibility in an active trap}]{hyperref}
+\definecolor{ink}{HTML}{17384D}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{grayblue}{HTML}{506878}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.82}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\rev}{^{\mathrm R}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dstar}{\Delta_*}
+\newcommand{\cumul}{\operatorname{cum}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\secintro}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\quad}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A blind sampling interval for pairwise\\[3pt]
+irreversibility in an active trap\par}
+\end{center}
+\begin{abstract}
+Can a coarser movie make the arrow of time easier to detect?
+For a harmonically trapped active particle, discarding every other frame can increase the time asymmetry inferred from adjacent pairs by an arbitrarily large factor, even as it reduces the information in the trajectory.
+We give a reversible three-state propulsion model with a single blind interval for the fourth-order time asymmetry. At this interval the pair divergence generically scales as the twelfth power of the drive amplitude, compared with the eighth power for three frames and for the entropy rate of a long record.
+The cancellation can be tuned at fixed injected power, linear response and position autocovariance. It persists under small exposure blur.
+We derive an expansion uniform in record length, compute its coefficient without a memory cutoff, and establish a two-frame inverse result for telegraph propulsion in unknown Gaussian noise.
+\end{abstract}
+
+\section{Time resolution at fixed dissipation}\label{sec:model}
+
+Suppose a camera records one coordinate of an active particle while its internal state stays hidden. A simple test compares the empirical distribution of consecutive positions with the same data played backward. A test using the entire movie can exploit memory. How different can the two tests become if the camera frequency is varied?
+
+This question joins three lines of work. Higher-order time correlations can detect irreversibility even when second moments are inconclusive \cite{Pomeau,Lucente}. Their relation to dissipation has been examined through bounds at short and finite lags \cite{Ohga,Raux}. Coarse sampling and finite memory affect inferences from observed paths \cite{Cisneros,Schwarz}. For active propulsion, Knight, Kaveh and Pruessner related hidden-state irreversibility to propulsion symmetries \cite{KKP}. Knight and Pruessner then obtained an eighth-order weak-drive rate for continuously observed, trapped telegraph motion \cite{KP}. We ask how this power law depends on both the observation interval and the number of frames used.
+
+The stationary model in one dimension is
+\begin{equation}
+ \dt X_t=(-\kappa X_t+\nu V_t)\dt t +\sqrt{2D}\,\dt B_t,\qquad
+ \kappa,D>0 .
+ \label{eq:model}
+\end{equation}
+The autonomous propulsion $V$ is independent of the thermal Brownian motion $B$. We use a reversible chain with velocities $+\sqrt{2},0,-\sqrt{2}$ and rates
+\begin{equation}
+ q_{\pm,0}=\frac{\beta}{2},\qquad q_{0,\pm}=\frac{\beta}{4},\qquad
+ q_{\pm,\mp}=\frac{2\alpha-\beta}{4},\qquad
+ \beta>0,\quad \alpha\geq \frac{\beta}{2}.
+ \label{eq:rates}
+\end{equation}
+A run ends in a pause or reverses directly. The stationary weights are $(1/4,1/2,1/4)$. Trapped three-state particles and finite-duration tumbles have been studied through their stationary distributions and moments \cite{Basu,Sun}. Here direct reversals separate the relaxation rates of velocity and moving status. For the generator $Q$ of $V$,
+\begin{equation}
+ Qv=-\alpha v,\qquad Q(v^2-1)=-\beta(v^2-1).
+ \label{eq:eigen}
+\end{equation}
+Thus the velocity remembers its sign and magnitude together for a time $1/\alpha$, while the moving indicator remembers its value for $1/\beta$. In particular $\E V_0 V_t=e^{-\alpha |t|}$ and $\E V^2=1$.
+
+The stationary solution separates into the thermal Ornstein--Uhlenbeck process $G$ and the bounded filtered drive $Y$,
+\begin{equation}
+ X_t=G_t+\nu Y_t,\qquad
+ Y_t=\int_{-\infty}^t e^{-\kappa(t-s)}V_s\,\dt s,
+ \quad \E G_0G_t=(D/\kappa)e^{-\kappa |t|}.
+ \label{eq:split}
+\end{equation}
+At fixed $\kappa,\alpha,\nu,D$, varying $\beta$ changes neither the linear response to an added force nor the two-time covariance. For $t\geq 0$ the impulse response is $e^{-\kappa t}$ and
+\begin{equation}
+ \E X_0X_t=\frac{D}{\kappa}e^{-\kappa t}
+ +\frac{\nu^2}{\kappa(\alpha+\kappa)}g(t),\qquad
+ g(t)=\frac{\alpha e^{-\kappa t}-\kappa e^{-\alpha t}}{\alpha-\kappa},
+ \label{eq:cov}
+\end{equation}
+with the continuous value $g(t)=(1+\kappa t)e^{-\kappa t}$ at $\alpha=\kappa$.
+For unit mobility the mean rate of work done by the propulsion is
+\begin{equation}
+ \left\langle \nu V_t\circ\dot X_t\right\rangle
+ =\nu^2\left(1-\frac{\kappa}{\kappa+\alpha}\right).
+ \label{eq:heat}
+\end{equation}
+This follows from $\E V_tY_t=1/(\alpha+\kappa)$. With time-even force labels and a bath at temperature $D$ in units $k_{\rm B}=1$, division by $D$ gives the stationary entropy production of the full Markov model. The autonomous reversible jumps contribute zero on average. A microscopic cost of generating the drive would require a separate model.
+
+Write $P_{N,\nu}^\Delta$ for the law of $N$ positions at spacing $\Delta$, and $R$ for reversal of their order. Our observables are
+\begin{equation}
+ D_N(\nu,\Delta)=\DKL(P_{N,\nu}^\Delta\|R P_{N,\nu}^\Delta),\qquad
+ {\cal I}(\nu,\Delta)=\lim_{N\to\infty}\frac{D_N(\nu,\Delta)}{N\Delta}.
+ \label{eq:defs}
+\end{equation}
+The logarithm is natural. The sampled position generally retains memory of the hidden state. In particular, $D_2/\Delta$ is a diagnostic computed from the pair law. Its equality to $\mathcal I$ would require justification. Deleting alternate frames commutes with $R$, so data processing gives $\mathcal I(\nu,2\Delta)\leq\mathcal I(\nu,\Delta)$. The same argument cannot compare pairs that span two different time intervals.
+
+\section{One positive lag where the fourth-order signal disappears}
+\label{sec:zero}
+
+For a stationary scalar signal, the covariance is unchanged by swapping the time arguments. Sign symmetry also removes every odd moment. At total degree four there is just one independent antisymmetric pair moment \cite{Pomeau,Lucente},
+\begin{equation}
+ \E [X_0X_t^3-X_0^3X_t]=\nu^4 W(t),\qquad
+ W(t)=\E[Y_0Y_t^3-Y_0^3Y_t].
+ \label{eq:W}
+\end{equation}
+The fourth-order terms made of Gaussian pairings cancel. Equation \eqref{eq:W} remains exact in any independent, centered, stationary Gaussian background, including colored detector noise. Its sign refers to the stated convention and can depend on the lag. Relative entropy always stays nonnegative.
+
+\begin{theorem}[Blind interval]\label{thm:blind}
+For \eqref{eq:rates}, $W(t)>0$ at every positive lag if $\alpha\leq\beta+\kappa$. If $\alpha>\beta+\kappa$, there is a unique simple zero $\dstar>0$. The sign is positive before $\dstar$ and negative after it.
+\end{theorem}
+
+\begin{proof}
+Put $e_r(t)=e^{-rt}\mathbf 1_{t\geq0}$ and let $*$ denote convolution on the half-line.
+Define
+\begin{align}
+ F &= e_{\alpha-\kappa}*e_{2\kappa}*e_{\alpha+\kappa}*e_\beta,\qquad
+ H(t)=\int_0^t F(s)\,\dt s, \nonumber\\
+ A&=\alpha\beta+8\alpha\kappa-3\beta\kappa>0,\qquad
+ B=2\alpha\beta(\beta+\kappa-\alpha).
+ \label{eq:AB}
+\end{align}
+The closed moment equations in Appendix~\ref{app:mom} give
+\begin{equation}
+ W(t)=\frac{6e^{-\kappa t}}{(\alpha+\kappa)(\alpha+3\kappa)(\beta+2\kappa)}
+       \left[A F(t)+B H(t)\right].
+ \label{eq:Wfact}
+\end{equation}
+Both kernels are positive for $t>0$, which settles $B\geq0$. When $B<0$, $F$ is integrable. The ratio $F/H$ decreases strictly from $+\infty$ to zero. To see the strict inequality, convolution preserves log concavity, so $r(t)=F'(t)/F(t)$ is nonincreasing. Integrating $F'(s)\geq r(t)F(s)$ over $0<s<t$ gives $F(t)>r(t)H(t)$, with strictness from $F(s)\sim s^3/6$ at the origin. Thus $(F/H)'<0$ and $F/H=-B/A$ has exactly one simple solution.
+\end{proof}
+
+The two terms in \eqref{eq:Wfact} explain the sign change. The filtered velocity builds up the positive term first. A persistent record of whether the particle was moving contributes the integral term. Fast direct reversals can reverse the sign of this slower contribution without changing \eqref{eq:cov} or \eqref{eq:heat}. The cancellation applies to the whole antisymmetric fourth-order tensor of the pair.
+
+\secintro{A diverging time without critical slowing down}
+Set $\epsilon=\alpha-\beta-\kappa>0$ and hold $\kappa,\beta$ fixed. Let $\lambda=\min(\beta,2\kappa)$, and let $m$ be $2,3,1$ for $\beta<2\kappa,\ \beta=2\kappa,\ \beta>2\kappa$, respectively. Then
+\begin{equation}
+ \lambda\dstar=\log\frac{\kappa}{\epsilon}
+       +(m-1)\log\log\frac{\kappa}{\epsilon}+O(1).
+ \label{eq:threshold}
+\end{equation}
+The four rates entering $F$ at $\epsilon=0$ are $\beta,2\kappa,\beta+2\kappa,\beta$. Hence $F_0(t)\sim c\,t^{m-1}e^{-\lambda t}$ with $c>0$. The inequalities $e^{-\epsilon t} F_0(t)\leq F_\epsilon(t)\leq F_0(t)$ follow from the convolution integral. At the zero, $F_\epsilon/H_\epsilon$ is proportional to $\epsilon$ to leading order. This forces $\dstar\to\infty$, first gives $\dstar=O(\log(\kappa/\epsilon))$, and then gives \eqref{eq:threshold} by taking logarithms. Every underlying relaxation rate stays positive.
+
+\section{Losing four powers of the drive in a pair}
+\label{sec:pairs}
+
+The order of the first asymmetric moment fixes the weak-signal power of the pair divergence. Let $M_{r,N}$ be the order-$r$ moment tensor of the hidden vector $(Y_0,\ldots,Y_{(N-1)\Delta})$ and let $A_{r,N}=M_{r,N}-R^{\otimes r}M_{r,N}$. Write $Q_N$ for the inverse thermal covariance of the sampled vector $G$. If all lower moment tensors agree under reversal, then
+\begin{equation}
+ D_N(\nu,\Delta)=\nu^{2r}K_N(\Delta)+O_N(\nu^{2r+2}),\qquad
+ K_N=\frac{\langle A_{r,N},Q_N^{\otimes r} A_{r,N}\rangle}{2r!}.
+ \label{eq:finite}
+\end{equation}
+The norm comes from Hermite orthogonality in a Gaussian location mixture \cite{Katsevich}. We derive it together with a bound uniform in $N$ in Appendix~\ref{app:uniform}. For a pair, put $s^2=D/\kappa$ and $\rho=e^{-\kappa\Delta}$. The four permutations of each of the two unequal moments in \eqref{eq:W} give
+\begin{equation}
+ D_2(\nu,\Delta)=\nu^8 K_2(\Delta)+O(\nu^{10}),\qquad
+ K_2(\Delta)=\frac{1+\rho^2}{6s^8(1-\rho^2)^3}\,W(\Delta)^2 .
+ \label{eq:pair}
+\end{equation}
+Hereafter $K_N$ denotes the order-eight coefficient ($r=4$). Independent Gaussian readout noise of variance $\tau^2$ changes $s^2$ to $D/\kappa+\tau^2$ and $\rho$ to $D e^{-\kappa\Delta}/(\kappa s^2)$, with $s^2$ now the total Gaussian variance.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{blind.pdf}
+ \caption{Sampling the three-state particle. Time is in units of $1/\kappa$. Unless varied, $\alpha=6$ and $\beta=1$.
+ (a) The exact fourth-order difference crosses zero once. The marks show $2^{24}$ simulated records with $\nu=1,\ D=0.012$ and independent readout variance $0.004$. Bars show two standard errors.
+ (b) At $D=1$ with ideal readout, deterministic integration of the pair law (circles) follows the leading powers (lines).
+ (c) At the same noise level, the share $(K_N-K_{N-1})/(\Delta c_\Delta)$ of the leading rate is shown for $N=2$ and $3$. At $\dstar$ the first vanishes and the second is $0.943$.
+ (d) The blind interval diverges near the threshold. The dot denotes the example used in panels (a)--(c).}
+ \label{fig:blind}
+\end{figure}
+
+At the blind interval every moment of the pair through degree five agrees under reversal. The sixth-order difference is generally nonzero, as can be proved using a single algebraic example. Take
+\begin{equation}
+ \kappa=\beta=1,\qquad \alpha=6,\qquad x=e^{-t}.
+ \label{eq:example}
+\end{equation}
+The moment recursion in Appendix~\ref{app:mom} yields
+\begin{align}
+ W(t)&=\frac{x(1-x)^3}{8820}
+ \left(270x^4+810x^3+913x^2+579x-192\right),\label{eq:poly4}\\
+ W_{24}(t)&=\E[Y_0^2Y_t^4-Y_0^4Y_t^2]\nonumber\\
+ &=\frac{x(1-x)^3}{20790}
+ \left(783x^5+2349x^4+2728x^3+1920x^2-75x+55\right).
+ \label{eq:poly6}
+\end{align}
+The last quadratic $1920x^2-75x+55$ is strictly positive. Thus $W_{24}(\dstar)>0$ at $\dstar=1.46997541279\ldots$. Lower-order contractions cancel at this lag, so that the measured sixth-order difference is exactly $\nu^6 W_{24}(\dstar)$ in independent stationary Gaussian noise.
+
+The root is simple and the moment equations are analytic in positive rates. Consequently $W_{24}(\dstar)$ is real analytic throughout the connected region $\alpha>\beta+\kappa$. Equations \eqref{eq:poly4}--\eqref{eq:poly6} exclude the identically zero case. Except on a set of Lebesgue measure zero, the pair divergence at the root therefore starts at order $\nu^{12}$. No assumption about genericity is needed for \eqref{eq:example}.
+
+\secintro{Resolution of the cancellation}
+Let $L_2$ be the right-hand coefficient in \eqref{eq:finite} with $N=2$, $r=6$ and $\Delta=\dstar$. In the layer $\Delta=\dstar+u\nu^2$ with bounded $u$,
+\begin{equation}
+ D_2(\nu,\dstar+u\nu^2)=\nu^{12}
+ \left[L_2+\frac{K_2''(\dstar)}{2}u^2\right]+O(\nu^{14}).
+ \label{eq:crossover}
+\end{equation}
+The order-six density difference in this layer contains a degree-four Hermite tensor from detuning and a degree-six tensor from the intrinsic asymmetry. Their inner product is zero. This gives \eqref{eq:crossover}, with no term linear in $u$. In \eqref{eq:example} at $D=1$ and ideal readout the two coefficients are $9.47711\times10^{-8}$ and $2.01269\times10^{-6}$. The corresponding numerical pair divergences are shown in Fig.~\ref{fig:blind}(b).
+
+\section{The information that survives in three frames}
+\label{sec:movie}
+
+At $\dstar$, two adjacent frames miss the order-eight term. The first and third frames are separated by $2\dstar$, where $W$ is strictly negative. It follows already from marginalization that $K_3(\dstar)\geq K_2(2\dstar)>0$. To infer an extensive information rate, one must still control the long-record limit.
+
+\begin{theorem}[Weak-drive rate]\label{thm:movie}
+For the stationary model \eqref{eq:model}--\eqref{eq:rates} and every fixed $\Delta>0$,
+\begin{equation}
+ \mathcal I(\nu,\Delta)=c_\Delta\nu^8+O(\nu^{10}),\qquad
+ c_\Delta=\lim_{N\to\infty}\frac{K_N-K_{N-1}}{\Delta}>0 .
+ \label{eq:rate}
+\end{equation}
+The increments $K_N-K_{N-1}$ are nondecreasing for $N\geq2$. The full sampled position process has $\mathcal I>0$ for every nonzero drive. Its pair distribution is also asymmetric for every such drive, including at $\dstar$.
+\end{theorem}
+
+The proof combines the uniform expansion of Appendix~\ref{app:uniform}, the support argument of Appendix~\ref{app:support} and the following projection identity. Under the Gaussian reference process write $S_{[i,j]}$ for the degree-four term in the difference of the forward and backward density ratios on the interval of frames $[i,j]$. Marginalizing an endpoint amounts to conditional expectation of the score. On the Gaussian Markov chain the two endpoint projections commute because the endpoints are conditionally independent given the intervening observations. For $N\geq 3$,
+\begin{equation}
+ 2(K_N-2K_{N-1}+K_{N-2})=
+ \left\|S_{[1,N]}-S_{[2,N]}-S_{[1,N-1]}+S_{[2,N-1]}\right\|_2^2 .
+ \label{eq:window}
+\end{equation}
+In particular, the increments increase to their Ces\`aro limit, with $K_1=0$. This proves positivity for the rate even if $K_2=0$. The monotonicity here is specific to a leading coefficient about a Markov reference. Finite-memory estimators at nonzero drive need separate analysis \cite{Schwarz}.
+
+In \eqref{eq:example} with $D=1$, the transfer calculation in Appendix~\ref{app:transfer} gives $c_{\dstar}=4.06221918\times10^{-7}$ in the units of the example. The three-frame increment in \eqref{eq:rate} is $3.83040664\times10^{-7}$ per unit time. The next increment reaches $4.04999998\times10^{-7}$.
+These are increments of the block divergence, so boundary terms in individual blocks are removed.
+
+\secintro{An apparent gain from throwing away frames}
+Define $J_2(\nu,\Delta)=D_2(\nu,\Delta)/\Delta$. In the same example,
+\begin{equation}
+ \frac{J_2(\nu,2\dstar)}{J_2(\nu,\dstar)}
+    \sim 0.58097\,\nu^{-4},\qquad
+ \frac{\mathcal I(\nu,2\dstar)}{\mathcal I(\nu,\dstar)}
+    \longrightarrow 0.09535 .
+ \label{eq:contrast}
+\end{equation}
+Discarding alternate frames removes most of the leading path information. Simultaneously it increases the signal in a test limited to adjacent pairs by a factor that diverges in the weak-drive limit. Changing only $\beta$ to $8$ at the original sampling interval also restores the order-eight term, leaving the power and covariance in \eqref{eq:cov}--\eqref{eq:heat} unchanged.
+
+\secintro{Sample cost}
+Consider the simple hypotheses of forward and reversed recording with the parameters fixed and known. For \eqref{eq:example} at $\dstar$, a fixed nontrivial testing error requires order $|\nu|^{-12}$ independent pair records. For one uninterrupted movie the required length is of order $|\nu|^{-8}$. In the first case relative entropy is additive. In the second, Appendix~\ref{app:uniform} gives $D_N\leq C N|\nu|^8$ uniformly in $N$. Pinsker's inequality supplies both lower bounds. For the matching upper bounds use the average antisymmetric moment in \eqref{eq:poly6} for independent pairs and the lag-two statistic from \eqref{eq:W} for the movie. The means under the two hypotheses have opposite signs. Their variances as averages are $O(1/N)$, uniformly for bounded drive, by independence or exponential decay of polynomial correlations. Thus a threshold test has error as small as desired at a sufficiently large constant times the indicated sample size. Adjacent pairs retained in order encode the movie. Treating them as independent would erase their memory by assumption.
+
+\section{Experimental variations and an inverse problem}\label{sec:tests}
+
+\secintro{A finite shutter}
+A rectangular exposure of width $h$ replaces $Y_t$ by the average over $[t-h/2,t+h/2]$. The zero persists for small $h$. For \eqref{eq:example}, Appendix~\ref{app:shutter} gives
+\begin{equation}
+ \dstar(h)=\dstar-0.62493892\,h^2+o(h^2).
+ \label{eq:blur}
+\end{equation}
+A Gaussian background can alter the precision with which the zero is resolved, but it leaves its population location unchanged.
+
+\secintro{A planar particle with directional reversals}
+The same competition occurs when a particle moves at constant speed, its heading diffuses with coefficient $D_r>0$, and it reverses direction at Poisson rate $\gamma_{\rm f}$ \cite{Santra}. Measuring one Cartesian coordinate, normalize the active velocity to $V=\sqrt{2}\cos\theta$. Its first two angular modes decay at $\alpha=D_r+2\gamma_{\rm f}$ and $\beta=4D_r$. The moment calculation in Appendix~\ref{app:mom} gives a unique positive zero if and only if
+\begin{equation}
+                  2\gamma_{\rm f}>7D_r+3\kappa .
+ \label{eq:ABP}
+\end{equation}
+Here the slow variable measures the orientation of the axis irrespective of its direction. The threshold concerns a correlation of the observed coordinate. A phase transition of the stationary density is unnecessary.
+
+\secintro{Inferring the trap and the drive from two times}
+For an ordinary symmetric telegraph $V=\pm1$ with switch rate $\alpha/2$, the fourth-order difference is always positive,
+\begin{equation}
+ W(t)=\frac{12\alpha}{(\alpha+\kappa)(\alpha+3\kappa)}
+ (e_\alpha*e_\kappa*e_{3\kappa}*e_{\alpha+2\kappa})(t)>0 .
+ \label{eq:rtp}
+\end{equation}
+This special case admits a stronger inverse statement. At any single known lag, the four joint cumulants of types $(4,0),(3,1),(2,2),(1,3)$ identify the order of the frames, $\kappa,\alpha$ and $|\nu|$ under an arbitrary independent stationary Gaussian background, provided $\nu\neq0$. This is an identifiability statement about the population pair law. Filtered telegraph signals have also been inferred by varying an imposed filter bandwidth \cite{Singh}. Here the physical filter constant is itself unknown. Appendix~\ref{app:inverse} proves the inverse result and explains the loss of precision at extreme lags.
+
+\section{Discussion}
+
+A zero of a time-odd correlation could be accidental. In this model symmetry makes the correlation the only independent fourth-order difference of two frames. Its cancellation consequently eliminates both the eighth and the tenth powers from the weak-signal expansion, even for a test using the complete pair density. This is the source of the different sample costs. Assessing a weak arrow of time with the very same movie at more than one lag separates such a cancellation from a uniformly weak driving signal.
+
+The example also separates two physical questions. The absorbed power in \eqref{eq:heat} can stay fixed while pair information is suppressed. The observability of the arrow depends on how propulsion correlations are converted into displacement by the trap. The next sections give the details needed to check this conversion, the inference formulas, and the two orders of limits used above.
+
+\clearpage
+\appendix
+\section{Closed moment equations and directional reversals}\label{app:mom}
+
+Let $m=\E V^4$ and suppose $V$ is a centered observable of a stationary reversible Markov process, with unit variance and \eqref{eq:eigen}. The state space may be continuous. With the bounded filtered signal in \eqref{eq:split}, write
+\begin{align*}
+ u&=\E Y^2=\frac{1}{\kappa(\kappa+\alpha)},\qquad
+ z=\E YV=\kappa u,\\
+ r&=\E[Y^2(V^2-1)]=\frac{2(m-1)z}{2\kappa+\beta},\qquad
+ w=\E Y^4=\frac{3(u+r)}{\kappa(3\kappa+\alpha)} .
+\end{align*}
+These identities follow by stationarity of $Y^2,YV,Y^2(V^2-1),Y^4,Y^3V$ and the conditional mean $\E[Y_t\mid S_t]=V_t/(\kappa+\alpha)$, where $S_t$ is the Markov state of the propulsion. The conditional mean uses reversibility of the drive. In particular $\E[Y^3V]=\kappa w$.
+
+To reproduce the fourth-order result, use a tilde for a one-sided Laplace transform in $t$ with variable $p$. Define $C(t)=\E Y_0Y_t$, $U(t)=\E Y_0^3Y_t$, $R(t)=\E Y_0Y_t(V_t^2-1)$, $B_1(t)=\E Y_0Y_t^2 V_t$, and $T(t)=\E Y_0Y_t^3$. The backward generator $Q+(v-\kappa y)\partial_y$ gives
+\begin{align}
+ \widetilde C&=\frac{u+z/(p+\alpha)}{p+\kappa},&
+ \widetilde U&=\frac{w+\kappa w/(p+\alpha)}{p+\kappa},\nonumber\\
+ \widetilde R&=\frac{r+(m-1)z/(p+\alpha)}{p+\kappa+\beta},&
+ \widetilde B_1&=\frac{\kappa w+2(\widetilde C+\widetilde R)}{p+2\kappa+\alpha},\nonumber\\
+ \widetilde T&=\frac{w+3\widetilde B_1}{p+3\kappa},&
+ \widetilde W&=\widetilde T-\widetilde U .
+ \label{eq:rec}
+\end{align}
+In $\widetilde R$, the source is $\E[Y_0 V_t(V_t^2-1)]$.
+By stationarity and reversibility $\E[Y_0\mid S_t]=e^{-\alpha t}V_t/(\kappa+\alpha)$, so the source equals $(m-1)z e^{-\alpha t}$.
+Combining the fractions gives \eqref{eq:Wfact} with $F,H$ unchanged and
+\begin{align}
+ A&=(3-m)\alpha\beta
+          +\kappa[4m\alpha-3(m-1)\beta],\nonumber\\
+ B&=2\alpha\beta[\beta+(3-m)\kappa-(m-1)\alpha] .
+ \label{eq:general}
+\end{align}
+For $m=2$ this is \eqref{eq:AB}. For $m=1$, $V^2=1$ and the auxiliary rate $\beta$ drops out to give \eqref{eq:rtp}. In the planar model,
+\[
+ Qf(\theta)=D_r f''(\theta)+\gamma_{\rm f}[f(\theta+\pi)-f(\theta)] .
+\]
+Using the uniform measure on angles gives $m=3/2$, $A>0$ and $B<0$ precisely at \eqref{eq:ABP}. In the latter case $\alpha>\kappa$, so the integrability and uniqueness argument in Theorem~\ref{thm:blind} applies.
+
+For the paused chain all higher moments can be obtained from the same finite algebra. In the basis $h_0=1,h_1=v,h_2=v^2-1$ let $(\lambda_0,\lambda_1,\lambda_2)=(0,\alpha,\beta)$ and define $v h_j=\sum_l T_{jl}h_l$. The three products are $h_1,h_0+h_2,h_1$. With $\mu_{n,j}=\E[Y^n h_j(V)]$,
+\begin{align}
+ \mu_{0,j}&=\mathbf 1_{j=0},\qquad
+ (n\kappa+\lambda_j)\mu_{n,j}=n\sum_l T_{jl}\mu_{n-1,l}\quad(n\geq1),\nonumber\\
+ (p+n\kappa+\lambda_j)\widetilde M_{m,n,j}
+ &=\mu_{m+n,j}+n\sum_l T_{jl}\widetilde M_{m,n-1,l}.
+ \label{eq:all}
+\end{align}
+Here $M_{m,n,j}(t)=\E[Y_0^m Y_t^n h_j(V_t)]$ and the last term is omitted at $n=0$. Substitution of \eqref{eq:example} followed by partial fractions gives \eqref{eq:poly4} and \eqref{eq:poly6}. The code verifies both polynomial identities in exact arithmetic.
+
+\section{An expansion uniform in the length of the movie}\label{app:uniform}
+
+This section uses $\Delta>0$ fixed. The statement below concerns ideal readout of a thermal trajectory with $D>0$. The proof separates the small-drive limit from the additional dense-sampling limit considered in Appendix~\ref{app:transfer}.
+
+\begin{proposition}\label{prop:uniform}
+Let $V$ be a bounded function of an autonomous irreducible finite-state continuous-time Markov chain, and let the thermal reference in \eqref{eq:split} be independent of the drive. Suppose all sampled moment tensors of order below $r$ agree with their time reversals for all block lengths. For $\nu$ in a neighborhood of zero, the remainder in \eqref{eq:finite} is $O(N|\nu|^{2r+2})$ with a constant independent of $N$. The limit in \eqref{eq:defs} exists for every real $\nu$.
+\end{proposition}
+
+\subsection{The finite-dimensional score}
+
+Write $Y$ temporarily for the hidden vector in an $N$-frame window. Relative to the reference Gaussian law with covariance $\Sigma_N=Q_N^{-1}$ the likelihood is
+\begin{equation}
+ Z_N(z,x)=\E_Y\exp\left\{ z\,x\tr Q_NY-\frac{z^2}{2}Y\tr Q_NY \right\},
+ \qquad F_N=\log Z_N.
+ \label{eq:likelihood}
+\end{equation}
+For real $z=\nu$, this is the density ratio at $x$. The reversed law has ratio $Z_N(\nu,Rx)$, because $R\Sigma_N R=\Sigma_N$. Expanding \eqref{eq:likelihood} by the tensor Hermite generating function, the two ratios first differ at order $r$ by the contraction of the degree-$r$ Hermite tensor at $\Sigma_N^{-1/2}x$ with $(\Sigma_N^{-1/2})^{\otimes r} A_{r,N}/r!$.
+For ratios $f,g$ related by an involution preserving the reference measure $\Gamma$, the divergence equals $\frac12\int (f-g)\log(f/g)\,\dt\Gamma$. Orthogonality therefore gives exactly the coefficient in \eqref{eq:finite}. The moment difference equals the cumulant difference since every product of lower moments cancels.
+The divergence is even in $\nu$ because a global reflection of the observed coordinate commutes with reversal. At fixed $N$ all the derivatives involved are justified by bounded latent shifts and Gaussian integration.
+
+\subsection{Control of the thermodynamic limit}
+
+The hidden chain $H_i=(S_{i\Delta},Y_{i\Delta})$ has transition $P$ and invariant law $\pi$.
+Its first component has a strictly positive transition matrix. Once two copies of $S$ meet and share their subsequent paths, their $Y$ coordinates contract by $\rho=e^{-\kappa\Delta}$ per step.
+
+For fixed real $\nu$ write
+\begin{equation}
+ D_N=\E_{G,Y'}\!\left[
+ F_N(\nu,G+\nu Y')-F_N(\nu,R G+\nu RY')\right] ,
+ \label{eq:exactD}
+\end{equation}
+with $Y'$ an independent copy of the signal used in the likelihood.
+For $N\geq2$, $Q_N$ is tridiagonal, with off-diagonal $-\rho$, diagonal $1+\rho^2$ and endpoint entries $1$, all divided by $s^2(1-\rho^2)$. Cutting a record between sites $n$ and $n+1$ and replacing $Q_{n+m}$ by $Q_n\oplus Q_m$ changes the log likelihood by at most $C_\nu(1+|x_n|+|x_{n+1}|)$. The one-site precision is $1/s^2$.
+
+For the remaining coupling through $H$, compare the likelihood of the right block started from any two hidden states just before that block. The next $S$ distributions have a uniformly bounded likelihood ratio. Conditional on a common next $S$, the two next $Y$ values lie in $[-M_Y,M_Y]$ with $M_Y=\max|V|/\kappa$. Using a common subsequent drive, their difference $i$ sites into the right block is at most $2M_Y\rho^{i-1}$. The tridiagonal potential thus bounds the absolute log ratio of the two right-block likelihoods by
+\[
+ C_\nu\left(1+\sum_{i=1}^m\rho^{i-1}|x_{n+i}|\right).
+\]
+This bound also applies after averaging the two initial states against arbitrary laws, including the posterior supplied by the left block. Its expectation is uniform in the block lengths for either input in \eqref{eq:exactD}. Hence $|D_{n+m}-D_n-D_m|\leq C_\nu'$. Applying the subadditive lemma to $D_n+C_\nu'$ proves existence and finiteness of the rate.
+
+\subsection{Uniform Taylor remainder}
+
+On the space of bounded functions $f(s,y)$ uniformly Lipschitz in $y$, use the norm $\|f\|_\infty+\operatorname{Lip}_y f$. Write $\Pi f=\mathbf 1\,\pi f$.
+There are $C<\infty$ and $\eta<1$ such that
+\begin{equation}
+                  \|P^n-\Pi\|\leq C\eta^n.
+ \label{eq:gap}
+\end{equation}
+Indeed the probability that two copies of the finite chain have failed to couple by time step $\lfloor n/2\rfloor$ decays geometrically by positivity. After meeting, $Y$ contracts. The Lipschitz seminorm for identical initial $S$ contracts by $\rho^n$.
+
+For a deterministic realization of $G,Y'$ in \eqref{eq:exactD}, first assume $\max_i |G_i|\leq M$. Replace $\nu$ by a complex $z$ in both arguments of $F_N$. The exponent has only one-site and nearest-neighbor terms. Assign to the step arriving at site $i$ the potential
+\[
+ \psi_i=z[Q_N(G+zY')]_i y_i
+       -\tfrac12 z^2(Q_N)_{ii}y_i^2
+       -z^2(Q_N)_{i-1,i}y_{i-1}y_i
+\]
+with the last term absent at the first site. Each transfer operator
+$T_i f(h)=\E_h[e^{\psi_i(h,H_1)} f(H_1)]$
+is within $C_1\epsilon$ of $P$ in the norm above for $|z|\leq\epsilon/(1+M)$. The bound follows by coupling the same drive from two starting values of $y$, using boundedness and the affine update of $Y$.
+
+Choose a fixed block size $l$ with $\|P^l-\Pi\|<1/8$. If $\epsilon$ is small, every ordered product $T$ of $l$ adjacent operators is within $O_l(\epsilon)$ of $P^l$. Products acting from the right can be normalized after each block by $\pi T f$. Specifically, for $f=1+u$, $\pi u=0$, $\|u\|\leq1/2$, one has
+\[
+ \|Tf-1\|\leq\tfrac1{16}+O_l(\epsilon),\qquad
+ \pi Tf=1+O_l(\epsilon).
+\]
+The normalized output $Tf/(\pi Tf)$ lies in the same ball. The initial short block acts on $\mathbf1$, and the first-site factor contributes a final scalar within $O_l(\epsilon)$ of one. All normalization factors admit a logarithm analytic at zero throughout the disk. Summing these logarithms shows
+\begin{equation}
+ \sup_{|z|\leq \epsilon/(1+M)}
+ |F_N(z,G+zY')|\leq C_2 N.
+ \label{eq:disk}
+\end{equation}
+The same estimate holds after reversing the measured inputs.
+
+It remains to control a Gaussian realization with arbitrarily large coordinates. Clip each $G_i$ at $\pm M$. For real $\nu$, the derivative of $F_N$ with respect to a single measured coordinate is bounded by $C|\nu|$ uniformly in $x,N$, since $Y$ is bounded and $Q_N$ has bounded row sums in absolute value. Thus clipping changes the expected log ratio by $O(N|\nu|e^{-cM^2})$.
+
+For clarity, its effect on each fixed Taylor coefficient is $O_d(N e^{-c_dM^2})$ as well. The exponent at $x=G+zY'$ is $z U+z^2 V'$ with $U$ and $V'$ sums of local bounded hidden observables multiplied by local measured coefficients. Each Taylor coefficient of the logarithm is a finite linear combination of joint cumulants of these sums over the hidden law. For an ordered tuple of $j$ local insertions, splitting at the largest gap $g$ and replacing the intermediate transition by $\Pi$ makes the two groups independent. The mixed cumulant of the split law vanishes. In the moment expansion of the cumulant, \eqref{eq:gap} bounds the change by $C_j\eta^g$ times the product of the local coefficient bounds, with a constant allowing for edge insertions. The number of tuples at each $g$ is at most $C_j N(1+g)^{j-1}$. Gaussian moments of each fixed product are bounded uniformly in $N$, and restricting at least one factor to $|G_i|>M$ costs $O_j(e^{-c_j M^2})$ by Cauchy--Schwarz. Summing over $g$ proves the stated estimate and also bounds each unclipped coefficient by $O_d(N)$.
+
+Finally set $M=|\nu|^{-1/(4r+8)}$. The Cauchy bound from \eqref{eq:disk} after degree $2r+2$ gives a remainder at most
+$C N[|\nu|(1+M)/\epsilon]^{2r+3}=o(N|\nu|^{2r+2})$.
+Restoring the unclipped coefficients, using evenness and the finite-dimensional result proves Proposition~\ref{prop:uniform}. This argument provides an asymptotic expansion to any fixed order. It does not require convergence of a series for an unbounded Gaussian input.
+
+\section{What can and cannot be hidden}\label{app:support}
+
+\begin{proposition}\label{prop:support}
+Suppose $V$ is a nonconstant scalar function of an irreducible finite-state continuous-time Markov chain, with arbitrary stationary currents in the hidden chain. Then the position pair in \eqref{eq:model} is unequal in law to its reversal at every finite $\Delta>0$ and every $\nu\neq0$. Its sampled position relative entropy rate is strictly positive.
+\end{proposition}
+
+\begin{proof}
+Write $v_+=\max V,\ v_-=\min V$, $y_\pm=v_\pm/\kappa$. Since the filtered signal is bounded by these endpoints,
+\[
+ (1-\rho)y_-\leq Y_\Delta-\rho Y_0\leq (1-\rho)y_+ .
+\]
+With positive probability the hidden chain spends a long time at a maximizing state before time zero, moves rapidly along an allowed path to a minimizing state after zero, and stays there until $\Delta$. The pair then lies arbitrarily near $(y_+,\,\rho y_+ +(1-\rho)y_-)$. At that point
+\[
+ Y_0-\rho Y_\Delta=(1-\rho)y_++\rho(1-\rho)(y_+-y_-)
+                   >(1-\rho)y_+ .
+\]
+The reverse pair violates a support constraint with positive probability. Convolution with an independent reversible Gaussian pair cannot restore equality of laws because its characteristic function is nowhere zero. The same reasoning allows arbitrary independent stationary Gaussian readout.
+
+Since $Y$ is bounded, inequality of its pair laws implies a difference in some finite polynomial moment. Take the first order $r$ with an asymmetric sampled tensor at any block length. Proposition~\ref{prop:uniform} and \eqref{eq:window}, applied at order $r$, give a strictly positive rate coefficient. Indeed the increments are nondecreasing, $K_1=0$, at least one $K_N$ is positive, and $K_N=O(N)$. Hence $\mathcal I>0$ at sufficiently small nonzero $\nu$.
+For $0<\nu_1<\nu_2$ the channel
+\[
+  x\longmapsto (\nu_1/\nu_2)x+\sqrt{1-(\nu_1/\nu_2)^2}\,G'
+\]
+with an independent reference copy $G'$ maps the larger-drive law to the smaller one and commutes with reversal. Data processing and evenness extend positivity to every nonzero drive.
+\end{proof}
+
+\secintro{Additional independent Gaussian readout}
+For independent errors of variance $\tau^2$ at each frame, positivity of the rate follows by comparison with a hotter pure thermal reference. The covariance $C_N$ of the thermal OU process has minimum eigenvalue at least $s^2(1-\rho)/(1+\rho)$ by the tridiagonal precision bound. Consequently $C_N+\tau^2 I$ is bounded above in positive-semidefinite order by the pure thermal covariance with
+\[
+ D'=D+\kappa\tau^2(1+\rho)/(1-\rho).
+\]
+Adding the independent Gaussian difference to the observations commutes with reversal. The resulting divergence is a lower bound, and the one at $D$ without readout noise is an upper bound. These bounds also preserve the order $\Theta(\nu^8)$ for \eqref{eq:rates}.
+
+For existence of the limit, replace $Q_N$ by $(C_N+\tau^2 I)^{-1}=(I+\tau^2 Q_N)^{-1}Q_N$ in the real-argument proof above. Here $(I+\tau^2 Q_N)^{-1}$ is nonnegative with row sums at most one by diagonal dominance and the discrete maximum principle. The new precision has uniformly bounded absolute row and column sums. The two covariance blocks crossing a cut have bounded total absolute sum because their entries decay geometrically with distance. The difference-of-inverses formula gives the same property for the precision change on cutting the record. The expected potential change is therefore bounded. In the initial-state comparison, the changed $Y_i$ is still bounded by a geometric sequence. Summing this sequence against the absolute precision rows and bounded expected $|x_j|$ gives the same $O(1)$ expected cost. This proves existence without assuming that the readout process is Markov.
+
+\secintro{Exponents for a reversible hidden chain}
+There is a short selection rule for a reversible finite-state driver. Center the scalar velocity. If its three-time cumulant is nonzero as a function of its arguments, the leading sampled rate is of order $\nu^6$ at every fixed $\Delta>0$. Otherwise it is of order $\nu^8$.
+
+To prove this, first note that the fourth cumulant of the drive cannot vanish identically. The fourth cumulant of $V_h-V_0$ divided by $h$ tends, as $h\downarrow0$, to
+$\sum_{i\ne j}\pi_i q_{ij}(v_j-v_i)^4>0$.
+For $n=3$ or $4$ let $C_n^V$ denote the stationary cumulant as a function of $n-1$ time differences. Exponential mixing gives an integrable cumulant. Reversibility makes its Fourier transform real. The causal filter in \eqref{eq:split} multiplies that transform by
+\begin{equation}
+ \prod_{j=1}^n(\kappa+\mathrm i\omega_j)^{-1},
+ \qquad \sum_j\omega_j=0 .
+ \label{eq:phase}
+\end{equation}
+The imaginary part of this multiplier cannot vanish on an open set for $n\geq3$, as seen by taking frequencies $(w,w,-2w,0,\ldots)$ and using real analyticity. A nonzero continuous input spectrum therefore creates an asymmetric filtered cumulant.
+
+Finally, on each ordered time sector, these filtered moments and cumulants are finite exponential polynomials in the successive time gaps, with real exponents. The generator on functions polynomial in $y$ and arbitrary in the finite label is block triangular with diagonal blocks $Q-j\kappa I$, and reversibility gives real spectra. A nontrivial one-variable exponential polynomial with real exponents cannot vanish at every nonnegative integer multiple of a fixed $\Delta$ because its slowest surviving exponential times its highest surviving power eventually dominates. Applying this fact successively to each gap proves that the asymmetry survives on every sampling lattice. It can require more than two frames, as in the example above.
+
+\secintro{Why the hypotheses matter}
+The harmonic filter by itself does not guarantee visibility of every non-Gaussian drive. As a counterexample take a uniformly distributed initial angle on the circle with $\dot\theta=cS$, where $S=\pm1$ flips symmetrically at a positive rate. Let
+\[
+ V=\kappa\cos\theta-cS\sin\theta .
+\]
+The autonomous drive is bounded and non-Gaussian. Yet its stationary filtered output is exactly $Y=\cos\theta$, because $\dot Y=V-\kappa Y$. Reversing the hidden trajectory and changing $S$ to $-S$ preserves its law, so the observed scalar process is reversible even with Gaussian thermal noise. The angle and sign process mixes exponentially. Over a sufficiently long fixed interval, exactly one or exactly two flips give angle displacements with positive densities on a full circle for either final sign. This gives a uniform minorization. This example has a continuous hidden coordinate and the drive itself lacks the reversible-input hypothesis used in \eqref{eq:phase}.
+
+\section{Computing the leading rate with no memory cutoff}\label{app:transfer}
+
+\subsection{A transfer matrix for the sampled process}
+
+After the first site, the thermal reference is whitened by the innovation $(G_{i+1}-\rho G_i)/\sigma$, $\sigma=s\sqrt{1-\rho^2}$. Apply the same map to each signal law. The time-ordered innovation of the forward signal and the corresponding variable to be read in reverse order are
+\begin{equation}
+ a_i=(Y_{i+1}-\rho Y_i)/\sigma,\qquad
+ b_i=(Y_i-\rho Y_{i+1})/\sigma.
+ \label{eq:ab}
+\end{equation}
+The first-site whitening uses $Y_0/s$. All terms containing this boundary coordinate contribute $O(1)$ to $K_N$, because the lower moments match and the cumulant difference decays exponentially in the largest gap. Stationarity and \eqref{eq:finite} give
+\begin{equation}
+ c_\Delta=\frac{1}{48\Delta}
+ \sum_{i,j,l\in\mathbb Z}
+ \left(\E[a_0a_i a_j a_l]-\E[b_0 b_{-i} b_{-j} b_{-l}]\right)^2 .
+ \label{eq:sum}
+\end{equation}
+This expression is useful for seeing positivity. The following finite matrices sum it exactly in arithmetic of unlimited precision.
+
+Use the basis $y^p h_j(v)$, $p+j\leq4$, of Appendix~\ref{app:mom}. Denote the backward generator by $L$, multiplication by $y$ by $M$, and $e^{\Delta L}$ by $P$. Discard degrees above four after each insertion, since only products of total degree four will be used. Row $\pi$ contains the stationary basis moments and column $\mathbf 1$ represents the constant. The insertion at a selected time with multiplicity $m$ is
+\begin{align}
+ T_m^+&=\sigma^{-m}\sum_{j=0}^m\binom mj(-\rho)^{m-j}M^{m-j}P M^j,\nonumber\\
+ T_m^-&=\sigma^{-m}\sum_{j=0}^m\binom mj(-\rho)^j M^{m-j}P M^j .
+ \label{eq:transfer}
+\end{align}
+These are derivatives at zero of the tilted kernels
+$e^{-\rho zM/\sigma}P e^{zM/\sigma}$ and
+$e^{zM/\sigma}P e^{-\rho zM/\sigma}$.
+
+For a composition $(m_1,\ldots,m_q)$ of four and nonnegative intervening gaps $g_j$, the forward term is
+$\pi T_{m_1}^+P^{g_1}T_{m_2}^+\cdots P^{g_{q-1}}T_{m_q}^+\mathbf1$.
+A zero gap means adjacent innovations. In the backward product transpose all matrices and exchange the two boundary vectors to account for reversed time order.
+For either product, let $P_i$ denote its transition and $\Pi_i$ its stationary projection, with transposition when required. Replacing a gap by $\Pi_i$ factorizes the moment into matching lower-order moments, which cancel in the forward-minus-backward difference. One may thus replace every $P_i^g$ by $P_i^g-\Pi_i$ in that difference. This is also valid for simultaneous replacements by inclusion and exclusion.
+
+Squaring the difference yields two squares and a cross term. For each pair of products $(i,j)$ sum each gap independently using
+\begin{align}
+ &\sum_{g=0}^{\infty}(P_i^g-\Pi_i)\otimes(P_j^g-\Pi_j)\nonumber\\
+ &\quad=\big[I-(P_i-\Pi_i)\otimes(P_j-\Pi_j)\big]^{-1}
+        \big[(I-\Pi_i)\otimes(I-\Pi_j)\big] .
+ \label{eq:gapmatrix}
+\end{align}
+On the nonstationary subspaces the spectral radii are less than one.
+Each composition carries weight $1/(2\Delta\prod_j m_j!)$ after counting permutations. For the composition $(4)$ the same-time moment difference is $-4\rho(1-\rho^2)W(\Delta)/\sigma^4$, which need not vanish. The complete computation involves only eight compositions. Our independent check uses \eqref{eq:finite} directly on original positions and obtains the same limiting value from growing windows.
+
+\subsection{An independent dense-sampling check}
+
+Set $\chi_t=2\kappa Y_t-V_t$. If the signal is time reversed, its effective innovation drive is $\chi_{-t}$, since $(\partial_t+\kappa)Y_{-t}=\chi_{-t}$. Each discrete innovation is an exponentially weighted integral over an interval of length $\Delta$ divided by $\sigma$. Thus \eqref{eq:sum} becomes, in the limit $\Delta\downarrow0$,
+\begin{equation}
+ c_{0+}=\frac{1}{48(2D)^4}
+  \int_{\R^3}\left[C_4^V(\bm t)-C_4^\chi(-\bm t)\right]^2\dt^3 t .
+ \label{eq:continuum}
+\end{equation}
+The cumulants are continuous in the time arguments, including across coincident times by stochastic continuity. Boundedness and exponential decay in the largest gap dominate the corresponding Riemann sums after the four factors of $\sqrt{\Delta}$ are taken out. This limit is taken \emph{after} extracting the small-drive coefficient at fixed sampling interval.
+
+The filter from $V$ to $\chi$ has multiplier $(\kappa-\mathrm i\omega)/(\kappa+\mathrm i\omega)$ of unit modulus. It preserves the covariance and the squared norm of the fourth cumulant by Parseval's identity. For ordered times with successive gaps $s,t,u\geq0$ the input cumulant is
+$e^{-\alpha(s+u)}[(m-1)e^{-\beta t}-2e^{-2\alpha t}]$, where $m=\E V^4$. This follows from \eqref{eq:eigen} and reversibility. The integral of the cross term can then be evaluated by three resolvents. For $f=V,\chi$ let $M_f$ denote multiplication by $f$ and write
+\begin{align}
+ J_f(r)&=\pi M_f(\alpha I-L)^{-1}M_f(r I-L)^{-1}
+                  M_f(\alpha I-L)^{-1}M_f\mathbf1,\nonumber\\
+ d(r)&=J_\chi(r)-J_V(r),\qquad
+ c_{0+}=\frac{2d(2\alpha)-(m-1)d(\beta)}{(2D)^4}.
+ \label{eq:res}
+\end{align}
+Indeed the norm identity reduces the squared norm to twice the inner product of $C_4^V$ with the cumulant difference. Covariance contractions in that difference cancel. The $4!$ time orderings yield identical integrals, using $s\leftrightarrow u$ for the reversed factor. This gives \eqref{eq:res}.
+
+For the symmetric telegraph the second term is absent, and
+\begin{equation}
+ c_{0+}=\frac{\alpha\kappa}{4D^4(\alpha+\kappa)^3(\alpha+3\kappa)^2},
+ \label{eq:KP}
+\end{equation}
+in agreement with Eq.~(30) of Ref.~\cite{KP}. In the paused model at the rates in \eqref{eq:example}, we obtain $D^4c_{0+}=28841/341397504$. Both evaluations are checked symbolically in the accompanying program.
+
+\section{Finite exposure}\label{app:shutter}
+
+For a centered shutter of width $h>0$ let $\bar Y_t=h^{-1}\int_{t-h/2}^{t+h/2}Y_u\,\dt u$. For disjoint exposures define $W_h(t)=\E[\bar Y_0\bar Y_t^3-\bar Y_0^3\bar Y_t]$. A moment insertion for a whole exposure is
+\[
+ B_j(h)=\left.\partial_z^j e^{hL+zM}\right|_{z=0}.
+\]
+The Feynman--Kac formula for the integrated coordinate gives, for $t>h$,
+\begin{equation}
+ W_h(t)=\pi\left[B_1(h)e^{(t-h)L}B_3(h)
+               -B_3(h)e^{(t-h)L}B_1(h)\right]\mathbf1 .
+ \label{eq:FK}
+\end{equation}
+The same degree-four truncation as in \eqref{eq:transfer} is exact for these derivatives. The right side is analytic in $t,h$ near $(\dstar,0)$ and agrees with $W$ at $h=0$. Since the zero is simple, there is a nearby zero for small exposure. The nonzero sixth-order moment in the example persists by continuity.
+
+To calculate its displacement, let $U_t=V_t-\kappa Y_t$ be the derivative of the active coordinate between jumps. Bounded paths with a derivative at a deterministic time almost surely give
+\[
+ \overline{Y^3}_t-\bar Y_t^3
+   =\tfrac14 h^2 Y_t U_t^2+o_{L^1}(h^2).
+\]
+This follows by expanding the cubic around its local mean and using the variance $h^2/12$ of a uniform shutter time. Averaging $W$ over two independently shifted endpoints adds $h^2W''(t)/12$. Combining the two effects,
+\begin{equation}
+ W_h(t)=W(t)+h^2 C(t)+o(h^2),\quad
+ C(t)=\frac{W''(t)}{12}-\frac{\E[Y_0Y_t(U_t^2-U_0^2)]}{4}.
+ \label{eq:shutterseries}
+\end{equation}
+Using \eqref{eq:all} for \eqref{eq:example} gives
+\[
+ C(t)=-\frac{x(1-x)^2}{17640}
+ (2295x^5+4590x^4+3112x^3+1634x^2+156x+78).
+\]
+The displacement coefficient is $-C(\dstar)/W'(\dstar)$, as in \eqref{eq:blur}. Direct finite-shutter evaluation of \eqref{eq:FK} gives $\dstar(0.1)=1.46425446$ and $\dstar(0.01)=1.46991339$. Only the pair cancellation and its small-exposure shift are asserted here for blurred observations.
+
+\section{Identifiability of a telegraph drive at one lag}\label{app:inverse}
+
+In this appendix $V=\pm1$ switches symmetrically at rate $\alpha/2$. Write $C_{pq}$ for the joint cumulant of $p$ copies of $X_0$ and $q$ copies of $X_t$, where $p+q=4$. Independent stationary Gaussian noise, of unrestricted covariance, adds no such cumulants. By \eqref{eq:rtp}, $C_{13}-C_{31}>0$ in the forward orientation for $\nu\ne0$. This determines how to order the two arguments of the population law.
+
+\begin{proposition}\label{prop:inverse}
+For each fixed $t>0$ the ordered quadruple $(C_{40},C_{31},C_{22},C_{13})$ determines $\kappa,\alpha,|\nu|$ uniquely. The inverse on the model image is locally Lipschitz throughout the positive parameter range, including $\kappa=\alpha$.
+\end{proposition}
+
+\begin{proof}
+With $u=\E Y^2$ and $w=\E Y^4$ as before,
+\begin{align}
+ \Gamma=C_{40}&=-\frac{6\nu^4}{\kappa(\alpha+\kappa)^2(\alpha+3\kappa)},&
+ g&=\frac{C_{31}}{\Gamma}=g(t),\nonumber\\
+ h&=\sqrt{3(C_{22}/\Gamma-g^2)}
+ =\sqrt{\kappa\alpha}\,\frac{e^{-\kappa t}-e^{-\alpha t}}{\alpha-\kappa},
+ &J&=\frac{C_{13}-C_{31}}{-\Gamma}.
+ \label{eq:inversion}
+\end{align}
+Here $g(t)$ is \eqref{eq:cov}. For the second line one can use
+\[
+ \E[Y_0^2Y_t^2]=u^2+(w-u^2)
+ \frac{(\alpha+\kappa)e^{-2\kappa t}-2\kappa e^{-(\kappa+\alpha)t}}{\alpha-\kappa}.
+\]
+All expressions have continuous limits at equal rates. These identities follow by applying the two-state version of \eqref{eq:all} to $Y_t$ and $Y_t^2$ and subtracting Gaussian pairings.
+
+First recover the unordered pair. Put $z=t\sqrt{\kappa\alpha}$ and $\gamma=(\kappa+\alpha)/\sqrt{\kappa\alpha}\geq2$. The point $(g,h)$ solves the damped oscillator equations
+\begin{equation}
+ \frac{\dt g}{\dt z}=-h,\qquad
+ \frac{\dt h}{\dt z}=g-\gamma h,\qquad (g,h)|_{z=0}=(1,0).
+ \label{eq:osc}
+\end{equation}
+For $z>0$, $h>0$ and $g$ decreases from one to zero. At fixed $g\in(0,1)$ the value of $h$ strictly decreases with $\gamma$. To see this, set $q=1-g$ and $U(q)=h^2$. Then $\partial_q U=2(1-q)-2\gamma\sqrt U$. At fixed $q$, $Z=\partial_\gamma U$ satisfies
+\[
+ \partial_q Z+\frac{\gamma}{\sqrt U} Z=-2\sqrt U,\qquad Z(0)=0.
+\]
+The coefficient of $Z$ is integrable near zero since $U\sim 2q$. The initial derivative follows by expanding \eqref{eq:osc}, which gives $U=2q-(4\sqrt2/3)\gamma q^{3/2}+O(q^2)$ locally smoothly in $\gamma$. The integrating factor gives $Z<0$ for $q>0$. Hence the measured $(g,h)$ fixes $\gamma$ and then $z$, giving the sum and product of the two rates.
+
+To assign the rates to physical processes, use \eqref{eq:rtp} and \eqref{eq:inversion},
+\begin{equation}
+ J(\kappa,\alpha)=2\kappa\alpha(\alpha+\kappa)
+ (e_\kappa*e_\alpha*e_{3\kappa}*e_{\alpha+2\kappa})(t).
+ \label{eq:assignment}
+\end{equation}
+If $\kappa<\alpha$, the last two decay rates $3\kappa,\alpha+2\kappa$ are both smaller than their counterparts $3\alpha,\kappa+2\alpha$ after the swap. Positive convolution implies $J(\kappa,\alpha)>J(\alpha,\kappa)$ strictly. Finally $\Gamma$ fixes $|\nu|$.
+
+For distinct rates the derivatives in the preceding argument give a nonsingular local inverse. At equality use coordinates $b=\sqrt{\kappa\alpha}$ and $d=\frac12\log(\alpha/\kappa)$. At $d=0$, $\partial_d g=0$ by symmetry and $\partial_b g=-t h<0$. The derivative $\partial_d J$ is strictly positive. Indeed, in \eqref{eq:assignment} the prefactor and first pair of kernels are stationary under this variation, while the two remaining decay rates have derivatives $-3b$ and $-b$. Thus $(g,J)$ supplies smooth local coordinates at the diagonal. This establishes the local stability statement for the full set of moments.
+\end{proof}
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{inverse.pdf}
+ \caption{Inversion at one lag. (a) The pair $(g,h)$ lies on exactly one curve of the damped oscillator \eqref{eq:osc}. (b) Exchanging the trap and propulsion rates preserves that point and changes $J$. The marked example uses $(\kappa,\alpha)=(0.9,3.6)$ and $t=0.95$.}
+ \label{fig:inverse}
+\end{figure}
+
+This is a population result. With $N$ independent pairs and finite eighth moments, the sampling errors of empirical fourth cumulants are $O_{\mathbb P}(N^{-1/2})$. On compact rate ranges and a fixed positive lag, normalized cumulant errors are $O_{\mathbb P}(N^{-1/2}|\nu|^{-4})$ for bounded noise strength in the regime $N|\nu|^8\to\infty$. The same order holds for the rates and the relative speed error under a local fit to the full moment vector. At very short lags $J\sim\kappa\alpha(\kappa+\alpha)t^3/3$ and at very long lags all mixed cumulants decay. Either limit makes the inversion poorly conditioned.
+
+If the only background consists of thermal motion plus independent localization error, subtract the active contribution in \eqref{eq:cov}. The residual covariances at zero and $t$ are $D/\kappa+\tau^2$ and $(D/\kappa)e^{-\kappa t}$. These determine $D$ and $\tau^2$. Under an arbitrary stationary Gaussian background that separation has no justification.
+
+\section{Numerical checks and reproducibility}\label{app:numerics}
+
+The accompanying CPU program \texttt{arrow.py} evaluates \eqref{eq:all} in exact arithmetic for the polynomial examples. It computes the rate by \eqref{eq:gapmatrix} and also by applying the precision tensor in \eqref{eq:finite} to finite blocks. At the blind lag the finite-window increment for $N=11$ agrees with the transfer result to the displayed digits.
+
+For a separate check at finite amplitude, whiten a pair by the symmetric inverse covariance square root, which commutes with reversal. Expand the density ratio in products of probabilists' Hermite polynomials, with coefficients $\nu^{i+j}\E[(\Sigma_2^{-1/2}Y)_1^i(\Sigma_2^{-1/2}Y)_2^j]/(i!j!)$ for the pair vector $Y$. If $S$ and $A$ are the symmetric and antisymmetric parts of this ratio under exchange, integrate $2A\operatorname{arctanh}(A/S)$ against two independent unit Gaussians. This form avoids subtracting nearly equal log likelihoods. The observed log--log slopes over the first six amplitudes on a 29-point logarithmic mesh from $0.01$ to $0.4$ are $7.9998$ at $\Delta=0.60$ and $11.9997$ at $\dstar$. Increasing the total Hermite order from $24$ to $32$ and the quadrature nodes per axis from $40$ to $60$ changes the displayed values by less than $10^{-5}$ in relative terms. The refinement compares two numerical truncations. A certified integration error would require further estimates.
+
+The independent event simulation samples exponential residence times, advances the filtered coordinate exactly between jumps and adds the exact OU transition and Gaussian readout. A burn-in of $22/\kappa$ leaves an initial-coordinate error at most $e^{-22}\max|V|/\kappa$ when starting at zero with stationary velocity. The same $2^{24}$ independent records supply observations at different lags, so their errors across lags are correlated. At $\dstar$, the simulated fourth difference was $(1.90\pm2.89)\times10^{-5}$, and the sixth difference was $(9.02\pm0.22)\times10^{-4}$ against the exact $9.06524\times10^{-4}$. Here uncertainties are one standard error.
+
+A second synthetic test used $2^{24}$ independent telegraph pairs with $t=0.95$. The results for the model parameters were
+\[
+\begin{array}{lrrrrr}
+\toprule
+ &\kappa&\alpha&|\nu|&D&\tau^2\\
+\midrule
+\text{Input}&0.9&3.6&1.7&0.055&0.010\\
+\text{Estimate}&0.8973&3.6121&1.7008&0.0527&0.0111\\
+\bottomrule
+\end{array}
+\]
+ The script records the generator of random numbers and the seed. Running \texttt{python arrow.py --all} regenerates the figures and tables. The smaller default run evaluates the exact identities, finite-block tests, quadrature and shutter calculation.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{Pomeau}
+Y. Pomeau, Sym\'etrie des fluctuations dans le renversement du temps,
+J. Phys. France \textbf{43}, 859 (1982).
+\doi{10.1051/jphys:01982004306085900}.
+
+\bibitem{Lucente}
+D. Lucente, A. Puglisi, M. Viale, and A. Vulpiani,
+Statistical features of systems driven by non-Gaussian processes: theory \& practice,
+J. Stat. Mech. (2023) 113202.
+\doi{10.1088/1742-5468/ad063b}.
+
+\bibitem{Ohga}
+N. Ohga, S. Ito, and A. Kolchinsky,
+Thermodynamic Bound on the Asymmetry of Cross-Correlations,
+Phys. Rev. Lett. \textbf{131}, 077101 (2023).
+\doi{10.1103/PhysRevLett.131.077101}.
+
+\bibitem{Raux}
+P. Raux, A. M. Maier, and U. Seifert,
+Lower bounds on entropy production from dynamical correlation functions,
+Phys. Rev. E \textbf{114}, 054139 (2026).
+\doi{10.1103/h28h-g7g7}.
+
+\bibitem{Cisneros}
+F. A. Cisneros, N. Fakhri, and J. M. Horowitz,
+Dissipative timescales from coarse-graining irreversibility,
+J. Stat. Mech. (2023) 073201.
+\doi{10.1088/1742-5468/acdce6}.
+
+\bibitem{Schwarz}
+T. Schwarz, A. B. Kolomeisky, and A. Godec,
+Consistent Time Reversal and Reliable and Accurate Inference in the Presence of Memory,
+Phys. Rev. Lett. \textbf{137}, 187401 (2026).
+\doi{10.1103/gwf7-6kvr}.
+
+\bibitem{KKP}
+J. Knight, F. Kaveh, and G. Pruessner,
+Self-Propulsion Symmetries Determine Entropy Production of Active Particles with Hidden States,
+Phys. Rev. Lett. \textbf{136}, 198302 (2026).
+\doi{10.1103/xbk2-ggcf}.
+
+\bibitem{KP}
+J. Knight and G. Pruessner,
+Partial entropy production of active particles with hidden states in potentials,
+Phys. Rev. Research, accepted 20 November 2026.
+\doi{10.1103/zqvt-vzfx}. Equation numbers refer to \arxiv{2605.29201v2}.
+
+\bibitem{Basu}
+U. Basu, S. N. Majumdar, A. Rosso, S. Sabhapandit, and G. Schehr,
+Exact stationary state of a run-and-tumble particle with three internal states in a harmonic trap,
+J. Phys. A \textbf{53}, 09LT01 (2020).
+\doi{10.1088/1751-8121/ab6af0}.
+
+\bibitem{Sun}
+A. Sun, F. Ye, and R. Podgornik,
+Exact moments for a run-and-tumble particle with a finite tumble time in a harmonic trap,
+Phys. Rev. E \textbf{111}, 044136 (2025).
+\doi{10.1103/PhysRevE.111.044136}.
+
+\bibitem{Katsevich}
+A. E. Katsevich and A. S. Bandeira,
+Likelihood Maximization and Moment Matching in Low SNR Gaussian Mixture Models,
+Commun. Pure Appl. Math. \textbf{76}, 788 (2023).
+\doi{10.1002/cpa.22051}.
+
+\bibitem{Santra}
+I. Santra, U. Basu, and S. Sabhapandit,
+Direction reversing active Brownian particle in a harmonic potential,
+Soft Matter \textbf{17}, 10108 (2021).
+\doi{10.1039/d1sm01118a}.
+Correction, Soft Matter \textbf{18}, 7452 (2022).
+\doi{10.1039/d2sm90116a}.
+
+\bibitem{Singh}
+S. Singh, E. T. Mannila, D. S. Golubev, J. T. Peltonen, and J. P. Pekola,
+Determining the parameters of a random telegraph signal by digital low pass filtering,
+Appl. Phys. Lett. \textbf{112}, 243101 (2018).
+\doi{10.1063/1.5033560}.
+\end{thebibliography}
+\end{document}

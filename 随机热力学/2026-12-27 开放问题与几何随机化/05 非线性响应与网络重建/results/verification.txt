@@ -1,0 +1,35 @@
+Run mode: full
+Seeds: 62027125 to 62027129. CPU, 1 BLAS thread.
+Python 3.13.5, numpy 2.1.3, scipy 1.15.3, matplotlib 3.10.0, networkx 3.4.2, mpmath 1.3.0
+Four-state network in oriented edge order 01,12,23,30,13
+  j: 0.7333333333333335
+  pi: [0.20416667 0.2875     0.19583333 0.3125    ]
+  J: [0.73333333 0.47083333 0.47083333 0.73333333 0.2625    ]
+  sigma: 3.0114746991334824
+  effective: 2.791552492498235
+  recovered: [5. 1. 3. 2. 4. 1. 3. 1. 2. 1.]
+  condition: 83.96218149294924
+  recovered_sigma: 3.01147469913347
+  one-field lever arms (multiply by 1e-7, first edges, then nodes): [8012104, 6418436, -1052673, 8229013, 2563899, -3917955, 8870107, -1580589, -8756261]
+  measured log-log slopes at small h: {'mixed': -1.999610245652745, 'one_field': -8.999989985724334}
+  atlas graphs with full rank: 538 of 538
+  worst relative error in a directed rate: 2.9740e-10
+  worst relative error in entropy: 6.8158e-11
+  largest 2-norm condition number of the linear system: 11160
+  complete candidate sets with full rank: 538 of 538
+  maximum relative error for present directed rates: 2.1471e-09
+  maximum absolute error for absent directed rates: 8.0472e-10
+Five-state model, u=4, v=1
+  u: 4.0
+  v: 1.0
+  visible: 4.1588830833596715
+  total: 5.545177444479562
+  first_gradient_error: 0.0
+  gate: 1.2123086942364054
+  plus: 1.2010452287244342
+  minus: 1.2237854184471768
+  u_error: 1.092459456231154e-13
+  v_error: 1.4210854715202004e-14
+  sigma_error: 5.684341886080802e-14
+The count_law file reports an analytic Poisson truncation bound and
+floating-point normalization and mean checks. Invalid estimates count as failures.

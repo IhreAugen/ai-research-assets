@@ -1,0 +1,67 @@
+Python 3.13.5, NumPy 2.1.3, SciPy 1.15.3
+SymPy 1.13.3
+Laplace identities, paused and two-state: exact
+W4 = -x*(x - 1)**3*(270*x**4 + 810*x**3 + 913*x**2 + 579*x - 192)/8820
+W24 = -x*(x - 1)**3*(783*x**5 + 2349*x**4 + 2728*x**3 + 1920*x**2 - 75*x + 55)/20790
+Dense-sampling limits (D=1), two-state and paused: a*k/(4*(a + k)**3*(a + 3*k)**2) 28841/341397504
+x*=0.229931138482264, Delta*=1.469975412790643
+W4(2 Delta*)=-0.000808309227321
+W24(Delta*)=0.000906524088619
+Pair coefficient at Delta*+u nu^2 (D=1): 9.47711054768e-08 + 2.01269409827e-06 u^2
+D=kappa=beta=1, alpha=6. Coefficients per unit time.
+             lag       pair/lag          movie     pair share
+           0.005   7.288623e-08   8.444219e-05   0.0008631495
+            0.02   1.035046e-06    8.39117e-05     0.01233494
+             0.1   1.376837e-05   7.370579e-05      0.1868018
+             0.5   1.607402e-05   2.122822e-05      0.7572003
+               1    1.17074e-06   3.052932e-06      0.3834806
+     1.469975413              0   4.062219e-07              0
+               2   7.935235e-08   1.349343e-07      0.5880813
+     2.939950826   3.745611e-08   3.873153e-08      0.9670702
+               5    6.60751e-10   6.609947e-10      0.9996313
+Window increments (independent precision-tensor method):
+N= 2   increment=1.082385933e-34
+N= 3   increment=3.8304066428e-07
+N= 4   increment=4.0499999799e-07
+N= 5   increment=4.061573174e-07
+N= 6   increment=4.0621850289e-07
+N= 7   increment=4.0622173766e-07
+N= 8   increment=4.0622190868e-07
+N= 9   increment=4.0622191772e-07
+N=10   increment=4.062219182e-07
+N=11   increment=4.0622191823e-07
+Independent moment/precision checks at 40 parameter points: pass
+Noiseless two-state inverse in both time orders, including resonance: pass
+Deterministic pair KL (Hermite order 24, 40 nodes per axis).
+Delta=0.6  slope=7.99979990  max refinement change=2.22e-15  ratio at nu=.01=0.999951136
+Delta=1.469975413  slope=11.99965484  max refinement change=3.22e-15  ratio at nu=.01=0.999915718
+Delta=2.939950826  slope=7.99976628  max refinement change=1.332e-15  ratio at nu=.01=0.999942924
+Shutter displacement coefficient = -0.62493892423
+Exposure    blind lag        (lag - Delta*)/exposure^2
+      0.1   1.464254458249   -0.572095454
+     0.05   1.468476015242   -0.59975902
+     0.02   1.469729306711   -0.615265199
+     0.01   1.469913394988   -0.620178023
+    0.005   1.469959848330   -0.622578428
+    0.002   1.469972916792   -0.623999644
+Independent trajectories: n=16777216, batch=32768, seed=2749168, burn-in=22/kappa
+Paused model: kappa=beta=nu=1, alpha=6, D=0.012, tau^2=0.004.
+lag                predicted W4  simulated W4  standard error   z
+             0.18   0.000648556   0.000699019     2.159e-05    2.337
+              0.4     0.0024641    0.00246488    2.8061e-05    0.028
+             0.58    0.00317696    0.00316605    3.0173e-05   -0.362
+             0.85    0.00267927    0.00268975    3.1007e-05    0.338
+                1    0.00199993     0.0020204    3.0765e-05    0.665
+             1.22   0.000953927   0.000987343    2.9986e-05    1.114
+    1.46997541279   3.38351e-19   1.89618e-05    2.8859e-05    0.657
+             1.78  -0.000706328  -0.000694837    2.7548e-05    0.417
+             2.15   -0.00100955  -0.000978137    2.6361e-05    1.192
+    2.93995082558  -0.000808309  -0.000820854    2.4942e-05   -0.503
+             3.45  -0.000564168  -0.000579802    2.4526e-05   -0.637
+W24 at Delta*: simulation 0.00090204432, standard error 2.220836e-05.
+Two-state inverse, lag=0.95. True kappa, alpha, |nu|, D, tau^2:
+0.9 3.6 1.7 0.055 0.01
+Sample fit (no tuning using the true rates):
+0.897259 3.61207 1.70084 0.0527491 0.0110665
+Direction estimate +1, observed W4=0.11569777.
+Three-frame fraction at Delta* = 0.942934507

@@ -1,0 +1,606 @@
+% Research draft. No authorship or submission metadata has been assigned.
+% Build with tectonic stroboscopic.tex, or run LaTeX, BibTeX and LaTeX twice.
+% Keep strobe_refs.bib and the two figure PDFs alongside this source.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,64,108}
+\definecolor{teal}{RGB}{0,101,104}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Symmetry and dissipation in stroboscopically observed diffusions},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GG}{\mathfrak{g}}
+\newcommand{\TT}{\mathfrak{t}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\trc}{\operatorname{Tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\adg}{\operatorname{Ad}}
+\newcommand{\divm}{\operatorname{div}_{\mu}}
+\newcommand{\volg}{\operatorname{vol}_{g}}
+\newcommand{\absK}{\lvert K\rvert}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\vperp}{v_{\perp}}
+\newcommand{\Pperp}{P^{\perp}}
+\newcommand{\risk}{\mathcal{R}}
+\newcommand{\reals}{\operatorname{Re}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\law}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\aaone}{\mathop{\mathrm{1}}\nolimits}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\act}[1]{U_{#1}}
+\begin{document}
+\title{Symmetry and dissipation in stroboscopically observed diffusions}
+\date{27 December 2026}
+\begin{abstract}
+A stationary movie can be statistically reversible at every recorded frame and still require a strictly positive rate of entropy production. We determine exactly what a single sampling interval can hide in a smooth uniformly elliptic diffusion on a closed connected manifold with time-even states. The full transition kernel fixes the diffusion tensor and all stationary motion orthogonal to its continuous symmetries. The remaining velocities are precisely the Lie-algebra logarithms of one symmetry. This yields the entire set of compatible entropy production rates, including its minimum. We prove the result without a normality assumption by recovering the leading local heat kernel from ordered generalized eigenspaces. For limited data we derive lower bounds from a single negative autocorrelation and exhibit a discontinuity of inference near a symmetry. Finally, given the exact regular-sampling kernel, we quantify how many additional, accurately timed observations resolve its remaining ambiguity. Uniformly randomized intervals achieve the optimal dependence on timing range, error probability, and the number of possible extra turns.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{A reversible movie with a cost}
+\label{sec:ring}
+
+A colloidal particle drifts around a circular track. A camera observes its angle modulo \(2\pi\) at times \(jT\). Write
+\begin{equation}
+ \rd\theta_t=u\,\rd t+\sqrt{2D}\,\rd B_t,\qquad D>0.
+ \label{eq:circle}
+\end{equation}
+The stationary density is uniform. If \(uT=\pi\), every frame is followed on average by a half-turn. The two directions of a half-turn lead to the same point. Indeed, the density of an increment is a wrapped Gaussian centered at \(\pi\), invariant under reversal. Every finite sequence of recorded positions has the same distribution in reverse order.
+
+Suppose we also know that the intervening motion is a time-homogeneous overdamped diffusion on this circle. Could it be at equilibrium? The observable \(f(\theta)=(\cos\theta,\sin\theta)\) has correlation
+\begin{equation}
+ C(T)=\E[f(\theta_0)\cdot f(\theta_T)]
+      =-\e^{-DT}.
+ \label{eq:negcorr}
+\end{equation}
+For any reversible continuous-time Markov semigroup \(P_t\) with time-even states, this correlation would be \(\nn{P_{T/2}f}_2^2\ge 0\). Hence some dissipation is compulsory. In units of the Boltzmann constant, the smallest rate compatible with the \emph{entire} measured transition kernel is
+\begin{equation}
+ \smin T=\frac{\pi^2}{DT}=\frac{\pi^2}{-\log |C(T)|}.
+ \label{eq:ringmin}
+\end{equation}
+The equality remains valid when inhomogeneous diffusion tensors and nonuniform drifts are allowed in the inverse problem. This last assertion requires proof. An alternative dynamics could conceivably produce the same sampled kernel with less dissipation. We rule this out and characterize all alternatives.
+
+This problem connects two distinct inferences. The relative entropy of a path law and its time reversal measures irreversibility in stochastic thermodynamics \cite{seifert,dacosta}. Under partial observation one can also minimize the cost among compatible models \cite{skinner}. Time coarse graining probes dissipative timescales \cite{cisneros}. For finite Markov networks, Bauer, Seifert, and van der Meer \cite{bauer} studied the competing strategies of bounding entropy production and reconstructing generators from stroboscopic data. The matrix embedding problem permits several logarithms, including irreversible embeddings of some reversible transition matrices \cite{baake}. For continuous state spaces the spectral theorem identifies a reversible generator if reversibility is imposed in advance \cite{hansen}. Our setting allows irreversible embeddings throughout.
+
+The issue specific to diffusions is locality. A general logarithm of a smoothing operator need not even be a differential operator. We first use the high-frequency decay of the measured operator to recover the local diffusion metric. A commutator equation then leaves a finite-dimensional ambiguity, with a physical interpretation as motion along symmetry orbits. Finally we quantify the limitations of exact identifiability and the gain from recording slightly irregular sampling times.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{turns.pdf}
+\caption{Two estimates of dissipation on a ring. (a) Minimum compatible entropy and time-reversal entropy of the observed process per interval at \(DT=0.7\). The shaded gap peaks at a half-turn, where the movie is reversible. (b) At half-turn resonance, the lower bounds from Eq.~\eqref{eq:twobounds} as fractions of the exact minimum. The two bounds use only the first Fourier correlation.}
+\label{fig:turns}
+\end{figure*}
+
+\section{All dynamics behind one transition kernel}
+\label{sec:theorem}
+
+Let \(M\) be a known smooth, compact, connected \(d\)-manifold without boundary. The entire state is observed and is even under time reversal. The candidates are conservative time-homogeneous diffusions with smooth coefficients and a positive definite diffusion tensor \(D\). Their generators on functions take the form
+\begin{equation}
+ L=-H+V,\qquad
+ H=-\divm D\rd,\qquad Vf=\rd f(v).
+ \label{eq:L}
+\end{equation}
+Here the principal symbol of \(-L\) is \(\xi(D\xi)\), the local noise covariance per unit time is \(2D\), and \(\mu\) is the invariant probability. The divergence relative to \(\mu\) is defined by integration by parts. Stationarity implies \(\divm v=0\), so \(V\) is skew-adjoint and \(H\) is nonnegative self-adjoint in \(L^2(\mu)\). The metric \(g=D^{-1}\) converts \(v\) to the thermodynamic force one-form \(g(v,\cdot)\) \cite{oby}. In what follows, \(\nn{v}_{g,\mu}^2=\int g(v,v)\,\rd\mu\).
+
+Write \(P_t=\exp(tL)\), \(K=P_T\) and \(k(x,y)\) for its kernel relative to \(\mu\). Assume \(T>0\) known and \(K\) realized by at least one candidate. Its smooth strictly positive transition density fixes \(\mu\) uniquely. No hypothesis is made about the simplicity, reality, or orthogonality of the spectrum of \(K\).
+
+Two rates enter the problem. The continuous stationary path entropy production rate and the sampled one are
+\begin{align}
+ \sigma&=\nn{v}_{g,\mu}^2, \label{eq:rate}\\
+ \sigma_{\obs}(T)&=\frac1T
+ \int k(x,y)\log\frac{k(x,y)}{k(y,x)}
+       \,\rd\mu(x)\rd\mu(y). \label{eq:obs}
+\end{align}
+Indeed, time reversal sends \(V\) to \(-V\). The drift difference \(2v\) in Girsanov's formula with covariance \(2D\) gives Eq.~\eqref{eq:rate} \cite{dacosta}. The sampled Markov property gives Eq.~\eqref{eq:obs}. Projection onto the endpoints yields \(\sigma_{\obs}(T)\le \sigma\).
+
+For a diffeomorphism \(\psi\), write \(\act{\psi} f=f\circ\psi\). Let \(G\) be the group of smooth symmetries of \(K\),
+\begin{equation}
+ G=\{\psi\in\operatorname{Diff}(M)\mid
+          \act{\psi}K=K\act{\psi}\}.
+ \label{eq:G}
+\end{equation}
+Every such symmetry preserves \(\mu\) by uniqueness. We identify an infinitesimal symmetry with its vector field, and write \(\exp_G X\) for its time-one flow.
+
+\begin{theorem}[One-lag classification]
+\label{th:main}
+The pair \((K,T)\) determines \(D\). The group \(G\) is a compact Lie group of isometries of \(g=D^{-1}\). Let \(\GG\) denote its space of infinitesimal symmetries. The data determine a \(G\)-invariant field \(\vperp\perp\GG\) in \(L^2(\mu,g)\) and an element \(h\) of the center of \(G\) in its identity component \(G^0\). All compatible velocities are exactly
+\begin{equation}
+ v=\vperp+X/T,\qquad X\in\GG,\quad \exp_G X=h .
+ \label{eq:alias}
+\end{equation}
+Put \(\nn{X}_{T}^{2}=T^{-1}\nn{X}_{g,\mu}^{2}\) for a displacement field \(X\). On the Lie algebra \(\TT\) of any maximal torus of \(G^0\), choose \(X_0\) with \(\exp_G X_0=h\) and let \(\Lambda=\ker(\exp_G|_{\TT})\). The whole set of compatible dimensionless costs is
+\begin{equation}
+ \boxed{\quad
+ \sigma T\in T\nn{\vperp}_{g,\mu}^2+
+        \big\{\nn{X_0+\lambda}_{T}^{2}:\lambda\in\Lambda\big\}.
+ \quad}
+ \label{eq:costs}
+\end{equation}
+\end{theorem}
+
+When \(G\) has dimension zero the velocity and rate are unique. A continuous symmetry allows arbitrarily large dissipation with exactly the same sampled law. The minimum in Eq.~\eqref{eq:costs} is attained. It is the cost \(T\nn{\vperp}_{g,\mu}^{2}\) plus the squared distance from the identity to \(h\) in the bi-invariant metric defined by \(\nn{\cdot}_T\) on \(G^0\). Different axes of rotation can give the same rate.
+
+\subsection{Recovering the diffusion metric}
+\label{sec:heat}
+
+For orientation, if \(K\) is self-adjoint it is tempting to recover a positive heat semigroup from its absolute value. A general \(K\) is nonnormal, and the right eigenvectors may be highly nonorthogonal. Instead, retain only how fast a sequence of invariant subspaces decays.
+
+Work over the complex numbers. Group the nonzero eigenvalues of the compact operator \(K\) by common modulus \(r_1>r_2>\cdots>0\). Let \(E_j\) be the sum of all generalized eigenspaces down through modulus \(r_j\). Set \(E_0=0\), \(F_j=E_j\ominus E_{j-1}\), and let \(\Pi_j\) be orthogonal projection onto \(F_j\). Define
+\begin{equation}
+ b_j=-T^{-1}\log r_j,\qquad
+ C_s=\sum_j\e^{-s b_j}\Pi_j.
+ \label{eq:Cs}
+\end{equation}
+The sum acts as zero on any orthogonal complement of the root spaces. For \(s>0\), this construction uses only \(K,T\) and the invariant measure. Write \(Q_s=\e^{-sH}\).
+
+\begin{lemma}[Short-time comparison]
+\label{lem:heat}
+For \(s\downarrow0\),
+\begin{align}
+ \nn{Q_s-C_s}_{\HS}^{2}
+ &\le \trc Q_{2s}-\trc P_{2s}
+    =O(s^{1-d/2}), \label{eq:heatdiff}\\
+ \nn{Q_s}_{\HS}^{2}
+ &\sim(8\pi s)^{-d/2}\volg(M).
+ \label{eq:heatmain}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+All kernels at positive times are smoothing and trace class. Every nonzero root space of \(K\) consists of smooth functions, since \(K\) is invertible on that finite-dimensional space. Each \(P_t\) commutes with \(K\) and preserves these spaces. The same is true of \(L\) by differentiation.
+
+Let \(m_j=\dim F_j\). The diagonal block of \(L\) on \(F_j\) represents its action on the quotient \(E_j/E_{j-1}\). The block of \(K\) there is its exponential at \(T\) and has all eigenvalues of modulus \(r_j\). Taking the absolute determinant yields
+\begin{equation}
+ \trc(\Pi_jH\Pi_j)=-\reals\,\trc(\Pi_jL\Pi_j)=m_j b_j .
+ \label{eq:traceblock}
+\end{equation}
+This argument needs invariance of the nested spaces \(E_j\) only. In particular \(F_j\) need not reduce \(L\).
+
+For any \(q>0\), scalar Jensen applied to the spectral measure of \(H\), then averaged over an orthonormal basis of \(F_j\), gives
+\begin{equation}
+ \trc(\Pi_j Q_q\Pi_j)\ge m_j\e^{-q b_j}.
+ \label{eq:jensen}
+\end{equation}
+Summation gives \(\sum_j m_j\e^{-q b_j}\le\trc Q_q\).
+For the other direction, every nonzero generalized eigenspace of \(P_q\) is finite dimensional, invariant under all \(P_t\), and consists of smooth functions. On it the semigroup is a matrix exponential, so \(K\) is invertible there. This entire space therefore lies in a finite \(E_j\). Conversely each finite \(E_j\) is invariant under \(P_q\), with the moduli of its quotient eigenvalues given by \(\e^{-q b_i}\), \(i\le j\). This counts all nonzero eigenvalues of \(P_q\) with their algebraic multiplicities. Lidskii's trace theorem \cite{simon} now gives
+\begin{equation}
+ \trc P_q\le \sum_j m_j\e^{-q b_j}\le\trc Q_q .
+ \label{eq:sandwich}
+\end{equation}
+No completeness of generalized eigenvectors is required.
+
+Eq.~\eqref{eq:jensen} also implies \(\trc(Q_s C_s)\ge\trc C_s^2\). Expanding the squared Hilbert--Schmidt norm and applying Eq.~\eqref{eq:sandwich} proves the inequality in Eq.~\eqref{eq:heatdiff}. The short-time diagonal expansion for smooth Laplace-type operators on a closed manifold \cite{ludewig} gives the same term \((4\pi q)^{-d/2}\volg(M)\) for both traces, with errors \(O(q^{1-d/2})\). The first-order term \(V\) does not change the principal symbol. This proves the remaining assertions.
+\end{proof}
+
+There is an explicit way to read \(D\) from this comparison. Use \(c_s(x,y)\) for the kernel of \(C_s\) relative to \(\mu\). For smooth real \(f,\phi\) define
+\begin{multline}
+ I_s(f,\phi)=(8\pi s)^{d/2}\int f(x)\lvert c_s(x,y)\rvert^2\\
+ {}\times\exp\!\left(\ii\frac{\phi(y)-\phi(x)}{\sqrt{s}}\right)
+             \,\rd\mu(x)\rd\mu(y).
+ \label{eq:test}
+\end{multline}
+Then
+\begin{equation}
+ \lim_{s\downarrow0}I_s(f,\phi)
+   =\int_M f\,\exp\!\left[-\tfrac12\rd\phi(D\rd\phi)\right]
+           \,\rd\volg .
+ \label{eq:metric}
+\end{equation}
+Indeed, replacing \(C_s\) by \(Q_s\) costs \(O(\sqrt{s})\) by Cauchy--Schwarz and Lemma~\ref{lem:heat}. Put \(\rho=\rd\mu/\rd\volg\). In \(g\)-normal coordinates \(y=\exp_x(\sqrt{s}\,z)\) with \(z\) bounded, the kernel of \(Q_s\) has leading term \((4\pi s)^{-d/2}\rho(x)^{-1}\e^{-|z|^2/4}\) uniformly in \(x\). The squared kernel times the two volume factors cancels both density factors. Its rescaled limiting Gaussian has unit covariance. The expansion on bounded \(z\)-balls suffices, since Eq.~\eqref{eq:heatmain} accounts for the full mass as the ball radius tends to infinity. Gaussian Fourier transformation proves Eq.~\eqref{eq:metric}.
+
+Setting \(\phi=0\) determines the volume measure. Varying \(f\) localizes the exponential, and \(\rd\phi\) can realize any cotangent vector at a point. Polarization then fixes \(D\) everywhere. This is an exact-data limit. Truncating Eq.~\eqref{eq:Cs} at \(b_j\le B\) gives a tail with squared Hilbert--Schmidt norm at most \(\e^{-sB}\trc Q_s\). Taking \(s\) small and \(sB\) large requires resolving eigenvalues down to \(\e^{-TB}\). This estimate provides no control of noisy spectral subspaces.
+
+\subsection{Recovering the stationary motion}
+\label{sec:recover}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Conjugating \(L\) by \(\act{\psi}\) for \(\psi\in G\) gives a diffusion with the same sampled operator. The metric reconstruction forces \(\psi\) to preserve \(g\). Thus \(G\) is a closed subgroup of the compact isometry group and is a compact Lie group \cite{myers,brocker}.
+
+If two embeddings have velocities \(v_1,v_2\), their generators have identical symmetric part by Eq.~\eqref{eq:metric}. Both commute with \(K\) on \(C^\infty(M)\). Subtracting shows that the derivative along \(v_1-v_2\) commutes with \(K\). The associated flow is complete. Differentiating the conjugation of \(K\) along that flow proves \(v_1-v_2\in\GG\). In particular, the orthogonal projection of \(v\) onto \(\GG^\perp\), denoted by \(\vperp\), is unique. Equivalently, it is the unique smooth solution \(w\perp\GG\) of
+\begin{equation}
+ \divm w=0,\qquad
+ [w\cdot\rd,K]=[H,K].
+ \label{eq:comm}
+\end{equation}
+Existence follows by removing the component in \(\GG\) from one embedding. This is a linear equation, with no logarithm of the full transition operator.
+
+Every pushforward of \(v\) by \(G\) is another embedding velocity. These pushforwards preserve the inner product and \(\GG\), so \(\vperp\) is \(G\)-invariant. Write \(v=\vperp+X/T\), \(X\in\GG\). The diffusion semigroup \(\Pperp_t\) generated by \(-H+\vperp\cdot\rd\) commutes with the group. Consequently
+\begin{equation}
+ P_t=\Pperp_t \act{\exp_G(tX/T)},\qquad
+ K=\Pperp_T \act{h},\qquad h=\exp_G X .
+ \label{eq:fact}
+\end{equation}
+The operator \(\Pperp_T\) is injective. Indeed, the first-order term is bounded in norm on the form domain of \(H\), by a constant times \(\nn{H^{1/2}f}_2\). It is \(H\)-bounded with relative bound zero, and the elliptic semigroup is analytic \cite{hairer}. If it annihilates a vector at \(T\), it does so for every later time, then for all positive times by analyticity. Strong continuity at zero forces the vector to vanish.
+
+It follows that \(h\) is determined by \(K\), and commuting the last identity in Eq.~\eqref{eq:fact} with every element of \(G\) shows that \(h\) is central. Any \(X\) with the same exponential gives a valid embedding by the first identity. Compact-group conjugacy sends every \(X\) to the Lie algebra of a fixed maximal torus and leaves \(h\) and the norm unchanged. Exponentiation on this torus has kernel a full lattice \cite{brocker}. Orthogonality proves Eq.~\eqref{eq:costs}.
+\end{proof}
+
+\subsection{When the stroboscope erases the arrow of time}
+
+\begin{corollary}
+\label{cor:rev}
+For any one embedding, these conditions are equivalent.
+\begin{enumerate}
+ \item The sampled entropy production vanishes.
+ \item The kernel \(K\) is self-adjoint in \(L^2(\mu)\).
+ \item The stationary velocity \(v\) is a Killing field of \(g\) and its time-\(2T\) flow is the identity.
+\end{enumerate}
+In this case \(\absK=Q_T\) and \(\operatorname{sgn} K=\act{h}\) with \(h^2=\Id\). The minimum compatible rate vanishes exactly when \(K\) has no negative eigenvalues.
+\end{corollary}
+
+\begin{proof}
+The first equivalence follows from the equality condition in Eq.~\eqref{eq:obs}. If \(K=K^*\), the reverse velocity \(-v\) is another embedding of \(K\). Theorem~\ref{th:main} gives \(2v\in\GG\), hence \(\vperp=0\) and \(v\) is Killing. Eq.~\eqref{eq:fact} yields \(Q_T\act{h}=Q_T\act{h^{-1}}\), giving \(h=h^{-1}\) by injectivity. Conversely a Killing field preserving \(\mu\) commutes with \(Q_t\), and an involutive time-\(T\) flow gives a self-adjoint \(K\). The polar decomposition now has positive factor \(Q_T\) and unitary factor \(\act{h}\). A nonidentity involution has a nonzero odd subspace on which \(K\) is strictly negative in quadratic form. Triviality of \(h\) is equivalent to zero minimum cost.
+\end{proof}
+
+For the ring in Eq.~\eqref{eq:circle}, \(G^0\) consists of rotations. With \(\alpha=\arg\e^{\ii uT}\), the possible costs are
+\begin{equation}
+ \sigma T=\frac{(\alpha+2\pi n)^2}{DT},\qquad n\in\Z .
+ \label{eq:circlecost}
+\end{equation}
+The first Fourier eigenvalue fixes \(DT\) via its modulus. This proves Eq.~\eqref{eq:ringmin} within the full stated model class. Both a whole turn and a half-turn erase the time arrow in the sampled movie. Only the former can be generated at equilibrium.
+
+An example with noncommuting symmetries is ordinary angular diffusion \(D\Delta_{S^2}\) on the unit sphere, augmented by \(v(x)=\omega\times x\). When the rotation through time \(T\) is the identity, its axis is arbitrary. The possible nonzero costs are \(2(2\pi n)^2/(3DT)\), because the uniform mean of the squared distance to the axis is \(2/3\). A continuum of unseen axes coexists with a discrete set of costs.
+
+\subsection{A direct embedding test for normal kernels}
+\label{sec:normal}
+
+Normality can be tested on \(K\) itself. For an embeddable \(K\), it holds if and only if \(v\) is Killing. To prove necessity, the compact normal \(K\) is injective and its nonzero eigenspaces form an orthogonal decomposition. Each \(P_t\) preserves each summand, so its adjoint does too. Differentiation on these smooth finite-dimensional spaces shows that \(V=(L-L^*)/2\) preserves each one. Its flow therefore commutes with \(K\), hence is isometric by Theorem~\ref{th:main}. Conversely the product of \(Q_T\) and a commuting unitary is normal.
+
+Now drop the assumption of embeddability, and let \(K\) be an injective normal Markov operator with smooth strictly positive transition density on the same closed manifold. Let \(\mu\) be its invariant law. Write its polar decomposition \(K=\absK U\). Such a \(K\) is realized by a diffusion in our class if and only if both conditions below hold.
+\begin{enumerate}
+\item The spectral logarithm \(-T^{-1}\log\absK\) equals the self-adjoint realization of \(-\divm D\rd\) for a smooth positive definite tensor \(D\).
+\item \(U\) is pullback by an element of the identity component of the group of \(\mu\)-preserving isometries of \(D^{-1}\).
+\end{enumerate}
+Necessity follows from the Killing property. For sufficiency, take a Lie-algebra logarithm of the isometry in this connected compact group and add its vector field divided by \(T\) to the diffusion. Commutation gives \(K\).
+
+For example, on the square two-torus apply heat flow for time \(T\) followed by inversion \(x\mapsto-x\). The sampled law is reversible with a smooth positive transition density. Each nonzero Fourier shell has a multiple of four wave vectors by quarter-turn symmetry, so its negative eigenvalue has even multiplicity. Yet inversion is outside the identity component of the isometry group, which consists of translations. No such diffusion produces this kernel. Even multiplicity alone cannot certify a physical embedding.
+
+For a normal embeddable \(K\), a complex mode \(F\) with \(|F|=1\) and \(KF=r\e^{\ii\theta}F\), \(0<r<1\), \(|\theta|\le\pi\), gives the cost bound
+\begin{equation}
+ \sigma T\ge\theta^2/(-\log r).
+ \label{eq:polar}
+\end{equation}
+Indeed \(\absK F=rF\) fixes its integrated Dirichlet energy at \(-T^{-1}\log r\). The time-\(T\) flow of \(v\) multiplies \(F\) by \(\e^{\ii\theta}\), so its image on the unit circle travels at least \(|\theta|\) from every starting point. Integration over \(\mu\), flow invariance, and Cauchy--Schwarz give \(|\theta|\le T\int |VF|\,\rd\mu\le\sqrt{\sigma T(-\log r)}\). The least-cost ring embedding attains this bound.
+
+\subsection{Why compactness matters}
+
+On \(\R^2\), let \(D=\operatorname{diag}(\gamma+\eta,\gamma-\eta)\), \(|\eta|<\gamma\), and let \(J\) be rotation by \(\pi/2\). Consider the Ornstein--Uhlenbeck process with drift matrix \(B=-D+\omega J\), noise covariance rate \(2D\), and \(\omega^2=\eta^2+\pi^2/T^2\). Its stationary law is \(N(0,I)\). Since \((B+\gamma I)^2=-(\pi/T)^2 I\), the conditional law at lag \(T\) is
+\begin{equation}
+ N\big(-\e^{-\gamma T}x,\,(1-\e^{-2\gamma T})I\big)
+ \label{eq:OU}
+\end{equation}
+for every allowed \(\eta\). This is a reversible sampled kernel. Different diffusion tensors give that same kernel and for \(\eta\ne0\) the velocity \(\omega Jx\) is not Killing for \(D^{-1}\). The common local heat trace argument used on a closed manifold is essential.
+
+\section{Evidence that needs only two frames}
+\label{sec:witness}
+
+Failure of equilibrium can be visible in time-symmetric data \cite{skinner,dechant}. Other approaches use the antisymmetric part of two-time correlations \cite{raux} or a generator eigenfunction to construct a spectral current \cite{zheng}. Here is one quantitative witness that avoids reconstruction of a kernel, a drift, or a time derivative.
+
+\begin{proposition}[Negative covariance]
+\label{prop:witness}
+Let \(f\) be a real vector observation with \(|f|\le 1\), \(m=\E f\), and \(r=\E|f-m|^2\). Suppose
+\begin{equation}
+ \E[(f_0-m)\cdot(f_T-m)]=-c<0.
+\end{equation}
+Then \(0<c<r\le1\) and
+\begin{equation}
+ \sigma T\ge
+ \max\left\{
+   4\sqrt c\,\artanh\sqrt c,\
+   \frac{8c^2}{r-c^2/r}
+ \right\}.
+ \label{eq:twobounds}
+\end{equation}
+The bounds hold for partial observations and for a fixed memoryless observation channel sampled independently at the two times.
+\end{proposition}
+
+\begin{proof}
+Put \(z=f-m\) and \(t=T/2\). The midpoint identity reads
+\begin{equation}
+ -c=\br{P_t^*z}{P_t z}_{\mu}.
+\end{equation}
+Strict contraction on nonconstant centered functions follows from strict kernel positivity. Thus \(c<r\). The squared norm of \((P_t-P_t^*)f/2\) is at least \(c\). For the lag-\(t\) kernel \(p\) relative to \(\mu\) and its transpose \(p^\top\), let
+\begin{equation}
+ b=\frac{p-p^\top}{p+p^\top},\qquad
+ \rd\nu=\tfrac12(p+p^\top)\rd\mu(x)\rd\mu(y).
+\end{equation}
+Conditionally on \(x\), the mean of \(b f(y)\) under \(\nu\) is \((P_t-P_t^*)f(x)/2\). Therefore \(\E_{\nu}b^2\ge c\). By exchange of \(x,y\) and Jensen,
+\begin{equation}
+ \sigma t\ \ge\ t\sigma_{\obs}(t)
+ = 2\E_{\nu}[b\,\artanh b]
+ \ge 2\sqrt c\,\artanh\sqrt c .
+ \label{eq:first}
+\end{equation}
+The function \(x\mapsto\sqrt{x}\,\artanh\sqrt{x}\) has a power series with nonnegative coefficients on \(0\le x<1\).
+
+For the second estimate choose the time direction in which \(\nn{P_tz}_2^2\ge c\), possible by the midpoint identity. Reversal leaves \(\sigma\) unchanged. Put \(u_s=P_s z\) and
+\begin{equation}
+ F(s)=\br{u_{T-s}}{u_s}_\mu,\qquad
+ \EE_s=\br{u_s}{H u_s}_\mu .
+\end{equation}
+Then \(F(0)=F(T)=-c\) and \(F(t)\ge c\). Differentiation cancels the symmetric generator and gives
+\begin{equation}
+ |F'(s)|=2|\br{P_{T-s} f}{V u_s}_\mu|
+ \le 2\sqrt{\sigma\EE_s}.
+ \label{eq:mirror}
+\end{equation}
+Adding back \(m\) in the first factor is allowed because \(\int V u_s\,\rd\mu=0\). We used \(|P_{T-s}f|\le1\) and the diffusion Dirichlet form. The total variation of \(F\) on \([0,T]\) is at least \(4c\), while
+\begin{equation}
+ \int_0^T\EE_s\,\rd s
+ =\tfrac12(r-\nn{u_T}_2^2)\le\tfrac12(r-c^2/r).
+\end{equation}
+Integration of Eq.~\eqref{eq:mirror} and Cauchy--Schwarz give the second estimate. For bounded nonsmooth \(f\) one integrates first away from the endpoints and uses strong continuity. For a memoryless channel apply the argument to the conditional mean of the observation given the state. It preserves the lagged covariance and decreases \(r\), which strengthens the second bound.
+\end{proof}
+
+For the ring at half-turn resonance, \(r=1\) and \(c=\e^{-DT}\). As \(DT\downarrow0\) the second bound approaches \(4/\pi^2\) of the exact minimum, whereas the sampled entropy remains zero. The first bound is stronger for sufficiently small \(c\). Neither estimate requires the observed process itself to be Markov. Hidden odd variables or time-dependent protocols can invalidate the interpretation.
+
+For a direct finite-data use, fix a feature before collecting \(N\) independent stationary pairs, and suppose \(m=0\) is known. If \(\hat C\) is the sample mean of their dot products, then
+\begin{equation}
+ c_-=\max\big\{0,-\hat C-\sqrt{2\log(1/\delta)/N}\big\}
+ \label{eq:hoeff}
+\end{equation}
+gives a lower confidence bound on the magnitude of the negative part, by Hoeffding's inequality. Eq.~\eqref{eq:twobounds} with \(c_-\) and \(r=1\) is then valid with confidence at least \(1-\delta\). The confidence statement requires independent pairs or another justified concentration estimate.
+
+\section{Exact identification can be unstable}
+\label{sec:instability}
+
+A diffusion can be identifiable for every nonzero perturbation and remain arbitrarily difficult to distinguish from another diffusion. Consider the flat two-torus of period \(2\pi\) in both variables, uniform \(\mu\), unit diffusivity, and
+\begin{equation}
+ v_{n,\epsilon}(x,y)=
+  (2\pi n/T+\epsilon\sin y,\ \epsilon\sin x).
+ \label{eq:torus}
+\end{equation}
+In these units \(\sigma=(2\pi n/T)^2+\epsilon^2\). For every \(\epsilon\ne0\), \(G^0\) is trivial. Indeed, connected isometries are translations. A translation preserving \(K\) must change the velocity by an infinitesimal symmetry, hence a constant field, by Theorem~\ref{th:main}. Both sine differences have zero mean, so both must vanish. Only the identity translation qualifies.
+
+Write \(\PP_{n,\epsilon}^{(N)}\) for the stationary law of \(N\) sampled transitions. At \(\epsilon=0\) all these laws are identical for every \(n\). Comparing to the unperturbed path law at the same \(n\) and projecting yields
+\begin{align}
+ \KL(\PP_{n,\epsilon}^{(N)}\Vert\PP_{0,0}^{(N)})
+ &\le NT\epsilon^2/4, \label{eq:weak}\\
+ \TV(\PP_{n,\epsilon}^{(N)},\PP_{0,\epsilon}^{(N)})
+ &\le |\epsilon|\sqrt{NT/2}.
+ \label{eq:weak2}
+\end{align}
+The first line uses Girsanov with the mean squared perturbation \(\epsilon^2\), and the second uses Pinsker twice. Even comparing \(n=0\) and \(n=1\) precludes uniform consistency over the uniquely identifiable family as \(\epsilon\to0\). Allowing arbitrary \(n\) makes the cost gap unbounded.
+
+A single extra, exact transition kernel at an incommensurate lag restores uniqueness. Indeed, if two semigroups agree at \(T\) and \(S\), they agree at \(nT-mS>0\) by factoring off and cancelling the common injective operator at \(mS\). For \(T/S\) irrational such differences approach zero and determine the generators. Finite precision changes the question. Even for the ring, finitely many extra fixed lags admit arbitrarily close recurrences of the additional phases as the number of unseen turns grows.
+
+\section{How much timing variation is enough?}
+\label{sec:jitter}
+
+We now isolate the ambiguity that survives perfect knowledge of the regular-sampling kernel. This separates a timing design problem from the more difficult task of learning an arbitrary elliptic kernel with finite data. Irregular sampling has a long history in alias removal \cite{shapiro}. Here each interval is controlled and its actual value is recorded.
+
+\subsection{A two-line protocol on the ring}
+
+Suppose Eq.~\eqref{eq:circlecost} leaves \(M_0\ge2\) consecutive velocity candidates \(u_j=(\alpha+2\pi j)/T\). Choose independent intervals \(\tau_i\) uniform on \([T-a,T+a]\), with \(0<a\le T/2\). For the observed angle increments \(\Delta_i\) evaluate
+\begin{equation}
+ S_j=\sum_{i=1}^N\cos(\Delta_i-u_j\tau_i).
+ \label{eq:score}
+\end{equation}
+Select the largest score. There is no need to unwrap any trajectory. If \(j\) is correct, a competitor \(j+k\) suffers a mean score deficit per step of at least
+\begin{equation}
+ \e^{-D(T+a)}g_k,\quad
+ g_k=1-\sinc(2\pi k a/T).
+ \label{eq:sinc}
+\end{equation}
+Here \(\sinc z=\sin(z)/z\) and \(\sinc 0=1\). Indeed the conditional first Fourier mean is \(\e^{-D\tau_i}\e^{\ii u_j\tau_i}\). The one-step score difference has second moment at most \(2g_k\) since the squared difference of two cosines is bounded by \(2-2\cos\) of their phase difference. Its absolute value is at most two. Bernstein's inequality for independent increments \cite{blm} bounds the pairwise error by
+\begin{equation}
+ \exp[-3N\e^{-2D(T+a)}g_k/20].
+ \label{eq:bern}
+\end{equation}
+Since \(g_k\) is comparable to \(\min\{1,(ka/T)^2\}\), the near competitors form a Gaussian sum in \(k\), while the far ones contribute at most \(M_0\e^{-c_1N}\). Thus
+\begin{equation}
+ N\ \ge\ C_{DT}\big[\log M_0+(T/a)^2\log(1/\delta)\big]
+ \label{eq:ringN}
+\end{equation}
+suffices for error probability at most \(\delta\le1/8\). Constants can deteriorate for strong diffusion during one frame. The inverse-square penalty comes from the two closest turn counts. Multiplying the entire \(\log M_0\) term by that penalty would overestimate the cost.
+
+The near-neighbor ambiguity predicts a specific limiting curve. Fix \(q=DT>0\), \(M_0\), and a true interior index. For \(b=a/T\downarrow0\) with \(Nb^2\to\ell>0\), let \(r_q=\e^{-q}\) and \(V_q=(1-\e^{-4q})/6\). The score error probability converges to
+\begin{equation}
+ 2\Phi\!\left(-\frac{\pi r_q\sqrt{\ell}}{3\sqrt{V_q}}\right),
+ \label{eq:collapse}
+\end{equation}
+where \(\Phi\) is the standard normal distribution function. To see this, put \(\tau_i=T(1+bU_i)\) and \(\xi_i=\Delta_i-u_j\tau_i\) modulo \(2\pi\). Expanding each cosine leaves a linear term \(2\pi k b U_i\sin\xi_i\), a quadratic term \(-2\pi^2 k^2 b^2 U_i^2\cos\xi_i\), and a total remainder \(O(N b^3)\) for each fixed \(k\). The linear terms have zero mean and share a single normal limit across candidates. Thus the joint limits of \(S_{j+k}-S_j\) are
+\(2\pi k\sqrt{\ell V_q}\,Z-2\pi^2 k^2\ell r_q/3\), with \(Z\) a single standard normal variable. Testing \(k=\pm1\) decides whether any competitor wins. This gives Eq.~\eqref{eq:collapse} and the collapse in Fig.~\ref{fig:jitter}.
+
+With \(p_q\) the wrapped centered Gaussian of variance \(2q\) before wrapping, let \(J_q=\int (p_q')^2/p_q\). An expansion of the log likelihood by the same argument gives the limiting error \(2\Phi(-\pi\sqrt{\ell J_q/3})\). Indeed, the mean of the log-derivative is zero and the mean of the second log-derivative is \(-J_q\). Their bounds are uniform near fixed \(q>0\). The simple cosine score retains a fraction \(2r_q^2/[(1-r_q^4)J_q]\) of this local information. For \(q=0.7\) numerical quadrature gives \(J_q=0.5921\) and a retained fraction of \(0.887\). The fraction is at most one by integrating \(\sin\theta\,p'_q(\theta)\) by parts and applying Cauchy--Schwarz.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{jitter.pdf}
+\caption{Resolving missed turns on a ring. (a) Empirical error probability for the score in Eq.~\eqref{eq:score}, using \(DT=0.7\), \(\alpha=0\), nine candidates \(j=0,\ldots,8\), and true \(j=4\). Each curve uses \(3200\) independent sequences of exact wrapped Brownian increments. Bars show twice the estimated binomial standard error. (b) The same data after rescaling the count. The dashed curve is the small-jitter limit in Eq.~\eqref{eq:collapse}.}
+\label{fig:jitter}
+\end{figure*}
+
+\subsection{Optimal sample size for the whole symmetry group}
+\label{sec:sample}
+
+The same two scales govern a compact symmetry group, even if the axis of rotation is unknown. Keep \(K,T\) fixed and known, assume \(\dim G>0\), and bound the magnitude of a possible logarithm. The admissible displacements are
+\begin{equation}
+ \mathcal X_R=\{X\in\GG\mid
+        \exp_G X=h,\quad \nn{X}_T\le R\}.
+\end{equation}
+The target is the exact scalar \(\sigma T=T\nn{\vperp}_{g,\mu}^2+\nn{X}_T^2\). For each finite \(R\), only finitely many distinct values are possible by Eq.~\eqref{eq:costs}, even if \(\mathcal X_R\) contains continuous families. We allow adaptive selection of intervals in \([T-a,T+a]\) based on the recorded history and independent randomization. No path information between frames is available.
+
+\begin{theorem}[Timing resolution]
+\label{th:jitter}
+Let \(N_*(R,a,\delta)\) be the smallest number of additional transitions required to recover the target with worst-case error probability at most \(\delta\) on \(\mathcal X_R\), starting at stationarity. For all sufficiently large \(R\), \(0<a\le T/2\), and \(0<\delta\le1/8\),
+\begin{equation}
+ \boxed{\quad N_*(R,a,\delta)
+  \asymp_{K,T}\log R+(T/a)^2\log(1/\delta).\quad}
+ \label{eq:Nstar}
+\end{equation}
+Independent uniform intervals with their times recorded attain the upper bound. The lower bound permits adaptive intervals. The constants and the threshold on \(R\) may depend on the fixed diffusion data \(K,T\).
+\end{theorem}
+
+Here \(\asymp_{K,T}\) denotes two inequalities with positive constants. If \(\dim G=0\), the given kernel already determines the rate. It is a conditional result. It does not give a uniform estimator of \(K\) from regular observations, which would conflict with Eq.~\eqref{eq:weak2}.
+
+The proof is in Appendix~\ref{app:timing}. Its key point is that the logarithms have discrete \emph{frequencies} in a finite collection of representations. Distinct costs need not have any uniform gap. If two costs differ, however, at least one frequency differs by a nonzero integer multiple of \(2\pi\) per nominal interval. The data resolve this difference through the same \(\sinc\) factor that appears on the ring. The appendix allows the orientations within each candidate conjugacy class to vary continuously.
+
+\section{Discussion}
+
+There are two distinct physical consequences of sampling. First, a time-symmetric sampled process can force nonzero dissipation through its negative modes. Second, rotation along a continuous symmetry can hide unlimited extra dissipation even if every sampled transition probability is known. These conclusions follow from the locality and ellipticity of the intervening dynamics. They are sensitive to the model class, as the noncompact example in Eq.~\eqref{eq:OU} shows.
+
+The classification is useful even when one cannot stably reconstruct very small spectral components. Equation~\eqref{eq:twobounds} supplies a one-lag witness from an individual correlation, while Eq.~\eqref{eq:score} is a direct test for extra revolutions in a ring experiment. Extending the timing result to an estimated regular kernel would require quantitative assumptions excluding near-symmetries or a procedure that estimates the slow symmetry-breaking terms jointly with the missed turns. Finite exposure, unrecorded timing noise, and odd variables are further physical changes to the observation model.
+
+\section*{Data and code}
+The accompanying CPU script \texttt{verify\_strobe.py} generates both figures and numerical checks from the formulas above. No experimental data are used.
+
+\appendix
+\section{Proof of the timing theorem}
+\label{app:timing}
+
+Write \(b=a/T\), \(s=\tau/T-1\) and \(t_s=T(1+s)\). Below, positive constants may change from line to line and depend on the fixed \(K,T\). For independent uniform \(s\in[-b,b]\), let \(\nu_b\) denote its law. Let \(p^\perp_t\) be the kernel of \(\Pperp_t\) relative to \(\mu\). By Eq.~\eqref{eq:fact}, the transition density at the realized interval for a candidate \(X\) is
+\begin{equation}
+ k_X(s,x,y)
+ =p^\perp_{t_s}\big(x,(h\exp_G(sX))^{-1} y\big).
+ \label{eq:kernelX}
+\end{equation}
+All such densities are bounded above and below by common positive constants, uniformly for \(|s|\le1/2\). This follows from strict ellipticity, compactness, and the positive lower bound on \(t_s\).
+
+\subsection{Lower bounds, including adaptive designs}
+
+Choose a nonzero \(\lambda\in\Lambda\), and \(X_j=X_0+j\lambda\) in the same torus as \(X_0\). For sufficiently large positive integers \(j\) the costs increase strictly. At least \(c_2 R\) of these candidates belong to \(\mathcal X_R\) for large \(R\). For adjacent candidates the group factors in Eq.~\eqref{eq:kernelX} differ by \(\exp_G(s\lambda)\), within \(O(b)\) of the identity. Smoothness gives a uniform \(O(b)\) bound on the density difference and hence an \(O(b^2)\) bound on the row relative entropy. For any two candidates the row relative entropy is bounded by a constant.
+
+The conditional rule choosing an interval given a history is identical under every hypothesis. The relative entropy chain rule thus gives bounds \(C N b^2\) for adjacent alternatives and \(C N\) in general, even under an adaptive design. The two-point testing inequality \(\max\{p_{\rm err},q_{\rm err}\}\ge \exp[-\KL(P\Vert Q)]/4\) gives \(N\ge c_3 b^{-2}\log(1/\delta)\) for \(\delta\le1/8\). Fano's inequality for the uniform prior on the \(c_2 R\) alternatives gives \(N\ge c_4\log R\) \cite{tsybakov}. Their maximum controls half the sum. On the ring this argument also proves the matching lower bound for recovering the velocity index among \(M_0\) consecutive candidates in Eq.~\eqref{eq:ringN}.
+
+\subsection{A finite set of frequencies}
+
+We need a fixed finite-dimensional faithful unitary representation \(\rho\) of \(G^0\) with an additional property. Split \(\rho\) into labeled irreducible components. For \(X\in\GG\), the eigenvalues of \(-\ii\,\rd\rho_\ell(X)\) in component \(\ell\) are its real frequencies. Choose \(\rho\) so that the lists of frequencies, unordered within each component, determine \(\nn{X}_T^2\).
+
+To see that this is possible, start with any faithful finite-dimensional unitary representation. The compact Lie algebra splits into its center and compact simple ideals \cite{brocker}. On each simple ideal the invariant inner product is a positive multiple of the negative Killing form. Add the complexified adjoint representation on each such ideal. The sum of its squared frequencies determines that contribution to the norm. The abelianization of \(G^0\) is a torus. Add characters whose differentials span the dual of the center. Their signed frequencies determine the central component itself. The distinct ideals and the center are orthogonal by invariance. This proves the required property. All chosen representations and their dimensions remain fixed as \(R\) grows.
+
+For any \(X\in\mathcal X_R\), each irreducible \(\rho_\ell(h)\) equals a scalar \(\e^{\ii\theta_\ell} I\) by centrality. Consequently every corresponding frequency lies in
+\begin{equation}
+ \theta_\ell+2\pi\Z .
+ \label{eq:frequency}
+\end{equation}
+Two different costs require a mismatch in at least one list. No lower bound on the spacing of the squared norms is used.
+
+For candidates \(X,Y\), set \(R_s(X)=\rho(\exp_G(sX))\) and define a distance by
+\begin{equation}
+ d_b(X,Y)^2=\int
+   \nn{R_s(X)-R_s(Y)}_{\HS}^2
+      \,\rd\nu_b(s).
+ \label{eq:db}
+\end{equation}
+Take eigenbases of the two Hermitian frequency matrices within component \(\ell\). Let \(\omega_i,\omega'_j\) be their frequencies and \(U_{ij}\) the unitary change of basis. The contribution of this component to Eq.~\eqref{eq:db} is
+\begin{equation}
+ 2\sum_{ij}|U_{ij}|^2
+       \big[1-\sinc(b(\omega_i-\omega'_j))\big].
+ \label{eq:overlap}
+\end{equation}
+This follows by expanding the squared matrix norm, using the trace in the two bases, and integrating. The bracket is comparable to \(\min\{1,b^2(\omega_i-\omega'_j)^2\}\). The pointwise expression with \(1-\cos(s(\omega_i-\omega'_j))\) is bounded by a constant times this bracket for all \(|s|\le b\). Hence
+\begin{equation}
+ \sup_{|s|\le b}
+ \nn{R_s(X)-R_s(Y)}_{\HS}
+ \le C d_b(X,Y).
+ \label{eq:sup}
+\end{equation}
+
+The squared moduli in the change of basis form a doubly stochastic matrix. It is a convex combination of permutations, so the right side of Eq.~\eqref{eq:overlap} is at least its minimum over all permutations. Equation~\eqref{eq:frequency} gives
+\begin{equation}
+ \nn{X}_T^2\ne\nn{Y}_T^2
+ \quad\Longrightarrow\quad d_b(X,Y)\ge c_5 b .
+ \label{eq:spacing}
+\end{equation}
+We also need a local count independent of \(R\). Each conjugacy class contains a representative in \(\TT\) with exponential \(h\). The labeled weights of \(\rho|_{\TT}\) are linear forms, with injective joint map \(A:\TT\to\R^p\) by faithfulness. Here \(p=\dim\rho\). If the class of \(Y\) intersects \(d_b(X,\cdot)\le r\) for sufficiently small fixed \(r\le r_0\), the minimizing permutations above match every frequency of a torus representative of \(Y\) to one of \(X\) within \(C r/b\). Indeed, saturation of even one summand at order one would violate the small-radius assumption. For each of the finitely many permutations, Eq.~\eqref{eq:frequency} allows at most \(C(1+r/b)^p\) possible labeled lists. Injectivity of \(A\) bounds the number of intersecting conjugacy classes by
+\begin{equation}
+ C(1+r/b)^p .
+ \label{eq:count}
+\end{equation}
+The total number of conjugacy classes in \(\mathcal X_R\) is at most \(C(1+R)^{\dim\TT}\), by lattice counting.
+
+\subsection{Likelihood geometry and concentration}
+
+We give details because a continuous set of rotation axes could otherwise introduce a spurious penalty in the sample size. Denote by \(\ell_Y=\log k_Y\) the single-transition log likelihood. Under the true \(X\), average over \(s\sim\nu_b\), \(x\sim\mu\), and the transition to \(y\). There are constants such that
+\begin{align}
+ \E_X(\ell_X-\ell_Y)&\ge c_6 d_b(X,Y)^2,\label{eq:contrast}\\
+ \nn{\ell_Y-\ell_Z}_\infty&\le C d_b(Y,Z).
+ \label{eq:lips}
+\end{align}
+
+For a proof, the map from \(g_1\in G^0\) to the kernel of \(\Pperp_t\act{g_1}\) in \(L^2(\mu\otimes\mu)\) is smooth and injective. Its differential is injective as well. A vanishing derivative, applied to every smooth function, would give \(\Pperp_t\) acting on the derivative along a nonzero transported vector field and annihilating all such derivatives. This contradicts injectivity of \(\Pperp_t\) and effectiveness of the group action. On the compact time interval \([T/2,3T/2]\) and compact group the least singular value of the differential is bounded away from zero. Taylor expansion near the diagonal and compactness away from it give uniform two-sided Lipschitz comparison with \(\nn{\rho(g_1)-\rho(g_2)}_{\HS}\). The logarithms are also uniformly Lipschitz in this distance in sup norm, by positivity and smoothness. The integrated relative entropy dominates the squared \(L^2\) density difference up to a constant, by the uniform upper bound on densities and the scalar inequality from the second derivative of \(x\log x\). Left multiplication by \(h\) preserves the representation distance. These facts give Eq.~\eqref{eq:contrast} and, using Eq.~\eqref{eq:sup}, Eq.~\eqref{eq:lips}.
+
+Let \(L_N(Y)\) be the sum of the \(N\) single-transition log likelihoods, and \(Z_N(Y)=L_N(Y)-\E_X L_N(Y)\). For independent uniform intervals the state chain has an averaged kernel bounded below by \(\epsilon_0\mu\), for some \(\epsilon_0>0\) uniform in all candidates and \(b\). For a bounded increment function with absolute value at most \(A\), the oscillation of the expected sum of future increments as a function of the present state is at most
+\(2 A\sum_{j\ge0}(1-\epsilon_0)^j\).
+Indeed, one averages the first increment given the present state and uses total variation contraction for the following ones. In the Doob martingale exposing the initial state and then each lag and next state, this bounds each martingale difference by \(C A\), including the immediate increment. Apply the bounded-difference martingale inequality \cite{blm} with Eq.~\eqref{eq:lips}. For \(u>0\),
+\begin{multline}
+ \PP_X\big(
+ |Z_N(Y)-Z_N(Z)|>
+       u\sqrt N\, d_b(Y,Z)\big)\\
+ \le 2\exp(-c_7 u^2).
+ \label{eq:subg}
+\end{multline}
+
+Fix a competing conjugacy class \(\mathcal O\). Its intersection with \(d_b(X,\cdot)\le r\) has a cover by \(C 2^{qj}\) balls of radius \(2^{-j}r\), with \(C,q\) independent of \(R,b,r\) and \(\mathcal O\). To check this, embed it via Eq.~\eqref{eq:db} in a Hilbert space of matrix-valued functions of \(s\). Conjugation changes only the constant coefficient matrices multiplying each exponential \(\e^{\ii\omega s}\). There are at most \(p\) frequencies. The image is contained in a linear space of real dimension at most \(2p^3\). A volumetric packing bound in that subspace proves the claim even when nearby frequencies make the exponential basis poorly conditioned.
+
+Choose nested scales \(2^{-j}r\) and a net at each scale. Connect each point in the finer net to a nearest point in the previous one, and the coarsest net to \(X\). By Eq.~\eqref{eq:subg} and a union bound, except on an event of probability \(C\exp(-c u^2)\), all increments at level \(j\) are bounded by
+\(C\sqrt N\,r\,2^{-j}(\sqrt{j+1}+u)\).
+The constant is chosen to dominate the fixed exponential growth in the number of points. Set \(A_r=\{Y\in\mathcal O\mid d_b(X,Y)\le r\}\) and \(W(Y)=Z_N(Y)-Z_N(X)\). Summing, then using continuity, gives
+\begin{multline}
+ \PP_X\left(\sup_{Y\in A_r}
+ |W(Y)|>C\sqrt N\,r(1+u)\right)\\
+ \le C\exp(-c u^2).
+ \label{eq:chaining}
+\end{multline}
+
+\subsection{Summing the competitors}
+
+Maximize \(L_N\) over the compact \(\mathcal X_R\) and return the cost of a maximizer, using the smallest cost at ties. The finite list of possible costs and continuity of the objective allow a measurable choice of the reported value. In a shell \(r\le d_b(X,Y)<2r\) the expected log likelihood deficit is at least \(c N r^2\) by Eq.~\eqref{eq:contrast} and stationarity. Apply Eq.~\eqref{eq:chaining} at radius \(2r\). For each class, the probability that a point in the shell beats or ties the true likelihood is bounded by \(C\exp(-c N r^2)\) once \(Nr^2\) exceeds a fixed constant.
+
+Only classes with the wrong cost matter. By Eq.~\eqref{eq:spacing}, start the dyadic shells at \(r=c_5 b\). For \(2r\le r_0\) use Eq.~\eqref{eq:count}. The summed probability is bounded by
+\begin{equation}
+ C\sum_{j\ge0}(1+2^j)^p \e^{-c N b^2 4^j}
+ \ \le\ C'\e^{-c' N b^2}
+\end{equation}
+when \(Nb^2\) exceeds a fixed constant. For larger radii there are only a bounded number of shells, since \(d_b\) is bounded by twice the Hilbert--Schmidt norm of a unitary matrix in the fixed representation. They contribute at most \(C(1+R)^{\dim\TT}\e^{-cN}\). Making the sum at most \(\delta\) proves the upper bound in Eq.~\eqref{eq:Nstar}. Together with the adaptive lower bounds this proves Theorem~\ref{th:jitter}.
+
+\section{Finite Fourier check of metric recovery}
+\label{app:check}
+
+For a numerical stress test of Lemma~\ref{lem:heat}, consider the two-torus with coordinates of period \(2\pi\), uniform stationary measure and
+\begin{align}
+ D&=\begin{pmatrix}1&0.17\\ 0.17&0.82\end{pmatrix},\nonumber\\
+ v&=(2+0.85\sin y,\ 0.73+0.85\sin x).
+\end{align}
+Use the Fourier section \(|k_x|,|k_y|\le J\), form its generator matrix \(L_J\), and supply \(K_J=\exp(0.042 L_J)\) to a complex Schur decomposition ordered by descending eigenvalue modulus. The corresponding \(C_s\) is given by Eq.~\eqref{eq:Cs}. The matrices are nonnormal. Their orthogonal Schur vectors are used directly, with no diagonalizability assumption.
+
+Choose \(s=(2.8/J)^2\), \(m=\operatorname{round}(s^{-1/2})\). For \(p=(1,0),(0,1),(1,1)\), normalize \(\lvert c_s(x,y)\rvert^2\rd\mu(x)\rd\mu(y)\) to unit mass. Denote the average of \(\cos(m p\cdot(y-x))\) under this measure by \(A_p\). A torus version of the local probe in Eq.~\eqref{eq:metric} estimates \(p^T Dp\) by \(-2\log A_p/(sm^2)\), giving the three independent tensor entries. In the continuum Gaussian calculation this probe follows by taking displacements modulo the period, since \(m\) is integer and \(m\sqrt{s}\to1\). Table~\ref{tab:check} reports direct arithmetic checks in the finite sections.
+
+\begin{table}[!tbp]
+\caption{Metric probe on the nonnormal examples. The last column is the left side of Eq.~\eqref{eq:heatdiff} divided by the trace difference in the finite section.}
+\label{tab:check}
+\begin{ruledtabular}
+\begin{tabular}{rcccc}
+ \(J\) & Dimension & \(\min|\lambda(K_J)|\) &
+ \(\nn{\widehat D-D}_{\rm F}\) & Ratio\\
+ \hline
+ 7 &225& \(1.24\times10^{-2}\) &0.0891&0.0460\\
+ 10&441& \(1.24\times10^{-4}\) &0.0589&0.0494\\
+ 13&729& \(2.42\times10^{-7}\) &0.0382&0.0524
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For increasing section size the errors decrease in this example as progressively smaller eigenvalues are included. A Fourier section need not itself preserve positivity. This test checks the spectral comparison and illustrates the resolution requirement. It establishes neither a convergence rate for discretization nor stability to sampling noise.
+
+\bibliography{strobe_refs}
+\end{document}

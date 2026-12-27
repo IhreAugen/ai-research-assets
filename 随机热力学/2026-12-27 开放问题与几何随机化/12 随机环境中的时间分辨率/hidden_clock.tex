@@ -1,0 +1,1096 @@
+% Research draft. No authorship or submission metadata has been assigned.
+% Build with tectonic hidden_clock.tex, or run LaTeX, BibTeX and LaTeX twice.
+% Keep clock_refs.bib and the three figure PDFs alongside this source.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography,floatfix]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,64,108}
+\definecolor{teal}{RGB}{0,101,104}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={How much irreversibility can memory recover on a ring with fluctuating mobility?},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\divm}{\operatorname{div}_{\mu}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\se}{\sigma_{\mathrm{obs}}}
+\newcommand{\loss}{\mathcal D}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\mmse}{\operatorname{mmse}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Ga}{\mathrm{Gamma}}
+\newcommand{\JC}{J_{\rm c}}
+\newcommand{\lam}{\lambda_t}
+\newcommand{\ov}{\overline}
+\newcommand{\calA}{\mathcal A}
+
+\begin{document}
+\title{How much irreversibility can memory recover on a ring with fluctuating mobility?}
+\date{27 December 2026}
+\begin{abstract}
+A steadily driven particle on a ring can lose information about time reversal in two ways.
+Between observations it can wind around the ring, and its fluctuating mobility can remain hidden.
+We separate these losses for a reversible random mobility multiplying both drift and diffusivity.
+The dominant loss comes from competing half-turns at nearly maximal mobility.
+Hiding the mobility first affects the relative loss at second order in the sampling interval.
+Its coefficient is a conditional mean-square error under a specified exponential tilt of the mobility paths.
+This relation predicts a singular difference between two media with the same distribution of instantaneous mobility.
+For a mobility frozen throughout each record, the record length in frames needed to remove this correction scales as the inverse square of the frame interval.
+For a diffusing environmental coordinate, the correction persists uniformly over all record lengths at any fixed positive environmental diffusivity.
+We derive the crossover as a Gaussian observation problem. For a quadratic mobility maximum the information recovered by memory in this limit decays as the inverse two-thirds power of the rescaled environmental diffusivity.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{A missing winding and a hidden mobility}
+
+A particle moves on a ring in a constant force.
+Its mobility changes with an unobserved environment.
+Knowing two consecutive positions almost always tells us how far it moved at high frame rate.
+Near a half-turn the direction becomes ambiguous.
+For these rare intervals even modest uncertainty in the local mobility changes the probability assigned to each direction.
+Can the neighboring frames supply the missing mobility information?
+
+Fluctuating diffusivity models describe displacements with non-Gaussian statistics through a random change of time \cite{chechkin}.
+Related analyses include rotation \cite{jain}, external forces \cite{wang}, and entropy production in diffusivity fluctuations themselves \cite{itto}.
+Hidden contributions to irreversibility \cite{kawaguchi}, temporal coarse graining \cite{cisneros}, and the effects of memory on dissipation estimates \cite{blom} are important in experiments with partial observations.
+Fluctuation relations can also distinguish winding sectors \cite{mahault}.
+Here we calculate the information in the neighboring frames when the mobility fluctuates reversibly and the entropy production comes from a force around the ring.
+We study exact relative entropies of the sampled records.
+No Markov assumption is made on the observed positions.
+
+Let \(\theta\) have period \(L\) and satisfy
+\begin{equation}
+ \rd\theta_\tau=b U_\tau\,\rd\tau+\sqrt{2U_\tau}\,\rd W_\tau ,
+ \qquad b>0. \label{eq:ring}
+\end{equation}
+The stationary process \(U\) is time reversible, independent of the driving Wiener process, and satisfies \(0<u_0\le U\le1\).
+The upper bound is the essential supremum.
+We absorb the maximal diffusivity into the units.
+Changing the orientation of the angle handles negative \(b\).
+Start with a uniform angle independent of \(U\).
+Write \(t\) for the sampling interval, and set
+\begin{align}
+ u_i&=\frac1t\int_{(i-1)t}^{it}U_\tau\,\rd\tau,\qquad
+ d_i=\tilde\theta_{it}-\tilde\theta_{(i-1)t},\nonumber\\
+ \delta_i&=d_i\bmod L,\qquad
+ d_i\mid U\sim N(btu_i,2tu_i).\label{eq:increments}
+\end{align}
+The tildes denote the continuous lift to the line. The lifted increments are conditionally independent.
+The operational time in step \(i\) is \(tu_i\).
+Reversal of the full stationary process replaces \(b\) by \(-b\), and the path log ratio on \(n\) intervals is \(b\sum_i d_i\).
+This is also determined by a continuously observed angular path.
+The mean entropy production per unit time is \(\sigma=b^2\E U_0\), in units of \(k_B\) \cite{seifert,dacosta}.
+
+Use \(P_n^\pm\) for the two laws of the wrapped increments at forces \(\pm b\).
+Stationary reversibility of the environment identifies \(P_n^-\) with time reversal of \(P_n^+\), including reversal of the order and signs of the increments.
+The per-interval information losses are
+\begin{align}
+ J_n&=t\sigma-n^{-1}\KL(P_n^+\Vert P_n^-),\label{eq:Jn}\\
+ \JC&=t\sigma-\E\KL(p_{u_i}^+\Vert p_{u_i}^-),\label{eq:Jc}
+\end{align}
+where \(p_u^\pm\) are the one-step wrapped Gaussian densities given \(u\).
+The second experiment also records the entire mobility path.
+Its sampled relative entropy adds over intervals by conditional independence.
+Data processing gives \(J_n\ge\JC\ge0\).
+Both quantities are entropies per interval.
+Dividing them by \(t\) gives rates.
+
+The natural action, half-affinity and small parameter are
+\begin{equation}
+ \chi=L^2/16,\qquad a=bL/2,\qquad s=t/\chi .
+ \label{eq:s}
+\end{equation}
+The action follows from \((L/2)^2/(4t)\) at maximal mobility.
+For fixed \(u\) the exponential cost is \(\chi/(tu)\).
+Define the additional action and its normalizing factor by
+\begin{equation}
+ X_i=\frac{u_i^{-1}-1}{s},\qquad Z_t=\E\e^{-X_i}.
+ \label{eq:X}
+\end{equation}
+Tilting the mobility path law by \(\e^{-X_i}/Z_t\) selects the environments relevant to an ambiguous step.
+Denote expectation in this law by \(\E_{*,i}\).
+The conditional Gaussian increments in Eq.~\eqref{eq:increments} are generated as before.
+
+\section{A reduction to estimating the extra action}
+
+Write \(\mmse(X\mid Y)=\E[(X-\E[X\mid Y])^2]\).
+The subscript \((*,i)\) means the entire expectation, including the conditional mean, uses the above tilted law.
+Introduce the force-dependent number
+\begin{equation}
+ K(a)=\frac{\pi^2+a^2}{8}-\frac a2\coth(a/2)
+ \label{eq:K}
+\end{equation}
+and the scaled excess loss
+\begin{equation}
+ B_n(t)=\frac{J_n/\JC-1}{s^2 K(a)} .
+ \label{eq:Bn}
+\end{equation}
+We will show that \(K(a)>0\) by an integral representation.
+
+\begin{theorem}[Information from the surrounding frames]\label{th:main}
+Assume for some \(\delta>0\) that
+\begin{equation}
+ t\log Z_t\to0,\qquad\sup_{t\ {\rm small}}\E_{*,i}\e^{\delta X_i}<\infty.
+ \label{eq:reg}
+\end{equation}
+Then
+\begin{equation}
+ \JC\sim\frac{4\sqrt\pi}{L}(\cosh a-1)\lam,\qquad
+ \lam=\sqrt{t}\,\e^{-\chi/t} Z_t .\label{eq:Jlead}
+\end{equation}
+For record lengths satisfying
+\begin{equation}
+ n\sqrt{t}\,\e^{-\chi/t}=o(s^2 Z_t),
+ \label{eq:count}
+\end{equation}
+the additional loss from hiding the clock satisfies
+\begin{equation}
+ \boxed{\displaystyle
+ B_n(t)=\frac1n\sum_{i=1}^n
+      \mmse_{*,i}(X_i\mid(d_j)_{j\ne i})+o(1).}
+ \label{eq:main}
+\end{equation}
+In this formula the other increments are ordinary real Gaussian observations conditional on the mobility.
+For \(n=1\), the mean-square error is \(\Var_{*,1}(X_1)\).
+\end{theorem}
+
+The regularity conditions exclude an additional cost exponential in \(1/t\) and bound a tilted moment.
+For example, when \(Z_t\) is of power order and the corresponding Laplace transform at a slightly smaller tilt has the same order, Eq.~\eqref{eq:reg} holds and Eq.~\eqref{eq:count} permits any polynomial record length.
+The result also holds with extra observations of the mobility path in both experiments, provided the same observations are included in the conditional mean in Eq.~\eqref{eq:main}.
+The clock loss \(\JC\) is unchanged.
+
+The theorem separates two scales.
+A change in \(X_i\) by order one affects the relative weights of clock paths giving a half-turn by a factor of order one.
+At the same time, the two plausible directions for a fixed observed displacement have almost equal Brownian actions.
+Their log odds respond only at order \(s\) to the same change.
+The additional relative entropy is quadratic in this change of log odds.
+This is the origin of \(s^2\) in Eq.~\eqref{eq:Bn}.
+Our proof in Appendix~\ref{app:main} keeps the full likelihood of the record, including any correlations of the \(u_i\).
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{memory.pdf}
+ \caption{The cost of not seeing the mobility, with \(m=1,\ L=2\pi/\sqrt3,\ b=0.85,\ \gamma=0.83\).
+ (a) Frozen mobility.
+ The solid line is Eq.~\eqref{eq:frozen}, and the dashed line is the limit of Eq.~\eqref{eq:dyn} as \(D\downarrow0\).
+ Markers use one wrapped increment and the exact noncentral chi-square likelihood for the other, unwrapped increments, retaining the finite-\(s\) clock and wrapped likelihoods.
+ This approximation omits exponentially rare joint ambiguities.
+ (b) For diffusing mobility, the solid line is Eq.~\eqref{eq:V}.
+ Markers evaluate the variance under the auxiliary Feynman--Kac tilt in Appendix~\ref{app:Z}, which agrees with the full tilt to leading order.
+ They test the coefficient rather than the uniformity in record length.}
+ \label{fig:memory}
+\end{figure*}
+
+
+\section{The same instantaneous mobility in two media}
+
+Let an independent Brownian coordinate \(Y\) move on a circle of period \(2\pi\), in its uniform stationary distribution,
+\begin{align}
+ \rd Y_\tau&=\sqrt{2D}\,\rd W_\tau',&
+ U_\tau&=1-\gamma\sin^{2m}(Y_\tau/2),\label{eq:Y}\\
+ 0&<\gamma<1,& m&=1,2,\ldots.\nonumber
+\end{align}
+At \(D=0\) each record uses a single random mobility drawn at the start.
+For \(D>0\) the same mobility distribution is sampled dynamically.
+Neither the distribution at one time nor the continuous entropy production depends on \(D\).
+For \(D>0\) the two-coordinate process is a smooth elliptic diffusion on a torus.
+Its force one-form is \(b\,\rd\theta\), which has zero exterior derivative and period \(bL\).
+The least costly way to wind is to stay at \(Y=0\), where the mobility is maximal.
+
+Put
+\begin{equation}
+ \alpha=1/(2m),\qquad q=\chi\gamma/4^m,\qquad
+ \xi=2\sqrt{Dq}.
+ \label{eq:alpha}
+\end{equation}
+For fixed \(D\) the tilted normalization is
+\begin{equation}
+ Z_t\sim\frac{\Gamma(1+\alpha)}{\pi}(t/q)^\alpha
+ \begin{cases}
+ (\xi/\sinh\xi)^{1/2},&m=1,\\
+ 1,&m>1 ,
+ \end{cases}
+ \label{eq:Z}
+\end{equation}
+with the continuous value at \(\xi=0\).
+The limiting tilted variance is
+\begin{equation}
+ V_m(D)=
+ \begin{cases}
+ \displaystyle\frac14+\frac{\xi\coth\xi}{8}
+         +\frac{\xi^2}{8\sinh^2\xi},&m=1,\\[3pt]
+ \alpha,&m>1 .
+ \end{cases}
+ \label{eq:V}
+\end{equation}
+Equations~\eqref{eq:Jlead} and \eqref{eq:Z} give a family of rate losses proportional to \(t^{-1/2+1/(2m)}\e^{-\chi/t}\).
+A quartically flat maximum (\(m=2\)) changes the prefactor even on a smooth two-dimensional torus.
+
+\begin{theorem}[Frozen versus diffusing mobility]\label{th:phase}
+For the medium in Eq.~\eqref{eq:Y} the following limits hold.
+\begin{enumerate}
+ \item At \(D=0\), if \(n s^2\to\kappa\in[0,\infty]\), then
+ \begin{equation}
+  B_n(t)\longrightarrow
+   \mmse\big(X\mid\sqrt{\kappa/2}\,X+G\big),
+   \label{eq:frozen}
+ \end{equation}
+ where \(X\sim\Ga(\alpha,1)\) has shape \(\alpha\) and unit rate, and \(G\sim N(0,1)\) is independent.
+ The limits at zero and infinity are \(\alpha\) and zero.
+ \item At any fixed \(D>0\),
+ \begin{equation}
+  \lim_{t\downarrow0}\ \sup_{n\ge1}|B_n(t)-V_m(D)|=0 .
+  \label{eq:dyn}
+ \end{equation}
+\end{enumerate}
+\end{theorem}
+
+The Gaussian channel in Eq.~\eqref{eq:frozen} arises from estimating a small relative change in variance \cite{guo}.
+Each ordinary increment supplies information of order \(s^2\) about the small mobility deficit selected by the tilt.
+In a frozen medium this accumulates over \(n\sim(\chi/t)^2\) observations.
+The corresponding physical duration \(nt\) diverges as \(1/t\).
+The crossover concerns the relative entropy of an ensemble of records.
+A single winding ambiguity still has an exponentially long waiting time.
+
+A diffusing environment changes the inference task.
+Only observations close in time to an ambiguous step can tell us about its mobility.
+They are individually too noisy to resolve its small deficit.
+Beyond that short window, the environment has already lost the relevant information.
+This remains true for an arbitrarily long record.
+For records with \(n s^2\to\infty\), letting \(D\downarrow0\) \emph{after} the small-\(t\) limit gives \(\alpha\).
+Freezing the same mobility at the outset gives zero.
+The discontinuity concerns the normalized second-order correction.
+The unscaled excess is exponentially small in either case.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{windows.pdf}
+ \caption{What one linear measurement can recover in the limiting experiment.
+ Take the best affine predictor of \(V_0^{2m}\) from one integral of Eq.~\eqref{eq:Gaussian} over an available time window of length \(h\).
+ (a) Squared error divided by the prior variance, for \(h=d^{-1/2}\).
+ (b) The explained fraction of variance, for \(h=d^{-2m/(2m+1)}\).
+ These curves give achievable bounds using explicit moments.
+ Theorem~\ref{th:memory} shows that optimizing over all measurements of the record preserves the powers shown.}
+ \label{fig:windows}
+\end{figure*}
+
+\section{The onset of environmental motion}
+
+How slowly must the medium evolve to resemble a frozen sample?
+At a half-turn the width of the selected region of the environment is \((t/q)^\alpha\).
+In the time needed to collect \(s^{-2}\) observations, the environmental displacement is of order \((Dt/s^2)^{1/2}\).
+This suggests the dimensionless parameter
+\begin{equation}
+ d_t=\frac{D\,q^{1/m}\chi^2}{t^{1+1/m}} .
+ \label{eq:d}
+\end{equation}
+
+\begin{theorem}[Intermediate time scales]\label{th:slow}
+Let \(ns^2\to\kappa\in(0,\infty)\), \(d_t\to d\in[0,\infty)\).
+On the real line take \(V_0\) with density proportional to \(\exp(-v^{2m})\).
+From this point start two independent Brownian motions with generator \(d\partial_v^2\), running into the past and future, and denote the two-sided process by \(V_r\).
+For \(a_0\in[0,\kappa]\) observe
+\begin{equation}
+ \rd O_r=2^{-1/2}V_r^{2m}\,\rd r+\rd G_r,\qquad
+ -a_0\le r\le\kappa-a_0 ,
+ \label{eq:Gaussian}
+\end{equation}
+with independent Wiener noise and the observation initialized at zero at the left endpoint.
+Then
+\begin{equation}
+ B_n(t)\ \longrightarrow\
+ \frac1\kappa\int_0^\kappa
+  \mmse\big(V_0^{2m}\mid O_{[-a_0,\kappa-a_0]}\big)\,\rd a_0 .
+ \label{eq:smooth}
+\end{equation}
+\end{theorem}
+
+At \(d=0\), \(V_0^{2m}\) has the gamma law in Eq.~\eqref{eq:frozen}.
+Integrating the constant signal in Eq.~\eqref{eq:Gaussian} gives the same Gaussian channel.
+At fixed \(\kappa\) the right side of Eq.~\eqref{eq:smooth} tends to \(\alpha\) as \(d\to\infty\), as shown in Appendix~\ref{app:slow}.
+The case \(m=1\) therefore has a crossover at environmental diffusivity of order \(t^2\) when length and force are fixed.
+The intermediate limit retains the dynamics of the environment as an estimation problem with a nonlinear observation function.
+
+\subsection{How much can any use of memory gain?}
+
+Let \(\mathcal R_m(d,\kappa)\) be the right side of Eq.~\eqref{eq:smooth}.
+The baseline risk with no observations is \(\alpha\).
+The difference \(\alpha-\mathcal R_m\) is the part of the extra loss that can be removed using the surrounding frames, in the normalization of Eq.~\eqref{eq:Bn}.
+
+\begin{theorem}[Memory scales]\label{th:memory}
+For the limiting experiment, with two-sided comparisons up to positive constants depending only on \(m\),
+\begin{align}
+ \mathcal R_m(d,\kappa)&\asymp_m
+  (1+\kappa)^{-1}+\sqrt d,\quad 0\le d\le1,\label{eq:smallD}\\
+ \alpha-\mathcal R_m(d,\kappa)&\asymp_m d^{-2/(2m+1)},\quad d\ge1,
+ \label{eq:largeD}
+\end{align}
+where Eq.~\eqref{eq:largeD} assumes \(\kappa\ge2d^{-2m/(2m+1)}\).
+\end{theorem}
+
+For a slowly moving environment, collecting data for longer than a scaled time of order \(d^{-1/2}\) offers limited additional improvement.
+For fast motion, a useful time window has width \(d^{-2m/(2m+1)}\).
+A single noisy integral of the signal over such a window already attains the correct power of the possible gain.
+In particular the gain scales as \(d^{-2/3}\) for a quadratic maximum and \(d^{-2/5}\) for a quartic maximum.
+These are statements in the rescaled observation problem of Theorem~\ref{th:slow}.
+They do not interchange arbitrary simultaneous limits of \(t,d_t,\kappa\).
+The proof is given in Appendix~\ref{app:memory}.
+
+
+
+\section{An independent check using a random phase}
+
+For an explicit calculation that requires no diffusion simulation, let the mobility process be
+\begin{equation}
+ U_\tau=1-\gamma\sin^{2m}[(\varphi+\omega\tau)/2],
+ \quad \varphi\sim\operatorname{Unif}[0,2\pi).
+ \label{eq:phase}
+\end{equation}
+The scalar mobility path is stationary and time reversible because the waveform is even and the phase is uniform.
+Only this scalar process enters the clock experiment.
+Over one step the phase changes by \(O(t)\), smaller than the window \(t^\alpha\) selecting fast paths.
+Consequently Eq.~\eqref{eq:Z} at \(\xi=0\) holds and \(B_1\to\alpha\).
+Both experiments can be integrated directly over the phase and the wrapped angular displacement.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{mobility.pdf}
+ \caption{Single-interval test for a random-phase mobility.
+ The parameters are those of Fig.~\ref{fig:memory}, with \(\omega=8\) and the indicated \(m\).
+ (a) Angular-only losses after removing \(\sqrt t\,\e^{-\chi/t}\).
+ Lines show the leading power law and markers use wrapped Gaussian sums.
+ (b) Scaled additional loss from hiding the mobility.
+ The dashed limits are \(1/(2m)\).
+ The full gap was integrated as a positive conditional relative entropy to avoid cancellation.}
+ \label{fig:mobility}
+\end{figure*}
+
+For \(m=1,t=10^{-4}\) and the parameters in Fig.~\ref{fig:mobility}, the computation gives \(B_1=0.49977\) compared with its limiting value \(1/2\).
+The coefficient in Eq.~\eqref{eq:K} is \(0.340167\).
+At these settings the relative excess \(J_1/\JC-1\) is only about \(2.51\times10^{-9}\).
+Resolving such a difference by direct subtraction of measured entropy production rates would be difficult.
+
+\section{Discussion}
+
+The leading ambiguity in a driven ring is topological.
+The additional loss due to an unobserved reversible mobility is governed by a statistical experiment on the ordinary surrounding displacements.
+The relevant mobility distribution is strongly biased toward fast intervals.
+For a fixed but unknown mobility, memory reduces this correction once the number of samples is comparable to \((\chi/t)^2\).
+A diffusing mobility can retain the entire correction even though the record is arbitrarily long.
+The difference arises from the time needed to estimate the particular mobility during a rare interval.
+
+The model uses a constant force and a common mobility multiplying drift and diffusivity.
+This makes the unwrapped likelihood ratio independent of the clock.
+A drive that violates this relation or a thermodynamically irreversible environment can hide entropy already at the level of unwrapped motion.
+Neither case is covered here.
+Our calculation describes relative entropies of exact laws, and does not address the separate data requirement for calibrating those laws near rare displacements.
+
+\appendix
+
+\section{Conditional entropies near a half-turn}\label{app:main}
+
+\subsection{Image sums and bounds}
+
+Represent the angular displacement by \(y\in[0,L)\).
+For \(R=u^{-1}-1\in[0,R_{\max}]\) the density is
+\begin{align}
+ p_u^\pm(y)&=\sum_{j\in\Z} f_j^\pm,\qquad d_j=y+jL,\nonumber\\
+ f_j^\pm&=\frac{\exp[-d_j^2/(4tu)\pm b d_j/2-b^2tu/4]}
+                 {\sqrt{4\pi tu}},\nonumber\\
+ A_u(y)&=\log[p_u^+(y)/p_u^-(y)].\label{eq:A}
+\end{align}
+A subscript \(u=1\) on \(A_u\) always refers to the fastest clock.
+The positive function \(\psi(r)=r-1+\e^{-r}\) vanishes quadratically at zero.
+By the conditional likelihood identity,
+\begin{equation}
+ \JC=\E\int_0^L\sum_j f_j^+\psi(bd_j-A_u(y))\,\rd y .
+ \label{eq:clockint}
+\end{equation}
+Indeed the integral of the two exponential correction terms cancels after summing over \(j\) at each \(y\).
+
+Use the signed coordinate \(z=L(y-L/2)/(4t)\).
+Let \(d_*\) be a nearest lift and \(r=|d_*|=L/2-4t|z|/L\).
+The separation in Gaussian exponents between the nearest and next nearest lifts is \(2|z|/u\).
+For small \(t\), uniformly in \(u\),
+\begin{align}
+ |A_u-bd_*|&\le C\e^{-2|z|/u},\nonumber\\
+ |\partial_R A_u|&\le C(1+|z|)\e^{-2|z|},\label{eq:bounds}\\
+ \Var_{\pm,\rm img}(d_j^2/(4t))&\le C(1+z^2)\e^{-2|z|}.\nonumber
+\end{align}
+Here the variance is over images with probabilities proportional to \(f_j^\pm\) at the given \(y,u\).
+To check the estimates, divide the sums by their nearest term and put
+\(D_j=(d_j^2-d_*^2)/(4t)\).
+Every other weight is \(\exp[-D_j/u\pm b(d_j-d_*)/2]\).
+One derivative inserts \(D_j\).
+For the two neighboring translates the gaps are \(2|z|\) and \(L^2/(2t)-2|z|\), the latter at least \(2|z|\).
+More distant images, \(d_j=d_*+kL\) with \(|k|\ge2\), have gaps at least \(L^2|k|(|k|-1)/(4t)\).
+These estimates bound the sums of the weights times \(D_j^p\) for \(p=0,1,2\), proving Eq.~\eqref{eq:bounds}.
+
+For later use, for \(j=0,1,2\) and either sign,
+\begin{equation}
+ \int p_u^\pm(y)(1+|z|^j)\e^{-2|z|}\,\rd y
+ \le C\sqrt t\,\e^{-\chi/t} .
+ \label{eq:small}
+\end{equation}
+Indeed the density is bounded by \(Ct^{-1/2}\exp[-r^2/(4t)]\), and \(r^2/(4t)=\chi/t-|z|+4tz^2/L^2\).
+For \(u\ge3/4\), retaining the exact time \(tu\) gives the sharper factor \(\sqrt t\,\e^{-\chi/t-X}\) and an integrable tail bounded by a polynomial times \(\e^{-2|z|/3}\).
+For \(u\le3/4\) the integrated bound gains an exponential factor relative to Eq.~\eqref{eq:small}, since
+\[
+ \min_{0\le r\le L/2}
+ \left[\frac{r^2}{4u}+\frac L2(L/2-r)\right]>\chi
+\]
+uniformly on this closed interval of clock values.
+The same bounds apply if the exponential in Eq.~\eqref{eq:small} is replaced by any faster decay.
+The upper-tail condition \eqref{eq:reg} bounds positive exponential moments under the tilt.
+In particular \(\PP_*(X>\eta/s)\le C\e^{-\delta\eta/s}\) for fixed \(\eta>0\).
+
+\subsection{The cost with a known clock}
+
+For one fixed \(u\), replace \(t\) by \(tu\) and hence \(z\) by \(z'=z/u\).
+Keeping the two nearest images \(0,-1\) near the half-turn gives
+\begin{align}
+ A_u(y)&=4btz/L+H(z/u)+O(\e^{-c/t}),\nonumber\\
+ H(v)&=\log\frac{\cosh(v-a/2)}{\cosh(v+a/2)}
+ \label{eq:H}
+\end{align}
+uniformly on every bounded \(z\) interval.
+The leading weights in \(z'\) are proportional to \(\exp[\mp(z'-a/2)]\).
+Set \(w=z'-a/2\).
+The residual on the positive lift is
+\(\log[(1+\e^{2w+2a})/(1+\e^{2w})]\).
+For the other lift change \(w\) to \(-w\) and \(a\) to \(-a\).
+The integral of the two weighted residual scores is
+\begin{multline}
+ I(a)=\sum_{\pm}\int_0^\infty
+   \psi\!\left(\log\frac{1+\e^{\pm2a}x^2}{1+x^2}\right)
+                  \frac{\rd x}{x^2}\\
+   =2\pi(\cosh a-1).
+ \label{eq:I}
+\end{multline}
+The substitution is \(x=\e^w\).
+For \(c=\e^{\pm a}\), integrating the logarithm by parts gives \(\pi(c-1)\), and the remaining integral is \(-\pi(c^2-1)/(2c)\).
+
+The leading contribution in Eq.~\eqref{eq:clockint} at fixed \(u\) is therefore
+\begin{equation}
+ \frac{4 I(a)}{L\sqrt{4\pi}}\sqrt{tu}\,\e^{-\chi/(tu)} .
+ \label{eq:ringfixed}
+\end{equation}
+For domination, the nearest score is bounded by \(C\e^{-4|z'|}\), and the sums over the other images, including the exponential in \(\psi\), are bounded by the nearest Gaussian times \(C\e^{-2|z'|}\).
+After the common prefactor is removed, these give integrable tails.
+The relative error tends to zero uniformly on \(u\in[u_0,1]\), since Eq.~\eqref{eq:ringfixed} is a one-variable asymptotic in \(tu\).
+Under the tilt, \(1-u\le sX\) tends to zero in every fixed moment by Eq.~\eqref{eq:reg}.
+Averaging gives Eq.~\eqref{eq:Jlead}.
+
+\subsection{A posterior identity for a full record}
+
+Condition on the wrapped record, and on any additional observations of the environment.
+Write \(\Pi\) for the resulting posterior of the environment under the forward law and \(F_i=A_{u_i}(\delta_i)\).
+For a random variable \(F\) on this posterior define
+\[
+ \Phi_\Pi(F)=\E_\Pi F+\log\E_\Pi\e^{-F}.
+\]
+The full and marginal likelihood ratios give
+\begin{equation}
+ n(J_n-\JC)=\E_+\Phi_\Pi\!\left(\sum_i F_i\right).
+ \label{eq:Phi}
+\end{equation}
+Indeed the conditional likelihood of the environment under reversal is tilted from \(\Pi\) by the exponential of minus the sum.
+All extra observations here have the same conditional rule given the environment in the two experiments.
+
+The mixed derivative of \(\log\E_\Pi\exp(-xF-yG)\) is a covariance in the tilted posterior.
+Its magnitude is at most \(\osc(F)\osc(G)\).
+Integration over a unit square and telescoping give
+\begin{equation}
+ \left|\Phi_\Pi(\textstyle\sum_i F_i)-\sum_i\Phi_\Pi(F_i)\right|
+ \le\sum_{i<j}\osc(F_i)\osc(F_j).
+ \label{eq:pair}
+\end{equation}
+Each oscillation over clock paths is at most \(C\e^{-2|z_i|}\) by Eq.~\eqref{eq:bounds}.
+Conditional independence and Eq.~\eqref{eq:small} make the expected right side at most \(C n^2t\e^{-2\chi/t}\).
+After division by \(n\) this is \(o(\lam s^2)\) under Eq.~\eqref{eq:count}.
+This step controls the possible interaction of several ambiguous increments.
+
+A quantitative version also controls unwrapping the other increments.
+Let \(\widetilde\Pi_i\) be the posterior given the wrapped \(\delta_i\), the unwrapped \(d_j\) at all \(j\ne i\), and the same side information.
+For all \(n\),
+\begin{equation}
+ \left|J_n-\JC-\frac1n\sum_i\E\Phi_{\widetilde\Pi_i}(F_i)\right|
+ \le C n t\,\e^{-2\chi/t} .
+ \label{eq:marked}
+\end{equation}
+To see this, given the original data the added lifts have a default value, with all other increments taking their nearest lifts.
+Write \(p\) for the posterior probability of departing from this value.
+In the conditional mean of \(\Phi\), the linear parts cancel by the tower property.
+The remaining logarithm has argument bounded above and below because \(F_i\) is bounded.
+The range of conditional expectations of \(\e^{-F_i}\) is at most \(C\osc F_i\).
+Subtracting the value for the default lift bounds the change by \(C p\osc F_i\).
+Its expectation is at most \(C n t\e^{-2\chi/t}\) by conditioning on the clock, using Eq.~\eqref{eq:small} for the marked step and a Gaussian tail estimate for the other steps.
+Together with Eq.~\eqref{eq:pair} this proves Eq.~\eqref{eq:marked}.
+
+\subsection{One marked interval}
+
+At a fixed bounded \(z\), the conditional density of \(z_i=z\) given the clock, including the Jacobian, has the form
+\begin{multline}
+ \frac{4\sqrt t}{L\sqrt{4\pi}}\e^{-\chi/t-X_i}\,
+ 2\cosh(z-a/2)\,[1+\eta_t(z,U)] .
+ \label{eq:density}
+\end{multline}
+The bracket tends to one in every fixed polynomially weighted \(L^1\) of the tilted law, uniformly for bounded \(z\).
+To see this directly, for the two nearest images it is
+\[
+ \frac{\cosh(z/u_i-a/2)}{\cosh(z-a/2)\sqrt{u_i}}
+ \exp\!\left[-\frac{4tz^2}{L^2 u_i}
+             +\frac{2btz}{L}-\frac{b^2tu_i}{4}\right].
+\]
+The distant images are exponentially smaller.
+Since \(u_i^{-1}=1+sX_i\), Eq.~\eqref{eq:reg} gives the assertion.
+Thus conditioning on that marked displacement changes the law of all the remaining observations and \(X_i\) from the tilted experiment by a vanishing total variation error, also with polynomial weights in \(X_i\).
+This bound is independent of their number since the conditional observation kernel is unchanged.
+
+At the marked displacement Eq.~\eqref{eq:H} yields
+\begin{equation}
+ F_i=A_1(y)+s z H'(z) X_i+O(s^2X_i^2+\e^{-c/t}).
+ \label{eq:linear}
+\end{equation}
+The subscript 1 on the right denotes the fastest clock.
+A Taylor expansion at a constant of the functional \(\Phi_\Pi\) gives half the posterior variance at second order.
+The error is bounded by \(C\E_\Pi|F_i-A_1(y)|^3\), since all the \(F_i\) are uniformly bounded.
+Averaging first at fixed \(z\) therefore gives
+\begin{multline}
+ \E_+[\Phi_\Pi(F_i)\mid z_i=z]\\
+ =\tfrac12 s^2 z^2 H'(z)^2\,
+ \mmse_{*,i}(X_i\mid\text{other data})+o(s^2).
+ \label{eq:mmse}
+\end{multline}
+To justify transfer of the squared error, truncate \(X_i\) at a fixed level.
+The optimal predictor of a bounded target can be restricted to the same range, so the risk is continuous in total variation, uniformly over observation spaces.
+The uniform moment bounds remove the truncation in \(L^2\).
+By Eq.~\eqref{eq:marked} the other observations here may already be taken unwrapped.
+
+To extend Eq.~\eqref{eq:mmse} over the entire \(z\) axis, use
+\[
+ 0\le\Phi_\Pi(F_i)\le C\E_\Pi |F_i-A_1(y)|^2 .
+\]
+By Eq.~\eqref{eq:bounds} the difference is bounded by \(Cs X_i(1+|z|)\e^{-2|z|}\).
+For \(u_i\ge3/4\), Eq.~\eqref{eq:small} and its sharper tail estimate give an integrable majorant after averaging and dividing by \(s^2\lam\).
+The slow clocks give an exponentially small term by the uniform gap after Eq.~\eqref{eq:small} and the first condition of Eq.~\eqref{eq:reg}.
+Hence the error in the integrated asymptotic is uniform in both \(n,i\) subject to Eq.~\eqref{eq:count}.
+
+Combining Eqs.~\eqref{eq:density} and \eqref{eq:mmse}, the force factor dividing the leading clock loss is
+\begin{equation}
+ \frac{\int_\R z^2\cosh(z-a/2) H'(z)^2\,\rd z}{I(a)}.
+ \label{eq:Kint}
+\end{equation}
+It is strictly positive.
+With \(x=z+a/2\), the integrand apart from \(z^2\) equals
+\begin{multline*}
+ \sinh^2(a)\operatorname{sech}(x-a)\operatorname{sech}^2x\\
+ =\cosh(a)\operatorname{sech}x
+   -\sinh(a)(\operatorname{sech}x)'
+   -\operatorname{sech}(x-a).
+\end{multline*}
+The zeroth and second moments of \(\operatorname{sech}x\) are \(\pi\) and \(\pi^3/4\), from \(\int \e^{v x}\operatorname{sech}x\,\rd x=\pi/\cos(\pi v/2)\) for \(|v|<1\).
+Integration gives Eq.~\eqref{eq:K}.
+Together with Eq.~\eqref{eq:pair} this proves Theorem~\ref{th:main}.
+
+\section{Fast environmental paths}\label{app:Z}
+
+For the diffusing coordinate in Eq.~\eqref{eq:Y} put \(l_t=(t/q)^\alpha\) and define
+\[
+ \widehat X_i=\frac{1-u_i}{s}
+ =\frac{\chi\gamma}{t^2}
+   \int_{(i-1)t}^{it}\sin^{2m}(Y_\tau/2)\,\rd\tau .
+\]
+Then \(X_i=\widehat X_i/u_i\).
+In a single interval write the initial point as \(Y_0=l_t v\) in the chart \((-\pi,\pi]\).
+In scaled time \(r=\tau/t\) the lift is
+\[
+ Y_{tr}=l_t v+\sqrt{2Dt}\,W_r'.
+\]
+For \(m>1\) and bounded fixed \(D\), or for \(D=0\), the noise divided by \(l_t\) tends to zero.
+Both \(X_i\) and \(\widehat X_i\) tend to \(v^{2m}\) at fixed \(v\).
+For \(m=1\) their common limit is
+\begin{equation}
+ \int_0^1\big(v+\sqrt{2Dq}\,W_r'\big)^2\,\rd r .
+ \label{eq:harm}
+\end{equation}
+
+For domination split the paths according to whether the displacement exceeds half the initial distance to the nearest maximum.
+On the complement, the exponential weight \(\e^{-pX_i}\), \(p>0\), is at most \(\e^{-c_p |v|^{2m}}\) by the sine lower bound on the circle.
+The exceptional probability is bounded by \(C\e^{-c v^2 l_t^2/(Dt)}\) for \(D>0\).
+This is integrable uniformly for bounded \(D\).
+Multiplication by any fixed power of \(X_i\) is absorbed by reducing \(p\).
+The argument also applies to the proxy \(\widehat X_i\).
+In particular all polynomial moments of \(Y_0/l_t\) in this chart are bounded under the tilt.
+By reversibility the same statement holds at the end of the interval.
+
+The integral over \(v\) against the limiting exponential gives the complete leading asymptotic of \(\E\e^{-pX_i}\).
+For \(v^{2m}\) this is
+\[
+ \frac{l_t}{2\pi}\int_{\R}\e^{-p v^{2m}}\rd v
+  = \frac{\Gamma(1+\alpha)}{\pi} l_t p^{-\alpha}.
+\]
+For Eq.~\eqref{eq:harm}, the expectation for time \(r\) from \(v\) solves
+\(\partial_r f=Dq\,\partial_v^2 f-pv^2 f\), \(f(0,v)=1\).
+The Gaussian ansatz gives
+\[
+ f(1,v)=\frac{
+ \exp[-\tfrac12\sqrt{p/(Dq)}\tanh(\xi\sqrt p)\,v^2]}
+ {\sqrt{\cosh(\xi\sqrt p)}} .
+\]
+After integration the preceding asymptotic at \(\alpha=1/2\) acquires the factor
+\((\xi\sqrt p/\sinh(\xi\sqrt p))^{1/2}\).
+The bounds hold locally uniformly in \(p>0\) with derivatives of all fixed orders.
+Taking \(p=1\) and the second derivative of the logarithm there proves Eqs.~\eqref{eq:Z} and \eqref{eq:V}, including the tilt regularity.
+For the deterministic random phase, the displacement over a step is at most \(|\omega|t=o(l_t)\).
+The same proof gives the frozen coefficients.
+
+\section{Why a diffusing clock retains the correction}\label{app:dynamic}
+
+Fix \(D>0\).
+First take \(n\) at most polynomial in \(1/t\).
+Under the tilt at step \(i\), all paths before and after the marked interval have their original conditional laws given its two boundary states.
+For the past, use reversibility.
+Choose
+\[
+ k=\lfloor t^{-p}\rfloor,\qquad
+ 1-1/m<p<\frac{2m}{2m+1} .
+\]
+Replace up to \(k\) ordinary increments on each side by independent Gaussians at \(u=1\).
+The relative entropy of one Gaussian given \(u\) against the fastest one is at most \(C(1-u)^2\).
+By the endpoint moment estimates in Appendix~\ref{app:Z} and Brownian displacement moments, the cost of the replacement in joint relative entropy, even keeping the hidden path, is at most
+\begin{equation}
+ C k\,[t^2+(D k t)^{2m}]=o(1).
+ \label{eq:close}
+\end{equation}
+Thus the experiment changes by \(o(1)\) in total variation.
+
+After this replacement the farther angular observations on either side are obtained by passing an environmental state at time \(kt\) from the nearer boundary through a Markov kernel.
+For any starting phase \(y\), the total variation between that state law and the law starting from zero is at most \(C |y|/\sqrt{Dkt}\).
+This follows by projecting the Gaussian transition on the line.
+Averaging over the tilted boundary states gives \(O(l_t/\sqrt{Dkt})=o(1)\).
+Replacing both starting points by zero removes dependence on the marked interval.
+Shorter sides need only the first replacement.
+We have therefore made all the other observations independent of \(X_i\) at vanishing total variation cost, uniformly in \(i\).
+The risk truncation argument of Appendix~\ref{app:main} gives an error \(o(1)\) in mean-square risk.
+Theorem~\ref{th:main} now gives \(B_n(t)=V_m(D)+o(1)\).
+
+\subsection{A lower bound for arbitrarily long records}
+
+Let \(M_t=\lceil t^{-2}\rceil\).
+For \(n\ge M_t\) partition the record into blocks with between \(M_t\) and \(2M_t\) increments.
+Reveal the environmental coordinate at the block boundaries, including both endpoints of the record.
+This can only decrease the loss.
+The boundary data have the same law under both hypotheses.
+Given these data the blocks are independent bridges of the environment, with conditionally generated angular increments.
+Thus the enhanced relative entropy adds over the blocks.
+After averaging the boundary values each block can be treated as a stationary record with its two environmental endpoints observed.
+Apply the side-information version of Theorem~\ref{th:main} to each block.
+The replacement in Eq.~\eqref{eq:close} and the distant-state argument remain valid at marked intervals at least \(k\) steps from both boundaries, since the boundary data are then among the farther observations.
+The fraction excluded is \(O(k/M_t)\).
+The other conditional risks are nonnegative.
+This proves \(B_n(t)\ge V_m(D)-o(1)\) uniformly for \(n\ge M_t\).
+
+\subsection{A matching upper bound}
+
+Let \(A(y)=\log(\E p_u^+(y)/\E p_u^-(y))\) be the exact one-step log ratio.
+The variational inequality for relative entropy, tested with \(\sum_i A(\delta_i)\), gives
+\begin{equation}
+ J_n\le J_1+\frac1n\log\E_{-}
+        \exp\!\left(\sum_i A(\delta_i)\right).
+ \label{eq:dual}
+\end{equation}
+Given the clock, the conditional exponential moment factors into \(1+\eta(u_i)\) with
+\[
+ \eta(u)=\int p_u^-(y)[\e^{A(y)}-\e^{A_u(y)}]\,\rd y .
+\]
+The function \(\eta\) has zero mean under the stationary clock.
+Since \(A\) lies in the range of the conditional log ratios at each displacement, Eqs.~\eqref{eq:bounds} and \eqref{eq:small} imply \(\nn{\eta}_\infty\le C\sqrt t\,\e^{-\chi/t}=:\epsilon_t\).
+
+Let \(P\) denote one time step of the environmental heat semigroup, and \(Q=P+B\) the kernel weighted by \(1+\eta(u)\) along that step.
+Domination by \(\epsilon_t P\) gives \(\nn{B}_{2\to2}\le\epsilon_t\).
+Also \(\br{1}{B1}=0\).
+Write \(Q^j1=a_j1+g_j\), with \(g_j\) centered.
+The centered compression has norm at most \(\e^{-Dt}+\epsilon_t\), so
+\[
+ \nn{g_j}_2\le C \epsilon_t (Dt)^{-1}\max_{i<j} a_i,\qquad
+ a_{j+1}\le a_j+\epsilon_t\nn{g_j}_2 .
+\]
+Starting with \(a_0=1\), geometric iteration gives \(n^{-1}\log a_n\le C\epsilon_t^2/(Dt)\).
+The exponential moment in Eq.~\eqref{eq:dual} is \(a_n\).
+The bound is \(o(s^2\JC)\) by Eq.~\eqref{eq:Z}, proving the uniform upper bound and Eq.~\eqref{eq:dyn}.
+
+\section{Learning a frozen clock}\label{app:frozen}
+
+At \(D=0\), write \(R=u^{-1}-1\) for the common clock parameter, so \(X=R/s\).
+In Eq.~\eqref{eq:Y}, \(\sin^2(Y_0/2)\) has the arcsine law.
+Changing variables to \(R\) gives a density on \(0<R<R_{\max}=\gamma/(1-\gamma)\) of the form
+\begin{equation}
+ w(R)=R^{\alpha-1}(R_{\max}-R)^{-1/2}h(R),
+ \label{eq:prior}
+\end{equation}
+where \(h\) is continuous and bounded above and below by positive constants.
+Thus the tilted law of \(X\) tends in total variation with all fixed polynomial weights to \(\Ga(\alpha,1)\).
+This also follows by scaling at the maximum as in Appendix~\ref{app:Z}.
+
+\subsection{Records on the crossover scale}
+
+The observations on the right side of Eq.~\eqref{eq:main} are \(k=n-1\) independent Gaussians \(d_j\) given \(X\), with \(u=(1+sX)^{-1}\).
+Relative to the fastest clock the log likelihood is
+\begin{align}
+ \ell_k(X)
+ &=\tfrac{k}{2}[\log(1+sX)-sX]
+   -\frac{k b^2 t(sX)^2}{4(1+sX)}
+   \nonumber\\
+ &\quad+s X\sqrt{k/2}\,Z_k,\label{eq:LAN}\\
+ Z_k&=\sqrt{k/2}
+ \left[1+b^2t/2-\frac1k\sum_j\frac{d_j^2}{2t}\right].\nonumber
+\end{align}
+For \(k=0\) use the empty experiment.
+If \(k s^2\to\kappa>0\) finite, \(Z_k\) converges to a standard normal under the reference law, by the central limit theorem for the standardized Gaussian squares.
+On compact \(X\) ranges the log likelihood is
+\[
+ \sqrt{\kappa/2}\,X Z_k-\kappa X^2/4+o_{\PP}(1).
+\]
+This is the log likelihood of the Gaussian channel in Eq.~\eqref{eq:frozen}.
+
+For completeness, convergence of its Bayes risk follows directly.
+First restrict the prior to \(X\le M\).
+With this prior \(\pi_t\), put \(A_j=\int x^j\e^{\ell_k(x)}\pi_t(\rd x)\), \(j=0,1,2\).
+The risk is the reference-law expectation of \(A_2-A_1^2/A_0\).
+The vector of integrals converges in distribution by the compact uniform likelihood expansion.
+For bounded \(x\) the second moments of the likelihoods remain bounded.
+Indeed a single Gaussian likelihood ratio has second moment \(1+O_M(s^2)\), uniformly in small \(t\), by Gaussian integration, and \(ks^2\) is bounded.
+Thus the risks converge by uniform integrability.
+Uniform exponential tails of the tilted priors remove the restriction on \(X\).
+One can compare a bounded-target risk first, then remove its truncation in \(L^2\).
+For \(\kappa=0\) compare directly with the fastest Gaussian law, at relative entropy cost at most \(C k s^2\E_* X^2=o(1)\).
+This proves the finite-\(\kappa\) part of Eq.~\eqref{eq:frozen}.
+
+\subsection{Uniform control beyond the Gaussian experiment}
+
+For \(n s^2\to\infty\), we need an estimate that also covers records with many ambiguous steps.
+Use the exact wrapped record and put \(F=\sum_i A_u(\delta_i)\).
+For \(0\le v\le1\) define
+\[
+ \mathcal L_v(R)=\sum_{i=1}^n
+ [(1-v)\log p_u^+(\delta_i)+v\log p_u^-(\delta_i)] .
+\]
+Write \(\Pi_v\) for the posterior proportional to \(w(R)\e^{\mathcal L_v(R)}\).
+Twice differentiating its log normalizer gives
+\begin{equation}
+ \Phi_{\Pi_0}(F)=\int_0^1(1-v)\Var_{\Pi_v}(F)\,\rd v .
+ \label{eq:curv}
+\end{equation}
+
+For each observed displacement the second derivative of the log density with respect to \(R\) equals
+\begin{equation}
+ -\frac1{2(1+R)^2}-\frac{b^2t}{2(1+R)^3}
+   +\Var_{\pm,\rm img}(d_j^2/(4t)).
+ \label{eq:hessian}
+\end{equation}
+The last term has the uniform envelope \(C(1+z_i^2)\e^{-2|z_i|}\) by Eq.~\eqref{eq:bounds}.
+This envelope is bounded, and its mean is exponentially small even conditional on the true mobility, by Eq.~\eqref{eq:small}.
+Conditional independence and Hoeffding's inequality therefore give, except on an event of probability \(C\e^{-c n}\),
+\begin{equation}
+ c_1 n\le-\mathcal L_v''(R)\le c_2 n
+ \label{eq:concave}
+\end{equation}
+simultaneously for all \(R,v\).
+These constants may depend on the fixed parameters.
+
+We give the needed posterior variance bound even for the endpoint singularities in Eq.~\eqref{eq:prior}.
+Let \(m_*\) maximize \(\mathcal L_v\) on the closed interval.
+If it is interior, Eq.~\eqref{eq:concave} sandwiches the likelihood relative to its maximum between two Gaussians in \(\sqrt n(R-m_*)\).
+For the weight \(w\), an interval of radius \(r\) about \(m_*\) intersected with the support has mass comparable to
+\[
+ r (m_*+r)^{\alpha-1}(R_{\max}-m_*+r)^{-1/2},
+ \quad 0<r\le R_{\max}/2.
+\]
+This follows by direct integration near each boundary and comparability of the weights away from it.
+In particular the mass is doubling uniformly in the center.
+Use the ball of radius \(n^{-1/2}\) in the denominator of the posterior second moment about \(m_*\), and sum dyadic shells in the numerator.
+Gaussian decay beats the polynomial mass growth, giving \(C/n\).
+For a boundary maximum the log likelihood also has the negative linear term \(-|\mathcal L_v'(m_*)|\,|R-m_*|\).
+Take the radius \(r=(\sqrt n+|\mathcal L_v'(m_*)|)^{-1}\).
+The likelihood is comparable to its maximum up to \(r\), then decays at least exponentially in the shell radius divided by \(r\).
+The same proof gives \(C r^2\le C/n\).
+Thus \(\Var_{\Pi_v}(R)\le C/n\) on the good event.
+
+Set \(M_i=C(1+|z_i|)\e^{-2|z_i|}\).
+By Eq.~\eqref{eq:bounds} the Lipschitz constant of \(F\) is bounded by \(\sum_i M_i\).
+The independent-copy identity for variance and Eq.~\eqref{eq:curv} bound the posterior divergence by \(C(\sum_i M_i)^2/n\).
+On the exceptional event use \(\Phi_{\Pi_0}(F)\le C n\).
+The sharper estimate after Eq.~\eqref{eq:small} gives \(\E M_i^2\le C\lam\).
+Conditional independence gives \(\E M_i M_j\le Ct\e^{-2\chi/t}\) for distinct indices.
+Substituting in Eq.~\eqref{eq:Phi} yields
+\begin{equation}
+ 0\le J_n-\JC\le C\left[\frac{\lam}n+
+ t\e^{-2\chi/t}+\e^{-cn}\right].
+ \label{eq:long}
+\end{equation}
+For \(n s^2\to\infty\) the bound is \(o(\lam s^2)\).
+The right side of Eq.~\eqref{eq:frozen} also tends to zero, since the channel output divided by \(\sqrt{\kappa/2}\) has squared error \(2/\kappa\).
+This proves Theorem~\ref{th:phase}.
+
+\section{Proof of the intermediate regime}\label{app:slow}
+
+Use a marked step \(i=i(t)\) such that \((i-1)s^2\to a_0\).
+Consider first the tilted environment law on a fixed bounded time horizon in the scaled time \(r=(\tau-(i-1)t)s^2/t\), centered at the start of the marked step.
+The initial angle at that step is \(l_t v\), \(l_t=(t/q)^\alpha\).
+A two-sided Brownian construction gives its scaled lift as
+\[
+ V_r^{(t)}=v+\sqrt{2d_t}\,B_r
+\]
+with independent Brownian paths on the two sides and \(B_0=0\).
+Use projection modulo \(2\pi\) for the original coordinate.
+Before normalization the tilted law of \(v,B\) has density
+\[
+ \mathbf 1_{\{|v|\le\pi/l_t\}}\e^{-X_i}
+\]
+relative to Lebesgue measure times two-sided Wiener measure.
+The marked step has scaled length \(s^2\).
+On bounded paths, \(X_i\to v^{2m}\) by continuity and the expansion of the sine.
+The domination in Appendix~\ref{app:Z} gives convergence of these normalized laws in total variation, also with fixed polynomial weights in the target \(X_i\).
+In particular the limiting paths start with density proportional to \(\e^{-v^{2m}}\), independently of their Brownian noises.
+
+At other steps \(j\) define \(X_j=(u_j^{-1}-1)/s\).
+On this common realization, for bounded paths and initial values the step functions \(X_j\) converge almost surely uniformly on the scaled interval to \(V_r^{2m}\).
+Indeed the sine expansion is uniform on a shrinking neighborhood of the maximum, and each average is over time \(s^2\).
+To control the observation experiment, first truncate the target and condition on bounded initial value and bounded Brownian maximum on the entire horizon.
+These restrictions cost arbitrarily little in risk by the preceding total variation convergence and moment bounds.
+The truncated experiment has uniformly bounded signals.
+
+Replace the step functions by a piecewise constant approximation on a fixed finite partition of the past and future, with values from the limiting continuous path.
+For signals \(x,x'\) in a bounded range the Gaussian observations with \(u=(1+sx)^{-1}\) and \(u'=(1+sx')^{-1}\) have relative entropy at most \(Cs^2|x-x'|^2\).
+Thus the joint experiment changes by a vanishing total variation error as \(t\to0\) followed by mesh size tending to zero.
+This follows by summing the conditional bounds, taking expectations and applying Pinsker's inequality.
+The one missing step has vanishing scaled length.
+The end cells can be adjusted to the actual record boundaries, since their length difference tends to zero.
+
+On each fixed cell of length \(h\), the log likelihood against the fastest clock is given by Eq.~\eqref{eq:LAN} with \(k s^2\to h\).
+The reference statistics on different cells are independent.
+The bounded-signal argument following Eq.~\eqref{eq:LAN}, now with a finite vector of statistics and target \(V_0^{2m}\), therefore gives the limiting Bayes risk for independent observations of a constant drift \(V^{2m}/\sqrt2\) on each cell.
+Equivalently these are the increments of Eq.~\eqref{eq:Gaussian} for the piecewise constant approximation.
+Within each cell the conditional Brownian bridge is independent of that constant drift.
+For the continuous observation experiment, the conditional relative entropy of two bounded drifts is half their squared \(L^2\) distance.
+The same mesh limit hence recovers the risk for the full continuous path \(O\).
+Removing the truncations proves convergence for every sequence of marked positions with the above limiting fraction.
+
+This limiting risk varies continuously with the two observation lengths.
+For bounded signals, adding an interval of length \(\eta\) changes the experiment from independent noise by \(O(\sqrt\eta)\) in total variation.
+Truncation again removes boundedness.
+Averaging the convergent risks over the grid of marked positions gives Eq.~\eqref{eq:smooth}.
+
+For the limit \(d\to\infty\) at fixed \(\kappa\), take \(h=d^{-p}\) with \(2m/(2m+1)<p<1\).
+On the two intervals of length at most \(h\) next to zero the cost in relative entropy of replacing the observations by independent noise is bounded by
+\(C h[1+(dh)^{2m}]=o(1)\).
+More distant signals can be generated from the states at distance \(h\) on either side.
+Their conditional laws given \(V_0\) change in total variation by at most \(C |V_0|/\sqrt{dh}\) on replacing that initial point by zero.
+These changes erase all dependence of the observations on \(V_0\), so the risk tends to the prior variance \(\alpha\).
+
+\section{Bounds for the limiting observation problem}\label{app:memory}
+
+We prove the estimates at each location of the marked interval, with constants independent of that location.
+Put \(T_0=V_0^{2m}\), so \(\Var T_0=\alpha\).
+One side of the observation extends at least \(\kappa/2\).
+For \(h\) within that side the statistic
+\begin{equation}
+ A_h=h^{-1}\int_0^h V_r^{2m}\,\rd r+\sqrt{2/h}\,G
+ \label{eq:window}
+\end{equation}
+is available by integrating the observation and rescaling.
+Here \(G\) is independent standard normal, and time can run into the past.
+
+\subsection{Slow motion}
+
+For \(0<d\le1\) and \(\kappa\ge1\), take \(h=\min(\kappa/2,d^{-1/2})\), with the natural convention at \(d=0\).
+By polynomial expansion and Brownian moments,
+\[
+ \E(A_h-T_0)^2\le C_m(dh+1/h)
+\]
+because \(dh\le1\).
+For shorter records use the prior mean.
+This proves the upper bound in Eq.~\eqref{eq:smallD}.
+
+For the lower bound, restrict the density of \(V_0\) to a smooth test prior supported on \([1,2]\), vanishing at the endpoints and with finite Fisher information.
+It is dominated by a constant times the original density.
+For this test prior any estimator has squared error at least
+\begin{equation}
+ \frac{(\E[2m V_0^{2m-1}])^2}{I_{\rm prior}+\E I_{\rm data}(V_0)} .
+ \label{eq:priorscore}
+\end{equation}
+Here \(\E\) uses the test prior and \(I_{\rm data}\) is the conditional Fisher information in the available data.
+This follows by integrating the joint score against the estimation error by parts in the initial value and applying Cauchy--Schwarz.
+We bound that information in experiments revealing extra variables, which can only lower the risk.
+
+If \(\kappa\le d^{-1/2}\), reveal the driving Brownian motions on both sides.
+They are independent of \(V_0\).
+The derivative of the remaining Gaussian drift with respect to \(V_0=v\) is \(\sqrt2 m V_r^{2m-1}\).
+Its integrated mean square is at most \(C_m\kappa\), since \(d\kappa\le1\) and \(1\le v\le2\).
+This also covers \(d=0\).
+
+For longer records let \(h=d^{-1/2}\).
+Enlarge the observation to both full sides and reveal \(V_{\pm h}\) and the centered Brownian bridges between zero and these endpoints in time.
+Given the revealed endpoints, more distant data are conditionally independent of the starting point.
+Each endpoint supplies \(1/(2dh)\) Fisher information.
+The bridges are independent of the endpoints and starting value.
+Conditional on these variables the path on each side is
+\[
+ V_r=(1-r/h)v+(r/h)V_h+\text{bridge}_r,\quad 0\le r\le h
+\]
+with the corresponding expression on the other side.
+The conditional Gaussian drift derivative acquires a factor \(1-r/h\).
+Its integrated mean square is at most \(C_m h\), since \(dh\le1\).
+Thus Eq.~\eqref{eq:priorscore} gives a lower bound of order \(\sqrt d\).
+Together the two regimes prove Eq.~\eqref{eq:smallD}.
+
+\subsection{Fast motion}
+
+Take \(h=d^{-2m/(2m+1)}\) and \(\eta=d^{-1/(4m+2)}\).
+In the rescaled time \(u=r/h\), the latent path divided by \(\sqrt{dh}\) is
+\[
+ S_u=\eta V_0+\sqrt2 B_u .
+\]
+The observed increments divided by \(\sqrt h\) have drift \(S_u^{2m}/\sqrt2\) and independent unit Wiener noise.
+For the integral over \(0\le u\le1\), the noise and signal have bounded total variance uniformly in \(d\ge1\).
+Its covariance with \(T_0\) is at least \(c_m\eta^2\).
+Indeed, in the binomial expansion only even powers of \(V_0\) remain after averaging over \(B_u\), all the nonconstant terms have positive covariance with \(T_0\), and the quadratic term has coefficient \(c_m'\eta^2>0\).
+The best affine prediction therefore gains at least \(c_m''\eta^4\) in explained variance.
+
+To bound the gain of the entire record from above, reveal \(S_{\pm1}\) and the two independent centered Brownian bridges on the unit intervals adjacent to zero.
+Extend the observed time intervals first if needed.
+The exterior observations bring no further information given these endpoints.
+Let \(q_x\) be the density of this enhanced finite-window experiment given \(S_0=x\), relative to Lebesgue measure for the endpoints, the bridge law and an independent pair of Wiener measures.
+The endpoint factors are Gaussian of variance 2.
+Given endpoints and bridges, the observation factors are Gaussian shifts by the drift obtained from
+\[
+ S_u=(1-u)x+u S_1+\text{bridge}_u
+\]
+on the positive side, and its negative-time counterpart.
+The prior sign of \(V_0\) is symmetric.
+Since the target depends only on \(|V_0|\), its conditional observation density is \(p_x=(q_x+q_{-x})/2\) at \(x=\eta |V_0|\).
+
+We record the quadratic cancellation in the square root of that density,
+\begin{equation}
+ \nn{\sqrt{p_x}-\sqrt{p_0}}_2
+ \le C_m x^2(1+|x|)^{C_m}.
+ \label{eq:hell}
+\end{equation}
+For detail, the first two log derivatives of a conditional Gaussian shift with drift \(b_x\) are
+\(\int \partial_x b_x\,\rd W\) and
+\(\int\partial_x^2 b_x\,\rd W-\int(\partial_x b_x)^2\rd u\)
+under its own law.
+Here \(b_x\) and its derivatives are polynomials of the endpoints, bridges, and \(x\), and the endpoint log derivatives have Gaussian moments.
+Consequently the fourth moment of \(q_x'/q_x\) and the second moment of \(q_x''/q_x\) grow at most polynomially in \(x\).
+The corresponding bounds for \(p_x\) follow by conditional averaging over the sign and Jensen's inequality.
+The identity
+\[
+ \partial_x^2\sqrt{p_x}=
+ \sqrt{p_x}\left[\tfrac12 p_x''/p_x-\tfrac14(p_x'/p_x)^2\right]
+\]
+bounds its \(L^2\) norm polynomially.
+The first derivative vanishes at zero by symmetry.
+Integrating twice gives Eq.~\eqref{eq:hell}.
+The differentiation can be made pointwise by expanding the polynomial drift in powers of \(x\), leaving a finite collection of Wiener integrals for fixed endpoints and bridges.
+
+For a final conversion to risk let \(V_0'\) be an independent prior copy, with \(T_0'=(V_0')^{2m}\), \(x'=\eta|V_0'|\).
+Writing \(\bar p=\E p_x\), one has
+\begin{align*}
+ \E[(T_0-\alpha)p_x]&=\tfrac12\E[(T_0-T_0')(p_x-p_{x'})].
+\end{align*}
+Use \(p_x-p_{x'}=(\sqrt{p_x}+\sqrt{p_{x'}})(\sqrt{p_x}-\sqrt{p_{x'}})\) and Cauchy--Schwarz.
+The squared \(L^2(\bar p)\) norm of the centered posterior mean is bounded by
+\[
+ \E[(T_0-T_0')^2\nn{\sqrt{p_x}-\sqrt{p_{x'}}}_2^2]
+ \le C_m\eta^4,
+\]
+by Eq.~\eqref{eq:hell} and finite prior moments.
+This proves the upper bound on the gain, since \(\eta^4=d^{-2/(2m+1)}\).
+
+For the numerical curves in Fig.~\ref{fig:windows} the affine gain is
+\(\operatorname{Cov}(T_0,A_h)^2/\Var A_h\).
+All moments follow by expanding the Gaussian powers and using
+\(\E V_0^{2j}=\Gamma((2j+1)/(2m))/\Gamma(1/(2m))\).
+For instance at \(m=1\),
+\[
+ \operatorname{Cov}(T_0,A_h)=1/2,\quad
+ \Var A_h=\tfrac{2}{h}+\tfrac12+\tfrac43[dh+(dh)^2].
+\]
+
+
+\section{Numerical checks}\label{app:checks}
+
+\begin{table}[hb]
+ \caption{Three observed positions in the frozen medium.
+ The first numerical column uses the joint distribution of both wrapped increments.
+ The second uses the approximation in Eq.~\eqref{eq:marked}.
+ Both are expressed in the units of Eq.~\eqref{eq:Bn}.}
+ \label{tab:short}
+ \begin{ruledtabular}
+ \begin{tabular}{rrrr}
+ \(t\)& Full \(B_2\) & One marked interval & Relative error \\
+ \hline
+ \(0.040\)& \(0.42286335\)&\(0.42286335\)& \(2.1\times10^{-10}\)\\
+ \(0.065\)& \(0.38671951\)&\(0.38671925\)& \(6.8\times10^{-7}\)\\
+ \(0.100\)& \(0.34599319\)&\(0.34597139\)& \(6.3\times10^{-5}\)\\
+ \(0.140\)& \(0.30939315\)&\(0.30918095\)& \(6.9\times10^{-4}\)
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+We use deterministic CPU quadratures. The script \texttt{verify\_clock.py} writes the figures and a data file, \texttt{clock\_checks.json}. The code removes the factor \(\sqrt{t}\exp(-\chi/t)\) before integrating wrapped densities and computes small differences as positive conditional relative entropies.
+
+For Fig.~\ref{fig:mobility} the time integral of Eq.~\eqref{eq:phase} is obtained by its finite cosine series.
+The \(k\)th harmonic at the midpoint is multiplied by \(\sin(k\omega t/2)/(k\omega t/2)\).
+At fixed phase the density is the Gaussian sum in Eq.~\eqref{eq:A}.
+Let \(A\) denote the single-step log ratio after averaging over the phase.
+An exact integral for the excess is
+\[
+ J_1-\JC=\E\int p_u^+(y)\psi(A_u(y)-A(y))\,\rd y .
+\]
+In the numerical evaluation the nearest lift's common affinity is removed before taking log sums.
+As a check, separately integrated angular, clock and excess losses satisfy the chain rule within \(2\times10^{-12}\) relative to the clock loss on the plotted grid.
+
+For Fig.~\ref{fig:memory}(a), one increment retains all its wrapped images.
+The remaining \(k=n-1\) enter the posterior as ordinary Gaussian observations, as in the one-marked-step proof of Theorem~\ref{th:main}.
+At fixed \(u\), \(\sum_j d_j^2/(2tu)\) for those observations has a noncentral chi-square law with \(k\) degrees of freedom and noncentrality \(k b^2 t u/2\).
+The quadrature uses this exact conditional law, the frozen prior at \(m=1\), and \(\Phi_\Pi\) for the marked interval.
+It retains the nonlinear posterior expression before taking its quadratic limit.
+For \(s=0.01\), \(n=13957\), the resulting \(B_n\) is \(0.30293\), compared with \(0.30908\) from Eq.~\eqref{eq:frozen}.
+Equation~\eqref{eq:marked} bounds the error before taking the quadratic limit.
+We separately checked the approximation at \(n=2\) by integrating the full three-position density, retaining both wrapped increments and their posterior dependence.
+The comparison in Table~\ref{tab:short} uses the same physical parameters.
+
+
+For Fig.~\ref{fig:memory}(b), the auxiliary Laplace transform for \(\widehat X_i\) is
+\[
+ \E\e^{-p\widehat X_i}=
+ \br{1}{\exp[tD\partial_y^2-(p\chi\gamma/t)\sin^{2m}(y/2)]1},
+\]
+where the scalar product is normalized over the environmental circle.
+Reflection gives Neumann conditions on \([0,\pi]\).
+The code uses a midpoint discretization with a symmetric tridiagonal matrix, keeps eigenvalues above \(-45\), and takes a five-point second difference of the log transform at \(p=1\).
+The data include the changes under quadrature and mesh refinement.
+This test uses the proxy \(\widehat X_i\) at finite \(t\), which has the same leading tilted moments as \(X_i\).
+
+\bibliography{clock_refs}
+\end{document}

@@ -1,0 +1,15 @@
+cycles 1 trials 24
+cycles 2 trials 48
+cycles 3 trials 72
+cycles 4 trials 96
+cycles 6 trials 120
+cycles 8 trials 144
+cycles 12 trials 168
+cycles 16 trials 192
+cycles 24 trials 216
+cycles 32 trials 240
+all incidence, elimination, cut and exact determinant checks passed
+max(sum(selected prices)/total cost) 1.4921836439716456
+max(refined cost/(2*unrefined)) 0.9233785266335652
+max(integrated probability/(H_m*edge length)) 1.0000000001219085
+worst deterministic comparisons only; a random realization need not obey its mean

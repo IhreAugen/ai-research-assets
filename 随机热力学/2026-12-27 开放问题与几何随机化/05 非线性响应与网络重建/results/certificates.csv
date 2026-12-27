@@ -1,0 +1,8 @@
+decimal_places,absolute_error,status,sigma_lower,sigma_upper,reason_if_unresolved
+2,1/200,unresolved,,,no contraction found
+3,1/2000,unresolved,,,lower rate bound not positive
+4,1/20000,verified,0.269681,11.137422,
+5,1/200000,verified,2.557338,3.514516,
+6,1/2000000,verified,2.964101,3.059149,
+7,1/20000000,verified,3.006726,3.016224,
+8,1/200000000,verified,3.010999,3.011949,

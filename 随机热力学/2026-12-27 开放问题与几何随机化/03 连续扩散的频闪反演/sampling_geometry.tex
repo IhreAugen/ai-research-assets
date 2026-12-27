@@ -1,0 +1,1032 @@
+% Research draft. No authorship or submission metadata has been assigned.
+% Build with tectonic sampling_geometry.tex, or run LaTeX, BibTeX and LaTeX twice.
+% Keep geometry_refs.bib and the three figure PDFs alongside this source.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{20,64,108}
+\definecolor{teal}{RGB}{0,101,104}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Rotation and winding from entropy production lost between frames},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\divm}{\operatorname{div}_{\mu}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\se}{\sigma_{\mathrm{obs}}}
+\newcommand{\loss}{\mathcal D}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+
+\begin{document}
+\title{Rotation and winding from entropy production lost between frames}
+\date{27 December 2026}
+\begin{abstract}
+A driven particle can dissipate by turning locally or by circulating around a hole.
+These mechanisms leave different signatures when a camera drops every other frame.
+For stationary elliptic diffusions on compact manifolds, we show that the entropy production rate missed at interval \(t\) starts with \(t/2\) times the mean squared vorticity two-form.
+In the absence of local vorticity, a current with nonzero periods instead gives an exponentially small loss with action \(\ell^2/16t\), where \(\ell\) is the shortest loop with nonzero affinity in the diffusion metric.
+Under a transverse nondegeneracy condition we calculate the prefactor.
+A nonnegative function of three frames and calibrated transition ratios isolates this loss of temporal resolution.
+On its natural rare-event scale the accumulated score has an infinitely divisible limit with a jump density proportional to \(y^{-5/4}\) near zero.
+When a single absolute affinity dominates, a moment ratio determines its magnitude.
+A weak rotational drive can set the mean score while rare windings still control the variance.
+Exact heat-kernel quadratures illustrate this separation and a transition between one and two windings.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{The information in a missing frame}
+
+Imagine seeing a particle on a ring at two nearly opposite points.
+Its direction of travel can be obscure even when the drift is known.
+A frame halfway through the interval usually resolves that ambiguity.
+For a local vortex, even three nearby points can reveal an oriented area and hence an arrow of time.
+How do these two losses of information scale with the sampling interval?
+
+Entropy production compares the probabilities of a trajectory and its reversal \cite{seifert,dacosta}.
+The relation of that comparison to circulation on manifolds is well established \cite{qian,jiang}.
+Geometric approaches identify a vorticity two-form and additional topological constraints on reversibility \cite{oby}.
+Path winding itself can obey fluctuation relations \cite{mahault}.
+A different line of work studies the irreversibility accessible at a finite time resolution \cite{cisneros,bauer}, approximation by discrete states \cite{nartallo,nartalloerr}, and inference from short currents or multiple observation times \cite{das,cheng}.
+
+Here we fix the full spatial resolution and sample the exact continuous process.
+We ask how fast the two-point relative entropy regains the continuous entropy production.
+We also ask what fluctuates when a single intermediate observation is restored.
+In particular, the second question distinguishes two ways of seeing a very small mean.
+An ordinary small current leaves a weak signal on typical frames.
+A topological ambiguity can be almost invisible on most frames and substantial on a few.
+The difference persists along one stationary record.
+
+\subsection{Setting and conventions}
+
+Let \(M\) be a connected compact smooth \(d\)-dimensional manifold without boundary, with a time-homogeneous elliptic generator and smooth coefficients.
+All observed variables are even under time reversal.
+Absorb the diffusion tensor into a Riemannian metric \(g\) so its inverse is the principal coefficient of the generator.
+In local coordinates the infinitesimal covariance is \(2g^{ij}\rd t\).
+Write \(\rd V\) for Riemannian volume, \(\rd\mu=\rho\,\rd V\) for the stationary probability measure, and
+\begin{align}
+ L&=\Delta_g+\nabla\log\rho\cdot\nabla+v\cdot\nabla,
+ &\divm v&=0, \label{eq:L}\\
+ w&=v^\flat,\qquad F=\rd w,
+ &\sigma&=\int_M |v|^2\rd\mu .\label{eq:w}
+\end{align}
+Here \(\divm v=\rho^{-1}\operatorname{div}_g(\rho v)\).
+The one-form \(w\) pairs the stationary current velocity with displacements.
+With \(k_B=1\), the log likelihood of a forward path relative to its stationary reverse and its mean are
+\begin{equation}
+ S_s=\int_0^s w\circ\rd X,\qquad \E S_s=s\sigma .
+ \label{eq:S}
+\end{equation}
+Indeed the reverse generator replaces \(v\) by \(-v\).
+Girsanov's formula gives Eq.~\eqref{eq:S}, with the Stratonovich correction canceling the weighted divergence.
+The two-form norm is \(|F|^2=\sum_{i<j} F_{ij}^2\) in an orthonormal frame.
+All asymptotics use fixed units for time and diffusion distance.
+
+Let \(p_s\) be the transition density with respect to \(\rd V\), \(P_s\) its operator, and set
+\begin{align}
+ A_s(x,y)&=\log\frac{\rho(x)p_s(x,y)}{\rho(y)p_s(y,x)}, \label{eq:A}\\
+ \se(s)&=\frac1s\E A_s(X_0,X_s),\qquad
+ \loss(s)=\sigma-\se(s). \label{eq:D}
+\end{align}
+The observed rate is the relative entropy per unit time of the stationary sampled chain against its reversal.
+Our statements concern this sampling loss, which can be positive even if a model fit determines the full generator.
+
+\subsection{An exact three-frame measurement}
+
+For a triple \(x=X_0,y=X_t,z=X_{2t}\), define
+\begin{align}
+ W_t&=A_t(x,y)+A_t(y,z)-A_{2t}(x,z),\label{eq:W}\\
+ \psi(r)&=r-1+\e^{-r},\qquad Y_t=\psi(W_t)\geq0.\label{eq:Y}
+\end{align}
+The forward and reversed conditional densities of the intermediate frame have log ratio \(W_t\).
+Thus \(\E[\e^{-W_t}\mid x,z]=1\) and
+\begin{equation}
+ \boxed{\E Y_t=2t[\se(t)-\se(2t)].} \label{eq:chain}
+\end{equation}
+This is the relative-entropy chain rule.
+The exponential term removes the linear fluctuation near \(W_t=0\) without changing the conditional mean.
+The score requires the two transition ratios in Eq.~\eqref{eq:W}.
+Its statistics below assume these ratios are calibrated, and exclude error from estimating them.
+The score can be evaluated without a continuous trajectory or the true value of \(\sigma\).
+
+A useful second form involves the information discarded by keeping only the endpoints,
+\begin{align}
+ R_s&=S_s-A_s(X_0,X_s),\qquad \E\psi(R_s)=s\loss(s),\label{eq:R}\\
+ W_t&=R_{2t}-R_t^{(1)}-R_t^{(2)}.\label{eq:triple}
+\end{align}
+The superscripts refer to the two successive subintervals.
+Again the conditional expectation of \(\e^{-R_s}\) is one.
+While \(R_s\) involves the unobserved path, its combination in Eq.~\eqref{eq:triple} does not.
+
+\section{Local rotation}
+
+Let \(G,H\) denote independent standard Gaussian vectors in the tangent space at \(x\) and define \(\calI=\int_M |F|^2\rd\mu\).
+
+\begin{theorem}[Local law]\label{th:local}
+Conditional on \(X_0=x\),
+\begin{align}
+ W_t/t&\ \Longrightarrow\ F_x(G,H), \nonumber\\
+ Y_t/t^2&\ \Longrightarrow\ \tfrac12 F_x(G,H)^2
+ \label{eq:limit}
+\end{align}
+with convergence of all positive moments, uniformly in \(x\).
+The rate loss is
+\begin{equation}
+ \boxed{\loss(t)=\tfrac12 t\calI+O(t^2).} \label{eq:local}
+\end{equation}
+The same coefficient \(|F_x|^2\) appears in the conditional mean of \(Y_t/t^2\) given either endpoint, up to \(O(t)\).
+\end{theorem}
+
+\begin{proof}
+On pairs within a fixed small normal neighborhood the local heat kernel gives
+\begin{equation}
+ A_t(x,y)=\int_{\gamma_{xy}}w+O(t\,d_g(x,y)+t^2).
+ \label{eq:transport}
+\end{equation}
+Here \(\gamma_{xy}\) is the short geodesic.
+The leading term of Eq.~\eqref{eq:W} is the integral of \(F\) over a small triangle, by Stokes' theorem.
+Use successive normal increments \(\sqrt{2t}\,G_t,\sqrt{2t}\,H_t\), transporting the second frame parallel to the first.
+Their joint law approaches that of \(G,H\).
+The oriented area of the triangle supplies a factor \(1/2\), leaving
+\[
+ W_t=t F_x(G_t,H_t)+O_{L^p}(t^{3/2})
+\]
+for every finite \(p\).
+Appendix~\ref{app:local} justifies these approximations and the parity cancellation in the expectation.
+Since \(\E F_x(G,H)^2=2|F_x|^2\), this gives
+\(\E[Y_t\mid X_0=x]=t^2|F_x|^2+O(t^3)\).
+For the final endpoint, reverse the path and use the same expansion with \(-v\) and \(\psi(-\,\cdot\,)\).
+
+On a path of length \(t\), the dyadic samples generate the continuous path sigma field.
+Relative entropies on these increasing fields converge to the path relative entropy, by conditional expectation of the likelihood ratio and convexity.
+Stationarity and the Markov property imply \(\se(t/2^j)\to\sigma\).
+Telescoping Eq.~\eqref{eq:chain} over \(s=t/2^j,\ j\geq1\), gives
+\[
+ \loss(t)=\sum_{j\geq1}\frac{\E Y_{t/2^j}}{2(t/2^j)}
+          =\tfrac12 t\calI+O(t^2).
+\]
+\end{proof}
+
+The conditional distribution contains more information than its mean.
+If the nonzero canonical antisymmetric blocks of \(F_x\) have magnitudes \(b_j\), then
+\begin{equation}
+ \E \e^{\ii u F_x(G,H)}
+   =\det(I+u^2 F_x F_x^\top)^{-1/2}
+   =\prod_j(1+b_j^2 u^2)^{-1}. \label{eq:blocks}
+\end{equation}
+This follows by integrating first over \(H\).
+The limiting law of \(Y_t/t^2\) fixes the symmetric law of \(F_x(G,H)\), hence the multiset of magnitudes.
+It discards the orientation of the rotation planes.
+
+For example, consider the unit three-sphere in \(\R^4\) with uniform \(\mu\).
+Let \(J^\top=-J\), \(J^2=-I\), and \(v(x)=\omega Jx\).
+This Hopf rotation has \(\sigma=\omega^2\) and \(\rd w(a,b)=2\omega\br{Ja}{b}\) on tangent vectors.
+The restriction has a single block of magnitude \(2|\omega|\).
+Thus \(\loss(t)\sim 2\omega^2t\) for \(\omega\ne0\).
+A circle with constant drift can have exactly the same continuous entropy production and no algebraic loss at all.
+
+\section{When winding is the only source of ambiguity}
+
+Suppose \(F=0\).
+If \(w=\rd\Phi\) globally, then \(\int|v|^2\rd\mu=\int v\cdot\nabla\Phi\,\rd\mu=0\).
+Both the current and the loss vanish.
+Otherwise the loop affinity \(A(\gamma)=\oint_\gamma w\) is nonzero on some closed curve.
+Define
+\begin{equation}
+ \ell=\min_{\gamma:\,A(\gamma)\ne 0}\operatorname{length}_g(\gamma),
+ \qquad m_0=\ell^2/16 .\label{eq:ell}
+\end{equation}
+Shorter loops may exist if their affinity vanishes.
+
+\begin{theorem}[Winding action]\label{th:wind}
+For closed, nonexact \(w\),
+\begin{equation}
+ \lim_{t\downarrow0}t\log[t\loss(t)]=-m_0,\qquad
+ \lim_{t\downarrow0}(-32t)\log\E Y_t=\ell^2 .\label{eq:action}
+\end{equation}
+No nondegeneracy of the family of shortest curves is required.
+\end{theorem}
+
+To understand the factor \(16\), lift a segment to the universal cover.
+Its affinity then depends only on the lifted endpoints.
+Two competing lifts that have different affinities form a loop of length at least \(\ell\) when joined.
+At least one segment has length at least \(\ell/2\).
+The smallest Brownian cost for two competing histories is therefore \((\ell/2)^2/(4t)\).
+It is attained by observing a shortest loop at opposite points.
+This statement concerns ambiguity between paths.
+A complete traversal in time \(t\) would have four times the action.
+
+\subsection{The set of pairs of opposite points}
+
+Let \(\ZZ\subset M\times M\) consist of ordered pairs of opposite points at arclength separation \(\ell/2\) on the loops in Eq.~\eqref{eq:ell}.
+Near each such pair there are two smooth geodesic branches labeled \(+,-\).
+Write \(d_\pm\) for their lengths and \(s_\pm\) for their integrals of \(w\), labeled so that
+\begin{align}
+ E_\pm&=d_\pm^2/4,\quad m=(E_++E_-)/2,\quad h=(E_+-E_-)/2,\nonumber\\
+ s_\pm&=\phi\pm a,\qquad 2a>0 .\label{eq:h}
+\end{align}
+The number \(2a\) is the absolute loop affinity and is constant locally.
+The equality surface is \(\Sigma=\{h=0\}\), with \(|\nabla h|=\ell/(2\sqrt{2})\) on \(\ZZ\) in the product metric.
+Let \(\alpha_\pm\) be the inverse square roots of the volume Jacobians of the exponential map on these two branches.
+
+Call the minimum \emph{clean} if \(\ZZ\) is a finite union of disjoint compact smooth submanifolds and the Hessian of \(m|_\Sigma\) is positive definite normal to each of them in \(\Sigma\).
+Let \(k\) be the largest dimension, \(\ZZ_k\) the union of those largest components, and set
+\begin{equation}
+ c=2d-1-k,\qquad \nu=(d+1-k)/2,\qquad
+ \lambda(s)=s^\nu\e^{-m_0/s} .\label{eq:lambda}
+\end{equation}
+Define a geometric measure on \(\ZZ_k\) by
+\begin{equation}
+ \rd B=\frac{(2\pi)^{c/2}}{(4\pi)^{d/2}}
+ \frac{\sqrt{\rho(x)\rho(y)\alpha_+\alpha_-}\cosh(\phi/2)}
+ {|\nabla h|\sqrt{\det H_\perp}}\rd V_{\ZZ_k},
+ \label{eq:B}
+\end{equation}
+where \(H_\perp\) is the indicated normal Hessian.
+An empty determinant equals one.
+The density uses endpoint exchange symmetry.
+For functions of \(a\), averaging \(\exp(\phi/2)\) over both orders gives the displayed hyperbolic cosine.
+
+\subsection{The universal profile of two competing histories}
+
+For any signed \(A\) set
+\begin{align}
+ r_A(z)&=\log\frac{1+\e^{2z+A}}{1+\e^{2z}},\quad
+ y_A(z)=\psi(r_A(z)), \nonumber\\
+ I_q(a)&=\sum_{A=\pm2a}\int_\R \e^{-z}q(y_A(z))\,\rd z,\quad
+ C_q=\int_{\ZZ_k} I_q(a)\,\rd B .\label{eq:profile}
+\end{align}
+We use \(q(y)=y,y^2,1-\e^{-s y}\) for fixed \(s>0\), and write \(C_1,C_2,C(s)\) respectively.
+The first two integrals simplify to
+\begin{align}
+ I_1(a)&=2\pi(\cosh a-1),\nonumber\\
+ I_2(a)&=2\pi\big[\cosh a\,\sinh^2 a
+       -4(\cosh a+1)\log\cosh(a/2)\big].\label{eq:moms}
+\end{align}
+
+\begin{theorem}[Winding profile]\label{th:profile}
+If \(w\) is closed and nonexact and the minimum is clean, then
+\begin{align}
+ \E q(\psi(R_t))&\sim C_q\lambda(t),\qquad
+ \E q(Y_t)\sim C_q\lambda(2t),\label{eq:profilelim}\\
+ \loss(t)&\sim C_1 t^{\nu-1}\e^{-\ell^2/(16t)}.
+ \label{eq:wind}
+\end{align}
+\end{theorem}
+
+The proofs are in Appendices~\ref{app:winding} and \ref{app:marks}.
+The power \(\nu\) counts a layer of width \(t\) across the equality surface, \(c\) ordinary Gaussian directions of width \(\sqrt t\), and a heat-kernel normalization \(t^{-d/2}\).
+It can be negative.
+
+Equation~\eqref{eq:action} gives a length from a three-frame mean.
+If all dominant loops share a single absolute affinity \(2a\), a second measurement gives this affinity without the geometric factor,
+\begin{equation}
+ \lim_{t\downarrow0}\frac{\E Y_t^2}{\E Y_t}
+  =(x+1)\left[x-\frac{\log(1+u)}{u}\right],
+ \label{eq:inv}
+\end{equation}
+where \(x=\cosh a\) and \(u=(x-1)/2\).
+The right side is strictly increasing for \(a>0\), since \(\log(1+u)/u\) decreases.
+For several absolute affinities the ratio is a weighted average.
+The full rare-event law below separates those values.
+
+For a homogeneous ring of circumference \(\ell\) and drift \(b\ne0\),
+\(\sigma=b^2,\ k=d=1,\ 2a=|b|\ell\) and
+\begin{equation}
+ \loss(t)\sim\frac{4\sqrt{\pi}}{\ell}
+ [\cosh(b\ell/2)-1]\,t^{-1/2}\e^{-\ell^2/(16t)} .
+ \label{eq:ring}
+\end{equation}
+Equivalently, in physical length \(L_0\), diffusion coefficient \(D\) and speed \(u_0\), substitute \(\ell=L_0/\sqrt D,\ b=u_0/\sqrt D\).
+The exponent is \(L_0^2/(16Dt)\) even in a weak drive.
+
+\section{One winding or two on a compact rotor}
+
+A quotient geometry makes the effect of the power of \(t\) measurable.
+Use the unit three-sphere \(S^3=SU(2)\), and write
+\begin{equation}
+ U(2)=(S^3\times\R)/[(q,z)\sim(-q,z+L)] .
+ \label{eq:u2}
+\end{equation}
+The covering map is \((q,z)\mapsto \e^{\ii\pi z/L}q\).
+Use the product metric on the cover.
+With generator \(\Delta_{S^3}+\partial_z^2+b\partial_z\), \(b\ne0\), the stationary law is uniform and the entropy production \(b^2\) is independent of \(L\).
+The determinant phase winds once when \(z\) advances by \(L\).
+Closing the path after one winding requires the internal state to reach its antipode.
+Two windings allow it to stay fixed.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{winding.pdf}
+ \caption{Local rotation and two competing winding mechanisms.
+ (a) Ratios of the loss to its leading small-\(t\) prediction on \(S^3\) and in the two terms of Eq.~\eqref{eq:eo} on \(U(2)\) at \(L=L_c\).
+ (b) Equality of the two terms, from heat-kernel quadrature (circles) and Eq.~\eqref{eq:cross} without the remainder (solid line).
+ The horizontal dashed line is the geometric crossing.
+ At finite resolution, one winding can dominate even where it is the longer route.
+ The rotational speed and axial drift are both \(0.85\) in their respective models.}
+ \label{fig:winding}
+\end{figure*}
+
+By homogeneity start at the identity.
+Let \(\theta\in[0,\pi]\) be the polar angle of the sphere coordinate and \(s\in[0,L)\) the axial displacement modulo the identification.
+The forward density for lift \(j\in\Z\) is
+\begin{align}
+ f_j&=p^{S^3}_t(\theta_j)\frac{\e^{-(s+jL-bt)^2/(4t)}}{\sqrt{4\pi t}},
+ & \theta_j&=
+ \begin{cases}\theta&j\text{ even},\\
+ \pi-\theta&j\text{ odd}.
+ \end{cases} \nonumber
+\end{align}
+The reversed density is \(g_j=f_j\e^{-b(s+jL)}\).
+Sum first within each parity class, with sums \(f_p,g_p\), and denote the totals by \(f,g\).
+The conditional relative-entropy chain rule gives an exact decomposition \(\loss=\loss_{\rm e}+\loss_{\rm o}\).
+Within parity, the common sphere factor integrates out and the even and odd intervals together span a ring of circumference \(2L\).
+Thus \(\loss_{\rm e}\) equals the full loss on that ring at every \(t\).
+The remaining loss comes from distinguishing the two parities,
+\begin{equation}
+ t\loss_{\rm o}=\int\sum_{p} f_p
+ \psi\!\left(\log\frac{f_p}{g_p}-\log\frac{f}{g}\right)
+ 4\pi\sin^2\theta\,\rd\theta\,\rd s .\label{eq:par}
+\end{equation}
+
+For fixed \(L>0\), the leading terms are
+\begin{align}
+ \loss_{\rm e}&\sim C_{\rm e}\,t^{-1/2}\e^{-(2L)^2/(16t)},\nonumber\\
+ \loss_{\rm o}&\sim C_{\rm o}\,t^{-3/2}\e^{-(L^2+\pi^2)/(16t)},\label{eq:eo}\\
+ C_{\rm e}&=\frac{2\sqrt\pi}{L}(\cosh(bL)-1),\nonumber\\
+ C_{\rm o}&=\frac{2\pi^{3/2}}{\sqrt{L^2+\pi^2}}(\cosh(bL/2)-1).\nonumber
+\end{align}
+The extra \(t^{-1}\) counts the two-dimensional family of internal routes to the antipode.
+In the notation of Eq.~\eqref{eq:lambda}, \(d=4\), the even family has \(k=4\), and the odd one \(k=6\).
+
+For a direct calculation, the cheapest even and odd lifts on the fundamental interval are \(0,-1\).
+The maximum of their actions has its unique minimum at \((s,\theta)=(L/2,\pi/2)\).
+In coordinates \(\delta=(s-L/2,\theta-\pi/2)\),
+\[
+ m=\frac{L^2+\pi^2}{16}+\frac{|\delta|^2}{4},\qquad
+ h=\frac{L\delta_1+\pi\delta_2}{4}.
+\]
+Both angular amplitudes are \(\theta/\sin\theta=\pi/2\) at the minimum, and \(\phi=0\).
+Integration in \(h\) contributes \(4t I_1(|b|L/2)/\sqrt{L^2+\pi^2}\) and the transverse Gaussian contributes \(\sqrt{4\pi t}\).
+Combining them with \(4\pi\) and \((\pi/2)(4\pi t)^{-2}\) gives \(t\loss_{\rm o}\).
+Away from this minimum the integrand in Eq.~\eqref{eq:par} is bounded by a constant times \(\min(f_{\rm even},f_{\rm odd})\) since the two parity ratios are uniformly bounded above and below.
+The sharp spherical heat-kernel bounds \cite{nowak} then give an exponential gap.
+These estimates hold uniformly for \(L\) in a compact neighborhood of the crossing.
+
+The equality of lengths occurs at \(L_c=\pi/\sqrt3\).
+Continuity and Eq.~\eqref{eq:eo} give a crossing \(L_\times(t)\) near \(L_c\) for small \(t\).
+Every such crossing satisfies
+\begin{equation}
+ L_\times^2=L_c^2-\frac{16t}{3}
+ \log\frac{C_{\rm o}(L_c)}{t C_{\rm e}(L_c)}+o(t).
+ \label{eq:cross}
+\end{equation}
+At \(b=0.85,\ t=0.01\), the leading prediction is \(1.76121\) for \(L_\times\), compared with \(1.76118\) by quadrature and \(1.81380\) by lengths alone (Fig.~\ref{fig:winding}).
+
+\section{One long record}
+
+Use successive nonoverlapping time intervals of length \(2t\), sharing the endpoints.
+Write \(Y_{t,j}\) for the score on the \(j\)th interval and
+\[
+ V(t)=\lim_{N\to\infty}N\Var\!\left(\frac1N\sum_{j=1}^N Y_{t,j}\right).
+\]
+All records here start in stationarity.
+
+\subsection{Sampling uncertainty}
+
+Write \(f=|F|^2\), \(f_c=f-\int f\,\rd\mu\), and \(D_F=\br{f_c}{(-L)^{-1}f_c}_\mu\).
+The inverse is taken on centered functions.
+In the three nontrivial cases,
+\begin{equation}
+ V(t)\sim
+ \begin{cases}
+ t^3 D_F,& f\text{ nonconstant},\\
+ t^4\Var\!\left(F_X(G,H)^2/2\right),& f\text{ constant}>0,\\
+ C_2\lambda(2t),&\text{clean winding}.
+ \end{cases}
+ \label{eq:variance}
+\end{equation}
+Here \(X\sim\mu\), and \emph{clean winding} denotes the hypotheses of Theorem~\ref{th:profile}.
+In the first case a slowly varying local mean is sampled repeatedly as the trajectory moves.
+In the third case only a small fraction of intervals contributes appreciably.
+The observation time multiplying the inverse duration in the asymptotic relative variance of the sample mean is
+\begin{equation}
+ \frac{2t V(t)}{(\E Y_t)^2}
+ \sim\frac{C_2}{C_1^2}(2t)^{1-\nu}\e^{\ell^2/(32t)}
+ \label{eq:cost}
+\end{equation}
+in the winding case.
+This cost quantifies measurement of the mean score at known transition ratios.
+It is specific to this observable.
+
+To prove Eq.~\eqref{eq:variance}, let \(f_t^+,f_t^-\) be the conditional means of \(Y_t\) given its initial and final state respectively.
+Conditioning on the shared boundaries of intervals gives
+\begin{equation}
+ V=\Var Y_t+
+ 2\br{(f_t^-)_c}{(I-P_{2t})^{-1}(f_t^+)_c}_\mu .
+ \label{eq:res}
+\end{equation}
+The Poincar\'e inequality for \(\mu\) gives
+\(\nn{P_s}_{L^2_0\to L^2_0}\le \e^{-\kappa s}\)
+for some \(\kappa>0\), since the current is skew.
+Thus \(2t(I-P_{2t})^{-1}\to(-L)^{-1}\) strongly on centered functions by Riemann sums.
+For nonconstant \(f\), use \(f_t^\pm=t^2 f+O(t^3)\) and note \(D_F=\int|\nabla(-L)^{-1}f_c|^2\rd\mu>0\).
+For constant positive \(f\), centering makes the second term \(O(t^5)\).
+In the winding case, \(\nn{f_t^\pm}_\infty=O(t^3)\), and positivity gives
+\(\nn{f_t^\pm}_2^2\le O(t^3)\E Y_t\).
+The correction is \(O(t^2\E Y_t)\).
+This proves the three claims.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{rare.pdf}
+ \caption{The rare three-frame signal on a driven ring with \(b=0.85,\ \ell=2\pi/\sqrt{3}\).
+ (a) Exact Gaussian-midpoint quadratures for \(\E Y_t,\E Y_t^2\), and \(1-\E\e^{-Y_t}\), divided by the leading predictions of Theorem~\ref{th:profile}.
+ (b) The two contributions to the limiting jump density before multiplication by the common geometric factor.
+ Vertical lines mark the different upper edges for \(+A,-A\) with \(A=b\ell\).
+ The sloping dashed line indicates the common small-jump power.}
+ \label{fig:rare}
+\end{figure*}
+
+\subsection{Fluctuations on the rare-event scale}
+
+\begin{theorem}[Accumulated score]\label{th:levy}
+Under Theorem~\ref{th:profile}, let \(t\downarrow0\) and \(N\lambda(2t)\to u\in(0,\infty)\).
+For any \(s>0\),
+\begin{equation}
+ \E\exp\!\left[-s\sum_{j=1}^N Y_{t,j}\right]
+ \longrightarrow \exp[-u C(s)] .\label{eq:levy}
+\end{equation}
+The limiting law is infinitely divisible with zero deterministic drift.
+Its L\'evy measure per unit \(u\) is
+\begin{equation}
+ \Pi=\int_{\ZZ_k}\sum_{A=\pm2a}(y_A)_*(\e^{-z}\rd z)\,\rd B .
+ \label{eq:pi}
+\end{equation}
+\end{theorem}
+
+The pushforward symbol in Eq.~\eqref{eq:pi} means assigning the weight \(\e^{-z}\rd z\) to the positive jump size \(y_A(z)\).
+Each map is strictly increasing, from zero to \(\psi(A)\).
+Let \(m_A(y)\) be the corresponding density.
+Writing \(K_A=(\e^A-1)^2/2\), direct differentiation gives
+\begin{align}
+ m_A(y)&\sim\tfrac14 K_A^{1/4}y^{-5/4},
+ &&y\downarrow0,\nonumber\\
+ m_A(y)&\sim\frac{(\psi(A)-y)^{-1/2}}{2|1-\e^{-A}|},
+ &&y\uparrow\psi(A).\label{eq:edges}
+\end{align}
+Indeed \(y_A\sim K_A\e^{4z}\) at the left and
+\(\psi(A)-y_A\sim(1-\e^{-A})^2\e^{-2z}\) at the right.
+The infinite total jump intensity coexists with finite first and second moments.
+The exponent at zero is a property of the two-branch competition and of the quadratic zero of \(\psi\).
+
+There are only finitely many dominant values of \(a\).
+Their magnitudes and combined geometric weights are identifiable from the exact limiting law.
+The largest support edge is \(\psi(-2a_{\max})\), strictly increasing in \(a_{\max}>0\).
+The edge coefficient determines its weight.
+Subtract the corresponding pair \(m_{\pm 2a_{\max}}\) with this weight and iterate.
+This is an identifiability statement about a limiting distribution.
+A finite record may poorly resolve its edges.
+For the single-affinity example in Fig.~\ref{fig:rare}, using Eq.~\eqref{eq:inv} at \(t=0.001\) gives \(3.08108\), compared with the true value \(3.08346\).
+
+\begin{proof}[Proof of Theorem~\ref{th:levy}]
+Set
+\[
+ Qg(x)=\E_x[\e^{-sY_t}g(X_{2t})],\qquad B_t=P_{2t}-Q.
+\]
+The kernel \(B_t\) is nonnegative.
+Write \(m_t=\br{1}{B_t1}_\mu\sim C(s)\lambda(2t)\).
+Let \(\delta_t\) be the larger of \(\nn{B_t1}_\infty,\nn{B_t^*1}_\infty\).
+Since \(1-\e^{-sY_t}\le sY_t\), the endpoint estimates imply \(\delta_t=O(t^3)\).
+Schur's bound gives \(\nn{B_t}_{2\to2}\le \delta_t\) and
+\[
+ \nn{B_t1}_2,\nn{B_t^*1}_2\le\sqrt{\delta_t m_t}.
+\]
+Decompose \(Q^n1=a_n1+g_n\) with \(g_n\) centered.
+Then \(0\le a_n\le1\), \(g_0=0\), and the centered compression of \(Q\) has norm at most \(\e^{-2\kappa t}+\delta_t\).
+Geometric summation gives \(\nn{g_n}_2\le C\sqrt{\delta_t m_t}/t\).
+Consequently
+\[
+ a_{n+1}=(1-m_t)a_n-\br{B_t^*1}{g_n}_\mu
+        =(1-m_t)a_n+O(\delta_t m_t/t).
+\]
+The error accumulated over \(N\) steps tends to zero.
+Thus \(a_N\to\e^{-u C(s)}\), as claimed.
+Equation~\eqref{eq:profile} gives \(C(s)=\int(1-\e^{-sy})\Pi(\rd y)\) with \(\int y\,\Pi(\rd y)<\infty\), proving the remaining claims.
+\end{proof}
+
+\section{A weak vortex superimposed on a winding current}
+
+Exact closedness can be delicate in a physical system.
+To quantify its stability, keep \(\mu\) and \(g\) fixed and let
+\[
+ v_\eps=v_0+\eps u,\qquad \divm u=0,
+\]
+where \(w_0=v_0^\flat\) satisfies Theorem~\ref{th:profile}.
+Set \(F_1=\rd u^\flat\ne0\), \(f_1=|F_1|^2\), and define
+\begin{align*}
+ I&=\int f_1\rd\mu,\quad J=\E[F_{1,X}(G,H)^4]/4,\\
+ D_1&=\br{(f_1)_c}{(-L_0)^{-1}(f_1)_c}_\mu .
+\end{align*}
+Use the true ratios at \(v_\eps\) to form \(Y_{t,\eps}\) and \(V_\eps(t)\).
+Write \(\Lambda=\lambda(2t)\) for the unperturbed rare-event scale and \(r=|\eps|t\).
+
+\begin{theorem}[Separated crossovers]\label{th:mix}
+As \(t\to0,\ \eps\to0\) at arbitrary relative speeds,
+\begin{align}
+ \E_\eps Y_{t,\eps}
+   &= C_1\Lambda+I r^2+o(\Lambda+r^2),\nonumber\\
+ \E_\eps Y_{t,\eps}^2
+   &= C_2\Lambda+J r^4+o(\Lambda+r^4),\label{eq:mix}\\
+ V_\eps(t)&\sim C_2\Lambda+
+        r^4\left[J-I^2+D_1/t\right].\nonumber
+\end{align}
+If \(N\Lambda\to u_*>0\) and \(r^2/\Lambda\to\beta<\infty\), then
+\begin{equation}
+ \E_\eps \e^{-s\sum_{j=1}^N Y_{t,\eps,j}}
+ \longrightarrow \e^{-u_*[C(s)+s\beta I]} .\label{eq:shift}
+\end{equation}
+\end{theorem}
+
+Thus rotation first adds a deterministic shift on the rare-event scale.
+It takes a much stronger perturbation to replace winding in the score variance.
+For a spatially varying \(f_1\) the variance of a long record responds earlier than the variance of an isolated score because consecutive observations share similar local environments.
+Appendix~\ref{app:mix} proves the joint limits.
+For \(D_1>0\) only the leading equivalent of the sum in the last line of Eq.~\eqref{eq:mix} is asserted.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{hybrid.pdf}
+ \caption{Different sensitivities of mean and fluctuations on a ring times a Hopf rotor.
+ (a) For \(t=0.02\) the vertical coordinate is the fractional change \([Q(\eps)-Q(0)]/Q(\eps)\), with \(Q\) the mean or the long-record variance coefficient.
+ (b) Rotation amplitude giving a fractional change of one half.
+ Lines use the leading formulas, markers use numerical integration of both independent factors.
+ The shaded region has a mean controlled by local rotation while winding remains the larger source of variance.
+ Ring parameters as in Fig.~\ref{fig:rare}.}
+ \label{fig:hybrid}
+\end{figure*}
+
+For an example, take the independent product of the ring of Fig.~\ref{fig:rare} and the unit three-sphere rotating with \(\omega=\eps\).
+The random variable \(F_{1,X}(G,H)\) is twice a unit-scale symmetric Laplace variable by Eq.~\eqref{eq:blocks}.
+Here \(I=4,\ J=96,\ D_1=0\).
+The leading equal-contribution amplitudes are
+\begin{equation}
+ |\eps|_{\rm mean}\sim\frac{\sqrt{C_1\Lambda}}{2t},\qquad
+ |\eps|_{\rm var}\sim\frac{(C_2\Lambda/80)^{1/4}}{t}.
+ \label{eq:two}
+\end{equation}
+At \(t=0.02\) the two predictions are \(0.000644\) and \(0.132\), respectively.
+Direct quadrature gives \(0.000635\) and \(0.128\) (Fig.~\ref{fig:hybrid}).
+A change by a factor of two hundred in the amplitude separates the two crossovers.
+
+\section{Discussion}
+
+A full stationary diffusion has two natural sources of entropy loss under temporal sampling.
+Local circulation is read from small triangles and carries the squared norm of a two-form.
+If that form vanishes, a shortest loop with nonzero affinity supplies a length scale, and the dimension of its family changes the prefactor.
+The two mechanisms compete differently in a first moment and in a variance.
+This distinction concerns missing information even when the total dissipation is nearly unchanged.
+
+Two limitations matter for measurements.
+The exponentially rare part requires access to transition ratios on atypical pairs, so knowing those ratios to adequate accuracy may itself be costly.
+Equation~\eqref{eq:cost} omits this calibration cost.
+Also, hidden coordinates, velocity reversal, singular diffusion tensors or spatial noise can change the conditional bridge experiment.
+The present conclusions are for fully resolved elliptic dynamics with ordinary time reversal.
+
+\appendix
+
+\section{Local estimates and tails}\label{app:local}
+
+Let \(p_s^\pm\) denote the two densities with drifts \(\nabla\log\rho\pm v\).
+Their ratio is \(\exp A_s(x,y)\).
+For \(d_g(x,y)\) below a fixed fraction of the injectivity radius, the strong local expansion for Laplace-type operators \cite{ludewig} gives
+\begin{multline}
+ p_s^\pm(x,y)=(4\pi s)^{-d/2}\e^{-d_g(x,y)^2/(4s)}
+ \alpha(x,y)\sqrt{\frac{\rho(y)}{\rho(x)}}\\
+ {}\times \exp\!\left(\pm\frac12\int_{\gamma_{xy}}w\right)
+ \left[1+s b_\pm(x,y)+O(s^2)\right].
+ \label{eq:small}
+\end{multline}
+The transport coefficient follows by completing the first-order drift into the scalar connection \(\nabla+(\rd\log\rho\pm w)/2\).
+The Jacobian factor \(\alpha\) is common.
+The \(s\) coefficient in the log ratio is antisymmetric, hence vanishes on the diagonal.
+This proves Eq.~\eqref{eq:transport}.
+
+We record a uniform estimate useful near the cut locus,
+\begin{equation}
+ \sup_{x,y}|A_s(x,y)|\le C,\qquad 0<s<s_0 .\label{eq:bound}
+\end{equation}
+For clarity, fix a distance \(\delta\) inside the above neighborhood.
+Exponential martingale bounds applied to coordinates stopped in local charts give probability at most \(C\e^{-c/s}\) of exiting a \(\delta/2\)-ball, uniformly in the initial point and for either drift.
+The diagonal estimate for the symmetric semigroup \(P^0_s\) with \(v=0\), symmetry and the semigroup identity bound its density relative to \(\mu\) by \(Cs^{-d/2}\) everywhere.
+By Girsanov and Cauchy--Schwarz,
+\[
+ |P^\pm_s f(x)|\le C(P_s^0|f|^2(x))^{1/2}
+                 \le Cs^{-d/4}\nn{f}_{L^2(\mu)} .
+\]
+Duality and composition give the same \(Cs^{-d/2}\) density bound for both drifts.
+Splitting at \(s/2\) and applying the exit bound to either endpoint gives \(Cs^{-d/2}\e^{-c/s}\) for distance at least \(\delta\), after adjusting \(c\).
+The smooth factor \(\rho\) is bounded above and below throughout.
+
+Chaining Eq.~\eqref{eq:small} through fixed small balls along a shortest geodesic gives a uniform lower bound \(\e^{-C_0/s}\) for both full kernels.
+Now subdivide into \(n\) equal steps with \(n\) fixed and \(cn>C_0\).
+The contribution from any step of length at least \(\delta\) is bounded in total by \(C_n s^{-d/2}\e^{-cn/s}\), using stochasticity of the other steps in both directions relative to \(\mu\).
+The remaining products have ratios bounded by a fixed constant to the \(n\)th power by Eq.~\eqref{eq:small}.
+This proves Eq.~\eqref{eq:bound}.
+The same argument compares any two fixed smooth current drifts at this metric and stationary density.
+For the perturbations of Theorem~\ref{th:mix}, the function
+\(\eta\mapsto\log p_\eta(s,x,y)+C s\eta^2\)
+is convex for \(C\) sufficiently large.
+Indeed the conditional Girsanov factor relative to \(v_0\) is the expectation, given the endpoints, of \(\exp(\eta M-\eta^2 H/2)\), where \(0\le H\le C' s\).
+After adding the quadratic, use H\"older's inequality.
+Comparison at fixed \(\eta=-1,0,1\) bounds this function relative to its value at zero on \([-1/2,1/2]\), from both sides by convexity.
+The same holds for the reversed process.
+Thus Eq.~\eqref{eq:bound} is uniform on this parameter interval.
+
+In a triple, outside a fixed small normal neighborhood the probability is exponentially small.
+Within that neighborhood one can use the two successive scaled increments in the proof of Theorem~\ref{th:local}.
+Their density is the standard product Gaussian times
+\[
+ 1+\sqrt t\, P_1(G,H)+O(t(1+|G|+|H|)^m),
+\]
+where \(P_1\) is odd under joint sign reversal.
+This follows by substituting Eq.~\eqref{eq:small} in the two normal charts, including their volume factors, and Taylor expanding in \(\sqrt t\).
+Remainders are uniform with a polynomial weight of some fixed degree \(m\), since the short geodesics and coefficients vary smoothly.
+One may restrict to scaled increments smaller than \(t^{-1/10}\), the complement having smaller than any polynomial probability.
+In the expansion of \(W_t\), the degree \(t^{3/2}\) coefficient is also odd.
+The coefficients arise from smooth functions of the unscaled increments and integer powers of \(t\).
+Consequently \(\E\psi(W_t)\) has no \(t^{5/2}\) term, including conditionally on the starting point.
+Equation~\eqref{eq:bound} handles the complement of the normal charts.
+
+We need a sharper integrated tail estimate on the universal cover.
+Let \(d_{\rm lift}\) be the distance between the endpoints of the lifted diffusion.
+For every fixed \(R>0\),
+\begin{equation}
+ \limsup_{s\downarrow0}s\log\PP(d_{\rm lift}\ge R)\le-R^2/4 .
+ \label{eq:tail}
+\end{equation}
+Indeed, subdivide into \(n\) equal pieces.
+If any subpath leaves a small convex ball about its initial point, its contribution is at most \(C n\e^{-cn/s}\).
+Otherwise the polygon of short geodesics lifts with the same endpoints.
+Its lengths \(d_i\) obey \(n\sum_i d_i^2\ge R^2\) on the event.
+For the probability of these polygon endpoints the product of local kernels bounds the integrand by \(C_n s^{-nd/2}\e^{-R^2/(4s)}\).
+Choose \(n\) large and fixed.
+The estimate remains true for expectations on this event weighted by any fixed polynomial or exponential of \(|S_s|\).
+The martingale representation of \(S_s\) has bounded integrands and bounded drift, giving uniform exponential moments of every fixed order.
+Use H\"older's inequality and send the moment order to infinity after taking the logarithmic limit.
+
+\section{The winding saddle}\label{app:winding}
+
+\subsection{Lifted affinities and exact contraction}
+
+Suppose \(\rd w=0\) with a nonzero period.
+On the universal cover write the lift of \(w\) as \(\rd\Phi\).
+Choose lifts of the starting point \(x\) and enumerate lifts \(y_j\) of \(y\).
+Let \(s_j=\Phi(y_j)-\Phi(\tilde x)\) and \(d_j=d(\tilde x,y_j)\).
+The path affinity \(S_t\) on that lift is exactly \(s_j\) and
+\(|s_j|\le \nn{w}_\infty d_j\).
+The lifted forward and reversed generators have gradient drifts given by \(B_\pm=\log\rho\pm\Phi\), pulling back \(\rho\).
+Conjugating by \(\e^{B_\pm/2}\) gives the same Schr\"odinger heat operator \(\Delta-\mathcal V\), since
+\begin{align*}
+ \mathcal V&=\tfrac12\Delta B_\pm+\tfrac14|\nabla B_\pm|^2\\
+ &=\tfrac12\Delta\log\rho+\tfrac14|\nabla\log\rho|^2
+     +\tfrac14|v|^2.
+\end{align*}
+The cross term vanishes by \(\divm v=0\).
+The potential is bounded.
+The conjugation holds for the heat kernels by applying it on bounded domains with killing, followed by exhaustion.
+With the common kernel denoted by \(q_t\), the joint forward and reverse densities for the index \(j\), relative to \(\rd V_x\rd V_y\), are
+\begin{equation}
+ f_j=\sqrt{\rho(x)\rho(y)}\,q_t(\tilde x,y_j)\e^{s_j/2},
+ \qquad g_j=f_j\e^{-s_j}. \label{eq:lifts}
+\end{equation}
+Projected kernels are obtained by summing these positive contributions.
+In particular, at each pair,
+\begin{equation}
+ \sum_j f_j\psi(s_j-A_t)=\min_{a_*}\sum_j f_j\psi(s_j-a_*).
+ \label{eq:minimum}
+\end{equation}
+The minimizing value of \(a_*\) is the logarithm of the ratio of the summed densities, by differentiation.
+Integrating the left side gives \(t\loss(t)\).
+The positive representation in Eq.~\eqref{eq:minimum} resolves small losses even when total densities are exponentially larger.
+
+\subsection{Geometry of the two branches}
+
+The minimum in Eq.~\eqref{eq:ell} exists and is positive.
+A sufficiently short loop is contractible.
+A length-bounded minimizing sequence at constant speed has a uniformly convergent subsequence, and sufficiently close loops are freely homotopic by short geodesic interpolation.
+Closedness fixes the period under this homotopy.
+Any minimizing representative is a smooth closed geodesic since a corner or a nonminimizing short subarc could be shortened locally.
+The whole lifted period minimizes the distance between its lifted endpoints, so each half is interior to a longer minimizing geodesic and is unique and nonconjugate between its lifted endpoints.
+One can extend either half slightly at both ends within a full period.
+
+At a pair of opposite points the two halves have different affinities.
+Any third path of length at most \(\ell/2\) differs in affinity from at least one of them.
+Concatenation with that reversed half forces equality of lengths and yields a smooth shortest loop.
+Uniqueness of geodesics at the join forces the third path to coincide with the other half, up to parametrization.
+Thus exactly two minimizing branches meet there.
+Their lengths and volume Jacobians continue smoothly in a neighborhood on the cover.
+The gradients of the two squared-distance actions are opposite at the pair, which gives the value of \(|\nabla h|\) used in the text.
+The opposite-point set is compact by the same minimizing-sequence argument.
+
+All remaining lifts have length at least \(\ell/2+\eta\), for some \(\eta>0\), after shrinking the neighborhood of \(\ZZ\) and using a finite cover.
+This follows from proper discontinuity of the deck action and compactness of bounded balls on the complete cover.
+Outside that neighborhood choose any nearest lift.
+Every lift whose affinity differs from that of the nearest one has length at least \(\ell/2+\eta'\).
+Otherwise a convergent subsequence of bounded geodesics would give two paths of length at most \(\ell/2\) closing to a shortest loop of nonzero period.
+The different period is preserved in the limit by homotopy stability.
+This would give a pair in \(\ZZ\).
+
+Off the neighborhood take \(a_*\) to be the nearest affinity in Eq.~\eqref{eq:minimum}, uniformly bounded by \(\nn{w}_\infty\operatorname{diam} M\).
+By Eq.~\eqref{eq:tail} the integrated residual first moment there is \(O(\e^{-(m_0+\eta'')/t})\) with some \(\eta''>0\).
+Higher fixed powers of \(\psi(R_t)\) and \(|R_t|^p\), \(p\ge2\), obey this bound as well.
+For bounded \(d_{\rm lift}\), use Eq.~\eqref{eq:bound} and \(|R_t|^p\le C\psi(R_t)\) on bounded intervals, and for large distances use Eq.~\eqref{eq:tail}.
+
+Near \(\ZZ\) keep only the two branches in Eq.~\eqref{eq:lifts} and let \(A_*\) be their combined log ratio.
+It lies between \(s_-\) and \(s_+\).
+Both \(A_t\) and \(A_*\) are bounded and
+\[
+ (f_++f_-)|A_t-A_*|
+ \le C\sum_{j\ \mathrm{other}}(f_j+g_j).
+\]
+This follows by bounding the two logarithms of \(1+\text{remainder}/\text{pair}\) separately.
+The right side integrates to an exponentially smaller term by Eq.~\eqref{eq:tail}.
+Thus all functions used in Eq.~\eqref{eq:profilelim} may be evaluated on the two branches with \(A_*\), by local Lipschitz continuity for bounded residuals and the same tail bound.
+
+\subsection{Integration near opposite points}
+
+For the two branches, on compact subsets of the unique nonconjugate region of the cover, the strong expansion \cite{ludewig} gives
+\[
+ q_t(\tilde x,y_\pm)=(4\pi t)^{-d/2}\e^{-E_\pm/t}\alpha_\pm(t),
+\]
+where \(\alpha_\pm(t)=\alpha_\pm[1+O(t)]\).
+The cover is complete and the lifted Schr\"odinger operator is self-adjoint and semibounded in the positive sign convention.
+Absorb the exact amplitudes into the coordinate
+\[
+ z=h/t-a/2-\tfrac12\log[\alpha_+(t)/\alpha_-(t)] .
+\]
+Then \(f_\pm=D_t\e^{\mp z}\) and \(g_\pm=D_t\e^{-\phi}\e^{\mp(z+a)}\), where
+\[
+ D_t=\frac{\sqrt{\rho(x)\rho(y)\alpha_+(t)\alpha_-(t)}}
+ {(4\pi t)^{d/2}}\e^{-m/t+\phi/2}.
+\]
+The residuals are
+\begin{equation}
+ s_\pm-A_*=\pm a+\log\frac{\cosh(z+a)}{\cosh z}.
+ \label{eq:res2}
+\end{equation}
+The plus branch is \(r_{2a}(z)\), and the minus branch is \(r_{-2a}(-z)\), explaining the reflection in Eq.~\eqref{eq:profile}.
+For each indicated \(q\) the sum of its two weighted profiles after removing \(D_t\) is bounded by \(C\e^{-|z|}\), and is strictly positive for finite \(z\).
+
+Since \(d_++d_-\ge\ell\), \(m\ge m_0\), with equality precisely on \(\ZZ\).
+The upper logarithmic rate follows from this inequality and the tail estimates.
+For the lower rate, integrate in a ball of radius \(t\) about a point of \(\ZZ\).
+There \(z\) is bounded and \(m=m_0+O(t)\).
+The polynomial volume does not change the rate.
+This proves the first limit in Eq.~\eqref{eq:action}.
+Equation~\eqref{eq:chain} and the strict factor of two in the actions at \(t\) and \(2t\) imply the second.
+
+Under the clean assumption choose local coordinates along \(\ZZ\), normal coordinates \(\xi\) within \(\Sigma\), and \(h\) transverse to it.
+At the minimum \(\nabla m=0\), and near it
+\[
+ m\ge m_0+c_0|\xi|^2-C h^2
+\]
+for \(c_0>0\), by Taylor's formula.
+Scale \(h=t b,\ \xi=\sqrt t\,\zeta\).
+After shrinking the neighborhood, the \(Ch^2/t\) term in the exponential is absorbed by half the decay in \(|h|/t\) of the profile.
+Dominated convergence gives the integral over \(b\) as \(I_q(a)\) because the limiting shift in \(z\) is independent of \(b\).
+The normal Gaussian integral is \((2\pi)^{c/2}/\sqrt{\det H_\perp}\).
+Coarea contributes \(1/|\nabla h|\).
+The resulting power is \(1+c/2-d/2=\nu\), with lower-dimensional components suppressed by additional powers.
+Adding the coordinate patches with a partition of unity and averaging over exchange of the endpoints gives Eq.~\eqref{eq:B} and the first asymptotic in Eq.~\eqref{eq:profilelim}.
+
+\section{Profile moments and three-frame scores}\label{app:marks}
+
+For a single signed value \(A\), put \(b=\e^{A/2}\) and \(x=\e^z\).
+Then \(R=\log[(1+b^2x^2)/(1+x^2)]\) and the integration measure is \(\rd x/x^2\).
+Let \(J_p(b)=\int_0^\infty\psi(R)^p\rd x/x^2\).
+For \(c>0\), differentiating with respect to \(b\) and integrating from \(b=1\) gives
+\[
+ K_c=\int_0^\infty\frac{R}{1+c^2x^2}\rd x
+    =\frac{\pi}{c}\log\frac{c+b}{c+1}.
+\]
+Using \(\psi(R)=R-(b^2-1)x^2/(1+b^2x^2)\) and integrating the pure powers of \(R\) by parts gives
+\begin{align*}
+ J_1(b)&=\tfrac{\pi}{2}(b+b^{-1}-2),\\
+ J_2(b)&=(2b^2+2)K_b-4K_1+\frac{\pi(b^2-1)^2}{4b^3}.
+\end{align*}
+Adding \(b=\e^{\pm a}\) yields Eq.~\eqref{eq:moms}.
+
+For orientation, on a flat torus a shortest period vector \(\beta\) of nonzero affinity contributes the graph \(y=x+\beta/2\).
+Count each pair \(\pm\beta\) once.
+Writing \(\delta=y-x-\beta/2\) in local lifts gives \(h=\beta\cdot\delta/4\) up to sign, \(m=m_0+|\delta|^2/4\), and \(\alpha_\pm=1\).
+The normal Hessian in the product metric within \(\Sigma\) is the identity, since a relative displacement \(\delta\) has minimal squared product length \(|\delta|^2/2\).
+Also \(\rd V_{\ZZ}=2^{d/2}\rd V_x\).
+Thus each graph contributes to \(C_1\) the quantity
+\begin{multline}
+ \frac{4\sqrt\pi}{\ell}\left(\cosh(A_\beta/2)-1\right)\\
+ {}\times\int_M\sqrt{\rho(x)\rho(x+\beta/2)}
+     \cosh(\phi_\beta(x)/2)\,\rd V_x ,\nonumber
+\end{multline}
+where \(\phi_\beta\) is the mean of the two half-loop integrals.
+The homogeneous one-dimensional case gives Eq.~\eqref{eq:ring}.
+
+For the passage from \(R_{2t}\) to the measured score, Eq.~\eqref{eq:triple} and the first part of Theorem~\ref{th:profile} give
+\begin{align*}
+ \E Y_t&=\E\psi(R_{2t})-2\E\psi(R_t),\\
+ \nn{Y_t-\psi(R_{2t})}_2&=o(\sqrt{\lambda(2t)}).
+\end{align*}
+Indeed \(\E R_t^2=O(\lambda(t))\) by the bounded-residual comparison and tails above.
+On bounded lifted distances \(\psi\) is Lipschitz on the residual range.
+The complement, with a sufficiently large fixed distance threshold, is negligible by Eq.~\eqref{eq:tail} and uniform exponential moments.
+Since \(\lambda(t)=o(\lambda(2t))\), the two statements give both moments in Eq.~\eqref{eq:profilelim}.
+For \(q(y)=1-\e^{-sy}\), the derivative of \(q(y)-sy\) is bounded in magnitude by \(s^2y\) on \(y\ge0\).
+Apply Cauchy--Schwarz to the difference of these remainders, and the first-moment identity to the linear terms.
+This completes the proof of Theorem~\ref{th:profile}.
+
+One consequence needed below is localization.
+Outside any fixed small neighborhood of \(\ZZ\) in the pair \((X_0,X_{2t})\), the expectation of \(W_{t,0}^2\) is \(o(\lambda(2t))\).
+Here \(W_{t,0}\) denotes the unperturbed winding score before applying \(\psi\).
+This follows from Eq.~\eqref{eq:triple}, the off-neighborhood estimates of Appendix~\ref{app:winding}, and the smaller contribution of both short intervals.
+The same bound holds for any higher fixed power of \(|W_{t,0}|\) by Eq.~\eqref{eq:bound}.
+
+\section{Proof of the perturbation result}\label{app:mix}
+
+Keep the uniform notation of Theorem~\ref{th:mix} and write
+\[
+ W_0=W_{t,0},\  Z=W_{t,\eps}-W_0,\
+ Y_0=\psi(W_0),\  Y'=\psi(Z).
+\]
+All terms are evaluated on the same triple, which has the perturbed law unless otherwise specified.
+
+\subsection{The difference of the two scores}
+
+For any finite \(p\ge1\), uniformly conditional on either endpoint, we use
+\begin{align}
+ \nn{Z}_p&=O(r),\nonumber\\
+ \E_\eps[Y'\mid X_0=x]&=r^2 f_1(x)+O(r^2t),\nonumber\\
+ \E_\eps[Y'\mid X_{2t}=x]&=r^2 f_1(x)+O(r^2t), \label{eq:Z}\\
+ \E_\eps[(Y')^2]&=Jr^4+o(r^4).\nonumber
+\end{align}
+It is important that the first error in the means is proportional to \(r^2\), even for exponentially small perturbations.
+
+Here are details establishing that uniformity.
+For each fixed \(\eta\) near zero the likelihood for an additional drift \(h u\) has the form \(\exp(h M-h^2 H/2)\), with \(H\le C t\) and \(\nn{M}_p\le C_p\sqrt t\).
+For the reverse drift use \(-u\).
+Differentiating at \(h=0\) and conditioning on endpoints shows that the \(j\)th derivative of the transition density divided by the density has \(L^p\) norm \(O(t^{j/2})\) for \(1\le j\le4\).
+Products and H\"older's inequality give the same orders for derivatives of the log density.
+These estimates transfer to any of the bounded drifts considered here by Girsanov and H\"older's inequality, uniformly in the starting state.
+For estimates conditional on the final state use the reversed process and antisymmetry.
+Consequently Taylor expansion of \(W_{t,\eps}\) in \(\eps\) through order three leaves an \(O_{L^p}(|\eps|^4t^2)\) remainder.
+
+For the derivatives at zero the local expansion can be differentiated with quantitative errors.
+For instance, on four copies of the scalar bundle take
+\[
+ \mathcal L=I L_0+N(u\cdot\nabla),
+\]
+where \(N\) has ones on the first superdiagonal and \(N^4=0\).
+Its \(j\)th upper diagonal heat kernel is the \(j\)th density derivative at zero divided by \(j!\), by the triangular heat equation.
+The compact Laplace-type expansion \cite{ludewig} applies to this fixed operator, with the corresponding sign for the adjoint.
+Its transport coefficient substitutes the nilpotent \(N\) for the scalar parameter in Eq.~\eqref{eq:small}.
+Dividing the series by the scalar leading kernel and expanding its logarithm thus differentiates Eq.~\eqref{eq:transport} through order three.
+In particular the leading geodesic integral depends linearly on the perturbation.
+All terms of order at least two in that parameter start at \(t^{3/2}\) on scaled increments because the next coefficient of the log ratio vanishes on the diagonal.
+
+With the normal increments of Appendix~\ref{app:local} we obtain
+\begin{multline}
+ Z=\eps t F_{1,x}(G_t,H_t)
+     +\eps t^{3/2}P_\eps(G_t,H_t)\\
+     {}+O_{L^p}(|\eps|t^2),\label{eq:pert}
+\end{multline}
+where \(P_\eps\) is an odd polynomial of uniformly bounded degree and coefficients.
+The complement of the normal charts is negligible by the derivative moment bounds and the exit estimate.
+The joint density of the two increments against the Gaussian law again has an odd coefficient of \(\sqrt t\), with an \(O(t)\) remainder when integrated against polynomial weights.
+To see uniformity here it suffices to expand the pair of transition densities to first order in \(\eps\) at zero.
+The second density derivative has weighted integral \(O(t)\) by the same likelihood bounds, and the first derivative has the stated odd leading term by the triangular expansion.
+Together with \(\psi(Z)=Z^2/2+O(|Z|^3)\), Eq.~\eqref{eq:pert} proves Eq.~\eqref{eq:Z}, where the final-endpoint version uses reversal.
+
+\subsection{The overlap of typical and rare triples}
+
+For any bounded \(U\) of the triple with \(\E_0|U|=O(\Lambda)\) we have, for fixed positive \(m,n\),
+\begin{equation}
+ |\E_\eps U-\E_0 U|
+  \le C_p|\eps|\sqrt t\,\Lambda^{1-1/p}
+  =o(\Lambda+|\eps|^m t^n).
+ \label{eq:change}
+\end{equation}
+Indeed the path density change minus one has \(L^p\) norm \(O(|\eps|\sqrt t)\).
+Take \(p>\max(1,m)\), and split at \(|\eps|^m t^n=\Lambda\), using the exponential decay of \(\Lambda\).
+When \(m<1\) the claimed bound also follows directly from bounded \(|\eps|\) and exponential decay.
+This applies to \(Y_0,Y_0^2\), and to powers \(|W_0|^j\) for \(j=2,4\), with or without restriction to an event.
+
+We have the exact identity
+\begin{equation}
+ Y_{t,\eps}=Y_0+Y'+H_*,\qquad
+ H_*=(1-\e^{-W_0})(1-\e^{-Z}).\label{eq:split}
+\end{equation}
+Both arguments are uniformly bounded by Eq.~\eqref{eq:bound}.
+In particular \(|H_*|\le C |W_0||Z|\).
+For \(j=2,4\), outside a small fixed neighborhood of \(\ZZ\) in the endpoint pair,
+\[
+ \E_\eps[|W_0|^j\mathbf 1_{\rm outside}]=o(\Lambda+r^j)
+\]
+by Appendix~\ref{app:marks} and Eq.~\eqref{eq:change}.
+Inside, the probability tends to zero uniformly because \(\ZZ\) stays away from the diagonal.
+Thus \(\E_\eps[|Z|^j\mathbf 1_{\rm inside}]=o(r^j)\) by Eq.~\eqref{eq:Z} at a higher moment order.
+Cauchy--Schwarz on the two regions separately gives
+\begin{align*}
+ \E_\eps |H_*|&=o(\Lambda+r^2),\\
+ \E_\eps[H_*^2+Y_0Y']&=o(\Lambda+r^4).
+\end{align*}
+These estimates prove the first two lines of Eq.~\eqref{eq:mix}.
+For the Laplace deficit, use Lipschitz continuity on nonnegative arguments and
+\(1-\e^{-sY'}=sY'+O((Y')^2)\).
+The resulting mean deficit is \(C(s)\Lambda+sIr^2+o(\Lambda+r^2)\).
+
+\subsection{Correlations and the limiting shift}
+
+For either endpoint let \(h=\E_\eps[Y_0\mid X_{\rm end}]\) and \(k=\E_\eps[Y'\mid X_{\rm end}]\).
+At zero perturbation the first conditional mean is \(O(t^3)\) uniformly.
+Boundedness of \(Y_0\) and H\"older's inequality with exponents \(3/2,3\) for score and density change yield \(\nn{h}_\infty=O(t^2)\) in the perturbed law.
+Equation~\eqref{eq:change} gives \(\int h\,\rd\mu=O(\Lambda+r^4)\).
+Consequently
+\[
+ \nn{h}_2=O(t(\sqrt{\Lambda}+r^2)),\qquad
+ \nn{k}_\infty=O(r^2).
+\]
+The conditional expectation of \(|H_*|\) is bounded by \(C\sqrt{h k}\), since on bounded intervals \((1-\e^{-x})^2\le C\psi(x)\).
+Its \(L^2\) norm is \(O(r(\sqrt{\Lambda}+r^2))\).
+Thus the two conditional means of the full score are
+\[
+ r^2 f_1+O_{L^2}\!\left(t(\sqrt{\Lambda}+r^2)\right).
+\]
+Their supremum norms are \(O(t^2)\).
+
+In Eq.~\eqref{eq:res} the centered resolvent remains \(O(1/t)\) uniformly, since the Poincar\'e constant is unchanged.
+On the fixed smooth centered function \((f_1)_c\), \(2t(I-P^\eps_{2t})^{-1}\) tends to \((-L_0)^{-1}\) as \(t,\eps\to0\).
+Use Girsanov convergence on bounded time intervals and the uniform spectral gap for their tails.
+For \(D_1>0\) the cross errors are \(O(r^2\sqrt{\Lambda}+r^4+t\Lambda)=o(\Lambda+r^4/t)\).
+For \(D_1=0\), \(f_1\) is constant and the entire resolvent term is \(O(t(\Lambda+r^4))\).
+Subtracting the squared mean from the second moment proves the last line of Eq.~\eqref{eq:mix}.
+Finally the supremum estimate \(O(t^2)=o(t)\) suffices in the proof of Theorem~\ref{th:levy}.
+With the new Laplace deficit this yields Eq.~\eqref{eq:shift}.
+
+\section{Deterministic quadrature}\label{app:num}
+
+The accompanying CPU script \texttt{verify\_geometry.py} generates the three figures and \texttt{geometry\_checks.json}.
+It uses Gauss--Legendre quadrature, logarithmic image sums and a small-argument series for \(\psi\).
+Subtracting two nearly equal rates would lose the exponentially small quantity of interest.
+For the winding calculations the code instead removes the leading exponential before integration.
+
+For a ring with total observation time \(T=2t\), the lifted displacement \(d\) has mean \(bT\) and variance \(2T\).
+Conditional on \(d\), the first increment is Gaussian with mean \(d/2\) and variance \(T/2\).
+The code computes \(R_T(d)\) relative to the image \(d\) in the wrapped Gaussian sum and combines the three residuals by Eq.~\eqref{eq:triple}.
+The outer integral is split at zero and uses \(d=\pm(\ell/2+4Tz/\ell)\).
+For \(t=0.001\) the normalized moments \(\E Y_t/\lambda(2t)\), \(\E Y_t^2/\lambda(2t)\) and normalized Laplace deficit at \(s=1\) are \(2.81451,16.34183,1.11952\).
+The limiting values are \(2.82087,16.42027,1.12073\).
+
+For the sphere the exact heat kernel \cite{nowak} is
+\begin{equation}
+ p^{S^3}_t(\theta)=
+ \frac{\e^t}{(4\pi t)^{3/2}}\sum_{n\in\Z}
+ \frac{\theta+2\pi n}{\sin\theta}\,
+ \e^{-(\theta+2\pi n)^2/(4t)} .
+ \label{eq:sphere}
+\end{equation}
+In Eq.~\eqref{eq:par} the axial sums are taken separately in the two parity sectors.
+For the integral the code uses \(h/t\) and \((\theta-\pi/2)/(2\sqrt t)\).
+For the product model, in the rotating frame write the two isotropic sphere increments as independent unit quaternions \(U,V\).
+The one-step ratios are obtained by comparing the angular kernels of \(U,V\) to those after rotation through \(2\eps t\) about the drift axis.
+For the two-step ratio use \(UV\) and \(4\eps t\).
+Conjugating the second increment by the first deterministic rotation leaves its law and its one-step ratio invariant.
+The remaining integration variables are the two polar angles, two axial direction cosines and one relative azimuth.
+
+Homogeneity makes successive block scores independent for this product.
+Write \(W_i\) for the two independent component scores before applying \(\psi\) and put \(d_i=\E(1-\e^{-W_i})^2\).
+Using \(\E(1-\e^{-W_i})=0\) in Eq.~\eqref{eq:split} gives the exact total mean and variance
+\[
+ \E Y=\sum_i \E\psi(W_i),\qquad
+ \Var Y=\sum_i\Var\psi(W_i)+d_1d_2 .
+\]
+These identities reduce the numerical work to the component integrals.
+The markers for the two threshold curves use two successive local power-law interpolation steps.
+The recorded refinements of the parity, triple and product quadratures changed the specified test values by less than \(10^{-6}\) in the absolute or relative units reported in the data file.
+The checks concern numerical consistency on the tested grids.
+
+\bibliography{geometry_refs}
+\end{document}

@@ -1,0 +1,3 @@
+Flat torus, KZ=0. Confidence interval intentionally conservative.
+(np.float64(-47.90109950887201), np.float64(77.48934675473991)) (np.float64(-0.017220854552380215), np.float64(-0.03058312113228094))
+All tensor comparisons passed.

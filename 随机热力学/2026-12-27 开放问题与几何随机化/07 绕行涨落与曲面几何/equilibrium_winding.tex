@@ -1,0 +1,438 @@
+% Research manuscript for internal review. No authorship or submission assigned.
+% Run tectonic equilibrium_winding.tex in the directory containing the accompanying figures.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Topology enforces non-Gaussian fluctuations of equilibrium winding currents},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\KL}{D_{\rm KL}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\A}{\mathsf A}
+\newcommand{\F}{\mathrm F}
+\newcommand{\dB}{\,\dd\beta}
+\newcommand{\dO}{\,\dd\Omega}
+\newcommand{\alphaNG}{\alpha_2}
+\newcommand{\distN}{\mathcal N}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_r}
+\begin{document}
+\title{Topology enforces non-Gaussian fluctuations of equilibrium winding currents}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+How much information survives when all current directions have identical variance and zero mean? For a stationary Brownian particle on a closed surface of area one and genus $p\ge 2$, consider the $2p$ harmonic winding currents normalized to variance $T$ in time $T$. Their radial non-Gaussian parameter strictly exceeds $(p-1)/[(p+1)(1+2\pi pT)]$ for every smooth metric. The bound survives removal of the common fluctuations of the local diffusion rate. The remaining long-time amplitude measures the Kawazumi--Zhang invariant of the complex surface. It is recoverable from correlations of disjoint, integrated winding increments at one sampling interval. We derive a two-sided approximation of arbitrarily high fixed order in the sampling interval. The canonical area minimizes the leading short- and long-time coefficients, yet a curvature-dependent change improves on it at every sufficiently short positive time. A spectral calculation on a genus-two surface tests the normalizations and resolves the improvement.
+\end{abstract}
+\maketitle
+
+\section{Winding at thermal equilibrium}
+
+A diffusing tracer on a torus can wind around either of two independent cycles. On a surface with more handles a tracer still feels only two components of thermal noise at each point. It now drives more than two winding currents. As it moves across the surface, the combinations of currents driven by the local noise keep changing. Can fast changes of these combinations wash out all signs of the local constraint?
+
+Mean-square displacement alone gives little guidance. In an orthonormal basis of harmonic currents it grows at precisely the same rate in all directions, at \emph{every} observation time. Winding central limit laws give a Gaussian long-time description \cite{geng}. Large deviations probe the opposite limit of sustained currents. The geometry of the associated rate and its rigidity were studied by Galkin and Mariani \cite{gm}. Here we seek a signal at equilibrium in the central part of the distribution that is present for all times, for all metrics, and has a quantitative lower bound. Reversibility makes the entropy production and every odd current cumulant vanish.
+
+The non-Gaussian parameter of diffusion is sensitive to fluctuations of the local diffusivity \cite{diffusivity,NGsurface}. For example, the fourth cumulant of a displacement along a wall can probe fluctuations of diffusivity across the wall \cite{NGsurface}. In the present problem all the measured currents and their local covariance are functions of a \emph{single} Brownian path. A fluctuation of the total diffusivity can even be eliminated altogether. A change of direction of the local noise in current space still leaves a positive fourth cumulant. We show that the integral of this directional correlation is a conformal invariant studied in arithmetic geometry and string theory \cite{pioline,wilms}.
+
+Let $X$ be a connected smooth closed oriented surface of area one. Use the generator $\Delta/2$, with $\Delta=\operatorname{div}\nabla$ nonpositive, and start the particle $X_t$ in the area measure. For genus $p\ge 1$ take a real $L^2$-orthonormal basis $\eta_1,\ldots,\eta_d$ of harmonic one-forms, $d=2p$. Record the Stratonovich integrals
+\begin{equation}
+ Y_T^i=\int_0^T \eta_i\circ\dd X_t,\quad
+ C_T=\int_0^T G(X_t)\,\dd t.
+ \label{obs}
+\end{equation}
+Here $G_{ij}=\langle\eta_i,\eta_j\rangle$ at the particle position. These integrals are the lifted displacements in the real coordinates of the Jacobian. They include the periods traversed between the endpoints. Replacing a closed one-form by a cohomologous one adds an endpoint difference. This has no effect on the scaled cumulant generating function but can spoil a finite-time identity. We use the harmonic representative throughout.
+
+Each component of $Y$ is a martingale since its It\^o drift is half the divergence of the dual vector field. Thus $C$ is the matrix of quadratic covariations and $\E Y_T Y_T^\T=\E C_T=T I_d$. For a real symmetric $d\times d$ matrix let $C^\circ=C-(\tr C/d) I_d$. Write $V_T=\tr C_T/d$ and use the Frobenius norm. Our main result separates a scalar observable from a directional one.
+
+\begin{theorem}\label{main}
+For $p\ge2$ and every $T>0$ the non-Gaussian parameter satisfies
+\begin{align}
+ \alphaNG(T)&=\frac{d}{d+2}\frac{\E |Y_T|^4}{(\E |Y_T|^2)^2}-1
+ =\frac{\Var V_T}{T^2}+D(T),\label{two}\\
+ D(T)&=\frac{2\,\E\norm{C_T^\circ}_{\F}^2}{d(d+2)T^2}
+ > \frac{p-1}{(p+1)(1+2\pi p T)}.\label{floor}
+\end{align}
+The directional term obeys
+\begin{equation}
+ \lim_{T\to\infty}\frac{\pi}{2T}\E\norm{C_T^\circ}_{\F}^2
+ =\varphi(X),\label{trace}
+\end{equation}
+with $\varphi$ the Kawazumi--Zhang invariant in the convention of Eq.~\eqref{kz}. The limit is unchanged by every conformal change of metric that preserves the area.
+\end{theorem}
+
+For a torus, $G$ is pointwise scalar. All of $\alphaNG$ then comes from the scalar term, which vanishes for a flat metric. A second handle changes this conclusion regardless of its size. In particular, $D(T)>1/[3(1+4\pi T)]$ in genus two. The limit $T\downarrow0$ of the bound is attained in the canonical area.
+
+To restore units for a surface of physical area $A_0$ and generator $D_0\Delta$, replace $T$ by $2D_0 t/A_0$. One-form $L^2$ norms in dimension two are invariant under this rescaling.
+
+\section{A fourth moment without independent clocks}
+
+For a real unit vector $u$, put $\eta=\sum_i u_i\eta_i$, $M=u^\T Y$, $q=|\eta|^2$, and $C^u=u^\T C u$. Exponential weighting of the increments replaces $L=\Delta/2$ by
+\begin{equation}
+ L_s=L+sB+\tfrac12s^2q,\qquad B=\eta^\sharp\cdot\nabla.
+ \label{tilt}
+\end{equation}
+This follows by applying It\^o's rule to $\exp(sM_t)f(X_t)$. The sharp sign denotes the vector field dual to a one-form. Since the vector field is divergence free, $B^*=-B$ and $B1=B^*1=0$. In the stationary expectation $\langle1,\exp(T L_s)1\rangle$, any Duhamel term with $B$ as its first or last insertion vanishes. At order four only the term with two $q/2$ insertions survives. Up to that order the Taylor coefficients coincide with those of $\E\exp(s^2 C_T^u/2)$. Smoothness and compactness ensure the finite moments and justify the expansion, or equivalently one can differentiate the backward equation four times. Hence
+\begin{equation}
+ \E M_T^4=3\E(C_T^u)^2,\qquad
+ \kappa_4(M_T)=3\Var C_T^u.\label{four}
+\end{equation}
+The argument makes no assertion of conditional Gaussianity. At order six, insertions in the order $q,B,B,q$ can survive.
+
+A uniform real direction on the sphere has fourth moment tensor $(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})/[d(d+2)]$. Averaging Eq.~\eqref{four} gives
+\begin{equation}
+ \E |Y_T|^4=\E\left[(\tr C_T)^2+2\tr(C_T^2)\right],
+ \label{radial}
+\end{equation}
+which proves Eq.~\eqref{two}. The directional mean of the scalar excess kurtosis is $\distN(T)=3\alphaNG(T)$.
+
+Write $\A=-L$. The variance of the integrated stationary process is a double integral of its covariance. With $f=q-1$ this gives
+\begin{align}
+ T^{-2}\Var C_T^u&=\langle f,H(T\A)f\rangle,\label{kernel}\\
+ H(x)&=2\int_0^1(1-t)\ee^{-xt}\,\dd t\nonumber\\
+ &=\frac{2(x-1+\ee^{-x})}{x^2},\quad H(0)=1.\nonumber
+\end{align}
+A single harmonic current is Gaussian at every time if $q$ is constant, by the deterministic bracket characterization of Brownian motion. If $q$ is nonconstant, $H>0$ gives positive excess at every positive time. The zeros of harmonic forms in genus at least two preclude constant positive $q$. We next quantify this obstruction jointly over directions.
+
+\section{A metric-independent lower bound}
+
+\subsection{A field of projections}
+
+Fix the complex structure of $X$. Choose holomorphic one-forms $\omega_j$ such that $(\ii/2)\int\omega_j\wedge\bar\omega_k=\delta_{jk}$. The real and imaginary parts form a real orthonormal basis. The canonical area and an arbitrary area in this conformal class are
+\begin{equation}
+ \dd\beta=\frac{\ii}{2p}\sum_j\omega_j\wedge\bar\omega_j,
+ \qquad \dd A_r=r\dB,\qquad \int_X r\dB=1.
+\end{equation}
+The canonical linear system has no base point, so this defines a smooth metric $g_\beta$. We take $r>0$ smooth. Conformal invariance of the Hodge star on one-forms preserves the harmonic basis. In a local coordinate $w$ put $\omega_j=a_j(w)\dd w$, with $a$ the column of coefficients, and define
+\begin{equation}
+ P=\frac{aa^*}{a^*a},\quad F=pP-I_p,\qquad
+ \int_X P\dB=\frac{I_p}{p}.\label{proj}
+\end{equation}
+This rank-one Hermitian projection is well defined across charts. Its real form has rank two. In particular, $G$ has two nonzero eigenvalues, both equal to $p/r$, so $V_T=\int_0^T r^{-1}(X_t)\,\dd t$.
+
+A uniform real direction corresponds to a uniform complex unit vector $z\in\C^p$ by $\eta=\operatorname{Re}\sum_j\bar z_j\omega_j$. Set $R_z=1+z^*Fz$. Then $q=R_z/r$. For an average over $z$,
+\begin{align}
+ \avg{(z^*Uz)(z^*Wz)}
+ &=\frac{\tr U\tr W+\tr(UW)}{p(p+1)},\label{haar}\\
+ \avg{R_z}=1,\qquad
+ \avg{R_z^2}&=C_p,\qquad C_p=\frac{2p}{p+1}.\nonumber
+\end{align}
+Equation~\eqref{haar} follows from the normalized projection onto the symmetric tensor square. With $\A_r=-\Delta_{r g_\beta}/2$, let $\ip{\cdot}{\cdot}$ denote the $r\dB$ inner product, with trace for Hermitian matrices. The mean of Eq.~\eqref{kernel} separates into its scalar and traceless parts. In particular
+\begin{equation}
+ D(T)=\frac{\ip{F/r}{H(T\A_r)(F/r)}}{p(p+1)}.\label{D}
+\end{equation}
+
+\subsection{Energy fixed by genus}
+
+The squared length of $F$ is $m=p(p-1)$ at every point. Its Dirichlet energy is also fixed. With $K$ the Gaussian curvature of $g_\beta$,
+\begin{align}
+ |\nabla_\beta F|^2&=-2p^2K,\label{local}\\
+ \ip{F}{\A_r F}
+ &=\frac12\int_X|\nabla_\beta F|^2\dB=4\pi p^2(p-1).
+ \label{energy}
+\end{align}
+Indeed $g_\beta=\rho|\dd w|^2$ with $\rho=a^*a/p$ and $K=-\Delta_{\rm flat}\log\rho/(2\rho)$. Rotate $a$ by a constant unitary matrix so that at a given point only its first entry is nonzero. Differentiation of Eq.~\eqref{proj} gives $|\nabla_{\rm flat}P|^2=4\sum_{j>1}|a'_j|^2/|a_1|^2=\Delta_{\rm flat}\log(a^*a)$ there. Conformal invariance of Dirichlet energy in dimension two and the Gauss--Bonnet formula give Eq.~\eqref{energy}.
+
+For $x>0$, $H(x)>2/(2+x)$. This reduces to $x-2+(x+2)\ee^{-x}>0$, whose derivative is positive. The field $F/r$ is nonzero and has zero mean. The spectral bound is therefore strict. Taking $F$ as a test function in the Cauchy--Schwarz inequality for $2+T\A_r$ gives
+\begin{align}
+ D(T)&>\frac{2}{p(p+1)}
+ \frac{|\ip{F/r}{F}|^2}
+ {2\ip{F}{F}+T\ip{F}{\A_r F}}\nonumber\\
+ &=\frac{2}{p(p+1)}
+ \frac{m^2}{2m+4\pi T p m}.
+\end{align}
+This proves Eq.~\eqref{floor} without assuming uniform curvature, diameter or spectral gap bounds across metrics.
+
+\section{The conformal signal and the best clock}
+
+\subsection{Long times}
+
+For mean-zero $h$ set $\norm h_{-1}^2=\int_X h(-\Delta_\beta)^{-1}h\dB$. Here $\Delta_\beta$ is the geometric Laplacian. To specify the scale of the invariant, use $\Delta_{\rm Ar}=-\Delta_\beta/(2\pi)$ and write
+\begin{align}
+ \varphi(X)
+ &=2\int_X\tr[F\Delta_{\rm Ar}^{-1}F]\dB\nonumber\\
+ &=4\pi\int_X\tr[F(-\Delta_\beta)^{-1}F]\dB.\label{kz}
+\end{align}
+This is the spectral definition in Lemmas 3.1 and 3.2 of Ref.~\cite{wilms}, written using the zero-mean matrix $F$. Equivalently expand in a real orthonormal basis of nonconstant eigenfunctions. The coefficient of each matrix entry is the integral of an eigenfunction against $(\ii/2)\omega_j\wedge\bar\omega_k$. For the second line of Eq.~\eqref{kz}, divide the squared moduli by the corresponding eigenvalue of $-\Delta_\beta$, sum, and multiply by $4\pi$.
+
+For fixed metric the positive spectrum has a gap. As $T\to\infty$, $T H(T\lambda)\to 2/\lambda$ for $\lambda>0$, with the same upper bound for all $T$. Solving $-\Delta_r u=q-1$ amounts to solving $-\Delta_\beta u=R_z-r$. Additive constants drop out. Therefore
+\begin{align}
+ \lim_{T\to\infty}T\alphaNG(T)
+ &=4\avg{\norm{R_z-r}_{-1}^2}\nonumber\\
+ &=4\norm{r-1}_{-1}^2+\frac{\varphi(X)}{\pi p(p+1)}.\label{long}
+\end{align}
+Here we used $R_z-r=1-r+z^*Fz$ and Eq.~\eqref{haar}. The first term is also $\lim_{T\to\infty}\Var(V_T)/T$. Subtracting it proves Eq.~\eqref{trace}. The canonical area is the unique minimizer of the long-time coefficient over the conformal class. A recent preprint \cite{wilms} gives a stronger long-time bound on $\varphi$ than one obtains by taking $T\to\infty$ in Eq.~\eqref{floor}. The finite-time estimate above uses only Eq.~\eqref{energy} and a scalar inequality.
+
+\subsection{Short times and curvature}
+
+The leading term at short times is
+\begin{equation}
+ \lim_{T\downarrow0}\alphaNG(T)=C_p\int_Xr^{-1}\dB-1.\label{short}
+\end{equation}
+It also has the unique minimizer $r=1$. Does this clock minimize the measured excess for all $T$?
+
+\begin{proposition}\label{clock}
+For $p\ge2$ let $\bar K=\int_X K\dB=4\pi(1-p)$. At sufficiently small positive times the smooth clock
+\begin{equation}
+ r_T=1+T(K-\bar K)/6\label{opt}
+\end{equation}
+is positive, has unit area and satisfies
+\begin{equation}
+ \alphaNG^{(r_T)}(T)-\alphaNG^{(1)}(T)
+ =-\frac{C_p T^2}{36}\int_X(K-\bar K)^2\dB+O(T^3).
+ \label{gain}
+\end{equation}
+Its order-$T$ correction uniquely minimizes the order-$T^2$ change among $r=1+Th$ with $h$ fixed, smooth and of zero mean.
+\end{proposition}
+
+\begin{proof}
+Use $H(x)=1-x/3+x^2/12+O(x^3)$. In Eq.~\eqref{kernel} the linear correction after averaging is $-(T/6)\int_X\avg{|\nabla_\beta(R_z/r)|^2}\dB$. The quadratic coefficient is $\avg{\norm{\A_r(q-1)}_r^2}/12$ and changes by $O(T)$ along $1+Th$. The cubic remainder is uniform there by bounded third spectral moments for smooth observables in this smooth family. Equations~\eqref{haar} and \eqref{local} imply
+\begin{equation}
+ \avg{|\nabla_\beta R_z|^2}=-C_p K,\qquad
+ \avg{R_z\nabla_\beta R_z}=0.
+\end{equation}
+Expansion of the constant and linear terms gives the change
+$C_p T^2\int_X(h^2-Kh/3)\dB+O(T^3)$. Completing the square on the zero-mean subspace yields Eqs.~\eqref{opt} and \eqref{gain}.
+
+Finally $K$ cannot be constant. It would have to be negative, in which case a disk coordinate would give a local metric factor proportional to $(1-|w|^2)^{-2}$. Such a series cannot be a sum of $p$ squared moduli of holomorphic functions. Matching all mixed Taylor coefficients requires an infinite family of mutually orthogonal nonzero coefficient vectors in $\C^p$.
+\end{proof}
+
+Thus there is no single smooth area distribution minimizing the excess at all positive times. The proposition concerns a controlled local expansion. Optimizing over arbitrarily fine structure at a fixed time is a separate problem.
+
+\section{Recovery from fixed-duration increments}
+
+A detector may report the full winding increment of each time interval without resolving the motion within it. Suppose it returns
+\begin{align}
+ U_j&=Y_{(j+1)\delta}-Y_{j\delta},\\
+ Z_j&=(U_j U_j^\T)^\circ,\qquad
+ W_j=|U_j|^2/d-\delta .
+\end{align}
+Define the two lag sequences, for $k\ge1$,
+\begin{equation}
+ a_k=\E\tr(Z_0 Z_k),\qquad c_k=\E W_0 W_k.\label{lags}
+\end{equation}
+Products of squared increments at the same time contain noise from the martingale squares. Products at separated times admit an exact simplification.
+
+\subsection{Disjoint intervals}
+
+Let $B_j$ denote the increment of $C^\circ$ on the $j$th block and $H_j$ the increment of $V$ minus $\delta$. Conditional on the left endpoint, $\E Z_j=\E B_j$ and $\E W_j=\E H_j$ in conditional expectation by the martingale product formula. The identities hold conditional on the right endpoint as well. Indeed stationary reversal changes the sign of $U_j$ and leaves all four quadratic observables unchanged. For disjoint intervals the Markov property then gives
+\begin{equation}
+ a_k=\E\tr(B_0 B_k),\qquad c_k=\E H_0 H_k,\qquad k\ge1.
+\end{equation}
+One can first condition the later block on its starting point, then the earlier block on its ending point. This also works when the intervals share one endpoint.
+
+Let $b_\ell\ge0$ be the squared projection norms of $G^\circ$ on the eigenspaces of $\A_r$ with eigenvalues $\lambda_\ell>0$, and put $x_\ell=\exp(-\delta\lambda_\ell)$. The covariance is $\sum_\ell b_\ell\exp(-t\lambda_\ell)$. Integration across two disjoint blocks gives
+\begin{align}
+ a_k&=\int x^{k-1}\,\dd\nu(x),\qquad
+ \nu=\sum_\ell \frac{b_\ell(1-x_\ell)^2}{\lambda_\ell^2}\delta_{x_\ell},\label{mom}\\
+ \varphi&=\pi\sum_\ell b_\ell/\lambda_\ell
+ =\frac{\pi}{\delta}\int_0^1\frac{-\log x}{(1-x)^2}\,\dd\nu(x).\label{momphi}
+\end{align}
+The first equality of Eq.~\eqref{momphi} follows from Eq.~\eqref{trace}. The same representation as Eq.~\eqref{mom} holds for $c_k$, with scalar weights $b^s_\ell$ for $1/r-1$.
+
+Polynomials are dense in $C[0,1]$, so all exact $a_k$ at one $\delta$ determine the finite measure $\nu$ and hence $\varphi$. The kernel in Eq.~\eqref{momphi} diverges at both endpoints. We give a way to bracket the invariant using only sums and differences of the reported moments.
+
+\subsection{A converging pair of estimates}
+
+Let $v=\E\norm{B_0}_{\F}^2$, $v_s=\E H_0^2$, $S=\sum_{k\ge1}a_k$ and $q_d=d(d+2)/2$. Equations~\eqref{trace} and \eqref{radial} give
+\begin{align}
+ \varphi&=\frac{\pi}{\delta}(S+v/2),\label{S}\\
+ f_\delta&=\tfrac12\E|U_0|^4-q_d\delta^2=v+q_d v_s.\label{sumrule}
+\end{align}
+The first equation follows by splitting a long trace into blocks. The second supplies the missing diagonal information. For any sequence $a$, write $(\nabla_-a)_k=a_k-a_{k+1}$ and define
+\begin{equation}
+ L_n(a)=2\sum_{j=0}^n\frac{(\nabla_-^j a)_1}{j+2}.
+\end{equation}
+
+\begin{theorem}\label{hier}
+At any fixed $\delta>0$ the following bounds are nested and converge to a common value.
+\begin{align}
+ \frac{\pi}{\delta}\left[S+\frac{L_n(a)}2\right]&\le\varphi(X)\nonumber\\
+ &\le\frac{\pi}{\delta}\left[S+\frac{f_\delta-q_d L_n(c)}2\right].\label{hierarchy}
+\end{align}
+For fixed $n$ and fixed smooth geometry their width is at most
+\begin{equation}
+ \frac{\pi\delta^{n+2}}2
+ \sum_\ell (b_\ell+q_d b_\ell^s)\lambda_\ell^{n+1}.\label{width}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Using Eq.~\eqref{mom} and integrating the same covariance over one square block yields
+\begin{align}
+ v&=2\int\frac{-\log x-1+x}{(1-x)^2}\,\dd\nu(x)\nonumber\\
+ &=2\sum_{j\ge0}\frac{1}{j+2}\int(1-x)^j\,\dd\nu(x).\label{repair}
+\end{align}
+Each integral equals $(\nabla_-^j a)_1$. The positive series converges by monotone convergence. Hence $L_n(a)\uparrow v$ and $L_n(c)\uparrow v_s$. Use Eq.~\eqref{sumrule} for the other side. The omitted kernel on a spectral line is bounded by $(1-x)^{n+1}$ times its whole kernel, by shifting the index in the series. The line contributes at most $b_\ell\delta^2$ to $v$. Since $1-x\le\delta\lambda_\ell$, this proves Eq.~\eqref{width}. Smoothness on a compact surface gives finite spectral moments at every fixed order.
+\end{proof}
+
+There is also a simpler upper estimate requiring no trace lags. Since $0\le G\le(\tr G)I_d/2$ at each point, the same order relation holds for $C_\delta$. It implies $2\tr C_\delta^2\le(\tr C_\delta)^2$. Equation~\eqref{radial} and $v\ge a_1$ then give
+\begin{equation}
+ S+\tfrac12 a_1\ \le\ \frac{\delta\varphi}{\pi}
+ \ \le\ S+\frac{d-2}{8d}\E |U_0|^4.\label{rankbound}
+\end{equation}
+The difference between the two sides is $O(\delta^3)$ before multiplying by $\pi/\delta$. Indeed $v-a_1=O(\delta^3)$ and the integrand of $\E[(\tr C_\delta)^2-2\tr C_\delta^2]$ vanishes at zero lag by the two equal eigenvalues of $G$. All relevant covariance functions have bounded right derivative there.
+
+\subsection{Truncation and statistical uncertainty}
+
+The sum $S$ still uses arbitrarily long lags. A known lower bound $\gamma>0$ on the positive spectrum gives
+\begin{equation}
+ 0\le S-\sum_{k=1}^m a_k\le\frac{a_m}{\ee^{\delta\gamma}-1}
+ \label{tail}
+\end{equation}
+by summing each geometric progression in Eq.~\eqref{mom}. One may use only $m\ge n+1$ shape lags and $n+1$ trace lags. A uniform absolute error $\epsilon$ in either lag sequence perturbs its $L_n$ by at most
+\begin{equation}
+ B_n\epsilon,\qquad B_n=\sum_{j=0}^n\frac{2^{j+1}}{j+2}.
+ \label{noise}
+\end{equation}
+Thus high-order differences should be used only to the resolution supported by the data. Appendix~\ref{statistics} gives a conservative finite-trajectory interval. Its construction also proves consistency at fixed $\delta$.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.94\textwidth]{bolza_geometry.pdf}
+ \caption{A direct calculation in genus two. Left, canonical curvature on the upper hemisphere of the quotient sphere, in equal-area projection. Five of the six branch points are visible. Right, convergence of the spherical harmonic partial sums to an independent value of the Kawazumi--Zhang invariant from Ref.~\cite{pioline}. The dotted line is a guide to the eye.}
+ \label{fig:geom}
+\end{figure*}
+
+\section{Test on a genus-two surface}
+
+Consider the smooth completion of $y^2=z(z^4-1)$, the Bolza surface. Its quotient by the sheet exchange is a sphere with branch points at the six signed coordinate axes. In a suitable basis the canonical projection is the spin-$1/2$ projector $(I+\bm n\cdot\bm\sigma)/2$, with $\bm n$ on the unit sphere and $\bm\sigma$ the Pauli matrices, up to a choice of axes. The pushforward of the canonical area is
+\begin{equation}
+ w(\bm n)\dO=\frac{\dd\Omega}{Z\sqrt{(1-n_1^2)(1-n_2^2)(1-n_3^2)}}.
+ \label{w}
+\end{equation}
+Here $\dd\Omega$ denotes ordinary sphere area and $Z$ normalizes to one. The curvature is $K=-1/w$, with smooth continuation on the cover. Appendix~\ref{methods} gives the reduction and quadrature.
+
+By octahedral symmetry, real spherical harmonics orthonormal in $\dd\Omega$ yield
+\begin{equation}
+ \varphi=12\pi\sum_{\ell\ge1,m}
+ \frac{\left|\int n_3Y_{\ell m} w\dO\right|^2}{\ell(\ell+1)}.
+ \label{num}
+\end{equation}
+At cutoffs $L=12,40,88,148,208$ the partial sums are $0.518675,0.519748,0.519837,0.519852,0.519856$. An independent calculation by a theta lift gives approximately $0.51986038542$ \cite{pioline}, Eq.~(78). On the sphere $w$ has integrable inverse-distance singularities at the six branch values, even though the lifted metric is smooth. Algebraic convergence of ordinary spherical harmonics is therefore unsurprising. This comparison tests the factors of two between the surface, its quotient, and the Brownian generator (Fig.~\ref{fig:geom}).
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.94\textwidth]{bolza_clock.pdf}
+ \caption{Equilibrium on the Bolza surface. Left, the directional mean excess kurtosis $\distN=3\alphaNG$ and three times the lower bound in Eq.~\eqref{floor}. Right, the improvement under Eq.~\eqref{opt} divided by $T^2$, at two spectral resolutions. The predicted short-time limit is $\Var_\beta K/9$. A negative gain at larger $T$ shows the limit of extrapolating the first clock correction.}
+ \label{fig:time}
+\end{figure*}
+
+The finite-time calculation uses a generalized eigenproblem with mass $rw\dO$ (Fig.~\ref{fig:time}). At $L=88$ and $T=0.06$ the mean excess $\distN$ decreases from $0.648518$ to $0.647453$ under Eq.~\eqref{opt}. At $T=10^{-3},10^{-4},10^{-5}$ the decrease divided by $T^2$ is $3.4174,3.5751,3.5915$, approaching the prediction $3.5934$. At $T=0.12$ the change reverses sign.
+
+\begin{table}[b]
+ \caption{Sampling at $\delta=0.001$ in the metric $r=1+0.04(K+4\pi)$, with cutoff $L=112$. Values use population predictions for the projected spectrum. They bracket its value $0.51984586$ to the precision displayed. At $n\ge1$ the spatial error is already large enough to miss the continuum reference.}
+ \label{tab:discrete}
+ \begin{ruledtabular}
+ \begin{tabular}{rrrr}
+ $n$ & Lower & Upper & Width\\
+ \hline
+ 0 & 0.51968648 & 0.51992829 & $2.42\times10^{-4}$\\
+ 1 & 0.51983442 & 0.51985737 & $2.29\times10^{-5}$\\
+ 3 & 0.51984516 & 0.51984668 & $1.52\times10^{-6}$\\
+ 8 & 0.51984583 & 0.51984590 & $7.03\times10^{-8}$\\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+Spatial and temporal resolution have distinct effects. Applied to the canonical-area calculation at $\delta=0.001$, the simple Eq.~\eqref{rankbound} gives $[0.5197132,0.5198554]$ at $L=64$. The upper endpoint falls below the continuum reference. Increasing $L$ to 112 gives $[0.5197429,0.5198850]$. The hierarchy in Table~\ref{tab:discrete} further sharpens the temporal inference, to the point where spatial truncation becomes the leading uncertainty. These are checks on deterministic spectral predictions. The table contains neither certified quadrature bounds nor measurements from a finite trajectory.
+
+\section{Discussion}
+
+The equilibrium time arrow vanishes in this system. The signature in Eq.~\eqref{floor} instead records the mismatch between the two local directions of the noise and the $2p$ independently normalized winding currents. The integrated strength of this mismatch is fixed by the conformal geometry. Changing the area changes the scalar part of the signal and its time dependence. The long-time traceless part is protected by the conformal invariance of the Poisson equation paired with its source.
+
+In a measurement, calibration matters. One must measure lifted winding increments in an orthonormal harmonic basis, or in a known linear transform of that basis. Observations of positions on the compact surface alone do not directly give these increments. A separate experimental question is whether counts across a set of cuts, with noisy endpoint positions, can be corrected accurately enough for the high-order scheme. The rapid amplification in Eq.~\eqref{noise} motivates low orders and explicit uncertainty estimates.
+
+\appendix
+\section{One stationary trajectory}\label{statistics}
+
+We detail a conservative error guarantee conditional on known bounds on the geometry. Assume $p/r\le Q$ and $\lambda_1\ge\gamma>0$. Let $N+m$ consecutive increments be given, $m\ge n+1$. Use $N$ translated copies of each product in Eq.~\eqref{lags}, and of $|U_0|^4$. Write hats for their means. For a product $D_i$ spanning $k+1$ consecutive intervals, the Markov property and spectral gap give for $j\ge k+1$
+\begin{equation}
+ |\Cov(D_0,D_j)|
+ \le\Var(D_0)\ee^{-\gamma(j-k-1)\delta}.
+\end{equation}
+Indeed, let $g$ be the conditional expectation of the centered $D_0$ given $X_{(k+1)\delta}$, and let $h$ be the conditional expectation of the centered $D_j$ given $X_{j\delta}$. The Markov property gives
+\begin{equation}
+ \Cov(D_0,D_j)=\langle g,\ee^{-(j-k-1)\delta\A_r}h\rangle_r .
+\end{equation}
+Both functions have mean zero and norm at most $\sqrt{\Var D_0}$. The spectral estimate follows, including the case of a shared endpoint. For overlapping products use the variance bound alone. Consequently
+\begin{equation}
+ \Var\widehat D\le\frac{\E D_0^2}{N}
+ \left(1+2k+\frac{2}{1-\ee^{-\gamma\delta}}\right).
+ \label{stat}
+\end{equation}
+For each component the instantaneous quadratic variation is bounded by $Q$. Applying It\^o's formula recursively to the even powers yields $\E |U_0^i|^8\le105(Q\delta)^4$. Thus $\E|U_0|^8\le M_8=105d^4(Q\delta)^4$. The squared shape product has expectation at most $M_8$ by Cauchy--Schwarz. For the scalar product use $\E W_0^4\le8(M_8/d^4+\delta^4)$.
+
+Let $M=\max\{M_8,8(M_8/d^4+\delta^4)\}$, $J=m+n+2$, and $0<\xi<1$. By Chebyshev's inequality and a union bound, all $J$ sample means differ from their expectations by at most
+\begin{equation}
+ \eps=\left[\frac{JM}{N\xi}
+ \left(1+2m+\frac{2}{1-\ee^{-\gamma\delta}}\right)\right]^{1/2}
+\end{equation}
+with probability at least $1-\xi$. Set $\widehat S_m=\sum_{k=1}^m\widehat a_k$. In Eq.~\eqref{hierarchy} replace $S$ in the lower and upper limits by
+\begin{align}
+ S_-&=\widehat S_m-m\eps,\\
+ S_+&=\widehat S_m+m\eps+
+ \frac{\max(0,\widehat a_m+\eps)}{\ee^{\gamma\delta}-1}.
+\end{align}
+Replace $L_n(a)$ and $L_n(c)$ by the corresponding empirical versions minus $B_n\eps$, and $f_\delta$ by $\widehat f_\delta+\eps/2$ in the upper limit. Relative to inserting the empirical means directly, the two diagonal corrections alone widen the interval by
+\begin{equation}
+ \frac{\pi\eps}{2\delta}
+ \left[(1+q_d)B_n+\tfrac12\right].
+\end{equation}
+At $d=4$, for example, scalar lag errors carry a factor $q_d=12$. The resulting confidence interval accounts for both the lag tail and sampling. For fixed $\delta$ and fixed confidence, $m=\lceil\log_2 N\rceil$ and $n=\lfloor(\log_2 N)/4\rfloor$ for large $N$ give $\eps=O((\log N)/\sqrt{N})$ and $B_n=O(2^n/(n+1))$, hence $B_n\eps=O(N^{-1/4})$. The interval collapses in probability by Eqs.~\eqref{stat} and \eqref{noise} and monotone convergence in Eq.~\eqref{repair}. The fixed-order small-$\delta$ bound \eqref{width} is not needed in this limit. The population lag tail is $O(\exp(-m\gamma\delta))$. Taking $m=\lceil C\log_2 N\rceil$ with fixed $C\ge\max(1,(\log 2)/(4\gamma\delta))$ brings it to $O(N^{-1/4})$ or below, preserving the sampling orders above. This rate does not control the deterministic diagonal remainder for a general smooth spectrum. The conservative constants can be large.
+
+\section{Computation on the double cover}\label{methods}
+
+The forms $\dd z/y$ and $z\,\dd z/y$ have equal norm and zero cross term by the symmetries $z\mapsto \ii z$ and $z\mapsto 1/z$, which lift to the cover. The area on each sheet is proportional to $(1+|z|^2)|\dd z|^2/|z(z^4-1)|$. Stereographic projection yields Eq.~\eqref{w} and the metric $(w/2)g_{S^2}$ on each sheet. Direct evaluation of curvature, or Eq.~\eqref{local} with the Pauli matrices, gives $K=-1/w$. The observable and clock modifications used here are even under sheet exchange. Brownian motion restricted to the even sector has positive operator $- (rw)^{-1}\Delta_{S^2}$. Its quadratic form on the quotient is the unweighted sphere Dirichlet energy. For Eq.~\eqref{kz}, the geometric Laplacian is twice the Brownian generator. The factor $1/2$ from its inverse cancels $\tr(\sigma_i^2)=2$. Summing the three equal contributions gives Eq.~\eqref{num}.
+
+The density has integrable singularities. In each of the $48$ sectors related by coordinate permutations and sign flips use $\bm n=(1,s,st)/\sqrt{1+s^2+s^2t^2}$, $0<s,t<1$. Then
+\begin{equation}
+ Zw\dO=\frac{\dd s\,\dd t}
+ {\sqrt{(1+s^2)(1+t^2)(1+s^2t^2)}}.
+\end{equation}
+This removes the singularities for quadrature. In the real harmonic basis the stiffness is diagonal with entries $\ell(\ell+1)$. The mass for $r=1+\theta(4\pi-1/w)$ is $(1+4\pi\theta)M_w-\theta I$, where $(M_w)_{ij}=\int Y_iY_jw\dO$. We use even and odd sectors under $n_3\mapsto-n_3$, with cosine harmonics of azimuthal order divisible by four. The centered scalar source has coefficients $\theta\int Y_i(1-4\pi w)\dO$. One directional source has coefficients $\int Y_i n_3 w\dO$, with the other two supplied by symmetry. The generalized eigenvectors are mass normalized. The scalar zero mode is omitted. The weights for $G^\circ$ are twelve times the squared directional projections in genus two, as follows from Eqs.~\eqref{two} and \eqref{D}.
+
+We used $241$ Gauss--Legendre nodes on each coordinate for $L=208$ in Eq.~\eqref{num}, $112$ for $L=88$ in the finite-time test and $144$ for $L=112$ in Table~\ref{tab:discrete}. The accompanying scripts separate spectral projection, evaluation of the two covariance functions and reconstruction from their lag sequences.
+
+\begin{thebibliography}{99}
+\bibitem{geng} Xi Geng and Gautam Iyer, \href{https://doi.org/10.30757/alea.v18-48}{Long Time Asymptotics of Heat Kernels and Brownian Winding Numbers on Manifolds with Boundary}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{18}, 1297--1323 (2021).
+
+\bibitem{gm} Artem Galkin and Mauro Mariani, \href{https://arxiv.org/abs/2406.17683}{Asymptotic Properties of Random Homology Induced by Diffusion Processes}, arXiv:2406.17683 (2024).
+
+\bibitem{diffusivity} Vittoria Sposini, Aleksei V Chechkin, Flavio Seno, Gianni Pagnini, and Ralf Metzler, \href{https://doi.org/10.1088/1367-2630/aab696}{Random diffusivity from stochastic equations: comparison of two models for Brownian yet non-Gaussian diffusion}, New J. Phys. \textbf{20}, 043044 (2018).
+
+\bibitem{NGsurface} Arthur Alexandre, Maxime Lavaud, Nicolas Fares, Elodie Millan, Yann Louyer, Thomas Salez, Yacine Amarouchene, Thomas Guérin, and David S. Dean, \href{https://doi.org/10.1103/physrevlett.130.077101}{Non-Gaussian Diffusion Near Surfaces}, Phys. Rev. Lett. \textbf{130}, 077101 (2023).
+
+\bibitem{pioline} Boris Pioline, \href{https://doi.org/10.1016/j.jnt.2015.12.021}{A Theta lift representation for the Kawazumi--Zhang and Faltings invariants of genus-two Riemann surfaces}, J. Number Theory \textbf{163}, 520--541 (2016).
+
+\bibitem{wilms} Robert Wilms, \href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang-Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026).
+\end{thebibliography}
+\end{document}

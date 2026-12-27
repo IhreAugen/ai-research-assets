@@ -1,0 +1,461 @@
+% Self-contained research draft. No authorship or submission has been assigned.
+% Build with tectonic length_product.tex or LaTeX (Unicode input).
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=26mm,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Length products of homology bases on closed surfaces},pdfauthor={},pdfsubject={Mathematical research draft, independent checks invited}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\len}{\ell}
+\DeclareMathOperator{\Vol}{Area}
+\DeclareMathOperator{\sys}{sys}
+\DeclareMathOperator{\Int}{Int}
+\DeclareMathOperator{\KVol}{KVol}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\rank}{rank}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks
+\newcommand{\cy}{\mathcal C}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\Com}{\mathrm{com}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\wt}{\mathrm{wt}}
+\begin{document}
+\title[Length products of homology bases]{Length products of homology bases on closed surfaces}
+\date{Research draft for independent verification, December 2026}
+\begin{abstract}
+Let $S$ be a closed connected Riemannian surface of area $A$ and first mod-two Betti number $b\ge 1$. We give a proof that $S$ admits a mod-two homology basis of closed geodesics with geometric mean length at most $C\log(2b)\sqrt{A/b}$, with a universal constant $C$. This gives the bound in the length-product conjecture of Balacheff, Karam and Parlier for $b\ge2$, including nonorientable surfaces. In the orientable case we obtain the same product bound for an integral basis, and two simple closed geodesics meeting transversely once with length product at most $C A\log^2(2g)/g$. The argument cuts along short curves and represents the cost of crossing the cuts by a tree on the capped ends. A coarea estimate bounds the sum of edge lengths times lengths of dual level curves. A weighted graph elimination pairs cycles with dual cuts. We give a separate consequence for the large deviations of equilibrium winding currents.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A very short nonseparating curve can be costly to cross. On a long thin flat torus of fixed area, one basis curve can have arbitrarily large length. The product of the two lengths stays controlled. In higher genus many short curves may occur on different scales, and the cheapest way to cross one of them may use several others. We will treat these crossings together.
+
+Write $b=\dim_{\FF}H_1(S;\FF)$, where $\FF$ is the field of two elements. All surfaces below are closed and connected unless a boundary is specified explicitly. We use $C$ for absolute positive constants which can increase from one line to the next. Length and area are computed in the metric under discussion.
+
+\begin{theorem}\label{t:basis}
+Every smooth Riemannian surface $S$ of area $A$ with $b\ge1$ carries closed geodesics $\gamma_1,\ldots,\gamma_b$ representing a basis of $H_1(S;\FF)$ and satisfying
+\begin{equation}\label{main}
+ \left(\prod_{i=1}^b\len(\gamma_i)\right)^{1/b}
+ \le C\log(2b)\sqrt{\frac{A}{b}}.
+\end{equation}
+\end{theorem}
+
+The target is Conjectures 1.6 and 3.2 in the preprint version of Balacheff, Karam and Parlier \cite{bkp}. For $b\ge2$, $\log(2b)\le2\log b$. The harmless modification at $b=1$ avoids the zero on the right of a literal $\log b$ estimate for the projective plane. The logarithmic order is necessary on orientable surfaces, by examples with large systole \cite{katz}. For orientable surfaces we prove the stronger integral statement in Theorem~\ref{t:integral}. Selection of connected representatives by a determinant over $\FF$ does not by itself give an integral basis. We use an extra separation argument and a primitive sublattice. This distinction is essential. The family in Example 4 of Buser, Makover and Muetzel \cite{bmm} includes a selection with determinant $-3$, invertible modulo two but of integral index three.
+
+\begin{corollary}\label{c:pair}
+On every closed orientable surface of genus $g\ge1$ and area $A$, there are two simple closed geodesics $\gamma,\eta$ meeting transversely at exactly one point such that
+\begin{equation}\label{pair}
+ \len(\gamma)\len(\eta)\le C A\frac{\log^2(2g)}{g}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take a basis minimizing the product over all mod-two loop bases. On the fixed compact surface the homological systole is positive. A uniform bound on the product thus bounds every individual length, so the compactness argument of Lemma~\ref{l:net} applies. Its product satisfies \eqref{main}. By the shortcut property proved in Lemma~\ref{l:net}, which applies also to the length product, each loop is simple and each shorter arc is minimizing. For clarity we recall the intersection argument underlying the observation in Section 3.2 of Ref.~\cite{bkp}.
+
+Distinct members meet transversely by uniqueness of geodesics. If two meet at $x,y$, their shorter arcs between these points have the same length $d(x,y)$. If one arc has length strictly less than half its own full loop, extend it slightly beyond $y$. The extension is still minimizing. Substitution of the arc on the other loop up to $y$ creates a corner that can be shortened, a contradiction. Hence the two points must be antipodal on both loops. The loops then have the same length. Join a fixed half of the second to each half of the first. The resulting two loops each have the original length and can both be shortened at their corners. Their mod-two sum equals the class of the first member, so one could replace it by a shorter loop. This proves that two members can meet at most once.
+
+The intersection matrix of a basis over $\FF$ is nonsingular. A nonzero term of the determinant supplies a permutation $\sigma$ with $[\gamma_i]\cdot[\gamma_{\sigma(i)}]=1$ for every $i$. The diagonal vanishes on an orientable surface. The geometric mean of the $b$ products of paired lengths is the square of the left side of \eqref{main}. At least one product is at most this mean. The corresponding geodesics therefore meet exactly once, and can be oriented to have intersection $+1$.
+\end{proof}
+
+This is the scale sought in Conjecture 3.9 of Ref.~\cite{bkp}. That paper obtained the intersecting-pair bound for hyperbolic metrics, a logarithmic product bound for metric graphs, and a surface bound under a lower bound on the homological systole. The latter follows from the short-basis estimates of Balacheff, Parlier and Sabourau \cite{bps}. In the language of Massart and Muetzel \cite{muetz}, put
+\begin{equation}
+ \KVol(S)=A\sup_{\gamma,\eta}
+ \frac{\abs{\Int([\gamma],[\eta])}}{\len(\gamma)\len(\eta)},
+ \label{kvol}
+\end{equation}
+where the curves are nonconstant. Corollary~\ref{c:pair} gives
+\begin{equation}\label{kvolbound}
+ \inf_{\mathrm{genus}(S)=g}\KVol(S)\asymp\frac{g}{\log^2(2g)} .
+\end{equation}
+For the upper estimate use Theorem 1.5 of Ref.~\cite{muetz}, $\KVol\le9A/\sys_H^2$, on hyperbolic surfaces with systole at least $c\log(2g)$ and area $4\pi(g-1)$ \cite{katz}. The case $g=1$ follows from a flat torus. The same order holds for the infimum restricted to nonpositively curved metrics, since the upper examples are hyperbolic. This addresses the order of the infimum in the first genus-growth question on pp.~7--8 of Ref.~\cite{boulQ}. The constants in \eqref{kvolbound} are independent of systolic volume. See also Remark 1.0.1 of Ref.~\cite{boul} on this dependence and Ref.~\cite{jiang} for the hyperbolic case. We obtain the order of growth, leaving the optimal numerical constants open.
+
+\subsection*{Structure of the argument}
+Scale the area to $b$ and cut along a maximal independent disjoint system of short curves as in Ref.~\cite{bps}. Close the holes by hemispheres. A net along shortest homology representatives suffices in the capped surface. For the remaining classes our proof uses two estimates.
+\begin{enumerate}
+\item On a surface with $m$ marked points, a hierarchy of metric partitions yields a dominating tree. The sum of tree-edge lengths times perimeters of the corresponding separating cuts is at most $C\log(2m)$ times the area, with a weighted version to pay for retraction of the caps. The random ordering of balls follows the idea of Fakcharoenphol, Rao and Talwar \cite{frt}. We use coarea to charge each possible boundary point by its rank among the distances to the marked points.
+\item Reconnect the paired leaves by chords. In a graph of cycle rank $k$ with edge lengths $L_e$ and dual costs $c_e$, one can choose cycles $P_i$ and marked edges $e_i$ with triangular incidence and $\sum_i\len(P_i)c_{e_i}\le C\log(2k)\sum_e L_e c_e$. Each chosen pair accounts for two generators. The two logarithms thus give one logarithm per generator in the geometric mean.
+\end{enumerate}
+
+\section{A weighted cycle elimination}\label{sec:graph}
+
+We allow finite multigraphs, loops, parallel edges and disconnected graphs. A loop contributes two to the degree. For a cycle $P$, write $\len(P)=\sum_{e\in P} L_e$. A simple cycle may consist of one loop or two parallel edges.
+
+\begin{lemma}\label{l:graph}
+Let $G$ have cycle rank $k\ge1$, positive edge lengths $L_e$, and nonnegative numbers $c_e$. There are simple cycles $P_1,\ldots,P_k$ and distinct edges $e_1,\ldots,e_k$ such that $e_i\in P_i$, $e_i\notin P_j$ for $j>i$, and
+\begin{align}
+ \sum_{i=1}^k \len(P_i)c_{e_i}&\le C\log(2k)\sum_e L_e c_e,\label{sumgraph}\\
+ \prod_{i=1}^k \len(P_i)c_{e_i}
+ &\le\left(\frac{C\log(2k)}{k}\sum_e L_e c_e\right)^k.\label{prodgraph}
+\end{align}
+In particular these cycles form a basis of the cycle space over $\FF$.
+\end{lemma}
+
+\begin{proof}
+At a step with rank $r$, prune the edges incident to leaves and discard isolated vertices. A component which is a cycle is treated as a single chain forming a loop. Otherwise suppress the vertices of degree two, keeping a record of each resulting edge as a chain of original edges. The suppressed graph in such a component has minimum degree three and at most $2r$ vertices, since the sum of degrees minus two per vertex is twice the rank minus two in a connected component.
+
+There is a cycle with at most $C\log(2r)$ suppressed edges. For a simple graph, breadth-first search without a cycle through radius $h$ would contain at least $1+3(2^h-1)$ vertices. A collision gives a cycle of length at most $2h+1$. Loops and parallel edges only shorten this bound. Expand a shortest such cycle to a simple cycle $P_i$ of the current graph.
+
+Among its chains choose one, $D_i$, of largest total length. Mark an original edge $e_i$ of minimum $c_e$ on that chain. Then
+\[
+ \len(P_i)c_{e_i}\le C\log(2r)\left(\sum_{e\in D_i} L_e\right)c_{e_i}
+ \le C\log(2r)\sum_{e\in D_i}L_ec_e .
+\]
+Delete the entire chain. This reduces the rank by exactly one. In the suppressed graph one deletes a nonbridge edge, or removes a pure cycle component. Suppressed internal vertices carried no other unpruned edges. Repeating gives disjoint charged chains. Summation proves \eqref{sumgraph} and the arithmetic-geometric mean inequality gives \eqref{prodgraph}. The incidence matrix on marked edges is triangular with unit diagonal.
+\end{proof}
+
+For $c_e=1$ the argument bounds the geometric mean of the cycle lengths by $C\log(2k)$ times the total metric length divided by $k$. The weighted form is needed because on the surface the cost of a dual curve and the distance it separates may have very different scales.
+
+\section{A net on curves in the capped surface}\label{sec:net}
+
+We give details for both orientability types and arbitrary $q\ge1$. The mod-two homological systole is the infimum of lengths of closed curves with nonzero mod-two homology.
+
+\begin{lemma}\label{l:net}
+Suppose a smooth closed surface $Y$ of area $A_Y$ has first mod-two Betti number $q\ge1$ and mod-two homological systole at least $1/2$. There is a basis of rectifiable loops of length product at most
+\begin{equation}
+ \left[C\log(2q)\left(1+\frac{A_Y}{q}\right)\right]^q .
+ \label{thick}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose a minimum-total-length basis of loops over $\FF$. Existence follows by constant-speed parametrization, compactness and stability of the homotopy class under sufficiently small uniform perturbations. Minimize each member in its free homotopy class. Every shorter arc between two points of a member is distance minimizing. Indeed, a strict shortcut would split the loop into two shorter loops whose sum in homology equals the original class. At least one could replace that class in the basis. This property implies in particular that the basis curves are simple.
+
+Write $\Gamma$ for their union. For $x\in\Gamma$ and $0<R\le1/100$,
+\begin{equation}\label{disk}
+ \Vol B(x,R)\ge cR^2 .
+\end{equation}
+To see this, take a basis member through $x$ and a smooth function $f$ within $R/100$ of $d(x,\cdot)$ with Lipschitz constant at most two. Such smooth approximations follow by mollifying in sufficiently small nearly isometric charts and using a finite partition of unity, with individual uniform errors small enough to control the derivatives of the partition. For almost every $t\in[R/2,3R/4]$ the level is smooth and transverse to the member. Along that member all level hits lie in the two intervals of arclength parameters within $R/100$ of $t$ and $-t$ measured from $x$. There are an odd number on each side by the intermediate value theorem with transverse crossings.
+
+If the level has length at least $1/2$, this suffices. Otherwise each component is null homologous over $\FF$, hence intersects the member an even number of times. Some component must hit both intervals. Two such points have distance at least $2t-2R/100$ by the minimizing-arc property, since the arc through $x$ is shorter than half the loop. In either case the total level length is at least $R/2$. Coarea and $|\nabla f|\le2$ prove \eqref{disk}. No uniform disk bound away from $\Gamma$ is required.
+
+Take a maximal $\rho$-separated subset of $\Gamma$ for $\rho=1/100$. Disjoint balls of radius $\rho/2$ and \eqref{disk} give at most $C A_Y$ points. Join all pairs within $3\rho$ by abstract edges realized by shortest paths. This graph maps onto the mod-two first homology of $Y$. In fact divide each original loop into arcs of length at most $\rho$ and move the endpoints to nearest net points. Each replacement differs by a closed loop of length at most $6\rho<1/2$, so the homology class is unchanged. Coincident net points require no edge.
+
+Take a spanning forest and retain just $q$ additional edges whose fundamental cycles map to independent classes. The resulting graph has cycle rank $q$ and at most $C A_Y+q$ edges, each of length at most $3\rho$. Its cycle space maps isomorphically to $H_1(Y;\FF)$. Apply Lemma~\ref{l:graph} with $c_e=1$ and realize the cycles as loops on $Y$.
+\end{proof}
+
+
+\subsection{Keeping the integral lattice on an orientable core}\label{sec:intcore}
+
+\begin{lemma}\label{l:embedded}
+If $Y$ is orientable, the conclusion of Lemma~\ref{l:net} holds for an integral homology basis.
+\end{lemma}
+
+\begin{proof}
+The reduction of an embedded graph to a primitive homology core is also given in Lemma 4.2 of Buser, Dey, Makover and Muetzel \cite{bdmm}. We include the dual-tree argument here to specify where the length estimate is used.
+
+Take the graph of total length at most $C(A_Y+q)$ at the end of the proof of Lemma~\ref{l:net}, before cycle elimination. Move its map into general position with arbitrarily small increase of length, using finitely many piecewise smooth arcs. Subdivide at all crossings, including self-crossings. The resulting embedded graph $H$ still maps onto $H_1(Y;\FF)$, since every original cycle gives a cycle on the subdivided image. Its total length remains bounded, although its rank and number of vertices may have increased.
+
+The image of $H_1(H;\Z)\to H_1(Y;\Z)$ is primitive. Its cokernel injects into the relative group $H_1(Y,H;\Z)$, which is free abelian. Replace $H$ by a closed regular neighborhood $V$ retracting to $H$ and excise its interior using a collar. The relative group becomes $H_1(Y\setminus\operatorname{int}V,\partial V;\Z)$, free by Poincar\'e--Lefschetz duality with $H^1$ on the complementary orientable surface. Reduction modulo two of the original map is onto, so its free abelian cokernel has rank zero. Hence the integral map is onto.
+
+Let $f$ be the number of complementary components of the embedded graph. The relative exact sequence in degree two shows that the kernel of the integral map is generated by the oriented boundaries of the $f$ faces, with the sole relation that their sum is zero. Each face is a component of the complement, with no disk assumption. Indeed $H_2(Y,H;\Z)$ is freely generated by the relative fundamental classes and the fundamental class of $Y$ maps to the sum. On a directed edge of $H$ the coefficient in a combination of face boundaries is the signed difference of the coefficients of the adjacent faces. This is zero if the same face occurs on both sides.
+
+The dual adjacency graph on faces is connected by transversality of a path between interior points. Choose a spanning tree and delete the corresponding $f-1$ primal edges. The map from the kernel to the coefficients on these edges is an integral isomorphism onto $\Z^{f-1}$. Differences on a tree determine the integers at its vertices up to adding a common integer, and all prescribed differences are possible. Thus every integral cycle of $H$ can be adjusted uniquely by an element of the kernel to vanish on all deleted edges. The remaining graph has cycle group isomorphic to $H_1(Y;\Z)$ and has lost no length control.
+
+The cycles of Lemma~\ref{l:graph} give an integral basis as well. Orient all edges and cycles. Restriction to the marked edges has a triangular matrix with diagonal $\pm1$ on these cycles. A cycle zero on those edges is zero, since the matrix has full rank over $\R$. Integral elimination therefore expresses every integral cycle as an integral combination of the chosen ones. Apply the length estimate with all costs equal to one. No factor depending on the number of inserted crossings appears.
+\end{proof}
+
+\section{A tree with perimeters on its edges}\label{sec:tree}
+
+Let $Y$ be a smooth closed surface, $P=\{p_1,\ldots,p_m\}$ a set of distinct marked points, $m\ge2$, and $w\ge0$ an integrable weight, piecewise smooth and locally bounded off a finite set. For a piecewise smooth curve $\Gamma$ put $|\Gamma|_w=\int_\Gamma w\,\dd s$. Finite unions of such curves are counted with their stated multiplicities. The next lemma estimates an area cost directly. The marked points need not be separated on any prescribed scale.
+
+\begin{lemma}\label{l:tree}
+There is a finite rooted tree with positive edge lengths, with $P$ as its leaves, such that
+\begin{enumerate}
+\item $d_T(p_i,p_j)\ge d_Y(p_i,p_j)$ for all $i,j$.
+\item Each edge $e$ has an associated domain $U_e$ in $Y$, possibly disconnected, whose interior contains exactly the descendant leaves of $e$ among $P$. The piecewise smooth boundary misses $P$ and any prescribed additional finite set.
+\item With $H_m=\sum_{j=1}^m 1/j$ one has
+\begin{equation}\label{treebound}
+ \sum_e L_e|\partial U_e|_w\le C H_m\int_Y w\,\dd A_Y .
+\end{equation}
+\end{enumerate}
+Here a domain can have several boundary curves. A boundary may be empty if all the marked points lie on one side.
+\end{lemma}
+
+\begin{proof}
+Take dyadic scales $R_1,\ldots,R_J$, $R_{j+1}=R_j/2$, starting above $2\diam Y$ and ending below $\min_{i\ne j}d(p_i,p_j)/10$. Use the \emph{same} smooth approximate distances $f_i$ at all levels, within $R_J/100$ of $d_Y(p_i,\cdot)$ and with $\Lip(f_i)\le2$. Tiny constant shifts allow us to suppose that every equality $f_i=f_j$ is regular when $i\ne j$. At the same time require every triple equality to be regular for the map of two differences $(f_i-f_j,f_i-f_k)$. These choices follow from Sard's theorem applied before the shifts, since the individual differences and pairs of differences of the shifts have absolutely continuous distributions. Each triple equality set is then finite. The functions can first be approximated more closely to leave room for these shifts.
+
+At scale $R$ choose a uniform random order of the $m$ labels and, independently, a radius $t$ uniform on $[R,2R]$. Assign $x$ to the first label $i$ for which $f_i(x)<t$. Points with no label form an additional cell. Denote the resulting partition, up to interfaces, by $\PP_R$. Each marked point is in a labelled cell, and two marked points of a common cell have distance at most $4R+2R_J/100$. Let $B_R$ be the sum of weighted perimeters, counting a common interface twice.
+
+With probability one, no level curve meets a marked point or any prescribed finite set. We can also arrange that all relevant level curves are smooth and meet transversely in pairs. At a shared radius this follows by restricting $f_i$ to the regular locus $f_i=f_j$ and applying Sard's theorem. The radius avoids the values at the finitely many triple equalities. Across different scales choose radii independently, restrict successively to earlier level curves and avoid previous intersection points. Triple intersections involving two new levels and one old one can also be excluded by the same generic choice of shifts and radii. For any three distinct labels the three level thresholds before shifting have a joint density, whereas the image of a smooth surface under three functions has zero three-dimensional measure. Repeated labels at different scales have distinct thresholds almost surely. Hence the partitions and their finite common refinements have boundaries made of finitely many smooth arcs. One may take closures of the two-dimensional pieces and use their mod-two boundaries, resolving any isolated corner contacts locally if desired. This convention does not introduce length at isolated vertices.
+
+Consider a regular piece of $f_i=t$. It can contribute only if $i$ precedes every $j$ with $f_j(x)<t$. At a point with distinct values put $r_i(x)=1+\#\{j:f_j(x)<f_i(x)\}$. For the contribution on that level, the probability of the required order is $1/r_i(x)$. Coarea, first integrating over the radius, gives
+\begin{align}
+ R\,\E B_R
+ &\le 2\sum_i\int_{\{R\le f_i\le2R\}}
+             \frac{w|\nabla f_i|}{r_i}\,\dd A_Y
+ \le 4\int_Y w\sum_{i:R\le f_i\le2R}\frac{1}{r_i}\,\dd A_Y .
+ \label{rankbound}
+\end{align}
+The tie sets have zero area. For unbounded $w$, first use $\min(w,M)$ and apply monotone convergence to the weighted arc lengths and the area integral. The regular frontiers have positive distance from the finite exceptional set. At each $x$ a fixed label occurs in at most two dyadic intervals, and the ranks run from $1$ to $m$. It follows that
+\begin{equation}\label{total}
+ \sum_R R\,\E B_R\le 8 H_m\int_Y w\,\dd A_Y .
+\end{equation}
+This is the step that removes any dependence on the ratio of the largest to the smallest scale.
+
+For each $R$ refine $\PP_R$ by all the coarser partitions. Call the resulting partition $\widehat\PP_R$, with perimeter sum $\widehat B_R$. Every interface of the refinement is contained in an old interface. At almost every boundary point there are only two sides, so $\widehat B_R\le\sum_{S\ge R} B_S$. Consequently
+\[
+ \sum_R R\widehat B_R\le 2\sum_S S B_S .
+\]
+Keep one node for every refined cell containing a marked point. Join each such node to its parent by an edge of length $12R$, taking $Y$ as the root above the first scale. The domain for the edge is its child cell. The finest cells each contain just one marked point. All other retained nodes have a child. If two leaves first separate at level $R$, their common parent gives distance at most $8R+2R_J/100$ on $Y$ (or at most $\diam Y$ at the top). The tree path has length at least $24R$. Finally \eqref{total} bounds the expected left side of \eqref{treebound}. Choose a regular realization of at most twice that bound.
+\end{proof}
+
+\begin{remark}
+The domain for a tree edge is a union of pieces of the full refined partition. It is essential to keep the uncovered cell during refinement, even though it carries no terminal. No bound on the number of connected components of a cell is used.
+\end{remark}
+
+
+\begin{lemma}\label{l:smooth}
+For a strictly positive weight continuous away from the forbidden points, the domains in Lemma~\ref{l:tree} can be taken with smooth, pairwise disjoint boundaries. Each child closure lies in the interior of its parent domain, and domains of incomparable nodes have disjoint closures. The estimate \eqref{treebound} still holds with an absolute change of constant.
+\end{lemma}
+
+\begin{proof}
+Use open cells defined by strict choices at every active comparison. A label is selected by requiring its own value to lie below the threshold and the earlier values to lie above it. Later values are unrestricted. These cells are open and nested under refinement, and siblings are disjoint. All terminal memberships are strict almost surely. Their boundaries consist of finitely many smooth arcs, with at most isolated extra vertices. In particular later comparisons hidden inside a selected ball introduce no slits.
+
+Work from the leaves upward. For a cell $U$ we must keep a compact set inside it, consisting of its terminals and the closures of the already shortened children. We can also keep all prescribed points in $U$. Let $P_U$ denote its original weighted perimeter. The weighted area of the inner strip at distance less than $a$ from the boundary is at most
+\[
+ 2aP_U+o(a).
+\]
+Cover the boundary by tubes about the finitely many regular arcs, with disks of radius $O(a)$ at their endpoints. In normal coordinates the two-sided tube about an arc has the stated first-order coefficient. Only an upper estimate is needed, so overlaps are harmless. The weight is continuous and bounded near this fixed boundary.
+
+Approximate the distance to $Y\setminus U$ within $a/10$ by a smooth function of Lipschitz constant at most two. A superlevel set with level between $a/3$ and $2a/3$ has closure in $U$ and contains the required compact set for small enough $a$. Coarea and the strip estimate allow a regular choice with weighted perimeter at most $12P_U+o(1)$. If $U=Y$, take $Y$ itself. Since there are finitely many edges, make the sum of the additive errors times $L_e$ smaller than $\int_Y w\,\dd A_Y$. The construction gives all the stated disjointness properties.
+\end{proof}
+
+\section{Cutting the surface and controlling the caps}\label{sec:cut}
+
+Scale the metric on $S$ to area $b$. Take a maximal collection of pairwise disjoint simple smooth closed curves, independent over $\FF$, each of length strictly less than one. This can be done by taking a collection of maximum cardinality, which is bounded by $b$. Denote the two-sided curves by $\alpha_1,\ldots,\alpha_k$, with lengths $\lambda_i$, and the one-sided curves by $\zeta_1,\ldots,\zeta_l$. After cutting along all of them the remaining surface $N$ is connected. Indeed if it were disconnected, the boundary of a nontrivial union of components would give a nonempty mod-two relation among the two-sided cuts crossing to its complement. A one-sided cut has a single boundary component covering its core twice and does not connect two components.
+
+There are $2k+l$ boundary circles. A two-sided curve yields two of length $\lambda_i$, a one-sided curve one of length $2\len(\zeta_i)$. Glue a round hemisphere to each circle along its equator of the same circumference. Write $Y$ for the resulting closed surface. Its mod-two first Betti number is
+\begin{equation}
+ q=b-2k-l,\label{ranks}
+\end{equation}
+by the Euler characteristic. Define the smooth structure across each seam by matching arclength and the signed normal collar coordinates. The glued metric $g_0$ is continuous there, although its first derivatives need not agree. Its area is $O(b)$, since a hemisphere of circumference $a$ has area $a^2/(2\pi)$. Take a smooth metric $g_1$ whose lengths of tangent vectors are between $1/2$ and $2$ times their $g_0$ lengths. Such an approximation follows by smoothing continuous positive definite tensors in charts.
+
+\subsection{Homology after cutting}
+Use mod-two homology until Section~\ref{sec:wind}. The map $H_1(N)\to H_1(Y)$ is onto and its kernel is generated by the boundary circles. The map to $H_1(S)$ sends these circles to the span of the $\alpha_i$. In particular if a class carried in $N$ is nonzero after capping, its image in $H_1(S)$ is independent of all cuts. To see this, pair it in $Y$ with a class of intersection one by mod-two Poincar\'e duality. The pairing class has a representative in the interior of $N$. Intersections of interior representatives agree in $S$ and $Y$, and the pairing class misses the cuts. This works on nonorientable surfaces as well.
+
+The equator is distance preserving between any two of its points in the hemisphere. Thus a loop in $Y$ can be pushed into $N$ in its capped homology class with arbitrarily small increase of $g_0$ length. Approximate it by a piecewise smooth loop transverse to the equators, replace each excursion by a shortest equatorial arc, and perturb slightly into the interior. A curve entirely inside a cap is null in $Y$. If a loop of $g_0$ length less than one were nonzero in $Y$, a generic push and a resolution of its self-intersections would give a simple closed curve in the interior of $N$, still of length less than one, with nonzero capped class. At each transverse double point, a local smoothing preserves the mod-two class without requiring an orientation, and the total length increase may be taken smaller than the available strict margin. This contradicts maximality of the cuts. Thus $g_1$ has mod-two homological systole at least $1/2$ if $q>0$.
+
+Apply Lemma~\ref{l:net} in $g_1$ and push the basis into the interior of $N$. We have $q$ loops $\xi_j$ whose images in $S$ are orthogonal to all cuts, whose intersection matrix is nonsingular, and for which
+\begin{equation}
+ \prod_{j=1}^q\len(\xi_j)\le
+ \left[C\frac{b}{q}\log(2q)\right]^q .\label{core}
+\end{equation}
+We omit this factor when $q=0$. The $l$ one-sided curves already have length less than one, and their intersection matrix is the identity since each has mod-two self-intersection one. For the $k$ two-sided cuts we will be free to replace the original curves by linear combinations.
+
+\subsection{A weighted projection of boundaries}
+
+Suppose $k\ge1$. Mark the $2k$ poles $p_i^\pm$ of hemispheres attached to the two sides of $\alpha_i$. Retract the surface minus \emph{all} cap poles to $N$, by the identity on $N$ and by radial projection along meridians on each punctured hemisphere. For this retraction $\pi$ from $g_1$ to the original metric on $N$, a pointwise length bound is
+\[
+ w=2 \ \text{on }N,\qquad
+ w=\frac{2}{\sin\theta}\ \text{in a cap},
+\]
+where $\theta$ is colatitude from its pole. Indeed the angular metric coefficient on a cap of radius $a/(2\pi)$ is proportional to $\sin^2\theta$. In particular
+\begin{equation}
+ \int_Y w\,\dd A_{g_1}\le C b.\label{weight}
+\end{equation}
+A cap contributes $O(a^2)$, since the area element supplies the factor $\sin\theta$. The singularity is therefore integrable with a uniform total cost even for very small caps.
+
+Apply Lemma~\ref{l:tree} in $g_1$ with this weight and with all other cap poles forbidden on the boundaries. For a tree edge $e$, let $D_e$ be the projected boundary $\pi(\partial U_e)$ mapped to $S$ and counted as a mod-two sum of closed curves. Define $c_e$ as the sum of their lengths with multiplicities. We have
+\begin{equation}\label{treebudget}
+ \sum_{e\in T}L_e c_e\le C b\log(2k).
+\end{equation}
+Let $A_e$ be the set of descendant terminals of $e$. In $H_1(S;\FF)$,
+\begin{equation}\label{dual}
+ [D_e]=\sum_{i=1}^k
+ \big(\mathbf 1_{p_i^+\in A_e}+\mathbf 1_{p_i^-\in A_e}\big)[\alpha_i].
+\end{equation}
+For a proof, remove small disjoint disks around all the poles inside $U_e$. The boundary of this punctured domain is homologous to zero in the complement of the poles. After retraction each small pole circle maps to its seam, with degree two for the unmarked one-sided seams. This proves \eqref{dual}, even when the domain is disconnected and some individual components carry additional homology. Only their sum is being identified here.
+
+\section{Crossing the seams and assembling a basis}\label{sec:assemble}
+
+\subsection{The paired graph}
+Add an edge $a_i$ between $p_i^+$ and $p_i^-$ for each $1\le i\le k$. Give it length $L_{a_i}=\lambda_i$, cost $c_{a_i}=\lambda_i$ and dual curve $D_{a_i}=\alpha_i$. The graph $G$ now has cycle rank $k$ and
+\begin{equation}
+ \sum_{e\in G} L_e c_e\le C b\log(2k).
+ \label{graphbudget}
+\end{equation}
+Indeed the additional expense is $\sum_i\lambda_i^2\le k$.
+
+\begin{lemma}\label{l:loop}
+Every simple graph cycle $P$ gives a closed curve $\Gamma_P$ on $S$ satisfying
+\begin{equation}\label{transport}
+ \len(\Gamma_P)\le C\len(P),\qquad
+ [\Gamma_P]\cdot[D_e]=\mathbf 1_{\{e\in P\}}\quad(e\in G).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Every cycle uses at least one chord. Its tree portions are the unique paths between consecutive chord endpoints. Choose a point on each seam and use matching copies on the two boundary circles. For a tree portion from pole $u$ to pole $v$, take a path of length arbitrarily close to $d_{g_1}(u,v)$ and transverse to the equators except at finitely many corners. Its $g_0$ length is at most twice this up to arbitrarily small error. Discard the initial cap segment up to the first exit and the last from the final entry. Replace each intermediate cap excursion by a shortest equatorial arc, including any return to the initial cap or early visit to the final cap. Join the resulting two ends to the chosen boundary points at additional expense at most half the circumference at each end. Push the interior into $\operatorname{int}N$, keeping the endpoints fixed. The length in $S$ of all these connectors is bounded by twice the total tree distance plus the sum of the chord lengths and an arbitrarily small error. This uses $d_T\ge d_{g_1}$. The connectors do not have to follow the particular domains of Lemma~\ref{l:tree}.
+
+Join across the selected seams at the chosen points, transversely. The resulting loop crosses $\alpha_i$ exactly once if $a_i$ occurs and misses it otherwise. This gives the asserted pairing for chord edges. For a tree edge $e$, summing the pairings in \eqref{dual} counts modulo two the chords in $P$ crossing the partition obtained by deleting $e$ from $T$. A cycle crosses a cut evenly and $e$ is the unique tree edge in that cut. Thus the count is precisely $\mathbf 1_{\{e\in P\}}$. This is a homological argument. It does not require a connector to intersect a given domain boundary only once.
+\end{proof}
+
+\subsection{Completion of the proof}
+\begin{proof}[Proof of Theorem~\ref{t:basis}]
+For $k\ge1$ apply Lemma~\ref{l:graph} to $G$. By \eqref{transport}, the $k\times k$ matrix with entries $[\Gamma_{P_i}]\cdot[D_{e_j}]$ is triangular with diagonal one. All $[D_{e_j}]$ belong to the span of the $k$ two-sided cuts by \eqref{dual} and the definition for chord edges, so they form a basis of that span. In particular every marked cost is positive.
+
+We claim that the following $b$ classes form a basis.
+\[
+ [\xi_1],\ldots,[\xi_q],\quad
+ [\zeta_1],\ldots,[\zeta_l],\quad
+ [D_{e_1}],\ldots,[D_{e_k}],\quad
+ [\Gamma_{P_1}],\ldots,[\Gamma_{P_k}].
+\]
+In a relation pair first with all $[D_{e_j}]$. Only the last block can contribute, so its coefficients vanish. The core and the one-sided blocks are orthogonal to one another and to the two-sided cuts. Their separate nonsingular intersection matrices force their coefficients to vanish. Independence of the remaining block proves the assertion. For $k=0$ the same argument uses only the first two blocks.
+
+A projected boundary in the third block may consist of several loops. Take the determinant of the displayed classes in any fixed basis and expand it by multilinearity in the boundary columns. The result over $\FF$ is one, so at least one choice of a single component from each boundary produces a basis. Each selected length is at most the corresponding $c_{e_j}$. No simultaneous connectedness assertion about the cells is necessary. Each nonzero selected class has a noncontractible representative and one can take a length-minimizing closed geodesic in that free homotopy class.
+
+By \eqref{core}, \eqref{prodgraph}, \eqref{graphbudget} and \eqref{transport}, the resulting length product is at most
+\begin{equation}\label{assemble}
+ \left[C\frac{b}{q}\log(2q)\right]^q
+ \left[C\frac{b}{k}\log^2(2k)\right]^k ,
+\end{equation}
+with each absent block omitted. The one-sided lengths are at most one. Since $(b/s)^s\le\exp(b/\ee)$ for $0<s\le b$ and $q+2k+l=b$, \eqref{assemble} is bounded by $[C\log(2b)]^b$ after an absolute change of constant. Undo the initial scaling to obtain \eqref{main}.
+\end{proof}
+
+\begin{remark}
+In the thin part of the proof, the quantity estimated before passing to the product is
+$\sum_i\len(\Gamma_{P_i})c_{e_i}\le C b\log^2(2k)$.
+The simple determinant argument need not preserve triangularity after choosing individual components. The proof uses triangularity only before that choice.
+\end{remark}
+
+
+\subsection{The orientable case over the integers}\label{sec:intthin}
+
+\begin{theorem}\label{t:integral}
+If $S$ is orientable, one may require the $b=2g$ geodesics in Theorem~\ref{t:basis} to form a basis of $H_1(S;\Z)$, with the same estimate up to an absolute constant.
+\end{theorem}
+
+\begin{proof}
+Keep the two-sided cuts and their paired poles. Now $l=0$. Give all seams orientations. Since the cut surface $N$ is connected, there exist integral dual loops crossing one specified seam once and missing the others, by joining its two sides in $N$. Thus the lattice $L$ spanned by $[\alpha_i]$ is a primitive copy of $\Z^k$. Choose the core basis by Lemma~\ref{l:embedded}. Its lifts have unimodular intersection matrix. If $k=0$ this proves the theorem.
+
+Use Lemma~\ref{l:smooth} to choose the tree domains. For tree edges take $c_e=|\partial U_e|_w$ as an upper bound on the sum of projected lengths. This weight is continuous across the equators, with value two there. The same budget \eqref{graphbudget} holds. Apply the graph lemma. Each marking $e_i$ now offers a list of representatives from which to choose an element of $L$.
+
+\begin{enumerate}
+\item If $e_i$ is a chord, the list is the corresponding seam.
+\item If $e_i$ is a tree edge with $c_{e_i}\ge1$, use each seam $\alpha_m$ with $|\{p_m^+,p_m^-\}\cap A_{e_i}|=1$ once, omitting those with both or neither terminal inside. These are exactly the nonzero coefficients in \eqref{dual}. Their individual lengths are less than one and thus bounded by $c_{e_i}$.
+\item If $e_i$ is a tree edge with $c_{e_i}<1$, use the projected boundary components. Each original component on $Y$ has $g_1$ length less than $1/2$ since $w\ge2$. By the systole bound it is null over $\FF$ in $Y$ (automatically so if $q=0$). A simple mod-two null curve on a closed orientable surface separates. It therefore bounds an oriented subsurface. Removing small pole disks on that side and retracting proves that each projected component individually belongs to $L$ over $\Z$. Its projected length is at most $c_{e_i}$.
+\end{enumerate}
+
+In every case the mod-two sum of the list is the original dual class. The mod-two triangular pairing and determinant expansion now select one member per list giving $k$ independent classes over $\FF$. The point of the threshold at one is that \emph{each} selected class lies in $L$ over $\Z$ while its length has the required bound. For a large boundary this would not follow merely from the homology of its sum.
+
+The selected classes admit simultaneous pairwise disjoint simple representatives. For the third case, the original curves in $Y$ are disjoint and avoid every pole. The radial retraction on this finite family is homotopic to moving the curves by an embedding of the punctured surface into $\operatorname{int}N$. Indeed remove tiny concentric disks about all poles, disjoint from the curves. Each remaining cap annulus, together with a thin collar on the $N$ side, can be compressed by a monotone change of radial coordinate into that collar, agreeing with the identity at its outer edge. This is homotopic as a map into $N$ to the radial retraction. The resulting embedded representatives miss all the seams, including any selected from the first two cases. The compression is used only to determine primitivity. Lengths are charged to the original projected curves.
+
+Independent disjoint mod-two classes have connected cut complement by the argument of Section~\ref{sec:cut}. Joining the opposite sides of each selected curve in that complement gives integral duals, so the selected lattice is primitive in $H_1(S;\Z)$. It has rank $k$ and is contained in $L$, hence equals $L$. This is where we avoid inferring integral unimodularity from a determinant that is merely odd.
+
+Finally orient the graph cycles. Their coordinates on the added chords are a unimodular matrix, since they form an integral cycle basis and restriction to the chords of a spanning tree is an integral isomorphism. The oriented connectors of Lemma~\ref{l:loop} realize precisely those signed chord numbers as their intersections with the original seams, up to fixed column signs. Thus the crossing loops pair unimodularly with the selected basis of $L$. Their cross terms with the core cause no difficulty. In block order (core, selected cuts, crossing loops) the full intersection matrix has form
+\[
+ \begin{pmatrix}
+ J&0&B\\
+ 0&0&U\\
+ -B^{\mathsf T}&-U^{\mathsf T}&D
+ \end{pmatrix},
+ \qquad \abs{\det J}=\abs{\det U}=1.
+\]
+Expansion along the middle rows gives determinant of absolute value one. By unimodularity of the intersection form on the surface, the displayed classes form an integral basis. Tighten all $2g$ oriented loops in their free homotopy classes and apply \eqref{assemble}.
+\end{proof}
+
+
+\subsection{Cone metrics}
+The same product estimates for loop representatives extend to a compact surface with finitely many Euclidean cone points, with an absolute constant independent of the cone angles. For example Theorem 1.4 of Ref.~\cite{bdmm} gives individual integral basis estimates on translation surfaces depending on the shortest saddle connection. Our product estimate controls the geometric mean uniformly when this length tends to zero.
+
+Here are details of the approximation. In disjoint cone disks write the metric as $\dd r^2+a^2r^2\dd\theta^2$ with $\theta$ of period $2\pi$. Smooth it inside $r<\eps$, replacing $ar$ by a positive interpolation (for $r>0$) between $r$ near zero and $ar$ near $\eps$. Use a cutoff taking values in $[0,1]$, so the total area tends to the original area. From the smooth surface to the cone surface collapse $r\le\eps$ to the tip and map $[\eps,2\eps]$ linearly onto $[0,2\eps]$, preserving the angle outside the collapsed disk. Use the identity elsewhere. This degree-one map homotopic to the identity is $2$-Lipschitz independently of $a$. In the transition annulus the new radius is at most the old one, and the radial derivative is two. Transfer the bases through the map. On an orientable cone surface the same argument transfers a pair of algebraic intersection one with the product bound. This assertion concerns intersection of homology classes. The smooth proof of a transverse single geometric crossing does not by itself control intersections at cone tips.
+
+\section{A consequence for equilibrium winding currents}\label{sec:wind}
+
+Here $S$ is orientable and homology has real coefficients unless indicated otherwise. Let $X_t$ be Brownian motion with generator $\Delta/2$ in a fixed metric of area $A$. A closed one-form measures the Stratonovich integral $\int_0^T\eta\circ\dd X_t$. A change of representative adds a bounded endpoint term. The joint large-deviation rate for the mean homology is denoted by $G(h)$. We use the standard identification of the rate with the Legendre dual of the principal eigenvalue of the tilted generator as in Ref.~\cite{gm}. For $h\in H_1(S;\R)$ set
+\[
+ \mathcal L(h)=\lim_{v\to\infty}\frac{\sqrt{2G(vh)}}{v}.
+\]
+
+\begin{proposition}\label{p:rate}
+The limit exists, and $\mathcal L(h)=\norm{h}_{\st}$, the stable norm. In particular there are integral classes $h_1,\ldots,h_{2g}$ forming a basis modulo two such that
+\begin{align}
+ \left(\prod_{i=1}^{2g}\mathcal L(h_i)\right)^{1/(2g)}
+ &\le C\log(2g)\sqrt{A/g},\label{costbasis}\\
+ \min_{|\Int(h_i,h_j)|=1}\mathcal L(h_i)\mathcal L(h_j)
+ &\le C A\log^2(2g)/g .\label{costpair}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+We recall the argument for the limit to make the probabilistic dependence explicit. Use the characterization of the stable norm by duality with the comass norm on cohomology, and by the infimum of total length with absolute real multiplicities over cycles representing $h$ \cite{muetz}. For a smooth closed representative $\eta$ the tilted generator is
+\[
+ \frac12\Delta+\eta^\sharp\cdot\nabla+
+ \frac12\operatorname{div}(\eta^\sharp)+\frac12|\eta|^2 .
+\]
+Its terms linear in $\eta$ are formally skew-adjoint. Multiply the eigenvalue equation by the positive eigenfunction and integrate to bound the principal eigenvalue by $\norm{\eta}_\infty^2/2$. Taking the infimum over representatives and then the dual supremum gives
+$G(vh)\ge v^2\norm{h}_{\st}^2/2$.
+
+For the reverse bound let $J$ be any smooth divergence-free vector field representing $h$, in the sense that $\int_S\eta(J)\,\dd A=\langle[\eta],h\rangle$. Take a smooth positive probability density $\rho$ relative to area. If $\exp u$ is the positive eigenfunction, its eigenvalue $\Lambda$ satisfies
+\[
+ 2\Lambda=\operatorname{div}(\eta^\sharp+\nabla u)+|\eta+\dd u|^2 .
+\]
+Multiply by $\rho$, integrate by parts and complete the square against $vJ+\nabla\rho/2$. The cross term $\int_S J\cdot\nabla\log\rho\,\dd A$ vanishes. Taking the supremum over tilts gives
+\begin{equation}\label{testcurrent}
+ G(vh)\le\frac12\int_S
+ \frac{v^2|J|^2+|\nabla\rho|^2/4}{\rho}\,\dd A .
+\end{equation}
+First send $v$ to infinity for fixed $J,\rho$. Approximate $\rho\propto |J|$ by normalized $\sqrt{|J|^2+\epsilon^2}$ to get $\limsup_{v\to\infty}\sqrt{2G(vh)}/v\le\int_S|J|\,\dd A$ for $J\ne0$. The zero class is immediate. Smooth currents can approximate the stable norm arbitrarily closely. Indeed, take a finite real combination of oriented rectifiable loops of total mass close to the infimum, approximate by smooth curves in general position, and resolve transverse self-intersections in the oriented manner with arbitrarily small length increase. Replace each simple oriented loop by an average of nearby parallel loops with a smooth probability density supported inside a tubular neighborhood. This is a smooth divergence-free current of the same class with mass converging to the loop length. Add with the given real coefficients.
+
+For the final assertions use the minimizing basis in the proof of Corollary~\ref{c:pair} and orient its geodesics arbitrarily. Their stable norms are at most their lengths, and the determinant argument of Corollary~\ref{c:pair} applies. By Theorem~\ref{t:integral}, \eqref{costbasis} alone also holds on an integral basis, possibly a different one.
+\end{proof}
+
+In particular the functional in \eqref{kvol} is determined by the far tails of the rate together with the marked intersection form.
+\begin{equation}
+ \KVol(S)=A\sup_{h,h'\ne0}
+ \frac{\abs{\Int(h,h')}}{\mathcal L(h)\mathcal L(h')}.
+\end{equation}
+This follows from bilinearity and the real cycle description of the norm. It concerns the rate for a fixed surface, with the long observation limit taken first. It asserts no uniform rate of convergence in the speed over degenerating geometries. Equation~\eqref{kvolbound} fixes the order of the best possible geometric constraint on this quantity for the full class of metrics.
+
+\subsection*{Scope}
+The conjecture numbering used above refers to the arXiv version of Ref.~\cite{bkp}. All arguments for the surface inequality are given here to facilitate independent verification. The integral proof builds a possibly different basis from the mod-two minimizer. The single geometric intersection in Corollary~\ref{c:pair} uses the extra minimization of the product. Odd intersection alone would be insufficient.
+
+\begin{thebibliography}{99}
+\bibitem{bkp} Florent Balacheff, Steve Karam, and Hugo Parlier, \href{https://doi.org/10.1007/s00208-021-02150-5}{The minimal length product over homology bases of manifolds}, Math. Ann. \textbf{380}, 825--854 (2021).
+
+\bibitem{katz} Mikhail Katz and Stéphane Sabourau, \href{https://doi.org/10.1090/proc/16985}{Logarithmic systolic growth for hyperbolic surfaces in every genus}, Proc. Amer. Math. Soc. \textbf{153}, 325--330 (2025).
+
+\bibitem{bmm} Peter Buser, Eran Makover, and Bjoern Muetzel, \href{https://doi.org/10.1007/s00229-024-01595-7}{Some counterexamples in surface homology}, Manuscripta Math. \textbf{175}, 905--919 (2024).
+
+\bibitem{bps} Florent Balacheff, Hugo Parlier, and Stéphane Sabourau, \href{https://doi.org/10.1007/s00039-012-0147-x}{Short Loop Decompositions of Surfaces and the Geometry of Jacobians}, Geom. Funct. Anal. \textbf{22}, 37--73 (2012).
+
+\bibitem{muetz} Daniel Massart and Bjoern Muetzel, \href{https://doi.org/10.1007/s00229-013-0615-0}{On the intersection form of surfaces}, Manuscripta Math. \textbf{143}, 19--49 (2014).
+
+\bibitem{boulQ} Julien Boulanger, \href{https://julien-boulanger.github.io/webpage/assets/Research_Statement_en.pdf}{Research statement}, Section on behaviour with the genus, pp. 7--8, accessed December (2026).
+
+\bibitem{boul} Julien Boulanger, \href{https://arxiv.org/abs/2310.00130}{Lower bound for KVol on the minimal stratum of translation surfaces}, arXiv:2310.00130 (2023).
+
+\bibitem{jiang} Manman Jiang and Huiping Pan, \href{https://doi.org/10.1112/blms.70030}{Algebraic intersection strength for hyperbolic surfaces}, Bull. Lond. Math. Soc. \textbf{57}, 1285--1304 (2025).
+
+\bibitem{frt} Jittat Fakcharoenphol, Satish Rao, and Kunal Talwar, \href{https://doi.org/10.1016/j.jcss.2004.04.011}{A tight bound on approximating arbitrary metrics by tree metrics}, J. Comput. Syst. Sci. \textbf{69}, 485--497 (2004).
+
+\bibitem{bdmm} Peter Buser, Achintya Dey, Eran Makover, and Bjoern Muetzel, \href{https://arxiv.org/abs/2609.30561}{Short homology bases for translation surfaces}, arXiv:2609.30561 (2026).
+
+\bibitem{gm} Artem Galkin and Mauro Mariani, \href{https://arxiv.org/abs/2406.17683}{Asymptotic Properties of Random Homology Induced by Diffusion Processes}, arXiv:2406.17683 (2024).
+\end{thebibliography}
+\end{document}
