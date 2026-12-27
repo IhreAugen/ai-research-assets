@@ -1,0 +1,645 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{quiet}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={How a period kernel sets the cost of a stochastic pump}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} STOCHASTIC PUMPS \quad / \quad A fixed period kernel}
+\fancyhead[R]{\small\sffamily\color{quiet} Research draft \enspace$\cdot$\enspace 28 December 2026}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}How a period kernel sets the cost\\ of a stochastic pump\par}
+\end{center}
+
+\newcommand{\at}{\operatorname{artanh}}
+\newcommand{\inv}{\mathcal I}
+\newcommand{\sig}{\Sigma}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{abstract}
+A three-state pump is observed once per period at a fixed phase. We know its
+transition matrix, net winding and an upper bound on mean jumps. Two explicit
+families match in the last two data, the invariant distribution and even the
+determinant of the matrix. Their minimum entropy productions differ at first
+order in the winding, by about 21\% of the smaller value. To solve the harder
+family we sort arbitrary competing flux histories and charge the cost of
+inversions to a linear statistic of the measured matrix. A one-dimensional
+problem per edge then gives a matching protocol and an exact budget derivative.
+We give a finite range for the result with switchable gates and prove equality
+of the infima for strictly positive rates at sufficiently small winding.
+A separate bound needs no choice of gate order or small-current assumption.
+\end{abstract}
+
+\section{Which experiment fixes a thermodynamic cost?}
+
+Let the three oriented edges be $1=AB$, $2=BC$, $3=CA$. All states are even
+under reversal. Write $M(0)=I$, $\dot M=M Q(t)$ for the row propagator with
+integrable, periodic rates. Normalize the period to one. The data are
+\[
+ P=M(1),\qquad J=\int_0^1 j_e(t)\,\dd t,\qquad A\le B.
+\]
+Here $\pi P=\pi$, $p(t)=\pi M(t)$, and $\pi$ is strictly positive. We take
+$P$ irreducible so $\pi$ follows from the data. Periodicity makes $J$ independent
+of $e$. Orient for $J>0$. On edge $e=ij$ set
+\begin{align}
+ f_e=p_i Q_{ij},\quad g_e=p_j Q_{ji},\quad
+ a_e=f_e+g_e,\quad j_e=f_e-g_e,\quad r_e=j_e/a_e, \nonumber\\
+ A=\sum_e\int a_e\,\dd t,\qquad
+ \sig=\sum_e\int a_e\phi(r_e)\,\dd t,\qquad
+ \phi(r)=2r\at r. \label{def}
+\end{align}
+An inactive edge contributes zero. A one-way positive flux costs infinity.
+We use entropy in units of $k_{\rm B}$ for the path reversal with reversed
+driving, initialized at the forward final distribution. This is the ordinary
+total entropy production of the jump process. We assign no additional cost
+to moving the controls.
+
+At each time there must exist a positive reversible distribution for $Q(t)$.
+It may change in time. A gate can close in both directions. Section~\ref{pos}
+also treats rates positive throughout the cycle. In either case the infimum
+$V(P,J,B)$ is over all protocols producing the specified data exactly. We
+restrict to feasible data. A protocol chosen in advance can be written using
+its deterministic ensemble probabilities $p(t)$.
+
+Periodically driven inference from observed jumps and waiting times
+\cite{har} uses different data. Emulating steady currents by pumps \cite{raz}
+controls period averages. Fixed-activity optimal transport \cite{dechant}
+minimizes a cost of motion between marginal distributions, which here coincide.
+Factoring a stochastic matrix into elementary gates \cite{robert} does not
+prescribe winding, activity or the entropy price of a factor. Our question is
+which costs remain possible on a single fiber of the period map.
+
+\section{Bounds without a gate ansatz}
+
+\paragraph{The sharp baseline.}
+Since $\phi''(r)=4/(1-r^2)^2$, Jensen's inequality gives
+\begin{equation}
+ \sig\ \ge\ A\,\phi(3J/A)\ \ge\
+ \sig_0(J,B)=6J\at(3J/B). \label{base}
+\end{equation}
+The perspective decreases strictly with $A$. Finite cost requires $B>3J$.
+Equality requires all active $r_e=3J/B$ almost everywhere and $A=B$.
+If $P$ is free, repeat the order $123$ sufficiently many times, sending
+$J/n$ along each edge in each round while holding $r_e$ at this value.
+Use $f_e=(a_e+j_e)/2$, $g_e=(a_e-j_e)/2$ and divide by the respective
+source masses. Each stroke has a reversible generator, all masses stay
+positive and each round restores the initial distribution. This works for
+any prescribed interior $\pi$. At $J=0$ the free-kernel minimum is zero.
+
+\paragraph{A stronger use of the determinant.}
+Liouville's formula and periodicity imply
+\begin{equation}
+ D=-\log\det P
+ =\sum_e\int a_e\,w_{ij}(p)\,\dd t,\qquad
+ w_{ij}(p)=\frac12\left(\frac1{p_i}+\frac1{p_j}\right).
+ \label{det}
+\end{equation}
+Indeed the remaining integrand in $-\operatorname{tr}Q$ is
+$\sum_{ij}j_{ij}(1/p_i-1/p_j)/2=-\sum_i\dot p_i/(2p_i)$, with one
+orientation per edge. Its integral vanishes. Since $w_{ij}\ge 2/(p_i+p_j)$,
+\[
+ A\le L:=\min(B,D/2).
+\]
+This argument also holds on larger finite networks. The factor two is
+sharp without a lower mass floor, as seen by concentrating equilibrium
+traffic on a pair with equal masses tending to $1/2$.
+
+\begin{proposition}[An interval test on the entries of $P$]\label{interval}
+Write $h_e=\pi_iP_{ij}+\pi_jP_{ji}$, $m_0=\min_i\pi_i$, and let
+\[
+ \eta=D(1-\ee^{-D}), \qquad
+ \eta\ \leftarrow\ \min\{\eta,L^2/(m_0-L)\}\quad\text{if }L<m_0.
+\]
+Set $\ell_e=\max\{J,h_e-\eta\}$ and $u_e=h_e+\eta$. Choose
+$x_e=\min(u_e,\max(\ell_e,z))$ with $\sum_e x_e=\min(L,\sum_e u_e)$.
+Then every feasible protocol satisfies
+\begin{equation}
+ \sig\ \ge\ \sum_e 2J\at(J/x_e). \label{test}
+\end{equation}
+\end{proposition}
+\begin{proof}
+For one trajectory let $N$ count its jumps. The absolute difference
+between the number on edge $e$ and the indicator of endpoints $ij$ or $ji$
+is at most $N\1_{\{N\ge2\}}$. Thinning an inhomogeneous Poisson process
+of integrated intensity $D$ gives the stated first radius. Alternatively
+$\dd S_{\cdot j}$ for $S=\operatorname{diag}(\pi)M$ receives the initial-label
+distribution $S_{\cdot i}/p_i$ times each incoming flux from $i$.
+For any column, mass that arrived from a different initial state by time $t$
+is bounded by the activity spent up to $t$. Its normalized fraction is at
+most $\int_0^t\sum_e a_e\,\dd s/(m_0-L)$. A unit flux affects at most two
+entries in $h_e$. Replacing its initial-label distribution by the unit vector
+at the source thus incurs an integrated error at most $L^2/(m_0-L)$.
+With this replacement the result is exactly $\int a_e$. Jensen on each
+edge now gives the objective in \eqref{test} at the unknown true activities.
+Each summand is strictly decreasing and convex. Equalizing the unconstrained
+coordinates and clipping to the intervals minimizes their sum.
+\end{proof}
+
+For $P=I+O(J)$, fixed interior $\pi$ and bounded $B/J$, the intervals have
+width $O(J^2)$. If every $h_e/J$ stays above $1$ by a fixed margin,
+\eqref{test} has the correct leading cost whenever a feasible protocol
+has constant ratio on each edge up to $O(J)$. The next result gives an
+exact finite-current value.
+
+\section{Two kernels with identical scalar data}\label{recipe}
+
+Take $\pi=(c,c,c)$ with $c=1/3$. In order $123$ each edge moves net mass $J$.
+At the start of its stroke the two masses $(l_e,h_e^0)$ are respectively
+$(c,c)$, $(c+J,c)$, $(c+J,c-J)$. Write $h=h_e^0$, $l=l_e$ and
+\[
+ w_e(q)=\tfrac12\big[(l-q)^{-1}+(h+q)^{-1}\big].
+\]
+The coordinate $q$ counts net mass moved within this edge. For a forward
+stroke with ratio $\rho_e(q)$ set
+\begin{align}
+ K_e&=\int_0^J w_e(q)\frac{\dd q}{\rho_e(q)},\quad
+ d_e=\ee^{-K_e}\sqrt{\frac{(l-J)(h+J)}{lh}}, \nonumber\\
+ T_e&=\begin{pmatrix}1-x_e&x_e\\y_e&1-y_e\end{pmatrix}_{ij},
+ \quad x_e=\frac{h+J-d_e h}{l+h},\quad
+ y_e=\frac{l-J-d_e l}{l+h}. \label{gate}
+\end{align}
+The third state is unaltered. The determinant of the block follows by
+integrating the two escape rates. Together with the final masses it
+determines the block. The formula also holds with backtracking if
+$K_e=\int w_e(q)a_e\,\dd t$ and the net transfer is $J$. Endpoint factors in
+$\prod_e d_e$ telescope.
+
+\paragraph{The measured kernel $P_*$ and its costs.}
+For $R=(1/2,3/4,1/3)$ choose
+\begin{equation}
+ \lambda_e^0=\frac{2R_e^2}{3(1-R_e^2)},\qquad
+ \rho_e^0(q)=\sqrt{\frac{\lambda_e^0w_e(q)}{2+\lambda_e^0w_e(q)}}.
+ \label{star}
+\end{equation}
+Use these in \eqref{gate} to define $K_e^*$ and $P_*=T_1T_2T_3$,
+$D_*=\sum_e K_e^*$. For a profile $\rho$ define
+\[
+ \mathcal A(\rho)=\sum_e\int_0^J\frac{\dd q}{\rho_e(q)},\qquad
+ \mathcal S(\rho)=\sum_e\int_0^J2\at(\rho_e(q))\,\dd q .
+\]
+Write $A_*=\mathcal A(\rho^0)$ and $\sig_*=\mathcal S(\rho^0)$.
+A concrete implementation takes $\dot q=3J$ on each third of the period.
+
+\paragraph{A comparison kernel $P_0$.}
+Run two complete rounds of $123$ with transfers $s=0.9J$ and $0.1J$.
+In one round the sum of $\int_0^s w_e(q)\,\dd q$ is
+$U(s)=2\at(3s)+\log(1+3s)$. Set
+\[
+ r_0=\frac{U(0.9J)+U(0.1J)}{D_*},\qquad B_0=\frac{3J}{r_0}.
+\]
+Use this single constant ratio on all six strokes and multiply their
+blocks \eqref{gate}. Each round restores $\pi$ and the determinant of
+$P_0$ is $\exp(-D_*)$. Splitting into two rounds leaves a free parameter
+for Section~\ref{pos}.
+
+\begin{theorem}[A fixed-kernel minimum]\label{main}
+For $0<J\le10^{-4}$, both kernels are feasible at the same budget
+$A_*< B_0 <D_*/2$. With switchable gates,
+\begin{align}
+ V(P_*,J,B)&=\sig_* \qquad (B\ge A_*),\nonumber\\
+ V(P_0,J,B_0)&=\sig_0(J,B_0)<V(P_*,J,B_0), \label{exact}\\
+ \lim_{J\downarrow0}\frac{\sig_*-\sig_0(J,B_0)}{J}
+ &=\log 42-3\log(14/5)>0.\nonumber
+\end{align}
+The minimizer at $P_*$ for $B\ge A_*$ has order $123$ and profile \eqref{star},
+up to the time spent moving and waiting. The lower bound holds even
+against competing generators without detailed balance.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{gates.pdf}
+\caption{(a) The active edge changes twice per round. (b) The optimal
+numbers of jumps at $P_*$ differ by edge. The broken line is the common
+per-edge level for $P_0$. (c) Excess over the current and budget baseline.
+In the shaded interval the solid line is the minimum for $P_*$. Outside
+it the solid line is a feasible upper bound. The dashed line is obtained
+from $P_*$ alone with $J,B_0$ by \eqref{test}.}
+\end{figure}
+
+\paragraph{Recognizing the family from measurements.}
+For states numbered $A,B,C$ the entries $P_{CB},P_{AB},P_{CA}$ determine
+$y_2=P_{CB}$, $x_2=(J+c y_2)/(c+J)$, $x_1=P_{AB}/(1-x_2)$ and
+$x_3=P_{CA}/(1-y_2)$. Recover $y_e=(l_e x_e-J)/h_e^0$ and
+$d_e=1-x_e-y_e$, then $K_e$ by \eqref{gate}. Verify the full product and
+$K_e=K_e^*$ before using \eqref{exact}. A failed test makes no assertion of
+infeasibility. In particular, \eqref{test} remains available.
+
+\paragraph{Checks on the scalar data.}
+Along these strokes $2.99<w_e<3.02$ and $|\rho_e^0-R_e|<0.01$.
+Hence $6J<A_*<6.53J$, $D_*<20J$ and $B_0<D_*/2$.
+To see the strict slack, the first and last weights are at least $3$.
+The middle one is at least $3-4.5J$, by convexity of the reciprocal.
+Therefore $D_*\ge 3A_*-(4.5/0.74)J^2$.
+For $s\le10^{-4}$ the expansion of the two elementary functions gives
+$U(s)\le9s-4.5s^2+28s^3$ (bound the terms above the cubic by a geometric tail).
+Thus $[U(0.9J)+U(0.1J)]/(3J)\le3-1.22J$.
+Together these show $B_0>A_*$. The strict inequality of costs follows by
+\eqref{base} once optimality is proved. At $J=0$ the limiting ratios are
+$R_e$ and $9/19$ respectively, giving the logarithms in \eqref{exact}.
+
+\section{Why no other gate history is cheaper}\label{proof}
+
+We prove a little more to identify when the budget matters.
+For $0\le\mu\le 10^{-3}$ use
+\begin{equation}
+ z_e(q)=\mu+\lambda_e w_e(q),\quad
+ \rho_e(q)=\sqrt{z_e(q)/(2+z_e(q))},\qquad
+ \int_0^J w_e/\rho_e\,\dd q=K_e^*. \label{mu}
+\end{equation}
+There is a unique solution with
+$\lambda_e^0-\mu/2.99\le\lambda_e\le\lambda_e^0$ by monotonicity.
+When both masses are within $b:=10^{-3}$ of $c$, we have
+$2.99<w_e<3.02$ and $|\rho_e-R_e|<0.01$.
+These inequalities hold on the forward comparison strokes.
+
+\begin{theorem}[Activity price]\label{price}
+For $P_*,J$ as in Theorem~\ref{main}, the minimum of $\sig+\mu A$ over
+all protocols with these data is $\mathcal S(\rho)+\mu\mathcal A(\rho)$.
+Consequently at $B=\mathcal A(\rho)$,
+$V(P_*,J,B)=\mathcal S(\rho)$ and $\dd V/\dd B=-\mu$ along this branch.
+The budget decreases strictly with $\mu$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{det}, every competitor has $A\le D_*/2<b$. In particular at
+all times, even if its flux elements are reordered, $p_i\ge m=c-b>0$.
+Keep the fluxes rather than the rates when reordering and recover rates
+by division by the new source masses. A sorted control runs all activity
+of edge 1 first, then 2, then 3, preserving internal order. Its entropy
+and activity are unchanged, its terminal marginal is still $\pi$, and
+its propagator can change. Set
+\[
+ q_e(t)=\int_0^t j_e(s)\,\dd s,\quad
+ H=\sum_e\int a_e(r_e-\rho_e(q_e))^2\,\dd t,\qquad
+ \inv=\sum_{f>e}\int_{s<t}a_f(s)a_e(t)\,\dd s\,\dd t .
+\]
+The first two quantities require only the internal order on each edge.
+The last counts inverted pairs in activity units.
+
+\paragraph{A linear statistic of the kernel.}
+Let $S_0=\operatorname{diag}(\pi)$, $S(t)=S_0 M(t)$. For a symmetric
+matrix $W$ with zero diagonal and off-diagonal entries
+$\omega=(W_{AB},W_{BC},W_{CA})$, define
+\[
+ F(K)=\langle W,S_0 T_1(K_1)T_2(K_2)T_3(K_3)\rangle,
+ \qquad \langle W,S\rangle=\sum_{ij}W_{ij}S_{ij}.
+\]
+Choose $\omega$ solving $\nabla F(K^*)=\lambda$. At $J=K=0$ the
+coefficient matrix of this linear system is $I/3$. We give finite
+bounds because the effect of switching order is second order in activity.
+
+Use the maximum absolute row sum norm for transition matrices and
+entrywise sum of absolute values for joint laws. Along $[K^*,K]$ with
+$K$ from the sorted competitor, the factors are stochastic by monotonicity
+in $d_e$. The sum of their distances to $I$ is at most $2b/m$. Indeed,
+the sum of exit integrals is at most $b/m$ at either end, each block
+distance is bounded by twice $1-d_e$, and $1-d_e$ is bounded by its
+exit integral, affine in $K_e$. The derivative of a block has row norm
+at most $1.01$ by \eqref{gate}. Compared to its value at zero current
+and zero $K$, it changes by at most $1.01 b/m+J/m$. Multiplication by
+$S_0$ bounds the entrywise norm by the row norm. Substitution into the
+product shows the coefficient matrix differs from $I/3$ by at most
+$3(1.01)b/m+J/m<0.01$ in maximum row sum norm. Consequently
+\begin{equation}
+ |\omega_e-3\lambda_e^0|<0.09,\quad \|W\|_{\max}<2.7,\quad
+ \omega_2-\omega_1-\omega_3>1.38,\quad
+ \sum_e|\omega_e|<4 . \label{constants}
+\end{equation}
+Here $3\lambda^0=(2/3,18/7,1/4)$. The inverse norm estimate uses
+$(1/3-0.01)^{-1}$ and $|\lambda-\lambda^0|_\infty\le1/2990$.
+Each second derivative of $F$ is bounded by $2.7(1.01)^2$ since the
+second derivative of a single block equals minus its first. Thus
+\begin{equation}
+ F(K)-F(K^*)\ \ge\ \lambda\cdot(K-K^*)-5\norm{K-K^*}_2^2 . \label{taylor}
+\end{equation}
+
+\paragraph{How much can sorting change the statistic?}
+We claim, with $K$ always taken from the sorted competitor, that
+\begin{equation}
+ \langle W,S(1)\rangle-F(K)\ \ge\ \tfrac12\inv-45b H .
+ \label{exchange}
+\end{equation}
+Here and below $S(1)$ refers to the original history. To prove the claim,
+let $u_i=S_{\cdot i}/p_i$, and let $\mathbf e_i$ denote a coordinate
+vector. A unit of directed flux $i\to j$ generates the vector field
+$X_{ij}=u_i(\mathbf e_j-\mathbf e_i)^\tr$. One unit of activity on this
+edge with ratio $r$ generates $X_e=[(1+r)X_{ij}+(1-r)X_{ji}]/2$.
+For different gates $e=ij$, $f=jk$ in cyclic order and third gate $g=ki$,
+the difference between order $ef$ and order $fe$ per product of
+infinitesimal activities is
+\begin{align}
+ C_{ef}(S)&=D X_f X_e-D X_e X_f \nonumber\\
+ &=\frac{(1+r_e)(1+r_f)}{4p_j}
+ (u_i-u_j)(\mathbf e_k-\mathbf e_j)^\tr \nonumber\\
+ &\quad-\frac{(1-r_e)(1-r_f)}{4p_j}
+ (u_k-u_j)(\mathbf e_i-\mathbf e_j)^\tr. \label{bracket}
+\end{align}
+Sending mass out of a column does not change its conditional distribution.
+This explains why only flux entering the common vertex contributes.
+At $S_0$ the contraction with $W$ is
+\[
+ \langle W,C_{ef}(S_0)\rangle
+   =\tfrac32(r_e+r_f)(\omega_g-\omega_e-\omega_f).
+\]
+For $12$ and $23$ the last factor is negative, for $31$ positive.
+In the direction of inverted order minus sorted order, its signed value
+is at least $1.38$. At the reference ratios $\rho_e(q_e)$ the sum
+of any two is at least $0.81$. Departures $\delta_e=r_e-\rho_e(q_e)$
+lose at most $6(|\delta_e|+|\delta_f|)$ in the contraction.
+
+The prefix changes each $u_i$ from $\mathbf e_i$ by at most $2b/m$ in
+one-norm. From \eqref{bracket} the entrywise norm of $C_{ef}(S)$ is
+at most $4/m<12.1$, and its change from $S_0$ is at most
+$(8/m^2+12/m)b<111b$ (use $|1/p_j-3|\le3b/m$).
+An adjacent swap preserves the masses after the two elements. Its effect
+then propagates by the same stochastic matrix on the right, of distance
+at most $2b/m<14b$ from the identity. The total error in the contracted
+bracket is bounded by $2.7(111+14\cdot12.1)b<0.77$.
+Since $6|x|\le0.2+45x^2$, each inverted pair therefore contributes at least
+\[
+ \tfrac32(1.38)(0.81)-0.77-0.4-45(\delta_e^2+\delta_f^2)
+ \ >\ \tfrac12-45(\delta_e^2+\delta_f^2)
+\]
+per product of activities, to leading order.
+
+Here are details justifying summation for nonsmooth controls. Use total
+activity as clock, omitting waiting. Approximate the six nonnegative
+directed shares by interval averages on successively finer dyadic meshes.
+They converge in $L^1$ and preserve integrated currents. Within each cell
+split the averaged field into separate edge strokes with its ratios. The
+state error per cell is $O(\text{mesh}^2)$ by bounded first derivatives.
+For an adjacent swap of lengths $x,y$ the remainder beyond
+$xy C_{ef}$ is $O(xy(x+y))$, uniformly on the positive mass region by
+bounded derivatives of the flows and vanishing on both axes. Stable
+sorting swaps each inverted pair just once. The sum of length products
+is at most $b^2$, so the remainders vanish. Accumulated errors from
+using the starting $\rho_e(q_e)$ of a cell also vanish by smoothness.
+Each squared deviation pairs with at most $b$ activity. Finally $H$
+passes to the limit by continuity of $a(r-\rho)^2$ in the directed shares,
+extended by zero at $a=0$, and uniform convergence of $q_e$. Pairs within
+one cell have vanishing total product measure. Both endpoint maps
+converge by continuous dependence, including the sorted map via
+\eqref{gate}. These facts prove \eqref{exchange}.
+
+\paragraph{Closing the bound.}
+Since $\phi(\rho)-\rho\phi'(\rho)=-z$, strong convexity gives
+\[
+ \phi(r_e)+\mu+\lambda_e w_e(q_e)
+   \ \ge\ r_e\phi'(\rho_e(q_e))+2\delta_e^2 .
+\]
+After multiplication by activity, the first term on the right integrates
+to a primitive evaluated between $0$ and $J$, even with backtracking.
+The reference stroke has equality. Subtraction gives
+\[
+ \sig+\mu A-\mathcal S(\rho)-\mu\mathcal A(\rho)
+       +\lambda\cdot(K-K^*)\ \ge\ 2H.
+\]
+The same primitive trick yields
+$K_e-K_e^*=\int a_e w_e(q_e)(1-r_e/\rho_e)\,\dd t$, hence
+$\norm{K-K^*}_2^2\le (3.02/0.32)^2 b H<90bH$ for $H>0$, with zero
+on both sides if $H=0$. Add \eqref{exchange} and \eqref{taylor} to
+the preceding cost inequality. The statistic at the measured kernel
+cancels $F(K^*)$, and we obtain
+\begin{equation}
+ \sig+\mu A-\mathcal S(\rho)-\mu\mathcal A(\rho)
+ \ \ge\ (2-495b)H+\tfrac12\inv\ \ge\ \tfrac32 H+\tfrac12\inv .
+ \label{stability}
+\end{equation}
+This proves the global assertion. Zero inversion mass forces the three
+activity measures to occupy ordered intervals up to null sets and waiting.
+Zero $H$ fixes the ratio along each transfer. Taking $\mu=0$ proves
+Theorem~\ref{main}.
+
+\paragraph{The active budget.}
+Let $v(z)=\sqrt{1+2/z}$ and on each stroke put
+$Z_n=\int_0^J w_e^n[-v'(z_e)]\,\dd q$. At fixed $K_e^*$, differentiation
+gives $\lambda_e'=-Z_1/Z_2$ and
+$\mathcal A_e'=-(Z_0-Z_1^2/Z_2)<0$. Strictness holds because $w_e$
+varies on every stroke. Differentiating $2\at(1/v)$ with respect to $v$
+gives $-z$. Thus $\mathcal S'=-\mu\mathcal A'$ as the $K_e^*$ stay fixed.
+For any $A\le\mathcal A(\rho)$, \eqref{stability} proves the constrained
+minimum. This completes the proof.
+\end{proof}
+
+\paragraph{Which parts survive changing the example?}
+The sign argument works for any interior $\pi$ and fixed limiting
+$0<R_e<1$ with
+\[
+ \frac{2R_2^2}{1-R_2^2}>
+ \frac{2R_1^2}{1-R_1^2}+\frac{2R_3^2}{1-R_3^2}.
+\]
+Replace $3$ in the denominator of \eqref{star} by $w_{ij}(\pi)$.
+At zero current the system for $\omega$ is diagonal with entries
+$1/w_{ij}(\pi)$, and $3/2$ in the bracket becomes $1/(2\pi_j)$.
+The strict signs persist. On a compact neighborhood with positive
+masses the bounded-derivative estimates give a loss $O(A)H$ and a
+positive multiple of $\inv$, using Young's inequality with a sufficiently
+small constant loss per pair. Since $D=O(J)$, this proves the same
+minimum at $\mu=0$ for sufficiently small $J$, with a threshold depending
+on the parameters. We use the explicit range only for \eqref{star}.
+
+\section{Leaving every edge open}\label{pos}
+
+\begin{proposition}[Exact data, positive rates]\label{positive}
+For all sufficiently small $J>0$ the two infima in \eqref{exact} at
+budget $B_0$ are unchanged if all rates must be strictly positive.
+Neither infimum is then attained. The same approximation works for
+$P_*$ at $B=A_*$ and along \eqref{mu} at its corresponding budget.
+\end{proposition}
+\begin{proof}
+We give the endpoint correction explicitly. In a closed-gate protocol
+write $v=1/\rho$ for the activity per unit net mass. Before introducing
+leakage, create slack by replacing $v$ on the first stroke of edge 1 by
+\[
+ v(q)+s\left(w(q)-\frac{\int w^2\,\dd q}{\int w\,\dd q}\right)
+\]
+with $s>0$ small. This preserves $K$ exactly and reduces activity by a
+strictly positive constant times $s$ at fixed $J$ by Cauchy--Schwarz.
+The coefficient can be very small. The cost converges to the desired
+value as $s\downarrow0$.
+
+Use nominal net-mass coordinates on each edge. Vary the nominal forward
+and backward flux densities from $(v\pm1)/2$ to
+$x_e(v+c_e\pm1)/2$ with $x_e$ near one and $c_e$ near zero.
+Divide by actual source masses. Set the reversible weights on the active
+pair in the ratio required by these two rates, take the third weight equal
+to the source weight and normalize to a distribution $\beta$. Add rates
+$\epsilon\beta_j$ from $i$ to $j$ on both inactive pairs per unit of
+nominal net mass. This enforces detailed balance and all rates are
+positive when $\epsilon>0$. Solutions depend smoothly on the parameters,
+including pulse lengths through zero by local continuation of the ODE.
+The computed schedule can be replayed open loop.
+
+Impose the three integrated edge currents and the three symmetric
+endpoint entries $h_e$ of Proposition~\ref{interval}. They fix the
+margins of $S(1)$ and all but one of its remaining degrees of freedom.
+Take the last measurement to be
+$C=\sum_{ij=AB,BC,CA}(S_{ij}(1)-S_{ji}(1))$.
+With zero leakage, the Jacobian of the first six equations in $(x,c)$
+is block triangular with diagonal blocks $JI$ and $JI+O(J^2)$ at
+$s=0$. This follows from the first-order endpoint fluxes, and the
+first block is exact. Eliminate these six variables. A pulse rearrangement
+that preserves integrated fluxes changes the compensating $c_e$ by $O(J)$
+per unit rearrangement. It therefore changes the leading quadratic term
+of $C$ only at order $J^3$, since the first-order term of $C$ is fixed
+by the currents. All expansions here concern derivatives at zero leakage,
+$s=0$ and fixed nominal profiles. They follow by two iterations of the
+smooth flux equation on intervals rescaled to unit length.
+
+For clarity, at zero current the contribution to $C$ of order $ef$
+minus $fe$, for cyclic neighbors, is
+$-d_{ef}=-\tfrac92(1+v_e v_f)$ per product of net masses.
+This follows by contracting \eqref{bracket} with the antisymmetric
+matrix having entry $+1$ on each clockwise pair and multiplying by
+$v_e v_f$. Only the limiting $v_e$ enter this coefficient.
+
+\emph{For $P_*$.} Split edge 3 in its internal order. Put fraction $t$
+before edge 1, fraction $u$ between 1 and 2 and the rest at the end.
+Use the original nominal profile of 3 throughout. The rearrangement
+preserves integrated fluxes. For the reduced last equation,
+\[
+ J^{-2}\partial_u C=d_{23}+O(J),\qquad
+ J^{-2}\partial_t C=d_{23}-d_{31}+O(J).
+\]
+Indeed moving 3 before 2 reverses $23$, and moving it further to the
+front also restores cyclic order $31$. For $(v_1,v_2,v_3)=(2,4/3,3)$
+these derivatives have opposite signs and the ratio
+$d_{23}/(d_{31}-d_{23})=5/2$. With \eqref{mu} the limiting $v_e$ are
+unchanged by the fixed-$K$ condition. The implicit function theorem
+solves exactly for $t$ with $t/u=5/2+O(J)+o(1)>0$ when $u=s^2$ and
+$\epsilon=s^4$ at fixed small $J$. At $u=\epsilon=0$ the slack
+perturbation alone has left the kernel unchanged for every $s$.
+Thus all other compensations are $O_J(s^2)$.
+
+\emph{For $P_0$.} Vary the fraction $\theta$ in the first round near
+$0.9$, keeping the nominal ratio fixed. At $s=0$ the fractions of
+pair products in cyclic order are
+$1-\theta(1-\theta)$ for $12$ and $23$, and $\theta(1-\theta)$ for $31$.
+The three limiting $v_e$ are equal. Hence the remaining derivative is
+$J^{-2}\partial_\theta C=d_{12}(1-2\theta)+O(J)$, nonzero.
+Use $\epsilon=s^2$. The seven equations again have a solution with
+adjustments $O_J(s^2)$.
+
+In both cases slack dominates these adjustments at each fixed $J$,
+and the leakage costs tend to zero because forward and reverse leakage
+on a pair vanish together. Thus each protocol in the sequence obeys the
+exact data and budget. At $P_*$ strict positivity forces $\inv>0$.
+At $P_0$, equality in \eqref{base} would give positive clockwise flux
+bias on all three edges simultaneously, violating the zero cycle
+affinity of a reversible generator. These prove nonattainment.
+\end{proof}
+
+\section{Data resolution and numerical tests}
+
+At $J=10^{-4}$ we find $D_*\simeq0.00189995316$ and
+$B_0\simeq0.00063334367$. Table~\ref{numbers} shows the cost per unit
+current. The kernel-specific penalty is already visible in \eqref{test}.
+For a fixed kernel, tightening the budget just below $A_*$ has a much
+smaller effect. At $\mu=10^{-3}$ and this $J$, saved activity is
+$4.66\times10^{-22}$ and added entropy is $2.33\times10^{-25}$.
+The strict derivative is analytic. Its size here would be hard to detect.
+
+\begin{table}[ht]
+\centering
+\caption{Cost per $J$. At the two larger currents the last column is an
+attainable value with no assertion of optimality.}\label{numbers}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+$J$ & $P_0$ minimum & $P_*$ interval bound & $P_*$ three gates\\
+\midrule
+$0.0001$ &3.088798&3.711696&3.737557\\
+$0.001$  &3.088261&3.514403&3.736549\\
+$0.005$  &3.085893&3.104190&3.732147\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corresponding matrices, rescaled to show their small entries, are
+\begin{align*}
+ 10^4(P_*-I)&\simeq
+ \begin{pmatrix}-7.49707&4.49775&2.99932\\
+  1.50097&-4.99764&3.49667\\5.99610&0.49989&-6.49599\end{pmatrix},\\
+ 10^4(P_0-I)&\simeq
+ \begin{pmatrix}-6.33143&4.66379&1.66764\\
+  1.66764&-6.32988&4.66223\\4.66379&1.66609&-6.32988\end{pmatrix}.
+\end{align*}
+The exact data are given by products of \eqref{gate}. Rounding those
+data and testing for exact membership in a lower-dimensional family
+would be unstable.
+
+\paragraph{A one-sided tolerance for the measured matrix.}
+Keep the same $\pi,J$ and suppose a nearby kernel $\widehat P$ has
+$\min(B,-\tfrac12\log\det\widehat P)\le b$. The same proof up to
+\eqref{stability} with $\mu=0$ gives
+\[
+ V(\widehat P,J,B)\ge \sig_*-
+ \langle W,S_0(\widehat P-P_*)\rangle
+ \ \ge\ \sig_*-2.7\sum_{ij}\pi_i|\widehat P_{ij}-(P_*)_{ij}|.
+\]
+The uncancelled endpoint term is the only change. In particular a
+weighted entrywise error below $2.4\times10^{-5}$ at $J=10^{-4}$
+still gives a strict increase over the baseline at $B_0$. This does not
+cover errors in the current or initial distribution.
+
+\paragraph{Independent checks.}
+The companion code uses 55-digit scalar quadrature and compares 46
+sets of three protocols (including a one-round control) to numerical
+integration of the forward equation, directed counts and entropy.
+It also checks all six orders at four currents. The positive-rate tests
+at $J=10^{-4}$ use the slack already present for $P_*$ at $B_0$ and
+take $\epsilon=u^2/8$ with no preliminary slack perturbation.
+They use multiplicative changes to $v_e$, an equivalent local choice
+of parameters. They test the correction numerically. They do not
+supply an explicit threshold in Proposition~\ref{positive}. We retain
+60-digit quadrature for the small budget changes. Floating-point
+and quadrature errors in the tables are independent of the analytic
+optimality argument.
+
+\paragraph{Scope.}
+The explicit family supplies measured kernels with a proved,
+attainable gap even after controlling the determinant. The proof
+uses a strict ordering of switching preferences. For general matrices
+that ordering may be cyclic, the data need not admit three strokes,
+and \eqref{test} need not be sharp. We leave a global classification
+of such fibers and the minimum for arbitrarily tight feasible budgets
+open.
+
+\begin{thebibliography}{9}\small
+\bibitem{har} P. E. Harunari, C. E. Fiore and A. C. Barato,
+Inference of entropy production for periodically driven systems,
+\arxiv{2406.12792}.
+\bibitem{raz} O. Raz, Y. Suba\c{s}{\i} and C. Jarzynski,
+Mimicking nonequilibrium steady states with stochastic pumps,
+\doi{10.1103/PhysRevX.6.021022}.
+\bibitem{dechant} A. Dechant, Minimum entropy production, detailed
+balance and Wasserstein distance for continuous-time Markov processes,
+\doi{10.1088/1751-8121/ac4ac0}.
+\bibitem{robert} L. Robert, Bang--bang representation of $3\times3$
+embeddable stochastic matrices, \arxiv{2608.08242}.
+\end{thebibliography}
+\end{document}
