@@ -1,0 +1,58 @@
+[
+  {
+    "delta": "0",
+    "rate": "0",
+    "included_sectors": 144,
+    "quantity": "tau",
+    "interval": [
+      "0.83824989824989824",
+      "0.83824989824989825"
+    ],
+    "precision_cost": "102979/122850",
+    "entropy_cost_long": "102979/122850",
+    "mark_rate": "18/5",
+    "tail_upper": "0.00000000000000001"
+  },
+  {
+    "delta": "0",
+    "rate": "7/10",
+    "included_sectors": 144,
+    "quantity": "b_lambda",
+    "interval": [
+      "0.35401253712869326",
+      "0.35401253712869327"
+    ],
+    "precision_cost": "18190195/22218273",
+    "entropy_cost_long": "102979/122850",
+    "mark_rate": "18/5",
+    "tail_upper": "0.00000000000000001"
+  },
+  {
+    "delta": "3/20",
+    "rate": "0",
+    "included_sectors": 144,
+    "quantity": "tau",
+    "interval": [
+      "0.91673827034292150",
+      "0.91673827034292151"
+    ],
+    "precision_cost": "230650789/241523100",
+    "entropy_cost_long": "10514669/10565100",
+    "mark_rate": "18/5",
+    "tail_upper": "0.00000000000000001"
+  },
+  {
+    "delta": "3/20",
+    "rate": "7/10",
+    "included_sectors": 144,
+    "quantity": "b_lambda",
+    "interval": [
+      "0.37678501889230033",
+      "0.37678501889230034"
+    ],
+    "precision_cost": "941663303485/1009767467079",
+    "entropy_cost_long": "10514669/10565100",
+    "mark_rate": "18/5",
+    "tail_upper": "0.00000000000000001"
+  }
+]

@@ -1,0 +1,656 @@
+% Research manuscript for internal review. No authorship or submission assigned.
+% Run tectonic current_proofs.tex in the directory containing the accompanying figures.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Supplemental material on current precision and the arrow of time},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\KL}{D_{\rm KL}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\m}{\mu}
+\newcommand{\mm}{\mu\otimes\mu}
+\newcommand{\Mat}{M-\mu\otimes\mu}
+\newcommand{\dr}{\mathsf T}
+\newcommand{\cmin}{c_*}
+\newcommand{\op}{\operatorname}
+\newcommand{\bV}{V}
+\newcommand{\ui}{u^\flat}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Pl}{P_\lambda}
+\newcommand{\el}{\ell}
+\newcommand{\bmin}{b_-}
+\newcommand{\Gm}[1]{\mathcal G(#1)}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ddp}{\mathrm d\mu}
+\newcommand{\dc}{\mathrm d\gamma}
+\newcommand{\cD}{D_\lambda}
+\newcommand{\ct}{\operatorname{coth}}
+\newcommand{\cs}{\operatorname{csch}}
+\begin{document}
+\title{Supplemental material on current precision and the arrow of time}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+We derive the current variance and discrimination formulas on a common space, prove the sharp comparison by pairing opposite entropy tilts, and discuss the equality cases and numerical checks. All conventions and constants are given explicitly.
+\end{abstract}
+\maketitle
+
+\section{Observables and scope}\label{sc:obs}
+
+This supplement proves the comparison for stationary, time-homogeneous processes. The experiment starts at the invariant probability $\mu$. All coordinates are even under time reversal. The hypotheses are the forward movie and its reversal with equal prior probabilities. One sees jump times and channel labels or the complete diffusion path. An unobserved parallel channel changes the path law and hence the comparison.
+
+The two model classes used below are
+\begin{enumerate}
+\item irreducible continuous-time chains on a finite set, with positive rates in both directions of each channel between distinct sites,
+\item smooth uniformly elliptic diffusions on a closed, connected Riemannian manifold. The generator on functions is
+\begin{equation}
+ Lf=\tfrac12\op{div}_{\mu}(a\,\dd f)+u\cdot\dd f,\qquad
+ \op{div}_{\mu}u=0 .
+ \label{eq:generator}
+\end{equation}
+Here $a$ maps covectors to vectors, is symmetric, and is the covariance per unit time. The probability volume $\mu$ is smooth and strictly positive.
+\end{enumerate}
+For jumps, a current $J_t$ adds real edge increments $d_e$ and their negatives on reverse crossings. For a diffusion it is $\int_0^t d(X_s)\circ\dd X_s$ for a smooth real one-form $d$. Write $j=\E J_t/t$. For $j\ne0$ define
+\begin{align}
+ v_0(d)&=\lim_{t\to\infty}\frac{\Var J_t}{tj^2},\nonumber\\
+ v_\lambda(d)&=\frac{\E[(J_T-jT)^2]}{j^2\E T},\qquad
+ T\sim\op{Exp}(\lambda),\label{eq:price}\\
+ \Pl&=\inf_{d:j\ne0}v_\lambda(d),\qquad P=P_0 .\nonumber
+\end{align}
+The horizon in the second line is independent of the path and $\lambda$ is its rate. Its duration is available to the movie classifier. The clock reads the current alone. The clock's calibration uses the forward ensemble. The same increments are used for all horizons in each minimization. Time-symmetric traffic, explicit waiting times and the duration itself are excluded from the clock. These choices delimit the connection to optimal time estimation \cite{cur} and hyperaccurate currents \cite{hyp,hypd}.
+
+
+Let $S_t$ be the log likelihood ratio between forward and reversed path laws, including the stationary endpoints. Then $\E S_t=\sigma t$, and we take $\sigma>0$ and $k_{\rm B}=1$. With $B(t)$ twice the Bayes error \cite{parr,roldan,fal,hase1}, define
+\begin{align}
+ B(t)&=\E\min(1,\ee^{-S_t})\nonumber\\
+ &=2\Prob(S_t<0)+\Prob(S_t=0),\label{eq:Bdef}\\
+ \tau&=\int_0^\infty B(t)\,\dd t,\qquad
+ b_\lambda=\E B(T).
+\end{align}
+The second equality follows by reversal. The tie term counts all zero-entropy paths, including those with no jumps. Dropping it would already lose sharpness on a ring. In terms of the time spent at negative cumulative entropy \cite{vio,viot}, $\tau$ is twice the expected total such time plus the expected occupation time of zero.
+
+There is another interpretation for diffusions. The entropy martingale $\exp(-S_t)$ is continuous and tends to zero almost surely. For $S_t>0$, conditional on the movie through $t$, its chance of reaching one again is $\exp(-S_t)$. Stop at the first such hit and use bounded convergence, as in the maximal identity \cite{yor}. For $S_t\le0$ the hit is certain, including the present instant. Thus for $L_0=\sup\{s:S_s=0\}$,
+\begin{equation}
+ \Prob(L_0\ge t)=B(t),\qquad \E L_0=\tau .
+ \label{eq:last}
+\end{equation}
+Indeed, the likelihood is a consistent density process for the stationary reversed dynamics and the entropy law of large numbers gives $S_t/t\to\sigma$. Jumps can overshoot zero. Equation~\eqref{eq:Bdef} remains valid in both models. Path overlap has also been studied through maximal agreement couplings \cite{mexit}. No construction of a coupling is required here.
+
+\section{A variance problem in local form}\label{sc:variance}
+
+Write $\dr d$ for the instantaneous drift of a current and $\|d\|_c^2$ for its steady mean quadratic variation rate. For a chain, fix one orientation $i\to j$ of each channel $e$ and define its two stationary flows $F_e^+=\mu_i k_{ij}^e$ and $F_e^-=\mu_j k_{ji}^e$. Introduce the matrix $F$ with column $F_e^+\mathbf e_i-F_e^-\mathbf e_j$, the traffic $r_e=F_e^++F_e^-$, and the diagonal matrix $M=\diag(\mu)$. Then
+\[
+ \dr d=M^{-1}Fd,\qquad \|d\|_c^2=\sum_e r_e d_e^2 .
+\]
+For a diffusion the Stratonovich correction gives
+\begin{align}
+ \dr d&=d(u)+\tfrac12\op{div}_\mu(a d),\nonumber\\
+ \|d\|_c^2&=\int |d|_a^2\,\ddp .
+\end{align}
+For either model, adding a gradient $\dd f$ adds $f(X_t)-f(X_0)$ to the current and $Lf$ to its drift. In particular $\dr\dd f=Lf$.
+
+
+\subsection{Why an exponential horizon simplifies the problem}
+
+Normalize $j=1$. Solve
+\begin{equation}
+ (\lambda-L)\chi=\dr d-1,\qquad \mu(\chi)=0
+ \label{eq:corrector}
+\end{equation}
+and put $d'=d+\dd\chi$. The mean-zero Poisson solution at $\lambda=0$ exists by irreducibility or ellipticity. For all $\lambda\ge0$,
+\begin{equation}
+ v_\lambda(d)=\|d'\|_c^2+2\lambda\|\chi\|_{L^2(\mu)}^2,\quad
+ \dr d'=1+\lambda\chi .
+ \label{eq:square}
+\end{equation}
+At zero, the corrected centered current is a martingale and a bounded endpoint term does not change the variance rate. At positive $\lambda$, set $Y_t=J_t-t$. Integrate the product rule for $Y_t^2$ and $Y_t\chi(X_t)$ against the exponential density. The initial terms vanish and integration by parts multiplies the expectation at $T$ by $\lambda$. Thus
+\begin{align}
+ \lambda\E Y_T^2
+ &=\|d\|_c^2+2\E[Y_T(\dr d-1)(X_T)],\nonumber\\
+ \E[Y_T(\lambda-L)\chi(X_T)]
+ &=\braket{\dr d-1}{\chi}_\mu
+    +\braket{d}{\dd\chi}_c .
+\end{align}
+Use $-2\braket{L\chi}{\chi}_\mu=\|\dd\chi\|_c^2$ for real $\chi$. This proves Eq.~\eqref{eq:square}. All products have at most polynomial growth in expectation on the compact state spaces considered here. At positive $\lambda$ one can choose any pair $(d',\chi)$ satisfying the constraint and centering, since $d=d'-\dd\chi$ then solves the construction.
+
+\subsection{The inverse quadratic form}
+
+For a linear source $\mu$ and a coercive Hermitian form $Q$, use the notation
+\begin{equation}
+ \Gm{Q}=\braket{\mu}{Q^{-1}\mu}
+ =\sup_f\{2\Re\mu(f)-Q[f]\}.
+ \label{eq:G}
+\end{equation}
+The expression denotes a form inverse on the specified domain. Let $M[f]=\int|f|^2\ddp$ in both models and let $Z=M-\mu\otimes\mu$ mean $Z[f]=M[f]-|\mu(f)|^2$. Put $C[f]=\|\dr^*f\|_c^2$ for the adjoint with source measure $\mu$.
+
+For a finite chain,
+\begin{equation}
+ C=F\diag(1/r_e)F^\T.
+ \label{eq:C}
+\end{equation}
+If $F^\T f=0$, then on each edge $F_e^+f_i=F_e^-f_j$. Nonzero $f$ on a connected network would force all cycle affinities to vanish, contrary to $\sigma>0$. For a diffusion, write $w=a^{-1}u$. Integration by parts gives
+\begin{align}
+ \dr^*f &= fw-\tfrac12\dd f,\nonumber\\
+ C[f]&=\tfrac14\int|\dd f|_a^2\,\ddp
+       +\int |u|_{a^{-1}}^2 |f|^2\,\ddp.
+ \label{eq:cdiff}
+\end{align}
+The cross term vanishes because $\op{div}_\mu u=0$. The result is coercive on $H^1$, by compactness and $\sigma>0$.
+
+The minimum in Eq.~\eqref{eq:square} is
+\begin{equation}
+ \boxed{\quad \Pl=\Gm{C+\tfrac\lambda2 Z}.\quad}
+ \label{eq:gram}
+\end{equation}
+To see attainability let $h=(C+\lambda Z/2)^{-1}\mu$. The weak equation gives
+\[
+ \dr\dr^*h=1-\tfrac\lambda2(h-\mu(h)).
+\]
+Set $d'=\dr^*h$ and $\chi=-(h-\mu(h))/2$. Then $\dr d'=1+\lambda\chi$. For any homogeneous variation $(b,\psi)$ with $\dr b=\lambda\psi$ and $\mu(\psi)=0$ we have
+\[
+ \braket{d'}{b}_c+2\lambda\braket{\chi}{\psi}_\mu
+ =\braket{h}{\lambda\psi}_\mu-\lambda\braket{h}{\psi}_\mu=0 .
+\]
+The squared norm of this feasible pair is $\mu(h)$. Elliptic regularity gives smoothness for a diffusion. At zero rate only the constant-drift representative is needed and any further endpoint gradient leaves the long-time objective unchanged.
+
+\subsection{An explicit clock readout}
+
+Undoing the corrector, $d=d'-\dd\chi$, gives the optimal unit-mean readout for every $\lambda>0$ and an optimal representative at zero,
+\begin{equation}
+ d_e=\frac{F_e^+-F_e^-}{F_e^++F_e^-}\,\frac{h_i+h_j}{2},
+ \qquad d=h\,a^{-1}u
+ \label{eq:readout}
+\end{equation}
+for a channel or diffusion, respectively. In a chain the positive definite matrix $C+\lambda Z/2$ has nonpositive off-diagonal entries and a connected graph. Its inverse is strictly positive by the maximum principle. In a diffusion the same conclusion follows by adding the mean term back to the right side, which is positive since $\mu(h)=\Pl>0$. Thus an optimal current can follow the sign of every local irreversible flow. A balanced channel gets zero weight, even though changing its rate can affect the other weights.
+
+The family of costs is nonincreasing in $\lambda$. Differentiation gives
+\begin{equation}
+ \frac{\dd\Pl}{\dd\lambda}=-\tfrac12\Var_\mu h .
+ \label{eq:deriv}
+\end{equation}
+More generally conjugate $Z/2$ by the inverse square root of $C$. With respect to the resulting nonnegative operator, $\Pl$ is a positive mixture of $(1+\lambda r)^{-1}$ and tends to $1/C[\one]$ at large rates. The mass at $r=0$ is the squared projection on the constant mode in the $C$ inner product. In a diffusion $C[\one]=\sigma/2$. In a chain $C[\one]=\sum_e(F_e^+-F_e^-)^2/r_e$. Equality of the two clock limits requires constant $h$, equivalent to $C\one$ proportional to $\mu$ as a linear functional.
+
+For forward movies of random length, $\E[J_T\mid T]=jT$ and $\Var T=1/\lambda^2$. Consequently,
+\begin{equation}
+ \sup_{d:j\ne0}\op{Corr}(T,J_T)^2
+      =\frac{1}{1+\lambda\Pl}.
+ \label{eq:cor}
+\end{equation}
+The cost in Eq.~\eqref{eq:price} subtracts the known variation of the horizon in this calculation. Using $\Var J_T$ for its numerator would count that variation twice.
+
+
+
+\section{Turning a jump into a segment}\label{sc:lift}
+
+\subsection{The tilted path law}
+
+Use the Cauchy probability $\dc(y)=\dd y/[\pi(1+y^2)]$. Its characteristic function gives the scalar identity
+\[
+ \min(1,\ee^{-s})=\int_\R \ee^{(-1+\ii y)s/2}\dc(y).
+\]
+The stationary endpoint density is included in the definition of $S_t$ even when the initial state is fixed. By path concatenation the conditional expectation with this complex weight is a semigroup, denoted $\exp(-tK_y)$. Reversal preserves the geometric mean of the two path densities and conjugates the phase, so $K_y$ is self-adjoint on $L^2(\mu)$. Cauchy--Schwarz against the two probability laws gives contractivity. Therefore
+\begin{equation}
+ B(t)=\int_\R\braket{\one}{\ee^{-tK_y}\one}_\mu\,\dc(y).
+ \label{eq:mix}
+\end{equation}
+The exchange with probability is justified by the integrable absolute weight $\exp(-S_t/2)$. The scalar integrand in Eq.~\eqref{eq:mix} is nonnegative. In particular $B$ is completely monotone as a probability mixture of exponentials.
+
+In a diffusion, $S_t=2\int w\circ \dd X$. To see this, the reversed process has current velocity $-u$, so the likelihood difference has stochastic coefficient $2a^{-1}u$. Its Stratonovich drift correction is $\op{div}_\mu u=0$, and its forward drift is $2|u|_{a^{-1}}^2$. Applying the product rule to the weighted transition operator gives the Hermitian form
+\begin{align}
+ \mathcal K_y&=D-\ii y A+(1+y^2)U,\label{eq:ky}\\
+ D[f]&=\tfrac12\int|\dd f|_a^2\,\ddp,\qquad
+ A(g,f)=\int\bar g\,u\cdot\dd f\,\ddp,\nonumber\\
+ U[f]&=\tfrac12\int |u|_{a^{-1}}^2 |f|^2\,\ddp.\nonumber
+\end{align}
+It represents $K_y$ in the sense of forms. In particular
+\[
+ \mathcal K_y[f]=\tfrac12\int|\dd f+\ii y f w|_a^2\,\ddp+U[f].
+\]
+The sign uses the stated convention for $S_t$. Equation~\eqref{eq:cdiff} gives $2C=D+4U$, and $4U[\one]=\sigma$.
+
+
+\subsection{Two exact boundary problems for a chain}
+
+Orient a carrying channel along its positive stationary current. Write $J_e=F_e^+-F_e^->0$ and $t_e=\tfrac12\log(F_e^+/F_e^-)>0$. Its entropy increment in that direction is $2t_e$. The matrix form for $K_y$ on vertices has diagonal from the exit rates multiplied by the stationary weights. Its contribution on this channel is
+\begin{align}
+ F_e^+|f_i|^2+F_e^-|f_j|^2
+ -2\sqrt{F_e^+F_e^-}\Re(\ee^{\ii y t_e}\bar f_i f_j).
+ \label{eq:edge}
+\end{align}
+Indeed the reversed process has the same escape rates at stationarity. The jump likelihood therefore has no residence term. A balanced channel $F_e^+=F_e^-=F_e$ contributes $F_e|f_i-f_j|^2$.
+
+Replace each carrying channel by an interval of length $t_e$ with constant weight $J_e$ and velocity $u=1$. Replace each balanced channel by a unit interval of weight $2F_e$ and velocity zero. Require continuous vertex values and $H^1$ regularity on each interval. Use Eq.~\eqref{eq:ky} with ordinary derivatives, $a=1$ and the interval weight times Lebesgue measure in the three forms $D,A,U$. The source $\mu$ and mass $M$ remain concentrated at the vertices. Kirchhoff conservation makes $A$ skew adjoint as a form, and $4U[\one]=\sum_e2J_et_e=\sigma$.
+
+The magnetic square and the three terms of Eq.~\eqref{eq:ky} agree after summing over intervals. Before summing, their difference on an oriented interval is $\ii yJ_e(|f_j|^2-|f_i|^2)/2$, which cancels by conservation. For fixed endpoint values, minimize the lifted $\mathcal K_y$ on a carrying interval. The gauge $g(x)=\ee^{\ii yx}f(x)$ reduces this to the elementary problem $\min \int(|g'|^2+|g|^2)$ with $g''=g$. Its weighted minimum is
+\begin{align}
+ \tfrac{J_e}{2}\big[
+   \ct t_e(|f_i|^2+|f_j|^2)
+   -2\cs t_e\Re(\ee^{\ii yt_e}\bar f_i f_j)\big].
+ \label{eq:dtn}
+\end{align}
+Since $r_e=J_e\ct t_e$ and $2\sqrt{F_e^+F_e^-}=J_e\cs t_e$, the two diagonal discrepancies in Eq.~\eqref{eq:edge} are opposite, $\pm J_e/2$. They cancel at every vertex. Linear interpolation gives the balanced-channel contribution.
+
+There is a second boundary calculation on the same intervals. The form $(D+4U)/2$ has the interior equation $f''=4f$ on each carrying interval. The minimum has diagonal $J_e\ct(2t_e)/2$ and off-diagonal $-J_e\cs(2t_e)/2$. These are respectively the mean of $(F_e^\pm)^2/r_e$ and $-F_e^+F_e^-/r_e$. Again $C$ differs on the diagonal by $\pm J_e/2$ per channel, which cancels. A balanced interval contributes $F_e|f_i-f_j|^2/2$. This proves the second reduction. Neither step changes the clock or takes a diffusion limit.
+
+\subsection{Common formulas}
+
+To shorten notation set $\cD=D+\lambda Z$. Both models now satisfy
+\begin{align}
+ \Pl&=2\Gm{\cD+4U},\label{eq:Pcommon}\\
+ \tau&=\int\Gm{\mathcal K_y}\,\dc(y),\nonumber\\
+ b_\lambda&=\lambda\int\Gm{\mathcal K_y+\lambda M}\,\dc(y).
+ \label{eq:bcommon}
+\end{align}
+These follow from Eqs.~\eqref{eq:gram} and \eqref{eq:mix} since vertex terms commute with interior minimization. At each real $y$ the forms are coercive. Indeed a zero mode would have $U[f]=0$ and $\dd f=0$. The only constant with zero $U$ norm is zero. Compactness, or the direct inequality bounding $\|\dd f\|$ by the magnetic derivative and the potential at fixed $y$, gives the claim. Finiteness after integrating over $y$ follows below.
+
+
+\section{Resolvent comparison}\label{sc:compare}
+
+For all $\lambda\ge0$ define $k(y)=\Gm{\mathcal K_y+\lambda Z}$ and $E=U[\one]=\sigma/4$. In particular $\int k\,\dc=\tau$ at $\lambda=0$. We prove
+\begin{align}
+ \cmin(\Pl-2/\sigma)&\le\int k\,\dc-2/\sigma
+ \le\Pl-2/\sigma,\nonumber\\
+ \cmin&=2\sqrt3-3 .
+ \label{eq:sand}
+\end{align}
+Only the upper estimate at $\lambda>0$ will be used to bound $b_\lambda$.
+
+\subsection{Remove one mode}
+
+Let $\eta(f)=U(\one,f)/E$. Split each test function into its constant $\eta$-mean and an element of $W=\ker\eta$. Every form in $k$ and $\Pl$ respects this splitting because $A$ is skew and $A\one=0$. Equip $W$ with the inner product $\cD$. It is equivalent to the $H^1$ norm by the Poincar\'e inequality and continuity of $\eta$. Define operators and a vector by
+\begin{align}
+ \cD(g,Vf)&=U(g,f),\qquad
+ \cD(g,Hf)=\ii A(g,f),\nonumber\\
+ \cD(z,f)&=\mu(f),\qquad f,g\in W .
+\end{align}
+These are bounded self-adjoint operators with $V\ge0$ compact by the compact $H^1$ embedding. On a finite metric graph the vertex functionals are bounded by the one-dimensional trace inequality. Use $\langle\, ,\,\rangle$ for the $\cD$ inner product on $W$. Then
+\begin{align}
+ k(y)&=\frac{1}{(1+y^2)E}
+   +\braket{z}{[I+(1+y^2)V-yH]^{-1}z},\nonumber\\
+ \Pl&=\frac{1}{2E}+2\braket{z}{(I+4V)^{-1}z}.
+ \label{eq:split}
+\end{align}
+The constant in the first line integrates to $1/(2E)$. By incompressibility or current conservation and Cauchy--Schwarz,
+\begin{align}
+ |A(g,f)|^2
+ &\le 4D[g]U[f]\le4\cD[g]U[f],\nonumber\\
+ H^2&\le4V .
+ \label{eq:CS}
+\end{align}
+No commutation between $H$ and $V$ is assumed.
+
+
+\subsection{Pair opposite tilts}
+
+Put $a_y=1+y^2$, $N=I+a_y V$ and $N_H=I+a_yH^2/4$. The even part of the inverse is
+\begin{align}
+ \tfrac12\big[(N-yH)^{-1}+(N+yH)^{-1}\big]
+  =(N-y^2HN^{-1}H)^{-1}.
+ \label{eq:even}
+\end{align}
+This follows by conjugating by $N^{-1/2}$ before pairing the resolvents. By inverse order, $N^{-1}\le N_H^{-1}$, hence
+\begin{equation}
+ 0\le HN^{-1}H\le H^2N_H^{-1}
+ =\tfrac{4}{a_y}(I-N_H^{-1})\le4VN^{-1}.
+ \label{eq:key}
+\end{equation}
+Thus the even part lies between $N^{-1}$ and $(N-4y^2 VN^{-1})^{-1}$. Positivity of the latter denominator follows from its scalar factorization. At a spectral value $v>0$ of $V$ the upper expression is
+\[
+ \frac12\sum_{\pm}\frac{1}{(1\pm y\sqrt v)^2+v}.
+\]
+Each term integrates under $\gamma$ to $2/(1+4v)$ by convolution of two unit Cauchy densities. At $v=0$ the integral is one, below the continuous extension two. All integrations of the scalar bounds are justified by positivity, with no assumption on the small eigenvalues of $V$.
+
+The lower expression integrates to $1-\sqrt{v/(1+v)}$, including at zero. Relative to $2/(1+4v)$ this gives the ratio
+\begin{equation}
+ \frac{1+3s^2}{2(1+s)},\qquad s=\sqrt{v/(1+v)}.
+ \label{eq:scalar}
+\end{equation}
+Its minimum is $\cmin$ at $s_*=2/\sqrt3-1$. This proves Eq.~\eqref{eq:sand}. Set $v_*=s_*^2/(1-s_*^2)=1/(2x_*)$, $x_*=10+6\sqrt3$. At $\lambda=0$ the lower equality holds precisely when
+\begin{equation}
+ Vz=v_*z,\qquad Hz=0 .
+ \label{eq:lowe}
+\end{equation}
+Indeed the scalar minimum fixes the spectral support, after which the first inequality in Eq.~\eqref{eq:key} has zero cost exactly when $Hz=0$. These conditions allow $z=0$.
+
+
+\section{Sharp bounds for a random horizon}\label{sc:bounds}
+
+\subsection{Upper bound and strictness}
+
+The passage from $Z$ to $M$ in the overlap is a rank-one change. Solving the weak equation or using Eq.~\eqref{eq:G} gives
+\begin{equation}
+ b_\lambda=\int\frac{\lambda k(y)}{1+\lambda k(y)}\dc(y)
+ \le \frac{\lambda\Pl}{1+\lambda\Pl}.
+ \label{eq:bupper}
+\end{equation}
+This is concavity followed by Eq.~\eqref{eq:sand}. In particular, the average total variation of forward and reversed movies is at least the squared clock correlation of Eq.~\eqref{eq:cor}.
+
+The concavity step is strict for every finite $\lambda>0$ in our models. In the variational problem for $k(y)$ take the modulus of a complex maximizer. This increases the source term, decreases $Z$, and cannot increase the magnetic gradient cost if the phase field is removed. Thus $k(y)\le k(0)$. The real maximizer at zero tilt is strictly positive at every state by the maximum principle. For a graph one may work on the vertex form and use positivity of the inverse of the irreducible real matrix with nonpositive off-diagonal entries. Equality requires a maximizer of phase zero $\mu$-almost everywhere because the source is positive. For diffusions the phase energy then forces $y u=0$. For a graph one must have $\exp(\ii y t_e)=1$ on every carrying channel, by Eq.~\eqref{eq:edge}. Consequently $k$ is continuous and nonconstant, proving strictness.
+
+\subsection{Lower bound}
+
+For this step keep the full mass term $D+\lambda M$ in the inner product. Put $V_0=(D+\lambda M)^{-1}U$ as an operator in this space and use the spectral probability $\rho$ of $V_0$ at the unit vector $\one/\sqrt{\lambda}$. Since $(D+\lambda M)\one=\lambda\mu$, the rank-one relation and Eq.~\eqref{eq:Pcommon} give
+\begin{align}
+ \int \frac{\dd\rho(v)}{1+4v}
+ &=\lambda\Gm{D+\lambda M+4U}
+   =\frac{x}{2+x},\quad x=\lambda\Pl,\nonumber\\
+ 4\int v\,\dd\rho(v)&=\sigma/\lambda .
+ \label{eq:mom}
+\end{align}
+Discard the nonnegative improvement from the skew term in Eq.~\eqref{eq:even} with this new inner product. With $t=(1+4v)^{-1}$ we obtain
+\begin{align}
+ b_\lambda&\ge\int\phi(t)\,\dd\rho(v),\nonumber\\
+ \phi(t)&=1-\sqrt{\frac{1-t}{1+3t}} .
+ \label{eq:phi}
+\end{align}
+
+The ratio $\phi(t)/t$ is twice Eq.~\eqref{eq:scalar}. Its minimum $2\cmin$ is attained at $t_*=x_* /(2+x_*)$. As $\phi''$ changes from negative to positive at $2/3<t_*$, the lower convex envelope is the chord $2\cmin t$ up to $t_*$ and $\phi$ thereafter. Applying it to Eq.~\eqref{eq:mom} gives
+\begin{equation}
+ b_\lambda\ge b_-(x)=
+ \begin{cases}
+  2\cmin x/(2+x),&x\le x_*,\\
+  1-(1+2x)^{-1/2},&x\ge x_* .
+ \end{cases}
+ \label{eq:blow}
+\end{equation}
+Below $x_*$ equality would require an atom at $t=0$, excluded by boundedness of $V_0$. At or above $x_*$ the measure must be a point mass. This requires $U(\one,\cdot)$ proportional to $\mu$, sufficient since $A\one=0$. It describes a diffusion with spatially constant local entropy production. It excludes any finite chain in the lifted description, where the measures live on interval interiors and vertices respectively.
+
+\subsection{Approaching both boundaries with finite chains}
+
+On a uniform three-site ring with clockwise and counterclockwise rates $r(1\pm p)/2$, $0<p<1$, the signed number of jumps is the difference of two independent Poisson counters. Symmetrization over cyclic permutations preserves the mean of a current and decreases its variance. Thus unit increments give
+\[
+ P=\Pl=1/(rp^2),\qquad \sigma=2rp\op{artanh}p .
+\]
+Fix $rp^2=\lambda/x$ throughout. As $p\uparrow1$, only movies with no jumps contribute in the limit, yielding $b_\lambda\to x/(1+x)$. As $p\downarrow0$ the log likelihood at fixed duration $t$ converges in law to a normal with mean $2\lambda t/x$ and variance $4\lambda t/x$. Since $\min(1,\ee^{-s})$ is bounded and continuous, the overlap tends to $\op{erfc}(\sqrt{\lambda t/(2x)})$. Exponential averaging gives the second branch in Eq.~\eqref{eq:blow}.
+
+
+For $x<x_*$ use two such rings with parameters $x_*$ and $x_2<x$. Switch to the other ring at rate $\eps$ times its target weight, keeping the angular label. Switching is reversible. At vanishing $\eps$, both $b_\lambda$ and $x/(2+x)$ are linear mixtures of the corresponding ring quantities. For the former condition on no switch before $T$ and bound the other probability by $\eps/\lambda$. For the latter use the direct sum in Eq.~\eqref{eq:mom}, whose vertex inverse stays nonsingular. At $\eps=0$ the desired mixture weight is strictly interior. For all sufficiently small $\eps>0$, continuity at weights just above and below this value gives a weight with exactly the specified $x$. Let $\eps\downarrow0$, take both biases to zero, and finally let $x_2\downarrow0$. The result is the chord in Eq.~\eqref{eq:blow}. These are sharp bounds for a prescribed $x$ with unrestricted dissipation. The separate supplement on prescribed dissipation studies the second constraint in Eq.~\eqref{eq:mom}.
+
+
+\section{When does the best current attain the overlap area?}\label{sc:equality}
+
+Here $\lambda=0$. We first identify the modes responsible for $\tau=P$, then express the condition in terms of observable network parameters or a circle coordinate of the diffusion.
+
+\subsection{A spectral equality criterion}
+
+Let $R=4V-H^2$. For an orthogonal spectral projection of $V$ at $v$ write $z_v=\Pi_v z$. We claim that the upper equality in Eq.~\eqref{eq:sand} holds precisely when
+\begin{equation}
+ z_0=0,\qquad Rz_v=RH z_v=0
+ \quad\text{for every }v>0.
+ \label{eq:blocks}
+\end{equation}
+The first condition is needed because of the separate scalar value at zero. The other losses in the upper estimate are continuous nonnegative functions of $y$. To check their kernels, let $\Delta=N_H^{-1}-N^{-1}\ge0$. The gap in Eq.~\eqref{eq:key} is
+\[
+ 4VN^{-1}-HN^{-1}H=(4/a_y)\Delta+H\Delta H.
+\]
+For strictly positive $T\le S$, the quadratic form of $T^{-1}-S^{-1}$ vanishes at $z$ exactly if $(S-T)T^{-1}z=0$. At $y\ne0$ put
+\begin{align*}
+ f_y&=(N-4y^2 VN^{-1})^{-1}z,\\
+ g_y&=N^{-1}f_y=(N^2-4y^2V)^{-1}z.
+\end{align*}
+Equality requires $\Delta f_y=\Delta Hf_y=0$. The first is equivalent to $R g_y=0$ and gives $N_H^{-1}f_y=g_y$. Using $[H,N_H]=0$ in the second gives $RHg_y=0$. The implications are reversible.
+
+For each positive eigenvalue $v$, the scalar denominator in $g_y$ has simple roots
+\[
+ y=\pm 1/\sqrt v \ \pm\ii .
+\]
+Different positive eigenvalues have disjoint roots. Compactness means these poles are locally finite. Off them the inverse depends analytically on $y$ since the denominator tends to one as $v\downarrow0$ locally uniformly. Continue $Rg_y=RHg_y=0$ from the real axis and take residues. This gives Eq.~\eqref{eq:blocks}. Conversely the spectral decomposition now proves sufficiency.
+
+On the span of $z_v$ and $Hz_v$, Eq.~\eqref{eq:blocks} yields $H^2=4vI$ and $V=vI$. Indeed $H^2z_v=4vz_v$ and $4VHz_v=H^3z_v=4vHz_v$. Diagonalize $H$ on this at most two-dimensional space. It follows that $z$ must belong to the closed span in $W$ of modes
+\begin{equation}
+ Vf=vf,\qquad Hf=h f,\qquad h=\pm 2\sqrt v .
+ \label{eq:modes}
+\end{equation}
+
+\subsection{From eigenvectors to phases}
+
+Let $w=a^{-1}u$ as before, or $w=\dd x$ on carrying intervals and zero on balanced intervals. A nonzero vector in Eq.~\eqref{eq:modes} has equality in Eq.~\eqref{eq:CS}. Indeed $h\dd f$ is the gradient projection of $-2\ii f w$ for the energy inner product and their norms agree. Hence
+\begin{equation}
+ \dd f=\ii k f w,\qquad k=-2/h .
+ \label{eq:phase}
+\end{equation}
+In a diffusion a weak solution is smooth by iterating the first-order equation. On intervals it is smooth up to each endpoint. It has constant modulus by connectedness. Conversely any solution of Eq.~\eqref{eq:phase} with $k\ne0$ and unit modulus satisfies $\eta(f)=0$ by integrating $A(\one,f)=0$. Testing Eq.~\eqref{eq:phase} against gradients and integrating by parts gives $Vf=k^{-2}f$, $Hf=-2k^{-1}f$.
+
+If a nonzero frequency exists, the admissible frequencies form a subgroup $k_0\mathbb Z$ with $k_0>0$. In fact every loop integral of $kw$ has to be in $2\pi\mathbb Z$. Some loop integral of $w$ is nonzero, since otherwise $w$ would be the gradient of a single-valued real potential and conservation tested against that potential forces $U[\one]=0$. Products and conjugates of modes then prove the subgroup claim. Choose a fundamental phase $s$ with values in the circle of circumference $\ell=2\pi/k_0$, so $\dd s=w$ locally. The modes are the harmonics $\exp(\ii n k_0s)$. Their averages with respect to $\eta$ show $s_*\eta=\dd s/\ell$.
+
+
+
+\subsection{Equality networks}
+
+\begin{theorem}\label{th:network}
+A finite chain with $\sigma>0$ satisfies $\tau=P$ exactly under the following conditions. Partition the vertices into cyclically ordered nonempty layers. A carrying edge in the direction of positive current goes to the next layer. Its half-affinity depends only on the departing layer. Balanced edges stay within layers. Every site $i$ has positive total outgoing stationary excess $s_i^+$, and $\mu_i/s_i^+$ depends only on the layer. One and two layers are allowed, with the two directions of a crossing distinguished.
+\end{theorem}
+
+\begin{proof}
+Here $z\ne0$, since the source has vertex atoms and $\eta$ has none. If equality holds, a phase as above therefore exists. On a carrying interval it increases at speed one. Let $J_*$ be the sum of $J_e$ over all intersections with a regular phase, counting multiplicity. This quantity is constant since incoming and outgoing currents balance at every vertex. For a continuous $H^1$ graph function define the circle average
+\[
+ \mathcal A f(s)=J_*^{-1}\sum_{x:\,s(x)=s} J_{e(x)} f(x)
+\]
+using only carrying intervals. At vertex phases take the continuous extension, equivalently count outgoing endpoints. Conservation makes both limits equal and the average belongs to $H^1$ on the circle by piecewise differentiation. It is the conditional mean under $\eta$.
+
+Write $\nu=s_*\mu$. We claim that upper equality for an existing phase is equivalent to
+\begin{equation}
+ \mu(f)=\int \mathcal A f\,\dd\nu \quad\text{for all } f .
+ \label{eq:conditional}
+\end{equation}
+For necessity take the fundamental phase. The difference $f-(\mathcal A f)\circ s$ has zero $\eta$-mean and vanishing $U$ pairing with every harmonic. Its $D$ pairing with the same harmonics vanishes by Eq.~\eqref{eq:modes}. The spectral criterion therefore forces its $\mu$-mean to vanish. For sufficiency, any phase with $\dd s=w$ works. If $f\in W$ is $D$-orthogonal to the harmonics, every Fourier coefficient of $\mathcal A f$ vanishes. Continuity and Eq.~\eqref{eq:conditional} imply $\mu(f)=0$, proving that $z$ belongs to the required closed span.
+
+A vertex phase cannot be crossed in the interior of a carrying edge. A nonnegative bump there would give zero on the left and a strictly positive right side of Eq.~\eqref{eq:conditional}. Likewise no vertex can be incident only on balanced channels, as is seen by a function supported near that vertex. Consecutive vertex phases therefore give the layers and their spacings. At a phase of layer $l$, the conditional weight of vertex $i$ must be $s_i^+/J_*$. Equation~\eqref{eq:conditional} is exactly the stated mass condition.
+
+Conversely place the prescribed layers around a circle of circumference equal to the sum of their half-affinities. Extend the phase at unit speed on carrying intervals and keep it fixed on balanced ones. The mass condition gives Eq.~\eqref{eq:conditional}. This proves sufficiency.
+\end{proof}
+
+At a given layer, both the total forward rate to the next layer and the total backward rate to the preceding layer are independent of the microscopic site. This follows by dividing $J_e$ by $1-\exp(-2t_e)$ for forward flows and by $\exp(2t_e)-1$ for backward flows. The projected, direction-labeled clock is a single cycle. Internal balanced jumps carry no evidence. Every driven simple ring has this property, even with nonuniform rates. Adding a balanced tree to a driven ring leaves one independent cycle current but destroys the area equality.
+
+\subsection{Equality diffusions}
+
+\begin{theorem}\label{th:diffusion}
+For Eq.~\eqref{eq:generator}, $\tau=P$ if and only if one of the following holds.
+\begin{enumerate}
+\item The local entropy rate $2|u|_{a^{-1}}^2$ is constant.
+\item There is a smooth circle coordinate $s$ of some circumference with $\dd s=a^{-1}u$ locally, and the local entropy rate is a strictly positive smooth function of $s$ alone.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first case is equivalent to $z=0$. Otherwise equality supplies a fundamental phase. Write $e(x)=|u|_{a^{-1}}^2/2$, so $\dd\eta=e\,\ddp/E$. For a test function $f$ supported in a regular phase chart, $s_*(f\eta)$ has a smooth density $\mathcal A f$ relative to $\dd s/\ell$. The same orthogonality argument as for Eq.~\eqref{eq:conditional} gives $\mu(f)=\nu(\mathcal A f)$, where $\nu=s_*\mu$.
+
+Each phase value has a regular preimage. In fact the phase is onto since $s_*\eta$ is uniform. Take a point outside the specified level set very close to its boundary and a ball centered there of radius the distance to that level. Choose the point close enough for a single real phase lift on a neighborhood of the closed ball. The difference from the specified level has one sign inside. It solves the uniformly elliptic equation $\op{div}_\mu(a\,\dd s)=0$, so the Hopf boundary point lemma gives a nonzero derivative at a contact point.
+
+Choose a nonnegative bump $f$ at such a regular point with $\mathcal A f>0$ nearby. Multiply by arbitrary smooth functions of phase. The identity $s_*(f\mu)=(\mathcal A f)\nu$ proves that $\nu$ has a smooth positive density $r$ relative to $\dd s/\ell$ near the given value. These densities give one global smooth $r$. On every regular chart the identity for all $f$ now implies
+\[
+ 1=e(x) r(s(x))/E .
+\]
+Consequently the regular set is closed as well as open, since $r$ is bounded. It is nonempty, hence all of the manifold. This proves the second case.
+
+Conversely a positive phase-dependent $e$ gives $\ddp=(E/e)\dd\eta$. Orthogonality to the phase harmonics and the zero $\eta$-mean imply a zero $\mu$-mean by Fourier approximation of $E/e$. This is the sufficient spectral condition.
+\end{proof}
+In either case a nowhere-zero vector field is required. In particular on a closed manifold of nonzero Euler characteristic one has strict upper inequality at positive entropy production.
+
+
+
+\section{The entropy current and fixed horizons}\label{sc:limits}
+
+\subsection{A different saturation condition}
+
+Set $P_S=\lim_{t\to\infty}\Var(S_t)/(t\sigma^2)$. The spectral notation of Eq.~\eqref{eq:split} at $\lambda=0$ gives
+\begin{equation}
+ P_S=\frac{2}{\sigma}+2\braket{z}{(I+H^2)^{-1}z}.
+ \label{eq:PS}
+\end{equation}
+To see this, tilt by $\exp(-s S_t)$ for small positive $s$. The form to invert is
+\[
+ D+(2s-1)A+4s(1-s)U.
+\]
+For graphs the interior reduction continues analytically since the interval gauge and both boundary coefficients are analytic. Equivalently, solve the two-endpoint ODE with a real exponential gauge. The mean of the integrated tilted semigroup is the pairing of this inverse with the source on both sides. Splitting off the constants gives its expansion
+\begin{equation}
+ \frac{1}{\sigma s}+\frac{1}{\sigma}
+   +\braket{z}{(I+H^2)^{-1}z}+O(s).
+ \label{eq:laurent}
+\end{equation}
+Indeed $I+\ii H$ is invertible at $s=0$ on $W$, and its inverse has real part $(I+H^2)^{-1}$. The scalar on the real source is real.
+
+Independently, the leading eigenvalue of the tilted generator is
+$-\sigma s+\sigma^2 P_S s^2/2+O(s^3)$. This follows by differentiating the log moment generating function per unit time at zero. For clarity, the generator on the original state space is an analytic perturbation on a common domain, finite dimensional or with smooth elliptic second-order part on a compact manifold. Its simple stationary eigenvalue stays isolated, with a uniform spectral gap locally. The complementary semigroup gives an exponentially small remainder uniformly for small complex $s$, so derivatives at zero also converge after division by time. At zero the stationary projection $\Pi_0$ fixes $\one$ and its dual fixes $\mu$. Differentiating $\Pi_s^2=\Pi_s$ shows $\Pi_0\Pi'_0\Pi_0=0$. Thus the leading scalar weight is $1+O(s^2)$ and the analytic complementary resolvent has zero scalar value at $s=0$. The same expansion starts with $1/(\sigma s)+P_S/2$, proving Eq.~\eqref{eq:PS}.
+
+In particular $\tau=P$ implies $P=P_S$ by Eq.~\eqref{eq:blocks}. The converse fails for a ring with a balanced tree. Currents are taken modulo gradients in the zero-rate variance problem, so a single independent cycle forces $P=P_S$ by elementary linear algebra. A similar distinction is essential on a nonuniform one-dimensional diffusion circle. Every one-form there is a constant multiple of the angle differential plus an exact differential. Entropy is always an optimal long-time current in this setting, although it need not attain the thermodynamic uncertainty bound $2/\sigma$. Conclusions about optimizers in finite-time or other current spaces \cite{hyp,hypd} require the relevant variance convention.
+
+\subsection{Fixed observation time}
+
+Equation~\eqref{eq:mix} yields a probability law on lifetimes $X=1/r$ with
+\[
+ B(t)=\E\exp(-t/X),\qquad \E X=\tau\le P .
+\]
+There is no zero rate because the mean lifetime is finite. For $t>0$, the least concave majorant of $\exp(-t/x)$ on $x\ge0$ is linear up to $x=t$ and equals the function thereafter. Indeed the ratio to $x$ is maximized at $t$ and the function is concave on $[t,\infty)$. Thus
+\begin{equation}
+ B(t)\le
+ \begin{cases}
+   \exp(-t/P), &t\le P,\\
+   P/(\mathrm e\,t),&t\ge P .
+ \end{cases}
+ \label{eq:det}
+\end{equation}
+One can substitute $v_0(d)$ for $P$ for any nonzero-mean current.
+
+More generally fix $p>0$. The locally uniform closure, on $[0,\infty)$, of all finite-chain profiles with $P=p$ consists exactly of normalized completely monotone functions continuous at zero with integral at most $p$. This remains true if one requires a designated current of cost $v_0(d)=p$ instead. Necessity follows from Eq.~\eqref{eq:mix}, closure of positive exponential mixtures and Fatou's lemma. To see closure directly, tightness of rates follows from the small-time continuity via $\Pr(r\ge1/t)\le(1-B(t))/(1-\ee^{-1})$.
+
+For sufficiency use the exponential mixture representation of completely monotone functions. First take finitely many positive lifetimes $x_i$ with weights $a_i$. On layer $i$ take a uniform three-site ring with forward and backward rates $1/x_i+\delta$ and $\delta$. Switch from $i$ to $j$ at rate $\eps a_j$ keeping the label fixed. The stationary law is uniform on each layer with total weight $a_i$. Coupling away reverse jumps and switches has error tending to zero uniformly on compact time intervals, under either time direction. The limiting overlap is $\sum_i a_i\exp(-t/x_i)$ since the only common movies have no jumps. For the current paying $\pm x_i$ on the two ring directions and zero on switches, drift is identically one and
+\[
+ \tau\le P\le v_0(d)=\sum_i a_i(x_i+2\delta x_i^2).
+\]
+By Fatou, the first two quantities tend to $\sum_i a_i x_i$ as well.
+
+For an arbitrary profile, approximate its positive integrable lifetime by finite positive discretizations converging almost surely and in mean, for instance conditional expectations on refining finite partitions. Their mean is the prescribed integral. If below $p$, add a vanishing mass at a diverging lifetime to make the mean exactly $p$. These operations converge uniformly on compact time intervals by dominated convergence applied to the supremum in time. Apply the finite construction and then multiply all rates by the ratio of the obtained cost to $p$. This factor tends to one and fixes the requested cost exactly. A diagonal sequence proves the claim. Equation~\eqref{eq:det} is sharp by taking one lifetime or by approximating the line segment with two positive lifetimes, one tending to zero. Neither this closure result nor Eq.~\eqref{eq:det} fixes the entropy rate. Large escaped lifetimes can carry a finite area even when their probability tends to zero.
+
+
+
+\section{Two paths through a split state}\label{sc:example}
+
+Take a three-site ring $0,1,2$ with steady current $J=0.6$ on each edge, half-affinities $(1/2,1,3/2)$ in that order and stationary masses $(0.1,0.3,0.6)$. Split state 1 into $a,b$ in proportions $\alpha=1/3$, $\beta=2/3$. Each incoming and outgoing edge is split in those same proportions in both directions. Add a balanced channel with flow $F=0.1$ each way between $a$ and $b$. Fix all these flows as the stationary masses become $0.1+\delta$ and $0.2-\delta$, $-0.1<\delta<0.2$. Transition rates are always the flow divided by the departing mass. The entropy rate is $3.6$ throughout and the total activity is unchanged along this family.
+
+Set $f=J/(\ee^1-1)$ and $g=J/(1-\ee^{-2})$, the original leftward and rightward flows leaving the middle site. Write
+\begin{align}
+ A_0&=F+\alpha\beta(f+g),\nonumber\\
+ C_0&=F/2+\alpha\beta\left(\frac{f^2}{2f+J}
+                                +\frac{g^2}{2g-J}\right).
+\end{align}
+Replacing the middle amplitudes by their weighted mean and difference decomposes each vertex form into the old ring form and a scalar multiple of the squared difference. For the entropy tilt of Eq.~\eqref{eq:edge} the coefficient is $A_0$, independent of bias $y$. For Eq.~\eqref{eq:C} it is $C_0$. The source couples to the difference with weight $\delta$. Writing $P_{\rm r}$ for the original unsplit ring cost yields
+\begin{align}
+ \tau&=P_{\rm r}+\delta^2/A_0,\nonumber\\
+ P&=P_{\rm r}+\delta^2/C_0,\nonumber\\
+ P_S&=P_{\rm r}+2\delta^2/A_0 .
+ \label{eq:fork}
+\end{align}
+The last formula also follows by continuing the tilted decomposition to real $s$ as in Eq.~\eqref{eq:laurent}. The source increment adds the constant $\delta^2/A_0$ to the Laurent expansion. As $A_0/2<C_0<A_0$, both gaps are strictly positive when $\delta\ne0$.
+
+In the units of the example $P_{\rm r}=0.920415645$ and $(A_0,C_0)=(0.331799247,0.206690000)$ to nine decimals. At $\delta=0.15$,
+\[
+ (\tau,P,P_S)=(0.988228,1.029274,1.056040)
+\]
+to six decimals. Changing only residence rates at fixed flows thus separates the three clock costs.
+
+\section{Numerical checks}\label{sc:num}
+
+\subsection{Independent covariance calculation}
+
+The supplied script \texttt{clocks.py} computes $P_\lambda$ both from Eq.~\eqref{eq:gram} and from the exponential average of the conditional covariance. To state the latter formula set
+\[
+ R_e=F_e^-\mathbf e_i-F_e^+\mathbf e_j,\quad
+ q_e=F_e^+-F_e^-,\quad L_{\mu}=ML.
+\]
+Here $R_e$ denotes column $e$ of $R$ and $L$ acts on column functions. Define
+\begin{align}
+ K&=R^\T(\lambda M-L_\mu)^{-1}(F-\mu q^\T),\nonumber\\
+ Q&=\diag(r_e)-K-K^\T .
+ \label{eq:cov}
+\end{align}
+The shot noise contribution is $\diag(r_e)$. For two distinct times at separation $s>0$, the signed landing measure on the first jump is $-R_e$, followed by the propagator $\exp(sL)$ and drift $M^{-1}F$. Center the latter by its stationary mean and integrate the time separation with weight $\exp(-\lambda s)$. The two possible orders give the last two terms in Eq.~\eqref{eq:cov}. Thus $\lambda\E[(J_T-jT)^2]=d^\T Qd$. A nonzero increment has positive residual variance already on no-jump and single-jump paths at positive time. Hence $\Pl=1/(q^\T Q^{-1}q)$.
+
+\subsection{Quadrature with a strip estimate}
+
+In the examples $t_e=n_e h$ for integer $n_e\ge0$. Write $\theta=hy$ modulo $2\pi$. The Cauchy density folds to the Poisson kernel
+\[
+ p(\theta)=\frac{1-\exp(-2h)}
+  {1-2\exp(-h)\cos\theta+\exp(-2h)}
+\]
+against uniform circular measure. Let $K(\theta)$ be the unnormalized Hermitian vertex matrix in Eq.~\eqref{eq:edge}, with $\exp(\pm\ii n_e\theta)$ continued separately for complex $\theta$. The trapezoid rule averages $p(\theta)\mu^\T K(\theta)^{-1}\mu$ for $\tau$, and uses $\lambda p(\theta)$ and $K(\theta)+\lambda M$ for $b_\lambda$.
+
+To estimate the error, define the real symmetric matrix $U_0$ with the same diagonal as $K$, and with off-diagonal contributions $-\sqrt{F_e^+F_e^-}\cosh(t_e/2)$. It has least eigenvalue $g>0$. In fact the diagonal equals the sum of incident half-traffics by current conservation, and $r_e/2=\sqrt{F_e^+F_e^-}\cosh t_e$. There is strict diagonal dominance at every site incident to a carrying channel and the graph is connected. For $|\Im\theta|\le h/2$ the real part of the quadratic form is bounded below by the $U_0$ form on componentwise moduli, hence the inverse norm is at most $1/g$. Thus a uniform strip bound for the first integrand is
+\[
+ L_*=\frac{\|\mu\|_2^2}{g}
+     \frac{1-\exp(-2h)}{(1-\exp(-h/2))^2}.
+\]
+Shifting Fourier contours bounds coefficient $k$ by $L_*\exp(-|k|h/2)$. Only multiples of the quadrature size $N$ alias into the constant mode. The absolute error bound in exact arithmetic is $2L_*/(\exp(Nh/2)-1)$ for $\tau$ and $\lambda$ times this for $b_\lambda$.
+
+We generated 384 networks of three to eight sites by superposing one to three directed cycles with random weights and adding balanced channels. The sampling law and seed 817903 are fixed by the script. These are checks across several orders of magnitude in $x$, without any statistical interpretation as an ensemble of physical systems. With $N=512$ the strip estimates evaluated in double precision were below $10^{-23}$ in the chosen units. The largest changes on doubling from 256 points were below $10^{-14}$ for the relative area and the absolute random-horizon overlap. The two computations of $\Pl$ differed by less than $5\times10^{-12}$ in relative value. We also checked Eq.~\eqref{eq:fork} at 101 values of $\delta$. The saved numbers include floating-point errors. The strip estimate controls analytic truncation only and is not an interval certificate for the matrix inversions.
+
+\subsection{An exact check without frequency quadrature}
+
+For an independent test, \texttt{certify.py} changes the half-affinities of the split ring to $(1,2,3)\log2$. The flows, rates, and likelihood ratios are now rational. At vertex $i$ with total escape rate $r_i$, let $d_i=(\lambda+r_i)^{-1}$, with $\lambda=0$ allowed. Propagate from $i$ to $j$ with weight $d_i k_{ij}$ and add the signed integer mark $m=\frac{1}{2}\log_2(F^+/F^-)$. Track vertex and total mark $k$ exactly. After $n$ steps, ending at $i$, multiply the propagated weight by $d_i$ and score it by $2\one_{k<0}+\one_{k=0}$. The sum over jump counts is $\int_0^\infty\exp(-\lambda t) B(t)\dd t$ by exponential holding and time reversal within each count sector.
+
+To bound the omitted tail use the equivalent score $\min(1,4^{-k})\le2^{-k}$. Write $W_{ij}$ for the sum of weights $d_i k_{ij}2^{-m}$ over channels. For all $n\ge N$ combined the tail is at most
+\[
+  \mu^\T W^N(I-W)^{-1}d.
+\]
+The script checks that $v=(I-W)^{-1}d$ is strictly positive, certifying convergence by $Wv<v$. With $N=144$, using integer propagation and rational tail bounds at $\delta=3/20$ gives
+\[
+ 0.91673827034292150\le\tau\le0.91673827034292151.
+\]
+The exact current cost is $230650789/241523100$. At $\delta=0$ the interval contains $P=102979/122850$. The file \texttt{certified.json} includes positive-rate checks as well. In addition, the reconstructed readout in Eq.~\eqref{eq:readout} gives a maximum relative residual below $10^{-11}$ for $Qd=\Pl q$ across the 384 networks.
+
+\begin{thebibliography}{99}
+\bibitem{cur} Kacper Prech, Gabriel T. Landi, Florian Meier, Nuriya Nurgalieva, Patrick P. Potts, Ralph Silva, and Mark T. Mitchison, \href{https://doi.org/10.1103/rpls-mp8z}{Optimal Time Estimation and the Clock Uncertainty Relation for Stochastic Processes}, Phys. Rev. X \textbf{15}, 031068 (2025).
+
+\bibitem{hyp} Daniel Maria Busiello and Simone Pigolotti, \href{https://doi.org/10.1103/PhysRevE.100.060102}{Hyperaccurate currents in stochastic thermodynamics}, Phys. Rev. E \textbf{100}, 060102 (2019).
+
+\bibitem{hypd} D M Busiello and C E Fiore, \href{https://doi.org/10.1088/1751-8121/aca5d2}{Hyperaccurate bounds in discrete-state Markovian systems}, J. Phys. A \textbf{55}, 485004 (2022).
+
+\bibitem{parr} J. M. R. Parrondo, C. Van den Broeck, and R. Kawai, \href{https://doi.org/10.1088/1367-2630/11/7/073008}{Entropy production and the arrow of time}, New J. Phys. \textbf{11}, 073008 (2009).
+
+\bibitem{roldan} Édgar Roldán, Izaak Neri, Meik Dörpinghaus, Heinrich Meyr, and Frank Jülicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+
+\bibitem{fal} Gianmaria Falasco, Massimiliano Esposito, and Jean-Charles Delvenne, \href{https://doi.org/10.1088/1751-8121/ac52e2}{Beyond thermodynamic uncertainty relations: nonlinear response, error-dissipation trade-offs, and speed limits}, J. Phys. A \textbf{55}, 124002 (2022).
+
+\bibitem{hase1} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers}, arXiv:2605.24365 (2026).
+
+\bibitem{vio} Reinaldo García-García and Daniel Domínguez, \href{https://doi.org/10.1103/PhysRevE.89.022116}{Duration of local violations of the second law of thermodynamics along single trajectories in phase space}, Phys. Rev. E \textbf{89}, 022116 (2014).
+
+\bibitem{viot} Reinaldo García-García and Daniel Domínguez, \href{https://doi.org/10.1103/PhysRevE.89.052121}{Symmetry for the duration of entropy-consuming intervals}, Phys. Rev. E \textbf{89}, 052121 (2014).
+
+\bibitem{yor} Ashkan Nikeghbali and Marc Yor, \href{https://doi.org/10.1215/ijm/1258059492}{Doob's maximal identity, multiplicative decompositions and enlargements of filtrations}, Illinois J. Math. \textbf{50}, 791--814 (2006).
+
+\bibitem{mexit} Philip A. Ernst, Wilfrid S. Kendall, Gareth O. Roberts, and Jeffrey S. Rosenthal, \href{https://doi.org/10.1016/j.spa.2018.03.001}{MEXIT: Maximal un-coupling times for stochastic processes}, Stochastic Process. Appl. \textbf{129}, 355--380 (2019).
+\end{thebibliography}
+\end{document}

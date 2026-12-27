@@ -1,0 +1,258 @@
+% Research manuscript for internal review. No authorship or submission assigned.
+% Run tectonic current_clocks.tex in the directory containing the accompanying figures.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Current precision and the time needed to distinguish forward from reversed motion},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\KL}{D_{\rm KL}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\m}{\mu}
+\newcommand{\mm}{\mu\otimes\mu}
+\newcommand{\Mat}{M-\mu\otimes\mu}
+\newcommand{\dr}{\mathsf T}
+\newcommand{\cmin}{c_*}
+\newcommand{\op}{\operatorname}
+\newcommand{\bV}{V}
+\newcommand{\ui}{u^\flat}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\Pl}{P_\lambda}
+\newcommand{\el}{\ell}
+\newcommand{\bmin}{b_-}
+\newcommand{\Gm}[1]{\mathcal G(#1)}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ddp}{\mathrm d\mu}
+\newcommand{\dc}{\mathrm d\gamma}
+\newcommand{\cD}{D_\lambda}
+\newcommand{\ct}{\operatorname{coth}}
+\newcommand{\cs}{\operatorname{csch}}
+\begin{document}
+\title{Current precision and the time needed to distinguish forward from reversed motion}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+How accurately can a stationary current measure elapsed time when a movie of the same system is hard to distinguish from its reverse? We relate the area under twice the optimal error curve to the least long-time variance rate of an unbiased current clock. After subtracting the thermodynamic uncertainty bound, the ratio of these two excess times lies between $2\sqrt{3}-3$ and one. Both constants are sharp at fixed dissipation and clock precision for finite Markov networks and elliptic diffusions. For an independently randomized observation time we obtain sharp bounds directly in terms of the clock correlation. The proof converts an entropy tilt and a current optimization into two boundary problems on the same network.
+\end{abstract}
+\maketitle
+
+A nonequilibrium system can tell time in two ways. A current through a molecular cycle measures how long a trajectory has run. Its motion can also reveal which way a movie is playing. A jump that is almost never undone is excellent evidence for the second task. Long, irregular waits between jumps can make the first difficult. How far apart can the two performances be?
+
+Thermodynamic uncertainty relations constrain the precision of time-antisymmetric currents by the mean entropy production rate $\sigma$ \cite{bsT,pig,piet,finite}. Optimizing the readout gives a hyperaccurate current \cite{hyp,hypd}. General clocks can also count time-symmetric events \cite{cur}, which carry timing information even in equilibrium. We restrict the clock to currents that change sign on reversal. Studies of the arrow of time have related classification to dissipation \cite{parr,fal,hase1}, the time spent at negative accumulated entropy \cite{vio,viot}, and first passage of the evidence through a decision threshold \cite{roldan}. We ask for a direct comparison between the best current clock and the full fixed-duration classification experiment, including durations far shorter than the relaxation time.
+
+\emph{Two times.}---Consider a stationary finite, irreducible continuous-time Markov chain with bidirectional transitions or a smooth elliptic diffusion on a compact connected manifold without boundary. All state variables are even under time reversal. Throughout we use natural logarithms, $k_{\rm B}=1$ and $\sigma>0$. For the forward path law $\Prob_t$ and its reversal $\Prob_t^R$, write
+\begin{align}
+ S_t&=\log(\dd\Prob_t/\dd\Prob_t^R),\qquad
+ \E S_t=\sigma t,\nonumber\\
+ B(t)&=1-\|\Prob_t-\Prob_t^R\|_{\rm TV}
+       =\E\min(1,\ee^{-S_t}),\nonumber\\
+ \tau&=\int_0^\infty B(t)\,\dd t .
+ \label{eq:overlap}
+\end{align}
+With equal priors $B(t)$ is twice the smallest possible probability of a wrong answer. A blind guess gives one in this normalization. The full record includes jump channels when distinct. The likelihood $S_t$ counts the stationary endpoint contribution. Reversal gives $B(t)=2\Prob(S_t<0)+\Prob(S_t=0)$, so the area $\tau$ counts both negative-entropy intervals and ties. Path overlap also governs maximal agreement couplings \cite{mexit}. In a diffusion it equals the mean last time at which entropy returns to zero. Indeed, conditional on positive $S_t$, the continuous density martingale $\exp(-S_t)$ has probability $\exp(-S_t)$ of ever reaching one again \cite{yor}. For $S_t\le0$ the return is certain, allowing a hit at the present time.
+
+For a current $J_t$ with $\E J_t=jt$, $j\ne0$, the reading $J_t/j$ is an unbiased clock. Allow fixed antisymmetric weights on jumps or a smooth Stratonovich one-form in a diffusion. The second time is
+\begin{equation}
+ P=\min_J\lim_{t\to\infty}\frac{\Var J_t}{j^2 t}.
+ \label{eq:clock}
+\end{equation}
+A smaller $P$ means higher precision. The best forward clock has relative mean squared error $P/t$ at long times.
+
+
+\emph{Sharp comparison.}---Our main result is
+\begin{equation}
+ \boxed{\;
+ (2\sqrt3-3)\left(P-\frac{2}{\sigma}\right)
+ \le \tau-\frac{2}{\sigma}
+ \le P-\frac{2}{\sigma} .\;}
+ \label{eq:main}
+\end{equation}
+Both excess times are nonnegative. In particular any one measured current with variance rate $V_J$ gives
+\begin{equation}
+ \frac{2}{\sigma}\le\tau\le P\le\frac{V_J}{j^2}.
+ \label{eq:tur}
+\end{equation}
+This factors the long-time thermodynamic uncertainty relation through a time defined without choosing a current. Conversely, a measurement of the full overlap area determines $P$ within a factor $1/(2\sqrt3-3)\simeq2.155$ even if $\sigma$ is unknown. At known $\sigma$ this factor applies to the excess above the thermodynamic bound.
+
+For every fixed $\sigma>0$ and $P>2/\sigma$, smooth two-dimensional torus diffusions realize the entire closed interval in Eq.~\eqref{eq:main}. Networks with just six states realize every point except the lower endpoint and approach that endpoint arbitrarily closely. No finite chain attains it. A uniform drift diffusion realizes $P=\tau=2/\sigma$. Rates are unrestricted across models.
+
+\begin{figure*}[!htbp]
+ \centering
+ \includegraphics[width=.92\textwidth]{split_site.pdf}
+ \caption{\label{fig:split}Splitting a driven ring. (a) Arrow labels give net currents in units of $0.2$ and numbers by sites give stationary probabilities. All edges are bidirectional. The dotted edge is balanced. (b) Increments relative to $\delta=0$ at fixed entropy production and activity. The area $\tau$, best clock variance rate $P$ and entropy clock variance rate $P_S$ split quadratically.}
+\end{figure*}
+
+
+\emph{Splitting one state.}---Start with a three-site ring whose stationary clockwise excess current is $0.6$ along each edge. Choose half the logarithmic ratios of forward and backward flows to be $1/2,1,3/2$ in cyclic order and stationary masses $0.1,0.3,0.6$. Split the middle site into parallel branches sharing each flow in proportions $1:2$. Connect them by a balanced channel of flow $0.1$ each way [Fig.~\ref{fig:split}(a)]. Vary the stationary probabilities by opposite amounts $\delta$ while fixing all flows. This changes residence times, since each rate equals the specified flow divided by the probability at its tail. Mean entropy production, $3.6$, and total activity do not change.
+
+For the ring, any current with nonzero mean is equivalent up to scale and an endpoint term. Its clock cost is $P_{\rm r}=0.920416$ in these time units. For the network we find
+\begin{equation}
+ \tau-P_{\rm r}=\delta^2/A_0,\qquad
+ P-P_{\rm r}=\delta^2/C_0
+ \label{eq:split}
+\end{equation}
+with $A_0=0.331799$ and $C_0=0.206690$ rounded to six places. The cost $P_S$ of using entropy itself as a clock increases by $2\delta^2/A_0$. These changes come entirely from the difference mode of the two branches, whose source amplitude is $\delta$ [Fig.~\ref{fig:split}(b)]. At matched residence weights, branching is invisible to the comparison. Away from that point a clock must account for unequal dwell times. A viewer can often tell the direction without resolving how much time the molecule spent in either branch.
+
+\emph{A random duration.}---To compare both tasks without long records, end each movie at an independent exponential time $T$ of rate $\lambda$. Put
+\begin{align}
+ b_\lambda&=\E B(T),\qquad
+ \Pl=\min_J\frac{\E(J_T-jT)^2}{j^2\E T},\nonumber\\
+ x&=\lambda\Pl,\qquad
+ \max_J\op{Corr}(J_T,T)^2=\frac{1}{1+x}.
+ \label{eq:cor}
+\end{align}
+The last identity follows by conditioning on $T$ in the forward ensemble. Weights may depend on $\lambda$ but must serve for every sampled duration. Our finite-time comparison is
+\begin{align}
+ b_-(x)&\le b_\lambda<\frac{x}{1+x},\label{eq:finite}\\
+ b_-(x)&=
+ \begin{cases}
+ 2\cmin x/(2+x),&x\le 10+6\sqrt3,\\
+ 1-(1+2x)^{-1/2},&x\ge 10+6\sqrt3,
+ \end{cases}\nonumber
+\end{align}
+where $\cmin=2\sqrt3-3$. Thus the squared correlation of \emph{any} current clock with elapsed time is bounded above by the mean total variation distance between forward and reversed movies. Both envelopes are sharp at every $x$ when the dissipation is free (Fig.~\ref{fig:finite}).
+
+A comparison for a single pair of probability laws is weaker. Cauchy--Schwarz against their half-sum yields a lower bound on total variation of $(\E J_T)^2/\E J_T^2=1/(2+x)$ for the optimal clock. The improvement to $1/(1+x)$ exploits the way path laws are connected at different durations.
+
+\emph{One geometry for two experiments.}---We outline the proof. Supplement I gives the derivations and equality criteria. Let $\mu$ denote the invariant probability, $M[f]=\mu(|f|^2)$ and $Z[f]=M[f]-|\mu(f)|^2$. Write $G(Q)=\langle\mu,Q^{-1}\mu\rangle$ for the inverse of a positive form tested against the source $\mu$.
+
+
+For a diffusion write $L=\op{div}_\mu(a\,\dd)/2+u\cdot\dd$, with covariance tensor $a$ and stationary velocity $u$. Introduce three forms
+\begin{align}
+ D[f]&=\tfrac12\mu(|\dd f|_a^2),\quad
+ U[f]=\tfrac12\mu(|u|_{a^{-1}}^2|f|^2),\nonumber\\
+ A(g,f)&=\mu(\bar g\,u\cdot\dd f).
+\end{align}
+Conservation makes $A$ skew and $4U[\one]=\sigma$. The clock and the overlap obey
+\begin{align}
+ \Pl&=2G(D+\lambda Z+4U),\qquad P=P_0,\label{eq:forms}\\*
+ \tau&=\int_\R G(K_y)\,\dc(y),\qquad
+ K_y=D-\ii yA+(1+y^2)U,\nonumber\\*
+ b_\lambda&=\lambda\int_\R G(K_y+\lambda M)\,\dc(y),\nonumber
+\end{align}
+with $\dc(y)=\dd y/[\pi(1+y^2)]$.
+
+For the clock, let $d$ denote its one-form or vector of edge weights, $\dr d$ its local drift and $\|d\|_c^2$ its steady quadratic variation rate. Normalize $j=1$. Adding a gradient changes the current by an endpoint difference. Choose $\chi$ of mean zero solving $(\lambda-L)\chi=\dr d-1$. The corrected weights $d'=d+\dd\chi$ have drift $1+\lambda\chi$. The product rule at the exponential horizon gives the objective
+\[
+ \|d'\|_c^2+2\lambda\mu(\chi^2).
+\]
+At $\lambda=0$ this is the long-time cost of correcting the drift pointwise to one. Minimizing this quadratic form subject to the drift constraint gives $G(C+\lambda Z/2)$, where $C[f]=\|\dr^*f\|_c^2$. For the diffusion, $\dr^*f=f a^{-1}u-\dd f/2$. The cross term integrates to zero, giving $2C=D+4U$. With $h=(C+\lambda Z/2)^{-1}\mu$, the optimum uses $d'=\dr^*h$ and $\chi=-(h-\mu(h))/2$. Thus the actual diffusion readout is $d=h a^{-1}u$. The correcting gradients cancel.
+
+\begin{figure}[!htbp]
+ \centering
+ \includegraphics[width=.965\columnwidth]{noise_band.pdf}
+ \caption{\label{fig:finite}Allowed overlap at an exponential horizon. Each point is an independently constructed stationary network of three to eight states. The upper limit is approached on a ring with rare reverse jumps. The lower envelope follows a mixture of two environments up to $x_*=10+6\sqrt3$ and a uniform diffusion thereafter. The dashed curve is the overlap of a uniform diffusion at the given clock noise.}
+\end{figure}
+
+For the overlap, the likelihood weight $\min(1,\ee^{-S_t})$ is the Cauchy average of $\exp[(-1+\ii y)S_t/2]$. The midpoint weight takes the geometric mean of the two path laws. Reversal conjugates the remaining phase. Path concatenation then gives a self-adjoint semigroup with generator $-K_y$. Integrating in time yields the last two formulas in Eq.~\eqref{eq:forms}.
+
+Remarkably, the same formulas hold on a network. An edge $i\to j$ has stationary flows $F^+\ge F^-$, excess $J=F^+-F^-$ and half-affinity $h=\tfrac12\log(F^+/F^-)$. Its contribution to $C$ is $|F^+f_i-F^-f_j|^2/(F^++F^-)$. The optimal increment equals the mean of the two endpoint values of the same field $(C+\lambda Z/2)^{-1}\mu$ times $J/(F^++F^-)$. Replace each driven edge by an interval of length $h$, weight $J$ and velocity one. Use ordinary derivatives in $D,A,U$ and the weighted length measure, keeping $\mu,M,Z$ on the vertices. A balanced edge has length one, weight $2F^+$ and velocity zero. On a driven edge the tilted energy is
+\[
+ \frac J2\int_0^h (|f'+\ii y f|^2+|f|^2)\,\dd s.
+\]
+At fixed endpoints the gauge $g(s)=\ee^{\ii ys}f(s)$ reduces minimization to $g''=g$. The off-diagonal element is $-\sqrt{F^+F^-}\exp(\ii yh)$, exactly the entropy tilt. Minimizing $(D+4U)/2$ instead gives $f''=4f$ and the off-diagonal element $-F^+F^-/(F^++F^-)$. In each case the two endpoint diagonal discrepancies are $\pm J/2$. They cancel on summing at a vertex. This exact link between two interval problems avoids taking a small-jump limit.
+
+
+\emph{Why the constants are universal.}---Set $k(y)=G(K_y+\lambda Z)$. Separate the constant function from the subspace of $f$ with $U(\one,f)=0$. The constant contributes $2/\sigma$ to both $\Pl$ and $\int k\,\dc$. On the remaining subspace use $D+\lambda Z$ as the inner product, and let $V,H$ represent $U,\ii A$, respectively. Conservation followed by Cauchy--Schwarz gives $|A(g,f)|^2\le4D[g]U[f]$, or $H^2\le4V$. The two remaining costs are the quadratic forms on the same source vector of
+\begin{equation}
+ 2(I+4V)^{-1},\quad
+ \int [N-yH]^{-1}\dc(y),\; N=I+(1+y^2)V .
+\end{equation}
+
+Pair $y$ and $-y$ to replace the second integrand by $(N-y^2HN^{-1}H)^{-1}$. With $N_H=I+(1+y^2)H^2/4$, inverse order twice gives
+\begin{equation}
+ 0\le HN^{-1}H\le H^2 N_H^{-1}\le4VN^{-1}.
+ \label{eq:compare}
+\end{equation}
+This step treats noncommuting $H$ and $V$. For a spectral value $v>0$ of $V$ the upper estimate on the integrand becomes the average of $[(1\pm y\sqrt v)^2+v]^{-1}$. Its Cauchy integral is $2/(1+4v)$, exactly the clock multiplier. The lower estimate drops $HN^{-1}H$ and integrates to $1-\sqrt{v/(1+v)}$. At $v=0$ the actual multiplier is one. The smallest ratio of the lower multiplier to the clock multiplier is
+\[
+ \min_{0\le s<1}\frac{1+3s^2}{2(1+s)}
+ =2\sqrt3-3,\qquad s=\sqrt{v/(1+v)} .
+\]
+This proves Eq.~\eqref{eq:main} and $\int k\,\dc\le\Pl$.
+
+To restore the full mass $M$ from $Z$ use a rank-one inverse update. Thus $b_\lambda$ averages $\lambda k/(1+\lambda k)$, yielding the upper envelope by concavity. The inequality is strict because a nonzero phase strictly reduces the zero-tilt response for some $y$. For the lower envelope use $D+\lambda M$ as inner product on the full space. Now take $v$ with the spectral distribution of $U$ in the normalized constant vector. The same rank-one formula gives $\E t=x/(2+x)$ for $t=(1+4v)^{-1}$, and dropping the skew contribution gives
+\[
+ b_\lambda\ge \E\left[1-\sqrt{(1-t)/(1+3t)}\right].
+\]
+The lower convex envelope of this function is a straight segment from the origin followed by the function itself. Tangency gives the threshold in Eq.~\eqref{eq:finite}. At fixed entropy production one also knows $\E(1/t)=1+\sigma/\lambda$. Supplement II solves the resulting two-moment minimization and constructs physical processes with the required spectra.
+
+\emph{Attainability.}---For the upper limit in Eq.~\eqref{eq:finite} take a uniform ring of total rate $r$ and directional bias $p$, so the two rates are $r(1\pm p)/2$. Its $\Pl=1/(rp^2)$ is independent of $\lambda$. At fixed $rp^2$, taking $p\to1$ leaves ambiguity only for zero jumps. The opposite limit $p\to0$ gives a drift diffusion and the curved part of the lower envelope. Weakly connecting two rings realizes the straight part in the limit. Here the affine mixing coordinate is $x/(2+x)$.
+
+The stronger fixed-$\sigma$ statement in Eq.~\eqref{eq:main} has a constructive proof. For two linked rings the average angular mode can be assigned the cost of a homogeneous ring. The transverse mode measures a difference in residence times between rings, which affects the clock without directly producing evidence of direction. Adjusting its relaxation rate realizes the minimizing spectral ratio. With $P$ and $\sigma$ fixed, the construction in Supplement II gives, for $c=10+6\sqrt3$ and $a_p=2\op{artanh}(p)/(\sigma p)$,
+\begin{align}
+ \tau&=a_p+(P-a_p)\Gamma(p),\nonumber\\
+ \Gamma(p)&=\frac{2+c}{2c}
+ \left(1-\frac{1}{\sqrt{1+2c+c^2p^2}}\right).
+ \label{eq:real}
+\end{align}
+Both $a_p$ and $\Gamma(p)$ increase with $p$, with $\Gamma(0)=\cmin$ and $\Gamma(1)<1$. Varying $p$ from zero up to $a_p=P$ sweeps the stated interval. For a diffusion on a torus one can tune longitudinal and transverse variations in residence time separately and attain both endpoints.
+
+
+\emph{When does a current account for the entire area?}---Equality $\tau=P$ on a network requires a precise organization of the stationary flows. The vertices must admit cyclic layers. All edges carrying positive current point to the next layer and have the same half-affinity within each departure layer. Balanced edges remain inside layers. Within each layer, stationary probabilities must be proportional to positive total outgoing excess currents. These conditions are sufficient as well. A simple ring always qualifies. The split network does so only at $\delta=0$. Even a balanced side branch with no net transport can destroy equality on a ring while leaving a single independent current. In a diffusion, equality requires constant local dissipation or a circle coordinate whose differential is $a^{-1}u$ and on which the strictly positive local dissipation alone depends. Supplement I derives these criteria from equality in Eq.~\eqref{eq:compare}.
+
+\emph{Implications.}---The area can be constrained without observing many rare classification failures. The semigroup representation makes $B(t)$ a positive mixture of exponentials. Their mean lifetime is $\tau$. A concave envelope then gives $B(t)\le\exp(-t/P)$ for $t\le P$ and $B(t)\le P/(\mathrm e t)$ for $t\ge P$. Any observed nonzero-mean current can replace $P$ by its own larger cost in these bounds. For instance, if its measured variance rate divided by squared mean rate is one second, a complete 20-second recording has optimal error at most $1/(40\mathrm e)$, below one percent. This implication concerns the full path. A camera that hides the transitions carrying the current can lose the arrow entirely.
+
+\begin{thebibliography}{99}
+\bibitem{bsT} Andre C. Barato and Udo Seifert, \href{https://doi.org/10.1103/PhysRevLett.114.158101}{Thermodynamic Uncertainty Relation for Biomolecular Processes}, Phys. Rev. Lett. \textbf{114}, 158101 (2015).
+
+\bibitem{pig} Todd R. Gingrich, Jordan M. Horowitz, Nikolay Perunov, and Jeremy L. England, \href{https://doi.org/10.1103/PhysRevLett.116.120601}{Dissipation Bounds All Steady-State Current Fluctuations}, Phys. Rev. Lett. \textbf{116}, 120601 (2016).
+
+\bibitem{piet} Patrick Pietzonka, Andre C. Barato, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.93.052145}{Universal bounds on current fluctuations}, Phys. Rev. E \textbf{93}, 052145 (2016).
+
+\bibitem{finite} Patrick Pietzonka, Felix Ritort, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.96.012101}{Finite-time generalization of the thermodynamic uncertainty relation}, Phys. Rev. E \textbf{96}, 012101 (2017).
+
+\bibitem{hyp} Daniel Maria Busiello and Simone Pigolotti, \href{https://doi.org/10.1103/PhysRevE.100.060102}{Hyperaccurate currents in stochastic thermodynamics}, Phys. Rev. E \textbf{100}, 060102 (2019).
+
+\bibitem{hypd} D M Busiello and C E Fiore, \href{https://doi.org/10.1088/1751-8121/aca5d2}{Hyperaccurate bounds in discrete-state Markovian systems}, J. Phys. A \textbf{55}, 485004 (2022).
+
+\bibitem{cur} Kacper Prech, Gabriel T. Landi, Florian Meier, Nuriya Nurgalieva, Patrick P. Potts, Ralph Silva, and Mark T. Mitchison, \href{https://doi.org/10.1103/rpls-mp8z}{Optimal Time Estimation and the Clock Uncertainty Relation for Stochastic Processes}, Phys. Rev. X \textbf{15}, 031068 (2025).
+
+\bibitem{parr} J. M. R. Parrondo, C. Van den Broeck, and R. Kawai, \href{https://doi.org/10.1088/1367-2630/11/7/073008}{Entropy production and the arrow of time}, New J. Phys. \textbf{11}, 073008 (2009).
+
+\bibitem{fal} Gianmaria Falasco, Massimiliano Esposito, and Jean-Charles Delvenne, \href{https://doi.org/10.1088/1751-8121/ac52e2}{Beyond thermodynamic uncertainty relations: nonlinear response, error-dissipation trade-offs, and speed limits}, J. Phys. A \textbf{55}, 124002 (2022).
+
+\bibitem{hase1} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers}, arXiv:2605.24365 (2026).
+
+\bibitem{vio} Reinaldo García-García and Daniel Domínguez, \href{https://doi.org/10.1103/PhysRevE.89.022116}{Duration of local violations of the second law of thermodynamics along single trajectories in phase space}, Phys. Rev. E \textbf{89}, 022116 (2014).
+
+\bibitem{viot} Reinaldo García-García and Daniel Domínguez, \href{https://doi.org/10.1103/PhysRevE.89.052121}{Symmetry for the duration of entropy-consuming intervals}, Phys. Rev. E \textbf{89}, 052121 (2014).
+
+\bibitem{roldan} Édgar Roldán, Izaak Neri, Meik Dörpinghaus, Heinrich Meyr, and Frank Jülicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+
+\bibitem{mexit} Philip A. Ernst, Wilfrid S. Kendall, Gareth O. Roberts, and Jeffrey S. Rosenthal, \href{https://doi.org/10.1016/j.spa.2018.03.001}{MEXIT: Maximal un-coupling times for stochastic processes}, Stochastic Process. Appl. \textbf{129}, 355--380 (2019).
+
+\bibitem{yor} Ashkan Nikeghbali and Marc Yor, \href{https://doi.org/10.1215/ijm/1258059492}{Doob's maximal identity, multiplicative decompositions and enlargements of filtrations}, Illinois J. Math. \textbf{50}, 791--814 (2006).
+\end{thebibliography}
+\end{document}
