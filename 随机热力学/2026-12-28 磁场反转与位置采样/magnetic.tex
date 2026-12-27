@@ -1,0 +1,558 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{quiet}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={Distinguishing magnetic deflection from dissipative rotation in position movies}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} Magnetic reversal and finite sampling}
+\fancyhead[R]{\small\sffamily\color{quiet} Research draft \enspace$\cdot$\enspace 28 December 2026}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Distinguishing magnetic deflection from dissipative rotation in position movies\par}
+\end{center}
+
+\begin{abstract}
+A charged tracer driven counterclockwise can trace clockwise polygons
+in a camera. We quantify this sign reversal when the frame interval and
+inertial time vanish in a fixed ratio. With a force probe, a position
+correlation corrected by a step response cancels equilibrium magnetism
+exactly at any lag and gives a lower bound on dissipation. In a family
+of nonlinear radial traps it recovers the full cost in the joint limit.
+Without probes, two separated increment covariances from five frames
+recover a uniform field beyond phase wrapping. In an isotropic harmonic
+trap, reversing the field then separates the torque from the confinement.
+We give matching noise and replication thresholds for estimating the
+field and for deciding the sign of the drive. These thresholds differ
+even with a perfect camera.
+\end{abstract}
+
+\section{Which rotation costs work?}
+
+The area anomaly of physical Brownian motion \cite{friz} and
+nondiffusive magnetic fluxes \cite{flux,anomalous} make a directed
+position record an ambiguous witness of heat. The harmonically confined
+particle under both a torque and a field has been solved, including
+its correlations \cite{lee}. Here we ask what can be inferred from a
+camera with a prescribed frame interval and spatial resolution.
+The first protocol needs a force perturbation but tolerates a
+nonuniform field. The second uses unperturbed, independent short
+movies at both field orientations in a specified trap family.
+Discrete underdamped inference and tracking with localization noise
+are related problems \cite{uli,cov}. We focus on the information in a
+fixed number of frames on the shrinking inertial time scale.
+
+Use units with friction and Boltzmann's constant equal to one, so the
+mass parameter $m$ is the inertial time. In two dimensions let
+$J(x_1,x_2)=(-x_2,x_1)$. A positive drive is counterclockwise. We use
+\begin{equation}
+ \dd X=V\dd t,\qquad
+ m\dd V=[F(X)-V+b(X)JV]\dd t+\sqrt{2T}\,\dd W,\qquad T>0 .
+ \label{eq:model}
+\end{equation}
+Physical reversal changes $V$ and the imposed field $b$ to their
+negatives, keeping $X$ even and the position force fixed. The field
+does no mechanical work. We measure dissipation by mean heat to the
+single bath divided by $T$, in steady state. Counting the magnetic force
+as an irreversible friction at fixed field gives a different quantity.
+Assume well-posed dynamics with smooth positive stationary density $p$,
+natural boundaries, finite indicated moments, and sufficient decay for
+integration by parts. We write $\langle\cdot\rangle$ for stationary
+averages at the specified field, which can change on reversal.
+
+Define the velocity field on phase space
+\begin{equation}
+ u(x,v)=v+(T/m)\nabla_v\log p(x,v),\qquad
+ \sigma=\langle F\cdot V\rangle/T=\langle |u|^2\rangle/T.
+ \label{eq:cost}
+\end{equation}
+Indeed, stationary kinetic energy balance gives
+$\langle F\cdot V\rangle=\langle |V|^2\rangle-2T/m$.
+The drift $(V,(F+bJV)/m)$ is divergence free, so stationary Shannon
+entropy balance gives $(T/m)\langle|\nabla_v\log p|^2\rangle=2$.
+Expanding the square proves \eqref{eq:cost}. In particular,
+$\E[u\mid X]=\E[V\mid X]$. No white-noise overdamped current has
+been substituted for this velocity.
+
+\section{A position measurement with an applied force}
+
+For position observables $f,g$ let $\chi_h(f,g)$ be the derivative of
+$\E[f(X_h)]$ when a force $+\epsilon\nabla g$ is applied throughout
+$[0,h]$, starting from the unperturbed stationary density. We use the
+derivative at zero. Assume linear response exists, for instance for
+smooth bounded gradients with the stated moment controls. Put
+\begin{equation}
+ D_h(f,g)=\frac{\langle f(X_h)[g(X_0)-g(X_h)]\rangle+
+                  T\chi_h(f,g)}{h}.
+ \label{eq:D}
+\end{equation}
+This is a step version of a fluctuation--response violation. General
+nonequilibrium response identities and bounds have an extensive
+literature \cite{bmw,fri,vu}. The constructions below exploit position
+test functions, the physical reversal of a magnetic field and a joint
+sampling limit.
+
+\begin{theorem}[Finite-lag test]\label{th:response}
+At every $m,h>0$,
+\begin{equation}
+ D_h(f,g)=-\frac1h\int_0^h
+   \langle f(X_t)\nabla g(X_0)\cdot u(X_0,V_0)\rangle\,\dd t .
+ \label{eq:exact}
+\end{equation}
+For a column of position features $f$, take $g=x_j$ and collect the
+columns into $D_h$. With $G=\langle f f^\tr\rangle$ invertible,
+\begin{equation}
+  \sigma\ \ge\ T^{-1}\operatorname{tr}(D_h^\tr G^{-1}D_h).
+ \label{eq:bound}
+\end{equation}
+At equilibrium in a conservative trap the defect vanishes identically,
+even for spatially varying $b$. For $h=\lambda m$ with fixed $\lambda>0$,
+Lipschitz $f$, uniformly bounded $\sigma$ and bounded $\nabla g$,
+\begin{equation}
+ D_h(f,g)=-\langle f(X)\nabla g(X)\cdot V\rangle+O(\sqrt m).
+ \label{eq:weak}
+\end{equation}
+The right side uses the stationary law at mass $m$.
+\end{theorem}
+\begin{proof}
+The generator perturbation is $\nabla g\cdot\nabla_v/m$. Differentiate
+the semigroup and integrate by parts in $v$ against $p$. This gives
+$T\chi_h=\int_0^h\langle f(X_t)\nabla g(X_0)\cdot(V_0-u_0)\rangle\dd t$.
+The correlation term in \eqref{eq:D} equals the negative integral
+of the $V_0$ part by the chain rule and stationarity. This proves
+\eqref{eq:exact}. For each $t$, least-squares projection of $u_0$ on
+the components of $f(X_t)$ has squared norm no greater than
+$\langle |u|^2\rangle$. Jensen's inequality under the time average
+gives \eqref{eq:bound}. A Gibbs density is stationary for any static
+$b(x)$ and has $u=0$. Finally
+$\|X_t-X_0\|_2\le t\sqrt{2T/m+T\sigma}$.
+In \eqref{eq:exact} replace $f(X_t)$ by $f(X_0)$ using Cauchy--Schwarz,
+then condition on $X_0$. This yields \eqref{eq:weak}.
+\end{proof}
+
+Taking a smooth window $\phi$ and the two features
+$f_i(x)=\phi(x)x_i$ gives a local area measurement. Half the difference
+$(D_{21}-D_{12})$ uses the signed triangle
+$\phi(X_h)(X_0\wedge X_h)/(2h)$, where $x\wedge y=x_1y_2-x_2y_1$,
+plus the same antisymmetric combination of responses. Its joint limit
+equals $\langle\phi(X)X\wedge V\rangle/2$ up to $O(\sqrt m)$.
+Localizing the response as well as the correlation is necessary.
+Other feature choices probe arbitrary weak components of the position
+current. A zero value in one window cannot exclude dissipation elsewhere.
+
+\subsection{Resolving the magnetic offset}
+For a matrix $A$ write $\mathcal I A=(A_{21}-A_{12})/2$.
+Identify $\alpha I+\beta J$ with $\alpha+i\beta$. Define
+\begin{equation}
+ \mathcal H_\lambda(b)=\frac1\lambda\int_0^\lambda
+       (\lambda-r)\ee^{-(1-ib)r}\dd r
+ =\frac{1}{1-ib}+\frac{\ee^{-(1-ib)\lambda}-1}{\lambda(1-ib)^2}.
+ \label{eq:H}
+\end{equation}
+When multiplying real matrices, $\mathcal H$ denotes the corresponding
+real matrix. Suppose in addition that $b$ is Lipschitz,
+$\|F(X)\|_2$ and $\|\sqrt m V\|_4$ stay bounded, and $f$ has bounded
+first and second derivatives. For constant probe forces the response
+matrix satisfies
+\begin{equation}
+ \chi_h(f,x)/h=\langle \nabla f(X)\,\mathcal H_\lambda(b(X))\rangle
+    +O(\sqrt m),\qquad h=\lambda m .
+ \label{eq:chi}
+\end{equation}
+Here $(\nabla f)_{ij}=\partial_j f_i$. To prove this, set
+$Y_r=\sqrt m V_{mr}$, $Z_r=X_{mr}$ and $\widetilde W_r=W_{mr}/\sqrt m$.
+On $0\le r\le\lambda$, $\|Z_r-Z_0\|_4=O(\sqrt m)$. Freeze the
+velocity equation at $Z_0$, dropping the $\sqrt m F$ term, to get
+\[
+ \dd Y^0_r=-(I-b(Z_0)J)Y^0_r\dd r+\sqrt{2T}\dd\widetilde W_r,
+ \qquad Y^0_0=Y_0 .
+\]
+Variation of constants with the frozen matrix gives
+$\|Y_r-Y^0_r\|_2=O(\sqrt m)$, since the other drift error is bounded
+by $\operatorname{Lip}(b)\|Z_r-Z_0\|_4\|Y_r\|_4$. Thus
+$f(X_h)=f(X_0)+\sqrt m\,\nabla f(X_0)\int_0^\lambda Y^0_r\dd r+
+O_{L^2}(m)$. The force score is $W_h^\tr/\sqrt{2T}$ by the constant
+Brownian drift shift. Contracting the expansion with this score gives
+\eqref{eq:chi} by It\^o isometry. In particular,
+\begin{equation}
+ \frac{\langle X_0\wedge X_h\rangle}{2h}
+ =\frac{\langle X\wedge V\rangle}{2}
+  -T\langle\operatorname{Im}\mathcal H_\lambda(b(X))\rangle+O(\sqrt m).
+ \label{eq:area}
+\end{equation}
+The offset starts as $b\lambda^2/6$ in $\operatorname{Im}\mathcal H$
+and tends to $b/(1+b^2)$ as $\lambda$ increases. These are limits
+of the crossover function after taking the joint limit. A sign reversal
+in the polygon does not imply a reversal of work. Even the field-odd
+part of the raw area can contain a drive contribution when the stationary
+density changes with field.
+
+\section{A nonlinear family with a saturating measurement}
+
+Let $r=|x|$, $F=-\nabla U(r)+\omega Jx$ and $b=b(r)$.
+Write $L_b(r)=\int_0^r s b(s)\dd s$. Provided the density is
+normalizable and the dynamics are nonexplosive, a stationary density is
+\begin{equation}
+ p(x,v)\propto\exp\!\left[-\frac1T
+  \left(\frac m2|v-\omega Jx|^2+U(r)+\omega L_b(r)
+        -\frac{m\omega^2r^2}{2}\right)\right].
+ \label{eq:radial}
+\end{equation}
+Indeed put $w=v-\omega Jx$ and $U_*=U+\omega L_b-m\omega^2r^2/2$.
+Then $\dot x=w+\omega Jx$ and the deterministic part of $m\dot w$ is
+$-\nabla U_*-w+(b-m\omega)Jw$. The radial potential is constant along
+$Jx$, the magnetic rotation preserves $|w|$, and the remaining friction
+and noise preserve the Maxwellian. Thus $u=\omega Jx$ and
+$\sigma=\omega^2\langle r^2\rangle/T$. This example allows a radial
+field gradient and anharmonic confinement.
+
+Put $C(t)=\langle X_t X_0^\tr\rangle$ and
+$\bar C_h=h^{-1}\int_0^h C(t)\dd t$. For $f(x)=x$, Eq.~\eqref{eq:exact}
+gives
+\begin{equation}
+ D_h=\{C(h)-C(0)+T\chi_h\}/h=\omega\bar C_h J,\qquad
+ \omega=\frac{2\mathcal I D_h}{\operatorname{tr}\bar C_h}.
+ \label{eq:rot}
+\end{equation}
+The ratio is exact when its denominator is nonzero. It requires the
+lag integral, obtainable by randomizing the lag uniformly in $[0,h]$.
+A two-frame experiment at one lag may replace $\bar C_h$ by $C(0)$
+in the joint limit, assuming uniformly bounded second position moments
+and a nonsingular limiting covariance. Then \eqref{eq:bound} tends to
+the full cost. For a calibrated temperature, centered independent
+position errors do not bias the cross-lag antisymmetric area or the
+mean step response. The covariance at zero lag needs its own noise
+correction. Nonlinear windows require additional care.
+
+Reversing the field without changing $U,\omega,T$ gives a further
+check on the two stationary spatial densities $\rho_\pm$,
+\begin{equation}
+ \partial_r\log(\rho_+/\rho_-)=-2\omega r b(r)/T .
+ \label{eq:static}
+\end{equation}
+The same derivative holds for radial histograms away from the origin.
+It measures a product. With $\omega$ from \eqref{eq:rot}, this yields
+$b(r)$ wherever $\omega r\ne0$. Equation~\eqref{eq:static} alone
+cannot calibrate both factors.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth]{sampling.pdf}
+\caption{Exact Gaussian propagation. (a,b) $T=1.3$, $k=3$, $m=10^{-6}$,
+$b=\pm1$. The raw area changes sign for the positive field. The
+corrected area divided by the one-axis variance approaches $\omega$
+for both fields. (c) At $\lambda=1$ the field $1+2\pi$ is confused
+with $1$ by the limiting phase. Amplitude resolves it as $m$ decreases.
+(d) Relative entropy of the two matched-variance models in
+Sec.~\ref{sec:resolution}. Fixed localization noise destroys information
+in a short movie. Noise proportional to $\sqrt m$ retains finite information.}
+\label{fig:movie}
+\end{figure}
+
+\section{A passive protocol with five frames}
+
+We now specialize to $U=kr^2/2$, uniform signed field $b$ and
+$k+b\omega-m\omega^2>0$. For both signs assume
+$k-|b\omega|-m\omega^2$ stays bounded away from zero. The rotating
+variables in \eqref{eq:radial} give a positive quadratic Lyapunov
+function with derivative $-|w|^2$ for the deterministic dynamics.
+Its only invariant subset in $w=0$ is the origin. Thus the drift is
+stable and the Gaussian steady state is unique. In particular,
+\begin{equation}
+ s_b=\langle X_1^2\rangle=\frac{T}{k+b\omega-m\omega^2},\qquad
+ C(0)=s_b I,\quad \langle V X^\tr\rangle=\omega s_b J .
+ \label{eq:s}
+\end{equation}
+Here $X_1$ in the variance denotes the first coordinate. The
+equilibrium magnetic offset can be removed passively by taking the
+even part of the \emph{unnormalized} area. If $A_b$ denotes the raw
+area per time in \eqref{eq:area}, then
+\begin{equation}
+ \frac{A_b+A_{-b}}{s_b+s_{-b}}=\omega+O(m)
+ \label{eq:even}
+\end{equation}
+for fixed $\lambda$. To see the improved remainder, in the fast
+variable $r=t/m$ the complex correlation $c(r)$ representing $C(mr)$
+solves $c''+(1-ib)c'+m(k-i\omega)c=0$ with $c(0)=s_b$,
+$c'(0)=i m\omega s_b$. Variation of constants gives uniformly on
+bounded $r$-intervals
+\begin{equation}
+ c(r)=s_b+i m\omega s_b r-mT r\mathcal H_r(b)+O(m^2).
+ \label{eq:c}
+\end{equation}
+Indeed $(1-ib)i\omega+k-i\omega=k+b\omega$, so the order-$m$
+forcing of the residual is $-mT+O(m^2)$. The expansion holds also
+after parameter differentiation on compact stable sets. The even area
+therefore detects a fixed nonzero drive without field calibration.
+
+\subsection{Unwrapping the magnetic rotation}
+
+Observe $Y_i=X_{ih}+\epsilon_i$ for $i=0,\ldots,4$, with independent
+centered errors independent of the trajectory. In this section $Y$
+denotes recorded position. Encode the matrix
+$\E[(Y_{q+1}-Y_q)(Y_1-Y_0)^\tr]/h$ by its isotropic and antisymmetric
+components as a complex number $z_q$ for $q=2,3$. There is no
+shared measurement error. By stationarity and \eqref{eq:c},
+\begin{equation}
+ z_q=\frac{2c(q\lambda)-c((q-1)\lambda)-c((q+1)\lambda)}{h}
+ =\frac{T}{\lambda}\frac{(1-R)^2R^{q-1}}{(1-ib)^2}+O(m),
+ \qquad R=\ee^{-\lambda(1-ib)} .
+ \label{eq:increments}
+\end{equation}
+The linear term in $c$ cancels. Write $z_q^0$ for the limiting values.
+Then the following inverse is single valued,
+\begin{equation}
+ R=\frac{z_3^0}{z_2^0},\qquad
+ \lambda=-\log|R|,\qquad a=\sqrt{\frac{R(1-R)^2}{z_2^0}},
+ \qquad b=-\frac{\operatorname{Im}a}{\operatorname{Re}a},
+ \qquad T=\frac{\lambda}{(\operatorname{Re}a)^2}.
+ \label{eq:unwrap}
+\end{equation}
+The root with positive real part is
+$\sqrt{\lambda/T}(1-ib)$, even if $b\lambda$ winds many times.
+For finite positive $\lambda$, $R$ is nonzero with modulus below one,
+so neither division is singular at a fixed finite field. There is no
+uniform stability as $\lambda\to\infty$ or $|b|\to\infty$.
+
+Only one orientation is needed for \eqref{eq:unwrap}. When $b\ne0$,
+the two static variances then give the drive and stiffness via
+\begin{equation}
+ \omega=\frac{T}{2b}\big(s_b^{-1}-s_{-b}^{-1}\big),\qquad
+ k=\frac T2\big(s_b^{-1}+s_{-b}^{-1}\big)+m\omega^2 .
+ \label{eq:staticinv}
+\end{equation}
+An off-diagonal frame covariance, for example
+$\E[Y_1\cdot Y_0]/2$, estimates $s_b$ up to $O(m)$ even with unknown
+independent noise. Here subscripts on $Y$ denote frames. In dimensional
+units the inverse recovers $m_{\rm phys}/\gamma$,
+$qB/\gamma$, $k_{\rm B}T_{\rm phys}/\gamma$, and force coefficients
+divided by friction $\gamma$. It does not separate a common rescaling
+of mass, force, bath energy and friction.
+
+\subsection{Removing finite-mass bias}
+Use the four real components of $z_2,z_3$ at $+b$ and the two real
+lag-one covariances at $\pm b$. Denote this six-vector by
+$M_h(\lambda,b,T,k,\omega)$ with $m=h/\lambda$. The apparent
+division by $h$ in the first four components is removable by
+\eqref{eq:c}. On a compact stable parameter set separated from
+$b=0$, $M_h$ converges in $C^1$ to $M_0$ at rate $O(h)$.
+Equations \eqref{eq:unwrap} and \eqref{eq:staticinv} at $m=0$ give a
+smooth left inverse of $M_0$ near the image. In particular the smallest
+singular value of its derivative as a forward map is bounded below.
+Uniform continuity of the derivative and Taylor expansion give a common
+local lower Lipschitz bound for $M_h$ for sufficiently small $h$.
+Pairs further apart have separated limiting images by compactness and
+injectivity. Together these give a global lower Lipschitz bound on
+the compact set for all sufficiently small $h$. A rectangular enclosure
+is unnecessary, since the maps extend to an open stable neighborhood.
+
+Consequently minimizing the Euclidean residual of the exact six
+moments on this compact set removes the deterministic $O(m)$ bias.
+The parameter error is at most twice the moment error divided by the
+lower Lipschitz constant, by comparison with the true parameter.
+For stable evaluation propagate $(c-s_b)/m$ instead of subtracting two
+order-one positions numerically. Initializing a local least-squares
+solver with the explicit inverse gave maximum absolute component error
+$1.32\times10^{-7}$ over 36 noiseless moment vectors, versus
+$0.0715$ before refinement. These values compare a real four-state
+matrix exponential with a separate scaled complex propagator. The
+compact-set result does not guarantee convergence of a local solver
+from an arbitrary starting point.
+
+\section{How much spatial resolution is necessary?}\label{sec:resolution}
+
+Take $N$ independent stationary five-frame records per field, with
+independent Gaussian errors of covariance $\ell^2 I$ per frame. There
+is no exposure averaging. Treat $h=\lambda m$ as known and let $m$ tend
+to zero on compact stable parameter sets with $T,\lambda$ bounded
+away from zero. All comparisons below use dimensionless variables.
+The constants may depend on the compact sets. Put
+\[
+     S=1+\ell^2,\qquad V_*=m+\ell^2.
+\]
+The two rates below are for passive experiments with a fixed number
+of frames per record. They make no claim for a long correlated movie,
+an active response experiment or a different error spectrum.
+
+\begin{theorem}[Two resolution thresholds]\label{th:resolution}
+For joint calibration on compact sets with $|b|$ bounded away from zero,
+\eqref{eq:unwrap}--\eqref{eq:staticinv} have error
+$O_{\Pp}(m+V_*/(m\sqrt N))$ in the consistency regime.
+The requirement
+\begin{equation}
+ N m^2/V_*^2\longrightarrow\infty
+ \label{eq:joint}
+\end{equation}
+is necessary for uniform consistency on sets containing the
+matched-variance pair below, even when the camera variance is known.
+
+For deciding between two fixed nonzero opposite drives $\omega=\pm w$
+with the same $k,T,\lambda$ and known field orientations $\pm b$,
+where $b\ge0$ may approach zero, the necessary and sufficient condition
+for vanishing error is
+\begin{equation}
+ N\left(\frac{b^2}{S^2}+\frac{m^2}{S V_*}\right)
+ \longrightarrow\infty .
+ \label{eq:sign}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each displacement has component variance $O(V_*)$ by
+\eqref{eq:c}. Gaussian fourth moments give error
+$O_{\Pp}(V_*/(m\sqrt N))$ in the increment statistics and
+$O_{\Pp}(S/\sqrt N)$ in the static covariances. The smooth inverse
+on the compact limiting image, with a bounded fallback off its
+neighborhood, proves sufficiency in \eqref{eq:joint}. For sign
+testing the variance difference is of order $b$ with the sign of
+$\omega$ for $b>0$. Its sampling error is $O_{\Pp}(S/\sqrt N)$.
+The sum of the two oriented areas \emph{before} dividing by $h$
+has a signal of order $m$ by \eqref{eq:even}. Its error is
+$O_{\Pp}(\sqrt{S V_*/N})$ by writing $Y_0\wedge Y_1$ as
+$Y_0\wedge(Y_1-Y_0)$. Use the larger of the two signal-to-noise
+scales in \eqref{eq:sign}.
+
+For necessity transform a record into its first position and four
+successive differences, scaling these by $S^{-1/2}$ and $V_*^{-1/2}$,
+respectively. The transformed covariance matrices have eigenvalues
+bounded above and away from zero uniformly in small $m$ and $\ell$.
+Indeed the noiseless covariance is comparable in quadratic form to
+$\operatorname{diag}(I_2,mI_8)$. After scaling the differences by
+$m^{-1/2}$ the cross-block tends to zero by \eqref{eq:c}. The
+difference block converges to the covariance of successive integrals
+over length $\lambda$ of a stationary velocity Ornstein--Uhlenbeck
+process with drift $-I+bJ$ and noise $\sqrt{2T}$. This follows either
+by \eqref{eq:c} or by freezing the fast equation with
+$\sqrt m V_0$ converging to an independent Maxwellian.
+The last nonzero interval in any linear combination receives a
+nondegenerate contribution from its own Brownian increments. Compactness
+gives a uniform positive lower eigenvalue. The camera covariance
+before scaling is comparable to $\ell^2 I_{10}$ because the
+position-to-differences transform is fixed and invertible. Adding proves
+the assertion.
+
+On such a spectral interval the relative entropy between centered
+Gaussian laws is bounded above by a constant times the squared
+Frobenius distance of their scaled covariances, by Taylor's theorem
+for $r-1-\log r$. Take $b_1\ne b_2>0$ and $\omega_i=p_*/b_i$ for a
+common nonzero product. Set $k_i=k_*+m\omega_i^2$, $k_*>|p_*|$.
+Both spatial variances agree exactly under each field sign.
+All remaining unscaled covariance differences are $O(m)$ by
+\eqref{eq:c}. Thus one pair of records has relative entropy at most
+$C m^2/V_*^2$. The two drive magnitudes and the dissipation rates
+stay separated. This example allows the unknown stiffness to vary by
+$O(m)$, as is appropriate for a uniform lower bound. Even fixing
+$k_i=k_*$ gives the same order upper bound on information.
+
+For the sign alternatives, the initial position block differs by
+$O(b)$, the position--difference block by $O(m)$, and the
+difference--difference block by $O(m^2)$. The last claim follows
+because double differences cancel the constant and the linear part
+of the lag covariance. For a negative lag use the transpose, so
+the pre-encoded linear term is odd and remains linear across zero.
+The remaining first-order term in \eqref{eq:c} is independent of
+$\omega$. The entropy per pair is therefore at most
+\[
+ C\left(b^2/S^2+m^2/(S V_*)+m^4/V_*^2\right).
+\]
+The last term is dominated by the middle one for $m\le1$.
+Relative entropies add over independent records. A bounded total
+relative entropy along a subsequence rules out vanishing testing
+error. Indeed, binary data processing applied to a consistent test
+would force the relative entropy to diverge. This proves necessity
+in both cases.
+\end{proof}
+
+At zero field a noiseless camera needs $Nm\to\infty$ to decide the
+sign. At a fixed nonzero field and bounded noise, $N\to\infty$ suffices
+for this test. For calibration at fixed nonzero localization error,
+$Nm^2\to\infty$ is required. Equivalently the noise scale for the
+joint experiment is $\ell=o(N^{1/4}\sqrt m)$ together with
+$N\to\infty$. Thermal spread over the relaxation time has the same
+$m^{1/2}$ dependence for fixed $T$.
+
+\section{Reproducible predictions and limitations}
+
+The calculation in Fig.~\ref{fig:movie} uses the exact exponential of
+the full four-dimensional drift, augmented by two constant force
+columns. With $\omega=0.8$, $k=3$, $b=1$, $T=1.3$ and $m=10^{-6}$,
+the raw areas at $\lambda=1,4$ are $0.144486$ and $-0.211870$.
+The response-corrected values are $0.273684$ and $0.273683$.
+The equilibrium antisymmetric remainder is below $5\times10^{-15}$
+on the displayed grid. Independent integration of the lag covariance
+checks \eqref{eq:rot} at 54 parameter choices. The largest matrix
+discrepancy is below $4\times10^{-10}$ in the recorded run.
+
+For the paired example in panels (c,d) we take $b_1=1$,
+$b_2=1+2\pi$, $\lambda=1$, $p_*=0.8$, $k_*=3$ and $T=1.3$.
+At $m=10^{-7}$ the one-pair relative entropy in the indicated order is
+$1.34\times10^{-9}$ at $\ell=0.1$ and $3.69$ at $\ell=\sqrt m$.
+The plotted estimates use population covariances. A detector at large
+$\lambda$ may require impractically many samples even when the inverse
+exists. Finite shutter width, temporally correlated localization error,
+unknown departures from the force family and the cost of preparing
+independent stationary records are outside the calibration theorem.
+In particular the five-frame construction supplies a sufficient design.
+It does not establish that five is the fewest possible number of frames.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{friz} P. Friz, P. Gassiat and T. Lyons,
+\emph{Physical Brownian motion in magnetic field as rough path}.
+\arxiv{1302.2531}.
+\bibitem{flux} I. Abdoli, H. D. Vuijk, J.-U. Sommer, J. M. Brader and
+A. Sharma, \emph{Nondiffusive fluxes in a Brownian system with Lorentz
+force}, Phys. Rev. E \textbf{101}, 012120 (2020).
+\doi{10.1103/PhysRevE.101.012120}.
+\bibitem{anomalous} H. D. Vuijk, J. M. Brader and A. Sharma,
+\emph{Anomalous fluxes in overdamped Brownian dynamics with Lorentz
+force}. \arxiv{1812.01298}.
+\bibitem{lee} S. Lee and C. Kwon, \emph{Nonequilibrium driven by an
+external torque in the presence of a magnetic field}, Phys. Rev. E
+\textbf{99}, 052142 (2019). \doi{10.1103/PhysRevE.99.052142}.
+\bibitem{bmw} M. Baiesi, C. Maes and B. Wynants,
+\emph{Fluctuations and response of nonequilibrium states},
+Phys. Rev. Lett. \textbf{103}, 010602 (2009).
+\doi{10.1103/PhysRevLett.103.010602}.
+\bibitem{fri} A. Dechant and S. Sasa,
+\emph{Fluctuation-response inequality out of equilibrium}.
+\arxiv{1804.08250}.
+\bibitem{vu} T. Van Vu, V. T. Vo, R. Bao and K. Saito,
+\emph{Exact fluctuation-response relations for underdamped Langevin
+dynamics}. \arxiv{2608.20013}.
+\bibitem{uli} D. B. Br\"uckner, P. Ronceray and C. P. Broedersz,
+\emph{Inferring the dynamics of underdamped stochastic systems},
+Phys. Rev. Lett. \textbf{125}, 058103 (2020).
+\doi{10.1103/PhysRevLett.125.058103}. See also the comment
+\arxiv{2604.06037}.
+\bibitem{cov} C. L. Vestergaard, P. C. Blainey and H. Flyvbjerg,
+\emph{Optimal estimation of diffusion coefficients from single-particle
+trajectories}, Phys. Rev. E \textbf{89}, 022726 (2014).
+\doi{10.1103/PhysRevE.89.022726}.
+\end{thebibliography}
+\end{document}
