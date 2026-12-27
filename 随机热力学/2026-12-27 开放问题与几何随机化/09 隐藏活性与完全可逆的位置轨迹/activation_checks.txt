@@ -1,0 +1,88 @@
+Python 3.13.5 NumPy 2.1.3 SciPy 1.15.3
+SymPy 1.13.3
+Filter identity, stationary solution, two Wick checks: exact
+Order, Lambda_m(1), Lambda_m(1)/(m!)^2
+2 1/54 1/216
+3 9/128 1/512
+5 2425/288 97/165888
+7 11515/8 47/829440
+9 9508023/25 16769/5806080000
+Green-kernel sensitivity for a smooth edge, L=.75, b=.02
+     delta     coarse value      fine value   relative diff  -delta log chi
+     0.001    6.988977e-141    6.985341e-141     0.00052051      0.3227207
+0.00152566       1.9109e-95     1.909936e-95      0.0005046      0.3327437
+0.00355117     1.960142e-45     1.959215e-45     0.00047315      0.3655709
+ 0.0109545      5.96595e-19      5.96474e-19     0.00020294      0.4596844
+ 0.0337917     1.562076e-09     1.562052e-09     1.5216e-05      0.6852028
+      0.12     9.289091e-06     9.289127e-06    -3.8561e-06         1.3904
+Target barrier: 0.2946832846768448
+Green-kernel sensitivity divided by the predicted leading powers
+   delta    harmonic defect   cubic-trap defect    quintic-trap defect
+         0.0001      0.99942525      0.99898907      0.99840481
+  0.00027550998      0.99841775      0.99721632      0.99560983
+    0.001623221      0.99073316      0.98375199      0.97449419
+    0.004472136      0.97478528      0.95612953      0.93179708
+    0.026348466      0.86439027      0.77643332      0.67431014
+            0.2      0.40042759      0.22164848        0.106393
+70-digit half-axis Thomas vs sparse full-grid solve (d=.001, R=1.25, h=.0005)
+ high precision 7.02791668099567161e-141 double 7.027916680995742e-141 rel. change 9.96643590846512e-15
+ domain check at h=1/12000, R= 2.0 chi= 6.985341341927749e-141
+ domain check at h=1/12000, R= 3.0 chi= 6.985341341928615e-141
+ domain check at h=1/12000, R= 4.0 chi= 6.985341341928173e-141
+Rescaled reversible Green calculation for the sharp edge prefactor
+delta, lower estimate, upper estimate, relative change on refinement
+      0.001    0.7846223384    0.7858121633    -1.51e-05
+     0.0001    0.9101373965    0.9102740793    -9.82e-06
+      1e-05    0.9674728364    0.9674873503    -4.45e-06
+      1e-06    0.9891709627    0.9891724465    -1.62e-06
+      1e-07    0.9965153463    0.9965154957     -5.4e-07
+      1e-08    0.9988918217    0.9988918366    -1.74e-07
+      1e-09    0.9996489328    0.9996489343    -5.52e-08
+      1e-10    0.9998889195    0.9998889197    -1.75e-08
+      1e-11    0.9999648669    0.9999648670    -5.53e-09
+Unscaled-grid ratio at d=.001, R=2, h=1/24000: 0.7847369464750753
+Scaled calculation for the zero-radius flat defect
+delta, ratio to center asymptotic, relative grid change
+      1e-11    0.9697175855    -2.43e-07
+      1e-13    0.9933882036    -5.59e-08
+      1e-15    0.9985713996    -1.22e-08
+      1e-17    0.9996920249    -2.64e-09
+      1e-19    0.9999336398    -5.69e-10
+      1e-21    0.9999857027    -1.23e-10
+      1e-23    0.9999969197    -2.64e-11
+Effect of moving the BVP outer boundary from 10 to 12 thermal lengths.
+delta=0.02, r=1.0, m=3  max relative profile changes at |z|<6: 4.47e-11 3.56e-11
+delta=0.02, r=1.0, m=5  max relative profile changes at |z|<6: 9.49e-11 1.73e-11
+delta=0.16, r=1.0, m=5  max relative profile changes at |z|<6: 4.88e-11 3.61e-11
+delta=0.04, r=0.4, m=3  max relative profile changes at |z|<6: 8.97e-11 1.02e-10
+delta=0.04, r=2.0, m=5  max relative profile changes at |z|<6: 7.85e-11 2.84e-11
+delta=0.12, r=1.0, m=-1.0  max relative profile changes at |z|<6: 4.85e-11 2.22e-10
+Numba 0.61.0 CPU workers 4 seed = 702009 + 2000*case_index + record_index, both start at 0
+records 240 duration 600.0 burn 40 reporting step 0.04
+ delta    r   m      dt          rate      std.err.  ratio to leading   full        max |z|
+ 0.004  1.0   3    0.01    4.9325e-13    7.653e-15        0.9865  0.00184936     5.087
+  0.01  1.0   3    0.01   1.92302e-11    2.817e-13      0.984585  0.00522178     4.955
+ 0.025  1.0   3    0.01   7.37749e-10     1.12e-11      0.966982   0.0127826     5.156
+  0.06  1.0   3    0.01   2.27955e-08    3.178e-10      0.900563    0.030427     5.011
+  0.14  1.0   3    0.01   5.90899e-07    6.734e-09      0.787537   0.0695693     5.312
+ 0.004  1.0   5    0.01   2.14289e-18    8.725e-20      0.894713  0.00186392     5.175
+  0.01  1.0   5    0.01   5.31794e-16    1.911e-17      0.909467  0.00523167     5.097
+ 0.025  1.0   5    0.01   1.20182e-13    4.508e-15      0.841863   0.0125806     5.428
+  0.06  1.0   5    0.01   1.57816e-11    4.778e-13      0.578478   0.0294537     4.827
+  0.14  1.0   5    0.01   1.48315e-09    3.055e-11      0.336867   0.0675876     4.516
+ 0.025  0.4   3   0.005    1.1448e-09    1.852e-11      0.929632  0.00695079     4.937
+ 0.025  2.0   5   0.005   4.58058e-14    1.533e-15      0.807226   0.0165386     5.076
+  0.01  1.0   3  0.0025   1.89426e-11    2.727e-13      0.969861  0.00485433     4.732
+  0.01  1.0   5  0.0025   5.27792e-16    1.776e-17      0.902623  0.00507513     5.012
+Direct nonlinear-path check of the smooth edge.
+seed=302009+2000*case_index+record_index; r=1, L=.75, b=.02
+records 160 duration 420.0 burn 30 reporting interval 0.02
+delta amplitude   dt       visible rate      se        chi*A^2       ratio
+ 0.12      0.1    0.0025    8.44615e-08   1.402e-09   9.28913e-08 0.909251
+ 0.12        1    0.0025   3.284738e-06   4.898e-08   9.28913e-06 0.353611
+ 0.12        1  0.000625    3.25531e-06   4.878e-08   9.28913e-06 0.350443
+ 0.08      0.1    0.0025   1.284864e-08   3.931e-10   1.51306e-08 0.849181
+ 0.08        1    0.0025   4.865009e-07   1.655e-08   1.51306e-06 0.321534
+ 0.08        1  0.000625   4.812704e-07   1.499e-08   1.51306e-06 0.318077
+ 0.06        1    0.0025   8.812692e-08   4.239e-09   2.61544e-07 0.336949
+Matplotlib 3.10.0

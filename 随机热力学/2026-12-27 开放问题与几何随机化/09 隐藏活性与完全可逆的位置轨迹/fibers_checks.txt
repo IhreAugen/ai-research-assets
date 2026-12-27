@@ -1,0 +1,19 @@
+Both branches of the histogram formula verified symbolically
+Cubic relations and real pairing identities verified symbolically
+det(H), k=kappa/2: -A**2*(4*A**2*B**2*u**4 - 8*A**2*B**2*u**3 + 8*A**2*B**2*u**2 - 4*A**2*B**2*u + A**2*B**2 + 8*A*B*k**2*u**2 - 8*A*B*k**2*u + 4*k**4)**2/(16*B**2*k**8)
+4-state stationary law verified
+p=.2 A=kappa=nu=D=1 B=2, mechanical 1.244710969 jump 2.131108641 total 3.37581961
+Histogram inversion A=1 B=2 p=0.2
+Run-sequence density and reversal test, worst relative error 2.21e-15
+Bin probabilities [0.35780771 0.48431633 0.15787596] condition number 123.58496228607065
+N=100000 counts=36020,48265,15715 bound=0 median=0 positive=0.012 coverage=1.000
+N=1000000 counts=357986,484232,157782 bound=0.2022413 median=0.1689688 positive=0.731 coverage=1.000
+N=10000000 counts=3579338,4843558,1577104 bound=1.166792 median=1.235952 positive=1.000 coverage=1.000
+B=2.0 h=0.15 two= 0.000104375 four= 2.23318e-05 mechanical=1.2459691
+B=2.0 h=0.075 two= 2.60459e-05 four= 5.63009e-06 mechanical=1.2450251
+B=2.0 h=0.0375 two= 6.5084e-06 four= 1.41053e-06 mechanical=1.2447895
+B=2.0 h=0.01875 two= 1.6269e-06 four= 3.5282e-07 mechanical=1.2447306
+B=2.6 h=0.15 two= 0.0054461 four= 0.0002786 mechanical=1.3679316
+B=2.6 h=0.075 two= 0.00532123 four= 0.000268386 mechanical=1.3669915
+B=2.6 h=0.0375 two= 0.00529002 four= 0.000265801 mechanical=1.3667569
+B=2.6 h=0.01875 two= 0.00528221 four= 0.000265153 mechanical=1.3666983

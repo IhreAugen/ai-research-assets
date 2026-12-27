@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,xcolor}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={The cost of silence in a time-reversible sensor}]{hyperref}
+\definecolor{ink}{HTML}{17384D}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{grayblue}{HTML}{506878}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.82}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\rev}{^{\mathrm R}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dstar}{\Delta_*}
+\newcommand{\cumul}{\operatorname{cum}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\secintro}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\quad}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\e}{\mathrm e}
+
+
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Vis}{\mathrm{v}}
+\newcommand{\Hid}{\mathrm{h}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} The cost of silence in a time-reversible sensor\par}
+\end{center}
+\begin{abstract}
+A sensor can produce a perfectly time-reversible signal that still requires dissipation in any finite Markov realization.
+We bound the entropy production of the unobserved jumps by the excess decay rate of the probability of a silent interval over the mean event rate, multiplied by four.
+The bound holds at finite times and adds to a short-time bound on the visible jumps.
+Applied to a noisy Poisson sensor, these two ends of the persistence curve determine the minimum over arbitrary finite realizations to within $0.2\%$ of an explicit attainable cost.
+They give its exact slope at kinetic matching and its expansion through cubic order at low sampling frequency.
+The attainable cost is the exact minimum if the mean microscopic activity is bounded by a rate inferred from the signal. It is also exact among realizations that independently minimize the cost of visible jumps.
+\end{abstract}
+
+\section{The inverse problem}
+
+A silent interval is one in which the observed signal makes no transition. Suppose events occur at mean rate $\mu$. If one waits for time $t$ starting from stationarity, the probability of silence for a Poisson process is $\exp(-\mu t)$. An unusually small probability of silence constrains the dissipation on the microscopic transitions that the detector misses.
+
+Dissipation bounds from partial data include optimization over compatible models, waiting-time statistics and counting observables \cite{Skinner1,Skinner2,Nitzan}. An especially informative test is the binary sensor of Dobrynin and Stroujkova \cite{DS}. The observed trajectory has zero relative entropy against its reversal at every duration. Nevertheless, its microscopic realizations can require strictly positive entropy production. For their Poisson sensor they found two bounds on the minimum, within a factor of two below the kinetic matching frequency. The upper bound is optimal within a sign-symmetric four-rate family. Whether enlarging that family can lower the cost is explicitly left open in Ref.~\cite{DS}, following Eq.~(11).
+
+We show that the long silent intervals constrain exactly the part of the cost left out of the short-time estimate. Denote the attainable four-rate cost by $U$ and the entropy production infimum over \emph{all} stationary finite-state Markov realizations of that Poisson-sensor record by $\sigma_*$. We prove
+\begin{equation}
+            0.998\,U\leq \sigma_*\leq U .
+            \label{eq:headline}
+\end{equation}
+The $0.2\%$ estimate is uniform in accuracy and frequency. It bounds a mathematical inference gap for an exact trajectory law. Experimental sampling errors are separate. A residual gap remains for unrestricted realizations at finite frequency.
+
+All hidden states are taken even under time reversal. We use natural logarithms and set $k_B=1$. The measured event can be any jump in a specified undirected set of edges, including a change of a deterministic observed label. No assumption about a renewal structure or an upper bound on the number of hidden states is needed.
+
+\section{Two constraints from the same persistence curve}
+
+Let $Q$ be a finite continuous-time Markov generator with stationary row vector $\pi$. Remove unoccupied states. Write $F_{ij}=\pi_i q_{ij}$ for $i\ne j$. Partition the directed edges into two sets, visible and hidden, each closed under reversal. For either set $A$ define its activity, geometric-mean activity and entropy production by
+\begin{equation}
+ a_A=\sum_A F_{ij},\qquad
+ c_A=\sum_A\sqrt{F_{ij}F_{ji}},\qquad
+ \sigma_A=\sum_A F_{ij}\log\frac{F_{ij}}{F_{ji}} .
+ \label{eq:flows}
+\end{equation}
+Every sum counts both directions. Zero pairs contribute zero and a one-way stationary flow gives infinite cost. Put $R_A=a_A-c_A\geq0$ and $\sigma=\sigma_\Vis+\sigma_\Hid$. Let $N_t$ count visible transitions in $[0,t]$ and put
+\begin{equation}
+ G(t)=\Pr_\pi(N_t=0),\qquad
+ \mu=-G'(0)=a_\Vis,\qquad s=\sqrt{G''(0)} .
+ \label{eq:G}
+\end{equation}
+Here $G$ is sampled at an arbitrary stationary time. Sampling immediately after a jump generally gives a different survival function.
+
+\begin{theorem}[Silence and immediate returns]\label{thm:main}
+Define $[x]_+=\max(x,0)$ and
+\begin{equation}
+ C=\sup_{t>0}\left[-\frac{\log G(t)}t-\mu\right]_+,\qquad
+ \delta=\sqrt{[\mu^2-s^2]_+}.
+ \label{eq:C}
+\end{equation}
+Then $R_\Hid\geq C$ and $c_\Vis\leq s$. In particular,
+\begin{equation}
+ \boxed{\quad\sigma_\Hid\geq 4 C,\qquad
+        \sigma_\Vis\geq 2\delta\,\artanh(\delta/\mu).\quad}
+ \label{eq:add}
+\end{equation}
+The second term, taken as zero at $\delta=0$, is the visible-transition bound of Ref.~\cite{DS}. When $a_\Hid\leq A$ is known, the first term improves to
+\begin{equation}
+ \sigma_\Hid\geq B(A,C),\qquad
+ B(A,C)=2\sqrt{2AC-C^2}\,
+ \artanh\!\left(\frac{\sqrt{2AC-C^2}}{A}\right) .
+ \label{eq:activity}
+\end{equation}
+The formula applies to $0<C<A$, with the continuous or infinite limiting value at the endpoints. If $A<C$, no such realization exists.
+\end{theorem}
+
+\subsection{A reversible auxiliary process}
+
+The key estimate is valid for every duration $t>0$ and $z\geq0$,
+\begin{equation}
+ \frac1t\log \E_\pi z^{N_t}
+      \ \geq\ -R_\Hid-\mu+z c_\Vis .
+ \label{eq:z}
+\end{equation}
+To prove it, start an auxiliary process in $\pi$ with off-diagonal rates
+\[
+ \widetilde q_{ij}=\frac{\sqrt{F_{ij}F_{ji}}}{\pi_i}
+ \begin{cases}
+    1 &(i,j)\ \text{hidden},\\
+    z &(i,j)\ \text{visible}.
+ \end{cases}
+\]
+It satisfies detailed balance even when deleting the visible edges disconnects the graph. For $z>0$, the path relative entropy inequality gives
+\[
+ \log\E_{\mathbb P}z^{N_t}
+ \ \geq\ \E_{\widetilde{\mathbb P}} N_t\log z
+       -\DKL(\widetilde{\mathbb P}\|\mathbb P).
+\]
+On each edge the path divergence per unit time contributes
+$\pi_i[\widetilde q_{ij}\log(\widetilde q_{ij}/q_{ij})-\widetilde q_{ij}+q_{ij}]$.
+The logarithms of the directional flux ratio cancel in opposite pairs. The remaining $z c_\Vis\log z$ cancels the count term, giving \eqref{eq:z}. Taking $z\downarrow0$ proves $R_\Hid\geq C$. The auxiliary rates implement the symmetric empirical flow familiar from large-deviation methods \cite{BFG}, here with an exact finite-time inequality. An alternative proof pairs a silent history with its time reverse, retains their geometric mean, and applies Jensen's inequality to the integrated difference of escape rates.
+
+\secintro{Immediate returns}
+Let $M$ contain just the visible rates with zero diagonal. Let $T=Q-M$, $b=M\1$ and $\bar b_i=\sum_j\pi_j M_{ji}/\pi_i$. From $G(t)=\pi \e^{Tt}\1$ one has
+\begin{equation}
+ G''(0)=\sum_i\pi_i b_i\bar b_i,\qquad
+ c_\Vis\leq\sum_i\pi_i\sqrt{b_i\bar b_i}\leq s .
+ \label{eq:visible}
+\end{equation}
+The first inequality is Cauchy--Schwarz at each state, the second is Jensen. This reproduces the short-time constraint of Ref.~\cite{DS}.
+
+\subsection{Converting activities to entropy production}
+
+For an unordered edge write $x=|F_{ij}-F_{ji}|/(F_{ij}+F_{ji})$ and $u=1-\sqrt{1-x^2}$. With weights $(F_{ij}+F_{ji})/a_A$, the averages of $u$ and $2x\artanh x$ are $R_A/a_A$ and $\sigma_A/a_A$. The function
+\[
+ \varphi(u)=2\sqrt{2u-u^2}\ \artanh\sqrt{2u-u^2}
+\]
+is increasing, strictly convex and tangent to $4u$ at zero. Indeed
+$\varphi''(u)=2[x/(1-x^2)-\artanh x]/x^3>0$ in the interior. Hence
+\begin{equation}
+ \sigma_A\geq a_A\varphi(R_A/a_A)\geq4R_A .
+ \label{eq:convex}
+\end{equation}
+The first expression decreases with $a_A$ at fixed $R_A$ by convexity. These elementary activity inequalities belong to the broader family of thermodynamic bounds based on different means of the edge fluxes \cite{NYI}. Applying them separately to the two classes of transitions proves Theorem~\ref{thm:main}. In particular, no cost is counted twice.
+
+For an equilibrium realization, $R_\Hid=0$ and $G(t)\geq \e^{-\mu t}$ at every time. More generally, even a single observation of $G(t)<\e^{-\mu t}$ gives a positive lower bound on the cost of hidden transitions, without fitting the tail.
+
+\section{An exactly time-reversible sensor}
+
+We use the binary sensor of Ref.~\cite{DS}. The alignment of the hidden and observed signs has two values. A hidden jump changes the alignment at rate $a$ or $b$, and a visible jump does so at rate $c$ or $d$. In this section $b$ denotes a scalar rate when it appears in the four-rate model, and $b_i$ retains the meaning of the visible escape rate in a general realization. In the basis of aligned and misaligned signs the matrices between and at recorded flips are
+\begin{equation}
+ T=\begin{pmatrix}-a-c&a\\ b&-b-d\end{pmatrix},
+ \qquad M=\begin{pmatrix}0&c\\d&0\end{pmatrix}.
+\end{equation}
+All rates are positive. Starting from the stationary alignment law $\pi=(b+d,a+c)/(2h)$, the joint density for successive intervals in a fixed time window is given by the scalar matrix product
+$\pi \e^{Tt_0}M\e^{Tt_1}\cdots M\e^{Tt_n}\1$.
+The observed initial sign is an independent fair coin. Define
+\begin{equation}
+  2h=a+b+c+d,\qquad s^2=cd,\qquad
+  \mu=\frac{ad+bc+2cd}{2h},\qquad g=h-\mu .
+  \label{eq:param}
+\end{equation}
+
+For clarity, the reduction to the three measured parameters and time reversal can both be checked in two lines of linear algebra. In the basis $(\1,M\1)$ when $c\ne d$, the matrices and boundary row are
+\[
+ Q=\begin{pmatrix}0&2h\mu\\0&-2h\end{pmatrix},\qquad
+ M=\begin{pmatrix}0&s^2\\1&0\end{pmatrix},\qquad
+ \pi=(1,\mu).
+\]
+The symmetric matrix $\left(\begin{smallmatrix}1&\mu\\\mu&s^2\end{smallmatrix}\right)$ makes $Q$ and $M$ symmetric as a bilinear pairing and sends the first basis vector to $\pi\tr$. Transposing the scalar matrix product reverses all intervals. This pairing is indefinite when $\mu>s$. The case $c=d$ has constant observed hazard. Thus the whole record is reversible and all models with the same parameters in \eqref{eq:param} give the same record, as shown in Ref.~\cite{DS}.
+
+\subsection{A second cost at long times}
+
+The case of interest is $\mu>s$. Put $\delta=\sqrt{\mu^2-s^2}$ and $\omega=\sqrt{g^2-\delta^2}$. One has $g>\delta$ because $g>0$ and $4\omega^2=(a+c-b-d)^2+4ab$. The measured persistence is \cite{DS}
+\begin{equation}
+ G(t)=\e^{-ht}\left[\cosh(\omega t)+\frac g\omega\sinh(\omega t)\right] .
+ \label{eq:sensorG}
+\end{equation}
+Consequently $C=g-\omega$. In fact $\e^{(h-\omega)t}G(t)$ increases from $1$ to $(1+g/\omega)/2$, so the supremum in \eqref{eq:C} is approached at long times. The bound is determined by the persistence curve alone.
+
+For $\sigma_*$ defined over all finite stationary realizations of the same observed process,
+\begin{equation}
+ \begin{split}
+   L&=V+4(g-\omega)\ \leq\ \sigma_*\ \leq\
+   U=V+2\delta\,\artanh(\delta/g),\\
+   V&=2\delta\,\artanh(\delta/\mu) .
+ \end{split}
+ \label{eq:LU}
+\end{equation}
+The lower bound follows from Theorem~\ref{thm:main}. The upper bound is Ref.~\cite{DS}, Eq.~(11). A direct check uses the realizing rates
+\begin{equation}
+  (a_0,b_0,c_0,d_0)=(g+\delta,g-\delta,\mu-\delta,\mu+\delta) .
+ \label{eq:opt}
+\end{equation}
+They leave \eqref{eq:param} unchanged, with uniform microscopic stationary probabilities. The visible and hidden costs are precisely the two terms of $U$. Both geometric-mean constraints in Theorem~\ref{thm:main} are saturated. The gap in \eqref{eq:LU} arises on dropping the microscopic activity from the conversion \eqref{eq:convex}.
+
+\begin{corollary}[Two exact constrained minima]\label{cor:rigid}
+For the same record with $\mu>s$, the minimum is exactly $U$ under either of the following restrictions, imposed separately.
+\begin{enumerate}
+ \item The mean total microscopic activity does not exceed $h$.
+ \item The visible transitions attain their separate minimum cost $V$.
+\end{enumerate}
+The number of states and the hidden graph are unrestricted in both statements.
+\end{corollary}
+
+\begin{proof}
+The first restriction gives $a_\Hid\leq g$ and $B(g,g-\omega)=2\delta\,\artanh(\delta/g)$. The construction \eqref{eq:opt} has activity $h$.
+
+For the second, equality in \eqref{eq:convex} fixes the magnitude of the visible edge imbalance to $\delta/\mu$. Equality in the two steps of \eqref{eq:visible} fixes $b_i\bar b_i=s^2$ at every occupied state and the same ratio of outward to inward flux on all visible edges at each state. It follows that
+\begin{equation}
+ b_i=\mu+\delta\xi_i,\qquad \bar b_i=\mu-\delta\xi_i,\qquad
+ \xi_i\in\{-1,1\},\qquad \langle\xi\rangle_\pi=0 .
+\end{equation}
+Write $H=T+\diag b$ for the hidden generator of the general realization. Let $a_\perp$ be the total stationary activity of hidden edges crossing between the two values of $\xi$. Stationarity gives $\langle H\xi\rangle_\pi=2\delta$ and $\langle\xi H\xi\rangle_\pi=-2a_\perp$. Therefore
+\begin{equation}
+ G'''(0)=\langle\bar b\,T b\rangle_\pi
+       =2\delta^2(\mu+a_\perp)-\mu s^2 .
+ \label{eq:third}
+\end{equation}
+Equation \eqref{eq:sensorG} gives the same expression with $\mu+a_\perp$ replaced by $h$. Hence $a_\perp=g$. From $\langle H\xi\rangle_\pi=2\delta$ the one-directional flows across this hidden cut are $(g+\delta)/2$ and $(g-\delta)/2$. The log-sum inequality now gives at least $2\delta\,\artanh(\delta/g)$ on that cut. Again \eqref{eq:opt} attains the lower bound.
+\end{proof}
+
+Any strict improvement over $U$ thus requires both higher total activity and higher visible cost. The activity cap is extra physical information. The measured law alone places no upper bound on total activity, since one can append an independent and arbitrarily fast equilibrium degree of freedom.
+
+\section{How much can extra hidden states save?}
+
+In the noisy Poisson sensor, the environment flips independently at rate $\gamma$. At Poisson sampling times of rate $f$, the recorded sign is refreshed with probability $(1+\eta)/2$ of agreeing with the environment, where $0<\eta<1$. This is the four-rate family with $a=b=\gamma$, $c=f(1-\eta)/2$ and $d=f(1+\eta)/2$. Ref.~\cite{DS} identifies the matching frequency $f_0=2\gamma/\sqrt{1-\eta^2}$. For $f\geq f_0$ there is an equilibrium realization and $\sigma_*=0$. The original sensor still dissipates at rate
+\begin{equation}
+ \sigma_{\rm sensor}=\frac{2\gamma f}{2\gamma+f}\eta\,\artanh\eta .
+\end{equation}
+
+Below matching, define
+\begin{equation}
+ x=\frac f{2\gamma},\qquad
+ \chi=\eta\sqrt{1-(f/f_0)^2},\qquad
+ r=\frac\delta g=\frac{x\chi}{1+x+\eta^2x^2}.
+\end{equation}
+The formulas \eqref{eq:param} give $\delta=\gamma x\chi/(1+x)$, $\mu=\gamma x[1-\eta^2x/(1+x)]$ and $g=\gamma[1+\eta^2 x^2/(1+x)]$. The addition rule for hyperbolic tangents gives
+\begin{equation}
+ U=2\delta\,\artanh\chi,\qquad
+ \frac{U-L}{U}=\frac{w-2\tanh(w/2)}{\artanh\chi},
+ \qquad w=\artanh r .
+ \label{eq:gap}
+\end{equation}
+
+\begin{theorem}[Uniform accuracy and asymptotic laws]\label{thm:uniform}
+For $0<f<f_0$ the relative width $(U-L)/U$ is strictly below $1/500$. The exact limiting slope at fixed $\eta$ is
+\begin{equation}
+ \lim_{f\uparrow f_0}\frac{\sigma_*}{f_0-f}
+             =\frac{4\gamma\eta^2}{2\gamma+f_0} .
+ \label{eq:slope}
+\end{equation}
+As $x\downarrow0$ at fixed $\eta$, with $a_\eta=\artanh\eta$,
+\begin{equation}
+ \frac{\sigma_*}{2\gamma}
+ =\eta a_\eta(x-x^2)
+ +\frac{\eta(1+\eta^2)a_\eta-\eta^2}{2}\,x^3+O(x^4).
+ \label{eq:rare}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At fixed $\chi$, elimination of $\eta$ gives
+\[
+ \frac{\chi}{r}=1+\frac{x+x^{-1}+\sqrt{(x-x^{-1})^2+4\chi^2}}{2}
+                  \geq 2+\chi.
+\]
+Equality occurs at $x=1$, corresponding to $\eta=\sqrt\chi$. Since the numerator in \eqref{eq:gap} increases with $w$, the exact worst case over $x$ at fixed $\chi$ occurs at that point, with $w=\frac12\log(1+\chi)$. The elementary inequality $\tanh u\geq u-u^3/3$ gives $w-2\tanh(w/2)\leq w^3/12$. For $\chi\leq1/4$ this bounds \eqref{eq:gap} by $\chi^2/96$. For larger $\chi$ the following small rational certificate avoids any floating-point optimization.
+
+For each integer $32\leq i<128$ set $p=i/128$, $q=(i+1)/128$, $z=q/(2+q)$. On this interval the ratio is at most
+\begin{equation}
+ \frac{[z+z^3/(3(1-z^2))]^3}
+ {12\sum_{j=0}^{10}p^{2j+1}/(2j+1)}
+ \ <\ \frac1{500}.
+ \label{eq:cert}
+\end{equation}
+The bound follows by the power series for $\artanh z$ and $\artanh p$. The final 96 rational comparisons use the following reproducible code.
+\begin{verbatim}
+from fractions import Fraction as F
+for i in range(32,128):
+    p,q = F(i,128), F(i+1,128)
+    z = q/(2+q)
+    w = z+z**3/(3*(1-z**2))
+    d = sum(p**(2*j+1)/(2*j+1) for j in range(11))
+    assert 500*w**3 < 12*d
+\end{verbatim}
+
+Finally $U-L=\delta^4/(6g^3)+O(\delta^6/g^5)$ when $\delta/g\to0$. This is $O((f_0-f)^2/\gamma)$ near the matching point at fixed accuracy, and $O(\gamma x^4)$ at low frequency. Expanding $2\delta\,\artanh\chi$ gives \eqref{eq:slope} and \eqref{eq:rare} by squeezing.
+\end{proof}
+
+At $\eta=1/2$ and $f=\gamma$, Ref.~\cite{DS} reports the earlier interval from about $0.102\,\gamma$ to $0.146\,\gamma$. Equation \eqref{eq:LU} gives $0.1458193\lesssim \sigma_*/\gamma\lesssim0.1458959$. Figure~\ref{fig:sensor} shows the scale of the remaining uncertainty over the full parameter range.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.995\linewidth]{silence.pdf}
+\caption{A time-symmetric record constrains two disjoint parts of dissipation. (a) For $\eta=1/2$, the short-time cost $V$ and the attainable rate $U$ separate near matching. Adding the long-time bound gives $L$, very close to $U$. The dashed curve is the physical cost of the original sensor. (b) The upper envelope of the fractional interval width at fixed $\chi$ is attained at $f=2\gamma$. Other displayed values of $f/(2\gamma)$ have smaller gaps. The numerical maximum is approximately $0.19174\%$. The strict $0.2\%$ bound uses the rational certificate, independent of the plot.}
+\label{fig:sensor}
+\end{figure}
+
+\section{Finite windows and interpretation}
+
+An experiment need not directly resolve the far tail of $G$. For the binary model a single known duration satisfies
+\begin{equation}
+ 0\ \leq\ C-\left[-\frac{\log G(t)}t-\mu\right]
+ =\frac1t\log\!\left[1+\frac{g-\omega}{2\omega}(1-\e^{-2\omega t})\right]
+ \leq\frac{C}{2\omega t}.
+ \label{eq:finite}
+\end{equation}
+A window of length $5/\omega$, for instance, retains at least $90\%$ of the extra lower bound $4C$ at the population level. Long silent windows eventually become rare.
+
+For $n$ independent stationary runs of a preselected duration $t$, let $\widehat G$ be the fraction with no visible jump. If an upper bound $\mu_{\max}$ is known from calibration, the one-sided Bernoulli tail inequality gives, with confidence at least $1-\epsilon$,
+\[
+ \sigma_\Hid\ \geq\
+ 4\left[-\frac1t\log\!\left(
+ \widehat G+\sqrt{\frac{\log(1/\epsilon)}{2n}}\right)
+                -\mu_{\max}\right]_+ .
+\]
+The formula also works for nonbinary observations and does not use the sensor model. Overlapping windows of a single run are dependent. The displayed confidence claim does not apply to them or to an uncorrected search over multiple durations. Likewise, replacing $G''(0)$ by a fitted curvature requires independent control of the fitting error.
+
+The cost of silence is an inference about hidden transitions within a specified class of Markov realizations. The original sensor, its minimum-cost four-rate substitute and other microscopic models can give exactly the same observed trajectory. The time-reversal divergence of that trajectory remains zero. Determining whether arbitrary extra states with increased activity can improve upon $U$ is still open. Equations \eqref{eq:LU} and \eqref{eq:gap} quantify how much this remaining freedom could buy.
+
+\secintro{Reproducibility}
+The accompanying \texttt{sensor.py} implements the exact rational certificate, checks the two parts of the entropy bound on finite networks with varied topologies and verifies the kinetic reduction by matrix exponentials. It compares multiple interval densities under reversal and under the replacement \eqref{eq:opt}, and also evaluates the near-matching and low-frequency asymptotics at high precision. Run \texttt{python sensor.py --all} to generate the plots and tables.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+
+\bibitem{Skinner1}
+D. J. Skinner and J. Dunkel,
+Improved bounds on entropy production in living systems,
+Proc. Natl. Acad. Sci. USA \textbf{118}, e2024300118 (2021).
+\doi{10.1073/pnas.2024300118}.
+
+\bibitem{Skinner2}
+D. J. Skinner and J. Dunkel,
+Estimating Entropy Production from Waiting Time Distributions,
+Phys. Rev. Lett. \textbf{127}, 198101 (2021).
+\doi{10.1103/PhysRevLett.127.198101}.
+
+\bibitem{Nitzan}
+E. Nitzan, A. Ghosal, and G. Bisker,
+Universal bounds on entropy production inferred from observed statistics,
+Phys. Rev. Research \textbf{5}, 043251 (2023).
+\doi{10.1103/PhysRevResearch.5.043251}.
+
+\bibitem{DS}
+A. V. Dobrynin and A. Stroujkova,
+When Time-Reversible Sensor Records Require Hidden Dissipation,
+\arxiv{2611.24898v1} (2026).
+The comparison with their bounds refers to Eqs.~(7), (11), (15), and (16).
+
+\bibitem{BFG}
+L. Bertini, A. Faggionato, and D. Gabrielli,
+Large deviations of the empirical flow for continuous time Markov chains,
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{51}, 867 (2015).
+\doi{10.1214/14-AIHP601}.
+
+\bibitem{NYI}
+R. Nagayama, K. Yoshimura, and S. Ito,
+Infinite variety of thermodynamic speed limits with general activities,
+Phys. Rev. Research \textbf{7}, 013307 (2025).
+\doi{10.1103/PhysRevResearch.7.013307}.
+
+\end{thebibliography}
+\end{document}

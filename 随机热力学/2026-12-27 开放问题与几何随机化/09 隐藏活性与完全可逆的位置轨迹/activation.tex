@@ -1,0 +1,1140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,xcolor}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={An activated arrow of time in a dissipative active trap}]{hyperref}
+\definecolor{ink}{HTML}{17384D}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{grayblue}{HTML}{506878}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.82}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\rev}{^{\mathrm R}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dstar}{\Delta_*}
+\newcommand{\cumul}{\operatorname{cum}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\secintro}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\quad}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\e}{\mathrm e}
+
+\begin{document}
+\newcommand{\Iobs}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ph}{\varphi}
+\newcommand{\sh}{\sinh}
+\newcommand{\ch}{\cosh}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\kk}{\mathsf k}
+\newcommand{\mc}{\mathsf m}
+\newcommand{\n}{\mathsf n}
+\newcommand{\defect}{g}
+\begin{center}
+{\LARGE\bfseries\color{ink} An activated arrow of time\\[3pt]
+in a dissipative active trap\par}
+\end{center}
+
+\begin{abstract}
+An active particle can dissipate throughout a single potential well, yet reveal the direction of time only on rare excursions away from its center. For a telegraph force in a thermal bath we identify a trap profile for which the entire stationary position record is reversible. If the force agrees with this profile only inside a finite core, the position relative entropy rate has an Arrhenius exponent set by the energy at the first mismatch. No second well or saddle is required. For a smooth edge we derive the power prefactor and a stretched exponential correction at fixed defect amplitude. If the mismatch instead starts at order $m$ in displacement, the rate follows a power law with exponent $m+1$ in the dimensionless noise strength and an explicit positive coefficient. A pair of nonlinear filters gives these laws by comparing the predictions of forward and reversed dynamics on the same recorded past. On the inverse-rate time scale, the optimal playback decision has a Gaussian log likelihood even for the activated regime.
+\end{abstract}
+
+\section{A barrier for observing irreversibility}
+
+Consider a particle held in a single well. An applied force changes sign at random times and maintains steady heat flow into a thermal bath. A camera records the position, with the force sign hidden. The full stochastic dynamics are out of equilibrium. How much of this dissipation can be detected by testing whether the position movie is being played backward?
+
+Quantifying such partial observations is a challenge for active matter \cite{Korbel}. Irreversibility of position trajectories has been studied for Gaussian active forcing \cite{Dabelow}, for free propulsion with hidden states \cite{KKP} and for telegraph forcing in a harmonic trap \cite{Knight}. In the last case the position entropy rate begins at order eight in the speed, far below the second-order full dissipation \cite{Garcia,Knight}. Lower bounds based on projected one-body currents address a related question at a prescribed state resolution \cite{Pham}. Here we retain all temporal correlations of the observed coordinate. The information rate of the entire position record can be smaller than every power of the driving strength. Its exponential scale can be set by the height of the trap at a point with nonzero slope.
+
+\secintro{Physical protocol}
+In units of mobility and Boltzmann's constant equal to one, let
+\begin{equation}
+ \dt X_t=\left[\kappa\ell F(X_t/\ell)+\nu S_t\right]\dt t+\sqrt{2D}\,\dt B_t,
+ \qquad S_t=\pm1,\qquad q_{+,-}=q_{-,+}=\alpha/2 .
+ \label{eq:model}
+\end{equation}
+The sign process is autonomous and independent of the Brownian bath. All constants are positive. We take
+\begin{equation}
+ \ell=D/\nu,\qquad
+ \delta=\frac{D}{\kappa\ell^2}=\frac{\nu^2}{\kappa D},\qquad
+ r=\frac{\alpha}{\kappa}.
+ \label{eq:protocol}
+\end{equation}
+For a fixed physical trap, one may hold $\ell,\kappa,\alpha,F$ fixed and lower $D$ while applying a telegraph force $\nu=D/\ell$. Another implementation holds the bath fixed and adjusts the trap length as $\nu$ decreases. For the harmonic shape the physical restoring force is independent of $\ell$. The two protocols share the same dimensionless dynamics. Neither describes cooling a generic fixed trap at fixed propulsion.
+
+In time $\tau=\kappa t$ and position $Y=X/\ell$,
+\begin{equation}
+ \dt Y=(F(Y)+\delta S)\,\dt\tau+\sqrt{2\delta}\,\dt B_\tau,
+ \qquad q_{\pm,\mp}=r/2 .
+ \label{eq:scaled}
+\end{equation}
+Throughout, $F$ is a fixed smooth function with $F(0)=0$, $F'(0)=-1$, $yF(y)\leq-c y^2$ for some $c>0$, and $|F(y)|\leq C\e^{C|y|}$. The dimensionless potential is $\Phi(y)=-\int_0^y F(s)\,\dt s$. Define the mismatch and its distance from the center by
+\begin{equation}
+        g(y)=F(y)+\sinh y,\qquad
+        L=\inf\{|y|: g(y)\ne0\}.
+ \label{eq:g}
+\end{equation}
+The significance of the hyperbolic sine will follow from the reversal of the hidden-state filter.
+
+Let $\Iobs$ be the position path relative entropy rate per unit of \emph{physical} time, with natural logarithms and the process started in its stationary law,
+\begin{equation}
+ \frac{\Iobs}{\kappa}=
+ \lim_{T\to\infty}\frac{1}{T}
+   \DKL\!\left(\mathbb P_{Y,[0,T]}\,\middle\|\,R\mathbb P_{Y,[0,T]}\right),
+ \qquad (RY)_\tau=Y_{T-\tau}.
+ \label{eq:KL}
+\end{equation}
+Here $T$ measures dimensionless time. All limits in $\delta$ are taken after the long-time limit.
+
+\begin{theorem}[Activation energy]\label{thm:activation}
+The limit in \eqref{eq:KL} exists. For $g\equiv0$ every stationary position path law equals its reversal, at every $\delta>0$ and $r>0$. Otherwise $\Iobs>0$ for all $\delta,r>0$, and at fixed $r>0$,
+\begin{equation}
+ \boxed{\displaystyle
+   \lim_{\delta\downarrow0}\delta\log\frac{\Iobs}{\kappa}
+     =-(\cosh L-1).}
+ \label{eq:Arr}
+\end{equation}
+With the force sign treated as time-even, the full entropy production rate satisfies
+\begin{equation}
+ \frac{\sigma_{\rm full}}{\kappa}=
+         \frac{r}{1+r}\delta+o(\delta).
+ \label{eq:full}
+\end{equation}
+\end{theorem}
+
+For a matched core of positive radius the physical activation energy is
+\begin{equation}
+ \Delta U=\kappa\ell^2(\cosh L-1)
+       =U(\pm L\ell)-U(0),\qquad U(x)=\kappa\ell^2\Phi(x/\ell).
+ \label{eq:barrier}
+\end{equation}
+In particular $D\log(\Iobs/\kappa)\to-\Delta U$ in the fixed-trap protocol. The potential is still rising where the mismatch begins. Equation~\eqref{eq:Arr} determines a logarithmic asymptotic. A perturbation that is smooth across the edge of the core can be extremely small just beyond it, and a constant Arrhenius prefactor is not implied.
+
+\section{When the mismatch reaches the center}
+
+A Taylor coefficient provides a finer scale when $L=0$. A speed expansion is meaningful at fixed dimensionless shape, as in \eqref{eq:protocol}.
+
+\begin{theorem}[Power hierarchy]\label{thm:power}
+Suppose $g(y)=g_m y^m+O(|y|^{m+1})$, with $m\ge2$ and $g_m\ne0$. Then
+\begin{align}
+ \frac{\Iobs}{\kappa}
+    &=g_m^2\,\Lambda_m(r)\,\delta^{m+1}+o(\delta^{m+1}),\label{eq:power}\\
+ \Lambda_m(r)
+ &=\left(\frac{r}{1+r}\right)^{\!2}
+ \sum_{\substack{k=m,m-2,\ldots\\k\ge2}}
+ \frac{c_{mk}^2 k^2 (k-1)!}{(r+k)^2}
+ \left(\frac1{2r}-\frac1{2r+k-1}\right)>0 ,
+ \label{eq:Lam}\\
+ c_{mk}&=\frac{m!}{2^{(m-k)/2}((m-k)/2)!\,k!} .\nonumber
+\end{align}
+If all Taylor coefficients of $g$ vanish, then $\Iobs/\kappa=o(\delta^q)$ for every fixed $q>0$.
+\end{theorem}
+
+\secintro{Three examples}
+An asymmetric quadratic force mismatch gives $\Lambda_2=2r/[(1+r)^2(r+2)^2(2r+1)]$. For $F=-y$, the first mismatch is $g_3=1/6$ and
+\begin{equation}
+ \frac{\Iobs}{\kappa}
+   \sim\frac{r\,\delta^4}{4(r+1)^3(r+3)^2}.
+ \label{eq:harm}
+\end{equation}
+This recovers Eq.~(30) of Ref.~\cite{Knight}. Adding just the matching cubic term, $F=-y-y^3/6$, moves the first mismatch to $g_5=1/120$ and gives
+\begin{equation}
+ \frac{\Iobs}{\kappa}\sim
+ \frac{r\delta^6}{(r+1)^2}
+ \left[\frac{1}{24(r+5)^2(r+2)}
+             +\frac{1}{16(r+3)^2(r+1)}\right].
+ \label{eq:quartic}
+\end{equation}
+More generally, truncate $-\sinh y$ after $y^{2p-1}$, $p\ge1$. The first nonzero rate is of order $\delta^{2p+2}$. At fixed $D$ this yields the speed powers $8,12,16,\ldots$, with the higher force coefficients adjusted according to \eqref{eq:protocol}. The full entropy production has the same leading term for all these choices.
+
+If $g$ is flat at the center and nonzero arbitrarily close to it, both theorems apply. The rate then decays faster than any power, while $\delta\log(\Iobs/\kappa)$ tends to zero. A nonzero activation energy requires a finite matched core.
+
+\section{An explicit trap with a sharp asymptotic}\label{sec:sharp}
+
+At $r=1$, take the strictly convex potential
+\begin{equation}
+ \Phi(y)=\cosh y-1+
+ A_0\int_0^{(|y|-L)_+}\exp(-b/t)\,\dt t,\qquad A_0,b>0.
+ \label{eq:edge}
+\end{equation}
+The extra term vanishes in the core. All its derivatives vanish at the edge, so even the first local change in force can be very small. The position rate depends on a competition between the rarity of an excursion and the size of the time-direction signal generated there.
+
+For $L>0$, set $s=\sinh L$, $c=\cosh L$ and $x_*=\sqrt{2b/s}$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\Iobs}{\kappa}\sim
+ \frac{2 A_0^2}{s^2(1+c)}\sqrt{\frac{x_*}{2s}}\,
+ \delta^{9/4}\exp\left[-\frac{c-1}{\delta}
+                 -2\sqrt{\frac{2bs}{\delta}}-\frac{bc}{s}\right] .}
+ \label{eq:prefactor}
+\end{equation}
+Besides the Arrhenius cost, there is a stretched exponential. To see its origin, let $t>0$ be the displacement beyond the core. The equilibrium weight there contains an additional cost $s t/\delta$ at first order, while squaring the force mismatch costs $2b/t$. Their sum is minimized at $t=x_*\sqrt{\delta}$. The factor $\delta^{9/4}$ also requires knowing how this mismatch enters the observed path likelihood.
+
+If the edge moves all the way to the center, $L=0$, a different saddle determines the rate:
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\Iobs}{\kappa}\sim
+ \frac{A_0^2\,\delta^{4/3}}{\sqrt{3}\,(2b)^{2/3}}\,
+  \exp\left[-\frac32(2b)^{2/3}\delta^{-1/3}\right] .}
+ \label{eq:center}
+\end{equation}
+The potential now disagrees with $\cosh y-1$ arbitrarily near the origin while sharing every Taylor coefficient. The relevant excursion is of order $\delta^{1/3}$, larger than the thermal width $\sqrt\delta$. These results hold at fixed $A_0$. Appendix~\ref{app:sharp} gives a proof and a generalization to $\exp(-b/t^\gamma)$ for any $\gamma>0$.
+
+Equations~\eqref{eq:prefactor}--\eqref{eq:center} specify an observable consequence of matching the active force to the thermal scale. In a single-well experiment with fixed $\ell$, the mean heat flow in entropy units is proportional to $D$ at low temperature. Depending on the shape of that same well, a passive recording has an algebraic, stretched exponential, activated or exactly zero time-direction signal.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{edge_law.pdf}
+ \caption{How the arrow reappears in a single well. We set $r=1$. (a) The potential \eqref{eq:edge} with $L=0.75,\ b=0.02,\ A_0=1$. The dashed curve continues the matched potential. (b) The position rate from trajectory simulations in harmonic and quartic wells (symbols) and the leading laws \eqref{eq:harm} and \eqref{eq:quartic} (lines). The gray dashed line shows the leading full rate. (c) The barrier extracted from weighted trajectories for the trap in (a) approaches the dimensionless energy at the edge. (d) The nonlinear path rate and the infinitesimal shape response $\chi_\delta$ of Appendix~\ref{app:susceptibility} are both divided by the right side of \eqref{eq:prefactor}. Their agreement emerges only at small $\delta$. Bars in (b)--(d) indicate two standard errors and may be smaller than the symbols.}
+ \label{fig:main}
+\end{figure}
+
+The cost of an excursion makes direct simulations difficult. We use a stationary change of measure that selects a position near the mismatch and generates a past and future conditionally on that state. Dividing by the integrated weight in a sliding window exactly corrects the sampling bias in the continuum, as shown in Appendix~\ref{app:numerics}. At $\delta=10^{-5}$ the refined trajectory calculation in Fig.~\ref{fig:main} gives $-\delta\log(\Iobs/\kappa)=0.29610$ for a predicted limiting barrier of $0.29468$. The estimated rate divided by the sharp equivalent is $0.961\pm0.010$, with one sampling standard error. The leading barrier alone would miss the stretched exponential suppression.
+
+\section{Comparing two predictions on one past}\label{sec:filter}
+
+The physical comparison can be made locally in time. At each instant, ask two observers to predict the infinitesimal displacement from the position history. One observer uses the correct dynamics. The other uses the time reversal of the joint stationary dynamics. A relative entropy cost accumulates at the squared separation of their predicted drifts. This is a diffusion instance of the relation between relative entropy and mismatched filtering \cite{Jiao}. Time reversal of nonlinear filters has also been studied in connection with interactive entropy production \cite{Newton}. We give the explicit pair needed for the position path law.
+
+Let $p_\pm(y)$ be the stationary joint densities of \eqref{eq:scaled}, put $P=p_++p_-$, and define
+\begin{equation}
+ d(y)=\log[p_+(y)/p_-(y)]-y,\qquad
+ \mc(y)=\E[S\mid Y=y]=\tanh[(y+d(y))/2].
+ \label{eq:one}
+\end{equation}
+The two filters take a simple form when a position-dependent term is subtracted from each posterior log odds. On the recorded path $Y$, solve the ordinary differential equations
+\begin{equation}
+ \dot u=-F(Y)-r\sinh(Y+u),\qquad
+ \dot v=-F(Y)-r\sinh(v-Y) .
+ \label{eq:filters}
+\end{equation}
+With only the initial position observed, $u_0=d(Y_0)$, $v_0=Y_0$. The forward and reverse posterior log odds are $Y+u$ and $v+d(Y)$, respectively. Set $\n=\tanh[(v+d(Y))/2]$. The predicted drifts differ by $\delta\cD$, where
+\begin{equation}
+ \cD(Y,u,v)=
+ \tanh[(Y+u)/2]-\mc(Y)-d'(Y)\,[\n-\mc(Y)].
+ \label{eq:D}
+\end{equation}
+In particular, the observable of interest has an exact stationary representation
+\begin{equation}
+ \boxed{\qquad
+    \frac{\Iobs}{\kappa}=\frac{\delta}{4}\E\,\cD(Y,u,v)^2 .
+ \qquad}
+ \label{eq:exact}
+\end{equation}
+The two ordinary equations are contracting at rate at least $r$, so in \eqref{eq:exact} the filters may be initialized in the infinite past. Appendix~\ref{app:filters} derives the formula using the two-state filter \cite{Wonham} and Girsanov's theorem. The factor $1/4$ is fixed by the noise variance $2\delta$.
+
+\subsection{Why the hyperbolic force conceals all time direction}
+
+For $F_0=-\sinh y$ the joint densities are proportional to
+$\exp[-\cosh y/\delta](\e^{\pm y}+r)$, with a common constant. They solve the two stationary equations directly. Thus
+\begin{equation}
+ \theta(y)=\log\frac{\e^y+r}{1+r\e^y},\qquad
+ d_0=\theta,\qquad \mc_0(y)=\frac{\sinh y}{\cosh y+r}.
+ \label{eq:match}
+\end{equation}
+The filters are linked by $u=\theta(v)$. To check the link for the exact process and its stability under a force mismatch, set $w=u-\theta(v)$. A direct substitution gives
+\begin{align}
+ \dot w={}&-r[\sinh(Y+\theta(v)+w)-\sinh(Y+\theta(v))]
+          -[1-\theta'(v)]g(Y).
+ \label{eq:w}
+\end{align}
+If $g=0$, the initial value of $w$ is zero and it remains zero. The algebraic identity
+\begin{equation}
+ \tanh[(y+\theta(v))/2]
+   =\mc_0(y)+\theta'(y)
+       \{\tanh[(v+\theta(y))/2]-\mc_0(y)\}
+ \label{eq:identity}
+\end{equation}
+gives $\cD=0$ even with a finite observed past. Girsanov's formula then gives equality of the finite-time path laws. For $r=1$, $\theta=0$ and the position itself is a Markov diffusion with drift $-\sinh y+\delta\tanh(y/2)$. The identity for general $r$ does not require the position to be Markov.
+
+The same two-state stochastic equation with a hyperbolic discounting term occurs in models of evidence accumulation in a changing environment \cite{Veliz,Barendregt}. Here its role follows from matching the forward and reversed predictions. The result gives a non-Gaussian example beyond the Gaussian harmonic possibility discussed in Sec.~III of Ref.~\cite{Knight}.
+
+\subsection{Why the first mismatch sets the scale}
+
+Two effects matter in \eqref{eq:D}. A mismatched force moves the history-dependent variable $u$ away from $\theta(v)$ through \eqref{eq:w}. It also changes $d(y)$, which encodes the stationary information about the label in a single position. Including both effects removes the part of the signal predictable from the current position alone.
+
+For example, when $g$ first appears at degree $m$, write $Z=Y/\sqrt\delta$. The limiting process $Z$ is a stationary unit-variance Ornstein--Uhlenbeck diffusion with generator $L_{\rm OU}=\partial_z^2-z\partial_z$. Define
+\begin{equation}
+ A=\int_0^\infty \e^{-rt}Z_{-t}^m\,\dt t,\qquad
+ V=(1+r)\int_0^\infty \e^{-rt}Z_{-t}\,\dt t,\qquad
+ \ph(z)=(r-L_{\rm OU})^{-1} z^m .
+ \label{eq:OU}
+\end{equation}
+Appendices~\ref{app:stationary}--\ref{app:power} give the limit, with convergence of second moments,
+\begin{equation}
+ \frac{\cD}{\delta^{m/2}}\ \Longrightarrow\
+ -\frac{r\,g_m}{1+r}
+ \big[A-\ph(Z_0)-\ph'(Z_0)(V-Z_0)\big].
+ \label{eq:residual}
+\end{equation}
+The conditional means of $A,V$ given $Z_0$ are $\ph(Z_0),Z_0$. Applying It\^o's formula to the two discounted integrals reduces the variance in \eqref{eq:residual} to a sum of squared Hermite coefficients, giving \eqref{eq:Lam}. Each increase of one in $m$ supplies one extra power of the thermal displacement to the predictor difference and hence one power of $\delta$ to the rate.
+
+For a matched core the signal is generated when a rare excursion encounters $g\ne0$. Conditional memory can carry this signal back into the core. A weighted estimate bounds the cost of the resulting prediction errors by the exponential cost of reaching the mismatch. A lower bound must also establish that near-optimal excursions can distinguish the two dynamics. Appendix~\ref{app:activation} shows that if all slightly perturbed uphill paths still gave identical predictions, then $F$ would be a linear combination of $\sinh$ and $\cosh$ across the purported edge. This would extend the match beyond the first defect. Both bounds are needed to obtain the activation energy.
+
+\section{How long must the camera run?}\label{sec:testing}
+
+The entropy rate has a direct operational consequence. Take the physical parameters as known, give the two playback orientations equal prior probability, and decide from a movie of fixed duration. Sequential arrow-of-time decisions have been related to entropy production \cite{Roldan}, and the entropy of a diffusion admits a stochastic time change \cite{Pigolotti}. In our observation problem the clock itself depends on the hidden history. Even when information arrives through rare excursions, this random clock becomes deterministic on the scale of a reliable decision.
+
+\begin{theorem}[Fixed-duration discrimination]\label{thm:testing}
+Let $g$ be nonzero as a function and keep $F,r$ fixed. Under the forward law let $B_\delta(s)$ be the log likelihood of the forward orientation relative to the reversed one on a movie of physical duration $s/\Iobs$. As $\delta\downarrow0$, on each compact interval of $s$,
+\begin{equation}
+ B_\delta(s)\ \Longrightarrow\ s+\sqrt{2}\,W_s
+ \label{eq:decision}
+\end{equation}
+in continuous path space, where $W$ is standard Brownian motion. In particular the optimal error at fixed $s>0$ tends to $\Phi_{\rm N}(-\sqrt{s/2})$, with $\Phi_{\rm N}$ the standard normal distribution function. For target error $0<p<1/2$, the minimum physical observation duration obeys
+\begin{equation}
+       T_p\sim\frac{2[\Phi_{\rm N}^{-1}(1-p)]^2}{\Iobs}.
+ \label{eq:testtime}
+\end{equation}
+\end{theorem}
+
+For example, an error of $5\%$ requires approximately $5.41/\Iobs$ units of time in this limit. A visit to the edge and a successful playback decision occur on different scales. The information carried by a typical informative visit vanishes as the noise decreases. In particular, the factor multiplying the Arrhenius exponential in \eqref{eq:prefactor} also enters the observation time.
+
+The proof in Appendix~\ref{app:decision} uses the concentration of the integrated squared drift difference. The usual mean entropy rate by itself need not imply this concentration for a family of processes approaching reversibility.
+
+\section{Implications for passive observations}
+
+A small position entropy rate can have very different origins. An exact local relation between two prediction rules makes the arrow invisible at every time resolution. A finite number of matched force coefficients gives a hierarchy of power laws. Exact matching up to a spatial edge makes the arrow visible on the scale of rare visits to that edge. The last effect is present in a strictly single-well landscape. Resolving the applied force would reveal the much larger heat flow in \eqref{eq:full} throughout.
+
+These statements refer to continuous observations without additional measurement noise. Any deterministic sampling schedule used symmetrically forward and backward obeys the corresponding data-processing bound. It can suppress visible time direction further. The formulas do not prescribe the sample size of a finite-rate experiment or identify chemical dissipation in a microscopic propulsion mechanism.
+
+\clearpage
+\appendix
+\section{Existence of the rate and the two filtering equations}\label{app:filters}
+
+\subsection{Stationary densities and current bounds}
+
+The joint process in \eqref{eq:scaled} has a unique smooth positive stationary density. For completeness, the generator applied to $1+y^2$ is bounded above by $C-c'y^2$ by the inward force assumption. Localization gives nonexplosion and tight time averages. Uniform ellipticity on compact intervals and a prescribed finite sequence of sign switches yield strictly positive transition densities on interior compacts, giving uniqueness. The stationary density solves the ordinary coupled elliptic equations. Throughout the derivation primes on functions of $y$ denote spatial derivatives.
+
+The total current $\sum_{s=\pm1}[(F+\delta s)p_s-\delta p_s']$ is zero. It is constant by stationarity and a nonzero value is incompatible with integrable densities at one of the two inward tails. Thus
+\begin{align}
+ P'/P &=F/\delta+\mc,\qquad
+ P(y)=Z_\delta^{-1}\e^{-\Phi(y)/\delta} H(y),\qquad
+ H'/H=\mc,\quad H(0)=1,\nonumber\\
+ \e^{-|y|}&\le H(y)\le\e^{|y|}.
+ \label{eq:P}
+\end{align}
+Write $j$ for the difference of the two sign currents. Stationarity gives
+\begin{equation}
+ j=\delta P(1-\mc^2-\mc'),\qquad
+ j'=-r P\mc .
+ \label{eq:j}
+\end{equation}
+The two limits of $j$ at infinity exist and vanish. Indeed $j'$ is integrable, and $j=F P\mc+\delta P-\delta(P\mc)'$ has its first two terms tending to zero by \eqref{eq:P}; a nonzero limit would contradict $P\mc\to0$.
+
+In fact $j>0$. A nonpositive interior minimum would have $\mc=0$ and $\mc'\le0$, contradicting the first equation of \eqref{eq:j}. This applies first to a hypothetical negative minimum and then to a zero of a nonnegative current. Consequently $(\log[p_+/p_-])'<2$. Also $\mc(y)\ge\min(\mc(0),0)$ for $y>0$. If this failed, there would be an interior negative minimum to the right of zero since $j(y)=r\int_y^\infty P\mc>0$. At that minimum \eqref{eq:j} would give
+\[
+ \delta\mc''=r\mc+(F+\delta\mc)(1-\mc^2)<0.
+\]
+The corresponding upper bound holds on $y<0$. These inequalities imply
+\begin{equation}
+ |y+d(y)|\le |d(0)|+2|y|,\qquad
+ (1-\mc^2)^{-1}\le C_\delta\e^{2|y|}.
+ \label{eq:d_growth}
+\end{equation}
+For $y\ge0$ the tail ratio satisfies
+\begin{equation}
+ \frac{P(y+s)}{P(y)}\le
+  \exp\left[-c(ys+s^2/2)/\delta+s\right],\qquad s\ge0 ,
+ \label{eq:tail}
+\end{equation}
+and the analogous estimate holds on the other side. The integral representation of $j$ from the nearer tail bounds $|j|/P$ at fixed $\delta$. Hence $|\mc'|$ is bounded and $|d'|$ grows at most exponentially. All fixed powers of these functions are integrable by \eqref{eq:P}.
+
+\subsection{Forward and reversed log odds}
+
+For two hidden signs with rates $\gamma_{\pm,\mp}(Y)$, drifts $b_\pm(Y)$ and common observed diffusion coefficient $\delta$, the posterior log odds $q$ evolve by
+\begin{align}
+ \dt q={}&
+ [\gamma_{-,+}(1+\e^{-q})-\gamma_{+,-}(1+\e^q)]\,\dt\tau
+ +\frac{b_+-b_-}{2\delta}
+   \left[\dt Y-\frac{b_++b_-}{2}\dt\tau\right].
+ \label{eq:wonham}
+\end{align}
+This follows by applying It\^o's formula to the log ratio of two unnormalized conditional probabilities. Locally, one can take a zero-drift Brownian observation as reference. Conditional on this reference observation the sign jumps have the observed rates, and each likelihood component has innovation term $b_i\,\dt Y/(2\delta)$. Localization allows the coefficients to depend on the observed coordinate. This is the binary form of the finite-state filter \cite{Wonham}. With the forward coefficients, $q=Y+u$ gives the first equation in \eqref{eq:filters}.
+
+For the reversed joint process, the adjoint in stationary measure gives drifts and rates
+\[
+ b_s^{\rm R}=-F-\delta s+2\delta\,p_s'/p_s,
+ \qquad \gamma_{s,-s}^{\rm R}=(r/2)\,p_{-s}/p_s.
+\]
+Using \eqref{eq:P} and \eqref{eq:one} gives
+\[
+ b_s^{\rm R}=F+\delta[\mc+d'(s-\mc)] .
+\]
+The mean under the reverse posterior is therefore $F+\delta[\mc+d'(\n-\mc)]$. Equation~\eqref{eq:j} in the log-odds variable is
+\begin{equation}
+ \delta d''+[F+\delta\mc(1-d')]d'-F-r\sinh(y+d)=0 .
+ \label{eq:dode}
+\end{equation}
+Inserting the reversed coefficients into \eqref{eq:wonham}, writing $q=v+d(Y)$ and using \eqref{eq:dode} gives the second equation in \eqref{eq:filters}. Since both models have the same initial law, the initial odds in both cases are $Y_0+d(Y_0)$.
+
+\subsection{The observable relative entropy}
+
+On any finite interval the forward position law is equivalent to the stationary passive diffusion with drift $F$ and diffusion coefficient $\delta$. The initial marginal has positive density, and the extra forward drift $\delta S$ is bounded. One may first make this comparison on the joint space, allowing the initial conditional sign law given the position, and then marginalize. The stationary passive law is reversible, hence the reversed observed law is also equivalent to it.
+
+In the observation filtration the drift is the conditional expectation of the joint drift. Subtracting this drift and dividing by $\sqrt{2\delta}$ gives a Brownian innovation. The observed coordinate and its filter solve a pathwise unique system locally, so this innovation and the initial position generate the observation filtration. The difference of the two observed drifts is $\delta\cD$. Girsanov's likelihood identity gives
+\begin{equation}
+ \DKL(\mathbb P_{Y,[0,T]}\|R\mathbb P_{Y,[0,T]})
+   =\frac{\delta}{4}\int_0^T \E\,\cD(Y_\tau,u_\tau,v_\tau)^2\,\dt\tau .
+ \label{eq:fin}
+\end{equation}
+Indeed one can identify the log likelihood first on compact stopping intervals. Finite-time equivalence identifies its limit, and $|\cD|\le2+2|d'|$ with \eqref{eq:d_growth}--\eqref{eq:tail} makes the stochastic integral square integrable under the forward law.
+
+Each equation in \eqref{eq:filters} contracts the difference between solutions driven by the same path by at least $\e^{-r\tau}$. The solution starting at zero at $-T$ is bounded at time zero by
+\[
+ \int_0^T\e^{-rt}\big(|F(Y_{-t})|+r|\sinh Y_{-t}|\big)\,\dt t .
+\]
+This bound has finite moments of all fixed orders uniformly in $T$ at fixed $\delta$. Contraction constructs the unique stationary solutions by increasing $T$. Starting instead at the stated initial values changes the integrand in \eqref{eq:fin} by a quantity tending to zero in mean, by \eqref{eq:d_growth}, H\"older's inequality and contraction. The Ces\`aro limit is \eqref{eq:exact}. These explicit estimates are a special case of the stability considerations arising in finite-state filtering \cite{Chigansky}.
+
+\section{How a force defect changes the stationary label estimate}\label{app:stationary}
+
+We need bounds on the single-position term $d$ that preserve powers of $\delta$ and the exponential cost of visiting the defect. In this appendix $\eps=\sqrt\delta$. To distinguish the order $m$ of a Taylor expansion from the conditional mean we keep the latter in sans-serif type, $\mc$. Set
+\begin{equation}
+ H_0(y)=\frac{\cosh y+r}{1+r},\qquad
+ b(y)=1-\mc_0^2-\mc_0'=\frac r{\cosh y+r},\qquad b_0=\frac r{1+r}.
+ \label{eq:H0}
+\end{equation}
+Here $H_0'/H_0=\mc_0$ and $\mc_0,d_0$ are given by \eqref{eq:match}.
+
+\subsection{A forced scalar equation}
+
+The identity $P\mc=Z_\delta^{-1}\e^{-\Phi/\delta}H'$ and the current equations imply
+\begin{equation}
+ \delta H'''+F H''-(r+\delta)H'-F H=0 .
+ \label{eq:third}
+\end{equation}
+Set $E=H'-\mc_0 H=H(\mc-\mc_0)$. Substitute this expression for $H'$ into \eqref{eq:third}, using the equation of the matched profile for $H_0$. The result is
+\begin{align}
+ \delta E''+(F+\delta\mc_0)E'-C_\delta E&=b\,g\,H,\label{eq:def}\\
+ C_\delta(y)&=r+\delta(1-\mc_0^2-2\mc_0')-F\mc_0.\nonumber
+\end{align}
+Since $F\mc_0\le0$ and the term multiplying $\delta$ is bounded, $C_\delta\ge r/2$ for all sufficiently small $\delta$. The coefficient of $E'$ is the reversible drift for the weight $W=\e^{-\Phi/\delta}H_0$ at diffusivity $\delta$. Thus \eqref{eq:def} is a scalar elliptic equation with a strictly positive killing term. The true stationary factor $H$ on the right is already controlled by \eqref{eq:P}.
+
+\subsection{Uniform estimates in the region of typical displacements}
+
+Suppose $g(y)=g_m y^m+O(|y|^{m+1})$, allowing $g_m=0$ in the estimates. Put $z=y/\eps$, $h_\eps(z)=E(\eps z)/\eps^m$. Its equation reads
+\begin{align}
+ h_\eps''+A_\eps h_\eps'-C_\delta(\eps z)h_\eps&=B_\eps(z),\nonumber\\
+ A_\eps(z)&=\frac{F(\eps z)+\eps^2\mc_0(\eps z)}{\eps},\quad
+ B_\eps(z)=b(\eps z)H(\eps z)\frac{g(\eps z)}{\eps^m}.
+ \label{eq:h}
+\end{align}
+In the rest of this proof constants may depend on the shape, $r$ and $m$, but are uniform for small $\eps$. The global assumptions and the local Taylor estimate give
+\[
+ z A_\eps(z)\le -c z^2+\eps |z|,\quad
+ |B_\eps(z)|\le C(1+|z|^m)\e^{C\eps |z|},\quad
+ |C_\delta(\eps z)|\le C\e^{C\eps|z|}.
+\]
+We claim that
+\begin{equation}
+ |h_\eps(z)|+|h_\eps'(z)|
+       \le C(1+|z|^m)\e^{C\eps |z|}.
+ \label{eq:envelope}
+\end{equation}
+
+For the function itself, take $u(z)=M+(1+z^2)^{m/2}
+\e^{B\eps\sqrt{1+z^2}}$ with $B$ larger than the growth constant of $B_\eps$ and larger than one. Outside a sufficiently large compact interval, $A_\eps u'\le0$ and $u''/(u-M)$ is bounded above by a constant times $|z|^{-2}+B^2\eps^2$. For small $\eps$, $C_\delta u-u''-A_\eps u'$ dominates a positive multiple of $|B_\eps|$ there. Increasing $M$ handles the remaining interval. For each fixed $\eps$, the crude bound $|E(y)|\le 2\e^{|y|}$ ensures that $u$ dominates $|h_\eps|$ at infinity. The maximum principle applied to both signs gives the first estimate.
+
+Write $W_\eps(z)=W(\eps z)$ and use the divergence form of \eqref{eq:h}. For $z\ge0$,
+\[
+ h_\eps'(z)=-\int_z^\infty
+ \frac{W_\eps(s)}{W_\eps(z)}
+ \big[C_\delta(\eps s)h_\eps(s)+B_\eps(s)\big]\,\dt s.
+\]
+The integration constant at infinity vanishes by the growth bound for $h_\eps$ and the Gaussian upper tail of $W_\eps$. Since $H_0'/H_0$ has absolute value at most one, the ratio of weights is bounded by $\exp[-c(s^2-z^2)/2+\eps(s-z)]$. This gives the derivative bound in \eqref{eq:envelope}. For $z<0$ integrate from the left tail.
+
+On compact $z$ intervals, $H(\eps z)\to1$, $A_\eps\to-z$, $C_\delta(\eps z)\to r$ and $B_\eps\to b_0 g_m z^m$ uniformly. Equations~\eqref{eq:h} and \eqref{eq:envelope} give relative compactness in $C^1_{\rm loc}$. Each limit is a polynomially bounded solution of $(L_{\rm OU}-r)h=b_0g_m z^m$. Uniqueness follows by applying the discounted OU semigroup to a polynomially bounded homogeneous solution and sending time to infinity. Thus
+\begin{equation}
+ h_\eps\longrightarrow -b_0 g_m\ph
+       \quad\text{in } C^1_{\rm loc}.
+ \label{eq:limit}
+\end{equation}
+
+Set $e(y)=d(y)-\theta(y)$. By $E/H=\mc-\mc_0$ and \eqref{eq:limit},
+\begin{equation}
+ \frac{e(\eps z)}{\eps^m}\longrightarrow
+              -2 b_0 g_m\ph(z),\qquad
+ \frac{e'(\eps z)}{\eps^{m-1}}\longrightarrow
+              -2 b_0 g_m\ph'(z)
+ \label{eq:elimit}
+\end{equation}
+locally uniformly. Both left sides have envelopes of the form \eqref{eq:envelope}, possibly with a larger constant. To check this, first note that $\mc(0)=O(\eps^m)$, so the constant in \eqref{eq:d_growth} is uniform. The ratios $1/H$ and $1/(1-\mc_0^2)$ grow at most exponentially. Apply the mean value theorem to $2\operatorname{arctanh}\mc$ and subtract the derivatives $2\mc'/(1-\mc^2)$ and $2\mc_0'/(1-\mc_0^2)$. For the derivative of the mean difference use $(\mc-\mc_0)'=(E'-\mc E)/H$. These estimates give the claim.
+
+By \eqref{eq:P}, $Z_\delta/\eps\to\sqrt{2\pi}$, and the density of $Y/\eps$ converges to the standard normal with a common bound $C\exp(-c z^2/2+\eps |z|)$. The estimates just obtained therefore hold in all fixed moment norms at a stationary position, with the appropriate scaled limits. In particular they control the region outside any fixed compact interval.
+
+\subsection{Full heat flow}
+
+With the force sign even under time reversal, mean full entropy production is the mean propulsion work divided by the bath temperature. Symmetric jumps give no environmental entropy on switching, and the conservative force does no net stationary work. In dimensionless coordinates this gives
+\begin{equation}
+ \sigma_{\rm full}/\kappa=\delta+\E[S F(Y)]
+                       =\delta+\E[\mc(Y) F(Y)] .
+\end{equation}
+The product of the force sign and the Brownian increment has zero mean, and the sign has zero continuous quadratic covariation with $Y$. The bounds above with $m=2$ show that $\mc(\eps z)/\eps\to z/(1+r)$, while $F(\eps z)/\eps\to-z$. This proves \eqref{eq:full}. At every $\delta>0$ the exact full rate is positive because it equals $\int j(y)\,\dt y$ and $j>0$.
+
+\section{Proof of the power hierarchy}\label{app:power}
+
+\subsection{Limiting filter variables}
+
+As before let $\eps=\sqrt\delta$. On compact time intervals the stationary processes $Y/\eps$ converge in law to the stationary OU process of \eqref{eq:OU}. Couple the initial values using their convergence in law and use a common Brownian motion thereafter. In the scaled equation the sign term is $\eps S$, and $F(\eps z)/\eps\to-z$ locally smoothly. Stop on a compact interval and use pathwise stability. The probability of exiting a large interval in fixed time is uniformly small by It\^o's formula applied to the stopped $z^2$, since $z F(\eps z)/\eps\le-c z^2$.
+
+The norms of $F(Y)$ and $\sinh Y$ are $O(\eps)$ in all fixed $L^p$ spaces with $1\le p<\infty$. Contraction of \eqref{eq:filters} gives $\|v\|_p=O(\eps)$, and \eqref{eq:w} yields
+\begin{equation}
+ |w_0|\le 2\int_0^\infty \e^{-rt}|g(Y_{-t})|\,\dt t,\qquad
+ \|w_0\|_p=O(\eps^m).
+ \label{eq:wbound}
+\end{equation}
+The scaled ordinary equations now imply joint convergence
+\begin{equation}
+ (Y_0/\eps,\ v_0/\eps,\ w_0/\eps^m)\ \Longrightarrow\
+ (Z_0,\ V,\ -2 b_0 g_m A).
+ \label{eq:uvw}
+\end{equation}
+Indeed the limiting $v/\eps$ equation is $\dot V=(1+r)Z-rV$. The equation for $w/\eps^m$ has limiting damping $r$ and forcing $-(1-\theta'(0))g_m Z^m=-2b_0g_m Z^m$. The finite-window solutions converge by the preceding path convergence and ordinary differential equation stability on compact sets. Starting $v$ at zero at an earlier time $-T$ instead of its stationary value makes an $O(\e^{-rT})$ error in the $L^p$ norm of $v_0/\eps$. This also proves joint path convergence of the stationary $v/\eps$ and $Y/\eps$ on fixed windows by truncating before the start of each window. Apply the same contraction argument to the $w$ equation driven by those stationary inputs, using \eqref{eq:wbound}. This proves \eqref{eq:uvw}, with convergence of fixed moments by uniform integrability.
+
+Set $\n_0=\tanh[(v+\theta(Y))/2]$ and $p_*=\tanh[(Y+\theta(v))/2]$. Subtracting \eqref{eq:identity} from \eqref{eq:D} gives
+\begin{align}
+ \cD={}&\tanh[(Y+u)/2]-p_*
+       -(1-\theta'(Y))(\mc-\mc_0)\nonumber\\
+       &-\theta'(Y)(\n-\n_0)-e'(Y)(\n-\mc).
+ \label{eq:subtract}
+\end{align}
+To the required order the first difference is $w/2$. The next two differences $\mc-\mc_0$ and $\n-\n_0$ both equal $e(Y)/2$ to leading order, while $\n-\mc=(v-Y)/2+o_{L^p}(\eps)$. The total remainder is $o_{L^2}(\eps^m)$ by the bounded derivatives of $\tanh$, \eqref{eq:elimit}, \eqref{eq:envelope} and \eqref{eq:wbound}. Inserting \eqref{eq:uvw} and \eqref{eq:elimit} proves \eqref{eq:residual} with convergence of second moments.
+
+\subsection{The positive coefficient}
+
+Conditional on $Z_0$, the past in \eqref{eq:OU} is another forward OU diffusion from $Z_0$. Apply It\^o's formula to $\e^{-rt}\ph(Z_t)$ and $\e^{-rt}Z_t$ on this reversed history and use the stochastic integral isometry:
+\begin{equation}
+ \E\big[(A-\ph(Z_0)-\ph'(Z_0)(V-Z_0))^2\big]
+  =2\int_0^\infty \e^{-2rt}\E[(\ph'(Z_t)-\ph'(Z_0))^2]\,\dt t .
+ \label{eq:var}
+\end{equation}
+Expand $z^m$ in probabilists' Hermite polynomials $H_k^{\rm He}$, with coefficients $c_{mk}$ from \eqref{eq:Lam}, including $k=0,1$ when applicable. Then
+\[
+ \ph'(z)=\sum_{k\ge1}\frac{c_{mk} k}{r+k}H_{k-1}^{\rm He}(z),\qquad
+ \E[H_j^{\rm He}(Z_t)H_k^{\rm He}(Z_0)]
+       =\mathbf1_{j=k}\,k!\,\e^{-kt}.
+\]
+The constant term of $\ph'$ cancels. Integrating each other term in \eqref{eq:var} and multiplying by $b_0^2/4$ gives \eqref{eq:Lam} via \eqref{eq:exact}. For $g$ flat at zero the preceding bounds hold with arbitrarily large $m$ and $g_m=0$. This proves Theorem~\ref{thm:power}.
+
+\section{Proof of the activation energy}\label{app:activation}
+
+Suppose the mismatch is not identically zero. Put $I_*=\cosh L-1$.
+
+\subsection{Upper bound from a weighted estimate}
+
+By \eqref{eq:wbound} and stationarity, $\E w^2\le C\E g(Y)^2$. Equation~\eqref{eq:P} gives
+\begin{equation}
+ \limsup_{\delta\downarrow0}\delta\log\E g(Y)^2\le-I_* .
+ \label{eq:upper1}
+\end{equation}
+Indeed $g$ vanishes for $|y|<L$ and $\Phi(y)\ge I_*+c(y^2-L^2)/2$ on the exterior half-lines. Normalization contributes only subexponentially.
+
+Multiply \eqref{eq:def} by $E W$, use $C_\delta\ge r/2$ and integrate by parts to get
+\begin{equation}
+ \int_{\R} W(\delta |E'|^2+|E|^2)\,\dt y
+     \le C \int_{\R} W\,g^2 H^2\,\dt y .
+ \label{eq:energy}
+\end{equation}
+The boundary terms vanish by \eqref{eq:envelope}. The right-hand side has the same exponential upper bound as \eqref{eq:upper1}. On any fixed compact interval, $|e|+|e'|\le C(|E|+|E'|)$ for small $\delta$ and $P/W\le C/\eps$. Thus the contribution of the last three terms of \eqref{eq:subtract} to the mean square on this interval obeys the same logarithmic bound. On its complement we may use the envelopes in \eqref{eq:envelope}--\eqref{eq:elimit} with $m=2$, together with $\Phi(y)\ge c y^2/2$. Choosing the compact interval sufficiently large makes the exterior contribution exponentially smaller. Equation~\eqref{eq:exact} yields the upper bound on $\delta\log(\Iobs/\kappa)$.
+
+\subsection{A local limit away from the origin}
+
+Fix a compact interval $J$ strictly to the right of zero. By \eqref{eq:tail}, $|j|/(\delta P)$ is bounded there as $\delta\downarrow0$. Equations~\eqref{eq:j} and \eqref{eq:d_growth} give uniform bounds on $\mc',d,d'$ there. Along any sequence $\delta\downarrow0$ take a subsequence on which $\mc$ converges locally uniformly on the positive half-line to $\mc_*$. On $J$,
+\begin{equation}
+ \frac{j(y)}{\delta P(y)}
+ =r\int_0^\infty
+   \frac{P(y+\delta s)}{P(y)}\mc(y+\delta s)\,\dt s
+ \longrightarrow -\frac{r\mc_*(y)}{F(y)} .
+ \label{eq:tail_limit}
+\end{equation}
+The convergence is uniform. On bounded $s$ intervals use \eqref{eq:P}, and on the remaining interval \eqref{eq:tail} supplies an integrable exponential bound. Equation~\eqref{eq:j} then implies convergence in $C^1(J)$ to a solution of
+\[
+ \mc_*'=1-\mc_*^2+r\mc_*/F .
+\]
+This limit is smooth on the open half-line. The function $d$ converges in $C^1(J)$ to $d_*(y)=2\operatorname{arctanh}\mc_*(y)-y$, since \eqref{eq:d_growth} is uniform. Reflection gives the analogous statement on the left. We need only subsequential convergence.
+
+\subsection{Lower bound from accessible position paths}
+
+Assume for contradiction that along some sequence $\delta\log(\Iobs/\kappa)\le-I_*-\eta$ for an $\eta>0$, and take the subsequence just constructed. Write $\cD_*$ for \eqref{eq:D} evaluated with $d_*,\mc_*$. Reflect the coordinate and exchange the signs if necessary so that the first mismatch is approached from the positive side.
+
+Consider a finite piecewise smooth position path $y$ starting at $0$, and drive \eqref{eq:filters} along it with $u(0)=v(0)=0$. Its action is
+\begin{equation}
+ \mathcal S[y]=\frac14\int_0^T[\dot y-F(y)]^2\,\dt t .
+ \label{eq:action}
+\end{equation}
+Every such path with terminal position $y(T)>0$ and $\mathcal S[y]<I_*+\eta$ must have
+\begin{equation}
+                  \cD_*(y(T),u(T),v(T))=0 .
+ \label{eq:must}
+\end{equation}
+To prove this, note that the stationary triple $(Y,u,v)$ concentrates at zero by \eqref{eq:uvw} and the estimates with $m=2$. The probability of following any fixed open tube about the chosen triple has lower logarithmic bound $-\mathcal S[y]$ at speed $1/\delta$. Indeed the input $\sqrt{2\delta}B$ can follow a neighborhood of $y(t)-\int_0^t F(y(s))\,\dt s$. Shifting Brownian motion by this deterministic path in noise units gives the stated Cameron--Martin cost. After shifting, the noise tends to zero uniformly in probability and $\sqrt\delta$ times the deterministic-integrand stochastic integral tends to zero in probability. The sign force contributes at most $\delta T$ to the integrated drift. Pathwise stability on compact intervals controls the triple for all initial values sufficiently close to zero, and the future Brownian increments are independent of these initial values. If \eqref{eq:must} failed, a sufficiently small tube and local $C^1$ convergence of $d$ would make $\cD^2$ uniformly bounded below there. Stationarity and \eqref{eq:exact} would contradict the assumed exponential upper bound.
+
+For $L>0$ choose $y_*=L$ and an interval about $y_*$ where $F'<0$. In every such neighborhood $F$ fails to lie in the span of $\sinh y,\cosh y$. Agreement with $-\sinh y$ to the left would otherwise force agreement throughout. If $L=0$, choose $y_*>0$ arbitrarily close to zero with $F'<0$ and $F''(y_*)\ne F(y_*)$. Such points must occur on a side with defects accumulating at zero. Otherwise $F''=F$ there near zero, and the initial values would give $F=-\sinh y$. In both cases take $\Phi(y_*)<I_*+\eta/2$.
+
+There exists a finite path from zero to $y_*$ with action strictly below $I_*+\eta$. First move linearly in unit time to a sufficiently small positive point $b$, costing $O(b^2)$. Then follow the uphill equation $\dot y=-F(y)$ from $b$ to $y_*$. Its cost is $\Phi(y_*)-\Phi(b)$. The strict action inequality survives small smooth path variations.
+
+Near this path the reachable endpoint pairs $(y(T),v(T))$ contain a product of open intervals around the original pair. To see this, apply a nonnegative, nonzero smooth displacement to the path in the interior of the final short segment with $F'<0$, leaving both position endpoints fixed. Its first variation in $v(T)$ is strictly positive, since the derivative of the right-hand side of the $v$ equation with respect to position is
+\[
+                    -F'(y)+r\cosh(v-y)>0
+\]
+there, and scalar propagation of the variation is positive. A second variation changes the final position. The two-parameter inverse function theorem gives the product neighborhood.
+
+On this entire neighborhood \eqref{eq:must} determines $u$ as a smooth function $\Psi(y,v)$, since the derivative of $\cD_*$ with respect to $u$ is strictly positive. A short extension of any realizing path still has action below the bound for any prescribed finite slope $\dot y$ if the extension is sufficiently short. The identity $u=\Psi(y,v)$ persists along that extension. Differentiation with respect to time and variation of the slope forces $\partial_y\Psi=0$, since both filter equations depend only on the present values. Writing $u=\psi(v)$, we obtain throughout the neighborhood
+\begin{equation}
+ -F(y)-r\sinh(y+\psi(v))
+      =\psi'(v)[-F(y)-r\sinh(v-y)] .
+ \label{eq:force_relation}
+\end{equation}
+At fixed $v$, $\psi'(v)=1$ would require $y+\psi(v)=v-y$ over an open interval. Otherwise \eqref{eq:force_relation} expresses $F$ as a linear combination of $\sinh y$ and $\cosh y$ over that interval. Both alternatives contradict the choice of $y_*$. This proves the lower bound.
+
+\secintro{Strict positivity at any fixed bath strength}
+For fixed $\delta>0$ the support of the stationary triple contains $(0,0,0)$. Starting at any support point, steer $Y$ to zero and hold it there for a long time. Brownian motion has positive probability of following any required tube on that finite interval, even conditioning on no sign switches. The two filters then approach zero by contraction. Stationarity and closure of the support give the claim. The same tube argument puts the terminal triple of any controlled path from $(0,0,0)$ in the stationary support. If \eqref{eq:exact} vanished, continuity would make $\cD$ vanish at all these endpoints. The preceding product-neighborhood argument applies with $d$ itself in place of $d_*$ and no action restriction, again yielding the contradiction in \eqref{eq:force_relation}. This proves the remaining statement of Theorem~\ref{thm:activation}.
+
+\section{The time needed to decide playback direction}\label{app:decision}
+
+Write $a_\delta=\Iobs/\kappa$, $\mu_\delta=\E\,\cD^2=4a_\delta/\delta$ and $b_\delta=\E\,\cD^4$ for the stationary infinite-past filters. Theorems~\ref{thm:activation} and \ref{thm:power} imply $\mu_\delta\to0$ and $\delta\log\mu_\delta\to-I_*$. We need two additional estimates:
+\begin{equation}
+ b_\delta=o(\mu_\delta),\qquad
+ |\operatorname{Cov}(\cD_0^2,\cD_t^2)|
+             \le\min(b_\delta,C\e^{-ct})
+ \label{eq:clockest}
+\end{equation}
+with constants independent of small $\delta$ and dimensionless time $t$.
+
+\subsection{No single excursion carries a finite likelihood increment}
+
+We give the details because a vanishing rate caused by rare events need not generally lead to Gaussian testing statistics. The estimates on $e=d-\theta$ also yield the slightly sharper derivative bound
+\begin{equation}
+ |e(y)|+|e'(y)|\le C(\eps+|y|)\e^{C|y|},\qquad \eps=\sqrt\delta .
+ \label{eq:tight}
+\end{equation}
+Indeed take $m=2$ in \eqref{eq:h}--\eqref{eq:envelope}. The integral for $h_\eps'$ has the extra bound $C(1+|z|)\e^{C\eps|z|}$. For $z\ge1$, putting $s=z+t$ gives a tail factor $\exp[-czt-ct^2/2+\eps t]$, reducing the polynomial degree by one upon integration. Reflect for $z<0$ and repeat the conversion to $e,e'$ in \eqref{eq:elimit}. This proves \eqref{eq:tight}.
+
+In fact $e,e'$ tend uniformly to zero on the closed core $[-L,L]$. For positive $L$ the energy bound \eqref{eq:energy} forces every local limit of $e$ to vanish in the interior away from zero, since the local potential is strictly below $I_*$. Subsequence compactness in $C^1$ from \eqref{eq:tail_limit} extends this to $e'$ and to the endpoints by continuity. Equation~\eqref{eq:tight} handles zero. If $L=0$, only this last estimate is needed.
+
+For any small $\xi>0$, choose $\rho>0$ so that $|e|+|e'|+|g|\le\xi$ on $|y|\le L+\rho$ for all sufficiently small $\delta$. This is possible by the compactness just used and continuity of $g$. Equations~\eqref{eq:subtract} and \eqref{eq:wbound} give
+\[
+ |\cD|\le C\xi+U,\quad
+ U=C\left[\e^{C|Y_0|}\mathbf1_{|Y_0|>L+\rho}
+ +\int_0^\infty \e^{-rt+C|Y_{-t}|}\mathbf1_{|Y_{-t}|>L+\rho}\,\dt t\right] .
+\]
+By Jensen's inequality, stationarity and the confining tails, $\E U^4\le C_\xi\exp[-(I_*+c_\xi)/\delta]$ for some $c_\xi>0$. Splitting at $|\cD|=2C\xi$ now yields
+\[
+ b_\delta\le 4C^2\xi^2\mu_\delta+16\E U^4.
+\]
+Divide by $\mu_\delta$, use the activation exponent, and send $\xi$ to zero. This proves the first estimate of \eqref{eq:clockest}.
+
+\subsection{Uniform correlation decay}
+
+The stationary joint Markov process $(Y/\eps,S)$ has a mixing bound uniform in small $\eps$. In the scaled coordinate $z$ the Lyapunov function $1+z^2$ satisfies a common linear drift inequality by $z F(\eps z)/\eps\le-c z^2$. On compact regions the scaled drifts are uniformly bounded with uniformly bounded first derivatives, and the diffusion coefficient is one. A one-time-unit transition has a uniform minorization on each compact set. One may prescribe either no switch or exactly one switch in the middle third, ending in the same sign, and use positivity bounds for the diffusion killed on a larger compact interval. The lower bounds are uniform, for instance by Girsanov on a killed Brownian path, integrating the bounded drift against the path using its spatial primitive on each sign segment. Harris' theorem \cite{Harris} gives an exponential convergence bound in a weighted supremum norm with uniform constants. Integration against the stationary law gives a uniform exponential bound on the mean total variation distance of transitions from stationarity.
+
+The fourth moments of $\cD^2$ are uniformly bounded by \eqref{eq:tight} and \eqref{eq:P}. Replace the filters at $t$ by those started at zero at $t/2$. The change in $\cD_t^2$ has $L^2$ norm at most $C\e^{-rt/2}$ by contraction, the uniform moment bounds on $u,v,d'$ and H\"older's inequality. The modified variable depends only on the interval $[t/2,t]$, whereas $\cD_0^2$ depends only on the past up to zero. Coupling the state at $t/2$ to an independent stationary draw given that past fails with exponentially small mean probability by the total variation bound. Continue with common noise upon success. H\"older's inequality and the uniform fourth moments give exponentially decaying covariance. Cauchy--Schwarz gives the additional bound $b_\delta$ for the original variables. This proves \eqref{eq:clockest}.
+
+\subsection{Concentration of the stochastic clock}
+
+In the notation of Theorem~\ref{thm:testing}, Girsanov's formula gives
+\begin{equation}
+ B_\delta(s)=A_\delta(s)+M_\delta(s),\qquad
+ A_\delta(s)=\frac\delta4\int_0^{s/a_\delta}
+             (\cD_t^{\,\rm init})^2\,\dt t,\qquad
+ \langle M_\delta\rangle_s=2 A_\delta(s),
+ \label{eq:clock}
+\end{equation}
+where the superscript denotes the actual filters initialized at the start of the movie. Replacing them by stationary filters changes $A_\delta$ by $O(\delta)$ in expected supremum norm, by the same contraction estimate integrated in time. The stationary version has mean $s$. Its variance is bounded by
+\[
+ C_s\frac{\delta}{\mu_\delta}
+ \int_0^\infty \min(b_\delta,C\e^{-ct})\,\dt t
+ \le C_s\frac{b_\delta}{\mu_\delta}\,
+                      \delta[1+|\log b_\delta|]\ \longrightarrow\ 0 .
+\]
+Indeed $b_\delta\ge\mu_\delta^2$ and $\delta|\log\mu_\delta|$ remains bounded. Since the clock is nondecreasing, convergence at fixed $s$ to the continuous function $s$ implies convergence in probability uniformly on compact intervals by a finite mesh argument.
+
+By the continuous martingale time-change theorem, $M_\delta$ is a Brownian motion at time $2A_\delta$. One can extend the Brownian motion if necessary. The Brownian modulus of continuity on compact intervals and the preceding clock convergence give \eqref{eq:decision} without any independence assumption between the Brownian motion and the clock. At any fixed duration, the distribution of the log likelihood under reversal is its reflected forward distribution. The equal-prior optimum compares it to zero with randomized ties. The limit at $s>0$ has no atom there and yields the stated normal tail. Optimal error is nonincreasing in duration, since stationarity makes restriction consistent for both hypotheses. Squeezing between two neighboring fixed values of $s$ gives \eqref{eq:testtime}.
+
+\section{A scalar check at finite bath strength}\label{app:susceptibility}
+
+A second way to study the visibility of a defect is to fix the thermal strength and turn on the mismatch with a small amplitude. At the matching condition $r=1$ the unperturbed position process is Markov. The answer then involves only scalar Green operators. This provides a numerical test even when a direct simulation would almost never visit the mismatch.
+
+For this appendix only take $F_h(y)=-\sinh y+h G(y)$ at fixed $\delta>0$, with $G$ smooth and $|G|\le C\cosh y$. Small $h$ preserves strong inward tails. The curvature and the center may vary in this perturbation. We continue to measure time and position in the original units. Let
+\begin{align}
+ M(y)&=\tanh(y/2),\qquad k(y)=M'(y)=1/(1+\cosh y),\qquad C(y)=\cosh y,\nonumber\\
+ \mathcal L&=\delta\partial_y^2+[-\sinh y+\delta M(y)]\partial_y,\qquad
+ \mathcal G_j=(jC-\mathcal L)^{-1},\quad q=-\mathcal G_1 G .
+ \label{eq:Green}
+\end{align}
+The scalar diffusion has stationary density $P_0\propto(1+\cosh y)\exp[-\cosh y/\delta]$. Write $\mathcal G_j(y,\dt z)$ for the occupation kernel with killing rate $jC$.
+
+\begin{proposition}[Shape response]\label{prop:green}
+As $h\to0$ with $\delta$ fixed,
+\begin{align}
+ \frac{\Iobs_h}{\kappa}
+ &=h^2\,\chi_\delta[G]+o(h^2),\nonumber\\
+ \chi_\delta[G]&=\frac{\delta^2}{2}
+  \int_{\R} P_0(y)\,\dt y\int_{\R}\mathcal G_2(y,\dt z)
+      [k(y)q'(z)-q'(y)k(z)]^2 .
+ \label{eq:green}
+\end{align}
+This quadratic form vanishes precisely on the span of $\sinh y,\cosh y$. If $0<L=\inf\{|y|:G(y)\ne0\}<\infty$, then
+$\lim_{\delta\downarrow0}\delta\log\chi_\delta[G]=-(\cosh L-1)$.
+\end{proposition}
+
+\subsection{Linearization of the stationary and causal quantities}
+
+Use the notation $d_h,\mc_h$ for \eqref{eq:one}. The stationary $u$ filter obeys $|u|\le C'|h|$ uniformly. Indeed $\sinh(y+a)-\sinh y\ge(1-\e^{-a})\cosh y$ for $a>0$, with the corresponding bound for a negative displacement. Thus a sufficiently large constant times $|h|$ defines an invariant interval, and contraction allows initialization at zero in the remote past. The posterior from this initialization agrees with the full-past conditional probability by forgetting the finite-time initial posterior and martingale convergence. Taking a conditional expectation given the present position bounds $|d_h|\le C'|h|$ as well.
+
+We next check $|d_h'|\le C''|h|$ uniformly at fixed $\delta$. In the current formula for $y\ge0$, compare $P_h(z)/P_h(y)$ to $P_0(z)/P_0(y)$ for $z\ge y$. Put $s=\sinh z-\sinh y$. By \eqref{eq:P} the difference of their logarithms is $O(|h|s)$, as $|\mc_h-M|\le C|h|$. Both ratios are bounded by $C_\delta(1+s)\exp(-c_\delta s)$ because $\cosh z-\cosh y\ge s-1$ and $z-y\le\operatorname{arsinh}s$. Using $\dt z\le\dt s/\cosh y$ in the tail formula gives
+\[
+ \left|\frac{j_h}{P_h}-\frac{j_0}{P_0}\right|
+                  \le C_\delta |h|/\cosh y .
+\]
+The left tail is identical after reflection. As $(1-\mc_h^2)/(1-M^2)=1+O(|h|)$ uniformly, the expression $d_h'=1-2j_h/[\delta P_h(1-\mc_h^2)]$ gives the claimed bound.
+
+Equation~\eqref{eq:dode} now gives local $C^1$ compactness of $d_h/h$. Its limits solve $(\mathcal L-C)q=G$ and are bounded. Killing at rate $C\ge1$ gives the unique bounded solution $q=-\mathcal G_1 G$, which exists since $|G|\le C_1 C$. The stationary position paths converge on finite windows to the unperturbed law by \eqref{eq:P}, the uniform inward tails, and pathwise stability on compact sets. The contracting filters give the joint stationary limit
+\begin{align}
+ \frac uh&\ \Longrightarrow\ A
+   =-\int_0^\infty \exp\!\left(-\int_0^t C(Y_{-s})\,\dt s\right)G(Y_{-t})\,\dt t,\nonumber\\
+ \tanh(v/2)&\ \Longrightarrow\ B
+   =\int_0^\infty \exp\!\left(-\int_0^t C(Y_{-s})\,\dt s\right)\sinh(Y_{-t})\,\dt t .
+ \label{eq:AB}
+\end{align}
+For the first line expand the $u$ equation around zero with the uniform bound on $u/h$. For the second line, $\tanh(v/2)$ evolves at $h=0$ with forcing $\sinh Y$ and damping $C(Y)$. For small $h$ its additional drift is $-h G(Y)(1-\tanh^2(v/2))/2$, preserving contraction. The infinite past can therefore be truncated uniformly as in Appendix~\ref{app:power}. From \eqref{eq:D},
+\[
+ \frac{\cD}{h}\ \Longrightarrow\
+ k(Y)[A-q(Y)]-q'(Y)[B-M(Y)] ,
+\]
+with convergence of second moments by the uniform bounds.
+
+\subsection{Green kernel and null directions}
+
+At $h=0$ the position diffusion is reversible. Given the current position $y$, use its forward law from $y$ for the past in \eqref{eq:AB}. Since $(C-\mathcal L)M=\sinh y$, the conditional means of $A,B$ are $q,M$. Applying It\^o's formula to each function times the survival factor from \eqref{eq:AB} gives the centered pair as stochastic integrals, with respective integrands $q'$ and $k$ times the common survival factor and $\sqrt{2\delta}$. Conditional isometry and \eqref{eq:exact} give \eqref{eq:green}.
+
+The killed transition kernel is strictly positive. Thus $\chi_\delta=0$ exactly when $q'/k$ is constant, giving $q=a M+b$. Applying $\mathcal L-C$ gives $G=-a\sinh y-b\cosh y$. These two directions change the amplitude and center of the hyperbolic restoring force. Their absence from the quadratic form is required by exact reversibility.
+
+\subsection{Rare excursions in the response coefficient}
+
+For $L>0$, the energy estimate for $(C-\mathcal L)q=-G$ gives
+\[
+ \delta\int P_0 q'^2\,\dt y\le\int P_0 G^2\,\dt y .
+\]
+By scalar reversibility, $\mathcal G_2$ is symmetric in stationary measure and $\mathcal G_2\mathbf1\le1/2$. Bounding the square by twice the sum of its two squares in \eqref{eq:green} gives the upper activation bound.
+
+For the lower bound, on compact intervals of $y>0$ the functions $q$ converge locally uniformly as $\delta\downarrow0$ to
+\[
+ q_*(y)=-\frac{\int_0^y G(s)\,\dt s}{\sinh y}.
+\]
+Indeed, in the killed integral the paths converge on bounded time intervals to $\dot y=-\sinh y$. The entire contribution after a large time $T$ is bounded by $C_1\e^{-T}$, and the same estimate without the exponential bounds the whole integral on exceptional paths. The characteristic equation $(\sinh y\,q_*)'=-G$ gives the displayed solution. Its derivative is also the local uniform limit of $q'$, by integrating $(\delta P_0 q')'=P_0(Cq+G)$ from $+\infty$ and using the tail estimate as in \eqref{eq:tail_limit}. In that estimate $\cosh y$ growth of the integrand is dominated by the inward exponential tail of the potential.
+
+Choose the side of a first defect to be positive. Arbitrarily close outside $L$ there is an interval where $|q_*'|$ is bounded below, since $q_*=0$ in the core and $G$ is nonzero arbitrarily close outside. The deterministic inward path from this interval enters a fixed interval inside the core, where $q_*'=0$ and $k>0$. Narrowing the initial interval if necessary, the occupation weight $\mathcal G_2$ of the inner interval is bounded below uniformly for small $\delta$ by finite-time convergence and finite killing along the path. Thus the square in \eqref{eq:green} is bounded away from zero on a set with cost at most the starting potential height. Taking the interval down to $L$ gives the lower activation bound. This calculation takes the limit in $h$ first. Theorem~\ref{thm:activation} separately treats fixed nonzero defects.
+
+\section{A sharp law for a smooth edge at fixed amplitude}\label{app:sharp}
+
+Here $r=1$. We prove the sharp formulas of Sec.~\ref{sec:sharp} by allowing a general flat edge with constants $A_0,b,\gamma>0$ and $L\ge0$,
+\begin{equation}
+ G(y)=
+ \begin{cases}
+ -A_0\operatorname{sgn}(y)\exp[-b/(|y|-L)^\gamma],&|y|>L,\\
+ 0,& |y|\le L .
+ \end{cases}
+ \label{eq:edgeG}
+\end{equation}
+Take $F=-\sinh y+G(y)$ exactly. All constants in this appendix may depend on $A_0,b,\gamma,L$. In particular, the amplitude is fixed independently of $\delta$. Let $P_0$ denote the stationary matched density of Appendix~\ref{app:susceptibility}. Define
+\begin{align}
+ V_p(t)&=\frac{\cosh(L+t)-1}{\delta}+\frac{p b}{t^\gamma},\quad
+ t_p=\arg\min_{t>0}V_p(t),\quad
+ I_p=\int_{\R}P_0 |G|^p\,\dt y,\label{eq:Vp}\\
+ t_*&=t_2,\quad y_*=L+t_*,\quad s_*=\sinh y_*,\quad c_*=\cosh y_* .\nonumber
+\end{align}
+The following equivalent holds:
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\Iobs}{\kappa}\sim\chi_\delta[G]\sim
+ \frac{2 A_0^2\,\delta^2}{s_*^2(1+c_*)\sqrt{\delta V_2''(t_*)}}\,
+ \e^{-V_2(t_*)}.}
+ \label{eq:sharp}
+\end{equation}
+We first estimate the scalar response in the middle, then justify its use at fixed amplitude.
+
+\subsection{Localization of the weighted moments}
+
+For each fixed $p>0$, the minimum is unique, with
+$t_p^{\gamma+1}\sinh(L+t_p)=p b\gamma\delta$. Laplace's method gives
+\begin{equation}
+ I_p\sim \frac{A_0^p[1+\cosh(L+t_p)]}
+                  {\sqrt{\delta V_p''(t_p)}}\,\e^{-V_p(t_p)} .
+ \label{eq:Ip}
+\end{equation}
+The normalization of $P_0$ after subtracting the bottom of the potential is asymptotic to $2\sqrt{2\pi\delta}$, and the two edges give equal contributions. For the moving saddle, put $t=t_p x$. When $L>0$, subtract $V_p$'s constant $(\cosh L-1)/\delta$ and divide by $p b/t_p^\gamma$. The result converges on compact positive $x$ intervals, with derivatives, to $\gamma x+x^{-\gamma}$. For $L=0$ the limit is $(\gamma/2)x^2+x^{-\gamma}$. In either case the minimum is at $x=1$ and is nondegenerate. The rescaled exponents are bounded below by $c(x+x^{-\gamma})$ for large or small $x$, by convexity and the positive Taylor coefficients of $\cosh$. These bounds justify Laplace localization also with extra fixed powers of $x,x^{-1}$ or a factor $\exp(Ct)$. For the last factor the linear tail of the rescaled exponent dominates $Ct_p x$.
+
+Three consequences will be used. First, $\delta/s_*^2\to0$. Second, under the probability density proportional to $P_0G^2$, the ratio $(|y|-L)/t_*$ concentrates at one. The region $|y|<y_*/2$ is exponentially negligible, also for the weighted moments just described. Third, for every fixed $N$,
+\begin{equation}
+ \delta^{-N} I_4=o(I_2),\qquad
+ \delta^{-N}\sqrt{I_1 I_4}=o(I_2).
+ \label{eq:separation}
+\end{equation}
+Indeed the leading term of $V_p(t_p)$ after the common barrier is a positive constant times $p^a\delta^{-b_1}$, with $(a,b_1)=(1/(\gamma+1),\gamma/(\gamma+1))$ for $L>0$, and $(2/(\gamma+2),\gamma/(\gamma+2))$ for $L=0$. The strict inequality $(1+4^a)/2>2^a$ gives the second estimate.
+
+\subsection{The scalar Green calculation}
+
+All norms in this subsection use $P_0$. Define
+$\mathcal E(f)=\int P_0(\delta |f'|^2+C f^2)$, with $C(y)=\cosh y$ as above. We will use the exterior estimate
+\begin{equation}
+ \int_{|y|>y_*/2}P_0 f^2\,\dt y
+       \le C_1\frac{\delta}{s_*^2}\mathcal E(f).
+ \label{eq:ext}
+\end{equation}
+On $y\ge y_*/4$ one has $-P_0'/P_0\ge c_1 s_*/\delta$ for small $\delta$. This follows from $y_*/\sqrt\delta\to\infty$ and $s_*/y_*$ bounded above and below. Integrate by parts against $\zeta^2 f^2$, with $\zeta$ zero below $y_*/4$, one above $y_*/2$, and $|\zeta'|\le C_2/y_*$. Absorbing the term involving $\zeta f f'$ by the quadratic inequality gives a bound by $C_3(\delta\|f\|^2+\delta^2\|f'\|^2)/s_*^2$. Reflection proves \eqref{eq:ext}. The estimate extends by form closure from smooth compact tests.
+
+A local approximation to $q=-\mathcal G_1 G$ is $q_{\rm a}=-4\delta G/s_*^2$. In fact
+\begin{align}
+ \|(\mathcal L-C)q_{\rm a}-G\|&=o(\sqrt{I_2}),\nonumber\\
+ \left\|q'+\frac{2}{s_*}\operatorname{sgn}(y)G\right\|
+       &=o(\sqrt{I_2}/s_*).
+ \label{eq:localq}
+\end{align}
+To see the first line, at $y=L+t$ use $G'/G=b\gamma/t^{\gamma+1}$, so that
+$\delta G'/G=(s_*/2)(t_*/t)^{\gamma+1}$.
+Also $G''/G=(G'/G)^2-(\gamma+1)(G'/G)/t$. In the localized measure of \eqref{eq:Ip}, $\sinh y/s_*\to1$, $\delta/(s_*t_*)\to0$ and $\delta/s_*^2\to0$. Thus
+\[
+ \frac{-4\delta}{s_*^2}
+ \left[\delta\frac{G''}{G}
+       +(-\sinh y+\delta M)\frac{G'}G-C\right]\ \longrightarrow\ 1
+\]
+in the corresponding $L^2$ norm on the positive edge. The negative edge gives the same result. The extra powers of $t_*/t$ are allowed by the saddle estimate. This proves the residual bound. The part inside $|y|<y_*/2$ is smaller by more than any power of $\delta$ relative to $\sqrt{I_2}$.
+
+Apply the energy identity to $f=q-q_{\rm a}$. The exterior contribution is bounded by the residual norm times $C_1^{1/2}\sqrt\delta\,\mathcal E(f)^{1/2}/s_*$ by \eqref{eq:ext}. On the interior use $\|f\|\le\mathcal E(f)^{1/2}$. It follows that $\|f'\|=o(\sqrt{I_2}/s_*)$. Substituting the derivative of $q_{\rm a}$ gives the second line of \eqref{eq:localq}.
+
+By self-adjointness of $\mathcal G_2$ in $P_0$, the response is
+\begin{equation}
+ \chi_\delta[G]=\delta^2\left[
+   \langle q'^2,\mathcal G_2 k^2\rangle
+      -\langle k q',\mathcal G_2(k q')\rangle\right].
+ \label{eq:response2}
+\end{equation}
+The second inner product is $o(I_2/s_*^2)$. Replace $q'$ by its approximation in \eqref{eq:localq} and use $\|\mathcal G_2\|\le1/2$ on the error. The approximating source is negligible in the interior, and a source $h$ supported on the exterior satisfies $\langle h,\mathcal G_2 h\rangle\le C_1\delta\|h\|^2/s_*^2$ by applying \eqref{eq:ext} to $\mathcal G_2 h$.
+
+For the first inner product, direct differentiation gives
+$(2C-\mathcal L)k^2=2(1-\delta)k^2+6\delta k^3$. Thus for $0<\delta<1$, positivity of the Green kernel and $0<k\le1/2$ imply
+\begin{equation}
+        \frac{k^2}{2+\delta}\le\mathcal G_2 k^2
+                       \le\frac{k^2}{2(1-\delta)}.
+ \label{eq:bracket}
+\end{equation}
+Equations~\eqref{eq:localq} and \eqref{eq:Ip} now give
+$\chi_\delta[G]\sim 2\delta^2 I_2/[s_*^2(1+c_*)^2]$. This is the second equivalence in \eqref{eq:sharp}.
+
+\subsection{Controlling the nonlinear correction at fixed amplitude}
+
+Let $\mathbb E_1$ refer to the full perturbation $F=-\sinh+G$ and $\mathbb E_0$ to the matched process. Subscripts on norms will now indicate these laws. Write $P_1$ for the perturbed stationary density. In this subsection $O_{\rm pwr}(x_\delta)$ denotes a deterministic bound $C\delta^{-N}x_\delta$ with finite constants $C,N$ independent of small $\delta$; no probabilistic order notation is used. Such factors are harmless by \eqref{eq:separation}.
+
+The inward sign of $G$ and \eqref{eq:P} imply $P_1\le C_2 P_0$. Indeed the extra potential is nonnegative, $H/H_0$ is uniformly bounded, and the two normalizations have ratio tending to one. For the true path define $A,B$ as in \eqref{eq:AB}, using its past and the fixed function $G$. Put
+\begin{equation}
+ \mathcal D_1^{\rm lin}=k(Y)[A-q(Y)]-q'(Y)[B-M(Y)].
+ \label{eq:Dlin}
+\end{equation}
+We show
+\begin{equation}
+ \E_1|\cD-\mathcal D_1^{\rm lin}|^2=O_{\rm pwr}(I_4),
+ \qquad
+ \E_i|\mathcal D_1^{\rm lin}|^4=O_{\rm pwr}(I_4),\quad i=0,1 .
+ \label{eq:linerror}
+\end{equation}
+
+\secintro{Causal terms}
+The filters have stationary $|u|\le\|G\|_\infty$ by \eqref{eq:wbound} with $r=1$, $\theta=0$, using the exact forcing coefficient one. Exponentially weighted averaging and $P_1\le C_2P_0$ give
+$\E_1|u|^p+\E_i|A|^p\le C_p I_p$ for $i=0,1$ and $p=1,4$.
+Write $R_v=\tanh(v/2)$. Its equation has damping $C(Y)$, source $\sinh Y$ and additional source $-G(Y)(1-R_v^2)/2$. Hence $\E_1|R_v-B|^4\le C_3 I_4$. The difference $u-A$ has damping $C(Y)$ and source bounded by $C_4 C(Y) u^2$, by Taylor's theorem and boundedness of $u$. The past kernel with survival factor times $C(Y)$ integrates to one on each path. Jensen's inequality followed by the bound on survival by $\e^{-t}$ gives
+\[
+ \E_1|u-A|^2\le C_5\E_1[C(Y)u^4]\le C_6 I_4 .
+\]
+For the last inequality restrict first to $|Y|\le L+1$. On the complement $u$ is bounded and the tail of $P_0 C$ is exponentially smaller than $I_4$ by \eqref{eq:Ip}. This same compact-tail argument permits fixed powers of $\cosh Y$ in the estimates below for bounded functions.
+
+\secintro{Stationary terms}
+The tower property gives
+$\mc(y)=\E_1[\tanh((y+u)/2)\mid Y=y]$.
+Boundedness of $u$ implies boundedness of $d$ and then
+$|d(y)|\le C_7 \E_1[|u|\mid Y=y]$. This last inequality follows because the derivative of $\tanh((y+t)/2)$ varies by at most a fixed factor for bounded $t$, uniformly in $y$. Hence $\E_1|d|^p\le C_p I_p$ for $p=1,4$. Likewise $q$ is bounded and $\E_0|q|^4\le I_4$ by its killed integral and stationarity.
+
+Let $\mathcal L_1=\delta\partial_y^2+(F+\delta\mc)\partial_y$, the reversible scalar generator for $P_1$. It is used here only for spatial estimates. Equation~\eqref{eq:dode} gives
+\begin{equation}
+ \mathcal L_1 d=G+\sinh(y+d)-\sinh y+\delta\mc\,d'^2,\qquad
+ \mathcal L q=G+Cq.
+ \label{eq:nonlin}
+\end{equation}
+Both $d'$ and $q'$ are bounded by $C_8(1+\delta^{-1/2})$ on the line. For $d'$ use $1-\mc^2\asymp 1/\cosh y$ and the current integral in \eqref{eq:j}. On $|y|\le1$, \eqref{eq:tail} bounds $|j|/P_1$ by $O(\sqrt\delta)$. For $y>1$, $F(y)\le-\sinh y$ gives a bound $O(\delta/\sinh y)$, and reflection covers $y<-1$. For $q'$ integrate $(\delta P_0q')'=P_0(Cq+G)$ from the corresponding tail. The same estimates apply with an extra $\cosh y$ in the source, giving the stated bound; the boundary constant is zero by boundedness of $q$.
+
+In fact
+\begin{equation}
+ \E_1|d'|^4+\E_0|q'|^4=O_{\rm pwr}(I_4).
+ \label{eq:derbound}
+\end{equation}
+For $f=d$ under $P_1$ or $f=q$ under $P_0$ integrate by parts:
+\[
+ \int P_i f'^4=-\int P_i f
+       \left[3 f'^2 f''+(P_i'/P_i) f'^3\right] .
+\]
+Insert \eqref{eq:nonlin}. The term proportional to $\mc d'^2$ inside $d''$ is bounded by a power of $\delta^{-1}$ times $|d'|$ by the uniform derivative bound. Since $\|C f\|_4+\|G\|_4=O(I_4^{1/4})$ in the corresponding measure, H\"older's inequality gives
+$X^4\le C_9\delta^{-N}(I_4^{1/2}X^2+I_4^{1/4}X^3)$ with $X=\|f'\|_4$. This proves \eqref{eq:derbound}. All boundary terms vanish by the stationary tails and the bounds just established.
+
+Subtracting \eqref{eq:nonlin} yields
+\[
+ (\mathcal L_1-C)(d-q)
+ =\sinh(y+d)-\sinh y-Cd+\delta\mc d'^2
+       -[G+\delta(\mc-M)]q' .
+\]
+Its right-hand side has squared $L^2(P_1)$ norm $O_{\rm pwr}(I_4)$ by \eqref{eq:derbound}, $P_1\le C_2 P_0$, and the Taylor remainder bound $C_{10} C d^2$. The energy estimate for $\mathcal L_1-C$ gives
+\[
+ \E_1[(d-q)^2+(d'-q')^2]=O_{\rm pwr}(I_4).
+\]
+Finally, expand \eqref{eq:D} around $u=d=0$ and $R_v=B$. The first two hyperbolic tangents have uniformly bounded second derivatives, and $|\n-\mc-(R_v-M)|\le C_{11}|d|$. All omitted products have squared mean $O_{\rm pwr}(I_4)$ by the fourth-moment bounds. This gives \eqref{eq:linerror}.
+
+\subsection{Changing the path measure}
+
+The linear expression in \eqref{eq:Dlin} is a functional of the observed past. It remains to compare its second moment under the two path laws. We include this step because small absolute errors in the stationary measure can exceed the signal of interest.
+
+First, the total variation distance between the two stationary joint laws is $O_{\rm pwr}(I_1)$. To see this, use the ratios of unnormalized position densities
+\[
+ J(y)=\exp\left[\delta^{-1}\int_0^y G(s)\,\dt s\right]\le1,\qquad
+ R_H=H/H_0,\qquad R_H'=(\mc-M)R_H .
+\]
+Monotonicity of $|G|$ on the outward half-lines gives
+$\int P_0(1-J)\le\delta^{-1}\int P_0|yG(y)|=O_{\rm pwr}(I_1)$ by the same tail split. Moreover
+\[
+ \int P_0J|R_H-1|
+ \le C_{12}\int P_0 J R_H|\mc-M|
+ =O(I_1).
+\]
+For the inequality integrate $R_H'$ from zero, interchange the two integrals and bound the outward tail of $P_0J$ by a constant times its density at the starting point. This follows from \eqref{eq:tail} since $J$ decreases outward. Normalization preserves the bound. The sign conditional probabilities differ in mean by at most $\E_1|\mc-M|=O(I_1)$.
+
+Truncate $A,B$ at a past time $T=K/\delta$, with $K>2(\cosh L-1)+1$. The resulting error in $\mathcal D_1^{\rm lin}$ is bounded by a polynomial in $\delta^{-1}$ times $\e^{-T}$. On this finite window the squared Hellinger distance between the two joint path laws is $O_{\rm pwr}(I_1)$. Indeed compare first to the unperturbed dynamics started at the perturbed stationary law. Girsanov's formula for the joint process bounds the relative entropy by $T\E_1 G^2/(4\delta)=O_{\rm pwr}(I_2)$. For the change of initial law use the stationary total variation bound, and apply the Hellinger triangle inequality. For a functional $U$ of the truncated paths, Cauchy--Schwarz applied to the difference of two densities factored into a sum and a difference of their square roots bounds $|\E_1 U^2-\E_0 U^2|$ by a constant times the Hellinger distance times $(\E_1 U^4+\E_0 U^4)^{1/2}$. Thus
+\[
+ \left|\E_1(\mathcal D_1^{\rm lin})^2
+          -\E_0(\mathcal D_1^{\rm lin})^2\right|
+       =O_{\rm pwr}\!\left(\sqrt{I_1 I_4}+\e^{-T}\right) .
+\]
+By \eqref{eq:separation} this is smaller by more than any power of $\delta$ than $I_2$. Since $\delta\E_0(\mathcal D_1^{\rm lin})^2/4=\chi_\delta[G]$, the first estimate of \eqref{eq:linerror} and the $L^2$ triangle inequality give the first equivalence of \eqref{eq:sharp}. This argument justifies the result at fixed amplitude without exchanging a perturbative limit with the low-noise limit.
+
+\subsection{Explicit powers for the chosen smooth edge}
+
+For $\gamma=1$ and $L>0$ set $s=\sinh L$, $c=\cosh L$ and $x_*=\sqrt{2b/s}$. Then $t_*=x_*\sqrt\delta+O(\delta)$,
+\[
+ V_2(t_*)=\frac{c-1}{\delta}+2\sqrt{\frac{2bs}{\delta}}
+                    +\frac{bc}{s}+o(1),\qquad
+ \delta V_2''(t_*)\sim\frac{2s}{x_*\sqrt\delta}.
+\]
+When $L=0$ one has $t_*=(2b\delta)^{1/3}[1+O(\delta^{2/3})]$, $V_2(t_*)=\tfrac32(2b)^{2/3}\delta^{-1/3}+o(1)$ and $\delta V_2''(t_*)\to3$. Substitution gives the two sharp laws stated in the main text.
+
+\section{Numerical and algebraic checks}\label{app:numerics}
+
+The programs \texttt{activation.py} and \texttt{edge\_sampler.py} use CPU arithmetic. Tables contain unrounded inputs, rates or logarithms of rates, and resolution diagnostics. The analytic arguments above are independent of these checks.
+
+\subsection{Typical fluctuations}
+
+The program verifies \eqref{eq:w} at $w=g=0$ and \eqref{eq:identity} by rational arithmetic in $\e^y,\e^v,r$. It verifies \eqref{eq:Lam} independently by solving the polynomial Poisson equation for $\ph$ and evaluating \eqref{eq:var} from ordinary joint Gaussian moments. At $r=1$ the coefficients $\Lambda_m(1)/(m!)^2$ for $m=3,5,7$ are respectively $1/512$, $97/165888$ and $47/829440$.
+
+For trajectories we first compute $d,d'$ from the stationary equations, independently of the long-time rate calculation. For an odd force take $z=y/\sqrt\delta\in[0,10]$ and solve \eqref{eq:h} together with $H'=\mc_0 H+E$ in the corresponding units, imposing $H(0)=1$, $h_\eps(0)=0$, $h_\eps'(10)=0$. For the last condition we also moved the far endpoint to 12. On $|z|\le6$ the maximum profile changes divided by the corresponding maximum signal were below $10^{-8}$ for the tabulated tests. We integrate \eqref{eq:scaled} and both equations \eqref{eq:filters} with a stochastic Heun update, using the exact sign transition probability $(1-\e^{-r\Delta\tau})/2$ at each step. The sign within a step is represented by its two endpoint values. The filter inputs and thermal trajectory are therefore discretized in time.
+
+Each direct power-law estimate averages 240 independent movies of duration 600 after a burn-in of 40, with output samples every $0.04$ in dimensionless time. At $\delta=0.01$, $r=1$, the table reports $\Iobs/\kappa$ and one standard error over independent movies.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Force & $\Delta\tau=0.01$ & $\Delta\tau=0.0025$\\
+\midrule
+$-y$ & $(1.923\pm0.028)\times10^{-11}$ & $(1.894\pm0.027)\times10^{-11}$\\
+$-y-y^3/6$ & $(5.32\pm0.19)\times10^{-16}$ & $(5.28\pm0.18)\times10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculations use the drift difference in \eqref{eq:exact}. The noise levels are finite, so comparison with the limiting power laws also includes higher-order terms.
+
+\subsection{Sampling a rare visit at fixed amplitude}
+
+At small $\delta$ one cannot wait for a typical trajectory to spontaneously visit the edge. There is a useful stationary change of measure which avoids estimating exponentially small frequencies by counting. Let $\omega(y)\ge0$ be an integrable weight with positive integral along almost every observation window, $Z_\omega=\E\,\omega(Y_0)$, and bias the stationary path law by $\omega(Y_0)/Z_\omega$. Denote expectation in this law by $\E_\omega$. For every window $T>0$,
+\begin{equation}
+ \frac{\Iobs}{\kappa}
+   =\frac{\delta Z_\omega}{4}\,\E_\omega
+       \int_0^T
+       \frac{\cD(Y_t,u_t,v_t)^2}
+            {\int_{t-T}^{t}\omega(Y_s)\,\dt s}\,\dt t .
+ \label{eq:importance}
+\end{equation}
+To prove the identity, insert the density ratio and shift the origin by $t$ inside the expectation. The denominator is then $\int_{-T}^0 \omega(Y_s)\,\dt s$. The extra factor $\omega(Y_{-t})$ in the numerator integrates to precisely this denominator. This construction retains memory after an excursion returns to the matched region.
+
+For \eqref{eq:edge} with $r=A_0=1$, $L=0.75$, $b=0.02$, we used
+$\omega=G^2+d^2+d'^2$. It is positive away from at most a null set. On the core the equation for $d$ is homogeneous with locally unique solutions, so $d$ and $d'$ cannot vanish together unless $d$ vanishes throughout the core. The bounded solution has $d>0$ on $y>0$: write \eqref{eq:dode} as a killed diffusion equation on this half-line with source $G\le0$, boundary value $d(0)=0$, and killing $(\sinh(y+d)-\sinh y)/d\ge1$ with its continuous extension. The auxiliary drift is inward in the far tail since $d'$ is bounded, so the killed integral is valid by localization, and strict positivity follows from a nonzero source.
+
+The initial position is sampled from the normalized density $P\omega$ by quadrature, using \eqref{eq:P} and logarithmic scaling, with the sign drawn from the conditional stationary probabilities. Conditional on this joint state we generate independent past and future paths using the reversed drifts and rates of Appendix~\ref{app:filters} for the past. The filters are then integrated in chronological order over the resulting position movie. The weight \eqref{eq:importance} yields an independent trajectory estimate for each sampled state. This approach uses a model for the hidden dynamics and calibrated stationary densities.
+
+Here $d$ is solved directly using \eqref{eq:dode} on a half-interval with $d(0)=0$ and zero outer derivative, using the linear equation with the preceding iterate for the drift and killing. The uniform spatial step is at most $\delta/16$ and the number of intervals at least 18000. The outer boundary is $\max(1.4,\min(3,10\sqrt\delta))$. The base calculation uses $T=10$, an additional history of 8 before the earliest window, and initializes both filters at zero. Its local time step is at most
+\[
+ \min\left(0.006,\ 0.05\delta
+       \left[1+\frac{(L-|Y|)_+^2}{16\delta^2}\right]\right).
+\]
+The absolute times in the windows are maintained by quadrature even as the step changes. The refined calculation uses $T=12$, an additional history of 10, spatial step at most $\delta/32$, an outer boundary increased by $0.12$, and time-step constants $0.0025$ and $0.018$ in place of $0.006$ and $0.05$. Each point uses 12000 independent weighted histories. Standard errors quantify the scatter of path estimates. Convergence under mesh, interval and history refinements is an empirical check on discretization error.
+
+At $\delta=0.12$ the direct trajectory estimate with step $0.000625$ was $(3.255\pm0.049)\times10^{-6}$. The independent weighted calculation gave $(3.293\pm0.023)\times10^{-6}$ on the refined grid. For that noise strength the infinitesimal response is about $9.289\times10^{-6}$, so the unit-amplitude and linearized calculations are detectably different. The following table reports ratios to the analytic equivalent in \eqref{eq:prefactor}, with one sampling standard error.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+$\delta$ & Weighted & Refined weighted\\
+\midrule
+$0.12$       & $0.02824\pm0.00021$ & $0.02821\pm0.00020$\\
+$0.02$       & $0.11376\pm0.00127$ & $0.11560\pm0.00132$\\
+$10^{-3}$    & $0.5602\pm0.0063$   & $0.5740\pm0.0066$\\
+$10^{-4}$    & $0.9034\pm0.0099$   & $0.9116\pm0.0100$\\
+$10^{-5}$    & $0.9606\pm0.0104$   & $0.9608\pm0.0097$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest difference between the two discretizations in these five tests is $1.53$ combined standard errors. The maximum normalized contribution of a single trajectory in any one of the nineteen weighted samples was below $0.0044$. The estimates for such small rates rely on simulating the specified model and evaluating its log weights. The simulations do not demonstrate detectability from a feasible number of passive experimental recordings.
+
+\subsection{Independent scalar response calculation}
+
+For the infinitesimal response we compute \eqref{eq:response2} by tridiagonal solves on a reflecting grid, using off-diagonal rates
+\[
+   w(y,y\pm a)=\frac{\delta}{a^2}
+        \sqrt{\frac{P_0(y\pm a)}{P_0(y)}} .
+\]
+The grid is reversible for its sampled stationary weights. Natural elimination of the diagonally dominant tridiagonal matrix avoids contamination of small positive tails by row pivoting. At $\delta=0.001$ the direct estimate is $\chi_\delta[G]\simeq6.9853\times10^{-141}$ at spacing $1/12000$ on $[-3,3]$. Changing the half-width to 2 and 4 at fixed spacing preserves the displayed digits. Halving the step from $1/6000$ to $1/12000$ produces a relative change of $5.21\times10^{-4}$. An independent 70-digit tridiagonal solve on the positive half-line truncated at $1.25$, with parity boundary conditions and step $0.0005$, agrees with the double-precision full-interval result \emph{on the same mesh} to relative precision $10^{-13}$.
+
+For smaller rates we conjugate the resolvents by $\sqrt{P_0}$. Putting $a(y)=(\log P_0)'/2$, the conjugated differential operator is
+\[
+       -\delta\partial_y^2+j C+\delta(a^2+a').
+\]
+We factor the predicted exponential out of the source $\sqrt{P_0}G$ while leaving the power and constant to be tested numerically. For the positive edge the large leading terms in the source exponent combine into
+$-(\sqrt{s t/(2\delta)}-\sqrt{b/t})^2$ with $t=y-L$. For $L=0$ the corresponding expression is
+$-(t-t_0)^2(1+2t_0/t)/(4\delta)$ with $t_0=(2b\delta)^{1/3}$. The remaining potential terms are evaluated by series or hyperbolic identities. The derivative of $q$ is obtained from $\sqrt{P_0}q$ by applying $\partial_y-a$. In \eqref{eq:response2} the smooth factor $\mathcal G_2 k^2$ is bracketed by \eqref{eq:bracket}. This continuum bracket alone does not bound mesh error.
+
+The scaled solve uses centered differences on the positive saddle region, with Dirichlet endpoints far from the peak. For $L>0$ the refined half-width is 36 times $\delta^{3/4}\sqrt{x_*/(2s)}$, and for $L=0$ it is 33 times $\sqrt{\delta/3}$. There are 55 intervals per width unit. The coarser calculations use half-widths of 26 and 24 units with 25 and 26 intervals per unit, respectively. The ratio of the calculated response to the sharp asymptotic is approximately $0.999965$ at $\delta=10^{-11}$ for $L=0.75$ and $0.999997$ at $\delta=10^{-23}$ for the flat center. This last test uses the scaled scalar equation and does not simulate trajectories at such small noise.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{edge_checks.pdf}
+ \caption{Independent checks at $r=1,\ b=0.02$. (a) The rate from the nonlinear filters at unit amplitude divided by the scalar response, for $L=0.75$. Direct time stepping is shown only where the edge is sufficiently accessible. Weighted samples and refined weighted samples use independent seeds. Bars indicate two standard errors. (b) Relative discrepancy of the exponentially scaled Green response from the sharp prefactor, for the two edge geometries. Values of $\delta$ are restricted to the regimes where the respective saddle is resolved.}
+ \label{fig:checks}
+\end{figure}
+
+To regenerate the weighted estimates run \texttt{python edge\_sampler.py --all}, then run \texttt{python activation.py --all} for the direct trajectories, scalar calculations and figures. The supplied tables retain both discretizations. All tests use synthetic data.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+
+\bibitem{Korbel}
+J. Korbel, A. Kolchinsky, S. A. M. Loos, G. Manzano, R. Garcia-Millan,
+O. Movilla Miangolarra, and \'E. Rold\'an,
+Quo vadis, stochastic thermodynamics?
+J. Non-Equilib. Thermodyn. \textbf{51}, 577 (2026).
+\doi{10.1515/jnet-2026-0051}.
+
+\bibitem{Dabelow}
+L. Dabelow, S. Bo, and R. Eichhorn,
+How irreversible are steady-state trajectories of a trapped active particle?
+J. Stat. Mech. (2021) 033216.
+\doi{10.1088/1742-5468/abe6fd}.
+
+\bibitem{KKP}
+J. Knight, F. Kaveh, and G. Pruessner,
+Self-Propulsion Symmetries Determine Entropy Production of Active Particles with Hidden States,
+Phys. Rev. Lett. \textbf{136}, 198302 (2026).
+\doi{10.1103/xbk2-ggcf}.
+
+\bibitem{Knight}
+J. Knight and G. Pruessner,
+Partial entropy production of active particles with hidden states in potentials,
+Phys. Rev. Research, accepted 20 November 2026.
+\doi{10.1103/zqvt-vzfx}.
+The discussion and Eq.~(30) cited here refer to \arxiv{2605.29201v2}.
+
+\bibitem{Garcia}
+R. Garcia-Millan and G. Pruessner,
+Run-and-tumble motion in a harmonic potential: field theory and entropy production,
+J. Stat. Mech. (2021) 063203.
+\doi{10.1088/1742-5468/ac014d}.
+
+\bibitem{Pham}
+H. Pham-Van,
+Gauge anomaly and visible dissipation bounds in active matter,
+Phys. Rev. E \textbf{114}, 034123 (2026).
+\doi{10.1103/sdmc-1n16}.
+
+\bibitem{Jiao}
+J. Jiao, K. Venkat, and T. Weissman,
+Mutual Information, Relative Entropy and Estimation Error in Semi-Martingale Channels,
+IEEE Trans. Inf. Theory \textbf{64}, 6662 (2018).
+\doi{10.1109/TIT.2018.2829889}.
+
+\bibitem{Newton}
+N. J. Newton, Dual Nonlinear Filters and Entropy Production,
+SIAM J. Control Optim. \textbf{46}, 1637 (2007).
+\doi{10.1137/050633809}.
+
+\bibitem{Wonham}
+W. M. Wonham,
+Some Applications of Stochastic Differential Equations to Optimal Nonlinear Filtering,
+J. Soc. Ind. Appl. Math. Ser. A Control \textbf{2}, 347 (1964).
+\doi{10.1137/0302028}.
+
+\bibitem{Veliz}
+A. Veliz-Cuba, Z. P. Kilpatrick, and K. Josi\'c,
+Stochastic Models of Evidence Accumulation in Changing Environments,
+SIAM Rev. \textbf{58}, 264 (2016).
+\doi{10.1137/15M1028443}.
+
+\bibitem{Barendregt}
+N. W. Barendregt, K. Josi\'c, and Z. P. Kilpatrick,
+Analyzing dynamic decision-making models using Chapman-Kolmogorov equations,
+J. Comput. Neurosci. \textbf{47}, 205 (2019).
+\doi{10.1007/s10827-019-00733-5}.
+
+\bibitem{Roldan}
+\'E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr, and F. J\"ulicher,
+Decision Making in the Arrow of Time,
+Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+\doi{10.1103/PhysRevLett.115.250602}.
+
+\bibitem{Pigolotti}
+S. Pigolotti, I. Neri, \'E. Rold\'an, and F. J\"ulicher,
+Generic Properties of Stochastic Entropy Production,
+Phys. Rev. Lett. \textbf{119}, 140604 (2017).
+\doi{10.1103/PhysRevLett.119.140604}.
+
+\bibitem{Chigansky}
+P. Chigansky and R. van Handel,
+Model robustness of finite state nonlinear filtering over the infinite time horizon,
+Ann. Appl. Probab. \textbf{17}, 688 (2007).
+\doi{10.1214/105051606000000871}.
+
+\bibitem{Harris}
+M. Hairer and J. C. Mattingly, Yet Another Look at Harris' Ergodic Theorem for Markov Chains,
+in \emph{Seminar on Stochastic Analysis, Random Fields and Applications VI}
+(Birkh\"auser, 2011). \arxiv{0810.2777}.
+
+\end{thebibliography}
+\end{document}

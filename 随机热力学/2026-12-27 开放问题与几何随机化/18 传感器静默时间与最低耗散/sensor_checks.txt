@@ -1,0 +1,12 @@
+96 exact rational comparisons passed. Max of certified upper bounds = 0.001985515531
+Random finite networks: 300 models, 3600 finite-time tilted checks, positive hidden certificates: 13
+240 random interval densities against reversing and equivalent sensors, worst relative error 7.96e-15
+Matching slope predicted 0.232050807569
+eps, L/slope/df, U/slope/df, low-f gap/x^4, expected gap/x^4
+1e-02 0.993042808086 0.993078202455 0.010008187981 0.010416666667
+1e-04 0.999930577885 0.999930938528 0.010412500831 0.010416666667
+1e-06 0.999999305794 0.999999309401 0.010416625000 0.010416666667
+1e-08 0.999999993058 0.999999993094 0.010416666250 0.010416666667
+1e-10 0.999999999931 0.999999999931 0.010416666663 0.010416666667
+Numerical envelope maximum 0.1917386275% at chi=0.829179450, x=1 and eta=0.910592911
+eta=1/2 and f=gamma, V=0.1022582618 L=0.1458193028 U=0.1458958457 physical=0.1831020481

@@ -61,7 +61,7 @@ We derive an expansion uniform in record length, compute its coefficient without
 
 Suppose a camera records one coordinate of an active particle while its internal state stays hidden. A simple test compares the empirical distribution of consecutive positions with the same data played backward. A test using the entire movie can exploit memory. How different can the two tests become if the camera frequency is varied?
 
-This question joins three lines of work. Higher-order time correlations can detect irreversibility even when second moments are inconclusive \cite{Pomeau,Lucente}. Their relation to dissipation has been examined through bounds at short and finite lags \cite{Ohga,Raux}. Coarse sampling and finite memory affect inferences from observed paths \cite{Cisneros,Schwarz}. For active propulsion, Knight, Kaveh and Pruessner related hidden-state irreversibility to propulsion symmetries \cite{KKP}. Knight and Pruessner then obtained an eighth-order weak-drive rate for continuously observed, trapped telegraph motion \cite{KP}. We ask how this power law depends on both the observation interval and the number of frames used.
+The question belongs to the broader problem of hidden irreversibility in active matter \cite{Korbel} and joins three lines of work. Higher-order time correlations can detect irreversibility even when second moments are inconclusive \cite{Pomeau,Lucente}. Their relation to dissipation has been examined through bounds at short and finite lags \cite{Ohga,Raux}. Coarse sampling and finite memory affect inferences from observed paths \cite{Cisneros,Schwarz}. For active propulsion, Knight, Kaveh and Pruessner related hidden-state irreversibility to propulsion symmetries \cite{KKP}. Knight and Pruessner then obtained an eighth-order weak-drive rate for continuously observed, trapped telegraph motion \cite{KP}. We ask how this power law depends on both the observation interval and the number of frames used.
 
 The stationary model in one dimension is
 \begin{equation}
@@ -660,6 +660,13 @@ A second synthetic test used $2^{24}$ independent telegraph pairs with $t=0.95$.
 \begin{thebibliography}{99}
 \small
 \setlength{\itemsep}{4pt}
+\bibitem{Korbel}
+J. Korbel, A. Kolchinsky, S. A. M. Loos, G. Manzano, R. Garcia-Millan,
+O. Movilla Miangolarra, and \'E. Rold\'an,
+Quo vadis, stochastic thermodynamics?
+J. Non-Equilib. Thermodyn. \textbf{51}, 577 (2026).
+\doi{10.1515/jnet-2026-0051}.
+
 \bibitem{Pomeau}
 Y. Pomeau, Sym\'etrie des fluctuations dans le renversement du temps,
 J. Phys. France \textbf{43}, 859 (1982).
@@ -738,5 +745,6 @@ S. Singh, E. T. Mannila, D. S. Golubev, J. T. Peltonen, and J. P. Pekola,
 Determining the parameters of a random telegraph signal by digital low pass filtering,
 Appl. Phys. Lett. \textbf{112}, 243101 (2018).
 \doi{10.1063/1.5033560}.
+
 \end{thebibliography}
 \end{document}

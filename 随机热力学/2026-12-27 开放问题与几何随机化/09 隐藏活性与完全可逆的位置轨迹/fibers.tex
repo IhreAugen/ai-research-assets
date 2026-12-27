@@ -1,0 +1,634 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,xcolor}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={Which hidden motors can disappear under time reversal?}]{hyperref}
+\definecolor{ink}{HTML}{17384D}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{grayblue}{HTML}{506878}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.82}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\rev}{^{\mathrm R}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dstar}{\Delta_*}
+\newcommand{\cumul}{\operatorname{cum}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\secintro}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\quad}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\e}{\mathrm e}
+
+
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\slc}{\mathfrak{sl}_2}
+\newcommand{\artanh}{\operatorname{artanh}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Which hidden motors can disappear\\[3pt]
+under time reversal?\par}
+\end{center}
+\begin{abstract}
+A reversible position record can identify an active motor that necessarily consumes free energy. We classify exact position reversibility for a trapped particle driven by an arbitrary finite Markov chain, allowing different microscopic states to exert the same force. In a minimal representation the force levels form an arithmetic progression, the trap is hyperbolic, and the switching matrices obey the cubic Serre relations of affine $\mathfrak{sl}_2$. This gives a finite matrix test and multispin normal forms. The force history must itself be reversible. Its minimal jump cost vanishes exactly when all squared spin coefficients are positive real numbers. For three centered force levels, however, the sign after a pause can preferentially oppose the previous sign. A sharp positive cost of this anticorrelation then survives minimization over every finite microscopic implementation. The exact continuous position law fixes both that cost and the mechanical heat even though its own time-reversal divergence vanishes. Within the reversible active class, even the stationary histogram suffices once diffusivity sets the clock. For a calibrated trap we give a three-bin confidence bound using unordered snapshots.
+\end{abstract}
+
+\section{Two reversible records and a dissipative motor}
+
+Consider a particle moving in one spatial dimension,
+\begin{equation}
+ \dt X_t=[f(X_t)+V_t]\,\dt t+\sqrt{2D}\,\dt B_t,\qquad
+ V_t=v(S_t),\quad D>0.
+ \label{eq:SDE}
+\end{equation}
+The autonomous irreducible finite-state Markov chain $S$ is independent of the thermal noise. We assume smooth $f$ that tends to $-\infty$ as $x\to+\infty$ and to $+\infty$ as $x\to-\infty$. We work in stationarity, set mobility and $k_B$ to one and treat all labels as even under time reversal. Position and force are each reversed by running their histories backwards.
+
+The distinction between hidden and observed irreversibility is central in active-particle thermodynamics \cite{Dabelow,Knight,KKP}. Take a motor with two active forces, $-2\nu$ and $2\nu$, and a pause with zero force. The motor alternates between runs and pauses. Runs last exponential times with rate $A$, pauses exponential times with rate $B$. Durations are independent of each other and of the run signs. At each new run the sign repeats the preceding one with probability $p$, and otherwise switches. These signs form a symmetric Markov chain.
+Both the on--off sequence and the sign process are separately reversible, and the full force history is reversible. For the position history there is another condition.
+
+\begin{theorem}[Run--pause--run]\label{thm:runs}
+Suppose the only force values are $-2\nu,0,2\nu$ with $\nu>0$, with no a priori bound on the number of microscopic states. Suppose the common force $f$ is odd. The stationary position record is reversible if and only if the force record has the alternating form just described, with $0\leq p<1$, and
+\begin{equation}
+ f(x)=-\frac{\kappa D}{\nu}\sinh\!\left(\frac{\nu x}{D}\right),
+ \qquad \kappa>0,\qquad B-A=\frac{\nu^2}{D}.
+ \label{eq:trap}
+\end{equation}
+The rate of pauses is $J=AB/(A+B)$. For fixed force-record law the minimum microscopic jump entropy production rate over all finite autonomous implementations is
+\begin{equation}
+ \boxed{\qquad \sigma_{\rm jump}^{\min}
+      =4J\,d\,\artanh d,\qquad d=\sqrt{[1-2p]_+} .\qquad}
+ \label{eq:cost}
+\end{equation}
+At $p=0$ the right-hand side is infinite. The minimum for $p>0$ is achieved by a chain with at most four states.
+\end{theorem}
+
+The expression \eqref{eq:cost}, after normalization and exchanging the same-sign and opposite-sign probabilities, is the symmetric three-label formula of Skinner and Dunkel \cite{Skinner}, Eq.~(A29) of the preprint. That calculation uses a symmetric ansatz for matching two-step statistics. We give a short midpoint proof valid with arbitrary internal transitions, then attain the bound while matching the entire measured continuous-time law. Related exact hidden-cost constructions and complete-positivity obstructions appear in Ref.~\cite{Petkov}. The new question here is which force laws arise inside a continuously diffusing, exactly time-reversible position signal. Sections~\ref{sec:general}--\ref{sec:three} derive the necessity and sufficiency in Theorem~\ref{thm:runs}.
+
+If $p<1/2$, the motor preferentially changes sign across a pause. An equilibrium chain cannot achieve this. Given the hidden state half way through a pause of specified length, the previous and next signs would then be independent and identically distributed. Their conditional correlation would be a square. The quantitative bound in \eqref{eq:cost} measures the cost of making this correlation negative.
+
+\section{A sharp cost from the middle of a pause}\label{sec:mid}
+
+Select a complete pause by its occurrence in a long trajectory, weighting every occurrence equally. Include in the pause the jumps into and out of the zero-force set, and its two neighboring microscopic run states. Let $\mathcal P$ denote the law of this object. For brevity suppose all occupied edges are bidirectional. If a one-way stationary edge is present the microscopic cost is infinite.
+
+For a hidden path $i_0,i_1,\ldots,i_k,i_{k+1}$, with the inner states at zero force, the entry flux is $\pi_{i_0}q_{i_0i_1}/J$. Subsequent factors are exponential holding probabilities times transition rates. Reversing the path cancels all holding factors and gives log ratio
+\[
+ \log\frac{\dt\mathcal P}{\dt\mathcal P^{\rm R}}
+       =\sum_{\ell=0}^k
+          \log\frac{\pi_{i_\ell}q_{i_\ell i_{\ell+1}}}
+                    {\pi_{i_{\ell+1}}q_{i_{\ell+1} i_\ell}} .
+\]
+Each microscopic jump crossing or internal to the pause set is counted once. The remaining edges within the run set give nonnegative entropy production in opposite pairs. Thus
+$\sigma_{\rm jump}\geq J\DKL(\mathcal P\|\mathcal P^{\rm R})$.
+
+Now condition on pause duration and the state at half this duration. This pair of conditioning variables is invariant under reversal. The two halves are independent at fixed pair, since the trajectory density factors into two pieces at the specified time. Direct both halves outwards from the midpoint. Reversal then exchanges their laws. The relative entropy of the product against its exchange is the sum of the two directional divergences. Keeping just the signs at the remote ends gives
+\begin{equation}
+ \frac{\sigma_{\rm jump}}J
+ \ \geq\ \E\left[(u-w)\log\frac{u(1-w)}{w(1-u)}\right].
+ \label{eq:Jeff}
+\end{equation}
+Here $u$ and $w$ are the conditional probabilities of the positive sign before and after the pause. The formula also holds by passage to extended values. It does not require exponential waiting times.
+
+At fixed $z=|u-w|$, the expression inside the expectation is minimized at $u+w=1$, with value $4z\artanh z$. This follows by differentiating the log odds along $u-w=\text{constant}$. Conditional independence gives
+\[
+  2p-1=\E[(2u-1)(2w-1)]
+       =\E[(u+w-1)^2-(u-w)^2] .
+\]
+The function $\sqrt t\,\artanh\sqrt t$ is increasing and convex by its power series. Jensen proves \eqref{eq:cost} as a lower bound. One can also apply Jensen separately at every duration to retain the conditional sign correlations.
+
+\secintro{An implementation that attains the bound}
+Order the microstates as left run, pause $1$, pause $2$, right run. Set
+\begin{equation}
+ Q=
+ \begin{pmatrix}
+ -A&A u&A(1-u)&0\\
+ B w&-B&0&B(1-w)\\
+ B(1-w)&0&-B&Bw\\
+ 0&A(1-u)&A u&-A
+ \end{pmatrix}.
+ \label{eq:implementation}
+\end{equation}
+Here $u,w$ parameterize probabilities of entering pause $1$ from the left and returning to the left from pause $1$. A left run followed by a pause returns to the left with probability $uw+(1-u)(1-w)$, and similarly from the right. Both holding laws are independent of the sign outcomes. For $p<1/2$ use $u=(1+d)/2$, $w=(1-d)/2$. For $p\geq1/2$ use $u=w=(1+\sqrt{2p-1})/2$. The stationary probabilities are $(B,A,A,B)/[2(A+B)]$. The jump cost is $J(u-w)\log[u(1-w)/(w(1-u))]$, which attains \eqref{eq:cost}. For $p=0$ this is a directed cycle. For $p\geq1/2$ the implementation is at equilibrium. For $p=1/2$ the pause states can be merged.
+
+\section{A finite test for any hidden state space}\label{sec:general}
+
+Distinct values of $v$ are called levels. There may be many microscopic states at the same level. Let $\mathsf V=\diag(v_i)$ and let $\mathcal A$ be the unital complex matrix algebra generated by $Q$ and $\mathsf V$. Form the two spaces
+\begin{equation}
+ \mathcal W=\mathcal A\1,\qquad
+ \mathcal N=\{u\in\mathcal W:\pi A u=0\text{ for every }A\in\mathcal A\}.
+ \label{eq:minimal}
+\end{equation}
+Work on $\mathcal E=\mathcal W/\mathcal N$. We retain $Q,\mathsf V,\pi,\1$ for the induced matrices and boundary vectors. All can be computed by iterating finite spans on columns and rows until they stop growing. Reduction discards directions that cannot affect any force statistic. In particular each distinct level survives, since its spectral projection $P_j$ is a polynomial in $\mathsf V$ and $\pi P_j\1>0$.
+
+The representation on $\mathcal E$ is irreducible. If an invariant subspace contains a vector with nonzero stationary mean, it contains $\1$ by the limit $\e^{tQ}\to\1\pi$ and then equals $\mathcal E$. Otherwise it vanishes by the definition of $\mathcal N$. This use of irreducibility is algebraic. The reduced $Q$ need not be a stochastic generator in the chosen basis.
+
+\begin{theorem}[General classification]\label{thm:all}
+Assume at least two distinct levels. The stationary position law of \eqref{eq:SDE} is reversible if and only if the following conditions hold.
+\begin{enumerate}
+ \item For some $c,b,x_0\in\R$ and $\kappa,\nu>0$, the force and ordered levels satisfy
+ \begin{equation}
+ f(x)-c=-\frac{\kappa D}{\nu}\sinh\!\left(\frac{\nu(x-x_0)}D\right),
+ \qquad u_j=v_j+c=b+(2j-n)\nu,\quad 0\leq j\leq n .
+ \label{eq:levels}
+ \end{equation}
+ \item On $\mathcal E$ let $N$ have eigenvalue $j$ on level $j$, and let $U$ be the operator of shifted velocities $u_j$. The generator has the form
+ \begin{equation}
+ Q=\frac{U^2}{4D}-\lambda I+P+M,\qquad
+ [N,P]=P,\quad [N,M]=-M ,
+ \label{eq:block}
+ \end{equation}
+ with a scalar $\lambda$. Thus $P$ raises and $M$ lowers the level of a column vector by one.
+ \item The two shift matrices satisfy
+ \begin{equation}
+                 (\ad P)^3 M=(\ad M)^3 P=0 ,
+ \qquad (\ad P)M=[P,M] .
+ \label{eq:Serre}
+ \end{equation}
+\end{enumerate}
+In this case the force history is itself reversible. The dimension of $\mathcal E$ is at most $2^n$. Each extreme level has dimension one. Changing $\kappa>0$ at fixed $D,\nu,Q$ preserves position reversibility.
+\end{theorem}
+
+\secintro{Normal form}
+Conditions \eqref{eq:block}--\eqref{eq:Serre} give a concrete tensor description. There are positive integers $n_\ell$ with $\sum_\ell n_\ell=n$, and nonzero complex $r_\ell$ with distinct squares. In a suitable basis
+\begin{equation}
+ \mathcal E=\bigotimes_\ell\Sym^{n_\ell}\mathbb C^2,\qquad
+ U=bI+\nu\sum_k Z_k,\qquad P+M=\sum_\ell r_\ell\sum_{k\in \ell} X_k.
+ \label{eq:spin}
+\end{equation}
+Here $Z=\diag(-1,1)$ and $X$ exchanges the basis states. The tensor factors are grouped before restricting to symmetric tensors in each group. The level counts all upper basis states. A single group gives the familiar spin matrix elements $r\sqrt{j(n+1-j)}$ between adjacent levels. Several groups can occur when the motor has internal memory at fixed force. The matrices in this basis can be complex. The theorem tests an existing physical Markov chain and does not assert that every choice of complex spins has a stochastic realization.
+
+For two levels the only partition is $n=1$. The minimal force process has one coordinate at each level and is itself a two-state Markov chain. Thus nonexponential binary histories cannot be concealed by changing the scalar trap within \eqref{eq:SDE}. Three levels admit one spin one, or two spin one-halves. This additional possibility underlies Theorem~\ref{thm:runs}.
+
+\section{Local reconstruction of the reversing pairing}\label{sec:local}
+
+\subsection{Why reduction preserves all position correlations}
+
+The full Markov generator acts on vectors of test functions by
+\[
+ L=D\partial_x^2+(fI+\mathsf V)\partial_x+Q .
+\]
+The inward drift and finite speeds imply nonexplosion, existence of a unique invariant law and convergence from every point. For example, the generator acting on $\exp(\epsilon\sqrt{1+x^2})$, divided by this function, tends to $-\infty$ at both ends for $\epsilon>0$. Compact sets at fixed positive time admit a minorization using a prescribed sequence of allowed jumps followed by a uniformly elliptic transition in a bounded interval. This is the Lyapunov and small-set criterion for Harris convergence \cite{Harris}. Standard local elliptic regularity gives smooth stationary densities.
+
+Both spaces in \eqref{eq:minimal} are invariant under the semigroup on vector-valued functions taking values in them. Indeed the drift-diffusion part acts separately on each level with the projections $P_j$, and the bounded switching term can be inserted by the convergent Duhamel series. This also works on a bounded interval with killing at the ends. The invariant expectation annihilates $\mathcal N$-valued test functions, by convergence to a constant vector and $\1\notin\mathcal N$. It thus descends to the quotient as a smooth row density $\ell(x)$. Semigroups on the quotient are uniformly bounded in a fixed finite-dimensional norm, by lifting through a fixed linear section to the full space and using supremum contraction there. The limiting projection acts as
+\[
+                 P_t u\longrightarrow
+                      \1\int\ell(x)u(x)\,\dt x .
+\]
+Scalar multiplications descend unchanged. Consequently every position correlation can be evaluated on the quotient.
+
+\subsection{What path reversal implies infinitesimally}
+
+Let $A$ be a word in $L$ and multiplications by smooth compactly supported scalar functions. Write $A^\sharp$ for the same letters in the opposite order. Reversibility of position implies
+\[
+ \langle A\1\rangle=\langle A^\sharp\1\rangle,\qquad
+ \langle u\rangle=\int\ell(x)u(x)\,\dt x .
+\]
+To see this, expand a stationary correlation in its successive time gaps near zero. The finite-order Dynkin expansion is justified from right to left on compact smooth tests and the constant vector. The remaining operators have uniform supremum bounds. Comparing coefficients with those of the reversed observation gives the identity, including arbitrary powers of $L$ between successive measurements.
+
+The bilinear form
+\begin{equation}
+              \mathcal B(A\1,B\1)=\langle A^\sharp B\1\rangle
+ \label{eq:pair}
+\end{equation}
+is well defined in the second argument. The reversal identity gives symmetry and hence well-definedness in the first. Each letter is symmetric for this form. On a compact patch choose smooth compactly supported multipliers that equal $x$ and $f$ near it. Locally
+\[
+                 [L,x]-fI=2D\partial_x+\mathsf V .
+\]
+On locally constant vectors this operator acts as $\mathsf V$, while $L$ acts as $Q$. By cyclicity in \eqref{eq:minimal}, finite linear combinations of words applied to $\1$ therefore realize every constant vector locally, including any basis vector $e_i$. Write $A_i\1=e_i$ locally. For a scalar test $\phi$ in the patch,
+\[
+ \mathcal B(\phi e_i,u)
+      =\langle A_i^\sharp(\phi u)\rangle
+      =\int\phi\,[(A_i^\sharp)^\dagger\ell\tr]\tr u\,\dt x .
+\]
+Here $\dagger$ is the formal transpose acting on densities, with no complex conjugation. It follows that the pairing has a smooth symmetric matrix density $K$ that glues uniquely across patches. Testing with $\1$ gives $K\1=\ell\tr$ and symmetry gives $KL=L^\dagger K$.
+
+Write
+\begin{equation}
+ \mathcal C=\frac{fI+\mathsf V}{2D},\qquad
+ \Phi=Q-\frac{f'}2 I-\frac{(fI+\mathsf V)^2}{4D}.
+\end{equation}
+Then $L=D(\partial_x+\mathcal C)^2+\Phi$. Comparing coefficients yields the parallel transport and algebraic equations
+\begin{equation}
+        K'=\mathcal C\tr K+K\mathcal C,\qquad K\Phi=\Phi\tr K .
+ \label{eq:parallel}
+\end{equation}
+No rank or positivity assumption on $K$ was used.
+
+\subsection{The converse for a possibly singular complex pairing}
+
+Suppose an integrable smooth symmetric $K$ solves \eqref{eq:parallel} and $K\1$ is not identically zero. On an interval with killing at the endpoints, differentiate the integral of $(P_su)\tr K P_{t-s}v$ for $0<s<t$. The derivative vanishes by formal symmetry, as both propagated functions vanish at the boundary. Passing to the endpoint times gives semigroup symmetry. Exhausting the real line preserves this identity by integrability, nonexplosion and the uniform bounds proved above.
+
+Taking $u=\1$, we obtain an invariant row density $\1\tr K$. Convergence of the quotient semigroup shows that it equals $Z_0\ell$, where $Z_0=\int\1\tr K\1\,\dt x$. Since the row is not identically zero, $Z_0\ne0$. Moving semigroups and scalar multipliers across the pairing reverses every position correlation. This proves sufficiency without using $K^{-1}$, even if individual entries of the intermediate representation are complex.
+
+A useful byproduct is that a reversible position process is Markov precisely when $K$ has rank one almost everywhere. Given $X_0=x$, products of future scalar observations define vectors $u(x)$ and $v(x)$. Move the first product to the past in reverse order. The conditional expectation of the two products is then $u(x)\tr K(x)v(x)/(\1\tr K(x)\1)$. Conditional independence of past and future gives rank one because such future vectors span the fiber. Indeed generator words arise by finite differences of observation products, and the local span established above is finite dimensional and closed. A countable cover and rational time gaps suffice to take these conditional identities simultaneously almost everywhere. Conversely, rank one gives the factorization and hence the Markov property.
+
+\section{Solving the block equations}\label{sec:block}
+
+Use a level basis so that $\mathsf V$ is diagonal, with repetitions allowed. Set
+\[
+ E(x)=\exp(x\mathsf V/(2D)),\qquad
+ \rho(x)=\exp\!\left(\int_0^x f(y)\,\dt y/D\right).
+\]
+The first of \eqref{eq:parallel} gives $K=\rho E H E$ with a constant symmetric matrix $H$. The second becomes
+\begin{equation}
+     H A(x)=A(x)\tr H,\qquad
+     A(x)=E Q E^{-1}-\frac{\mathsf V^2}{4D}-\frac{f\mathsf V}{2D}.
+ \label{eq:HA}
+\end{equation}
+Let $Q_d$ consist of the blocks $Q_{ij}$ with $v_i-v_j=d$. It shifts a pure level by the fixed difference $d$.
+
+\secintro{A substitute for invertibility}
+We claim that $H$ is injective on every individual level. For $z$ in a single level with $Hz=0$, \eqref{eq:HA} implies $H E Q E^{-1}z=0$ for every $x$, since terms involving $\mathsf V$ act by scalars on $z$. Separating exponentials gives $H Q_d z=0$ for every $d$, including zero. Thus the direct sum of the level-wise kernels of $H$ is invariant under $Q$ and $\mathsf V$. Irreducibility and $H\ne0$ prove the claim. This leaves open a global kernel involving several levels.
+
+$H$ cannot be block diagonal. Its diagonal blocks would then be invertible and the equations for unequal levels would equate terms with opposite exponents, forbidding all interlevel blocks of $Q$. Any nonzero off-block element in \eqref{eq:HA} now expresses $f$ as
+\begin{equation}
+ f(x)=c+\sum_{d\ne0}c_d\e^{dx/(2D)},\qquad
+ H A_d=A_d\tr H,\qquad
+ A_d=Q_d-\frac{c_d}{2D}\mathsf V .
+ \label{eq:exponents}
+\end{equation}
+Both signs of the differences occur in the force by confinement.
+
+\secintro{A triangular test}
+Fix one $d>0$ with $c_d\ne0$. The matrix $A_d$ is block lower triangular with scalar diagonal blocks having distinct eigenvalues at distinct levels. It is diagonalizable by a block lower triangular matrix. Thus $H=B\tr R B$, where $B$ is invertible block lower triangular and $R$ block diagonal, possibly singular. For $z$ of level $i$, $R B z$ is supported in levels $k\geq i$. The restriction of $B\tr$ to these rows and columns is invertible. Therefore the block column
+\[
+                  z\longmapsto (H_{ki}z)_{k\geq i}
+\]
+is injective. In particular $H_{nn}$ is invertible. A negative exponent gives the analogous upper test and invertibility of $H_{00}$.
+
+It follows that any operator $Y$ of pure nonzero shift satisfying $HY=\pm Y\tr H$ vanishes. For a positive shift, choose its highest nonzero block row $i$, with nonzero block $Y_{ij}$. Every block column $k\geq i$ of $Y$ is zero. Hence $H_{ki}Y_{ij}=0$ for all $k\geq i$, contradicting the triangular test. The argument for negative shifts uses the other test. In particular $Q_d=0$ whenever $d\ne0$ and $c_d=0$.
+
+\secintro{Only one spacing}
+For a positive exponent present in the force, the last block column of \eqref{eq:exponents} gives
+\begin{equation}
+ -\frac{c_d}{2D}(v_n-v_i)H_{in}
+      =\sum_{\ell:\,v_\ell=v_i+d} Q_{\ell i}\tr H_{\ell n},\qquad i<n .
+ \label{eq:last}
+\end{equation}
+Some off-diagonal block in the last row of $Q$ is nonzero, since otherwise all lower levels together would be invariant. Taking its difference in \eqref{eq:last} and using invertibility of $H_{nn}$ gives at least one nonzero $H_{in}$ with $i<n$. Choose the largest such $i$. Every positive exponent must then use $\ell=n$ in \eqref{eq:last}. Thus there is only one positive difference $d_+$. The first column gives a single negative difference $-d_-$.
+
+The levels split into congruence classes modulo $d_+$. The matrix $A_{d_+}$ respects these classes and its different classes have disjoint spectra. Thus \eqref{eq:exponents} forces $H$ between different classes to vanish. The same holds modulo $d_-$. Since $H$ has a nonzero block across each of the gaps $d_+$ and $d_-$, each gap is an integer multiple of the other. Put $d_+=d_-=2\nu$. Irreducibility requires consecutive levels without gaps. The inward signs of the two force coefficients allow translation and scaling to \eqref{eq:levels}.
+
+\secintro{The cubic relations}
+Translate to the trap center and shift $c$ into the velocities. Redefine the constant $H$ by the corresponding block diagonal congruence. Put $P=Q_{2\nu}$, $M=Q_{-2\nu}$, $R=Q_0-U^2/(4D)$ and $\epsilon=\kappa/2$. Dropping scalar multiples of the identity, the three matrices
+\[
+             R,\qquad A=P+\epsilon N,\qquad B=M-\epsilon N
+\]
+all satisfy $HY=Y\tr H$. A commutator of two such matrices is skew for $H$. Thus $[R,A]=[R,P]$ is a pure shift and must vanish by the triangular test. Similarly $[R,M]=0$. Irreducibility gives $R=-\lambda I$.
+
+Finally $[N,P]=P$ and $[N,M]=-M$ give the elementary identity
+\begin{equation}
+          (\ad A)^3B-\epsilon^2[A,B]=(\ad P)^3 M .
+ \label{eq:cubic}
+\end{equation}
+The left side is skew for $H$, the right side a pure shift by two. The triangular test again forces zero. Interchanging the roles gives $(\ad M)^3P=0$. This proves necessity of the finite test.
+
+\section{Why a finite spin algebra appears}\label{sec:spin}
+
+Here is the representation-theoretic step needed for sufficiency. Work over $\mathbb C$ and write $e,f_-,h$ for the standard generators of $\slc$, satisfying $[h,e]=2e$, $[h,f_-]=-2f_-$, $[e,f_-]=h$. The positive part of affine $\slc$ is generated by $e$ and $t f_-$ with exactly the two Serre relations \eqref{eq:Serre}. In the loop realization it is $\mathbb C e\oplus t\slc[t]$. This is the positive-subalgebra presentation and untwisted affine realization of Kac--Moody theory \cite{Kac}. There is no central term between nonnegative powers. Adjoining $h/2$ implements the two level commutators. Thus $P,M,N$ represent
+\[
+            \mathfrak b=\mathbb C h\oplus\mathbb C e\oplus t\slc[t],
+       \qquad e\mapsto P,\quad t f_-\mapsto M,\quad h/2\mapsto N .
+\]
+The representation is irreducible by \eqref{eq:block} and irreducibility of $Q,\mathsf V$.
+
+For completeness we give the short finite-image argument reducing this algebra to ordinary spins. This is an evaluation-representation argument closely related to the more general theory of map algebras \cite{NSS}. Finite dimension gives some nonzero polynomial $p(t)$ for which $t p(t)h$ is killed by the representation. Commuting with $e$ and $t f_-$ gives $t p(t)e$ and $t^2p(t)f_-$ in the kernel. Further commutators with $e$ and $t f_-$ give the ideal $t^2p(t)\slc[t]$ in the kernel by induction.
+
+Decompose the polynomial quotient by the Chinese remainder theorem. Each nonzero root $\zeta$ gives a truncated current algebra $\slc\otimes\mathbb C[t]/(t-\zeta)^m$. At zero there is the corresponding truncated algebra with upper Borel constant term. Independence of the factors follows by polynomial interpolation with the specified restriction at zero. The positive-order ideal at any nonzero root is nilpotent, and the whole zero-root factor is solvable.
+
+The solvable radical acts by scalars in an irreducible finite-dimensional representation over $\mathbb C$. Indeed Lie's theorem gives a common eigenvector of the radical. Conjugation by exponentials of the full algebra preserves the radical, and the finite set of its weights cannot move under a continuous one-parameter group. The common eigenspace for the chosen weight is therefore invariant and equals the representation space. It follows that the positive-order ideal at a nonzero root acts trivially, since it is generated by commutators with constant $\slc$. At zero only the scalar shift of $h$ survives. The other generators there are commutators, including $t^j h=[e,t^j f_-]$ for $j\geq1$.
+
+Consequently the representation is a tensor product of irreducible $\slc$ representations at distinct nonzero evaluation points, with a scalar shift of $N$. On a factor of dimension $n_\ell+1$, $P$ contributes $e$ and $M$ contributes $\zeta_\ell f_-$. Rescaling the weight basis gives equal coefficients $r_\ell$ of $e,f_-$ with $r_\ell^2=\zeta_\ell$. In the standard orthonormal count basis of symmetric tensors these have transposed ladder matrices. The extreme eigenvalues of $N$ fix its shift and $\sum n_\ell=n$. This proves \eqref{eq:spin}. It also gives
+$\dim\mathcal E=\prod_\ell(n_\ell+1)\leq2^n$ and one-dimensional extremes.
+
+\secintro{Sufficiency}
+Use the spin basis, and put $y=\nu(x-x_0)/D$. The symmetric matrix
+\begin{equation}
+ K(x)=
+ \exp\!\left[\frac{b(x-x_0)}{D}
+                   -\frac{\kappa D}{\nu^2}\cosh y\right]
+ \bigotimes_\ell
+    \Sym^{n_\ell}
+     \begin{pmatrix}
+           \e^{-y}&2r_\ell/\kappa\\[1pt]
+           2r_\ell/\kappa&\e^y
+      \end{pmatrix}
+ \label{eq:Kspin}
+\end{equation}
+is integrable. Differentiation gives the first identity in \eqref{eq:parallel}. For the second the term $U^2/(4D)$ cancels in $\Phi$. Up to a scalar, $\Phi$ becomes the sum of single-site matrices $r_\ell X+(\kappa/2)\sinh y\, Z$. Each commutes with the site matrix in \eqref{eq:Kspin}, which is $\cosh y\,I+\sinh y\,Z+(2r_\ell/\kappa)X$. These identities survive restriction to symmetric tensors. In the spin basis the terminal vector $\1$ generally has nonconstant coordinates. Its component at the highest level is nonzero since $\pi P_n\1>0$. The highest power $\e^{ny}$ in the top component of $K\1$ after division by its scalar prefactor thus has nonzero coefficient. Section~\ref{sec:local} proves path reversal.
+
+The same basis makes the reduced $Q$ symmetric under ordinary transpose. Its zero eigenvalue is simple since $\e^{tQ}\to\1\pi$. Hence $\pi$ is proportional to $\1\tr$ in this basis. Every force measurement is a diagonal matrix of level values. Transposing any stationary product of these matrices and force propagators reverses the measurement order. This proves reversibility of the force record and completes Theorem~\ref{thm:all}.
+
+\subsection{Exactly when a reversible force record requires dissipation}
+
+The spin coefficients also decide a thermodynamic realization problem for \emph{every} number of levels in Theorem~\ref{thm:all}.
+
+\begin{proposition}\label{prop:equilibrium}
+An equilibrium finite-state implementation of the force law exists if and only if all $r_\ell^2$ are positive real numbers. Otherwise the infimum of the force-generator entropy production rate over all finite implementations is strictly positive.
+\end{proposition}
+
+\begin{proof}
+If all squares are positive choose the positive square roots by changing signs of the weight bases. In the spin basis $Q$ is a real symmetric irreducible matrix with nonnegative off-diagonals. Its eigenvalue zero is simple and maximal by convergence of the quotient semigroup. Its terminal vector can be chosen strictly positive by the Perron theorem. Conjugating by the diagonal matrix of this terminal vector to obtain row sums zero gives a reversible Markov generator with stationary weights proportional to its squared coordinates. The diagonal force matrices are unchanged, so the full force law agrees.
+
+Conversely an equilibrium realization gives an inner product making $Q$ and $\mathsf V$ self-adjoint on its minimal representation. Indeed restrict the stationary inner product to the cyclic subspace. A null vector for all row words is orthogonal to every column word and hence zero. All minimal representations of the same force record are equivalent by sending each column word applied to the terminal vector to the corresponding word in the other realization. A linear relation holds exactly when every row word evaluates it to zero. All these scalar word values are determined by successive time derivatives of force correlations.
+
+With any such positive inner product the shift matrices satisfy $P^*=M$, since the levels are orthogonal. On endomorphisms equipped with the induced Hilbert--Schmidt inner product, $(\ad P)(\ad M)$ is then positive semidefinite. In the spin basis the raising generator $e_\ell$ of a single group is an eigenvector of this map with eigenvalue $2r_\ell^2$, by the $\slc$ brackets. This proves necessity.
+
+To see that nonexistence leaves a strict gap in this family, consider bounded real functions $F$ of a finite list of force observations at times in $[0,T]$. Write $F^+$ for this measurement and $F^-$ for the same measurement at the reflected times. Reflection positivity would mean $\E F^- F^+\geq0$ for every such function. On the minimal real representation the pairing of force words is
+\[
+       \mathcal H(A\1,B\1)=\pi A^\sharp B\1 ,
+\]
+where reversal leaves letters $Q,\mathsf V$ unchanged. This is symmetric by force reversibility, well defined by the same argument as \eqref{eq:pair}, and nondegenerate by \eqref{eq:minimal}. Reflection positivity would make it positive semidefinite by finite differences in the time gaps, and hence positive definite. It makes both generators symmetric, contradicting a square outside the positive real axis. Therefore some bounded $F$ has negative reflected moment. Normalize $|F|\leq1$ and set $d_F=\sqrt{-\E F^- F^+}$.
+
+In any realizing stationary Markov chain, split the microscopic path on $[-T,T]$ at its midpoint and condition on the central state. Reversal interchanges the independent halves. Convert each half to a binary outcome with success probability $(1+F)/2$ using independent auxiliary randomness. Its two signs have correlation $-d_F^2$. The argument of \eqref{eq:Jeff} gives
+\begin{equation}
+        2T\,\sigma_{\rm jump}\geq4d_F\,\artanh d_F>0 .
+\end{equation}
+The same finite measurement works for all implementations of the given force law, which proves the positive infimum.
+\end{proof}
+
+Reflection positivity alone does not generally imply a Markov equilibrium realization \cite{Petkov}. Here the spin normal form supplies the positive-rate realization whenever a positive pairing is possible.
+
+\secintro{Sharpness of the dimension bound}
+For example, choose $n$ distinct positive coefficients $r_\ell$ and $n$ spin-half factors in \eqref{eq:spin}. Subtract the largest eigenvalue of $U^2/(4D)+P+M$, then perform the positive diagonal transform above. This gives an ordinary Markov chain with $2^n$ states but only $n+1$ force levels. The evaluation representation is irreducible, since polynomial interpolation at the distinct nonzero points $r_\ell^2$ generates all individual $\slc$ factors. Its minimal dimension is therefore exactly $2^n$.
+
+\section{The three-level law and its inverse problem}\label{sec:three}
+
+An odd common force in \eqref{eq:levels} requires $x_0=c=0$. With levels $-2\nu,0,2\nu$ one also has $b=0$. The diagonal blocks of $Q$ are now $-A,-B,-A$ times identity, respectively, with $A=\lambda-\nu^2/D$, $B=\lambda$.
+
+To compute an observed holding time, project to its level at the beginning and end and forbid level changes between them. The propagator on that level is $\exp(t P_j Q P_j)$ restricted to the level. The formula follows by repeated projection at successively finer time meshes. Equivalently one can sum the full chain paths remaining in that level. Each observed jump inserts its corresponding off-diagonal block. These operations descend to $\mathcal E$, since all projections are polynomials in $\mathsf V$. Thus holding times are independent exponentials of rates $A$ on the runs and $B$ on the pauses. Positivity of the rates follows from irreducibility and finite exit times. There are no direct jumps between the extreme levels.
+
+The extreme levels are one dimensional. Each new run therefore erases all previous memory except its sign. For a return to the same sign, the product of the two relevant off-diagonal blocks, divided by $AB$, gives the return probability. By \eqref{eq:spin} that product is identical at the two extremes. For the single spin-one factor it is $2r_1^2$. For the two spin-half factors it is $r_1^2+r_2^2$. This proves the stated alternating law with identical repeat probability $p$ on both sides. Irreducibility excludes $p=1$.
+
+Conversely, use the implementation \eqref{eq:implementation} for any allowed $p$. With $N=\diag(0,1,1,2)$ and $B-A=\nu^2/D$, \eqref{eq:block} holds before reduction. Direct multiplication gives \eqref{eq:Serre}. For example $P^3=0$ and $P^2MP=PMP^2$, both possibly nonzero only from the first column to the last row, where they equal $(AB)^2p(1-p)$. Reflection gives the second relation. They descend to the quotient, proving sufficiency and completing Theorem~\ref{thm:runs}.
+
+\secintro{Which records retain memory?}
+For the single spin-one factor the off-diagonal product between opposite extreme levels also equals $2r_1^2$. Thus $p=1/2$. In the two-factor case the opposite product is $2r_1r_2$, multiplied by the ratio of terminal-vector coordinates at opposite extremes before division by $AB$. Reflection of the spin basis commutes with $Q$. The terminal vector, spanning its kernel, has reflection parity $\pm1$, so the ratio is a sign. Consequently
+\begin{equation}
+ r_1^2+r_2^2=ABp,\qquad 4r_1^2 r_2^2=(AB)^2(1-p)^2 .
+ \label{eq:roots}
+\end{equation}
+For $p<1/2$ the two squared spin coefficients are nonreal conjugates. This is compatible with the real Markov implementation \eqref{eq:implementation}. Both site matrices in \eqref{eq:Kspin} are invertible for every real $\kappa>0$, so $K$ has rank four. By Section~\ref{sec:local}, the position record then has genuine memory.
+
+\secintro{A real formula for the stationary density}
+For $0<p<1/2$ in the minimizing chain set $\epsilon=\kappa/2$,
+$\zeta=AB(1-p)/(2\epsilon^2)$, $\xi=A u/\epsilon$, $\eta=A(1-u)/\epsilon$, $m=A/B$. In the microscopic basis of \eqref{eq:implementation}, take
+\begin{equation}
+ H=\begin{pmatrix}
+ 1&\xi&\eta&\zeta\\
+ \xi&m\zeta&m&\eta\\
+ \eta&m&m\zeta&\xi\\
+ \zeta&\eta&\xi&1
+ \end{pmatrix},\qquad
+ E=\diag(\e^{-y},1,1,\e^{y}) .
+ \label{eq:real}
+\end{equation}
+All entries of $H$ are positive. Direct multiplication gives $H(P+\epsilon N)=(P+\epsilon N)\tr H$ and $H(M-\epsilon N)=(M-\epsilon N)\tr H$. Thus $K=\exp[-(\kappa D/\nu^2)\cosh y]E H E$ satisfies \eqref{eq:parallel}. Its row sums, divided by the integral of all entries, give the four stationary densities. Entrywise positivity here does not imply a positive-definite inner product.
+
+\subsection{A reversible movie determines a positive minimum cost}
+
+Consider an exact continuous position law from Theorem~\ref{thm:runs} with $0<p<1/2$. We now allow \emph{all} models of the form \eqref{eq:SDE} that reproduce this same law, including different smooth inward forces, thermal diffusivities, numbers of levels and microscopic state counts. Use the same physical space and time units.
+
+\begin{theorem}[Identification from position alone]\label{thm:inverse}
+The continuous position law determines $D$, the nonconstant part of the trap and the autonomous force law up to the constant shift in \eqref{eq:levels}. In particular, over all compatible models in this class the least full entropy production rate equals
+\begin{equation}
+ \sigma_{\rm full}^{\min}
+ =-\frac{C_X''(0^+)}D-\langle f'(X)\rangle
+                +4Jd\,\artanh d ,
+ \qquad C_X(t)=\operatorname{Cov}(X_t,X_0) .
+ \label{eq:full}
+\end{equation}
+Both the mechanical contribution given by the first two terms together and the hidden jump contribution are strictly positive.
+\end{theorem}
+
+\begin{proof}
+The quadratic variation fixes $D$. A model with constant autonomous force would give a Markov position process, which has just been excluded. Every compatible model must therefore obey Theorem~\ref{thm:all}. For its stationary position density $P_X$ the vanishing scalar probability current gives
+\begin{equation}
+             D(\log P_X)'(x)=f(x)+\E[V_0\mid X_0=x].
+ \label{eq:tail}
+\end{equation}
+The second term is bounded. Two hyperbolic forces differing by a bounded function on the whole line must have identical nonconstant parts. Their growth exponents agree at both ends and then the two leading exponential coefficients must separately agree. This fixes $\nu,\kappa,x_0$ and leaves the immaterial constant shift.
+
+Having chosen that shift, form the observed functional
+\[
+      Y_t=X_t-X_0-\int_0^t f(X_s)\,\dt s
+            =\int_0^t V_s\,\dt s+\sqrt{2D}\,(B_t-B_0).
+\]
+The two processes on the right are independent. At any finite set of times divide the characteristic function of $Y$ by the nonvanishing Gaussian characteristic function. This identifies the law of the integrated active force and, by right differentiation of its continuous piecewise linear paths, the complete force law. The isolated rates $A,B$ and sign statistic $p$ are therefore determined.
+
+Write $p_i$ for the full stationary densities, $j_i=(f+v_i)p_i-Dp_i'$ and $v$ for the velocity column in the original microscopic basis. The stationary mean mechanical work divided by $D$ is
+\begin{equation}
+ \sigma_{\rm mech}=\frac1D\int v\tr j\,\dt x
+      =\frac1D\E[V(f(X)+V)] .
+ \label{eq:work}
+\end{equation}
+The common force contributes nothing because $\sum_i j_i=0$. Differentiating the position correlation twice through the backward generator gives
+\[
+ C_X''(0^+)=\int x\left[D(P_X f')'+v\tr Q\tr p\right]\,\dt x
+            =-D\langle f'\rangle-\int v\tr j\,\dt x .
+\]
+Here $Q\tr p=j'$ by stationarity. The tails from \eqref{eq:tail} justify the integrations.
+
+The full entropy production splits into \eqref{eq:work} and the stationary jump cost of the autonomous chain. To check the sign of the first term set $P_i=p_i/\pi_i$. Upon integrating the stationary equations against $\log P_i$ one obtains
+\[
+ \sigma_{\rm mech}
+  =\sum_i\int\frac{j_i^2}{D p_i}\,\dt x
+    +\sum_{i\ne j}\pi_iq_{ij}\DKL(P_i\|P_j).
+\]
+For this positivity argument it suffices to use the explicit implementation \eqref{eq:implementation}, since \eqref{eq:work} is already fixed by the position law. In that implementation \eqref{eq:real} gives tails that justify the logarithmic integrations. Vanishing would require zero diffusion currents and identical conditional densities on all communicating states, impossible for distinct velocities. Finally, \eqref{eq:cost} holds for every microscopic realization and its minimizer \eqref{eq:implementation} gives the prescribed position law by convergence to stationarity. Indeed, from a fixed initial position, equal stationary force laws and independent thermal noise already imply equal finite-time position laws. This proves \eqref{eq:full}.
+\end{proof}
+
+The conclusion uses exact laws and the independent additive-noise structure. Inferring a tail slope, dividing by a Gaussian characteristic function and taking short-time derivatives are statistically demanding. The theorem gives no uniform finite-sample guarantee. If thermal noise and propulsion are correlated, the division argument can fail. Permitting an additional independent dissipative degree of freedom makes the cost arbitrarily large without changing the movie, so only the minimum is identifiable.
+
+\subsection{What a stationary histogram already contains}
+
+There is a stronger inverse statement if exact position reversibility and the presence of a nonconstant motor are given independently. A histogram then suffices, with $D$ setting the clock.
+
+\begin{corollary}[Static recovery within the reversible active class]\label{cor:static}
+Consider the density of a centered three-level model in Theorem~\ref{thm:runs}. Among all models of \eqref{eq:SDE} with at least two distinct levels, prescribed $D$ and reversible position law, this density alone fixes the number of force levels, the centered trap and the entire force law up to a constant shift. In particular it determines the least microscopic cost.
+\end{corollary}
+
+\begin{proof}
+For any such candidate, the density from \eqref{eq:Kspin} has the form
+\begin{equation}
+ P_X(x)=\exp\!\left[b(x-x_0)/D-z\cosh y\right]
+                 \sum_{j=-n}^n a_j \e^{jy},
+ \qquad z=\frac{\kappa D}{\nu^2},\qquad
+ y=\frac{\nu(x-x_0)}D .
+ \label{eq:polynomial}
+\end{equation}
+The extreme coefficients are nonzero by the one-dimensional extreme levels and the nonzero terminal coordinates there. They are positive by positivity of the density. Equation \eqref{eq:tail} fixes $\kappa,\nu,x_0$. Equivalently they follow from the leading double-exponential tails of \eqref{eq:polynomial}. The slopes of $\log P_X+z\cosh y$ at the two ends are $(b+n\nu)/D$ and $(b-n\nu)/D$. Thus $b$ and $n$ are fixed. For the density in question $n=2$ and $b=x_0=0$. The constant shift can now be chosen to make the common force odd. Theorem~\ref{thm:runs} applies.
+
+Normalize the Laurent polynomial in \eqref{eq:polynomial} to have leading coefficient one. Its explicit form is
+\begin{equation}
+ 2\cosh(2y)+c_1\cosh y+c_0,\qquad
+ c_1=\frac{8A}{\kappa},\qquad
+ c_0=2\frac AB+
+       \left(1+\frac AB\right)\frac{AB(1-p)}{\epsilon^2},
+ \quad \epsilon=\frac\kappa2 .
+ \label{eq:static}
+\end{equation}
+For $p<1/2$ sum all entries in \eqref{eq:real}. For $p\geq1/2$ the same computation holds with $w=u$ and $\zeta=AB(1-p)/(2\epsilon^2)$, after interchanging the two entries $m\zeta,m$ within each row of the central $2\times2$ block of $H$. Direct multiplication again verifies \eqref{eq:parallel}, and the sum of the entries is unchanged. The formulas extend to $p=0$ directly.
+
+First recover $A$ from $c_1$, then $B=A+\nu^2/D$, finally $p$ from $c_0$. This determines the full force law. The stationary joint law with position and hence the heat \eqref{eq:work} follow from any explicit implementation. Equation \eqref{eq:cost} then gives the minimum jump cost.
+\end{proof}
+
+The restrictions in this static statement matter. Dropping the requirement of a nonconstant motor always permits a passive equilibrium process with drift $D(\log P_X)'$ for this density. Dropping the assumption of position reversibility removes the classification argument. Without $D$ or another clock calibration, multiplying all rates, drifts and diffusivity by a common factor leaves the histogram invariant.
+
+\section{A finite-sample test with shuffled snapshots}\label{sec:bins}
+
+Suppose the three centered force levels, trap and $D$ are calibrated, and the position dynamics is known to be reversible. The run and pause rates and $p$ are unknown. We give a test based on independent stationary snapshots. No temporal order is used.
+
+Choose two positive thresholds $0<t_1<t_2$ before collecting data, forming three bins $I_i$ of $|y|$ with endpoints $0,t_1,t_2,\infty$. Define a matrix by its rows
+\begin{equation}
+ \mathsf B_{i\cdot}=
+  2\int_{I_i}\e^{-z\cosh y}
+          \big(2\cosh(2y),\,\cosh y,\,1\big)\,\dt y .
+ \label{eq:bins}
+\end{equation}
+For the column of bin probabilities $q$ one has
+$\mathsf B^{-1}q\propto(1,c_1,c_0)\tr$.
+Indeed the matrix is invertible for every such pair of thresholds. Its determinant is the integral over the three ordered bins of a Vandermonde determinant in the three $\cosh y_i$, times positive weights and a fixed nonzero constant. The sign cannot cancel.
+
+For $m$ independent frames let $\widehat q$ be their frequencies. With probability at least $1-\alpha$,
+\begin{equation}
+ q\in\mathcal P=\left\{q\geq0:\ \1\tr q=1,\qquad
+ \|q-\widehat q\|_\infty\leq
+                \sqrt{\frac{\log(6/\alpha)}{2m}}\right\}.
+ \label{eq:poly}
+\end{equation}
+This follows from the two-sided Bernoulli Hoeffding bound and a union bound. At every vertex divide $\mathsf B^{-1}q$ by its first component. If this component is positive on all vertices, the minimum and maximum of each resulting coordinate occur at vertices, since the normalized image of a convex combination is itself a convex combination. Thus obtain bounds $A_-\leq A\leq A_+$ from $c_1$ and a lower bound $c_-$ for $c_0$. Set $\Delta=\nu^2/D$. A conservative lower bound on $1-2p$ is
+\begin{equation}
+ d_-^2=
+ \frac{2\epsilon^2[c_- - 2A_+/(A_++\Delta)]}
+ {A_+(2A_++\Delta)}-1
+ \label{eq:binbound}
+\end{equation}
+whenever the right side is positive and $A_->0$. This follows from \eqref{eq:static}, since $A/(A+\Delta)$ and $A(2A+\Delta)$ increase with $A$. Consequently a lower confidence bound on the hidden motor cost is
+\[
+           4\frac{A_-(A_-+\Delta)}{2A_-+\Delta}
+                    d_-\,\artanh d_- .
+\]
+Return zero if any positivity check fails or $d_-^2\notin(0,1)$. For a fixed true $p<1/2$ and fixed interior parameters, the estimates converge as $m\to\infty$. The bound is conservative, especially for a poorly conditioned $\mathsf B$. The confidence guarantee requires independent snapshots and the stated model assumptions.
+
+\section{Numerical example and limitations}
+
+Set $A=\nu=\kappa=D=1$, $B=2$ and $p=1/5$. This gives $d=\sqrt{3/5}$ and $J=2/3$. Direct integration of \eqref{eq:real} gives
+\begin{equation}
+ \sigma_{\rm mech}\simeq1.244711,\qquad
+ \sigma_{\rm jump}^{\min}\simeq2.131109,\qquad
+ \sigma_{\rm full}^{\min}\simeq3.375820 .
+\end{equation}
+Both the force record and the position record are exactly reversible. The minimum cost of the internal jumps here exceeds the heat dissipated by the translational motion.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=.985\linewidth]{motor.pdf}
+ \caption{Hidden dissipation inferred from an exactly reversible law. (a) The stationary position density and its decomposition at $p=1/5$. Both pauses have the same force. (b) The least compatible entropy production for $0<p<1/2$. At $p=1/2$ the jump cost of the prescribed force law vanishes. The plotted mechanical endpoint uses the stated motor and trap. Rates and positions are in the units specified in the text.}
+ \label{fig:motor}
+\end{figure}
+
+For the snapshot test take thresholds $0.6,1.6$ and $95\%$ confidence. The three probabilities are about $0.35781,0.48432,0.15788$, and $\mathsf B$ has a two-norm condition number of about $124$. A synthetic sample of $10^6$ independent frames with counts $357986,484232,157782$ gives a lower bound of $0.20224$ on the jump cost. In $1000$ simulated multinomial experiments at this size, $73.1\%$ of lower bounds were positive. At $10^5$ frames the fraction was only $1.2\%$. These Monte Carlo fractions illustrate the price of discarding temporal information. Coverage follows from \eqref{eq:poly}.
+
+As an independent check, we constructed a nearest-neighbor spatial grid on $[-4.5,4.5]$ with reflecting endpoints. At spacing $a$ the two rates for a fixed force $v_i$ are
+\[
+ \frac{1}{a^2}
+     \exp\!\left[\frac{\Psi_i(x\pm a)-\Psi_i(x)}{2}\right],
+ \qquad \Psi_i(x)=-\cosh x+v_i x .
+\]
+We added the switching generator \eqref{eq:implementation} without using the predicted stationary law. Direct sparse stationarity and propagation then give the difference between a four-time moment and its reversal. The ordered functions are
+$x,\exp[-0.6(x-0.15)^2],\cos(1.35x-0.4),x^3$ with gaps $0.15,0.27,0.38$.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Pause rate & difference at $a=0.15$ & at $a=0.01875$ & finest-grid heat\\
+\midrule
+$B=2$   & $2.2332\times10^{-5}$ & $3.5282\times10^{-7}$ & $1.24473$\\
+$B=2.6$ & $2.7860\times10^{-4}$ & $2.6515\times10^{-4}$ & $1.36670$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The matched result decays quadratically in grid spacing, while varying just the pause rate leaves a clear residual. Finite grid and interval sizes are numerical approximations. The continuum result follows from the exact pairing.
+
+The supplied \texttt{fibers.py} checks the cubic identities and \eqref{eq:real} symbolically, verifies several mechanical heat formulas numerically and evaluates full interval densities in both directions. Run \texttt{python fibers.py --all} with the accompanying \texttt{invisible.py} spatial-grid routine. The scripts and plots are supplemental to the analytic proofs.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{Dabelow}
+L. Dabelow, S. Bo, and R. Eichhorn,
+How irreversible are steady-state trajectories of a trapped active particle?
+J. Stat. Mech. (2021) 033216.
+\doi{10.1088/1742-5468/abe6fd}.
+
+\bibitem{Knight}
+J. Knight and G. Pruessner,
+Partial entropy production of active particles with hidden states in potentials,
+Phys. Rev. Research, accepted 20 November 2026.
+\doi{10.1103/zqvt-vzfx}.
+See also \arxiv{2605.29201v2}.
+
+\bibitem{KKP}
+J. Knight, F. Kaveh, and G. Pruessner,
+Self-Propulsion Symmetries Determine Entropy Production of Active Particles with Hidden States,
+Phys. Rev. Lett. \textbf{136}, 198302 (2026).
+\doi{10.1103/xbk2-ggcf}.
+
+\bibitem{Harris}
+M. Hairer and J. C. Mattingly, Yet Another Look at Harris' Ergodic Theorem for Markov Chains,
+in \emph{Seminar on Stochastic Analysis, Random Fields and Applications VI}
+(Birkh\"auser, 2011). \arxiv{0810.2777}.
+
+\bibitem{Skinner}
+D. J. Skinner and J. Dunkel,
+Improved bounds on entropy production in living systems,
+Proc. Natl. Acad. Sci. USA \textbf{118}, e2024300118 (2021).
+\doi{10.1073/pnas.2024300118}.
+See the symmetric ansatz and Eq.~(A29) of \arxiv{2011.08765}.
+
+\bibitem{Petkov}
+S. Petkov,
+Complete positivity and equilibrium realizations of reversible observations,
+\href{https://hexagonmath.org/2611.00658v1}{Hexagon preprint 2611.00658v1} (2026),
+Appendix J. This is an unrefereed preprint on Hexagon.
+
+\bibitem{Kac}
+V. G. Kac, \emph{Infinite-Dimensional Lie Algebras},
+3rd ed. (Cambridge University Press, 1990).
+\doi{10.1017/CBO9780511626234}.
+
+\bibitem{NSS}
+E. Neher, A. Savage, and P. Senesi,
+Irreducible finite-dimensional representations of equivariant map algebras,
+Trans. Amer. Math. Soc. \textbf{364}, 2619 (2012).
+\doi{10.1090/S0002-9947-2011-05420-6}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,710 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{geometry}
+\geometry{left=25mm,right=25mm,top=23mm,bottom=24mm,headheight=14pt,headsep=8mm}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx,booktabs,xcolor}
+\usepackage{caption,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=teal,urlcolor=teal,
+  pdfauthor={},pdftitle={When an active particle leaves a fully reversible position record}]{hyperref}
+\definecolor{ink}{HTML}{17384D}
+\definecolor{teal}{HTML}{006D69}
+\definecolor{grayblue}{HTML}{506878}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.82}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\given}{\,\middle|\,}
+\newcommand{\dt}{\mathrm{d}}
+\newcommand{\DKL}{D_{\mathrm{KL}}}
+\newcommand{\rev}{^{\mathrm R}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\dstar}{\Delta_*}
+\newcommand{\cumul}{\operatorname{cum}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\secintro}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\quad}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\e}{\mathrm e}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} When an active particle leaves a fully\\[3pt]
+reversible position record\par}
+\end{center}
+\begin{abstract}
+An active particle can dissipate energy while every position trajectory has the same probability law as its time reversal.
+We exhibit this effect for a two-state force in a hyperbolic cosine potential and classify it for any finite set of distinct scalar propulsion velocities.
+The classification requires equally spaced velocities, a specific nearest-neighbor switching dynamics, and a force with a hyperbolic sine profile up to constant shifts.
+The hidden dissipation is strictly positive and can be recovered from the short-time violation of a response relation.
+The position process generally keeps memory, with an exactly Markovian limit at one matching condition.
+A position-dependent stochastic matrix on the hidden states explains the symmetry and leads to geometric obstructions for periodic and radial traps.
+\end{abstract}
+
+\section{What a passive recording can miss}
+
+An ideal camera records the position of an active particle with unlimited temporal and spatial resolution. Could the entire recording have a reversible path law while the particle steadily heats the bath? This question is part of the broader problem of measuring irreversibility with unobserved active degrees of freedom \cite{Korbel}. For an active Ornstein--Uhlenbeck particle in a harmonic trap the answer is yes \cite{Dabelow}. The observed coordinate is then a scalar stationary Gaussian process. It is tempting to take the loss of visible irreversibility as a peculiarity of Gaussian driving in a linear system.
+
+For a harmonic trap, replacing the Gaussian drive by telegraph propulsion produces a positive position entropy rate already at eighth order in the speed \cite{Knight}. The discussion in Sec.~III of Ref.~\cite{Knight} proposes a broader uniqueness of the Gaussian harmonic case among nontrivial confined models. We give a non-Gaussian counterexample to that broader statement. The harmonic result is preserved. We fix a nonzero speed and identify the nonlinear trap that hides its arrow of time exactly.
+
+The observation problem differs from computing the entropy production of a fully resolved run-and-tumble particle \cite{Garcia,Paoluzzi}. It is also distinct from the free-particle reversal of the propulsion sign \cite{KKP}. In the trapped example the internal states can carry opposite probability currents. A conditional redistribution of the hidden labels makes the forward and reversed position statistics coincide.
+
+\section{A trap with completely reversible position statistics}\label{sec:example}
+
+Consider the stationary one-dimensional dynamics
+\begin{equation}
+ \dt X_t=[f(X_t)+\nu S_t]\dt t+\sqrt{2D}\,\dt B_t,\qquad
+ S_t=\pm1,\qquad q_{+,-}=q_{-,+}=\alpha/2 ,
+ \label{eq:binary}
+\end{equation}
+where $D,\nu,\alpha>0$. The symmetric telegraph process $S$ is autonomous and independent of the bath noise. Its correlation is $\e^{-\alpha|t|}$. Take $f=-U'$ with
+\begin{equation}
+ \boxed{\quad U(x)=\frac{\kappa D^2}{\nu^2}
+     \left[\cosh\!\left(\frac{\nu(x-x_0)}{D}\right)-1\right],\qquad\kappa>0 .\quad}
+ \label{eq:trap}
+\end{equation}
+The trap is harmonic to quadratic order at its minimum. Its length scale $D/\nu$ compares thermal diffusion with active advection. Changing the switching rate $\alpha$ does not require retuning the trap.
+
+Use $y=\nu(x-x_0)/D$, $z=\kappa D/\nu^2$, and $\eta=\alpha/\kappa$. In the order $+,-$, introduce the symmetric matrix and its normalization
+\begin{equation}
+ K(x)=\e^{-z\cosh y}
+   \begin{pmatrix}\e^y&\eta\\\eta&\e^{-y}\end{pmatrix},\qquad
+ Z=\int_{\R}\1\tr K(x)\1\,\dt x .
+ \label{eq:K}
+\end{equation}
+All four entries are positive. The matrix is positive definite for $\eta<1$, of rank one at $\eta=1$, and indefinite for $\eta>1$.
+
+\begin{theorem}[Telegraph propulsion]\label{thm:binary}
+The stationary joint densities of \eqref{eq:binary}--\eqref{eq:trap} are $p=K\1/Z$. On every time interval, the law of $X$ equals that of the reversed position path. The observed process is Markov exactly when $\alpha=\kappa$. With unit mobility, bath temperature $D$ and time-even force labels, the entropy production rate of the full process is
+\begin{equation}
+ \sigma_{\rm full}=\frac{\nu^2}{D}
+ \frac{\eta\,{\rm K}_0(z)}{{\rm K}_1(z)+\eta\,{\rm K}_0(z)}>0 ,
+ \label{eq:heat}
+\end{equation}
+where $\mathrm K_a$ is the modified Bessel function of the second kind. Within the class of smooth forces diverging inward at both ends of the line, \eqref{eq:trap} is the only potential for which the stationary position law is reversible, up to an additive constant and translation.
+\end{theorem}
+
+\secintro{The cancellation}
+The backward generator acting on the two components of a column $u(x)$ is
+\begin{equation}
+ L=D\partial_x^2+F(x)\partial_x+Q,\quad
+ F=fI+\nu\diag(1,-1),\quad
+ Q=\frac{\alpha}{2}\begin{pmatrix}-1&1\\1&-1\end{pmatrix}.
+ \label{eq:generator}
+\end{equation}
+A direct differentiation gives
+\begin{equation}
+ 2D K'=FK+KF,\qquad
+ K\left(Q-\frac{F^2}{4D}\right)
+ =\left(Q\tr-\frac{F^2}{4D}\right)K .
+ \label{eq:pairconditions}
+\end{equation}
+These are precisely the first- and zeroth-order identities in $KL=L^\dagger K$ for the adjoint with respect to Lebesgue measure and counting measure. In the second equation the traceless part of $Q-F^2/(4D)$ equals $\frac{\kappa}{2}$ times the traceless part of $\e^{z\cosh y}K$. This explains the matching of the two exponentials in \eqref{eq:trap} to the propulsion velocities.
+
+The form $\mathcal B(u,v)=Z^{-1}\int u\tr K v\,\dt x$ is symmetric. The transition semigroup $P_t$ and every scalar observation $M_g u=g(x)u$ are symmetric for this form. No positive-definiteness assumption is needed. Appendix~\ref{app:semigroup} justifies the passage to $P_t$ on the full line by first killing the process on finite intervals. Since $P_t\1=\1$, $\mathcal B(\1,u)$ is an invariant probability expectation. For any bounded scalar observations and time gaps $t_1,\ldots,t_m$,
+\begin{align}
+ &\mathcal B(\1,M_{g_0}P_{t_1}M_{g_1}\cdots P_{t_m}M_{g_m}\1)
+ \nonumber\\
+ &\qquad=\mathcal B(\1,M_{g_m}P_{t_m}\cdots M_{g_1}P_{t_1}M_{g_0}\1).
+ \label{eq:reverse}
+\end{align}
+Thus all position distributions are invariant under reversal. Continuity of paths gives equality of path laws. Every sampled position divergence vanishes as well.
+
+\secintro{Where the heat goes}
+The stationary currents in the two labels are
+\begin{equation}
+ j_\pm=(f\pm\nu)p_\pm-Dp_\pm'
+       =\pm\frac{\nu\eta}{Z}\e^{-z\cosh y}.
+ \label{eq:currents}
+\end{equation}
+Their sum vanishes at each position. The propulsion force in each label does positive work on its own current. The conservative trap contributes zero on average and the autonomous jumps are symmetric. The heat delivered to the bath per unit time therefore equals $\nu\int(j_+-j_-)\,\dt x$. Using
+$\mathrm K_a(z)=\int_0^\infty \e^{-z\cosh u}\cosh(au)\,\dt u$
+gives $Z=(4D/\nu)({\rm K}_1+\eta{\rm K}_0)$ and \eqref{eq:heat}.
+For $\nu\to0$ with $\alpha,\kappa,D$ fixed the leading full rate is $\nu^2\alpha/[D(\alpha+\kappa)]$, the harmonic result \cite{Garcia}. The displayed family varies the trap with $\nu$. It does not imply that a single fixed potential hides a continuum of speeds.
+
+\begin{figure}[tbp]
+ \centering
+ \includegraphics[width=\linewidth]{visibility.pdf}
+ \caption{Reversible motion with opposed hidden currents.
+ (a) Stationary densities in the two propulsion labels, at $\nu=\kappa=D=1$ and $\alpha=2$.
+ (b) The position current vanishes locally, although each hidden current transports probability.
+ (c) Varying the switching rate at fixed trap changes the full dissipation and the sign of the conditional memory \eqref{eq:memory}. The position path divergence is always zero.
+ (d) An independent spatial discretization tests the asymmetry of a four-time position statistic. The difference tends towards zero on refinement for the matched force. An additional cubic force leaves a visible signal.}
+ \label{fig:visibility}
+\end{figure}
+
+\section{Memory and an active test of dissipation}\label{sec:memory}
+
+The observed motion can keep a record of the past without revealing an arrow of time.
+For $\delta X_\pm=X_{\pm h}-X_0$ define
+\begin{equation}
+ \mathcal M(x)=
+ \lim_{h\downarrow0}\frac{\operatorname{Cov}(\delta X_+,\delta X_-\mid X_0=x)}{h^2}
+ =\nu^2\,\frac{1-\eta^2}{(\cosh y+\eta)^2}.
+ \label{eq:memory}
+\end{equation}
+To derive this, condition also on the current hidden label. The past and future are then independent. The forward drifts are $b_i=f+\nu s_i$, and the reversed drifts are $b_i^{\rm R}=b_i-2j_i/p_i$. Thus the answer is the covariance of $b_i$ and $b_i^{\rm R}$ over the two conditional label probabilities $p_i/(p_++p_-)$. Substitution of \eqref{eq:currents} gives \eqref{eq:memory}. For $\eta\neq1$ the nonzero covariance rules out a Markov position process. At $\eta=1$ both reversed drifts coincide. The reversed position, and hence the forward position, is an autonomous diffusion with drift $f+\nu\tanh(y/2)$ and diffusivity $D$.
+
+Passive position data alone support no test of playback direction. An additional physical measurement gives a different answer. Let $R(t)$ be the response of the mean position at time $t>0$ to a unit impulsive additive force at zero, and let $C(t)=\operatorname{Cov}(X_0,X_t)$. Then
+\begin{equation}
+ \boxed{\qquad D R'(0^+)+C''(0^+)=-D\,\sigma_{\rm full}.\qquad}
+ \label{eq:fdt}
+\end{equation}
+The impulse displaces the position and leaves the autonomous driver unchanged. In particular, the temperature entering \eqref{eq:fdt} is the bath temperature and the forcing protocol must be specified. Equation \eqref{eq:fdt} is a short-time form of the connection between response violations and dissipation \cite{Harada}. Its proof in Sec.~\ref{sec:physics} also applies to the multistate family below. Even at $\eta=1$, the passive effective diffusion does not describe the physical response to this perturbation.
+
+\secintro{Compatibility with a fixed-trap expansion}
+The force starts as $-\kappa (x-x_0)-\kappa\nu^2(x-x_0)^3/(6D^2)+\cdots$. At weak drive a nonlinearity that vanishes with amplitude can still affect the first time-odd correlations. In fact the first cubic correction cancels the entire leading asymmetric fourth moment at every fixed lag. Appendix~\ref{app:perturb} gives a direct calculation. Exact cancellation to all orders follows from the full hyperbolic profile.
+
+\section{How restrictive is perfect concealment?}\label{sec:classification}
+
+Let the autonomous irreducible continuous-time chain $S$ have generator $Q$ on $n+1$ states, $n\geq1$. Use the backward convention $Q\1=0$.
+Consider
+\begin{equation}
+ \dt X_t=[f(X_t)+v_{S_t}]\dt t+\sqrt{2D}\,\dt B_t,
+ \qquad v_0<\cdots<v_n,\quad D>0 .
+ \label{eq:general}
+\end{equation}
+Assume $f$ is smooth with $f(x)\to-\infty$ at $+\infty$ and $f(x)\to+\infty$ at $-\infty$. The trap need not initially be symmetric, and the chain need not initially satisfy detailed balance. Distinct velocities are essential to the reconstruction below. Multiple hidden states encoding the same velocity are outside the classification.
+
+\begin{theorem}[Classification on the line]\label{thm:all}
+For \eqref{eq:general} the following are equivalent.
+\begin{enumerate}
+ \item The stationary position process is reversible.
+ \item The lower asymptotic position divergence rate is zero,
+ \[
+ \liminf_{T\to\infty}\frac1T
+ \DKL\!\left(\mathbb P_X^{[0,T]}\,\middle\|\,\mathbb P_{X,\rm rev}^{[0,T]}\right)=0 .
+ \]
+ \item Up to shifting a constant $c$ from the force into the velocities, one has
+ \begin{align}
+ f(x)-c&=-\frac{\kappa D}{\nu}
+                 \sinh\left(\frac{\nu(x-x_0)}{D}\right),\nonumber\\
+ u_j&=v_j+c=b+(2j-n)\nu,\qquad j=0,\ldots,n ,
+ \label{eq:classified}
+ \end{align}
+ with $\kappa,\nu>0$, $b,x_0\in\R$. The generator is obtained from the symmetric tridiagonal matrix $T$ with
+ \begin{equation}
+ T_{jj}=\frac{u_j^2}{4D},\qquad
+ T_{j-1,j}=T_{j,j-1}=r\sqrt{j(n+1-j)},\qquad r>0 .
+ \label{eq:Jacobi}
+ \end{equation}
+ For the largest eigenpair $Th=\lambda h$, $h>0$, put $W=\diag h$. Then
+ \begin{equation}
+                   Q=W^{-1}(T-\lambda I)W .
+ \label{eq:Doob}
+ \end{equation}
+\end{enumerate}
+All these models have positive full entropy production for time-even labels. The observed position is Markov if and only if $2r=\kappa$.
+\end{theorem}
+
+The formula \eqref{eq:Doob} is a finite-state ground-state transform. It yields $Q\1=0$, positive adjacent rates and invariant label probabilities proportional to $h_j^2$. For $n=1$, $b=0$, the speeds are $\pm\nu$ and the switch rate is $r=\alpha/2$. Equal opposing rates and the original symmetric speeds force $c=0$ in \eqref{eq:classified}. For more than two states the square-root coefficients in \eqref{eq:Jacobi} are the matrix elements of a finite spin. Both the equal spacing and the absence of longer jumps are necessary.
+
+\subsection{A geometric interpretation of the reversal}
+
+The generator on the vector of hidden observables acts on a trivial bundle over the measured coordinate. Set $V=\diag(v_0,\ldots,v_n)$, $F=fI+V$, and write
+\begin{equation}
+ L=D(\partial_x+\mathcal A)^2+\Phi,\qquad
+ \mathcal A=\frac{F}{2D},\qquad
+ \Phi=Q-\frac{f'}2 I-\frac{F^2}{4D}.
+ \label{eq:connection}
+\end{equation}
+The connection carries the drift. The remaining matrix carries both switching and the local scalar terms from completing the square. A symmetric bilinear pairing of hidden fibers is parallel and symmetrizes the remaining matrix when
+\begin{equation}
+           K'=\mathcal A\tr K+K\mathcal A,\qquad K\Phi=\Phi\tr K.
+ \label{eq:parallel}
+\end{equation}
+These conditions are exactly $KL=L^\dagger K$. A degeneracy of $K$ is allowed. Appendix~\ref{app:reconstruct} derives such a pairing directly from observable reversal symmetry, and Appendix~\ref{app:classify} proves that solving \eqref{eq:parallel} forces \eqref{eq:classified}--\eqref{eq:Doob}.
+
+In the classified family the pairing has a constructive form. Reuse $y=\nu(x-x_0)/D$ and $z=\kappa D/\nu^2$, now set $\eta=2r/\kappa$, and let $\Sym^n A$ denote the restriction of $A^{\otimes n}$ to symmetric tensors in the orthonormal count basis. In the order of increasing velocity,
+\begin{equation}
+ K(x)=\exp\!\left[\frac{b(x-x_0)}{D}-z\cosh y\right]\,
+ W\Sym^n\!\begin{pmatrix}\e^{-y}&\eta\\\eta&\e^y\end{pmatrix}W .
+ \label{eq:spin}
+\end{equation}
+Its entries are positive and integrable. Thus $p=K\1/Z$ is the stationary density once \eqref{eq:parallel} is checked, as in the two-state proof.
+
+For that check, let $Z_1=\diag(-1,1)$ and $X_1$ interchange the two basis states. On the symmetric subspace, $\diag(u_j)$ is $bI+\nu\sum_\ell Z_\ell$ and the off-diagonal part of $T$ is $r\sum_\ell X_\ell$, where the subscript locates the tensor factor. The $2\times2$ matrix inside \eqref{eq:spin} is
+$\cosh y\, I+\sinh y\, Z_1+\eta X_1$.
+Differentiating the tensor product gives the first equation of \eqref{eq:parallel}. In the second, conjugation of $\Phi$ by $W$ cancels the diagonal $u_j^2/(4D)$ terms. Up to a multiple of the identity, $W\Phi W^{-1}$ is
+\[
+ \sum_{\ell=1}^n\left(r X_\ell+\frac{\kappa}{2}\sinh y\, Z_\ell\right).
+\]
+Each summand commutes with its corresponding two-state factor in \eqref{eq:spin}. This proves sufficiency for any number of states.
+
+\secintro{Randomizing the hidden label}
+Let $\mathsf P(x)=\diag p(x)$ and
+\begin{equation}
+  \mathcal R(x)=\mathsf P(x)^{-1}K(x)/Z .
+ \label{eq:random}
+\end{equation}
+The rows of $\mathcal R$ sum to one, and the entries are positive. It leaves the position fixed while drawing a new label conditionally on that position and the old label. The reversed generator $L^{\rm R}=\mathsf P^{-1}L^\dagger\mathsf P$ obeys
+$\mathcal R L=L^{\rm R}\mathcal R$.
+Thus a stochastic map implements the symmetry on position observations. It need not be an involution. Confusing a positive matrix of transition probabilities with a positive-definite inner product would exclude the entire regime $2r>\kappa$.
+
+\subsection{Dissipation and memory for any number of states}\label{sec:physics}
+
+Write $j_i=(f+v_i)p_i-Dp_i'$. The first equation in \eqref{eq:parallel} gives
+\begin{equation}
+ j_i=\frac{1}{2Z}\sum_j(v_i-v_j)K_{ij},\qquad
+ \sigma_{\rm full}=\frac{1}{4DZ}
+      \int_{\R}\sum_{i,j}(v_i-v_j)^2 K_{ij}(x)\,\dt x>0 .
+ \label{eq:generalheat}
+\end{equation}
+Indeed the stationary mean force work divided by $D$ is
+$D^{-1}\int\sum_i(f+v_i)j_i\,\dt x$. The common part drops out by $\sum_i j_i=0$, and detailed balance of the autonomous chain cancels the mean jump contribution. We count the force labels as even under time reversal. A chemical mechanism maintaining self-propulsion could carry further costs.
+
+For the response in \eqref{eq:fdt}, let $P(x)=\sum_i p_i(x)$. A unit impulse at time zero gives $R'(0^+)=\langle f'\rangle$. Applying the backward generator twice to $x$ yields
+\begin{align}
+ C''(0^+)
+ &=\int x\left[D(P f')'+v\tr Q\tr p\right]\dt x \nonumber\\
+ &=-D\langle f'\rangle-\int v\tr j\,\dt x .
+ \label{eq:FDTproof}
+\end{align}
+We used $D P'=\sum_i(f+v_i)p_i$ and $Q\tr p=j'$. All boundary terms vanish by the tails in \eqref{eq:spin}. The second term proves the claim.
+
+For the memory statement, let $g_i(x)$ and $h_i(x)$ be conditional expectations of bounded products of future position observables given the current joint state. The first product can instead be observed in the past in reverse temporal order. Moving its operators through the bilinear pairing as in \eqref{eq:reverse} gives the past--future conditional expectation
+\begin{equation}
+ \frac{g(x)\tr K(x)h(x)}{\1\tr K(x)\1}
+ \quad\text{given }X_0=x .
+ \label{eq:pastfuture}
+\end{equation}
+A rank-one $K$ makes this the product of two conditional expectations, which is the Markov property of the observed process. Conversely the local span argument of Appendix~\ref{app:reconstruct} shows that future observation products and their limits span all label vectors at a fixed position. Factorization of \eqref{eq:pastfuture} for all of them forces rank one. The matrix in \eqref{eq:spin} has rank one exactly when $\eta=1$.
+
+\section{Consequences for filtering and for other trap geometries}
+\label{sec:variations}
+
+\subsection{An observer with an incorrect switching rate}
+
+There is an independent interpretation of the two-state model. With $y$ as in Sec.~\ref{sec:example} and $a=\nu^2/D$, Eq.~\eqref{eq:binary} becomes
+\begin{equation}
+ \dt y=(a S_t-\kappa\sinh y)\dt t+\sqrt{2a}\,\dt B_t .
+ \label{eq:observer}
+\end{equation}
+This same equation occurs in evidence accumulation in a changing environment \cite{Veliz,Barendregt}. The signal switches at the true rate $\alpha/2$, while an observer discounts evidence at the assumed rate $\kappa/2$. In particular, Eq.~(2) of Ref.~\cite{Barendregt} is \eqref{eq:observer} in units of one true mean dwell time. Those authors analyze the stationary decision accuracy numerically using coupled Chapman--Kolmogorov equations. The equation for the observer is an existing model.
+
+Our stationary densities give a closed expression for the probability that the sign of the observer's variable agrees with the current signal. Set $z=\kappa/a$ and $\lambda_0=\alpha/a$. Integrating the two correct half-lines in \eqref{eq:K} gives
+\begin{equation}
+ \mathcal P_{\rm correct}
+ =\frac12+\frac{\e^{-z}}
+ {2\left[z\,{\rm K}_1(z)+\lambda_0 {\rm K}_0(z)\right]} .
+ \label{eq:accuracy}
+\end{equation}
+The identity $\int_0^\infty \e^{-z\cosh y}\sinh y\,\dt y=\e^{-z}/z$ isolates the excess over random guessing. Since $(z{\rm K}_1)'=-z{\rm K}_0$ and $\mathrm K_0'=-{\rm K}_1$, the logarithmic derivative of that excess with respect to $z$ is
+\[
+ \frac{(\lambda_0-z)({\rm K}_1-{\rm K}_0)}
+ {z\,{\rm K}_1+\lambda_0 {\rm K}_0}.
+\]
+It changes sign only at the correct hazard, which is exactly the rank-one case. The observer variable remains time reversible even for an incorrect hazard. Its memory, accuracy and entropy production as a physical active particle are three different quantities.
+
+\subsection{When the current position is a sufficient statistic}
+
+There is an operational interpretation of the rank condition. In the setting of Theorem~\ref{thm:all}, the current position is a sufficient statistic for the current force label relative to the observed past if
+\begin{equation}
+ \Pr(S_t=i\mid X_s,\ s\le t)=\Pr(S_t=i\mid X_t)
+ \quad\text{almost surely for every }i .
+ \label{eq:sufficient}
+\end{equation}
+Sufficiency implies the Markov property of the position by conditioning the future on the joint state. Conversely, for a Markov position, averaging any future observation product over the two posterior distributions in \eqref{eq:sufficient} gives the same result. The local span argument of Appendix~\ref{app:reconstruct} makes the two posteriors equal. A stationary Markov position on the line in this model is reversible: its projected drift depends only on position, and its stationary current vanishes. Thus the full classification applies and \eqref{eq:sufficient} is equivalent to \eqref{eq:classified}--\eqref{eq:Doob} with $2r=\kappa$.
+
+At this point the posterior has the explicit form
+\[
+ \rho_j(x)=\Pr(S_t=j\mid X_t=x)
+ \ \propto\ h_j\sqrt{\binom nj}\,\exp[(2j-n)y/2],\qquad
+ \partial_x\log\rho_j(x)=\frac{v_j-\bar v(x)}{2D}.
+\]
+Here $\bar v(x)=\sum_i\rho_i(x)v_i$. It follows from \eqref{eq:generalheat} at rank one that $j_i=p_i(v_i-\bar v)/2$. The rate at which position learns about the current label is
+\begin{equation}
+ \ell_X=\left.\frac{\dt}{\dt t}I(S_0;X_t)\right|_{0^+}
+ =\int\sum_i j_i\,\partial_x\log\rho_i\,\dt x
+ =\frac{\E\operatorname{Var}(v_{S_0}\mid X_0)}{4D}
+ =\frac{\sigma_{\rm full}}{2} .
+ \label{eq:learning}
+\end{equation}
+For the first equality after the derivative, the density of $(S_0,X_t)$ has derivative $-j_i'$ at zero, because the label in the first argument is held at time zero. Integration by parts gives the formula. The half-efficiency bound at maximal sensory capacity and the role of sufficiency are established results \cite{Hartich,Matsumoto}. Here we identify the exact finite-velocity family realizing sufficiency in a scalar trap and verify saturation directly.
+
+\subsection{Periodic versus radial confinement}
+
+In higher dimensions, let the isotropic diffusivity be $D$, the common drift be $-\nabla U$ and the hidden velocities be distinct constant vectors $\bm v_i$. Suppose a smooth positive stationary law exists. The argument in Appendix~\ref{app:reconstruct} uses a local direction separating the finitely many velocities and gives the parallel-pairing equations in each coordinate. In a simply connected chart they imply
+\begin{equation}
+ K_{ij}(\bm x)=H_{ij}
+ \exp\!\left[-\frac{U(\bm x)}D+
+       \frac{(\bm v_i+\bm v_j)\cdot\bm x}{2D}\right].
+ \label{eq:multi}
+\end{equation}
+
+\secintro{On a flat torus}
+If $U$ is periodic, a nonzero entry of $K$ must return to its original value around each period. Hence $\bm v_i+\bm v_j=0$. Distinct velocities leave precisely one partner $\bar i$ for each state. Symmetry and positivity of the marginal densities imply that the stationary label weights $\pi_i$ obey $\pi_i=\pi_{\bar i}$ and that $p_i$ is proportional to $\pi_i\e^{-U/D}$. Stationarity now forces $\bm v_i\cdot\nabla U=0$ for every $i$. The remaining pairing equation gives
+\begin{equation}
+ \pi_i q_{ij}=\pi_{\bar j}q_{\bar j,\bar i}.
+ \label{eq:torus}
+\end{equation}
+Conversely these conditions yield \eqref{eq:multi} with the weighted partner permutation and hence exact position reversibility. For velocities spanning the torus directions, $U$ must be constant. This gives a geometric version of the free-propulsion sign-and-time reversal criterion \cite{KKP}.
+
+\secintro{A radial obstruction in Euclidean space}
+For $d\geq2$ no nonconstant smooth radial potential on $\R^d$ admits a reversible position process under these assumptions with at least two distinct velocities. Indeed $H$ must have an off-diagonal entry, since otherwise the switching identity would equate exponentials with opposite exponents for each nonzero jump. For such an entry the second equation of \eqref{eq:parallel}, now summed over space directions, makes $(\bm v_i-\bm v_j)\cdot\nabla U$ a finite linear combination of real exponentials in $\bm x$. For radial $U$ its rotations all lie in the span of the $d$ components of $\nabla U$. A nonconstant finite exponential sum has an infinite-dimensional rotation span. Otherwise a basis of rotated copies would involve only finitely many exponent vectors, whereas a single nonzero vector has infinitely many rotations and distinct exponentials are linearly independent. Thus the directional derivative must be constant, and by radial symmetry it vanishes. This forces $U$ to be constant. Separable products of the one-dimensional models do allow complete concealment, so the obstruction uses radial symmetry in an essential way.
+
+\section{Discussion}
+
+The exact trap shows why a non-Gaussian driving force need not leave a detectable time orientation in a confined trajectory. What matters is the action of reversal on the unobserved labels along the measured coordinate. Their forward and backward propagators can be related by a local randomization that every position measurement commutes with.
+
+For experiments, the formulas suggest a controlled comparison. A telegraph force can be programmed independently of the particle, with its amplitude and the diffusivity setting the required anharmonic length scale. A passive test using any number of position frames must then fail to identify playback direction in the ideal model. An impulse response measurement can detect the dissipated heat. Away from the classified force, some passive test succeeds in principle. The size of the required data set in a mistuned trap remains a quantitative question.
+
+The classification covers additive autonomous finite-state propulsion with distinct velocities and smooth inward-diverging forces. It does not classify processes with unresolved duplicate velocities, state-dependent switching, active feedback or general continuous propulsion. Its interpretation of heat fixes an overdamped thermal bath and treats the switching force as an imposed even variable.
+
+\clearpage
+\appendix
+\section{From formal symmetry to exact path reversal}\label{app:semigroup}
+
+For the inward-diverging force in \eqref{eq:general}, the joint process is nonexplosive and has a unique smooth positive stationary density. One direct verification uses
+$W_0(x)=\exp[\epsilon\sqrt{1+x^2}]$ with $\epsilon>0$. The ratio $L W_0/W_0$ tends to $-\infty$ at both ends, uniformly over the finite label set. Localization gives the Lyapunov inequality
+$P_t W_0\leq \e^{-ct} W_0 +C$ for suitable $c,C$. For each fixed $t>0$, compact coordinate sets with all labels are small sets. To see this, prescribe a finite allowed sequence of jumps in separated time intervals to a common final label, and restrict the coordinate to a larger bounded interval. Strict positivity of the killed uniformly elliptic transition densities on interior compacts gives a uniform minorization. Harris' theorem \cite{Harris} gives uniqueness and exponential convergence in a weighted supremum norm. Regularity and positivity also follow from the coupled stationary elliptic equations and irreducibility.
+
+Suppose $K$ is a smooth integrable symmetric matrix solving $K L=L^\dagger K$, with $K\1$ strictly positive. On a bounded interval take the killed semigroup $P_t^a$ with Dirichlet boundaries at $\pm a$. For bounded smooth test functions and $0<s<t$, differentiate
+\[
+   \int_{-a}^a (P_s^a u)\tr K\,P_{t-s}^a v\,\dt x .
+\]
+The boundary terms vanish since both evolved functions vanish at the endpoints. Formal symmetry makes the derivative zero. Taking the limits at both ends in $s$ gives semigroup symmetry on the interval. As $a\to\infty$, nonexplosion yields pointwise convergence of the killed evolutions on bounded test functions. Their uniform supremum bound and integrability of $|K_{ij}|$ justify the limit in the pairing. Approximation or the kernel representation extends the identity to bounded measurable functions.
+
+Taking $u=\1$ proves stationarity of the normalized row sums. Every scalar multiplication commutes with $K$, and \eqref{eq:reverse} follows. The proof does not invert $K$ or invoke a Hilbert-space spectral theorem. The same argument on a compact torus has no boundary terms.
+
+\section{Reconstructing the pairing from the measured law}\label{app:reconstruct}
+
+A central point is necessity. A reversible observation law need not imply detailed balance of the underlying Markov process. This distinction also arises for hidden Markov chains with state emissions \cite{Chen}. Here the velocity resolution is provided by a local differential identity.
+
+Let $W$ be an ordered product of $L$ and scalar multiplication operators $M_\phi$ with smooth compactly supported functions, allowing the identity. Denote by $W^\sharp$ the same word in reverse order, leaving the letters unchanged. Write
+$\ell(W)=\int p\tr W\1\,\dt x$. Observable reversal implies
+\begin{equation}
+                         \ell(W)=\ell(W^\sharp).
+ \label{eq:word}
+\end{equation}
+Indeed a stationary multitime correlation is an ordered product of scalar observations and semigroups. Set the time gaps to $\epsilon t_j$, expand to a fixed finite order as $\epsilon\downarrow0$, and compare polynomial coefficients in the positive $t_j$. The expansion is justified from right to left by the iterated Dynkin formula on compactly supported smooth functions. At each step the previously generated terms are again compactly supported and smooth, with a uniform remainder controlled by the supremum contraction of the remaining semigroups. Words starting or ending in $L$ give zero by stationarity or $L\1=0$.
+
+On vectors of the form $W\1$, define
+\begin{equation}
+ \mathcal B(W\1,U\1)=\ell(W^\sharp U) .
+ \label{eq:hankel}
+\end{equation}
+This is well defined in its second argument. Equation \eqref{eq:word} gives symmetry and hence independence of the representation of the first argument as well. Extend by linearity. Each letter is symmetric for the resulting form.
+
+\secintro{Local span}
+Near any compact interval choose smooth compactly supported $\psi,\xi$ with $\psi(x)=x$ and $\xi(x)=f(x)$ in a neighborhood of that interval. On that neighborhood
+\[
+ \mathcal T=[L,M_\psi]-M_\xi=2D\partial_x+V .
+\]
+Consequently $\mathcal T^j\1=V^j\1$ there. The vectors $V^j\1$, $0\leq j\leq n$, form a Vandermonde basis since the $v_i$ are distinct. Every compactly supported vector in the interval is therefore a finite sum of words applied to $\1$. In several dimensions one uses $\psi(\bm x)=\bm e\cdot\bm x$ on the patch, with $\bm e$ chosen to separate the finitely many projected velocities, and subtracts the corresponding common drift component.
+
+\secintro{Locality}
+Choose a polynomial in $\mathcal T$, denoted by $W_i$, with $W_i\1=e_i$ on the chosen patch. For a scalar test $\phi$ supported there and any compactly supported vector $u$,
+\[
+ \mathcal B(\phi e_i,u)=\int p\tr W_i^\sharp(\phi u)\,\dt x
+       =\int \phi\,\big[(W_i^\sharp)^\dagger p\big]\tr u\,\dt x .
+\]
+Thus $\mathcal B$ has a smooth local matrix density $K$. Uniqueness tested against compact functions glues the local densities and makes $K$ symmetric. Testing against $\phi\1$ gives $K\1=p$, here in the normalization $Z=1$. Symmetry of $L$ on compact vectors implies $K L=L^\dagger K$ as a differential identity. Comparing coefficients gives \eqref{eq:parallel}. No sign condition on this inferred matrix has been imposed.
+
+The same span also applies to conditional future observation products in \eqref{eq:pastfuture}. The generator words are limits of linear combinations of products of the observation operators and transition semigroups, by the same finite-order expansion. At each fixed $x$ the span of the resulting label vectors is finite-dimensional and closed. One can use a countable cover of compact intervals and rational time gaps tending to zero to make the conditional identities simultaneous almost everywhere. The smooth matrix relation then holds everywhere.
+
+\section{Solving the finite-state symmetry equations}\label{app:classify}
+
+We now prove necessity of the explicit classification, keeping possible singularity of the matrix pairing throughout. Let
+\[
+ \rho(x)=\exp\!\left(\int_0^x f(s)\,\dt s/D\right),\qquad
+ E(x)=\exp\!\left(xV/(2D)\right).
+\]
+Integration of the first equation in \eqref{eq:parallel} gives
+$K(x)=\rho(x) E(x)H E(x)$ for a constant symmetric matrix $H$. No column of $H$ can be zero, since $K\1=p$ and $p_i>0$. The remaining equation reads
+\begin{equation}
+ H A(x)=A(x)\tr H,\qquad
+ A(x)=E(x) Q E(x)^{-1}-\frac{V^2}{4D}-\frac{f(x)V}{2D}.
+ \label{eq:HA}
+\end{equation}
+
+\subsection{The force has only two nonconstant exponentials}
+
+If $H$ were diagonal, $H_{ii}$ would be strictly positive. For an allowed jump $i\to j$ the off-diagonal equation would read
+$H_{ii}q_{ij}\e^{(v_i-v_j)x/(2D)}
+ =H_{jj}q_{ji}\e^{(v_j-v_i)x/(2D)}$,
+which is impossible for distinct velocities. Take a nonzero off-diagonal entry of $H$. Its equation in \eqref{eq:HA} expresses $f$ as a finite exponential sum
+\begin{equation}
+ f(x)=c+\sum_{d\ne0} c_d \e^{d x/(2D)},
+ \qquad d\in\{v_i-v_j\}.
+ \label{eq:sumforce}
+\end{equation}
+There is at least one positive and one negative exponent with nonzero coefficient, by confinement. Write $(Q_d)_{ij}=q_{ij}\mathbf 1_{v_i-v_j=d}$. For every nonzero difference,
+\begin{equation}
+ A_d=Q_d-\frac{c_d}{2D}V,\qquad
+ H A_d=A_d\tr H.
+ \label{eq:Ad}
+\end{equation}
+
+Fix a $d>0$ with $c_d\ne0$. Then $A_d$ is lower triangular with distinct diagonal entries. It can be diagonalized by a lower triangular change of basis. It follows from \eqref{eq:Ad} that $H=B\tr R B$ with $B$ invertible lower triangular and $R$ diagonal, possibly singular. In particular for each column $i$ at least one $H_{ki}$ with $k\geq i$ is nonzero. In fact $RBe_i$ is supported on indices $k\geq i$ and the corresponding principal block of $B\tr$ is invertible. Otherwise the entire column would vanish. In particular $H_{nn}\ne0$. Using a negative exponent similarly yields the upper-triangular counterpart and $H_{00}\ne0$.
+
+Every downward jump must have a difference present in \eqref{eq:sumforce}. For if $c_{d'}=0$ with $d'>0$ and some jump of that difference exists, take the largest row $i$ with $(Q_{d'})_{ij}=q_{ij}>0$. Column $j$ has just this one nonzero entry. Columns $k\geq i$ are zero, as their origin would exceed $i$. Equation \eqref{eq:Ad} gives $H_{ki}q_{ij}=0$ for all $k\geq i$, a contradiction. The proof for upward jumps is identical with reversed indices.
+
+For any positive exponent $d$ present, the last-column identity is
+\begin{equation}
+ -\frac{c_d}{2D}(v_n-v_i)H_{in}
+      =\sum_{\ell:\ v_\ell=v_i+d}q_{\ell i}H_{\ell n},
+   \qquad i<n .
+ \label{eq:last}
+\end{equation}
+There is a jump from $n$ to a lower state. Its difference is present, so \eqref{eq:last} gives at least one nonzero $H_{in}$ for $i<n$. Now take the largest such $i$. For \emph{each} present positive exponent, the right side of \eqref{eq:last} must use $\ell=n$. Hence the only positive difference allowed is $d_+=v_n-v_i$. Reversing the index order gives a single negative exponent $-d_-$.
+
+For the positive exponent, $A_{d_+}$ splits into blocks according to the velocities modulo $d_+$. The spectra of distinct blocks are disjoint, since all diagonal entries are distinct. Equation \eqref{eq:Ad} forces the blocks of $H$ between different classes to vanish, by diagonalizing the two blocks. The same holds modulo $d_-$. There is a nonzero entry of $H$ across a gap $d_+$ by \eqref{eq:last} and another across a gap $d_-$ by its first-column counterpart. Each gap must therefore be an integer multiple of the other, so $d_+=d_-=2\nu$ for some $\nu>0$.
+
+Irreducibility now implies equal velocity spacing, positive jumps in both directions between every adjacent pair, and no other jumps. The two coefficients of the force exponentials have opposite signs fixed by the inward tails. Translating the origin expresses the force as \eqref{eq:classified}.
+
+\subsection{The tridiagonal entries are fixed by the symmetry}
+
+Equation \eqref{eq:last} now propagates $H_{nn}\ne0$ to every entry in the last column. The constant term of \eqref{eq:HA} is diagonal and must commute with $H$. Its entries $q_{ii}-v_i^2/(4D)-c v_i/(2D)$ are therefore equal. Writing $u_i=v_i+c$ gives $q_{ii}=u_i^2/(4D)-\lambda$.
+
+Every irreducible birth--death chain is reversible. Let $h_i>0$ be square roots of its invariant probabilities, $W=\diag h$. Conjugation by $W$ makes $Q$ symmetric with off-diagonal entries $a_j=\sqrt{q_{j-1,j}q_{j,j-1}}$, $1\leq j\leq n$. Translate to the center of the trap, absorb $c$ into the velocities and transform $H$ by the corresponding diagonal congruence. Calling the resulting symmetric matrix $B$, the two nonconstant coefficients in \eqref{eq:HA} give
+\begin{equation}
+ B A_\pm=A_\pm\tr B,\qquad
+ A_+=S_++\delta N,\quad A_-=S_-\!-\delta N ,
+ \label{eq:ladder}
+\end{equation}
+where $(S_+)_{j,j-1}=a_j$, $S_-=S_+\tr$, $N=\diag(0,\ldots,n)$, $\delta=\kappa/2$. Multiples of the identity have been dropped.
+
+Set $a_{n+1}=0$. Row zero of the second and then the first equation in \eqref{eq:ladder} yields
+\[
+ a_j B_{0,j-1}=\delta j B_{0j},\qquad
+ t_j:=\frac{a_1 B_{1j}}{B_{0j}}=
+   \frac{a_{j+1}^2}{\delta(j+1)}+\delta j .
+\]
+The first identity for $j\geq1$ and $B_{00}\ne0$ ensure that every denominator exists. Row one of the second equation gives
+$\delta j t_{j-1}-\delta(j-1)t_j=a_1^2$ for $1\leq j\leq n$.
+Substitution gives
+\begin{equation}
+ a_j^2-\frac{j-1}{j+1}a_{j+1}^2=a_1^2,\qquad
+ a_j^2=\frac{a_1^2}{n}j(n+1-j) .
+ \label{eq:spinrec}
+\end{equation}
+The second identity follows by backward induction. Thus $r=a_1/\sqrt n$ in \eqref{eq:Jacobi}. Finally $Q\1=0$ implies $Th=\lambda h$, which is the top eigenpair by positivity and irreducibility. This proves the necessity in Theorem~\ref{thm:all} without any assumption of invertibility of $K$.
+
+\section{A local test using only pairs for the two-state model}\label{app:binarytest}
+
+The two-state example permits a sharper diagnostic. For general smooth $f$ in \eqref{eq:binary}, let $p_\pm$ be the stationary joint densities, $j_\pm$ their currents, and $j=j_+-j_-$. The stationary total current is zero on the line, so $j_+=j/2$. For any real $g,h\in C_c^\infty(\R)$ let
+$\Delta_{g,h}(t)=\E[g(X_0)h(X_t)-h(X_0)g(X_t)]$.
+The first two right derivatives vanish and the third is
+\begin{equation}
+ \Delta_{g,h}^{(3)}(0^+)=2\nu\int_{\R}
+       (D j'-f j)(g'h''-g''h')\,\dt x .
+ \label{eq:local}
+\end{equation}
+Thus a sufficiently short two-frame test can witness every failure of the exact trap condition, provided its functions can be tailored to the dynamics.
+
+To verify \eqref{eq:local}, set $s=(1,-1)\tr$ and construct the symmetric trial matrix
+$K_*=\diag(p_+,p_-)-j ss\tr/(2\nu)$.
+It has $K_*\1=p$ for arbitrary $f$. The derivative coefficient of
+$\mathcal J=K_* L-L^\dagger K_*$
+is $a ss\tr$ with $a=(D j'-f j)/\nu$. Formal skew symmetry of $\mathcal J$ fixes the symmetric part of its zeroth-order coefficient to $a' ss\tr/2$. Since $\mathcal J\1=0$ by stationarity, any remaining skew matrix annihilates $\1$ and must vanish in dimension two. Therefore
+\[
+ \mathcal J=ss\tr(a\partial_x+a'/2),\qquad
+ \mathcal J(g\1)=0.
+\]
+Integration by parts then cancels the first two derivatives and gives
+\[
+ \Delta^{(3)}_{g,h}(0^+)=\int[L(g\1)]\tr\mathcal J\,L(h\1)\,\dt x .
+\]
+Use $s\tr L(g\1)=2\nu g'$ and integrate once to obtain \eqref{eq:local}.
+
+If \eqref{eq:local} is zero for all pairs, choose $g=\phi\cos(kx)$ and $h=\phi\sin(kx)$ with an arbitrary real compactly supported $\phi$. Dividing by $k^3$ and sending $k\to\infty$ forces $D j'-f j=0$. Consequently $\mathcal J=0$ exactly. The necessity calculation of Appendix~\ref{app:classify} now gives \eqref{eq:trap}, and conversely \eqref{eq:reverse} proves exact path symmetry. This test uses a family of pair functions. The vanishing of a single selected correlation is a much weaker statement.
+
+\section{From a nonzero block asymmetry to positive rate}\label{app:rate}
+
+It remains to prove the equivalence between the first two statements of Theorem~\ref{thm:all}. The forward implication follows immediately. If a finite-dimensional position law differs from its reversal, choose a bounded function $G$ of a block of length $T$ such that $G$ changes sign under reversal and $\mu=\E G>0$. One construction subtracts a bounded test of the reversed block from a bounded test of the original block.
+
+For $m$ adjacent blocks let $A_m$ be the sum of these tests. To control its moment generating function, introduce the tilted block kernel on the joint process $H_t=(X_t,S_t)$,
+\[
+ P_z u(h)=\E_h[\e^{zG}u(H_T)] .
+\]
+On the weighted supremum space of Appendix~\ref{app:semigroup} it is analytic near zero by boundedness of $G$. The unperturbed kernel $P_0$ has a simple isolated eigenvalue $1$ with a spectral gap. A Neumann expansion of its resolvent on a small circle around one preserves that eigenvalue as a simple analytic branch $\lambda(z)$. The remaining spectral radius stays bounded away from one for $z$ small. The rank-one spectral projection has nonzero stationary overlap near zero and $\lambda'(0)=\mu$. Hence
+\[
+ \log\E\e^{-t A_m}=m\log\lambda(-t)+O(1)
+                  =m[-t\mu+O(t^2)]+O(1)
+\]
+for small positive $t$. The entropy variational inequality and reversal of $A_m$ now give
+\[
+ \DKL(\mathbb P_X^{[0,mT]}\|\mathbb P_{X,\rm rev}^{[0,mT]})
+ \ \geq\ t m\mu-\log\E\e^{-t A_m}
+ \ =\ m[2t\mu+O(t^2)]+O(1).
+\]
+The lower rate is positive for a small fixed $t>0$. Restriction to complete blocks extends the bound to arbitrary long intervals by stationarity. This argument does not presume a Markov law for the observed coordinate.
+
+\section{A weakly anharmonic check}\label{app:perturb}
+
+For \eqref{eq:binary} consider $f(x)=-\kappa x-\lambda x^3$ with $0\leq\lambda=O(\nu^2)$. At any fixed $t>0$ set $\mathcal W(t)=\E[X_0 X_t^3-X_0^3 X_t]$. With $e_b(t)=\e^{-bt}\mathbf1_{t\geq0}$ and $*$ denoting convolution,
+\begin{align}
+ \mathcal W(t)&=
+ \left[\nu^4-\frac{6D^2}{\kappa}\lambda\nu^2\right]W_0(t)+O(\nu^6),\nonumber\\
+ W_0(t)&=\frac{12\alpha}{(\alpha+\kappa)(\alpha+3\kappa)}
+ (e_\alpha*e_\kappa*e_{3\kappa}*e_{\alpha+2\kappa})(t).
+ \label{eq:weak}
+\end{align}
+Taking $\lambda=\kappa\nu^2/(6D^2)$ therefore removes the first term simultaneously at every fixed lag. This is the same coefficient as the cubic term of \eqref{eq:trap}.
+
+Here is a direct check. At $\lambda=0$ the stationary position is $Z_t=G_t+\nu Y_t$, with $G$ the thermal OU process and $Y=e_\kappa*S$. The fourth-order difference of the $Y$ moments has one-sided Laplace transform
+\[
+ \widetilde W_0(p)=\frac{12\alpha}{(\alpha+\kappa)(\alpha+3\kappa)}
+ \frac{1}{(p+\alpha)(p+\kappa)(p+3\kappa)(p+\alpha+2\kappa)} .
+\]
+It follows by acting with the harmonic backward generator on the monomials $y^j s^l$ with $l=0,1$ and $j+l\leq4$, using $s^2=1$. The thermal terms cancel by Gaussian pairing.
+
+Write $T H=e_\kappa*H$. The stationary integral equation $X=Z-\lambda T(X^3)$ yields
+\[
+ X=Z-\lambda T(Z^3)+3\lambda^2 T[Z^2 T(Z^3)]+O_{L^p}(\lambda^3)
+\]
+for every finite $p$. The remainder follows by iterating the equation with H\"older's inequality, using uniform stationary moment bounds from the dissipative drift. Every displayed coefficient of the resulting fourth-order difference is even in $\nu$. At $\nu=0$ each vanishes since the passive scalar diffusion is reversible for all $\lambda\geq0$. The term proportional to $\lambda^2$ is therefore $O(\nu^6)$ in the stated regime.
+
+For the term linear in $\lambda$, only the covariance of $Z$ is needed through order $\nu^2$, since all cumulants above order two start at order $\nu^4$ or higher. With $C(t)=\E Z_0Z_t$, Gaussian pairing gives this coefficient through order $\nu^2$ as
+\[
+ 6\int_0^\infty \e^{-\kappa r}
+ \left[C_-^3-C_+^3-3C(r)^2(C_--C_+)\right]\dt r,
+ \qquad C_\pm=C(t\pm r).
+\]
+For $t\geq0$ one has
+\[
+ C(t)=\frac D\kappa \e^{-\kappa t}
+       +\frac{\nu^2}{\kappa(\alpha+\kappa)}
+       \frac{\alpha\e^{-\kappa t}-\kappa\e^{-\alpha t}}{\alpha-\kappa}.
+\]
+In the order-$\nu^2$ correction the term proportional to $\e^{-\kappa t}$ only rescales a reversible OU covariance. Using
+\[
+ \int_0^\infty \e^{-a r}
+   (\e^{-b|t-r|}-\e^{-b(t+r)})\,\dt r
+   =\frac{2b(\e^{-at}-\e^{-bt})}{b^2-a^2}
+\]
+on the remaining terms gives $-(6D^2/\kappa)\nu^2 W_0(t)$, with continuous limits at equal rates. This proves \eqref{eq:weak}.
+
+\section{Independent numerical checks}\label{app:checks}
+
+The supplied program \texttt{invisible.py} verifies the spin commutator symbolically through $n=5$ and the recurrence \eqref{eq:spinrec} through $n=40$. These finite checks supplement the proofs. For mixed parameters it tests the coefficients of $KL-L^\dagger K$ pointwise, computes the stationary label probabilities in two ways and checks the response identity by direct quadrature of the generator expressions.
+
+For an independent test of position reversal we discretized space on $[-4.5,4.5]$ with reflecting boundaries. At fixed label $i$ and spacing $a$ we used nearest-neighbor rates
+\[
+ w_i(x,x\pm a)=\frac{D}{a^2}
+ \exp\!\left[\frac{\Psi_i(x\pm a)-\Psi_i(x)}{2}\right],
+ \quad
+ \Psi_i(x)=-\frac{\kappa D}{\nu^2}\cosh(\nu x/D)
+            +\frac{u_i x-\epsilon x^4/4}{D}.
+\]
+The continuum drift thus includes the additional force $-\epsilon x^3$. The switching block is exactly $Q$. We computed the stationary distribution of the whole grid generator by a sparse linear solve, and propagated point observables using matrix exponential actions. This discrete chain was constructed without the reversing matrix or the known joint density.
+
+For the four-time comparison in Fig.~\ref{fig:visibility}(d) we used the ordered functions $x,\ \exp[-0.6(x-0.15)^2],\ \cos(1.35x-0.4),\ x^3$ and gaps $0.15,\ 0.27,\ 0.38$. Both functions and gaps were reversed to compute the difference. The two-state and three-state examples have $\eta=2$ and $0.7$ respectively, with $b=0,\ \nu=\kappa=D=1$. The table shows absolute four-time differences. The two intermediate spacings are also included in the machine-readable output, along with a separate two-time test.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Model & $\epsilon$ & $a=0.15$ & $a=0.01875$\\
+\midrule
+Two states   & $0$    & $5.77\times10^{-6}$ & $9.01\times10^{-8}$\\
+Two states   & $0.25$ & $3.52\times10^{-4}$ & $3.61\times10^{-4}$\\
+Three states & $0$    & $1.52\times10^{-5}$ & $2.40\times10^{-7}$\\
+Three states & $0.25$ & $7.62\times10^{-4}$ & $7.94\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\epsilon=0$ the observed decrease is consistent with second-order spatial error over these meshes. The finite reflecting interval and the finite mesh are approximations. The continuum conclusion uses the semigroup identity on the full line. All tabulated checks and the figure can be regenerated with \texttt{python invisible.py --all}.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+
+\bibitem{Korbel}
+J. Korbel, A. Kolchinsky, S. A. M. Loos, G. Manzano, R. Garcia-Millan,
+O. Movilla Miangolarra, and \'E. Rold\'an,
+Quo vadis, stochastic thermodynamics?
+J. Non-Equilib. Thermodyn. \textbf{51}, 577 (2026).
+\doi{10.1515/jnet-2026-0051}.
+
+\bibitem{Dabelow}
+L. Dabelow, S. Bo, and R. Eichhorn,
+How irreversible are steady-state trajectories of a trapped active particle?
+J. Stat. Mech. (2021) 033216.
+\doi{10.1088/1742-5468/abe6fd}.
+
+\bibitem{Knight}
+J. Knight and G. Pruessner,
+Partial entropy production of active particles with hidden states in potentials,
+Phys. Rev. Research, accepted 20 November 2026.
+\doi{10.1103/zqvt-vzfx}.
+The discussion and Eq.~(30) cited here refer to \arxiv{2605.29201v2}.
+
+\bibitem{Garcia}
+R. Garcia-Millan and G. Pruessner,
+Run-and-tumble motion in a harmonic potential: field theory and entropy production,
+J. Stat. Mech. (2021) 063203.
+\doi{10.1088/1742-5468/ac014d}.
+
+\bibitem{Paoluzzi}
+M. Paoluzzi, A. Puglisi, and L. Angelani,
+Entropy Production of Run-and-Tumble Particles,
+Entropy \textbf{26}, 443 (2024).
+\doi{10.3390/e26060443}.
+
+\bibitem{KKP}
+J. Knight, F. Kaveh, and G. Pruessner,
+Self-Propulsion Symmetries Determine Entropy Production of Active Particles with Hidden States,
+Phys. Rev. Lett. \textbf{136}, 198302 (2026).
+\doi{10.1103/xbk2-ggcf}.
+
+\bibitem{Harada}
+T. Harada and S.-i. Sasa, Equality Connecting Energy Dissipation with a Violation of the Fluctuation-Response Relation,
+Phys. Rev. Lett. \textbf{95}, 130602 (2005).
+\doi{10.1103/PhysRevLett.95.130602}.
+
+\bibitem{Veliz}
+A. Veliz-Cuba, Z. P. Kilpatrick, and K. Josi\'c,
+Stochastic Models of Evidence Accumulation in Changing Environments,
+SIAM Rev. \textbf{58}, 264 (2016).
+\doi{10.1137/15M1028443}.
+
+\bibitem{Barendregt}
+N. W. Barendregt, K. Josi\'c, and Z. P. Kilpatrick,
+Analyzing dynamic decision-making models using Chapman-Kolmogorov equations,
+J. Comput. Neurosci. \textbf{47}, 205 (2019).
+\doi{10.1007/s10827-019-00733-5}.
+
+\bibitem{Hartich}
+D. Hartich, A. C. Barato, and U. Seifert,
+Sensory capacity: An information theoretical measure of the performance of a sensor,
+Phys. Rev. E \textbf{93}, 022116 (2016).
+\doi{10.1103/PhysRevE.93.022116}.
+
+\bibitem{Matsumoto}
+T. Matsumoto and T. Sagawa,
+Role of sufficient statistics in stochastic thermodynamics and its implication to sensory adaptation,
+Phys. Rev. E \textbf{97}, 042103 (2018).
+\doi{10.1103/PhysRevE.97.042103}.
+
+\bibitem{Harris}
+M. Hairer and J. C. Mattingly, Yet Another Look at Harris' Ergodic Theorem for Markov Chains,
+in \emph{Seminar on Stochastic Analysis, Random Fields and Applications VI}
+(Birkh\"auser, 2011). \arxiv{0810.2777}.
+
+\bibitem{Chen}
+Y. Chen, On the reversibility of the observed process of three-state hidden Markov model
+(2011). \arxiv{1101.5482}.
+
+\end{thebibliography}
+\end{document}
