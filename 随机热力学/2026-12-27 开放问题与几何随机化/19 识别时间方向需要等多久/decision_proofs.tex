@@ -402,13 +402,26 @@ The posterior risk bound gives
 \end{equation}
 On $F$ the mean amount of \emph{additional} $A$ to reach either
 boundary is at most $(a-S_T)/\sg$ under $P_+$ and $(a+S_T)/\sg$
-under $P_-$. This follows by optional stopping of~\eqref{eq:ito} after
-$T$. The remaining thresholds are at distances at most $2a$, so the
-conditional expected duration is finite. The Poisson equation then
-adds $g_\pm(X_T)$ minus the expected final potential to the mean
-laboratory time. By Lemmas~\ref{lem:terminal} and~\ref{lem:shape}
-this difference is bounded above by $(2+o(1))/c$ uniformly in $T,a$.
-Only the uniform \emph{lower} bound on the final potential is used.
+under $P_-$. To justify conditional optional stopping, restart the original process
+from $X_T$ on $F$, retaining the evidence offset $S_T$. Its remaining
+original duration is bounded pathwise by the exit time of the
+\emph{increment} from $(-2a,2a)$. By~\eqref{eq:exitTail} this has finite
+mean uniformly over the restart point at fixed $a$. The remaining
+laboratory duration is bounded by $\max r$ times this duration, and
+the bracket increment in~\eqref{eq:ito} by $2\sg\max q$ times it.
+Thus one may stop first at bounded times and remove the cutoff by
+square integrability, also for the martingale of the smooth $g_\pm$
+at each fixed $r$. By~\eqref{eq:poisson} the difference between the
+conditional mean additional laboratory time and the conditional mean
+additional $A$ equals
+\[
+ g_\pm(X_T)-\E_\pm[g_\pm(X_{\tau_a})\mid\mc F_T]
+ \le \sup_M g_\pm-\inf_M g_\pm\le (2+o(1))/c .
+\]
+The last bound follows from~\eqref{eq:shape}, $\inf_M\phi\ge-Cc$
+and~\eqref{eq:flat}. It is uniform in $T,a$ even when
+$a-|S_T|$ is arbitrarily small. The estimate of the terminal
+\emph{average} in Lemma~\ref{lem:terminal} is unnecessary here.
 Averaging given the history at $T$ gives
 \begin{align}
  \E_{\rm m}T&\ge \E_{\rm m}\tau_a-\E_{\rm m}(\tau_a-T)_+ ,\nonumber\\
@@ -587,9 +600,21 @@ intervals,
  \sup_{x\le K}|c\widetilde S_{x/c}\mp\sg x|\to0
  \quad\text{in probability under }P_\pm .
 \]
-The martingale bound is immediate from bounded $q$. For the drift term,
-solve $\calL_\pm p=1-q$ and apply It\^o's formula and the martingale
-maximal inequality. This argument is uniform in the starting point.
+In fact, for each fixed $K$, solving $\calL_\pm p=1-q$ gives
+\[
+ \sup_{y\in M}\E_{\pm,y}\!
+  \left[\sup_{0\le x\le K}
+   |c\widetilde S_{x/c}\mp\sg x|^2\right]
+ \le C\{c^2\nn p_\infty^2+
+ cK(\nn q_\infty+\nn{\nabla p}_\infty^2)\}.
+\]
+This is It\^o's formula and Doob's inequality for the two
+original-time martingales. In particular vanishing $q$ on any subset
+causes no division by $q$, and integrating against the varying $\nu$
+costs no factor. For $0<\delta<b/\sg$, errors below $\sg\delta/3$
+on $[0,b/\sg+\delta]$, together with $|ca_r-b|<\sg\delta/3$,
+exclude an earlier crossing than $b/\sg-\delta$ and force a crossing
+by $b/\sg+\delta$.
 Thus $c\zeta_{a_r}\to b/\sg$ in probability. Monotonicity squeezes
 $C_{c\zeta_{a_r}}$ between $C_{b/\sg-\delta}$ and $C_{b/\sg+\delta}$
 with high probability. Lemma~\ref{lem:clock} and stochastic continuity
@@ -669,7 +694,12 @@ $n\ge n_0$ is bounded by
 \]
 This gives an exponential moment bound uniform in small $c$.
 Conditioning on the more probable sign under the corresponding law
-costs at most a factor of two. Uniform integrability follows for all
+costs at most a factor of two.
+More explicitly, for each $d\in\{+,-\}$ and either orientation $i$,
+the conditional exponential moment of $c\tau_{a_r}$ given decision $d$
+under $P_i$ equals that under $P_d$ by the stopped likelihood identity,
+and hence is at most $2\E_d\exp(\theta c\tau_{a_r})$.
+Uniform integrability follows for all
 positive moments.
 \end{proof}
 

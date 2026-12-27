@@ -88,7 +88,7 @@ For either model, there is a probability measure $\rho$ on $[0,\infty)$ such tha
 \end{equation}
 For $\sigma>0$ and $T>0$ the inequality is strict for every finite chain. For the diffusion it is an equality at any one positive time exactly when $|u|_{D^{-1}}^2$ is spatially constant, in which case it holds with equality at all times. A constant drift on a circle attains the bound when its continuous trajectory, including windings, is observed.
 
-Conversely, the closure of the chain profiles $B$ under uniform convergence on compact time intervals consists of \emph{all} normalized completely monotone functions continuous at zero. In this converse, the rates and $\sigma$ may vary along the approximating sequence.
+Conversely, the closure of the chain profiles $B$ under uniform convergence on compact subsets of $[0,\infty)$ consists of \emph{all} normalized completely monotone functions continuous at zero. In this converse, the rates and $\sigma$ may vary along the approximating sequence.
 \end{theorem}
 
 For an arbitrary antisymmetric statistic $Z$ of a movie with $|Z|\le1$, total variation bounds $|\E Z|$. Consequently
@@ -168,7 +168,7 @@ At $z=-1/2+\ii y$ the form of $K_y=-L_z$ is
  K_y\one&=(1/4+y^2)s .
  \label{eq:mag}
 \end{align}
-The one-form that transports the entropy thus supplies an imaginary connection at every Fourier frequency. Its norm fixes the remaining killing term. Here the mean spectral rate is \emph{exactly} $(1/4+y^2)\sigma$. Constancy of $s$ characterizes the equality case in Eq.~\eqref{eq:jensen}. If $s$ is constant, the entropy process is Brownian with drift $\sigma$ and variance rate $2\sigma$, even for a nonuniform state process.
+The one-form that transports the entropy thus supplies an imaginary connection at every Fourier frequency. Its norm fixes the remaining killing term. Here the mean spectral rate is \emph{exactly} $(1/4+y^2)\sigma$. Constancy of $s$ characterizes the equality case in Eq.~\eqref{eq:jensen}. At positive dissipation this requires a nowhere vanishing vector field, hence zero Euler characteristic by Poincar\'e--Hopf. If $s$ is constant, the entropy process is Brownian with drift $\sigma$ and variance rate $2\sigma$, even for a nonuniform state process.
 
 \section{A classification of uncertainty scores}\label{sec:score}
 
@@ -260,12 +260,12 @@ To see it, put $x=1/r$, of mean $\tau$. The least concave majorant of $\exp(-T/x
 
 \subsection{Five frames}
 
-Even if only discrete frames are available, a version of the theorem survives. Let $P$ be the transition matrix of a stationary finite chain in discrete time, with symmetric support, and let $B_n$ refer to $n$ steps, i.e., $n+1$ frames. Define
+Even if only discrete frames are available, a version of the theorem survives. Let $P$ be the transition matrix of a stationary finite chain in discrete time, and let $B_n$ refer to $n$ steps, i.e., $n+1$ frames. Define
 \[
  (M_y)_{ij}=\sqrt{P_{ij}P^R_{ij}}\,\ee^{\ii ya_{ij}},
  \qquad a_{ij}=\log(P_{ij}/P_{ij}^R)
 \]
-on allowed edges, zero otherwise. Then $M_y$ is a self-adjoint contraction on $L^2(\pi)$. Its eigenvalues can be negative. The spectral integral for $B_n$ is now a moment $\int_{-1}^1 x^n\dd\rho(x)$ of a single probability on $[-1,1]$. In particular
+on edges of mutual support, zero otherwise. A path containing a one-way edge contributes zero overlap. Then $M_y$ is a self-adjoint contraction on $L^2(\pi)$. Its eigenvalues can be negative. The spectral integral for $B_n$ is now a moment $\int_{-1}^1 x^n\dd\rho(x)$ of a single probability on $[-1,1]$. In particular
 \begin{equation}
  B_{n+m}^2\le B_{2n}B_{2m},
  \qquad B_{2n}\ge B_n^2 .
@@ -300,6 +300,26 @@ A level-$\alpha$ rejection rule for the stationary Markov null with even variabl
  \label{eq:reject}
 \end{equation}
 Indeed $\E z\le 1-B_4$ and $\E\widehat d\ge1-B_2$ by convexity. Replacing one sample changes $\widehat d$ by at most $2/N$. The bounded differences inequality and Hoeffding's bound give $1-B_2\le d$ and $\widehat T-r\le1-B_4$ simultaneously with probability at least $1-\alpha$. Apply Eq.~\eqref{eq:word}. The same samples may be used for both estimates. A reproducible synthetic example with $N=500\,000$ and $\alpha=0.01$ using the last row of Table~\ref{tab:cam} has a positive rejection margin of $0.01174$. This test rules out a proposed observation model. Nonstationarity and an incorrect time-reversal convention are alternative explanations of a violation.
+
+\subsection{Shortest asymmetric records}\label{sec:short}
+
+The same measure supplies a four-frame test. Use $1+x$ as a weight in Cauchy--Schwarz or integrate $(1+x)(1-x)^2$ to get
+\begin{align}
+ (1+B_1)(B_2+B_3)&\ge(B_1+B_2)^2,\label{eq:four}\\
+ 1-B_3&\le (1-B_1)+(1-B_2).\nonumber
+\end{align}
+The first implies the second. With the six symbols of Table~\ref{tab:cam}, $B_1=0.991077$, $B_3=0.965720$ and the second inequality fails by $0.012132$, even though $B_2\ge B_1^2$.
+
+There is a simple exact version for binary recordings. For a stationary binary process let $w=\Pr(0010)-\Pr(0100)$. In the order $0010,0011,0101,1011$ the excesses over the reversed words are $(w,-w,w,w)$. Equating the left and right marginals of triples gives these identities and zero excess for all remaining reversal pairs. Thus $1-B_3=4|w|$. Under the stationary binary Markov null $w=0$. Assign the displayed signs to the four words, the opposite signs to their reversals, and zero elsewhere. For independent stationary clips, conditional on the number of nonzero scores the positive count has an exact fair binomial null distribution. This statement does not assume that overlapping windows are independent.
+
+In the parity example, let $G$ be the microscopic generator, $E=\{0,2\}$ and $T(h)=(\exp(hG))_{EE}$. Summing over the unspecified frame in each of two three-point probabilities gives
+\begin{align}
+ w&=\pi_E[T(h),T(2h)]\one \nonumber\\
+  &=-J(a-c)(b-d)h^3+O(h^4).\label{eq:comm}
+\end{align}
+Here $\pi_E$ is unnormalized. The cubic coefficient is $\pi_E[G_{EE},(G^2)_{EE}]\one$. At unit spacing the two probabilities are $0.011888$ and $0.017036$. Four frames are minimal for binary time asymmetry. Four hidden states are minimal for this mechanism under deterministic binary observation of a finite chain. With three states one color is a singleton. The successive visits to that state regenerate the process and its residence time is independent of the ensuing excursion, so that the stationary alternating record is reversible.
+
+Three colors can suffice at three frames. In discrete time let state $i$ stay put with probability $1-q_i$, otherwise taking the same biased step as above, where $0<q_i<1$. Read the cycle as $(A,B,A,C)$. The pair law is symmetric, but $\Pr(BAC)-\Pr(CAB)=J(q_2-q_0)$. This violates $B_2\ge B_1^2$ when the right-hand side is nonzero. A stationary pair alone always admits a Markov realization by conditioning on its first symbol.
 
 \subsection{A cubic delay with continuous observation}
 
