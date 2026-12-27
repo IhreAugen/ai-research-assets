@@ -1,0 +1,1414 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{10385B}
+\definecolor{accent}{HTML}{02675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={},pdftitle={Brownian currents through a pinching handle}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Brownian currents through a pinching handle}
+\fancyhead[R]{\small\color{ink} Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ccal}{\mathsf C}
+\newcommand{\Hcal}{\mathsf H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\G}{G_\ell}
+\newcommand{\La}{\Lambda_\ell}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\nn}{\nonumber}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Brownian currents through a pinching handle\par}
+\medskip
+{\Large Marked jumps, localization and a two-state bridge\par}
+\medskip
+{\small Research manuscript \enspace$\cdot$\enspace 27 December 2026
+ \enspace$\cdot$\enspace Independent review pending}
+\end{center}
+
+\begin{abstract}
+A narrowing handle on a compact hyperbolic surface makes winding progressively easier and traversal progressively rarer. We consider Brownian motion with generator $\Delta/2$ and a single nonseparating geodesic shrinking to length $\ell$. At time $1/\ell$ we obtain a joint limit of the winding, traversal and remaining homology coordinates. Traversals form a signed Poisson process with logistic winding marks. An independent pure-jump component records winding without traversal. The other coordinates have a Gaussian limit. Shorter and longer observation times give Cauchy and Gaussian winding laws, respectively. A real flat connection gives a joint large-deviation principle and a relative asymptotic for the rate throughout the small physical current regime. At finite physical current, three spectral contributions compete. They correspond to residence in the bulk, localization at the waist and transport along the two arms. Their competition produces a piecewise explicit rate and a jump in the entropy production of the driven diffusion. At the onset of localization the transition rounds on a $\sqrt\ell$ field scale. Over a duration of order $1/\sqrt\ell$ a finite-time bias selects a two-state bridge. An integer traversal count then displays a half-step signature in its fourth cumulant. We obtain an operator-norm two-mode reduction, identify the fast endpoint noise of a central counter, and show that conditioning stationary driven trajectories on two bulk endpoints reproduces this bridge in the limit. An explicit local force approximates the stationary driven law in total variation on all time intervals of length $o(1/\ell)$. We compute a logarithmic shift of the response midpoint and test the predictions with a genus-two Galerkin calculation. The joint process limits are stated for finite-dimensional distributions.
+\end{abstract}
+
+\section{Why one handle produces three statistics}
+
+Consider a thermally diffusing tracer with a closed intrinsic configuration space of constant curvature $-1$. A handle has a very short waist. A path visiting the waist can wind around it many times before returning to the same side. Only a fraction of the visits carry the path from one side to the other. A detector counting signed traversals and a detector following angular displacement therefore see fluctuations with very different scales. Their covariance vanishes to leading order, although one traversal can deliver a large winding signal.
+
+The observations are line integrals of closed one-forms. Multiplying the path weight by the exponential of such an integral couples Brownian motion to a real flat line connection. A phase factor gives its unitary counterpart. In conformal coordinates on the handle, the angular mode of lowest energy reduces both problems to a boundary-value problem on an interval whose length tends to $\pi$. Its two boundary values determine the joint jump law. A different calculation is needed when the bias supports a state localized near the shortest circle.
+
+There are several precedents for the individual ingredients. The homology rate for diffusions on a fixed compact manifold, its quadratic bound, and the question of optimizing it over metrics are developed by Galkin and Mariani \cite{GM}. Fixed cusps can give Cauchy winding and Gaussian handle fluctuations \cite{Franchi}. Detailed Gram matrix asymptotics are available for a degenerating surface \cite{BMM}. The same-side and opposite-side jump kernels of a strip already occur in the trace of reflected Brownian motion \cite{LiSun}. In particular, the two kernels below are classical. We derive their joint appearance, their time normalization and their coupling to bulk currents for the ordinary physical clock on a \emph{closed} surface with a shrinking handle. The unitary calculation also treats observation times on either side of that clock. The real calculation gives a uniform nonlinear rate, including a second, finite-speed regime. The connection to localization under bias is related to work on Brownian dynamical phase transitions \cite{NT,BD} and conditioned diffusions \cite{CT}.
+
+\subsection{Geometry and choice of counters}
+
+Let $M_\ell$ be an oriented closed hyperbolic surface of genus $g\ge2$ and area $A=4\pi(g-1)$. One nonseparating geodesic $\alpha$ has length $\ell\downarrow0$. We assume standard one-curve degeneration. For clarity we specify all the geometric input. In its collar we use
+\begin{equation}
+ w=w_\ell=\arsinh(1/\sinh(\ell/2)),\qquad
+ g_\ell=\dd r^2+\ell^2\cosh^2r\,\dd\theta^2,\quad |r|<w,\quad
+ \theta\in\R/\Z .
+ \label{metric}
+\end{equation}
+The orientation is $\dd r\wedge\dd\theta$. For each sufficiently large fixed $R$, the connected complement $K_{\ell,R}$ of $|r|<L=w-R$ converges smoothly, up to its boundary, to a truncation $K_R$ of a complete two-cusped surface $N$. These truncations exhaust $N$. Its conformal compactification $\bar N$ has genus $g-1$. The markings of the cores converge. These assumptions hold, for example, when the other length and twist coordinates converge in the interior of the corresponding Fenchel--Nielsen chart \cite{BMM,RT}. No other handle is pinched in this paper.
+
+Use a reduced marking. The positive $\alpha$ runs in increasing $\theta$, a dual cycle $\beta$ crosses once in increasing $r$, and the remaining symplectic pairs are carried by the core, with zero intersection against $\beta$. The twist of the crossing arc is bounded in turns. We record homology coordinates $(q,I,\xi)$, with $\xi\in\VV=H_1(\bar N,\R)$. Thus $I$ is the signed intersection with the waist in this orientation. The dual periods are written $(u,v,c)$, $c\in\VV^*$. A marking with arbitrarily many additional turns is handled exactly in Sec.~\ref{twist}.
+
+Choose dual closed forms $\gamma,\delta,\zeta_c$. In a collar $|r|<w-R_0$, with $R_0$ fixed, take $\gamma=\dd\theta$. Its extension is uniformly smooth on fixed cores. Take $\zeta_c$ supported in the core. The radial form $\delta$ increases its primitive from 0 to 1 in a bounded interval of $r$ in the center. It vanishes elsewhere. The form $\gamma$ can be extended by first matching the boundary periods, which have opposite induced signs on the two core boundaries, then correcting the compact periods. Its remaining period on $\beta$ is adjusted by the differential of a core function with different constants on the two ends. The required correction is bounded in the reduced marking. The same construction gives compact representatives $\zeta_c$ with zero period on $\beta$. One can use fixed core representatives under the markings. Exact changes in these representatives have no effect on the long-time rate. For limits at a specified time we use the bounded choices just described.
+
+Let $X$ be Brownian motion started from normalized area. Define the counters by Stratonovich integration,
+\begin{equation}
+ W_t=\int_0^t\gamma\circ\dd X,\qquad
+ J_t=\int_0^t\delta\circ\dd X,\qquad
+ \ip{c}{V_t}=\int_0^t\zeta_c\circ\dd X .
+ \label{counter}
+\end{equation}
+A net crossing contributes $\pm1$ to $J$ when both observation endpoints are outside the central transition. This prescription avoids counting arbitrarily many immediate recrossings of a level set.
+
+Write $\Ccal(c)$ for the squared $L^2$ norm of the harmonic representative on $\bar N$, and $\Hcal(\xi)$ for the corresponding squared dual norm. These are conformally invariant in two dimensions. In particular
+\[
+ \sup_c\left(\ip{c}{\xi}-\Ccal(c)/(2A)\right)=A\Hcal(\xi)/2 .
+\]
+Our notation for the long-time pressure and rate is
+\begin{equation}
+ \La(u,v,c)=\lim_{T\to\infty}\frac1T
+ \log\E\exp\{uW_T+vJ_T+\ip{c}{V_T}\},
+ \qquad \G=\La^* .
+ \label{definition}
+\end{equation}
+The star denotes convex conjugation. Unless a simultaneous time limit is specified, this infinite-time limit is taken for each fixed $\ell$ first.
+
+\subsection{Principal results}
+
+Introduce the function
+\begin{equation}
+ F(a,b)=\frac{a(\cosh b-\cos\pi a)}{A\sin\pi a},\quad |a|<1,
+ \qquad F(0,b)=\frac{\cosh b-1}{\pi A}.
+ \label{F}
+\end{equation}
+Set $F=+\infty$ for $|a|\ge1$. Write $\mathcal L=(Y,Z)$ for the symmetric two-dimensional L\'evy process with cumulant function $F$ per unit time. Its explicit construction is given in Sec.~\ref{levy}. Let $B$ be independent Brownian motion on $\VV$ with covariance form $\Ccal/A$.
+
+\begin{thm}[Observation time]\label{tTime}
+Let $T=T_\ell\to\infty$ and $s=\ell T$. For the counters at times $tT$, $t\ge0$, the following limits hold in finite-dimensional distributions.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Regime & Counters & Limit at time $t$\\
+\midrule
+$s\to0$ & $(W_{tT}/T,J_{tT},V_{tT}/\sqrt T)$ & $(C_t,0,B_t)$\\[2pt]
+$s\to s_0\in(0,\infty)$ & $(\ell W_{tT},J_{tT},V_{tT}/\sqrt T)$ & $(Y_{s_0t}, Z_{s_0t},B_t)$\\[2pt]
+$s\to\infty$ & $(\sqrt{\ell/T}\,W_{tT},J_{tT}/\sqrt s,V_{tT}/\sqrt T)$ & $(B^1_t,B^2_t,B_t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $C$ is a symmetric Cauchy process with exponent $-|\alpha|/A$ at frequency $\alpha$. The real Brownian motions $B^1,B^2$ have variance rates $\pi/A,1/(\pi A)$. The three entries are independent in the first and third rows. In the middle row the first two entries are dependent.
+\end{thm}
+
+\begin{thm}[Small currents and simultaneous large deviations]\label{tSmall}
+The real pressure satisfies
+\begin{equation}
+ \lim_{\ell\to0}\ell^{-1}\La(\ell a,b,\sqrt\ell\,c)
+ =F(a,b)+\Ccal(c)/(2A).
+ \label{lamsmall}
+\end{equation}
+When $s=\ell T\to\infty$, the random vector
+\[
+ \left(\frac{W_T}{T},\frac{J_T}{\ell T},\frac{V_T}{T\sqrt\ell}\right)
+\]
+obeys a large-deviation principle with speed $s$ and good rate $F^*(q,p)+A\Hcal(\xi)/2$. For arbitrary nonzero vectors depending on $\ell$ with
+$\ell|q|+2w|I|+\norm{\xi}\to0$, the stronger relative estimate holds:
+\begin{equation}
+ \G(q,I,\xi)\ \sim\ \ell F^*(q,I/\ell)+\tfrac A2\Hcal(\xi).
+ \label{uniformsmall}
+\end{equation}
+\end{thm}
+
+For finite physical current, let $\lambda_N(c)$ be the limit of the real principal Dirichlet eigenvalues on an exhaustion of $N$ with a compactly supported closed representative of $c$. Its construction and exhaustion independence are proved in Sec.~\ref{bulk}.
+
+\begin{thm}[Finite physical current]\label{tMacro}
+Locally uniformly in the displayed variables,
+\begin{align}
+ \La(\ell a,2wb,c)&\longrightarrow
+ M(a,b,c)=\max\left\{\lambda_N(c),\frac{a^2-|a|}{2},\frac{b^2}{2}-\frac18\right\},\label{macro}\\
+ \G(d/\ell,z/(2w),\xi)&\longrightarrow M^*(d,z,\xi).\label{macrorate}
+\end{align}
+In particular, with $D=|d|+|z|$,
+\begin{equation}
+ M^*(d,z,0)=
+ \begin{cases}
+ |d|+|z|/2,&D\le1/2,\\
+ |d|/2+D^2/2+1/8,&D\ge1/2 .
+ \end{cases}
+ \label{closedmacro}
+\end{equation}
+For arbitrary large vectors put $P=\ell|q|+2w|I|+\mathcal S_N(\xi)$, where $\mathcal S_N$ is the bulk mass norm in \eqref{massnorm}. If $P\to\infty$, then $\G(q,I,\xi)\sim P^2/2$. For bounded $I,\xi$ and $D=\ell |q|+2w|I|\to\infty$ the sharper estimate $\G(q,I,\xi)=D^2/2+O(D+1)$ holds.
+\end{thm}
+
+The two finite-current branches in \eqref{macro} have a direct physical interpretation in the driven diffusion. Dominance of the second branch concentrates the stationary density at the waist. Dominance of the third distributes it, to leading order, uniformly in radial distance along the arms. We prove these statements in Sec.~\ref{driven}. The rounded transition and the finite-time bridge are given in Theorem~\ref{tWindow}. Proposition~\ref{op} controls the complete slow spectrum, and Theorem~\ref{strobe} gives the detector and sampling laws. Theorem~\ref{local} supplies an explicit local sampling force and the leading finite-size correction. The numerical checks are in Sec.~\ref{num}. The one-sided limiting currents at a coexistence line refer to the limit from either side. We do not assign a unique limiting stationary state exactly on that line.
+
+\section{Flat connections and the cost of a current}\label{tools}
+
+For a real closed one-form $\eta$, in local notation $K_\eta=\ee^{-\phi}(\Delta/2)\ee^\phi$ when $\dd\phi=\eta$. Globally this is
+\begin{equation}
+ K_\eta=\tfrac12\Delta+\eta^\sharp\cdot\nabla+
+       \tfrac12\dv\eta^\sharp+\tfrac12|\eta|^2 .
+ \label{tilt}
+\end{equation}
+We use $\Delta=\dv\nabla$. The semigroup is Brownian expectation weighted by $\exp\int\eta\circ\dd X$. This follows by the Stratonovich chain rule in each local chart and multiplicativity on overlaps. The principal eigenvalue is \eqref{definition}. In particular
+$K_{\eta+\dd h}=\ee^{-h}K_\eta\ee^h$. Ellipticity, compactness and strict positivity give a simple real principal eigenvalue with a positive eigenfunction. It is differentiable in all real periods. The homology rate \eqref{definition} agrees with the long-time Brownian rate \cite{GM}. For a purely imaginary connection the generator is self-adjoint and $-K_{i\eta}$ has quadratic form $\tfrac12\int|\dd u+i\eta u|^2$. Unless indicated otherwise integrals use Riemannian volume.
+
+Two estimates will give matching bounds. For a real representative define
+\[
+ \mathcal R(\eta)=\sup_{\norm{f}_2=1}
+       \tfrac12\int\big(|\eta|^2f^2-|\dd f|^2\big).
+\]
+Multiplication of the eigenvalue equation by the real eigenfunction kills the skew term. More generally the derivative of the squared norm along the semigroup gives
+\begin{equation}
+ \La([\eta])\le \mathcal R(\eta),\qquad
+ \norm{\ee^{tK_\eta}}_{2\to2}\le\ee^{t\mathcal R(\eta)} .
+ \label{Ray}
+\end{equation}
+
+For the opposite bound let $\rho=f^2>0$ be a normalized density and
+$\omega=\iota_j\dd V$ a closed one-form representing the flux $j$. The vector
+$h$ represented by $\omega$ is defined by
+$\ip{[\eta]}{h}=\int\eta\wedge\omega$.
+For our orientation the forms representing a crossing $I$ and a winding $q$ are $I\gamma$ and $-q\delta$, respectively. Set
+\begin{equation}
+ \mathcal I(f,\omega)=\tfrac12\int
+       \left(|\dd f|^2+\frac{|\omega|^2}{f^2}\right).
+ \label{cost}
+\end{equation}
+The diffusion with added drift $j/f^2+\nabla\log f$ has stationary density $f^2$ and flux $j$. By the relative entropy inequality on path space and the drift-change formula,
+\begin{equation}
+ \log \E\exp\int_0^T\eta\circ\dd X
+ \ \ge\ T\big(\ip{[\eta]}{h}-\mathcal I(f,\omega)\big)
+       -\int f^2\log(Af^2).
+ \label{entropy}
+\end{equation}
+Indeed its mean Stratonovich integral is $T\int\eta(j)$ and the cost per unit time is half the stationary mean squared drift. The cross term integrates to zero by $\dv j=0$. Consequently
+\begin{equation}
+ \G(h)\le\mathcal I(f,\omega),\qquad
+ \G(h)\le Q_\ell(h):=\tfrac A2\inf_{\omega\text{ representing }h}\int|\omega|^2 .
+ \label{upperG}
+\end{equation}
+The second bound takes $f=A^{-1/2}$. It equals the quadratic term at the origin since harmonic representatives give martingales with mean bracket equal to the Hodge Gram matrix divided by $A$.
+One may also verify the first bound without changing drift. For a positive right eigenfunction $\ee^u$, integration by parts gives
+\[
+ \La([\eta])=\tfrac12\int f^2|\eta+\dd u-\dd\log f|^2
+                    -\tfrac12\int|\dd f|^2 .
+\]
+Pair with $j$ and complete the square. Piecewise smooth positive test densities with continuous $f$ and piecewise radial closed forms used below are valid by smoothing for each fixed surface. In particular a jump in a radial coefficient can be smoothed while fixing its integral. Bounded Lipschitz gauge changes in \eqref{Ray} also follow by conjugation and the weak quadratic-form identity.
+
+\subsection{Two geometric facts used in every limit}
+
+On the inner collar $|r|\le L=w-R$, put
+\[
+ S=\arctan(\sinh L),\quad x=\arctan(\sinh r)+S,\quad
+ m=2S=\pi-O_R(\ell).
+\]
+Then $0\le x\le m$ and
+\begin{equation}
+ g_\ell=\sec^2(x-S)(\dd x^2+\ell^2\dd\theta^2),\qquad
+ \int|\dd u|^2=\int_0^m\int_0^1
+      (\ell |u_x|^2+\ell^{-1}|u_\theta|^2)\,\dd\theta\,\dd x .
+ \label{strip}
+\end{equation}
+The volume density $\ell\sec^2(x-S)$ is at most $C\ell/x^2$ on the left half, and at most $C\ell/(m-x)^2$ on the right. Thus the squared $L^2$ error made by replacing a function on either half by its trace on the outer edge is at most $C\ell\int |u_x|^2\,\dd\theta\,\dd x$. This is the one-dimensional Hardy inequality, obtained by integrating $|u-u(0)|^2/x^2$ by parts and applying Cauchy--Schwarz. It avoids any restriction on how slowly $T$ tends to infinity. On each fixed $K_{\ell,R}$ the Poincar\'e and trace inequalities have uniform constants by the assumed smooth convergence.
+
+Core representatives can have energy as close as desired to the compactified harmonic energy while obeying the period constraints. Near a filled puncture write a harmonic form as $\dd H$ with $H(0)=0$ in a complex coordinate. Cutting $H$ to zero inside a disk of radius $\epsilon$ costs $O(\epsilon^2)$ in Dirichlet energy. To correct the period along the crossing arc, add the differential of a function with prescribed constants at the two punctures. A transition proportional to $\log r$ on an annulus of diverging modulus has energy tending to zero. Smooth the endpoints. All costs are conformally invariant. The resulting forms are compactly supported on $N$ and can be transferred to fixed large cores before taking the surface limit. The same argument works for flux forms $\omega_\xi$ representing $(0,0,\xi)$. In particular $\int\gamma\wedge\omega_\xi=0$. All these choices may be made linearly in the finite-dimensional period vectors, with arbitrarily small error in the energy matrices. Exact changes of a fixed representative on a fixed core have bounded primitives. The order of limits is always $\ell\downarrow0$ at a fixed cutoff, then removal of that cutoff.
+
+\section{A unitary connection and three observation times}\label{unitary}
+
+We prove Theorem~\ref{tTime} directly at the specified observation time. This step matters because a long-time principal eigenvalue alone need not describe an observation on a changing surface.
+
+For real frequencies $\alpha,\beta,c$, take the real form
+\[
+ \eta=u\gamma+v\delta+T^{-1/2}\zeta_c,\qquad
+ (u,v)=
+ \begin{cases}
+ (\alpha/T,\beta),&s\to0,\\
+ (\ell\alpha,\beta),&s\to s_0\in(0,\infty),\\
+ (\alpha\sqrt{\ell/T},\beta/\sqrt s),&s\to\infty.
+ \end{cases}
+\]
+Let $E_\ell$ be the lowest eigenvalue of $-K_{i\eta}$. With $k=|u|/\ell$ define
+\begin{equation}
+ D_m(k,v)=k\frac{\cosh(km)-\cos v}{\sinh(km)},\qquad
+ D_m(0,v)=\frac{1-\cos v}{m}.
+ \label{D}
+\end{equation}
+We claim, in all three regimes,
+\begin{equation}
+ TE_\ell=\frac{s}{A}D_m(k,v)+\frac{\Ccal(c)}{2A}+o(1).
+ \label{mag}
+\end{equation}
+In this formula $m$ may be replaced by $\pi$. To see this, take the limits in \eqref{D}. If $s\to0$ and $\alpha\ne0$, then $k=|\alpha|/s\to\infty$. If $\alpha=0$ the first term vanishes in this regime. At the other extreme $s\to\infty$, Taylor expansion gives
+$sD_m(k,v)\to(\pi\alpha^2+\beta^2/\pi)/2$. The intermediate limit follows by continuity.
+
+\paragraph{Upper bound.}
+Write $\delta=\dd P$ on the collar with $P=0$ near its left end and $P=1$ near the right. For a complex test function $U$ set $V=\ee^{ivP}U$ there. Its magnetic energy is
+\[
+ \tfrac\ell2\int |V_x|^2\,\dd\theta\,\dd x
+ +\tfrac1{2\ell}\int|V_\theta+iuV|^2\,\dd\theta\,\dd x.
+\]
+Take $U=A^{-1/2}$ on the core. On the collar take $V$ independent of $\theta$, solve $V''=k^2 V$ and set its boundary values to $A^{-1/2}(1,\ee^{iv})$. By integration by parts its energy is $\ell D_m(k,v)/A=O(1/T)$. The norm tends to 1 by the Hardy estimate and the fact that the transition of $P$ occupies volume $O(\ell)$. On the core $u=o(T^{-1/2})$. We can first use compact representatives approximating the optimal energy of $c$, then change them back by a unitary gauge. This proves the upper bound.
+
+\paragraph{Lower bound and the ground state.}
+A normalized ground state $U$ has energy $O(1/T)$. On each fixed core its ordinary gradient is $O_R(T^{-1/2})$ in $L^2$. Hence $U$ is within $O_R(T^{-1/2})$ of a common complex constant $h_\ell$ in $L^2$ and on both boundary traces. Connectedness is essential here. Applying the Hardy estimate to $V$ on both halves shows
+\[
+ \norm{U-h_\ell}_{L^2(M_\ell)}=o(1),\qquad |h_\ell|\to A^{-1/2}.
+ \]
+In this step the outer traces of $V$ are close to $h_\ell$ and $\ee^{iv}h_\ell$, respectively. The narrow set where $P$ differs from its outer values has vanishing area.
+
+Drop every Fourier mode of $V$ except its mean in $\theta$. If the two mean traces are $z_0,z_m$, the least possible collar energy of this mode is
+\begin{equation}
+ \frac{\ell k}{2\sinh(km)}
+ \left[\cosh(km)(|z_0|^2+|z_m|^2)-2\Re(\overline z_0 z_m)\right].
+ \label{DN}
+\end{equation}
+The continuous value is used at $k=0$. The traces differ from $h_\ell(1,\ee^{iv})$ by $O_R(T^{-1/2})$. After multiplication by $T$, the quadratic form \eqref{DN} on this error is bounded by $C_R s(1+k)/T=o(1)$. The mixed error tends to zero by Cauchy--Schwarz since the reference energy times $T$ stays bounded. This proves the first term of \eqref{mag}.
+
+For the core term, test $\sqrt T(\dd U+i\eta U)$ by wedge pairing against any compactly supported closed flux form $\omega_\xi$ on $N$ transferred to the core. The exact derivative integrates to zero. After choosing the common phase, the pairing tends to $i\ip{c}{\xi}/\sqrt A$. Cauchy--Schwarz, the compact approximations above and duality yield a lower bound $\Ccal(c)/(2A)$ for the scaled core energy. The test and the inner collar are disjoint for a sufficiently large fixed $R$. This proves \eqref{mag}.
+
+\paragraph{From one eigenvalue to a process.}
+Choose the phase so that $U$ tends to $A^{-1/2}$ in $L^2$. Contractivity and the eigenfunction equation give, for fixed $t\ge0$,
+\[
+ \norm{\ee^{tT K_{i\eta}}1-\ee^{-tTE_\ell}1}_2\to0.
+\]
+This argument does not require a uniform spectral gap. The characteristic function of any finite collection of successive increments is the stationary average of a product of these semigroups with the chosen frequencies. Replacing the rightmost factor on $1$ by its scalar limit, and then repeating, is justified by contractivity. The resulting characteristic function factors over time intervals. In the middle regime the contribution from the collar is
+\begin{equation}
+ F(i\alpha,i\beta)=\frac{\alpha(\cos\beta-\cosh\pi\alpha)}{A\sinh\pi\alpha}.
+ \label{char}
+\end{equation}
+All three rows of Theorem~\ref{tTime} follow. This is a finite-dimensional statement. A continuous interpolant of a winding excursion need not converge to a jump in the Skorokhod $J_1$ topology.
+
+\subsection{What a traversal carries}\label{levy}
+
+Formula \eqref{char} separates into
+\begin{equation}
+ \frac1{\pi A}\left(\frac{\pi\alpha}{\sinh\pi\alpha}\cos\beta-1\right)
+ +\frac1A\left(\frac1\pi-\alpha\coth\pi\alpha\right).
+ \label{decomp}
+\end{equation}
+The first term is a Poisson process of rate $1/(\pi A)$. Each event contributes an equiprobable sign to $Z$ and an independent logistic displacement to $Y$, of density $[4\cosh^2(y/2)]^{-1}$. Its characteristic function follows by setting $z=\ee^y$ in the integral and using the beta integral. The second term gives an independent symmetric pure-jump process in the winding coordinate alone with L\'evy measure
+\begin{equation}
+ \nu_0(\dd y)=\frac{\dd y}{4\pi A\sinh^2(y/2)} .
+ \label{nu}
+\end{equation}
+Indeed the density is $(\pi A)^{-1}\sum_{n\ge1}n\ee^{-n|y|}$. Integration against $\cos(\alpha y)-1$ and the partial fractions of $\coth$ (see also \cite{PY} for related hyperbolic transforms) give the second term of \eqref{decomp}. The exponential moments are finite exactly for $|a|<1$, where their logarithm per unit time is \eqref{F}.
+
+The opposite-side and same-side kernels have the shapes in Li and Sun's strip trace \cite[Thm.~1]{LiSun}. In their width-$\pi$ normalization the summed intensity above is the sum over the two oriented entry sides divided by $A$. Their clock uses boundary local time. Equation \eqref{mag} supplies the physical clock here. In particular the traversal signs are independent in this limit because the outside is connected. An alternating boundary label for a single reflecting strip would give a different signed counter.
+
+A directly measurable signature in the limiting law is
+\[
+ \operatorname{Cov}(Y_t,Z_t)=0,\qquad
+ \operatorname{cum}(Y_t,Y_t,Z_t,Z_t)=\frac{\pi t}{3A}.
+\]
+The second equality follows from the logistic variance $\pi^2/3$ times the traversal rate. Exactly one third of the winding variance in the limiting law comes from marked traversals. The real-connection estimate below will justify convergence of the prelimit cumulants.
+
+\section{A real connection and a nonlinear rate}\label{smallproof}
+
+\subsection{The positive interval problem}
+
+For fixed $|a|<1$ and $b\in\R$, solve
+\[
+ U''+a^2U=V''+a^2V=0,\quad
+ U(0)=A^{-1/2}\ee^{-b/2},\quad U(m)=A^{-1/2}\ee^{b/2},
+ \qquad V(x)=U(m-x).
+\]
+The solution is the sine interpolant
+\[
+ U(x)=\frac{\ee^{-b/2}\sin(a(m-x))+\ee^{b/2}\sin(ax)}
+                 {\sqrt A\sin(am)}
+\]
+with linear interpolation at zero. Both solutions are positive since $|a|m<\pi$. Write
+$f_*=\sqrt{UV}$, $H=\tfrac12\log(U/V)$. Direct differentiation gives
+\begin{align}
+ f_*''+(a^2+H'^2)f_*&=0,\qquad f_*^2 H'=\frac{a\sinh b}{A\sin(am)}=:p_m,\label{EL}\\
+ F_m&:=-\tfrac12[f_* f_*']_0^m
+      =\frac{a(\cosh b-\cos(am))}{A\sin(am)},\label{Fm}\\
+ \partial_bF_m&=p_m,\qquad
+ \partial_a F_m=a\int_0^m f_*^2\,\dd x=:q_m .\label{der}
+\end{align}
+For the last identity, differentiate
+$F_m=\tfrac12\int_0^m [(a^2+H'^2)f_*^2-f_*'^2]\,\dd x$.
+The interior variations vanish by \eqref{EL}. The endpoints of $f_*$ are fixed at $A^{-1/2}$ and the difference of the endpoints of $H$ is $b$. As $m\to\pi$, $F_m\to F$. We will denote the limiting interval profiles by the same symbols when the integration domain is $[0,\pi]$.
+
+\subsection{Sharp upper bound for the pressure}
+
+Use the representative
+\[
+ \eta=\ell a\gamma+H'(x)\,\dd x+\sqrt\ell\,\zeta_c
+\]
+where the radial term vanishes outside the inner collar and the core term vanishes inside it. The gauge change from $b\delta$ has a bounded primitive
+$H(x)-H(0)-bP(x)$, zero at both endpoints. For any real $u$ the collar part of the Rayleigh expression in \eqref{Ray} is bounded above by
+\begin{align}
+ &\frac{\ell}{2}\int_0^1\int_0^m
+ \big[(a^2+H'^2)u^2-u_x^2\big]\,\dd x\,\dd\theta \nn\\
+ &\qquad =
+ \frac{\ell A F_m}{2}\int_0^1\left(u(0,\theta)^2+u(m,\theta)^2\right)\dd\theta
+ -\frac\ell2\int_0^1\int_0^m f_*^2
+       |\partial_x(u/f_*)|^2\,\dd x\,\dd\theta .
+ \label{boundary}
+\end{align}
+Here the angular derivative was dropped, and $f_*'(0)/f_*(0)=AF_m$ by symmetry. This identity remains useful for varying $b$.
+
+For fixed $a,b,c,R$, the positive terms on the core and boundary are bounded by $C_R\ell(1+\int_{K_{\ell,R}}|\dd u|^2)$ for $\norm{u}_2=1$. The negative core gradient term absorbs the second term. A maximizing $u$ thus has core gradient $O_R(\sqrt\ell)$, since a constant test has nonnegative value. By the trace and Poincar\'e estimates the traces and the core approach a common constant of squared modulus at most $1/|K_R|+o(1)$. Consequently
+\begin{equation}
+ \limsup_{\ell\to0}\frac{\mathcal R(\eta)}{\ell}
+ \le\frac{A F(a,b)+\tfrac12\int_{K_R}|\zeta_c|^2}{|K_R|}.
+ \label{upperF}
+\end{equation}
+Let $R\to\infty$ with nearly optimal core forms to get the upper bound of \eqref{lamsmall}.
+
+In particular \eqref{boundary} gives uniform exponential integrability in a neighborhood of zero for the middle and last rows of Theorem~\ref{tTime}. For $s$ bounded away from zero and infinity, $\mathcal R=O(\ell)$. For $s\to\infty$, use $(a,b,c)/\sqrt s$ instead of $(a,b,c)$. Then $F_m=O(1/s)$ and $\mathcal R=O(\ell/s)$. The gauge primitives are bounded in both cases. By \eqref{Ray}, the corresponding exponential moments at times $tT$ are uniformly bounded for each fixed $t$. H\"older's inequality applies to finitely many times. Thus all joint moments and cumulants in those two rows converge. In particular the one-third variance contribution and the mixed cumulant in Sec.~\ref{levy} are predictions for the finite observation limit.
+
+\subsection{An asymptotically optimal density and current}
+
+Use $f_*$ on the inner collar, $A^{-1/2}$ outside, and normalize $f$ in $L^2$. The norm before normalization tends to 1 by \eqref{strip} and the Hardy estimate. For a target $(q,\ell p,\sqrt\ell\,\xi)$ take
+\begin{equation}
+ \omega=\ell p\gamma-
+ q\frac{f_*^2\,\dd x}{\int_0^m f_*^2\,\dd x}
+ +\sqrt\ell\,\omega_\xi .
+ \label{trial}
+\end{equation}
+The winding term is supported on the collar. The radial and angular flux forms there are orthogonal. The $\ell p\gamma$ cost on a fixed core is $O_R(\ell^2)$ and its cross term with the regular flux is $O_R(\ell^{3/2})$. With nearly optimal core forms we obtain
+\begin{align}
+ \limsup_{\ell\to0}\ell^{-1}\G(q,\ell p,\sqrt\ell\,\xi)
+ &\le \frac12\left[
+   \int_0^\pi f_*'^2\,\dd x
+   +p^2\int_0^\pi f_*^{-2}\,\dd x
+   +\frac{q^2}{\int_0^\pi f_*^2\,\dd x}\right]
+   +\tfrac A2\Hcal(\xi).\label{upperI}
+\end{align}
+For $(q,p)=\nabla F(a,b)$, the bracket with its factor $1/2$ equals
+$aq+bp-F(a,b)$ by \eqref{EL}--\eqref{der}. Conversely, each finite pair occurs this way. The function $F$ is a cumulant function by \eqref{decomp}, is strictly convex by the support of its jump measure, and diverges at $a=\pm1$ and exponentially as $|b|\to\infty$. Thus the maximum defining $F^*$ is interior. The upper bound on the pressure gives the reverse inequality to \eqref{upperI} by testing its convex conjugate. The current trial also gives the lower bound on the pressure by choosing the gradient and the optimizing bulk vector. At $|a|\ge1$ the pressure limit is infinite, by testing against arbitrary fixed currents and using the closed convex dual of $F^*$. This proves \eqref{lamsmall} and
+\begin{equation}
+ \ell^{-1}\G(q,\ell p,\sqrt\ell\,\xi)
+ \longrightarrow F^*(q,p)+\tfrac A2\Hcal(\xi)
+ \label{bounded}
+\end{equation}
+locally uniformly by finite-dimensional convexity.
+
+For a simultaneous time limit with $s=\ell T\to\infty$, use \eqref{Ray} with the bounded gauge primitive and \eqref{entropy} with the same trial. At fixed interior fields both the endpoint logarithmic bound and the entropy of the initial trial density are $O_R(1)$. After division by $s$ they vanish. For each exterior field, arbitrary fixed-current trials give an arbitrarily large lower bound. Hence the scaled finite-time log moment generating functions converge to the same extended function as in \eqref{lamsmall}. It is differentiable in its interior, steep at the boundary and finite near the origin. The G\"artner--Ellis theorem \cite{Tou} gives the simultaneous large-deviation principle in Theorem~\ref{tSmall}. This derivation keeps the endpoint terms under control. It does not exchange two infinite limits.
+
+Two contractions illustrate the scales. The cost for observing only the traversal current $p$ is
+\begin{equation}
+ p\,\arsinh(\pi Ap)-\frac{\sqrt{1+(\pi Ap)^2}-1}{\pi A}.
+ \label{Icross}
+\end{equation}
+For winding alone, the pressure is $F(a,0)=a\tan(\pi a/2)/A$ and the small-$q$ rate is $Aq^2/(2\pi)-A^3q^4/(24\pi)+O(q^6)$. Joint observations retain the factor $\pi a/\sin(\pi a)$ multiplying the traversal contribution. Adding the two marginal costs misses that factor.
+
+\subsection{The Hodge scale and a relative estimate}\label{relative}
+
+First we record an estimate uniform over every nonzero direction,
+\begin{equation}
+ Q_\ell(q,I,\xi)\ \sim\
+ \tfrac A2\big(\ell q^2/\pi+\pi I^2/\ell+\Hcal(\xi)\big).
+ \label{Q}
+\end{equation}
+This is consistent with the more precise period matrix analysis of \cite{BMM}. For a short proof, set $(q,I,\xi)=(q,\ell p,\sqrt\ell\,\xi_0)$. The flux in \eqref{trial} with constant $f_*$ gives the upper bound after division by $\ell$. For the lower bound use duality against the period form $\ell a\gamma+(b/m)\dd x+\sqrt\ell\,\zeta_c$, with the radial part restricted to the collar. Its squared norm divided by $\ell$ tends to $\pi a^2+b^2/\pi+\int_N|\zeta_c|^2$. Optimize the resulting quadratic lower bound, then remove the core cutoff. Convergence of the rescaled quadratic forms implies convergence of their matrices and the relative estimate \eqref{Q} in all directions.
+
+We prove \eqref{uniformsmall} by distinguishing three possibilities along subsequences. Throughout assume $\ell|q|+2w|I|+\norm{\xi}\to0$. Set $p=I/\ell$. If $(q,p,\xi/\sqrt\ell)$ stays in a compact set away from zero, \eqref{bounded} suffices.
+
+\paragraph{Smaller than the scale in \eqref{bounded}.}
+Suppose $(q,p,\xi/\sqrt\ell)\to0$. Choose $a=Aq/\pi$, $b=\pi Ap$ and choose the bulk field $c$ maximizing $\ip{c}{\xi}-\Ccal(c)/(2A)$. Use $\zeta_c$ without the $\sqrt\ell$ prefactor in \eqref{boundary}. Put
+$e=\ell(a^2+b^2)+\norm{c}^2$. The positive boundary and core terms for normalized $u$ are now at most $O_R(e)(1+\int_{K_{\ell,R}}|\dd u|^2)$. As in \eqref{upperF}, a maximizer has gradient $O_R(\sqrt e)$ on the core. The errors from replacing it and its traces by the core mean are $o_R(e)$, where here and below the subscript on a little-oh error means the cutoff is held fixed as $\ell\to0$. The $\ell a\gamma$ contribution on the core is $o_R(e)$, including its mixed term. Finally
+\[
+ F_m=\frac{m a^2+b^2/m}{2A}+o(a^2+b^2).
+\]
+Letting $R\to\infty$ with arbitrarily accurate energy matrices gives a dual lower bound asymptotic to \eqref{Q}. The upper bound is \eqref{upperG}. The same quadratic approximation of $F^*$ follows by inverting its positive Hessian at zero. This proves the claim in this case.
+
+\paragraph{Larger than the scale in \eqref{bounded}.}
+It remains to treat $\norm{(q,p,\xi/\sqrt\ell)}\to\infty$. Write
+\[
+ S_\ell=\ell|q|+|I|\log(1+|p|)+\tfrac A2\Hcal(\xi).
+\]
+Then $S_\ell/\ell\to\infty$, $S_\ell\to0$, and $\ell+|I|=o(S_\ell)$. Also
+\begin{equation}
+ F^*(q,p)\sim |q|+|p|\log(1+|p|)
+ \quad\text{when } |q|+|p|\to\infty.
+ \label{tail}
+\end{equation}
+Indeed $F(a,b)\ge F(0,b)$ gives the upper bound by \eqref{Icross}. For the lower bound take $a$ of fixed modulus $a_0<1$ with the sign of $q$ and $b=\arsinh(\pi Ap)$. The pressure is $O_{a_0}(1+|p|)$. Then let $a_0\uparrow1$. It suffices to show $\G\sim S_\ell$.
+
+For the lower bound on $\G$ take these same fields, with the optimizing unscaled bulk $c$ as above. The interval identity still holds and
+$\ell F_m=O_{a_0}(\ell+|I|)=o(S_\ell)$. Positive core terms have size at most $O_R(S_\ell)$ times the squared core $H^1$ norm. The preceding core-mean argument again applies. On taking $\ell\to0$ and then removing the cutoff, the pressure upper bound is $\Ccal(c)/(2A)$ up to errors negligible relative to $S_\ell$. The pairing gives $a_0\ell|q|+|I|\log(1+|p|)+\ip{c}{\xi}+o(S_\ell)$. Let $a_0\uparrow1$.
+
+For the upper bound first carry only $I$ and $\xi$. Take the interval trial with $a=0$ and $b=\arsinh(Am p)$. Then $p_m=p$ exactly and
+\begin{equation}
+ f_*^2=A^{-1}\left[1+2(\cosh b-1)(x/m)(1-x/m)\right].
+ \label{largeprofile}
+\end{equation}
+Before normalization its total mass differs from 1 by at most $C_R |I|(1+w)=o(1)$. Indeed on the left half the volume weight is bounded by $C_R\ell/(\ell+x)^2$, and the other half is symmetric. The collar cost for this unnormalized profile equals $\ell(bp-F_m)$ by the interval identities. Normalization changes the two nonnegative terms of the cost by multiplicative factors $1+o(1)$. The fixed core adds at most
+$A\int|\omega_\xi|^2/2+O_R(I^2+|I|\norm{\xi})+o_R(S_\ell)$.
+The mixed error is $o_R(S_\ell)$.
+
+To carry $q$, allocate an additional fraction $\epsilon=2\ell|q|=o(1)$ of the total density, omitting this step if $q=0$. Use a nonnegative amplitude $f_1$ proportional to $\sech r$ with a smooth cutoff far from the waist, normalized in volume. Set $B_1=\int f_1^2\sech^2 r$. For a unit share of density, the optimal angular flux carrying $q$ is
+\[
+ \omega_1=-\frac{\ell q}{B_1} f_1^2\sech r\,\dd r .
+\]
+Indeed $\int\omega_1$ along the radial arc equals $-q$ and
+$\int |\omega_1|^2/f_1^2=(\ell q)^2/B_1$. As the cutoff grows,
+$B_1\to1/2$ and $\int|\dd f_1|^2\to1/2$ by the elementary integrals of $\sech r$ and $\sech^3r$. Its cost with share $\epsilon$ is
+\[
+ \tfrac12\left(\epsilon\int|\dd f_1|^2+\frac{(\ell q)^2}{\epsilon B_1}\right)
+ \sim\ell |q|.
+\]
+For superposed densities and fluxes both cost terms are subadditive by Cauchy--Schwarz, using $|\dd\sqrt\rho|^2=|\dd\rho|^2/(4\rho)$. Assigning share $1-\epsilon$ to the previous trial changes its cost by at most a factor $1+o(1)$. Sending both cutoffs to their limits gives the desired upper bound. This proves \eqref{uniformsmall} in all cases.
+
+
+\section{Finite speeds and competition for stationary mass}\label{bulk}
+
+The small-current formula reaches its limit of applicability when a nonzero fraction of stationary mass moves into the neck. We now prove \eqref{macro}. A preliminary argument identifies the bulk term on the limiting two-cusped surface.
+
+\subsection{The bulk pressure}
+
+Take any smooth compact representative $\zeta$ of $c$ on $N$. Let $\lambda_N(c)$ be the supremum of the real principal Dirichlet eigenvalues of $K_\zeta$ over relatively compact connected smooth domains. Domain monotonicity follows from positivity of the killed weighted semigroup. The definition is independent of the exhaustion and of the representative by conjugation on each domain. It is finite by the symmetric bound $\norm{\zeta}_\infty^2/2$.
+
+For a compactly supported normalized amplitude $f$ and closed compact flux $\omega$ supported where $f>0$, the integrated eigenfunction identity of Sec.~\ref{tools}, applied inside a larger domain, gives
+\[
+ \lambda_N(c)\ge \int_N\zeta\wedge\omega-\mathcal I(f,\omega).
+\]
+One may first take smooth amplitudes and evaluate the completed square as
+$|f(\zeta+\dd u)-\dd f|^2$ at their zeros. Cutoffs tending to $A^{-1/2}$ with vanishing gradient energy show $\lambda_N(c)\ge0$, strictly if $c\ne0$ by choosing a small flux with positive pairing in a fixed compact set. A fixed amplitude positive on supports of a flux basis and optimization over its coefficients give
+$\lambda_N(c)\ge c_1\norm{c}^2-c_2$ with $c_1>0$. Also $\lambda_N(0)=0$.
+
+We will need compact representatives $\zeta^{(n)}$ for which
+\begin{equation}
+ \tfrac12\int_N (|\zeta^{(n)}|^2u^2-|\dd u|^2)
+ \le(\lambda_N(c)+o_n(1))\int_Nu^2,\qquad u\in C_c^\infty(N),
+ \label{approxRay}
+\end{equation}
+where here $o_n(1)$ tends to zero as $n\to\infty$. For $c=0$ take zero. For $c\ne0$, choose positive normalized right and left Dirichlet ground states on an exhaustion. The eigenvalues are eventually positive and
+\[
+ \int|\dd r|^2+2\lambda_{\rm D}\int r^2=\int|\zeta|^2r^2
+\]
+for either state. Thus their $L^2$ mass on the fixed support of $\zeta$ is bounded below, and their gradient norms are bounded. Local elliptic compactness and positivity give nonzero positive $L^2$ solutions $r,l$ of the right and left equations on $N$ for $\lambda_N(c)$, using $K_\zeta^*=K_{-\zeta}$.
+
+Put $f=\sqrt{rl}$ and $\psi=\tfrac12\log(r/l)$. Adding the two equations after conjugation gives
+\[
+ \tfrac12(\Delta+|\zeta+\dd\psi|^2) f=\lambda_N(c)f .
+\]
+Testing against $u^2/f$ proves \eqref{approxRay} for $\zeta+\dd\psi$ without error. To make it compactly supported, use cusp coordinates $y^{-2}(\dd y^2+\dd\theta^2)$ with $y$ large. Both solutions satisfy $\Delta u=2\lambda_N(c)u$ there. Their constant Fourier modes are positive multiples of $y^{-\kappa}$,
+$\kappa(\kappa+1)=2\lambda_N(c)$, $\kappa>0$, by square integrability. The other modes satisfy
+$u_j''=((2\pi j)^2+2\lambda_N(c)/y^2)u_j$.
+The square-integrable solution is bounded in modulus by its boundary modulus times $\ee^{-2\pi|j|(y-y_0)}$. This follows by comparison on the half-line against that exponential, or by first taking a second endpoint tending to infinity along a sequence allowed by square integrability. Integrating the equation then gives exponential decay of the derivatives. Smooth boundary data allow the estimates to be summed. Hence $\psi$ tends to a constant on each end with vanishing hyperbolic derivative. Cutting it to these constants far out changes the gradient in sup norm by $o(1)$, giving \eqref{approxRay}. The constants on the two ends need not coincide.
+
+\subsection{Lower bounds from three regions}
+
+On any fixed interior domain of $N$ the field $\ell a\gamma+2wb\delta+\zeta_c$ converges to $\zeta_c$ because $\delta$ is supported at the center. The principal Dirichlet eigenvalues converge by smooth elliptic perturbation. Domain monotonicity then gives the lower bound $\lambda_N(c)$.
+
+On a fixed central cylinder $|r|<R$ the radial bias is exact and can be removed under Dirichlet conditions. The remaining angular bias has a principal eigenfunction independent of $\theta$ by rotational symmetry. On these functions the generator is
+\[
+ \tfrac12(\partial_r^2+\tanh r\,\partial_r+a^2\sech^2 r).
+\]
+The positive function $h_a=(\cosh r)^{-|a|}$ solves the eigenvalue equation on the infinite cylinder with value $\mu(a)=(a^2-|a|)/2$. When $|a|>1$ it lies in $L^2(\cosh r\,\dd r)$ and smooth compact cutoffs have Rayleigh quotient tending to $\mu(a)$ as $R\to\infty$. This yields the second lower bound whenever it can exceed zero.
+
+For the arms take flux $\omega=I\gamma$, $I=b/(2w)$, and density proportional to $1/(\ell\cosh r)$ on $|r|\le w-R_0$, extended smoothly and uniformly positively across the fixed core. Write $\rho_0$ for this density before normalization. Direct integration gives
+\[
+ \int\rho_0=2w+O(1),\quad
+ \int|\dd\sqrt{\rho_0}|^2=2w/4+O(1),\quad
+ \int|\gamma|^2/\rho_0=2w+O(1).
+\]
+The pairing is $b^2$ and the normalized cost is $b^2/2+1/8+o(1)$. This gives the last branch. The constant $1/8$ is the cost of compensating the radial drift caused by the variation of circumference.
+
+\subsection{An upper bound by localization}
+
+Fix a large $R$. Take one representative from \eqref{approxRay}, supported in a truncation of depth less than $R$ with error tending to zero as $R$ grows. Here depth is measured from the outside of the collar, $w-|r|$. Transfer it to $M_\ell$, calling it $\zeta'$. Its crossing period $v_R$ is bounded for fixed $R$. Select a smooth $0\le\chi\le1$ supported where $|r|$ and $w-|r|$ are both at least $3R$, equal to 1 when both are at least $4R$. Use the representative
+\[
+ \eta_R=\ell a\gamma+\zeta'+B_{\ell,R}\chi(r)\,\dd r,\qquad
+ B_{\ell,R}=\frac{2wb-v_R}{\int\chi\,\dd r}\longrightarrow b .
+\]
+Choose a smooth partition $\sum_{i=0}^2\chi_i^2=1$ into core, waist and arms. The core function is one on $K_{\ell,2R}$ and supported in $K_{\ell,3R}$, the waist function is one for $|r|\le 2R$ and supported in $|r|<3R$, and the remaining function covers the two arms. Sine and cosine transitions give $\sum|\dd\chi_i|^2\le C/R^2$. Expanding derivatives gives
+\[
+ \sum_i\int|\dd(\chi_i u)|^2=\int|\dd u|^2+\int u^2\sum_i|\dd\chi_i|^2.
+\]
+On the core, smooth convergence on the fixed truncation and \eqref{approxRay} bound the quotient by $\lambda_N(c)$ up to an error vanishing in the successive limits. More explicitly, the two metrics change volume, potential and kinetic integrals by a factor $1+o(1)$ at fixed $R$. One retains the negative sign of the kinetic term by factoring out its lower comparison constant.
+
+On the waist, the positive function $h_a$ bounds the quotient above by $\mu(a)$ by the same ground-state identity as in \eqref{approxRay}. For $|a|\le1/2$ one may sharpen the waist bound to $-1/8$ by using $h_{1/2}$ and $a^2\le1/4$. This removes the artificial tie of the first two terms at $a=0$ when $c=0$. On the arms the angular potential is $O_a(\ee^{-4R})$ and the radial one is at most $B_{\ell,R}^2$. For compact radial support set $v=\sqrt{\cosh r}\,u$. Then
+\[
+ \int |u_r|^2\cosh r\,\dd r
+ =\int\left[|v_r|^2+\tfrac14(1+\sech^2 r)|v|^2\right]\dd r .
+\]
+The arm quotient is at most $B_{\ell,R}^2/2-1/8+O_a(\ee^{-4R})$. Combining the three bounds gives \eqref{macro} by taking $\ell\to0$ first and then $R\to\infty$.
+
+The functions on the left of \eqref{macro} are convex in the displayed variables. Pointwise convergence to a finite function is locally uniform. The limit grows at least quadratically up to an additive constant. For currents in a compact set, take a sphere so large that the limit on it exceeds the largest linear pairing there by a strictly positive margin. Convexity along rays and the value zero at the origin then confine all prelimit maximizers to that ball for small $\ell$. This proves \eqref{macrorate} and local uniformity. More explicitly, with $D=|d|+|z|$,
+\begin{equation}
+ M^*(d,z,\xi)=\tfrac12|d|+
+ \sup_{\lambda\ge0}\left\{D\sqrt{2\lambda+1/4}
+ +\sup_{\lambda_N(c)\le\lambda}\ip{c}{\xi}-\lambda\right\}.
+ \label{support}
+\end{equation}
+Indeed a sublevel of $M$ imposes the separate bounds
+$|a|\le1/2+\sqrt{2\lambda+1/4}$ and $|b|\le\sqrt{2\lambda+1/4}$. For $\xi=0$ optimize over $\sqrt{2\lambda+1/4}\ge1/2$ to obtain \eqref{closedmacro}.
+
+\section{Driven dynamics and measurable localization}\label{driven}
+
+At finite $\ell$ let $r,l$ be positive right and left eigenfunctions for a representative $\eta$, normalized by $\int rl=1$. The driven diffusion associated to its exponential bias \cite{CT} has added drift $\eta^\sharp+\nabla\log r$, density $\rho=rl$ and current
+\begin{equation}
+ j=\rho(\eta+\dd\psi)^\sharp,\qquad \psi=\tfrac12\log(r/l).
+ \label{Doob}
+\end{equation}
+These follow by conjugating $K_\eta-\La$ with $r$ and applying its adjoint. Its mean homology $h$ is the gradient of $\La$ in the period variables by differentiating the simple eigenvalue. For even configuration variables the stationary entropy production in units of $k_{\rm B}$ per time is
+\begin{equation}
+ \sigma=2\int |j|^2/\rho=2\ip{[\eta]}{h}.
+ \label{ep}
+\end{equation}
+Indeed the reversed drift differs by $2j/\rho$, so the half mean squared drift difference gives the first equality. The exact part of \eqref{Doob} pairs to zero with a stationary flux. For comparison the relative entropy rate against the unbiased Brownian motion is $\ip{[\eta]}{h}-\La$. The two quantities are experimentally and mathematically distinct.
+
+Take $c=0$. Whenever one branch of \eqref{macro} is strictly larger than the others, the scaled mean $(\ell q,2wI)$ tends to the gradient of that branch in $(a,b)$. For a precise justification, if differentiable convex $f_\ell$ converge locally uniformly to $f$, then at any point $x$ and direction $v$,
+\[
+ \frac{f_\ell(x)-f_\ell(x-\delta v)}{\delta}
+ \le \partial_v f_\ell(x)\le
+ \frac{f_\ell(x+\delta v)-f_\ell(x)}{\delta}.
+\]
+Take $\ell\to0$ and then $\delta\downarrow0$ at a differentiability point of $f$. This proves gradient convergence in the variables held fixed in \eqref{macro}, including their scale factors. We make no inference of higher derivative convergence from convexity. For the bulk, waist and arms the limits are respectively
+\[
+ (0,0),\qquad(\sgn(a)(|a|-1/2),0),\qquad (0,b).
+\]
+Thus the limiting entropy production in the three regions is $0$, $2|a|(|a|-1/2)$ and $2b^2$. At $b=0$ the one-sided jump at $|a|=1$ is 1, and at $a=0$ the one-sided jump at $|b|=1/2$ is $1/2$. These finite rates concern the driven process. The unbiased diffusion is at equilibrium for every $\ell$.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\linewidth]{phase.pdf}
+ \caption{Predictions from the limiting formulas. Left, the spectral maximizer of \eqref{macro} for zero bulk field. The lines are coexistence boundaries. Middle, the pure winding and pure traversal rate functions versus their own physical speeds, with a change of curvature at $1/2$. Right, winding delivered by a traversal and the L\'evy density from returns, per scaled time after multiplying by $\pi A$. The latter is an intensity away from zero, not a probability density.}
+ \label{phase}
+\end{figure}
+
+Dominance of a branch also identifies the spatial location of the mass. To see this use the representative $\eta_R$ above. With $f=\sqrt{\rho}$, the symmetric identity and $\dv j=0$ give
+\begin{equation}
+ \La=\tfrac12\int\left(|\eta_R|^2 f^2-|\dd f|^2\right)
+       -\tfrac12\int\rho|\dd\psi|^2 .
+ \label{massdef}
+\end{equation}
+Here $\psi$ is calculated in that representative. The localization upper bound of the preceding section applies to $f$. If the winning branch is separated by a positive gap, the sum of the losing partition masses $\int\chi_i^2\rho$ and $\int\rho|\dd\psi|^2$ tends to zero in the successive limits $\ell\to0$, $R\to\infty$. Thus bulk or waist dominance puts asymptotically all mass in $K_{\ell,3R}$ or in $|r|\le3R$, respectively, as the cutoff grows.
+
+There is also a limiting waist profile. In the waist region the ground-state identity used in the upper bound subtracts the nonnegative term
+$\tfrac12\int h_a^2|\dd(\chi_1 f/h_a)|^2$. It vanishes in the same successive limits. Hence on every fixed central interval $\sqrt\ell f/h_a$ has ordinary gradient tending to zero in $L^2(\dd r\,\dd\theta)$ by \eqref{metric}. Poincar\'e's inequality, nonnegativity and tightness of the waist mass imply convergence to a constant, determined by normalization. The collar density in $\dd r\,\dd\theta$ converges in $L^1$, extending it by zero, to
+\[
+ \frac{\cosh^{\,1-2|a|}r}{\int_{\R}\cosh^{\,1-2|a|}u\,\dd u}.
+\]
+This distinguishes an angular current concentrated near the center from a traversal current spread across the full neck.
+
+Under arm dominance, every fixed neighborhood of the core or the waist has vanishing mass. In fact write $\rho_r(r)=\int_0^1\rho\,\ell\cosh r\,\dd\theta$ on the collar. The net radial flux through any cross section is $I$ by conservation. On the region $\chi=1$ we have
+\[
+ \int_{\{\chi=1\}} |I-B_{\ell,R}\rho_r(r)|\,\dd r
+ \le \Big(\int\rho|\dd\psi|^2\Big)^{1/2}.
+\]
+Using $2wI\to b\ne0$, the negligible mass of the fixed end regions, and $B_{\ell,R}\to b$ gives
+\[
+ \int_{-w}^w\big|\rho_r(r)-1/(2w)\big|\,\dd r\longrightarrow0.
+\]
+The broad density in the radial coordinate compensates for a strongly varying circumference.
+
+
+\section{Rounding of the waist transition}\label{window}
+
+Finite-size rounding of trajectory transitions has been studied, for example, in kinetically constrained systems \cite{NJL}. Here the relevant parameter is the geometry of a single diffusing particle. The pressure \eqref{F} diverges as $a\uparrow1$ while the waist branch of \eqref{macro} turns on at $a=1$. The observable rounding scale is $\sqrt\ell$. It also sets the clock of a second, biased counting experiment.
+
+Put $\epsilon=\sqrt\ell$, $g_b=\cosh(b/2)/\sqrt{\pi A}$,
+$C=\Ccal(c)/(2A)$, and let
+\begin{equation}
+ B(\kappa,b,c)=
+ \begin{pmatrix} C & g_b\\ g_b & \kappa/2\end{pmatrix},\qquad
+ L(\kappa,b,c)=\frac{\kappa+2C+\sqrt{(\kappa-2C)^2+16g_b^2}}4 .
+ \label{two}
+\end{equation}
+The order of the coordinates is bulk, waist. We derive both this matrix and the time preparation under which it applies.
+
+\begin{thm}[The critical window]\label{tWindow}
+Locally uniformly in the fields,
+\begin{equation}
+ \epsilon^{-1}\La\big(\ell(1+\epsilon\kappa),b,\sqrt\epsilon\,c\big)
+ \ \longrightarrow\ L(\kappa,b,c).
+ \label{windowpressure}
+\end{equation}
+In particular, for $c=0$, $\ell q$ in the driven state tends to
+$\tfrac14[1+\kappa/\sqrt{\kappa^2+16g_b^2}]$, and $I/\epsilon$ tends to
+$\partial_b L$. The limiting driven entropy production at $\kappa=0$ equals $1/2$.
+
+For fixed $t>0$ and real $\kappa,b$, with $T=t/\epsilon$,
+\begin{equation}
+ \E\exp\{\ell(1+\epsilon\kappa)W_T+bJ_T\}
+ \ \longrightarrow\ [\exp(t B(\kappa,b,0))]_{00}.
+ \label{twoTime}
+\end{equation}
+Consequently, in the finite-time ensemble reweighted by $\exp(\ell W_T)$ and normalized, the terminal pair $(\ell^{3/2}W_T,J_T)$ converges jointly in law and moments to
+\begin{equation}
+ \left(\tfrac12\int_0^t {\bf1}_{\{\mathsf X_s=1\}}\,\dd s,\quad
+       \tfrac12\sum_{j=1}^{N_t} S_j\right)
+ \quad\text{conditioned on }\mathsf X_0=\mathsf X_t=0 .
+ \label{bridge}
+\end{equation}
+Here $\mathsf X$ switches between $0$ and $1$ at rate $r_0=1/\sqrt{\pi A}$, $N_t$ is the number of switches, and the $S_j$ are independent equiprobable signs independent of the switch times. The assertion concerns terminal counters. It does not identify the continuous path inside a fast excursion with a two-state path.
+\end{thm}
+
+\subsection{Pressure by matched trial functions}
+
+Write $a=1+\epsilon\kappa$. Choose $\delta_*>0$ and build the interval profiles \eqref{EL} using $\bar a=1-\epsilon\delta_*$ in place of $a$, with unchanged $b$. Set $c_b=2g_b^2$. Directly from the sine interpolants, for fixed $R$,
+\begin{align}
+ \epsilon F_m(\bar a,b)&\to c_b/\delta_*,
+ &\epsilon^2 q_m&\to c_b/\delta_*^2,
+ &p_m&=O(1/\epsilon),\label{profilelim}\\
+ \epsilon f_*(x)&\to
+       \sqrt{2c_b/(\pi\delta_*^2)}\,\sin x
+ &&\text{in the interior}.\nn
+\end{align}
+The mass of the profile, continued by $A^{-1/2}$ in the core, tends to $1+2c_b/\delta_*^2$. To check the endpoint contribution, use
+$\epsilon^2 f_*^2=(\epsilon U)(\epsilon V)$. The interpolants multiplied by $\epsilon$ have uniformly bounded first and second derivatives, endpoint products $\epsilon^2/A$ and endpoint product derivatives $O(\epsilon)$. Subtract this constant product before integrating against $\sec^2(x-S)$. The linear endpoint errors integrate to $O_R(\epsilon|\log\ell|)$ and the quadratic remainder is dominated by a constant. The limiting interior integral is $2c_b/\delta_*^2$.
+
+For a lower bound use the unnormalized profile and flux \eqref{trial} with $q=q_m,p=p_m$ and bulk flux $\sqrt\epsilon\,\omega_\xi$, then divide the density and flux by their common total density mass. The crossing cost on the core is $O_R(\epsilon^2)$ and its mixed term is $O_R(\epsilon^{3/2})$. Use \eqref{entropy}, optimize the bulk pairing, and observe that the waist bias has increased by $\ell(a-\bar a)$. After division by $\epsilon$ this gives
+\begin{equation}
+ \liminf \epsilon^{-1}\La\ \ge\
+ \frac{C+(2\delta_*+\kappa)c_b/\delta_*^2}{1+2c_b/\delta_*^2}.
+ \label{roundlow}
+\end{equation}
+
+For the upper bound take the same auxiliary gauge $H'$ in \eqref{boundary}. The true waist bias adds
+$\ell(a^2-\bar a^2)\int u^2\,\dd x\,\dd\theta/2$ on the collar. This is $O(\epsilon)$ for normalized $u$, because the volume weight dominates $\ell$. The core boundary and potential are $O_R(\epsilon)$ times the core $H^1$ norm squared. Absorbing the core gradient as before shows that a normalized maximizer has core gradient $O_R(\sqrt\epsilon)$. The two omitted nonnegative losses in the collar obey
+\begin{equation}
+ \int (\epsilon f_*)^2 |\partial_x(u/f_*)|^2\,\dd x\,\dd\theta
+ +\ell^{-1}\int|u_\theta|^2\,\dd x\,\dd\theta=O_R(\epsilon).
+ \label{residual}
+\end{equation}
+After taking subsequences the core approaches a constant $h$ in $L^2$ and on its traces. On compact interior intervals $v=\epsilon u$ approaches $k\sin x$ in $L^2$ by \eqref{residual}, \eqref{profilelim} and Poincar\'e's inequality. The unweighted convergence extends up to the ends since
+$\int_{x<d}v^2\le O_R((d+\ell)^2)$, and similarly at the other end. Fatou's lemma for the volume gives
+$|K_R|h^2+\pi k^2\le1$.
+Now \eqref{boundary} and the additional waist term yield
+\[
+ \limsup\epsilon^{-1}\La
+ \le\left(Ac_b/\delta_*+\tfrac12\int_{K_R}|\zeta_c|^2\right)h^2+
+            (\kappa+\delta_*)\pi k^2/2.
+\]
+On removing the core cutoff, the upper bound is at most
+$\max\{C+c_b/\delta_*,(\kappa+\delta_*)/2\}$.
+The positive solution of
+$\delta_*^2+(\kappa-2C)\delta_*=2c_b$
+makes these entries equal. The lower bound \eqref{roundlow} then agrees with them and equals \eqref{two}. The limit is finite, and the scaled pressures are convex in $(\kappa,b,c)$, giving local uniformity. The square root in \eqref{two} stays strictly positive at finite fields. Thus the secant argument of Sec.~\ref{driven} applies throughout this window, even at $\kappa=0$. The gradient of the scaled pressure is exactly $(\ell q,I/\epsilon,\xi/\sqrt\epsilon)$. In particular
+\[
+ \sigma_\ell
+ =2\big((1+\epsilon\kappa)\ell q+bI+
+          \sqrt\epsilon\ip{c}{\xi}\big)\longrightarrow2\partial_\kappa L .
+\]
+At $c=0$, $\kappa=0$ the result is $1/2$. This statement takes the stationary driven limit at each fixed geometry. It uses first derivatives only.
+
+\subsection{A correction to the linear part of the rate}
+
+There is a corresponding current expansion. For $0<|d|<1/2$ put $x_0=2|d|$ and $r_d=\sqrt{x_0(1-x_0)/(\pi A)}$. Then
+\begin{align}
+ \G(d/\ell,\epsilon p,\sqrt\epsilon\,\xi)
+ &=|d|+\epsilon\left[
+   2p\,\arsinh(p/r_d)-2\sqrt{p^2+r_d^2}
+   +\frac{A\Hcal(\xi)}{2(1-x_0)}\right]+o(\epsilon).
+ \label{subleading}
+\end{align}
+Indeed for $d>0$ the convex conjugate of the left side of \eqref{windowpressure} in $(\kappa,b,c)$ is precisely $(\G-d)/\epsilon$ at the indicated currents. The larger eigenvalue of \eqref{two} is
+\[
+ \max_{0\le x\le1}\big\{(1-x)C+x\kappa/2+2g_b\sqrt{x(1-x)}\big\}.
+\]
+For $d$ in a compact subinterval of $(0,1/2)$ choose two $x$ values bounded away from the endpoints straddling $2d$. Their lower bounds confine the dual maximum to a fixed ball by the same convexity-on-rays argument as for \eqref{macrorate}. Taking the conjugate first in $\kappa$ selects $x=2d$ by concavity. Conjugation in $b,c$ gives \eqref{subleading}, locally uniformly. Reversibility flips all currents simultaneously for $d<0$. The correction is not asserted uniform up to either endpoint.
+
+\subsection{From the tilted semigroup to a two-state bridge}\label{bridgeproof}
+
+Here $c=0$. The finite-time claim needs control of a second mode in addition to the principal eigenvalue. We give the reduction because different endpoint preparations can lead to different counting laws.
+
+Fix $R$ and use the original representatives with the radial primitive $P(x)$ constant outside the central transition. We may and do choose $P$ smooth with bounded $x$ derivative there. Let
+\[
+ \eta=\ell(1+\epsilon\kappa)\gamma+b\delta,\qquad
+ \mathcal A_\ell=K_\eta/\epsilon,\qquad
+ S_\ell(x)=\frac{\sin(\pi x/m)}{\epsilon\sqrt\pi}
+ \quad\text{on the collar},
+\]
+with $S_\ell=0$ outside it. Set $D_b(x)=\exp(b(P(x)-1/2))$ on the collar and introduce a map $J_\ell:\R^2\to L^2(M_\ell)$ by
+\[
+ J_\ell(X_0,X_1)=X_0/\sqrt A+X_1D_b^{-1} S_\ell .
+\]
+The second summand is zero on the core. These maps are bounded uniformly in $\ell$. The pressure proof bounds the symmetric part by $C_R\epsilon$ in the auxiliary gauge, and the conjugating multiplier and inverse are uniformly bounded since $|H|\le|b|/2$. Hence
+$\|\exp(t\mathcal A_\ell)\|_{2\to2}\le C_0\exp(C_1t)$.
+For fixed $z$ larger than $C_1$ and the larger eigenvalue of $B=B(\kappa,b,0)$ we claim
+\begin{equation}
+ \|(z-\mathcal A_\ell)^{-1}J_\ell Y-J_\ell(z-B)^{-1}Y\|_2\to0
+ \qquad(Y\in\R^2).
+ \label{res}
+\end{equation}
+
+\paragraph{Compactness in the two modes.}
+Put $U=(z-\mathcal A_\ell)^{-1}J_\ell Y$. It has bounded norm. Conjugate to the auxiliary representative by $U'=\ee^{-g}U$ with $g=H+b/2-bP$ on the collar, zero on the core. The resolvent equation implies
+$\Re\ip{U'}{K_{\eta+\dd g} U'}\ge -C_R\epsilon$ by multiplying the equation by $U'$. Thus the gradient estimate and \eqref{residual} hold with $u=U'$. This uses only bounded norm, bounded forcing and the same absorption of the trace terms. On the core $U$ approaches a constant $X_0/\sqrt A$ in $H^1$ along a subsequence.
+
+Let $v=\epsilon D_bU$ on the collar. If $U_*$ is the positive sine interpolant with parameter $\bar a$ used in \eqref{EL}, set $p_*=\epsilon U_*$. Then $v/p_*=U'/f_*$ and
+\[
+ p_*\asymp\epsilon+\min(x,m-x),\qquad
+ \norm{p_*'}_\infty=O(1),\qquad
+ \int p_*^2|\partial_x(v/p_*)|^2\,\dd x\,\dd\theta=O_R(\epsilon).
+\]
+The ratios at the endpoints have bounded $L^2(\dd\theta)$ norms. Cauchy--Schwarz and $\int p_*^{-2}\,\dd x=O(1/\epsilon)$ give
+$\sup_x\norm{v/p_*}_{L^2(\dd\theta)}=O_R(1)$.
+On compact interior intervals this ratio approaches a constant, using the angular loss in \eqref{residual} as well. Since $p_*$ converges smoothly to a multiple of $\sin x$, we get $v-X_1\sin(\pi x/m)/\sqrt\pi\to0$ in $L^2$ and in the $x$ derivative for some $X_1$. For clarity, on either discarded end interval of length $d$ the squared derivative norm of $v$ is at most $C_R(d+\epsilon)$ by expanding $v'=p_*'(v/p_*)+p_*(v/p_*)'$. This justifies the convergence up to the ends.
+
+Subtract also $\epsilon D_bX_0/\sqrt A$ from this difference. The additional derivative is $O(\epsilon)$, and the residual endpoint traces are $o(\epsilon)$ in $L^2(\dd\theta)$. The Hardy estimate after subtracting the endpoint traces, together with $\int\sec^2(x-S)\,\dd x=O_R(1/\ell)$, shows
+$\norm{U-J_\ell X}_2\to0$. This also excludes residual mass in an intermediate layer.
+
+\paragraph{Matrix entries.}
+Test the weak resolvent equation against $\Phi_1=D_bS_\ell$ on the collar extended by zero, and against $\Phi_0$ equal to $1/\sqrt A$ on the core and $D_b h_b$ on the collar. Here $h_b$ is linear with endpoint values $\ee^{b/2}/\sqrt A$ and $\ee^{-b/2}/\sqrt A$. These are continuous tests in $H^1$. They satisfy
+$\ip{\Phi_j}{J_\ell X}\to X_j$ by \eqref{strip}. In particular $\int S_\ell^2\to1$ and $\int|S_\ell|=O_R(\epsilon|\log\ell|)$ in volume.
+The core contribution to $-\ip{\Phi_j}{\mathcal A_\ell U}$ tends to zero since the tests are constant there and the field on the core is $O_R(\ell)$.
+
+On the collar let $\widetilde\Phi=D_b^{-1}\Phi$ and let $\overline v$ be the angular average of $v$. Gauge conjugation and integration in $\theta$ reduce the weak expression for $-\mathcal A_\ell$ to
+\begin{equation}
+ \tfrac12\int_0^m
+ \big(\overline v'\widetilde\Phi'-a^2\overline v\widetilde\Phi\big)\,\dd x ,
+ \qquad a=1+\epsilon\kappa .
+ \label{weak}
+\end{equation}
+For $\Phi_0$ this tends to $-g_b X_1$ by integration against $\sin x$. For $\Phi_1$, integrating the sine derivative by parts yields
+\[
+ \frac{1}{2\epsilon\sqrt\pi}
+ \left[\big((\pi/m)^2-a^2\big)\int_0^m \overline v\sin(\pi x/m)\,\dd x
+ -\frac{\pi}{m}\big(\overline v(0)+\overline v(m)\big)\right]
+ \longrightarrow -\kappa X_1/2-g_b X_0 .
+\]
+The endpoint terms use the core traces of $U$, and $m=\pi-O_R(\epsilon^2)$. Thus $(z-B)X=Y$. The limit is unique, proving \eqref{res} for the full sequence.
+
+\paragraph{Endpoint ensemble.}
+Set $\widetilde J_\ell=(z-\mathcal A_\ell)^{-1}J_\ell(z-B)$. By \eqref{res}, $\widetilde J_\ell-J_\ell\to0$ in operator norm on the two-dimensional space and
+$\mathcal A_\ell\widetilde J_\ell-\widetilde J_\ell B\to0$ by the resolvent identity. Integrating the derivative of
+$\exp((t-s)\mathcal A_\ell)\widetilde J_\ell\exp(sB)$ proves
+$\exp(t\mathcal A_\ell)J_\ell-J_\ell\exp(tB)\to0$ uniformly on bounded time intervals. The initial and final testing vector for stationary Brownian expectation is $1/\sqrt A=J_\ell(1,0)$. Its overlap with the second column tends to zero. This proves \eqref{twoTime}. In fact any probability density relative to volume bounded uniformly in $L^\infty$ may replace the initial uniform density here. The $L^2$ error pairs to zero with it, and $\int |D_b^{-1}S_\ell|\to0$. A family of initial states concentrated at the waist need not share this projection.
+
+Subtract $r_0$ from the diagonal of $B$ with $c=0$. At $\kappa=b=0$ this is the generator of a symmetric two-state chain. Including the weights of \eqref{bridge} multiplies each off-diagonal entry by $\cosh(b/2)$ and adds $\kappa/2$ in state 1. Taking the $00$ matrix element and dividing by its value at zero fields proves the bridge law by convergence of moment generating functions on a neighborhood of every finite field, which also gives convergence of all moments.
+
+\subsection{An integer count with a half-step signature}
+
+Write $u=r_0 t$. The limiting traversal moment generating function under the finite-time bias is
+\begin{equation}
+ \frac{\cosh(u\cosh(b/2))}{\cosh u}.
+ \label{even}
+\end{equation}
+It is the generating function of a signed sum of half-steps with an even Poisson number of terms. In particular the terminal count is integer valued. A half-step describes which end of the neck is used on entry or exit. The even conditioning restores the full period of the count. If $\kappa_j$ denotes its $j$th cumulant, \eqref{even} gives
+\begin{equation}
+ \kappa_2=\frac{u\tanh u}{4},\qquad
+ \frac{\kappa_4}{\kappa_2}=
+ \frac14\left(1+\frac{6u}{\sinh(2u)}\right).
+ \label{ratio}
+\end{equation}
+The ratio tends to 1 at short scaled times and $1/4$ at long scaled times. Effective fractional counts in classical stochastic transport have precedents \cite{Riwar}. The origin here is a two-mode reduction of a diffusion on a connected closed surface, with a specific bridge constraint and clock. Direct exponential reweighting of a small passive sample can have severe variance. The stationary driven process is a different preparation. For the strictly positive eigenfunctions $r,l$ normalized by $\int rl=1$, the exact change of path law is
+\[
+ \ee^{\int_0^T\eta\circ\dd X}\,\dd\Prob^0_{\dd V/A}
+ =\frac{\ee^{T\La([\eta])}}{A\,l(X_0)\,r(X_T)}
+ \,\dd\Prob^{\rm driven}_{rl\,\dd V}.
+\]
+Indeed the conditional density of the driven law at fixed start relative to Brownian motion is $\exp(\int\eta-T\La)r(X_T)/r(X_0)$. These factors belong to the exact finite-geometry change of path law. A simpler asymptotic selection rule for the measured observables is derived below. No claim about entropy production of a nonstationary bridge follows from the stationary formula \eqref{ep}.
+
+
+\subsection{Reduction for arbitrary endpoints and bulk fields}\label{opsec}
+
+An observation at an intermediate time may lie in the waist, even though a uniform initial point is very unlikely to do so. To analyze such observations, we strengthen \eqref{res} to an operator statement. This extension also yields a sampling protocol using a stationary driven process.
+
+For fixed $\kappa,b,c$ and $\sigma=\pm1$ let
+\[
+ \eta_\ell=\ell(1+\epsilon\kappa)\gamma+b\delta+\sqrt\epsilon\,\zeta_c,\qquad
+ T^\sigma_\ell(t)=\exp(tK_{\sigma\eta_\ell}/\epsilon),\qquad
+ J^\sigma_\ell X=X_0/\sqrt A+X_1D_{\sigma b}^{-1}S_\ell.
+\]
+Use a fixed cutoff $R_0$ large enough to place the support of $\zeta_c$ in the core and use $R=R_0$ in $S_\ell$. For the finite-time bulk assertion choose representatives transferred from fixed compact forms on $N$ as allowed in Sec.~1. Changing these forms by exact differentials with uniformly bounded primitives makes a vanishing change to the rescaled counters.
+
+\begin{prop}[Two-mode semigroup]\label{op}
+For every $0<t_0<t_1<\infty$,
+\begin{equation}
+ \sup_{t_0\le t\le t_1}
+ \norm{T^\sigma_\ell(t)-J^\sigma_\ell\exp(tB)(J^{-\sigma}_\ell)^*}_{2\to2}
+ \longrightarrow0,\qquad B=B(\kappa,b,c).
+ \label{oplimit}
+\end{equation}
+At each fixed field, precisely two eigenvalues of $K_{\eta_\ell}/\epsilon$ have bounded real part in the limit. They are eventually real and simple and converge to the eigenvalues of $B$. The supremum of the real parts of the remaining spectrum tends to $-\infty$.
+\end{prop}
+
+\begin{proof}
+We detail the two additional arguments. Constants may depend on the fixed fields and $R_0$.
+
+\emph{A harmonic corrector on the core.}
+Both signs in the resolvent proof give the same interval computation. Only $a^2$ survives angular integration, and changing $b$ to $-b$ leaves $g_b$ unchanged. The term $\sqrt\epsilon\,\zeta_c$ gives a bounded $O(\epsilon)$ core potential, so all the norm and compactness arguments leading to \eqref{res} still apply. In particular the semigroups have bounds $C\exp(Ct)$ and a bounded resolvent at a sufficiently large fixed $z$. The additional mixed term in the equation for the first matrix entry must, however, be kept.
+
+Let $U$ denote a resolvent solution as before. Subtract its mean over $K_{\ell,R_0}$ and divide by $\sqrt\epsilon$ to get $V_\ell$. On every larger fixed truncation $K_{\ell,R}$ we have
+\begin{equation}
+ \limsup_{\ell\to0}\int_{K_{\ell,R}}|\dd V_\ell|^2\le C_{R_0}
+ \quad \text{with a bound independent of }R.
+ \label{corrector}
+\end{equation}
+Indeed the estimate holds on the initial core. On the added collar pieces the residual \eqref{residual} controls
+$\int f_*^2|\dd(U'/f_*)|^2$ by $C_{R_0}\epsilon$. In those pieces the distance in $x$ from either endpoint is $O_R(\ell)$ and $|\dd x|=O_R(\ell)$. The logarithmic $x$ derivatives of $f_*$ and of the conjugating multiplier are $O(1/\epsilon)$ there by their explicit sine formulas. Their metric derivatives therefore contribute $O_R(\epsilon^2)$ to the squared gradient bound for $U$ since $\norm U_2$ is bounded. This proves \eqref{corrector}.
+
+Poincar\'e's inequality with the fixed mean constraint and a diagonal subsequence give a weak $H^1_{\rm loc}(N)$ limit $V$ with finite Dirichlet integral. Testing the resolvent equation with a smooth compact function $\phi$ on $N$ after multiplying by $\sqrt\epsilon$ gives
+\[
+ \int_N\ip{\dd\phi}{\dd V+\sigma X_0\zeta_c/\sqrt A}=0.
+\]
+The right hand side and the zeroth order resolvent term vanish in this scaling. The closed form in the second slot is thus harmonic and square integrable. It extends harmonically to $\bar N$. Indeed in a punctured conformal coordinate its complex holomorphic differential has finite Euclidean $L^2$ norm by conformal invariance, excluding all negative Laurent coefficients. Its compact periods are those of $\sigma X_0\zeta_c/\sqrt A$. The core part of the weak expression for the test $\Phi_0$ now converges to
+\[
+ -\frac{\sigma}{2\sqrt A}\int_N
+ \ip{\zeta_c}{\dd V+\sigma X_0\zeta_c/\sqrt A}
+ =-C X_0
+\]
+by orthogonality of the harmonic representative to exact forms on $\bar N$. The second test has zero core contribution. The matrix in \eqref{res} is therefore exactly $B(\kappa,b,c)$. As before the resolvent argument and differentiation of the intertwining product give
+\[
+ T^\sigma_\ell(t)J^\sigma_\ell-J^\sigma_\ell\exp(tB)\longrightarrow0
+\]
+in operator norm uniformly for $0\le t\le t_1$.
+
+
+\emph{Removing the restriction on endpoints.}
+Take any sequence of real unit vectors $F_\ell$ in $L^2$. Let $U(s)=T^\sigma_\ell(s)F_\ell$. In the auxiliary gauge, the energy bound giving \eqref{residual} yields
+\[
+ \frac{\epsilon}{2}\frac{\dd}{\dd s}\norm{U'(s)}_2^2
+ \le C\epsilon\norm{U'(s)}_2^2-c_*\mathcal D_\ell(U'(s))
+\]
+for a fixed $c_*>0$. Here the prime on $U'$ denotes conjugation, and $\mathcal D_\ell$ is the sum of the core gradient norm squared and the two terms on the left of \eqref{residual}. In particular $\int_{t_0/4}^{t_0/2}\mathcal D_\ell(U'(s))\dd s=O(\epsilon)$. At some $s_\ell$ in this interval the compactness proof preceding \eqref{weak} applies. Along subsequences $U(s_\ell)$ is within $o(1)$ of $J^\sigma_\ell X$ with $X$ bounded. Propagating over the remaining time shows that $U(t)$ has distance $o(1)$ to the range of $J^\sigma_\ell$ uniformly for $t_0\le t\le t_1$.
+
+To determine its coordinates, note that $(J^{-\sigma}_\ell)^*J^\sigma_\ell\to\mathrm{Id}$ by direct integration. Also $(T^\sigma_\ell)^*=T^{-\sigma}_\ell$. Testing against $J^{-\sigma}_\ell$ and using the reduction on those two columns gives the coordinates
+$\exp(tB)(J^{-\sigma}_\ell)^*F_\ell+o(1)$, since $B$ is symmetric. The argument applies along every sequence, proving the norm assertion. Complex vectors follow by real and imaginary parts.
+
+For the spectral claim take $t=1$. Insert $[(J^{-\sigma}_\ell)^*J^\sigma_\ell]^{-1}$ immediately before the last factor in \eqref{oplimit}. This changes the approximant by $o(1)$. It now acts as $\exp B$ on the two columns and is zero on the kernel of the last factor. The associated oblique projections have uniformly bounded norms. The resolvent is therefore uniformly bounded away from $0$ and the two distinct positive eigenvalues of $\exp B$. The resolvent identity on small circles around each nonzero eigenvalue gives convergence of the rank-one spectral projections in norm and equal ranks for small $\ell$. The perturbed simple eigenvalues are positive real by real symmetry. The generator commutes with the semigroup and preserves each real eigenline, so its eigenvalue there is the real logarithm. The remaining semigroup eigenvalues approach zero uniformly, proving the claim for the generator. Elliptic compactness and smoothing on each fixed closed surface ensure discrete generator spectrum and compactness of the semigroup at positive time.
+\end{proof}
+
+In particular the relaxation gap of the stationary driven dynamics at $\eta=\ell\gamma$ is $2r_0\sqrt\ell+o(\sqrt\ell)$. This makes the time in \eqref{twoTime} accessible through a correlation measurement.
+
+
+\subsection{Two detectors and a stationary sampling protocol}\label{detectors}
+
+Define a split detector by a smooth radial primitive $\widehat P_\ell$, increasing from $0$ to $1/2$ across a fixed-width band around $r=-w/2$ and from $1/2$ to $1$ around $r=w/2$. It is constant between and beyond these bands. Its reading $\widehat J$ is the integral of $\dd\widehat P_\ell$ extended by zero. The difference from the original reading $J$ is exactly the endpoint increment of $\widehat P_\ell-P$, extended by zero outside the collar. Both fields have the same closed periods. Use the state indicator $D_\ell={\bf1}_{\{|r|<w/2\}}$ on the collar, zero elsewhere.
+
+\begin{thm}[Finite-dimensional observations]\label{strobe}
+Write time as $s/\epsilon$, $0\le s\le t$, with $t>0$ fixed. Consider two ensembles.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+ \item Start from normalized area and reweight Brownian paths by $\exp(\ell W_{t/\epsilon})$ with normalization.
+ \item Start the driven diffusion for $\eta=\ell\gamma$ in its own stationary law.
+\end{enumerate}
+Let $\mathsf X$ be the symmetric two-state process and $S_j$ the independent signs of \eqref{bridge}. In (i) it is conditioned to start and finish at zero. In (ii) it starts in its stationary law and has no terminal constraint. In either case, jointly in finite-dimensional distributions and moments,
+\begin{align}
+ \big(D_\ell(X_{s/\epsilon}),\ \epsilon\ell W_{s/\epsilon},
+   \ \widehat J_{s/\epsilon},\ \sqrt\epsilon\,V_{s/\epsilon}\big)
+ \ \longrightarrow\
+ \left(\mathsf X_s,\ \tfrac12\int_0^s\mathsf X_v\,\dd v,\
+    \tfrac12\sum_{j=1}^{N_s}S_j,\;
+    B^{\rm bulk}_{\,\int_0^s(1-\mathsf X_v)\dd v}\right).
+ \label{jointgate}
+\end{align}
+Here $B^{\rm bulk}$ is an independent Brownian motion of covariance rate $\Ccal/A$. At any finite set of distinct sampling times with $\mathsf X_s=1$, the conformal positions $x_\infty=\pi/2+\arctan(\sinh r)$ and $\theta$ are independent uniform samples in $(0,\pi)\times(\R/\Z)$, conditionally independent of the other randomness given the states.
+
+In (ii), retaining only paths with $D_\ell$ zero at both endpoints reproduces the joint limit of (i). The acceptance probability tends to
+\begin{equation}
+ {\cal P}_{00}(u)=\tfrac14(1+\ee^{-2u}),\qquad u=r_0 t.
+ \label{accept}
+\end{equation}
+The same holds for independent endpoint acceptance tests whose probabilities interpolate from zero to one over fixed-width bands about $|r|=w/2$.
+\end{thm}
+
+\begin{proof}
+Changing to $\widehat J$ conjugates the semigroup in \eqref{oplimit} by bounded multipliers $\exp(\pm b(\widehat P_\ell-P))$. The bulk column $1/\sqrt A$ is unchanged up to $o(1)$ in $L^2$, since the modified region has vanishing area. In the waist column the multiplier becomes $\exp(\mp b(\widehat P_\ell-1/2))$. This is one on a growing central interval, and the volume probability $S_\ell^2\,\dd V$ converges there to $\dd x_\infty\,\dd\theta/\pi$ with vanishing tails. Thus both column maps in \eqref{oplimit} can be replaced by the same
+\[
+ J^0_\ell X=X_0/\sqrt A+X_1 S_\ell,
+ \qquad (J^0_\ell)^*J^0_\ell\longrightarrow\mathrm{Id}.
+\]
+Inserting a bounded position observable $F_\ell$ at a sampling time now amounts to taking $(J^0_\ell)^*F_\ell J^0_\ell$. Its off-diagonal entries vanish by $\int|S_\ell|\to0$. Its diagonal entries are averages under normalized area and under $S_\ell^2\dd V$, respectively. In particular $D_\ell$ selects the second state, and a test of the conformal position there gives precisely the uniform average. This also handles the two soft endpoint tests.
+
+On each of finitely many successive intervals use the real fields $(\kappa,b,c)$ of the corresponding increments in \eqref{jointgate}. By \eqref{oplimit} their product reduces to the product of the two-dimensional exponentials and inserted diagonal matrices. For (i) both endpoint vectors are $(1,0)$, and we divide by the product at zero fields with no insertions. For (ii), take normalized left and right eigenfunctions $l_\ell,r_\ell$ of $K_{\ell\gamma}$ with $\int l_\ell r_\ell=1$. They may be chosen so both are within $o(1)$ in $L^2$ of $J^0_\ell(1,1)^\mathsf T/\sqrt2$ by the norm convergence of the two spectral projections at zero extra fields. Indeed one can first normalize each in $L^2$ using positivity to fix its sign. Their mutual pairing tends to one. The stationary driven expectation is the same semigroup product between $l_\ell,r_\ell$, multiplied by $\exp(-t\La(\ell,0,0)/\epsilon)$. Consequently the limiting product is between $(1,1)^\mathsf T/\sqrt2$ on both sides and has a factor $\exp(-tr_0)$.
+
+Finally $B-r_0\mathrm{Id}$ is the matrix for a two-state process with jump weights $\cosh(b/2)$ and state potentials $C,\kappa/2$. These potentials are the cumulant rates of bulk Brownian increments and deterministic waist occupation, respectively. This gives the claimed joint law. Products with independent real fields in a neighborhood of the origin also give convergence of moments. In (ii) the zero-state endpoint projections restrict the product to its $00$ element. At zero fields it becomes $\frac12\exp(-u)\cosh u$, which gives \eqref{accept}. Division by this probability recovers the bridge.
+\end{proof}
+
+
+\paragraph{When an integer detector is sampled inside an excursion.}
+A sharp central detector is defined by the endpoint correction $P_\sharp(r)={\bf1}_{\{r>0\}}$ in place of $P$. Thus $J^\sharp=J+\Delta(P_\sharp-P)$, where $\Delta$ here means final value minus initial value and the difference of primitives is zero off the collar. This defines a net counter without differentiating a discontinuity. It is integer valued almost surely at each deterministic time, by lifting the radial phase modulo one. A more general fixed central detector has a bounded primitive $P_f(r)$ equal to $0$ and $1$ outside a fixed band and continuous except on a null set.
+
+Write $H_s=\tfrac12\sum_{j=1}^{N_s}S_j$. By Theorem~\ref{strobe} the reading of such a central detector has finite-dimensional limit
+\begin{equation}
+ H_s+\mathsf X_s U_s-\mathsf X_0 U_0,\qquad
+ U_s=P_f(\arsinh(\tan(x_s-\pi/2)))-\tfrac12,
+ \label{phasegate}
+\end{equation}
+where $x_s$ are independent uniform points in $(0,\pi)$ at distinct sample times, independent of the effective chain and its marks. Indeed $P_f-\widehat P_\ell$ tends to zero in bulk probability and tends to $P_f-1/2$ on the waist. At the two fixed endpoints of the bridge these extra terms vanish. When $P_f=P_\sharp$, each $U_s$ is an equiprobable half-sign. Its parity precisely cancels a half-step left over from an odd number of switches. If $U_s$ is nonconstant the central-detector limit is not stochastically continuous at any interior time with positive waist probability. Fast position fluctuations persist between arbitrarily close distinct scaled times. Thus the observation theorem cannot be upgraded to a c\`adl\`ag path limit for that detector.
+
+Assume $P_f(-r)=1-P_f(r)$ almost everywhere. Let $m(b)=\E\exp(bU)$, $m_j=\E U^j$ and $z=u\cosh(b/2)$. For an unfiltered stationary observation the moment generating function of the central counter is
+\begin{equation}
+ \frac{\ee^{-u}}{2}\left[(1+m(b)^2)\cosh z+2m(b)\sinh z\right].
+ \label{station}
+\end{equation}
+Its cumulants are
+\begin{equation}
+ \kappa_2=u/4+m_2,\qquad
+ \kappa_4=u/16+m_4-\tfrac32m_2^2(1-\ee^{-2u}).
+ \label{unc}
+\end{equation}
+This follows by multiplying the two endpoint vectors $(1,m(b))^\mathsf T/\sqrt2$ and expanding the logarithm. For the split detector $m=1$ and the ratio is $1/4$ at every $u>0$. For the sharp detector it is $(2u-1+3\ee^{-2u})/[8(u+1)]$. Conditioning both endpoints on the bulk instead gives \eqref{ratio} for either detector.
+
+These are finite-time differences between counters with identical long-time pressure at each fixed surface. Equation \eqref{accept} offers an alternative to exponential post-processing of passive trajectories if the driven dynamics can be realized. It concerns convergence of the listed observables after endpoint selection. It does not replace the exact likelihood ratio for the full finite-$\ell$ path law.
+
+
+\paragraph{An observable sum rule without a switching-rate fit.}
+Condition both endpoints on the bulk. Let $K=N_t/2$ be half the number of switches. Its mass at $k$ is $u^{2k}/[(2k)!\cosh u]$. Given $K=k\ge1$, the fraction of time spent in the waist has law $\mathrm{Beta}(k,k+1)$ independently of the switch signs. Indeed the ordered switch times have uniform spacings on a simplex and the chain spends $k$ of the $2k+1$ spacings in state $1$. The fraction is zero at $k=0$. Thus the distributional limit $Y$ of $\epsilon\ell W_T$ has conditional mean $tk/[2(2k+1)]$, and the limiting terminal $J$ is the sum of $2k$ independent half-signs. In particular
+\begin{align}
+ \Prob(J=j)&=I_{2|j|}(u)/\cosh u,\qquad j\in\Z,\nn\\
+ p:=\E(-1)^J&=\sech u,\qquad
+ d:=\E Y/t=\tfrac14(1-\tanh u/u),\nn\\
+ \E[Y(-1)^J]&=0,\qquad
+ \operatorname{Cov}(Y,J^2)=\tfrac{t}{16}(\tanh u/u-\sech^2u).
+ \label{parity}
+\end{align}
+Here $I_j$ is the modified Bessel function, obtained by the Fourier expansion of \eqref{even}. Conditional parity averages to zero whenever at least one pair of switches occurs. Thus $\E[\varphi(Y)(-1)^J]=\varphi(0)/\cosh u$ for bounded continuous $\varphi$. Using \eqref{ratio} for the variance and eliminating $u$ gives the following test directly on the surface:
+\begin{equation}
+ 4\operatorname{Var}(J_T)\left(1-4\frac{\ell\E W_T}{T}\right)
+ +\big(\E\cos(\pi J_T)\big)^2\ \longrightarrow\ 1 .
+ \label{sumrule}
+\end{equation}
+This holds at the critical winding bias with finite $0<u<\infty$, for the weighted Brownian law and for the endpoint-selected stationary protocols of Theorems~\ref{strobe} and \ref{local}. The latter assertion uses the moment bounds proved below. The test needs the length calibration of the winding and the unit of a net traversal, but no estimate of the rate $r_0$.
+
+\paragraph{Counting zeros and parity.}
+A complementary signature uses the zeros of the generating function in the complex counting field \cite{FG,YT}. In one imaginary period of the bridge law, \eqref{even} has the simple zeros
+\begin{equation}
+ b=i\pi\ \pm\ 2\arsinh\!\left(\frac{(n+1/2)\pi}{u}\right),\qquad n=0,1,2,\ldots .
+ \label{zeros}
+\end{equation}
+In contrast the unfiltered split-detector limit is zero-free. These are also local limits of counting zeros of the exact tilted ensembles. Indeed their entire moment functions converge locally uniformly in complex $b$, by convergence at every real field, the bound by real exponential moments on vertical strips, and the normal family theorem. Small circles about the simple zeros then give convergence with multiplicity. One may use the sharp integer detector in the bridge to retain exact imaginary periodicity before the limit. The zeros closest to the imaginary axis approach $i\pi$ at distance $\pi/u+O(u^{-3})$ as $u$ grows after the geometric limit. This statement concerns the finite-time counting function. It does not require a complex eigenvalue crossing on the finite surface.
+
+
+\subsection{A local drive and a logarithmic shift}\label{control}
+
+Optimal control formulations of driven processes \cite{CTcontrol}, approximate auxiliary dynamics \cite{Ray}, and learned control forces \cite{Yan} offer ways to sample rare events. Here the local geometry supplies an explicit approximate drift. We quantify its error on the entire path law and separately justify convergence of the unbounded observables.
+
+The exact driven process requires a global eigenfunction. We show that a force specified on the collar alone yields the same observations on the switching clock. The construction also resolves the leading finite-size displacement of the transition. The argument below uses only a winding bias. Write
+\[
+ a=1+\epsilon\kappa,\qquad L=L(\kappa,0,0),\quad
+ \delta_*=2L-\kappa>0,\qquad L\delta_*=2r_0^2,\qquad
+ \bar a=1-\epsilon\delta_* .
+\]
+Choose a fixed regular core with interface at $|r|=w-R_0$. Put $y=x-S=\arctan(\sinh r)$ on its complementary collar and $D_*=\cos(\bar a S)$. Introduce a continuous amplitude $f$, a normalized density and a velocity by
+\begin{align}
+ f&=\cos(\bar a y)/D_* \ \text{on the collar},\qquad
+ f=1\ \text{on the core},\qquad M_f=\int f^2,\qquad
+ \rho_f=f^2/M_f,\nn\\
+ v_f^\flat&=\bar a\ell\,\dd\theta\ \text{on the collar},\qquad
+ v_f=0\ \text{on the core}.\label{explicitforce}
+\end{align}
+The proposed drift is $v_f+\nabla\log f$. It is bounded on each fixed geometry. Its stationary density is $\rho_f$ since $\rho_f v_f$ is divergence free, including across the interface by tangency. Piecewise definitions of the drift are harmless. Bounded change of drift from Brownian motion gives the diffusion law, and the weak stationary equation holds by integration by parts.
+
+\begin{thm}[Local control and finite-size response]\label{local}
+Let $\mathbb P^{f}$ be this diffusion in its stationary law and $\mathbb P^{\rm dr}$ the stationary driven process of the exact winding tilt $\ell a\gamma$. For $\kappa$ in a fixed compact interval one has, with the total variation convention $\sup_E|\Prob_1(E)-\Prob_2(E)|$,
+\begin{equation}
+ \norm{\mathbb P^f_{[0,T]}-\mathbb P^{\rm dr}_{[0,T]}}_{\rm TV}
+ \le C\left(\sqrt\epsilon+\epsilon\sqrt T\right),\qquad T\ge0 .
+ \label{tv}
+\end{equation}
+In particular the full path laws are asymptotically equivalent whenever $\ell T\to0$. At $\kappa=0$ the local process, with or without the endpoint tests of Theorem~\ref{strobe}, gives the same finite-dimensional limits and moments on the switching clock.
+
+Put $s_\ell=8r_0^2\epsilon\log(1/\ell)$. Locally uniformly in $\kappa$, including any fixed number of derivatives in $\kappa$,
+\begin{equation}
+ \epsilon^{-1}\La(\ell(1+\epsilon\kappa),0,0)
+ = L(\kappa-s_\ell,0,0)+O(\epsilon).
+ \label{shift}
+\end{equation}
+Consequently the winding field $a_{\rm mid}$ at which the exact driven current has $\ell q=1/4$ and the entropy production at $a=1$ satisfy
+\begin{align}
+ a_{\rm mid}&=1+8r_0^2\ell\log(1/\ell)+O(\ell),\nn\\
+ \sigma_\ell(1)&=\tfrac12-r_0\sqrt\ell\log(1/\ell)+O(\sqrt\ell).
+ \label{shiftobs}
+\end{align}
+\end{thm}
+
+\paragraph{The trial pressure.}
+The winding rate is $q_f=\bar a\int_{-S}^S f^2\,\dd y/M_f$. The reward minus relative entropy per unit time of the trial process is
+\begin{equation}
+ \mu=\ell a q_f-\tfrac12\int\rho_f|v_f+\nabla\log f|^2
+ =\frac{\ell}{2M_f D_*^2}
+       \left[\bar a(a-\bar a)m+a\sin(\bar a m)\right].
+ \label{mu}
+\end{equation}
+Here $m=2S$ and we used the orthogonality of the radial and angular components. In particular $\La\ge\mu$. Write
+$z_*=4r_0^2/\delta_*^2$, $x_*=z_* /(1+z_*)=2\partial_\kappa L$.
+The volume calculation to one more order than in \eqref{profilelim} gives
+\begin{align}
+ M_f&=A(1+z_*)+2Az_*\delta_*\epsilon\log(1/\ell)+O(\epsilon),\label{masscorr}\\
+ \mu&=\epsilon L-2L\delta_* x_*\epsilon^2\log(1/\ell)+O(\epsilon^2).
+ \label{mucorr}
+\end{align}
+Indeed $D_*=\pi\delta_*\epsilon/2+O(\epsilon^2)$ and
+\[
+ M_f-A=\frac{\ell}{D_*^2}
+  \int_{-S}^S\frac{\cos^2(\bar a y)-\cos^2(\bar a S)}{\cos^2 y}\,\dd y .
+\]
+The integral at $\bar a=1$ is $2S-2\cos^2 S\tan S=\pi+O(\ell)$. Its linear term in $1-\bar a$ has coefficient
+\[
+ 4\int_0^S y\tan y\,\dd y-2S\sin(2S)\tan S
+ =2\pi\log(1/\ell)+O(1)
+\]
+by integration by parts and $\cos S\asymp\ell$. The remainder of the numerator is $O(\epsilon^2(S-|y|))$ using uniform smoothness of its second parameter derivative in $y$. Its integral against $\sec^2 y$ is $O(\epsilon^2\log(1/\ell))$. This proves \eqref{masscorr}. The numerator of \eqref{mu} after division by $2D_*^2$ but before division by $M_f$ is $A(1+z_*)L\epsilon+O(\epsilon^2)$, proving \eqref{mucorr}.
+
+
+\paragraph{A residual estimate keeping the logarithmic term.}
+We give estimates also for complex $\kappa$ in a sufficiently small fixed disc around any real value, using the continued square root in $L$. All quadratic expressions involving parameters or $f$ then use bilinear continuation, e.g.\ $M_f=\int f^2$. The formulas \eqref{mu}--\eqref{mucorr} hold as analytic identities and uniform estimates there. With $d(y)=\cos y$ on the collar, $|f|\asymp(\epsilon+d)/\epsilon$ and $f$ is uniformly close to its real-center value in relative error on shrinking the disc. In particular $\Re f^2\ge c|f|^2$. These facts follow from the cosine formula near its two simple endpoint zeros in the limit, or from boundedness of $\partial_\kappa\log f$ there.
+
+For $v\in H^1$ define
+\[
+ N_v=\int|f|^2 |v|^2,\qquad E_v=\int|f|^2|\dd v|^2,
+ \qquad h=\frac1{|K_{\ell,R_0}|}\int_{K_{\ell,R_0}}v .
+\]
+We use the following consequences of Poincar\'e, trace and Hardy estimates:
+\begin{align}
+ |h|^2&\le C N_v,\quad
+ \norm{v-h}_{L^2(\dd V)}^2+\sum_{\pm}
+      \norm{v(\pm S,\cdot)-h}_{L^2(\dd\theta)}^2\le C E_v,\nn\\
+ \sup_{|y|\le S}\norm{v(y,\cdot)-h}_{L^2(\dd\theta)}^2
+ &\le C E_v/\epsilon,\qquad
+ \int_{-S}^S\int_0^1|v|^2\,\dd\theta\,\dd y\le C N_v.
+ \label{vbound}
+\end{align}
+For the second line integrate the radial derivative from the trace and use $\int_{-S}^S(\ell |f|^2)^{-1}\dd y=O(1/\epsilon)$. The final bound uses $\ell|f|^2\sec^2y\ge c$.
+
+For a scalar function $p$ let $\mathcal B(p)$ denote
+\begin{align}
+ &\int_{\rm core}(a^2|\ell\gamma|^2/2-\mu)p\,\dd V
+ +\frac{\ell\bar a\tan(\bar a S)}2
+      \int_0^1[p(-S,\theta)+p(S,\theta)]\,\dd\theta \nn\\
+ &\qquad+\int_{-S}^S\int_0^1
+ \left[\frac{\ell(a^2-\bar a^2)}2 f^2-\mu\ell f^2\sec^2 y\right]
+             p\,\dd\theta\,\dd y .
+ \label{resB}
+\end{align}
+It is the zeroth-order term on integrating the symmetric part of $K_{\ell a\gamma}-\mu$ by parts between $f v$ and $f w$ with $p=vw$. The trace contribution comes from $f'(-S)=-f'(S)=\bar a\tan(\bar a S)$. In particular
+\[
+ \mathcal B(1)=\tfrac12\int f^2(\ell a\gamma-v_f^\flat)
+                 \cdot(\ell a\gamma-v_f^\flat)=O(\epsilon^2)
+\]
+by \eqref{mu}. Products here use the metric extended bilinearly. We claim
+\begin{align}
+ |\mathcal B(v)|&\le C(\epsilon^2\sqrt{N_v}+\epsilon\sqrt{E_v}),\label{linear}\\
+ |\mathcal B(|v|^2)|&\le C(\epsilon^2N_v+\epsilon\sqrt{N_vE_v})+o(1)E_v .
+ \label{quad}
+\end{align}
+
+To see the cancellation, put $B_*=\ell/D_*^2=O(1)$. The volume and positive collar densities in \eqref{resB} have the decompositions
+\begin{align}
+ \ell f^2\sec^2 y&=\ell\sec^2 y+B_*+R_1(y),
+ &\int |R_1|\,\dd y&\le C\epsilon\log(1/\ell),\nn\\
+ \ell(a^2-\bar a^2)f^2/2&=2\epsilon L B_* \cos^2 y+R_2(y),
+ &\sup |R_2|&\le C\epsilon^2.
+ \label{decB}
+\end{align}
+The first bound follows by the expansion used for \eqref{masscorr}, taking absolute values of the error terms. The second uses $\kappa+\delta_*=2L$. After including the core and the traces, $\mathcal B$ thus has the following leading terms:
+\[
+ \epsilon L\left[
+ \tfrac A2\sum_\pm\int p(\pm S,\theta)\,\dd\theta
+ -\int p\,\dd V
+ +B_*\int_{-S}^S\int_0^1 \cos(2y)p\,\dd\theta\,\dd y\right].
+\]
+Indeed the coefficient of each trace is $\epsilon L A/2+O(\epsilon^2)$. The total variation of the remaining coefficient measures is $O(\epsilon^2\log(1/\ell))$. On the core their densities relative to volume are bounded by the same order.
+
+Apply this decomposition to $p=v-h$ and $p=|v|^2-|h|^2$, handling the constants by $\mathcal B(1)$. The trace and full-volume terms in brackets are bounded by $C\sqrt{E_v}$ and $C\sqrt{N_vE_v}+C E_v$, respectively for the linear and quadratic tests, by \eqref{vbound}. For the oscillatory term integrate by parts with primitive $\sin(2y)/2$, which is $O(\ell)$ at the endpoints and bounded by $d(y)$ throughout. Since $\ell|f|^2\ge c d^2$, Cauchy--Schwarz gives the same bounds. Finally the remainders act on the two tests with bounds
+\[
+ C\epsilon^2\log(1/\ell)\sqrt{E_v/\epsilon},
+ \qquad C\epsilon^2\log(1/\ell)
+     \left(\sqrt{N_v E_v/\epsilon}+E_v/\epsilon\right)
+\]
+by the second line of \eqref{vbound}. This proves \eqref{linear}--\eqref{quad}. Subtracting the constant before estimating the remainders is essential at order $\epsilon^2$.
+
+
+\paragraph{Consequences on the real axis.}
+For real parameters, applying \eqref{quad} to the real Rayleigh numerator evaluated at $fv$ gives
+\[
+ \tfrac12\int \left(|\ell a\gamma|^2 |fv|^2-|\dd(fv)|^2\right)
+ \le(\mu+C\epsilon^2)N_v-c E_v .
+\]
+In particular
+\begin{equation}
+ 0\le \La(\ell a,0,0)-\mu\le C\epsilon^2.
+ \label{loss}
+\end{equation}
+For a positive right or left eigenfunction $fv$ of unit norm this yields $E_v=O(\epsilon^2)$. Hence $\int f^2|v-h|^2=O(\epsilon)$ by \eqref{vbound} and bounded mass. Both eigenfunctions are within $O(\sqrt\epsilon)$ in $L^2$ of $f/\sqrt{M_f}$. Their normalized product and $\rho_f$ therefore differ in $L^1$ by $O(\sqrt\epsilon)$.
+
+For a common starting law $\rho_f\dd V$ the relative entropy of the trial process against the driven dynamics over $[0,T]$ is exactly $T(\La-\mu)$. This follows from the fixed-start driven likelihood ratio and the relative entropy of the trial drift against Brownian motion. The difference of the two endpoint log-eigenfunctions has zero trial expectation by stationarity. Pinsker's inequality gives the second term of \eqref{tv}. Changing only the initial law of the driven process costs at most its initial total variation distance by the Markov property, giving the first term.
+
+\paragraph{Why derivatives of the logarithmic correction converge.}
+A real estimate on the pressure alone would not give the precision in \eqref{shiftobs}. We justify analytic continuation of the error to a fixed complex neighborhood. Fix a real center $\kappa_0$. The resolvent of $\mathcal A(\kappa_0)=K_{\ell a(\kappa_0)\gamma}/\epsilon$ is uniformly bounded on a sufficiently small fixed circle around $L(\kappa_0,0,0)$ by Proposition~\ref{op} and
+\[
+ (z-\mathcal A)^{-1}=(\ee^z-\exp\mathcal A)^{-1}
+ \int_0^1\ee^{(1-s)z}\exp(s\mathcal A)\,\dd s .
+\]
+Choose the circle so its exponential avoids both limiting nonzero eigenvalues and its interior separates the larger generator eigenvalue. The bounded semigroup estimate holds down to $s=0$. The resolvent is also uniformly bounded from $L^2$ to ordinary $H^1$ by taking its real energy identity and using $\norm{\ell\gamma}_\infty=O(1)$. Now
+$\mathcal A(\kappa)-\mathcal A(\kappa_0)$ has $H^1$ to $L^2$ norm at most $C|\kappa-\kappa_0|$ on a fixed neighborhood. Indeed $\ell\gamma$ is bounded and its divergence vanishes on the collar and is bounded on the fixed smooth core. A Neumann series and the contour integral give a simple analytic eigenvalue $\lambda(\kappa)/\epsilon$ and a rank-one projection differing from its real-center projection by $O(|\kappa-\kappa_0|)$ in operator norm. At real fields near the center it is the principal eigenvalue by continuity and the uniform real estimate. After taking the disc small enough one can choose an eigenfunction $fv$ with
+\[
+ N_v=1,\qquad \left|\int f^2v\right|\ge c>0 .
+\]
+Indeed apply the projection to the normalized real-center eigenfunction and use its proximity to the corresponding amplitude, along with the uniform relative continuity of $f$ in $\kappa$.
+
+Test the unscaled eigenvalue equation bilinearly against $f$ and $f\bar v$. The symmetric gradient contribution is zero for the first test and $-\int f^2|\dd v|^2/2$ for the second. The remaining zeroth-order terms after subtracting $\mu$ obey \eqref{linear} and \eqref{quad}. The skew part of the weak form is
+\[
+ \frac{a}{2}\int f^2\ell\gamma\cdot(w\,\dd v-v\,\dd w),
+ \qquad w=1\ \text{or }\bar v.
+\]
+On the core it is $O(\ell\sqrt{E_v})$ for both tests. On the collar it is zero for the first by angular periodicity. For the second subtract the angular mean before using angular Poincar\'e. The resulting absolute bound is
+$C\int |f|^2 |v_\theta|^2\,\dd y\,\dd\theta\le C\ell E_v$.
+Thus the first test gives $|\lambda-\mu|\le C(\epsilon^2+\epsilon\sqrt{E_v})$. The second, using $\Re f^2\ge c|f|^2$, gives
+\[
+ c E_v\le C(|\lambda-\mu|+\epsilon^2+\epsilon\sqrt{E_v})+o(1)E_v.
+\]
+It follows that $E_v=O(\epsilon^2)$ and $\lambda-\mu=O(\epsilon^2)$ uniformly in the complex disc. Cauchy's inequalities on smaller discs give this precision for every fixed derivative. A finite cover suffices for real compact intervals. Combining with \eqref{mucorr}, $L\delta_*=2r_0^2$ and $x_*=2\partial_\kappa L$ proves \eqref{shift} by Taylor expansion. In particular $\ell q=\partial_\kappa L(\kappa-s_\ell,0,0)+O(\epsilon)$ and $\partial^2_\kappa L(0,0,0)=1/(16r_0)$. Local monotonicity and convexity give the unique midpoint and \eqref{shiftobs}.
+
+
+\paragraph{Uniform integrability for the local drive.}
+Total variation on a finite scaled interval gives the law of the counters but does not control unbounded moments. We supply that step. In $L^2(\rho_f\dd V)$ the real tilt by a one-form $\eta$ of the local diffusion has symmetric quadratic expression
+\[
+ \int \rho_f\left[\left(\tfrac12|\eta|^2+\eta(v_f)\right)|u|^2
+ -\tfrac12|\dd u|^2\right].
+\]
+This follows by integration by parts, using the stationary velocity $v_f$. For an additional winding field of order $\epsilon\ell$ or a compact core field of order $\sqrt\epsilon$ the positive potential is $O(\epsilon)$, using $|v_f|\le C$ and its vanishing on the core.
+
+For a traversal field $b$ choose the radial coordinate
+\[
+ z(y)=\frac1Z\int_{-S}^y f^{-2}\,\dd y',\qquad
+ Z=\int_{-S}^S f^{-2}\,\dd y\asymp\epsilon .
+\]
+Using $\eta=b\,\dd z$ in the collar and zero elsewhere changes the original primitive by a bounded function. Its positive potential and the negative radial energy together are
+\[
+ \frac{\ell}{2M_f Z}\int_0^1\int_0^1
+       \left[b^2 |u|^2-|u_z|^2\right]\dd z\,\dd\theta .
+\]
+For small $|b|$, use $\int_0^1|u|^2\dd z\le2|u(0)|^2+2\int_0^1|u_z|^2\dd z$ and the core trace bound. The prefactor is $O(\epsilon)$, so the resulting trace gradient term is absorbed by the negative core energy. This gives growth at most $C\epsilon$ in the weighted norm. The same bound on exponential moments over times $O(1/\epsilon)$ follows for the split gate and all fixed central detectors by bounded endpoint changes. H\"older's inequality handles a finite number of fields or sampling times. Uniform exponential integrability in a neighborhood of zero now gives the moment claim, including after conditioning on an event of limiting probability bounded away from zero. This completes Theorem~\ref{local}.
+
+In particular the local prescription only uses area and collar geometry. At $\kappa=0$ it has stationary entropy production
+$2\ell\bar a^2\int_{-S}^S f^2\,\dd y/M_f
+=\tfrac12-r_0\epsilon\log(1/\ell)+O(\epsilon)$.
+Its entropy rate relative to the exact driven diffusion is instead $O(\ell)$. Both formulas use stationary initial conditions.
+
+
+\section{Arbitrarily large homology vectors}\label{large}
+
+Define the bulk mass norm on $\VV$ by
+\begin{equation}
+ \mathcal S_N(\xi)=\inf_{\omega}\int_N|\omega| ,
+ \qquad \omega\in C_c^\infty(T^*N),\quad
+ \dd\omega=0,\quad \int_N\zeta_c\wedge\omega=\ip{c}{\xi}\ \text{for every }c.
+ \label{massnorm}
+\end{equation}
+This norm allows transport through any fixed part of the two-cusped bulk. It is finite by compact representatives and nondegenerate by pairing against a fixed basis. Its dual description uses compactly supported closed forms of sup norm at most one. We include the argument to address the punctures.
+
+Let a supporting linear functional $c$ have $\ip{c}{\xi}=\mathcal S_N(\xi)$ and dual norm at most one. Its action on compact closed flux forms is bounded by their $L^1$ norm. Hahn--Banach followed by $L^1$ duality gives a measurable form $\eta$ of norm at most one a.e.\ representing that action by wedge pairing. Testing against compact exact fluxes shows $\dd\eta=0$ distributionally. Moreover $\eta-\zeta_c$ pairs to zero against all compact closed flux forms, so it is $\dd\phi$ for a locally Lipschitz function. One justification is to take Lipschitz primitives on coordinate balls by local mollification. Their differences are constants on connected overlaps, and a partition of unity gives a smooth representative of the resulting class differing by an exact Lipschitz differential. Ordinary de Rham duality with compact support makes this smooth class zero.
+
+Clamp $\phi$ at levels beyond its range on a compact neighborhood of $\operatorname{supp}\zeta_c$. This preserves the gradient bound for $\zeta_c+\dd\phi$ since only the ends are modified. Cut the now bounded primitive to zero over a sufficiently long interval of cusp distance, increasing the bound by at most $\epsilon$. Local mollification on a finite cover of the compact transition set and core, followed by a partition of unity, increases it by at most another $\epsilon$. Indeed the smooth metric and $\zeta_c$ vary uniformly little inside small charts, and the derivatives of the partition multiply uniform approximation errors. Rescaling gives smooth compact test forms of sup norm at most one and pairings approaching $\mathcal S_N(\xi)$. This proves the asserted duality.
+
+Set $D=\ell |q|+2w|I|$ and $P=D+\mathcal S_N(\xi)\to\infty$. We prove the remaining assertions of Theorem~\ref{tMacro}.
+
+\paragraph{Lower bound.}
+For an arbitrarily small fixed error select a compact test form as above, transferred to the core, denoted by $\eta_0$. For uniformity in direction one can select a finite family by compactness of the unit sphere. Shrink the inner collar by a fixed amount so it misses all these supports. Take
+\[
+ \eta=\eta_0+\ell\sgn(q)\gamma+\sgn(I) f_0(r)\,\dd r,
+ \qquad |f_0(r)|\le|\tanh r|,\quad \int f_0=2w-O(1).
+\]
+Use a smooth nonnegative cutoff of $|\tanh r|$ near zero and at the two ends. On the inner collar $\tanh^2r+\sech^2r=1$, so $|\eta|\le1$. Elsewhere $\norm{\eta}_\infty\le1+o(1)$ by smooth convergence. The crossing period of $\eta_0$ is bounded. Consequently the pairing is at least $D-O(|I|)+\mathcal S_N(\xi)-\epsilon\norm{\xi}$. Optimizing a scalar multiple using \eqref{Ray} gives
+$\G\ge \ip{[\eta]}{h}^2/(2\norm{\eta}_\infty^2)$ whenever the form is nonzero. Since $|I|/P\le1/(2w)$ this yields the desired lower bound. For bounded $I,\xi$ omit $\eta_0$. The norm is then at most one everywhere for small $\ell$, and the pairing is $D-O(1)$.
+
+\paragraph{Upper bound.}
+Choose compact fluxes for $\xi$ of mass at most $\mathcal S_N(\xi)+\epsilon\norm{\xi}$. They may be taken with uniformly bounded smooth norms after division by $\norm{\xi}$ at fixed accuracy. Indeed finitely many near-minimizers on the unit sphere suffice after a small correction from a fixed smooth basis. Transfer to the core. The resulting flux has zero crossing and may carry an additional waist coordinate $q_0=O_\epsilon(\norm{\xi})$. For nonzero $\xi$ use an unnormalized density
+\[
+ \rho_\xi=\norm{\xi}\sqrt{|\omega_\xi/\norm{\xi}|^2+\epsilon^2}
+\]
+on the entire surface. Its mass and unnormalized kinetic integral are at most $\mathcal S_N(\xi)+O(\epsilon)\norm{\xi}+o_\ell(1)\norm{\xi}$ at fixed accuracy, and its amplitude gradient energy is $O_\epsilon(\norm{\xi})$.
+
+For the crossing flux $I\gamma$ take the unnormalized density
+$1+|I|/(\ell\cosh r)$ on the inner collar with a smooth positive extension of the second coefficient bounded above and below on the fixed core. Its mass and kinetic integral are each at most $2w|I|+O(1+|I|)$, and its amplitude gradient energy is $O(1+2w|I|)$. For the remaining winding choose a smooth bump $\psi$ in $(-1,1)$ with $\int\psi^2=1$. Put
+\[
+ \delta_0=(1+P)^{-1/2},\quad
+ f_\delta(r)=\delta_0^{-1}\psi^2(r/\delta_0),\quad
+ \omega_1=-(q-q_0)f_\delta\,\dd r,\qquad \rho_1=|q-q_0|f_\delta .
+\]
+Its mass and kinetic integral both equal
+$\ell |q-q_0|(1+O(\delta_0^2))$, and the amplitude gradient energy is $O(\ell |q-q_0|/\delta_0^2)$.
+
+Sum all active densities and fluxes using subadditivity as before. Write $M_0$ for total unnormalized mass, $K_0$ for the kinetic integral and $U_0$ for amplitude gradient energy. The cost after density normalization is
+\[
+ \tfrac12(M_0 K_0+U_0/M_0).
+\]
+Here $M_0$ is comparable to $P$ at fixed accuracy by the mass norm definition, the crossing mass and $\ell |q_0|=o(P)$. Both $M_0$ and $K_0$ are at most $P+O(\epsilon)P+o(P)$, and $U_0=O_\epsilon(P^2)$. This gives the desired upper bound on sending $\epsilon\downarrow0$. For bounded $I,\xi$ a fixed representative suffices. Then $M_0=D+O(1)$, $K_0\le D+O(1)$ and $U_0=O(D^2)$, giving the sharper error.
+
+\section{Twists and the geometric optimization question}\label{twist}
+
+Choose the sign of the integer twist $n_\ell$ so that a vector with original coordinates $(q_0,I,\xi)$ has reduced coordinates $(q_0+n_\ell I,I,\xi)$. Write the signed Fenchel--Nielsen displacement in length units as $\tau_\ell=\ell(n_\ell+\delta_\ell)$ with $|\delta_\ell|\le1/2$. This convention fixes the sign in the following exact transformation laws:
+\begin{align}
+ G_\ell^{\rm orig}(q_0,I,\xi)&=\G(q_0+n_\ell I,I,\xi),\\
+ \Lambda_\ell^{\rm orig}(u,v,c)&=\La(u,v-n_\ell u,c).
+ \label{shear}
+\end{align}
+The same change applies to $Q_\ell$. Thus even infinitely many turns are covered. The bounded residual twist affects the choice of representatives, while every leading coefficient proved above is unchanged in the reduced marking.
+
+For the counters choose $W^{\rm orig}=W-n_\ell J$. If $\ell n_\ell\to\tau$ the middle row of Theorem~\ref{tTime} changes $Y$ to $Y-\tau Z$ and the last row changes $B^1$ to $B^1-\tau B^2$. In particular a change of marking can create a covariance. If $|\ell n_\ell|\to\infty$ these scaled original waist counters are no longer tight at positive times, and division by $\ell n_\ell$ yields the negative of the corresponding traversal limit. In the first row $J=0$ with probability tending to one, even at finitely many observation times. Indeed outside endpoints in the central transition, whose total probability is $O(\ell)$ by stationarity, $J$ is integer valued and converges to zero in probability. Thus arbitrary additional turns leave that weak limit unchanged. This last statement does not extend to high moments.
+
+For a fixed original vector with $I\ne0$, the estimates in Theorem~\ref{tMacro} and \eqref{Q} give, for any sequence of twist lengths,
+\begin{equation}
+ G_\ell^{\rm orig}\sim\tfrac{I^2}{2}(2w+|\tau_\ell|)^2,\qquad
+ Q_\ell^{\rm orig}\sim\frac{A I^2}{2\ell}\left(\pi+\frac{\tau_\ell^2}{\pi}\right).
+ \label{fixed}
+\end{equation}
+It follows that $G_\ell^{\rm orig}\to\infty$ while $G_\ell^{\rm orig}/Q_\ell^{\rm orig}\to0$, since the ratio is at most of order $\ell(1+w^2)$. For $I=0$ and $\xi\ne0$ the limit of the rate is $\lambda_N^*(\xi)$ by \eqref{support}. For a pure nonzero waist current the ratio tends to $2\pi F^*(q_0,0)/(Aq_0^2)<1$. Strictness follows from $a\tan(\pi a/2)/A>\pi a^2/(2A)$ for $0<|a|<1$ and the interior maximizer.
+
+Galkin and Mariani \cite[Sec.~3.3]{GM} ask how to formulate a metric maximization principle for homology fluctuations, mentioning hyperbolic surfaces and the normalization by $Q$. Given a fixed nonzero real class on a marked closed surface one can choose a simple nonseparating curve with nonzero intersection, for instance a member of a symplectic simple-curve basis. Pinching it proves that the unnormalized rate has no finite upper bound even at fixed curvature, area and genus. Equation \eqref{fixed} also shows why the normalized problem is different. This one-curve result by itself does not optimize the normalized ratio on the whole of marked moduli space.
+
+\section{Scope and diagnostics}
+
+The three clocks are predictions for a specific stationary preparation and for the closed-form counters in \eqref{counter}. A measurement based on raw level recrossings would fail even at fixed geometry. A practicable signature is the simultaneous appearance of the variance rates, the probability of a nonzero signed passage and the mixed fourth cumulant. In the critical regime the probability of a nonzero net passage by scaled time $t$ is
+$1-\ee^{-t/(\pi A)}I_0(t/(\pi A))$, with $I_0$ the modified Bessel function. It is smaller than the probability of any passage. The phase diagram tests a different protocol, a long-time bias at fixed geometry followed by geometric degeneration.
+
+The assumption of a connected limiting core is decisive in the two-trace estimate. A separating pinch can retain two independent boundary amplitudes and cannot be inserted into the same scalar formula. Simultaneous pinching at several rates requires further analysis. The genus-two study tests finite-geometry dependence on one explicit family. Cases with further degenerating handles or a different clock can have other limiting counters.
+
+
+\section{Numerical test on a closed genus-two surface}\label{num}
+
+The critical law can be tested without a path sampler resolving very rare positive windings. We solve the tilted diffusion equation on a closed hyperbolic surface of area $4\pi$. The mesh contains both handles. The calculations use two conforming Galerkin spaces and retain the angular degrees of freedom. The limiting boundary conditions and the entries of \eqref{two} are not used to evolve the mesh.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{genus-two.pdf}
+ \caption{Numerical check on the genus-two double. Symbols give finite-element results from the collar-adapted discretization with $n=8$. Curves are the limits in Theorem~\ref{tWindow}. (a,b) Stationary driven currents at $b=1.2$ as the waist field crosses the window. (c) Finite-time cumulant ratio for the normalized ensemble $\exp(\ell W_T)$, with no traversal bias. The horizontal dotted line is $1/4$. The latter data use derivatives of the finite-time evolution, independently of the stationary eigenvectors.}
+ \label{numfig}
+\end{figure}
+
+\paragraph{Geometry.}
+Take two identical pairs of pants with boundary lengths $(\ell,2B,2B)$, $B=1.1$. Glue corresponding cuffs by reflection with zero twist. Cutting along the orthogonal seams gives four identical right-angled hexagons, each of area $\pi$. A reflection bisects each hexagon. In one half take $0\le y\le1$, $0\le r\le R(y)$ with metric $\dd r^2+a_0^2\cosh^2r\,\dd y^2$, $a_0=\ell/4$. Let
+\[
+ T_0=\tanh a_0,\qquad H=1-\tanh^2B\,T_0^2,\quad
+ K=(1-T_0^2)/H,\quad
+ y_*=\frac{\operatorname{arctanh}[(1-\tanh^2 B)T_0/H]}{a_0}.
+\]
+The roof is given by
+\[
+ \tanh R(y)=
+ \begin{cases}
+ \sqrt K\cosh(a_0 y),&0\le y\le y_*,\\
+ \sqrt H\cosh(a_0(1-y)),&y_*\le y\le1 .
+ \end{cases}
+\]
+These are geodesic arcs. In the hyperboloid coordinates
+$(\cosh r\cosh(a_0y),\cosh r\sinh(a_0y),\sinh r)$ each is the intersection with a plane through zero. The normals are orthogonal because $\sqrt{HK}\cosh a_0=1$. The second arc has length $B$ by hyperbolic distance between its endpoints. The first joins the two regular cuffs after reflection. The code checks the length, right angle and area by quadrature.
+
+The mesh splits the angular range at $y_*$, uses about $n$ subintervals per half-hexagon and $\lceil nw\rceil$ radial intervals from the waist to $r=w$. Beyond $w$ it uses $n+2$ layers mapped to the roof. Front and back hexagons are glued along the seams, opposite pants along all three cuffs. The identified mesh has Euler characteristic $-2$. Log transitions around the short cuff and across it are $u$ and $v$. A convenient representative has angular primitive increasing by one turn around the collar, with the jump on the right seam extended to a regular cuff. A cycle crossing the waist and returning through that regular cuff can stay on the same face. The radial primitive increases by one between the two sides. The two independent core periods can be taken zero. This fully specifies a flat connection compatible with the reduced marking.
+
+\paragraph{Two Galerkin checks.}
+The first implementation uses piecewise bilinear elements in local parallel frames. Cell stiffness and mass entries are weighted by $\exp(u\Delta A+v\Delta P)$, differences of local nodal primitives. The differences agree on shared edges and chart changes are constant. Generalized eigenvalues satisfy $(K+\Lambda M)x=0$ with $K$ including the factor $1/2$. The second implementation uses the covariant weak form on the core and separates the constant angular vector by a change of basis on every ring. No remaining angular vector is discarded. In the conformal radial coordinate on each subinterval, basis functions interpolate the endpoint data using solutions of $\phi''+\phi=0$. This represents the critical radial mode exactly and removes a loss of precision from subtracting large nearly equal angular matrix entries.
+
+For clarity, if $T_\theta$ denotes angular mass and $H_\theta$ the angular stiffness for $\partial_\theta+u$ tested with $\partial_\theta-u$, the collar stiffness in the second space is
+\[
+ \tfrac12\left\{\ell S_x\otimes T_\theta+
+       M_x\otimes(\ell T_\theta+\ell^{-1}H_\theta)\right\},
+ \quad
+ (S_x)_{\rm cell}=\frac1{\sin h}
+ \begin{pmatrix}\cos h&-1\\-1&\cos h\end{pmatrix}.
+\]
+Here $h$ is the conformal step and $M_x$ the flat radial mass. This follows by integrating $\phi''=-\phi$ by parts. On the constant angular mode the second tensor factor in parentheses is $\ell[1-(u/\ell)^2]$. The evolution mass uses the hyperbolic weight in \eqref{strip}. Local radial log transitions are applied by diagonal conjugation of the cell matrices. All angular and radial basis changes preserve the gluing of traces.
+
+For stationary currents we differentiate the discrete principal eigenvalue by the left and right eigenvector formula. For finite-time cumulants we expand the semidiscrete equation $M(b)\dot U=-K(b)U$ to degree four in $b$. The coefficient equations form a lower triangular block problem, evolved from a constant nodal vector with a rational Krylov projection. Both the initial and final testing vectors are the interpolated constants in the physical gauge. For the finite-time calculation the radial primitive is supported in $|r|\le1$ and uses the smoothstep polynomial $3y^2-2y^3$ on a half-transition. This is $C^1$ piecewise smooth, sufficient by the same bounded gauge argument as in Sec.~\ref{tools}. The derivatives include those of the final mass pairing. Coefficients of the logarithm of the normalized moment function give the cumulants.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+\toprule
+$\ell$ & nodes & $\La/\sqrt\ell$ & $\ell q$ & $\kappa_4/\kappa_2$ at $u=1$ &
+ $\kappa_4/\kappa_2$ at $u=5$\\
+\midrule
+$3\times10^{-2}$ &3198&0.15705&0.23443&0.43778&0.07834\\
+$10^{-3}$ &4926&0.17492&0.23766&0.57732&0.16878\\
+$10^{-4}$ &6078&0.18246&0.24369&0.62452&0.21199\\
+$10^{-5}$ &7294&0.18614&0.24725&0.64760&0.23450\\
+$10^{-6}$ &8446&0.18770&0.24890&0.65745&0.24438\\
+\midrule
+Limit & &0.18867&0.25000&0.66358&0.25068\\
+\bottomrule
+\end{tabular}
+\caption{Two protocols on the same mesh with $n=8$. Pressure and mean use $\kappa=0$ and $b=1.2$. The last two columns use the finite-time waist-only bias and $u=T\sqrt{\ell/(\pi A)}$.}
+\label{numtab}
+\end{table}
+
+\paragraph{Resolution and limitations.}
+Across ten lengths between $0.03$ and $10^{-6}$ and twelve durations, changing $n$ from 6 to 8 in the adapted space changes the cumulant ratio by at most $1.83\,10^{-4}$. Changing the projected dimension from 34 to 28 together with the shift changes it by less than $4\,10^{-8}$ in the stored runs. The maximum magnitude of normalized odd coefficients, which vanish by symmetry, is below $5\,10^{-7}$. These internal checks give no certified error bound. At $\ell=10^{-3},u=5$, the elementary bilinear space with $n=14$ gives $0.17197$, compared to $0.16878$ for the adapted space. At $\ell=10^{-6}$ the residual finite-geometry effect is still apparent in Table~\ref{numtab}. In particular the ratio at finite $\ell$ can be below $1/4$.
+
+For a separate test take $\ell=10^{-3}$ and $n=12$ in the elementary calculation. We find $\Lambda_\ell(0.55\ell,1.2,0)/\ell=0.08691$, compared with the limit $0.08717$. For the unitary frequencies $(0.85\ell,1.2)$ the largest generator eigenvalue divided by $\ell$ is $-0.06502$ versus $-0.06488$. The arm branch converges much more slowly. At $(a,b)=(0,0.95)$ in \eqref{macro} the pressure increases from $0.16393$ to $0.25023$ as $\ell$ falls from $0.3$ to $10^{-3}$, still well below its $0.32625$ limit. The files accompanying the manuscript include all mesh resolutions, both evolutions and the checks.
+
+
+\paragraph{Stationary sampling and detectors.}
+For a separate test of Theorem~\ref{strobe} we use the positive left and right modes at $a=1,b=0$ as endpoint vectors. Each is normalized so that the mutual mass pairing equals one. We compute the second eigenvalue as well. The evolution for the traversal moments includes the scalar factor $\exp(-T\La(\ell,0,0))$. Writing $s(y)=3y^2-2y^3$ on $[0,1]$ and extending by constants outside, the fixed central gate has primitive $1/2+\sgn(r)s(|r|)/2$. The split gate uses
+$[s(r+w/2+1/2)+s(r-w/2+1/2)]/2$. Endpoint acceptance is interpolated at the nodes as $s(|r|-w/2+1/2)$, equal to one on the core. The three tests use (a) the split gate, (b) the central gate, and (c) the central gate with acceptance at both ends.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{detectors.pdf}
+ \caption{Counting on stationary driven paths. (a) Radial primitives for the split and central detectors, here illustrated at $w=9$. Shading shows the region selected as waist. (b) Cumulant ratio for both detectors and for paths retained by endpoint selection. (c) Probability to retain a path. Lines in (b,c) show the limits. Markers give the genus-two calculation at $\ell=10^{-6},n=8$. Time is $u=T\sqrt{\ell/(\pi A)}$.}
+ \label{figdet}
+\end{figure}
+
+For the fixed central gate the theoretical endpoint moments in \eqref{unc} are $m_2=0.157153$ and $m_4=0.035829$, by integrating against $\sech r\,\dd r/\pi$. At $\ell=10^{-6}$ the measured gap divided by $\sqrt\ell$ is $0.318320$ compared with $1/\pi=0.318310$. At $u=1$ the detector ratios are $0.24363$, $0.15808$ and $0.65922$, compared with $0.25$, $0.16283$ and $0.66358$. The retained fraction is $0.28426$ compared with $0.28383$. At $\ell=0.03$ the retained fraction is $0.33572$ and the ratios differ substantially from their limits. Across all tested geometries and durations the maximum change of these ratios from $n=6$ to $n=8$ is $1.90\,10^{-4}$ or less. Changing the Krylov dimension from 36 to 30 together with the shift changes them by less than $7\,10^{-8}$. These are convergence diagnostics for the specified mesh family.
+
+
+\paragraph{Testing the explicit local force.}
+For this hexagon family the core at $R_0=0$ is already regular. Indeed the roof stays a bounded distance above $r=w$, separated from it uniformly as $\ell\downarrow0$ by the formulas above. We implement \eqref{explicitforce} on the entire collar. At $\kappa=0$ the interpolation frequency in the sine basis is now $\bar a=1-\sqrt\ell/\pi$ so that $f$ is represented exactly. Conjugating the local generator by $f$ gives the operator with angular tilt $\bar a\ell\,\dd\theta$ in the collar and the plain Laplacian divided by two on the core. In the negative weak generator one adds the two trace mass matrices with coefficient $\ell\bar a\tan(\bar a S)/2$, coming from the jumps of $f'$. The stationary endpoint vectors are the nodal values of $f$ normalized in mass. There is no global eigensolve in this specification. Eigenvalues are computed separately as diagnostics.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{local-drive.pdf}
+ \caption{First corrections and the local drive. (a) The detuning solving $\ell q=1/4$ is found by a scalar root search. The horizontal dashed line is its predicted scaled limit. (b) Path relative entropy rate of the local force against the exact driven process. The dashed line has unit slope. (c) Central-gate cumulant ratio with endpoint selection under both stationary laws. All symbols use $n=8$. Lines between symbols guide the eye.}
+ \label{figctl}
+\end{figure}
+
+At $\ell=10^{-6}$ the local stationary entropy production is $0.49732$ and the scaled gap is $0.31943$. At $u=1$ the retained fraction and cumulant ratio are $0.28435$ and $0.65779$. The measured pressure difference $\La-\mu$ is approximately $4.80\,10^{-8}$. In the ten simulated geometries $(\La-\mu)/\ell$ ranges between $0.035$ and $0.050$ at $n=8$. This is a test of the order bound, without a prediction for the limiting coefficient. The local ratios change by less than $1.37\,10^{-4}$ between $n=6$ and $8$. The measured stationary eigenvalue divided by $\sqrt\ell$, which should be zero for the local drive, has magnitude below $2\,10^{-10}$ throughout the runs.
+
+For the exact driven process, at the same length, $\sigma_\ell(1)=0.49812$ and $(a_{\rm mid}-1)/\sqrt\ell=0.002397$, compared with $0.49780$ and $0.002800$ from \eqref{shiftobs} without the error term. In Fig.~\ref{figctl}(a) the approach to the leading coefficient can be as slow as $1/\log(1/\ell)$. The detuning changes by less than $2.47\,10^{-5}$ on going from $n=6$ to $8$ in all runs. It is important to distinguish numerical mesh resolution from the physical finite-size correction.
+
+
+\paragraph{Independent parity and winding test.}
+To test \eqref{sumrule}, we reuse only the measured second cumulant from the traversal calculation. We evaluate the parity by applying an imaginary traversal field $i\pi$ with support well inside both endpoint filters. A unitary diagonal gauge moves its entire holonomy to a sign across the central seam. The angular derivative is computed independently by a two-block lift with off-diagonal stiffness $\epsilon\,\partial_a K$. For the local law the derivative includes the first derivative on the core at zero field. Initial and final stationary vectors are held fixed in these derivatives. This returns the first angular moment and also its product with the parity sign. The independent calculation reproduces the retained probabilities to within $5\,10^{-9}$ in the stored runs.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=\linewidth]{parity.pdf}
+ \caption{A rate-independent check of the bridge. (a) Components of the explicit local drift at $\ell=10^{-4}$. (b,c) Parity and currents measured after bulk endpoint selection on the full mesh. Each series uses twelve durations from $u=0.35$ to $6$. The limiting straight line follows from \eqref{sumrule}. Finite-size corrections are substantial at long durations. All data are for $n=8$.}
+ \label{figpar}
+\end{figure}
+
+At $u=1$, $\ell=10^{-6}$, $n=8$, the exact driven and local protocols give $(p,d)=(0.65005,0.05914)$ and $(0.64844,0.05937)$, respectively. Their left sides in \eqref{sumrule} are $0.99893$ and $0.99909$. At $u=6$ these values are $1.01245$ and $1.01878$. Across all lengths and durations, changing $n$ from 6 to 8 changes the sum by less than $3.87\,10^{-4}$. The convergence claim for this identity holds at fixed positive $u$, with no uniformity at arbitrarily long scaled times.
+
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{GM} A. Galkin and M. Mariani, Asymptotic properties of random homology induced by diffusion processes, \arx{2406.17683}, especially Sec.~3.3.
+\bibitem{Franchi} J. Franchi, Asymptotic homology of the quotient of $\mathrm{PSL}_2(\R)$ by a modular group, \arx{math/0611866}, especially Thm.~6.1.
+\bibitem{BMM} P. Buser, E. Makover, B. Muetzel, and R. Silhol, Energy distribution of harmonic 1-forms and Jacobians of Riemann surfaces with a short closed geodesic, Math. Z. \textbf{297}, 1899--1952 (2021), \doi{10.1007/s00209-020-02584-8}.
+\bibitem{LiSun} L. Li and W. Sun, On trace of Brownian motion on the boundary of a strip, Illinois J. Math. \textbf{66}, 271--287 (2022), \doi{10.1215/00192082-9853356}. See also \arx{2109.03074}, Eq.~(5).
+\bibitem{NT} P. Tsobgni Nyawo and H. Touchette, Dynamical phase transition in drifted Brownian motion, Phys. Rev. E \textbf{98}, 052103 (2018), \doi{10.1103/PhysRevE.98.052103}.
+\bibitem{BD} T. Kanazawa, K. Kawaguchi, and K. Adachi, Universality in the dynamical phase transitions of Brownian motion, Phys. Rev. Research \textbf{7}, 013124 (2025), \doi{10.1103/PhysRevResearch.7.013124}. Erratum, \textbf{8}, 039001 (2026), \doi{10.1103/x863-m2t5}.
+\bibitem{CT} R. Chetrite and H. Touchette, Nonequilibrium Markov processes conditioned on large deviations, Ann. Henri Poincar\'e \textbf{16}, 2005--2057 (2015), \doi{10.1007/s00023-014-0375-8}.
+\bibitem{RT} M. Rupflin and P. M. Topping, Horizontal curves of hyperbolic metrics, Calc. Var. Partial Differential Equations \textbf{57}, 106 (2018), especially App.~A, \doi{10.1007/s00526-018-1386-y}.
+\bibitem{PY} J. Pitman and M. Yor, Infinitely divisible laws associated with hyperbolic functions, Canad. J. Math. \textbf{55}, 292--330 (2003), \doi{10.4153/CJM-2003-014-x}.
+\bibitem{Tou} H. Touchette, The large deviation approach to statistical mechanics, Phys. Rep. \textbf{478}, 1--69 (2009), \doi{10.1016/j.physrep.2009.05.002}.
+\bibitem{NJL} T. Nemoto, R. L. Jack, and V. Lecomte, Finite-size scaling of a first-order dynamical phase transition: Adaptive population dynamics and an effective model, Phys. Rev. Lett. \textbf{118}, 115702 (2017), \doi{10.1103/PhysRevLett.118.115702}.
+\bibitem{Riwar} R.-P. Riwar, Fractional charges in conventional sequential electron tunneling, Phys. Rev. B \textbf{100}, 245416 (2019), \doi{10.1103/PhysRevB.100.245416}.
+\bibitem{FG} C. Flindt and J. P. Garrahan, Trajectory phase transitions, Lee-Yang zeros, and high-order cumulants in full counting statistics, Phys. Rev. Lett. \textbf{110}, 050601 (2013), \doi{10.1103/PhysRevLett.110.050601}.
+\bibitem{YT} H. Yoshida and K. Takahashi, Dynamical Lee-Yang zeros for continuous-time and discrete-time stochastic processes, Phys. Rev. E \textbf{105}, 024133 (2022), \doi{10.1103/PhysRevE.105.024133}.
+\bibitem{CTcontrol} R. Chetrite and H. Touchette, Variational and optimal control representations of conditioned and driven processes, J. Stat. Mech. (2015) P12001, \doi{10.1088/1742-5468/2015/12/P12001}.
+\bibitem{Ray} U. Ray, G. K.-L. Chan, and D. T. Limmer, Exact fluctuations of nonequilibrium steady states from approximate auxiliary dynamics, Phys. Rev. Lett. \textbf{120}, 210602 (2018), \doi{10.1103/PhysRevLett.120.210602}.
+\bibitem{Yan} J. Yan, H. Touchette, and G. M. Rotskoff, Learning nonequilibrium control forces to characterize dynamical phase transitions, Phys. Rev. E \textbf{105}, 024115 (2022), \doi{10.1103/PhysRevE.105.024115}.
+\end{thebibliography}
+\end{document}

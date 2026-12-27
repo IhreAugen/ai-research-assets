@@ -1,0 +1,217 @@
+% Research draft. Compile in this directory with tectonic letter.tex,
+% or run LaTeX, BibTeX, LaTeX twice with REVTeX 4.2 and letter_refs.bib.
+% Companion derivations, including uniform estimates, are in pinching.pdf.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,longbibliography]{revtex4-2}
+\usepackage{graphicx,bm,xcolor}
+\definecolor{ink}{RGB}{0,96,91}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Half-step counting in an integer Brownian current},pdfauthor={},
+ pdfsubject={Research draft in stochastic thermodynamics}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\epsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\la}{\Lambda_\ell}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\begin{document}
+\title{Half-step counting in an integer Brownian current}
+\date{27 December 2026, research draft}
+\begin{abstract}
+A Brownian particle on a closed surface can wind around a short handle or cross it. Under a critical winding bias, a slow switching mode produces a half-step signature in the integer traversal count. We derive this mode from the diffusion operator and determine how detector location and endpoint selection change the finite-time statistics. The parity of the count, its variance, and the mean winding satisfy a sum rule independent of the switching rate. An explicit drift confined to the handle reproduces the stationary driven path law in total variation on a growing time interval. We compute the logarithmic shift of the response midpoint and test the predictions on a full genus-two mesh.
+\end{abstract}
+\maketitle
+
+A count can be integer on every trajectory and still have the high-order noise of a fractional Poisson process. Classical sequential tunneling provides a familiar example \cite{Riwar}. A different setting arises for a single thermally diffusing particle. A path entering a narrow handle from one side can emerge on either side. At a localization transition, entry and exit become separated by a long residence time. Can a counter distinguish these two choices even if it only records full traversals?
+
+We find a finite-time test. Measure the number of turns $W_T$ about the shortest circle of length $\ell$ and the signed number $J_T$ of net traversals. Use the stationary drive specified below, retaining paths whose two endpoints are in the bulk. Write
+\begin{equation}
+ p=\E\cos(\pi J_T),\qquad d=\ell \E W_T/T .
+\end{equation}
+At critical drive and $T\sqrt\ell$ fixed and positive, we obtain
+\begin{equation}
+ \boxed{\quad 4\var(J_T)(1-4d)+p^2\ \longrightarrow\ 1 .\quad}
+ \label{fit}
+\end{equation}
+The test needs no fitted switching rate or fourth moment. We predict a distinct fourth cumulant for a central detector and one distributed over the two ends of the handle when the endpoints are unrestricted.
+
+Localization under a trajectory bias is known in Brownian motion \cite{NT,KKA}. Finite-size rounding of a dynamical transition can lead to effective two-state dynamics \cite{NJL}. Driven processes \cite{CT,Control}, auxiliary sampling \cite{Ray}, and learned forces \cite{Yan} can make rare trajectories typical. Here the small parameter is geometric. The noise strength and total area are fixed. This yields a computable switching clock, a finite-time endpoint law, and a local force with a bound on its error for the entire trajectory.
+
+
+\emph{Geometry and counting.}---Consider an intrinsic configuration space of constant curvature $-1$ and genus $g\ge2$. The area is $A=4\pi(g-1)$. Brownian motion has generator $\Delta/2$. A simple nonseparating geodesic shrinks to length $\ell\to0$. Its collar \cite{BMM} has metric
+\begin{equation}
+ \dd r^2+\ell^2\cosh^2r\,\dd\theta^2,\qquad
+ |r|< w=\arsinh[1/\sinh(\ell/2)] ,
+ \label{metric}
+\end{equation}
+where $\theta$ has period 1. The waist is at $r=0$. Cutting it leaves the bulk connected. We assume smooth convergence of each fixed core outside $|r|<w-R$ for sufficiently large fixed $R$, with no other degeneration. The reference crossing path has bounded twist in turns.
+
+Take a closed form $\gamma=\dd\theta$ in the inner collar, extended smoothly across the core with bounded norm there. It has period one on the waist and zero on a chosen complementary homology basis. A smooth radial primitive $P$ rises from zero to one through a fixed band around $r=0$. Write $\delta=\dd P$ on the collar and zero outside. Define $W,J$ by Stratonovich integration of $\gamma,\delta$. A path with endpoints outside the band has integer $J$. An ideal sharp counter uses the extra endpoint increment of $\mathbf1_{\{r>0\}}-P$, extended by zero. This defines net crossings without summing infinitely many immediate recrossings. The same long-time pressure is obtained by a split counter, whose primitive rises by $1/2$ near each of $r=\pm w/2$.
+
+For the real bias $\eta=\ell a\gamma+b\delta$ the tilted heat generator is locally $K_\eta=\ee^{-\phi}(\Delta/2)\ee^\phi$ for $\dd\phi=\eta$. Its largest real eigenvalue $\la(a,b)$ is the long-time log moment rate of $\ell a W+bJ$. Changing a primitive by a global function conjugates $K_\eta$ and multiplies finite-time path weights by endpoint factors. These factors matter here.
+
+\emph{Geometry of the transition.}---For $b=0$ the competing growth rates are 0 in the bulk and $(a^2-|a|)/2$ at the waist. The limiting pressure is their maximum. Indeed on the central cylinder the rotationally invariant part of $K_\eta$ is
+\begin{equation}
+ \tfrac12[\partial_r^2+\tanh r\,\partial_r+a^2\sech^2r].
+\end{equation}
+The positive function $(\cosh r)^{-|a|}$ has precisely the waist eigenvalue and is square integrable against $\cosh r\,\dd r$ when $|a|>1/2$. Cutting it off gives the lower bound whenever this branch dominates. Jensen's inequality gives the zero bound. For the upper bound take the symmetric part in the area inner product. Its potential is $|\eta|^2/2$. Partitioning into the bulk and a central cylinder with widening overlap costs vanishing gradient energy. The positive cylinder solution bounds the central contribution from above, and the potential tends uniformly to zero away from the waist as the central region grows.
+
+Resolve the exchange of dominance at $a=1$ by taking
+\begin{equation}
+ \eps=\sqrt\ell,\; a=1+\eps\kappa,\;
+ T=t/\eps,\; r_0=1/\sqrt{\pi A},\; u=r_0t .
+ \label{clock}
+\end{equation}
+At fixed real $\kappa,b$ the two slow modes have scaled generator
+\begin{equation}
+ B(\kappa,b)=
+ \begin{pmatrix}0&r_0\cosh(b/2)\\
+ r_0\cosh(b/2)&\kappa/2\end{pmatrix}.
+ \label{matrix}
+\end{equation}
+In particular $\la(a,b)/\eps$ converges to the larger eigenvalue of $B$. At $\kappa=b=0$ the relaxation gap of the driven dynamics is $2r_0\sqrt\ell+o(\sqrt\ell)$.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{detectors.pdf}
+\caption{Counting the same stationary driven paths at critical winding bias. (a) The split and central primitives, shown at collar half-width $w=9$. The shaded region is classified as waist. (b) Fourth cumulant divided by variance for the two detectors and after selection of both endpoints in the bulk. (c) Fraction retained. Lines in (b,c) are the limits. Symbols are computed on a full genus-two mesh at $\ell=10^{-6}$.}
+\label{fig1}
+\end{figure*}
+
+
+\emph{Derivation of the two modes.}---Put $y=\arctan(\sinh r)$ and $S=\arctan(\sinh(w-R))$. On $|y|<S$ the metric is $\sec^2y(\dd y^2+\ell^2\dd\theta^2)$ and $2S=\pi-O_R(\ell)$. The two columns of the map $J_b$ into area $L^2$ are
+\begin{equation}
+ A^{-1/2},\qquad
+ \ee^{-b(P-1/2)}
+       \frac{\cos(\pi y/(2S))}{\eps\sqrt\pi} .
+ \label{basis}
+\end{equation}
+The second column vanishes outside the collar interval. The angular tilt cancels the radial gradient cost of the first Dirichlet mode at $a=1$ to leading order. Near either end, the exponential factor in Eq.~\eqref{basis} tends to $\ee^{\pm b/2}$. Boundary integration gives their sum divided by $2\sqrt{\pi A}$, yielding the two off-diagonal entries in Eq.~\eqref{matrix}. The diagonal shift $\kappa/2$ follows by integrating $(a^2-1)\cos^2 y$ over the interval.
+
+For precision, uniformly on compact positive time intervals,
+\begin{equation}
+ \norm{\exp(tK_\eta/\eps)-J_b\ee^{tB}J_{-b}^*}_{2\to2}
+ \longrightarrow0 .
+ \label{op}
+\end{equation}
+We outline the control of unwanted modes. In the collar take the two positive solutions of $U''+(1-\eps)^2 U=0$ with endpoint values $\ee^{\mp b/2},\ee^{\pm b/2}$, respectively. Call them $U_+,U_-$ and write $f_*=\sqrt{U_+U_-}$, $H=\tfrac12\log(U_+/U_-)$. Changing $b\,\dd P$ to $\dd H$ is a bounded gauge transformation with bounded inverse. In this gauge $f_*''+[(1-\eps)^2+H'^2]f_*=0$. Integration by parts in the symmetric form leaves a boundary term of order $\eps$ times the squared traces, and a nonpositive gradient term controlling
+\begin{equation}
+ \ell\int f_*^2|\partial_y(v/f_*)|^2\,\dd y\,\dd\theta
+ +\ell^{-1}\int|v_\theta|^2\,\dd y\,\dd\theta .
+\end{equation}
+The remaining potential correction is $O(\eps)$ in norm. The trace term is controlled by the connected core's gradient and mass. Bounded resolvent solutions of $K_\eta/\eps$ therefore have this gradient loss of order $\eps$, as well as a core gradient of order $\sqrt\eps$ in $L^2$. Only a common bulk constant and the weighted cosine survive. The one-dimensional Hardy inequality at each end controls the area norm with its singular weight $\ell\sec^2 y$.
+
+Test the weak resolvent equation with the left cosine mode and a bulk constant extended by a gauge-adjusted linear interpolant. This yields Eq.~\eqref{matrix}. The two columns evolve by this matrix. For arbitrary unit initial data the same gradient estimate holds in time average on any fixed interval. Propagating from a time of small gradient loss and using the adjoint identity $K_\eta^*=K_{-\eta}$ determines both coefficients, giving Eq.~\eqref{op}. Full compactness and error estimates are provided in the accompanying derivation \cite{SM}.
+
+\emph{Which chain is measured?}---Uniform initial area and unrestricted final position select the first column at both ends, because the integral of the cosine column is $O(\eps|\log\ell|)$. Thus
+\begin{equation}
+ \E_0\ee^{\ell(1+\eps\kappa)W_T+bJ_T}
+ \ \longrightarrow\ [\ee^{tB(\kappa,b)}]_{00}.
+ \label{term}
+\end{equation}
+Subtracting $r_0$ from both diagonal entries at zero extra fields gives a symmetric two-state Markov generator. Its states are the bulk (0) and waist (1). Let $X_s$ be this chain, $N_s$ the number of switches, and $S_j$ independent fair signs. The off-diagonal factor $\cosh(b/2)$ is the moment function of a half-sign. Under normalized Brownian reweighting by $\exp(\ell W_T)$, Eq.~\eqref{term} gives
+\begin{align}
+ (\eps\ell W_T,J_T)&\Longrightarrow
+ \left(\frac12\int_0^t X_s\,\dd s,\ \frac12\sum_{j=1}^{N_t}S_j\right)
+ \label{bridge}\\[-1ex]
+ &\hspace{18mm}\text{conditioned on } X_0=X_t=0 .\nonumber
+\end{align}
+The condition forces an even number of switches. Hence the final count is an integer. Its moment function and cumulant ratio are
+\begin{align}
+ Z(b)&=\cosh[u\cosh(b/2)]/\cosh u,\nonumber\\
+ \frac{\kappa_4}{\kappa_2}
+ &=\frac14\left(1+\frac{6u}{\sinh(2u)}\right).
+ \label{ratio}
+\end{align}
+The ratio crosses from 1 to $1/4$ as observation time increases after the geometric limit. Exact integer periodicity survives in $Z$. Its first counting zeros \cite{FG} in one imaginary period are $i\pi\pm 2\arsinh[\pi/(2u)]$.
+
+To obtain Eq.~\eqref{fit}, condition on $N_t=2k$. The switch times are uniform order statistics. The $k$ waist intervals among the $2k+1$ intervals have mean total length $kt/(2k+1)$. Conditional parity averages to zero for every $k>0$. Summing the even Poisson probabilities yields
+\begin{align}
+ p&\to\sech u,\qquad d\to(1-\tanh u/u)/4,\nonumber\\
+ \var(J_T)&\to u\tanh u/4 .
+ \label{mom}
+\end{align}
+The same cancellation predicts $\ell\E[W_T\cos(\pi J_T)]/T\to0$.
+
+
+\emph{Stationary observation.}---Let $r_+,r_-$ be positive right and left principal eigenfunctions at $a=1,b=0$ with $\int r_+r_-=1$. The exact driven diffusion has added drift $\ell\gamma^\sharp+\nabla\log r_+$ and stationary density $r_+r_-$. Its trajectory likelihood ratio relative to Brownian motion at a fixed start is
+$\exp[\ell W_T-T\la(1,0)]r_+(x_T)/r_+(x_0)$.
+Consequently one tests Eq.~\eqref{op} between $r_-$ and $r_+$ with the scalar exponential normalization. The spectral projection in Eq.~\eqref{op} maps both normalized endpoints to $(1,1)^{\mathsf T}/\sqrt2$ at zero extra fields. The limiting chain is stationary and unconditioned.
+
+Multiplication by $\mathbf1_{\{|r|<w/2\}}$ selects state 1 in the limit. Keeping both endpoints in state 0 thus recovers Eq.~\eqref{bridge} from the stationary law. The retained fraction tends to $(1+\ee^{-2u})/4$. This is an asymptotic protocol for the measured observables. The endpoint likelihood factors still enter the exact finite-geometry path law.
+
+Without selection, the split counter gives a signed half-step Poisson process on the switching clock, with cumulant ratio $1/4$. The central counter has an additional fast term. At any finite collection of distinct observation times the density of $y$ conditional on state 1 is uniform on $(-\pi/2,\pi/2)$ with independent samples. Indeed the product of the two opposite-gauge waist columns times volume converges to $\dd y\,\dd\theta/\pi$. For the split gate both gauge factors separately approach unity on the waist. Inserting position observables between successive propagators in Eq.~\eqref{op} proves the assertion. The central reading thus adds
+$X_t U_t-X_0 U_0$ to the half-sign sum, where $U=P(\arsinh(\tan y))-1/2$.
+For a symmetric gate with $m_j=\E U^j$ this gives
+\begin{align}
+ \kappa_2&=u/4+m_2,\nonumber\\
+ \kappa_4&=u/16+m_4-\tfrac32m_2^2(1-\ee^{-2u}).
+\end{align}
+For the sharp gate $U=\pm1/2$ supplies precisely the extra half-sign needed when the number of switches is odd. These are finite-dimensional limits. Independent position noise at distinct times precludes a continuous-in-probability limit for the central detector inside the waist.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{parity.pdf}
+\caption{Testing Eq.~\eqref{fit} without estimating the switching rate. (a) The local force in Eq.~\eqref{drift}, shown at $\ell=10^{-4}$. (b,c) The predicted line of slope $-1$ and numerical results at twelve durations $0.35\le u\le 6$, after endpoint selection. Points near zero parity correspond to the longest durations. The deviations at finite $\ell$ show the importance of the order of limits.}
+\label{fig2}
+\end{figure*}
+
+\emph{A local force.}---An exact driven process requires a global eigenfunction. For a bias $a=1+\eps\kappa$ at $b=0$, let
+\begin{equation}
+ L(\kappa)=\frac{\kappa+\sqrt{\kappa^2+16r_0^2}}4,\quad
+ \bar a=1-\eps(2L-\kappa).
+\end{equation}
+In the inner collar put $f=\cos(\bar a y)/\cos(\bar a S)$, extended by one on the core. Apply an added drift
+\begin{equation}
+ b_f=\nabla\log f+v,\qquad v^\flat=\bar a\ell\,\dd\theta
+ \label{drift}
+\end{equation}
+inside, zero outside. The radial component controls residence and the angular component generates winding. Its stationary density $\rho=f^2/M$, $M=\int f^2$, is explicit because $\rho v$ is tangent to the circular sections and divergence free. For both processes started in their respective stationary laws we find
+\begin{equation}
+ \norm{\Prob^{f}_{[0,T]}-\Prob^{\rm dr}_{[0,T]}}_{\rm TV}
+ \le C(\ell^{1/4}+\sqrt{\ell T}) .
+ \label{tv}
+\end{equation}
+Here the exact drive corresponds to the same $a$. The bound holds on compact $\kappa$ intervals, giving asymptotic equivalence of full paths whenever $\ell T\to0$.
+
+The key estimate concerns the difference between the true pressure and the reward minus entropy rate of this force. The latter is
+\begin{align}
+ \mu&=\ell a\ip{\gamma}{\rho v}-\tfrac12\int\rho|b_f|^2\nonumber\\
+ &=\frac{\ell[2S\bar a(a-\bar a)+a\sin(2\bar a S)]}
+        {2M\cos^2(\bar a S)} ,
+\end{align}
+where the pairing integrates the one-form on the stationary current. We obtain $0\le\la(a,0)-\mu\le C\ell$. To see the upper bound write the test function as $fh$. Integration by parts in the symmetric form, subtracting $\mu\norm{fh}_2^2$, leaves a loss $-\int f^2|\dd h|^2/2$, two interface terms from the jump of $f'$, and a bulk and a collar potential. The remaining terms on a constant $h$ are $O(\ell)|h|^2$. Subtract the core mean before estimating variations. The leading radial residual is proportional to $\eps\cos(2y)$ and can be integrated by parts with primitive $\eps\sin(2y)/2$, controlled by $\eps\cos y$. The trace and weighted gradient estimates in \cite{SM} bound the residual by
+$C\ell\norm{fh}_2^2+\int f^2|\dd h|^2/4$.
+Applied to both principal eigenfunctions, this gives an $O(\ell^{1/4})$ initial total variation error. At a common initial law $\rho$, the trajectory relative entropy is exactly $T(\la-\mu)$ by stationarity and the driven likelihood ratio. Pinsker's inequality yields Eq.~\eqref{tv}.
+
+For unbounded moments a further step is needed. In the $\rho$-weighted norm choose the radial counting primitive proportional to the integral of $f^{-2}$ and normalized to unit total change. The potential and radial gradient forms then have the same prefactor of order $\eps$. The trace estimate bounds exponential moments near zero over times $O(1/\eps)$ \cite{SM}. This transfers the moment predictions to the local force.
+
+
+\emph{Finite-size displacement.}---The same control resolves a logarithmic correction. Expanding $M-A$ yields a linear term in $1-\bar a$ proportional to
+$4\int_0^S y\tan y\,\dd y=2\pi\log(1/\ell)+O(1)$.
+With $\Delta_\ell=8r_0^2\eps\log(1/\ell)$ this gives
+\begin{equation}
+ \eps^{-1}\la(1+\eps\kappa,0)
+ = L(\kappa-\Delta_\ell)+O(\eps) .
+\end{equation}
+The error holds also for any fixed number of $\kappa$ derivatives. A uniform resolvent circle from Eq.~\eqref{op} permits analytic perturbation on fixed complex neighborhoods. Testing the continued equation against $f$ and $f\bar h$ gives the same $O(\ell)$ pressure error relative to $\mu$ there, enabling Cauchy estimates \cite{SM}.
+
+The field where the scaled stationary winding rate $\partial_a\la$ reaches $1/4$ is therefore
+\begin{equation}
+ a_{\rm mid}=1+8r_0^2\ell\log(1/\ell)+O(\ell).
+\end{equation}
+For even position variables the stationary entropy production in units of $k_{\rm B}$ per time is $2a\partial_a\la$. The exact part of the driven force pairs to zero with a steady current. At $a=1$ this gives
+$\sigma=\tfrac12-r_0\sqrt\ell\log(1/\ell)+O(\sqrt\ell)$.
+This entropy production characterizes the stationary process. The relative entropy rate in Eq.~\eqref{tv} compares two drives and vanishes instead.
+
+\emph{Full-surface test.}---We glue two identical hyperbolic pairs of pants of cuff lengths $(\ell,2.2,2.2)$ at zero twist. The conforming mesh covers both handles. The radial basis interpolates by sines between nodes in $y$, with all angular degrees of freedom retained. For Eq.~\eqref{drift} the basis frequency is $\bar a$ and the derivative jump adds two interface mass terms. No switching rate enters the evolution. We differentiate the semidiscrete heat equation in the counting fields and compute parity separately with the antiperiodic sign across the waist. The central profile uses a cubic interpolation in $|r|\le1$. Endpoint acceptance changes smoothly over a unit band around $|r|=w/2$. The full geometry, weak forms and convergence tests are given in \cite{SM}.
+
+At $\ell=10^{-6}$ the mesh has 8446 nodes. For $u=1$ the exact driven cumulant ratios under split, central, and endpoint-selected central protocols are $0.24363$, $0.15808$, and $0.65922$, compared with the limits $0.25$, $0.16283$, and $0.66358$ (Fig.~\ref{fig1}). With endpoint selection the sum in Eq.~\eqref{fit} is $0.99893$ for the exact drive and $0.99909$ for the local force (Fig.~\ref{fig2}). The latter rises to $1.01878$ at $u=6$. Across ten waist lengths and twelve durations the largest change in the sum between the two finest resolutions is below $3.87\times10^{-4}$. These internal checks do not certify discretization error.
+
+The observed half-step signature comes from resolved entry and exit choices of a continuous diffusion. At fixed geometry, counters differing by a bounded endpoint increment have identical long-time pressures. On the switching clock two modes survive together. A finite-time measurement can then test both the dynamics and the choice of endpoints.
+
+\bibliography{letter_refs}
+\end{document}

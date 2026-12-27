@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=22mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,enumitem,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\definecolor{ink}{HTML}{10385B}
+\definecolor{accent}{HTML}{02675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={},pdftitle={A uniform gap for integral Brownian currents}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} A uniform gap for integral Brownian currents}
+\fancyhead[R]{\small\color{ink} Research draft}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ccal}{\mathsf C}
+\newcommand{\Hcal}{\mathsf H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\G}{G_\ell}
+\newcommand{\La}{\Lambda_\ell}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newcommand{\nn}{\nonumber}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A uniform gap for integral Brownian currents\\[3pt]
+on marked hyperbolic surfaces\par}
+\medskip
+{\large When can the normalized homology rate approach one?\par}
+\medskip
+{\small Research manuscript \enspace$\cdot$\enspace 27 December 2026
+ \enspace$\cdot$\enspace Independent review pending}
+\end{center}
+\begin{abstract}
+For Brownian motion on a marked closed surface of constant curvature $-1$, the ratio of the homology large-deviation rate $G(h)$ to its quadratic approximation $Q(h)$ is strictly less than one at every nonzero current. We prove that its supremum over marked hyperbolic structures equals one exactly when $h$ is not a real multiple of an integral class. For every integral class $k\ne0$ and $s>0$, the deficit at $sk$ is at least $cs^2/(1+s^2)$ with an absolute $c>0$. For primitive $k$ the order is sharp uniformly in both $s$ and the genus. The proof uses hyperbolic disk averaging, a positive circulation on the graph of all short collars and a cyclic covering construction. No maximizing surface in a rational direction is identified.
+\end{abstract}
+
+\section{A maximization question with a marking}
+
+Let $\Sigma$ be a fixed oriented closed surface of genus $g\ge2$. Let $m$ range over smooth marked hyperbolic metrics on $\Sigma$, always with area $A=4\pi(g-1)$. We identify currents using the fixed marking. Thus replacing $m$ by its pullback under a diffeomorphism may rotate or shear the observed current in a fixed geometric surface. This matters for the answer.
+
+Run Brownian motion with generator $\Delta_m/2$. Integrating closed one-forms along the path in the Stratonovich sense gives a random homology vector up to endpoint terms. Its long-time rate function $G_m$ and quadratic approximation $Q_m$ are those of Galkin and Mariani \cite{GM}. They pose a metric maximization question, with particular attention to hyperbolic surfaces and to normalization by $Q_m$. We study the ratio in a \emph{fixed marked direction}
+\[
+ R_m(h)=G_m(h)/Q_m(h),\qquad 0\ne h\in H_1(\Sigma,\R).
+\]
+Write $P(h)=\{\ip{c}{h}:c\in H^1(\Sigma,\Z)\}\subset\R$. It is either dense or of the form $s\Z$ with $s>0$. In the latter case $h=sk$ with $k$ integral primitive. An irrational scalar times a single integral vector therefore still gives a rational direction.
+
+\begin{thm}\label{main}
+For every nonzero $h$ and every marked closed hyperbolic metric, $0<R_m(h)<1$. The infimum over these metrics is zero. For the supremum there is the following dichotomy.
+\begin{enumerate}[label=(\roman*),topsep=2pt,itemsep=2pt]
+\item If $P(h)$ is dense, then $\sup_m R_m(h)=1$. A change of marking of any one hyperbolic metric suffices to approach it.
+\item There exists an absolute $c>0$ such that for every $0\ne k\in H_1(\Sigma,\Z)$, every $s>0$ and every such metric,
+\begin{equation}
+ R_m(sk)\le 1-c\frac{s^2}{1+s^2}.
+ \label{gap}
+\end{equation}
+For primitive $k$ the supremum $\sigma_g(s)=\sup_m R_m(sk)$ is independent of $k$ and nonincreasing in $s$. For another absolute constant $C$ and every $s>0$, $g\ge 2$,
+\begin{equation}
+ c\frac{s^2}{1+s^2}\le1-\sigma_g(s)\le C\frac{s^2}{1+s^2}.\label{twosided}
+\end{equation}
+\end{enumerate}
+\end{thm}
+
+The physical mechanism for the gap is a redistribution of stationary occupation. A trajectory sustaining an atypical current can spend more time in regions where a uniform occupation would make that current expensive. The cost of varying the occupation is a gradient energy. A gap uniform in the geometry needs a redistribution whose gain dominates its gradient cost even when the underlying harmonic flux tends to zero. Integral periods impose precisely the constraint used below.
+
+\section{Brownian current cost}
+
+Fix $m$ temporarily. Write $\omega_h$ for the harmonic flux form dual to $h$, in the convention $\int_\Sigma\eta\wedge\omega_h=\ip{[\eta]}{h}$. Its periods are integral when $h$ is integral. Put $E(h)=\int|\omega_h|^2$. For a closed $\eta$, the real exponential tilt has principal eigenvalue $\Lambda([\eta])$ for
+\[
+ K_\eta=\tfrac12\Delta+\eta^\sharp\cdot\nabla
+               +\tfrac12\dv\eta^\sharp+\tfrac12|\eta|^2 .
+\]
+The tilted semigroup follows from local primitives and the Stratonovich chain rule. The convex conjugate is $G$, and $Q(h)=AE(h)/2$. Indeed a harmonic representative is a martingale integrand with mean quadratic variation per unit time equal to its squared Hodge norm divided by $A$. Thus the Hessian of $\Lambda$ at zero is the Hodge Gram matrix divided by $A$. Simplicity of the principal eigenvalue and elliptic perturbation give real analyticity near zero. The adjoint identity $K_\eta^*=K_{-\eta}$ implies evenness, whence for fixed $m,h$,
+\begin{equation}
+ G(th)=t^2Q(h)+O_{m,h}(t^4).
+ \label{near}
+\end{equation}
+
+We record the cost formula
+\begin{equation}
+ G(h)=\inf_{f,\omega}\left\{\tfrac12\int|\dd f|^2
+                    +\tfrac12\int|\omega|^2/f^2\right\}.
+ \label{cost}
+\end{equation}
+The infimum is over smooth $f>0$, $\int f^2=1$, and closed $\omega$ representing $h$. To verify it, use a positive right eigenfunction $\ee^u$ and integrate its equation against $f^2/\ee^u$:
+\[
+ \Lambda([\eta])=\tfrac12\int f^2|\eta+\dd u-\dd\log f|^2
+                         -\tfrac12\int|\dd f|^2 .
+\]
+The flux pairs to zero with exact forms. Completing the square yields the upper bound on $G$. Conversely the constant choice of $f$ in this identity shows $\Lambda([\eta])\ge\norm{[\eta]}_{\rm Hodge}^2/(2A)$, so the conjugate maximum is attained. With $r,l$ the right and left positive eigenfunctions there, $\int rl=1$, take
+$f^2=rl$ and $j=f^2(\eta+\frac12\dd\log(r/l))^\sharp$. Subtraction of the eigenvalue equations shows $\dv j=0$. Differentiating the eigenvalue along a closed form $\nu$ gives $\int\nu(j)$, by pairing the derivative of $K_\eta$ against $l,r$. The flux $\iota_j\dd V$ therefore represents $h$ and attains equality.
+
+Taking $f=A^{-1/2}$ gives $G\le Q$. For $\phi$ of mean zero with $\norm{\phi}_\infty\le1$, put $f^2=(1+t\phi)/A$, $0<t\le1/2$. Applying \eqref{cost} to the flux $s\omega_h$ gives
+\begin{align}
+ R_m(sh)&\le \frac1{E(h)}\int\frac{|\omega_h|^2}{1+t\phi}
+ +\frac{t^2}{4A^2s^2E(h)}\int\frac{|\dd\phi|^2}{1+t\phi}.
+ \label{reshape}
+\end{align}
+The norm of a nonzero harmonic one-form on a hyperbolic surface cannot be constant on an open disk of positive constant norm. In a conformal chart the form is the real part of a holomorphic differential, and away from zeros
+$\Delta\log|\omega_h|^2=-2$ by curvature $-1$. Choosing $\phi$ with positive correlation with $|\omega_h|^2$ proves strictness for each $h$ by small $t$. Positivity of $G(h)$ follows by testing a small linear tilt with positive pairing. Finally dividing \eqref{cost} for $sh$ by $s^2$ leaves the current term fixed and multiplies the gradient term by $s^{-2}$. Hence $R_m(sh)$ is nonincreasing in $s$.
+
+
+\section{An energy test independent of genus}
+
+The following estimate is the main point. All constants in its proof are numerical. We allow the genus, the periods, the lengths of short curves and the topology of the thick components to vary simultaneously.
+
+\begin{lem}\label{test}
+There are absolute constants $a_0,C_0>0$ with the following property. On any such surface, for a nonzero harmonic form $\omega$ with integral periods, set $q=|\omega|$ and $E=\int q^2$. There is a smooth real $\phi$ such that
+\begin{equation}
+ \int\phi=0,\qquad \norm{\phi}_\infty\le1,\qquad
+ \int|\dd\phi|^2\le C_0 A^2 E,\qquad
+ \int\phi q^2\ge a_0 E .
+ \label{phi}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+By the integrated Bochner identity $\int|\nabla\omega|^2=E$ in curvature $-1$. Consequently $q$ has weak gradient with $\int|\dd q|^2\le E$. We use smooth functions of $q$ constant near zero. It will suffice to find a bounded test correlated with $q^2$ whose Lipschitz constant as a function of $q$ is $O(A)$.
+
+\paragraph{Ordinary or high energy.}
+First there is a universal $\beta>0$ such that
+\begin{equation}
+ \int |q^2-E/A|\ge\beta E .
+ \label{variation}
+\end{equation}
+Indeed on a fixed unit disk in the hyperbolic plane any closed and co-closed one-form $\alpha$ satisfies
+$\int ||\alpha|^2-1|\ge\beta\,\operatorname{Area}(\text{disk})$ for some uniform $\beta$. Otherwise an $L^2$-bounded sequence would converge smoothly on a smaller disk along a subsequence by interior elliptic estimates. The limit would have norm one throughout the smaller disk, impossible by the curvature identity in Sec.~2. Apply this disk bound to the lift of $\omega/\sqrt{E/A}$ on the universal cover, then average over centers. No lower injectivity radius is needed. In fact the integral kernel counting all lifts of a point within unit distance of a given lift of the center is symmetric and has row integral equal to the disk area. Fubini gives \eqref{variation}.
+
+If $E\ge e_0/A$ for any fixed small absolute $e_0>0$, set $z=q/\sqrt{E/A}$. Choose a smooth nondecreasing cutoff from 0 to 1 across $[1,1+\delta]$, with $\delta>0$ small relative to $\beta$. Its integral against $q^2-E/A$ is at least $\beta E/4$. Indeed the integral on the positive set is at least $\beta E/2$, and the transition loses at most $((1+\delta)^2-1)E$. Subtract the mean of this cutoff. Its derivative in $q$ is bounded by $C\sqrt{A/E}\le C A/\sqrt{e_0}$, proving the lemma in this range.
+
+\paragraph{A thick graph when $AE$ is small.}
+We will show that if $AE<e_0$ there are absolute constants $\eta,\beta_1>0$ such that
+\begin{equation}
+ \int_{\{q\ge\eta/A\}} q^2\ge \beta_1 E .
+ \label{high}
+\end{equation}
+The integral-period constraint is crucial here.
+
+Take all simple closed geodesics of length $\ell_e<1/10$. They are disjoint by the collar lemma \cite[Lemmas A.1--A.2]{RT} and number at most $3g-3<A$. Cut out the disjoint open collars
+\begin{align}
+ &\dd r^2+\ell_e^2\cosh^2r\,\dd\theta^2,\qquad
+ |r|<L_e=\operatorname{arcosh}(1/\ell_e),\qquad\theta\in\R/\Z,\nn\\
+ &D_e=\int_{-L_e}^{L_e}\frac{\dd r}{\ell_e\cosh r}\sim\pi/\ell_e
+ \quad\text{as }\ell_e\to0 .
+ \label{collar}
+\end{align}
+These collars have outer circumference one and fit inside the standard collars, of outer circumference $\ell_e\coth(\ell_e/2)>2$. The remaining compact pieces $K_v$ have a uniform ambient injectivity radius lower bound. Indeed if the injectivity radius is below $1/20$, the short-loop description of the thin part gives a primitive simple geodesic of length $\ell_e<1/10$ whose axis lies at distance $r$ with $\sinh(\ell_e/2)\cosh r\le\sinh(1/20)$. Then $\ell_e\cosh r<1$. Thus this point is in a removed collar. Distinct pieces are separated by at least twice the minimum collar half-width.
+
+We claim that $\omega=\dd F_v$ on each piece, with
+\begin{equation}
+ \sum_v\operatorname{osc}_{K_v} F_v\le C\sqrt{AE} .
+ \label{osc}
+\end{equation}
+To prove this, take a maximal ambient $\tau$-separated net on their union, say $\tau=10^{-3}$. There are at most $CA$ centers by packing, and their balls of radius $10\tau$ have bounded overlap. Let $E_i$ be the energy in the $10\tau$ ball about center $i$. Interior harmonic estimates bound $q$ on the $5\tau$ ball by $C\sqrt{E_i}$. Join centers at distance less than $4\tau$ by short geodesic edges. Every simple graph cycle therefore has period at most $C\sum_i\sqrt{E_i}\le C\sqrt{AE}$ in absolute value. Taking $e_0$ sufficiently small forces all these integers to vanish.
+
+The balls of radius $2\tau$ cover the pieces. Assign primitive values at their centers by summing along graph paths. The assignments are consistent since the cycle periods vanish. Extend by local primitives on each ball. On an overlap the two extensions agree, as follows by comparing the joining edge with the two short arcs through an overlap point in a common embedded disk. Each piece lies in a connected union of its balls, and no ball meets another piece. A simple graph path between any two of its centers bounds the oscillation by $C\sum_{i\text{ on piece}}\sqrt{E_i}$. Summation proves \eqref{osc}. The construction does not require that the short joining edges lie in the compact pieces.
+
+\paragraph{A positive circulation on the graph of the collars.}
+The period around each collar is zero by exactness on its boundary, so write $\omega=\dd U_e$ inside it. Make a graph with vertices $K_v$ and edges these collars. Loops and parallel edges are allowed. The normal flux
+\[
+ i_e=\int_0^1\ell_e\cosh r\,\partial_r U_e\,\dd\theta
+\]
+is independent of $r$ by harmonicity. Orient each edge to give $i_e\ge0$. Its angularly averaged potential increment is $d_e=i_eD_e$. Integrating $\dv\omega^\sharp=0$ over each piece shows that the $i_e$ form a nonnegative circulation.
+
+At each end the difference of primitives $U_e-F_v$ is a constant on the common boundary. Define $b_e$ to be the terminal constant minus the initial constant. For any directed simple graph cycle $C$, the lifted closed path and cancellation of primitive values give
+\begin{equation}
+ n_C=\sum_{e\in C} b_e\in\Z,\qquad
+ \left|n_C-\sum_{e\in C}d_e\right|\le C_1\sqrt{AE}.
+ \label{integer}
+\end{equation}
+Indeed the difference is a sum of differences of the averages of $F_v$ on the two visited shores of each piece. These are controlled by \eqref{osc}, even for a loop. Taking $e_0$ smaller if necessary makes the error at most $1/4$. Thus $n_C\ge0$.
+
+Green's identity in every collar and piece gives the exact relation
+\begin{equation}
+ E=\sum_e b_e i_e .
+ \label{power}
+\end{equation}
+The boundary terms combine into the differences of the primitive constants times the oriented normal fluxes. Decompose the nonnegative circulation as $\sum_C \lambda_C {\bf1}_C$ on directed simple cycles, with $\lambda_C\ge0$. One obtains this decomposition by following positive edges to a cycle and subtracting its least flux, removing at least one edge at a time. In particular $E=\sum_C\lambda_C n_C$. If there are no collars or no directed cycles, this contradicts $E>0$.
+
+On a cycle with $n_C\ge1$, the sum of $d_e$ from edges with $d_e<1/(4A)$ is at most $1/4$, since the total number of collars is less than $A$. By \eqref{integer}, the sum on the remaining edges is at least $n_C-1/2\ge n_C/2$. Cycles with $n_C=0$ contribute nonnegatively. Weighting by $\lambda_C$ proves
+\begin{equation}
+ \sum_{e:\ d_e\ge 1/(4A)} i_e d_e\ \ge\ E/2 .
+ \label{carry}
+\end{equation}
+This avoids any assumption of comparable lengths, any lower bound for the smallest individual flux and any accumulation of errors proportional to the number of pinches.
+
+\paragraph{From the circulation to high local norm.}
+On $|r|\le1$ the energy in collar $e$ is at least
+\[
+ i_e^2\,\ell_e^{-1}\int_{-1}^1\sech r\,\dd r
+ \ \ge\ c_1 i_e d_e,\qquad c_1=\pi^{-1}\int_{-1}^1\sech r\,\dd r ,
+\]
+by Cauchy--Schwarz on each cross section and $D_e\le\pi/\ell_e$. The part where $q<\eta/A$ contributes at most $2\ell_e\sinh(1)\eta^2/A^2$. On edges counted in \eqref{carry} one has $i_ed_e=d_e^2/D_e\ge\ell_e/(16\pi A^2)$. Choose a fixed $\eta$ small enough that the discarded energy is at most $c_1 i_ed_e/2$. Summing proves \eqref{high} with $\beta_1=c_1/4$.
+
+Take a smooth cutoff from zero to one across $q\in[\eta/(2A),\eta/A]$. Its mean is at most $4AE/\eta^2\le4e_0/\eta^2$ by Chebyshev. Choose $e_0$ finally small enough that this is at most $\beta_1/2$. Subtract its mean. The correlation is at least $\beta_1 E/2$ and its derivative in $q$ is $O(A)$. This completes the proof.
+\end{proof}
+
+\section{The dichotomy}
+
+\paragraph{Rational directions and sharpness in every genus.}
+Put $h=k$ in \eqref{reshape} and choose $\phi$ from Lemma~\ref{test}. For $0\le t\le1/2$ one has $1/(1+t\phi)\le1-t\phi+2t^2\phi^2$. Hence
+\[
+ R_m(sk)\le 1-a_0 t+B_s t^2,\qquad B_s=2+\frac{C_0}{2s^2}.
+\]
+Taking $0<a_0\le1$ and $t=a_0/(2B_s)$ gives \eqref{gap} with $c=a_0^2/[4\max(2,C_0/2)]$. The mapping class group surjects onto the integral symplectic group \cite{Put}, which acts transitively on primitive vectors by completing to symplectic bases. This gives independence of $\sigma_g(s)$ from the primitive vector. Its monotonicity in $s$ follows from \eqref{cost}.
+
+For an upper bound on the deficit uniform in genus, start with any one marked hyperbolic surface of genus $g$ and a primitive class $k$. Let $p$ be the connected degree-$d$ cyclic cover obtained by reducing the periods of $\omega_k$ modulo $d$. The harmonic flux $p^*\omega_k/d$ has integral periods and is primitive. Indeed all periods upstairs before division are multiples of $d$, and a loop of period one downstairs repeated $d$ times closes upstairs. Call its homology class $k'$. The genus of the cover is $g'=1+d(g-1)$.
+
+The quadratic costs at $sk'$ and $sk$ agree since the Hodge energy divides by $d$ and the area multiplies by $d$. For the full cost, each trial $(f,\omega)$ downstairs gives the trial $(p^*f/\sqrt d,p^*\omega/d)$ of the same cost upstairs. Conversely the eigenvalue for a pulled-back tilt agrees with that downstairs, since its positive eigenfunction pulls back, and $p_*k'=k$ by the pairing. Restricting the dual supremum upstairs to these tilts proves the opposite inequality. Thus both costs and their ratio agree exactly. In particular
+\begin{equation}
+ \sigma_{1+d(g-1)}(s)\ge\sigma_g(s).
+ \label{cover}
+\end{equation}
+Starting in genus two gives every genus. The expansion \eqref{near} on a single fixed genus-two surface now proves $1-\sigma_g(s)\le C s^2$ at small $s$ with absolute constants. At larger $s$ the bound $1-\sigma_g(s)\le1$ suffices after enlarging $C$ in \eqref{twosided}.
+
+\paragraph{Dense period groups.}
+We include an elementary orbit argument to make the effect of remarking explicit. In a symplectic integral basis write
+$h=\sum_{\nu=1}^r t_\nu v_\nu$, where the $t_\nu$ form a rational basis of the span of the real coordinates of $h$ and $v_\nu\in\Q^{2g}$. The columns $v_\nu$ are linearly independent over $\Q$ since the coordinates span that space of scalars. Here $r\ge2$. We first make the projections of $v_1,v_2$ onto \emph{every} symplectic coordinate pair independent by integral symplectic changes of basis.
+
+For one pair write $\pi$ for its projection. A transvection
+$T_z^n x=x+n\Omega(x,z)z$ preserves the integral symplectic pairing $\Omega$ for $z$ integral, $n$ an integer. If the pair projection has rank zero, choose $z$ with $\pi z\ne0$ and $\Omega(v_1,z)\ne0$. This gives rank at least one for $n\ne0$. If the rank is one, take rational combinations $v,w$ spanning the two columns with $\pi v\ne0$, $\pi w=0$. Choose $z$ with $\Omega(w,z)\ne0$ and $\det(\pi v,\pi z)\ne0$. These choices avoid finitely many proper rational subspaces. Then
+\[
+ \det(\pi T_z^n v,\pi T_z^n w)
+   = n\Omega(w,z)\det(\pi v,\pi z)\ne0 .
+\]
+Previously nonzero projected determinants are polynomials in $n$ nonzero at zero. Avoiding their finitely many roots preserves all previously treated pairs. This finishes the finite induction.
+
+Each transformed pair of coordinates $(x,y)$ of $h$ is now rationally independent. For consecutive continued-fraction convergents $p_j/q_j$ of $x/y$, the rows $(q_j,-p_j)$ and $(q_{j+1},-p_{j+1})$, with an optional sign change, make an $\mathrm{SL}(2,\Z)$ matrix sending the pair to a vector tending to zero. Applying these changes in every symplectic block gives $A_j\in\mathrm{Sp}(2g,\Z)$ with $A_j h\to0$. Lift them to diffeomorphisms $f_j$ \cite{Put}. Naturality and the fixed-metric expansion now give
+\[
+ R_{f_j^*m}(h)=R_m(A_j h)\longrightarrow1 .
+\]
+In this calculation the Taylor expansion is used at one fixed metric, so its error constants need no uniformity under degeneration.
+
+\paragraph{The infimum.}
+For any fixed $h\ne0$ choose a nonseparating simple curve $\alpha$ with intersection $I\ne0$. Pinch $\alpha$ at bounded twist in turns, keeping the other Fenchel--Nielsen data fixed. Use \eqref{collar} with one length $\ell$, and let $w=\arsinh(1/\sinh(\ell/2))$. The flux period around the angular direction is $I$ up to orientation. Cauchy--Schwarz on each cross section gives $Q_m(h)\ge A I^2D/2$, where $D\sim\pi/\ell$. A smooth representative for this fixed flux can be chosen equal to $I\,\dd\theta$ on the inner collar and uniformly bounded on its connected exterior. To construct it extend the angular period to the exterior, then correct the finitely many remaining periods in fixed compact charts. The crossing correction is a differential of a function with different constant values at the two boundary circles, extended as a form by zero. The bounded twist keeps that correction bounded.
+
+Use the unnormalized density $1+1/(\ell\cosh r)$ on the collar, extended smoothly and positively on the fixed exterior. The total mass, unnormalized kinetic integral and amplitude gradient energy are all $O(1+w)$ by direct integration. After density normalization \eqref{cost} yields $G_m(h)=O(1+w^2)$. Hence $R_m(h)=O(\ell(1+w^2))\to0$. This completes Theorem~\ref{main}.
+
+\section{What is left open}
+
+The ratio describes the failure of the covariance approximation to capture a finite current. An integral quantum of homology can have arbitrarily small Hodge norm when a curve shrinks. The graph argument shows why this fact alone does not make its cost Gaussian. The flux is concentrated where the area and the gradient cost of a localized change in occupation are comparably small. An irrational direction can instead become small on a fixed thick surface after changing the marking.
+
+The constants are independent of genus. The disk estimate uses local elliptic compactness and has not been optimized numerically. The location, possible attainment and exact value of $\sigma_g(s)$ for primitive directions remain open here. The result concerns a marked comparison. On unmarked moduli space one must specify how the observable itself is transported or averaged.
+
+\begin{thebibliography}{9}\small
+\bibitem{GM} A. Galkin and M. Mariani, Asymptotic properties of random homology induced by diffusion processes, \arx{2406.17683}, especially Sec.~3.3.
+\bibitem{RT} M. Rupflin and P. M. Topping, Horizontal curves of hyperbolic metrics, Calc. Var. Partial Differential Equations \textbf{57}, 106 (2018), App.~A, \doi{10.1007/s00526-018-1386-y}.
+\bibitem{Put} A. Putman, \href{https://academicweb.nd.edu/~andyp/notes/SymplecticSurjective.pdf}{The symplectic representation of the mapping class group is surjective}, Theorem 0.1, author's notes.
+\end{thebibliography}
+\end{document}
