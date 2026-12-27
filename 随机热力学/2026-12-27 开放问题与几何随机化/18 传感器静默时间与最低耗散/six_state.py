@@ -1,4 +1,4 @@
-"""Two six-state realizations of a stationary binary movie, plus a one-parameter optimization.
+"""Six-state realizations of a stationary binary movie, plus a one-parameter optimization.
 
 Run 'python six_state.py' for the exact checks (Python >=3.10, standard library).
 Add --plot for the phase diagram (optional NumPy, Matplotlib). No data download.
@@ -199,10 +199,13 @@ if __name__ == '__main__':
     results = {
         'poisson':audit(F(9,41),F(59,41),F(40,41),F(1,200),F(17,8),F(10285,4831),True),
         'other':audit(F(3,5),F(1),F(4,5),F(1,16),F(16),F(1672,97)),
+        # Reproduce Park, doi:10.5281/zenodo.25221744, eqs. (2),(15)-(17),
+        # at epsilon=1/10 after dividing every rate by 5/3.
+        'park_endpoint':audit(F(3,5),F(33,50),F(4,5),F(1,4),F(84),F(14385,109)),
         'poisson_cutoff':noisy_critical()
     }
     (BASE/'six_checks.json').write_text(json.dumps(results, indent=2,default=str)+'\n',encoding='utf-8')
-    for k in ('poisson','other'):
+    for k in ('poisson','other','park_endpoint'):
         a = results[k]
         print(k, a['four'], a['six'], a['saving'], a['relative_saving'],a['best_in_family'])
     print('threshold',results['poisson_cutoff'])
