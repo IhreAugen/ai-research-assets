@@ -1,0 +1,162 @@
+% Compile with tectonic fluctuations.tex or pdfLaTeX / BibTeX / pdfLaTeX twice.
+% Complete proofs and numerical verification are in fluctuation_proofs.tex.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{RGB}{17,84,114}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Recovering Nonconvex Entropy-Production Fluctuations from Time-Reversal Errors},pdfauthor={}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\raggedbottom
+\begin{document}
+\title{Recovering Nonconvex Entropy-Production Fluctuations from Time-Reversal Errors}
+\date{28 December 2026, research draft}
+\begin{abstract}
+Can a record's time direction reveal how often it produces unusually little entropy?
+We construct smooth stationary diffusions for which every leading exponential bias of the terminal entropy misses entire branches of its large-deviation function.
+A slow region is costly to enter and cheap to occupy.
+When the logarithm of its stationary weight is comparable to the scaled observation time, the entry cost produces a nonconvex rate.
+We recover the missing branches from the error probabilities for time reversal at shorter durations and two ordinary moments.
+A joint law for entropy and occupation fractions explains the reconstruction and permits arbitrarily many slope jumps at unchanged limiting pressure.
+In a binary experiment on these diffusions, we determine the exponential numbers of independent records needed to distinguish two different rate functions using signs, one-sided thresholds, or a narrow window around zero entropy.
+\end{abstract}
+\maketitle
+
+A driven particle can spend most of a recording almost motionless and release most of its entropy in brief episodes. A small region of low mobility may then contribute negligibly to the mean current and dominate a low-current tail. Heterogeneity, localization and coexistence in trajectory ensembles provide familiar examples of this mechanism~\cite{Gingrich,Whitelam,Stud}. In systems with widely separated time scales, changing the order of the long-time and system limits can change the observed fluctuations~\cite{Vroylandt,Jack,Landim}.
+
+There is a practical obstacle to interpreting such observations. A scaled logarithmic moment generating function, called the pressure below, gives only the convex envelope upon Legendre transformation if the true rate is nonconvex~\cite{Touchette}. Here we give a reconstruction using the probability of misidentifying time's direction~\cite{Roldan}. It uses different lengths of the same stationary experiment. Every member of our family is a smooth elliptic diffusion on a fixed closed manifold, with the same mean entropy-production rate.
+
+Let $S_L$ denote the entropy produced in a record of length $L$ in units of Boltzmann's constant. Put $m=\E S_T$, $v=\var S_T$, and $p(L)=\Prob(S_L\le0)$. In the family specified below, for $0\le y\le1$ we find
+\begin{multline}
+ -\log\Prob(S_T\le ym)=o(m^2/v)\\
+ +\inf_{0\le x\le1}\left\{-\log p(xT)
+      +\frac{2m^2}{v}(\sqrt{1-x}-\sqrt y)^2\right\}.
+ \label{eq:result}
+\end{multline}
+The small remainder is uniform in $y$. The first term in braces measures the cost of losing a fraction $x$ of the working time. The second is the fluctuation cost of producing the required entropy in the remaining time. The minimization permits abrupt changes in the physical region occupied by low-entropy records.
+
+\begin{figure}[t]
+ \includegraphics[width=.97\columnwidth]{branches.pdf}
+ \caption{Two stationary clocks with equal mean entropy production. (a) The exponents of a nonpositive entropy agree at the full duration and differ at intermediate lengths. (b) The terminal rates from Eq.~\eqref{eq:result} differ at $y=1/8$ by $89/3600$. Both terminal pressures give the dotted curve on inversion. The labels B and C refer to the differing region in each clock.}
+ \label{fig:prefix}
+\end{figure}
+
+\emph{Stationary clocks.}---Take a fixed smooth divergence-free drift $u\not\equiv0$ on a closed connected Riemannian manifold of dimension $d\ge2$, with normalized volume $\mu$. For smooth $r>0$ of mean one, use generator
+\begin{equation}
+ L=\frac{1}{r}\big(\Delta/2+u\cdot\nabla\big),\qquad
+ \nu=r\mu .
+ \label{eq:L}
+\end{equation}
+The process starts in its invariant law $\nu$. Speed and diffusivity are both reduced where $r$ is large. One obtains $X_T=Y_{U_T}$ by running the original process $Y$ with generator $\mathcal L=\Delta/2+u\cdot\nabla$ until $B_s=\int_0^s r(Y_l)\,\dd l$ reaches $T$. This defines the operational time $U_T$. Stationary reversal changes $u$ to $-u$. The entropy is the log path likelihood ratio,
+\begin{align}
+ S_T&=2\int_0^T u^\flat(X_t)\circ\dd X_t
+      =\sg A_T+M_T,\nonumber\\
+ \sg&=2\int|u|^2\,\dd\mu,\qquad
+ A_T=\int_0^{U_T}\frac{2|u(Y_l)|^2}{\sg}\,\dd l .
+ \label{eq:therm}
+\end{align}
+Here $u^\flat$ is the metric dual one-form and $[M]_T=2\sg A_T$. The martingale decomposition is a form of the entropic-time description~\cite{Pigolotti}. Stationarity gives $m=\sg T$ exactly.
+
+Let $a\downarrow0$, $\tau\uparrow\infty$, $T=\tau/a$. They may approach these limits at arbitrary relative speeds. We use a finite number of smooth probability profiles $p_i$ on supports shrinking to distinct centers,
+\begin{equation}
+ r=\delta+\sum_{i=0}^n w_i p_i,\qquad
+ \delta+\sum_i w_i=1,\qquad w_0\to1,\quad \delta>0 .
+ \label{eq:r}
+\end{equation}
+Weights are positive and $\alpha_i=\lim(-\log w_i)/\tau$ can range from zero to infinity. Write $G=(-\Delta)^{-1}$ with its constant mode removed. The geometric calibration is
+\begin{equation}
+ a w_i Gp_i\longrightarrow h_i=1/(2k_i)
+ \quad\text{on }\operatorname{supp}p_i .
+ \label{eq:cal}
+\end{equation}
+Convergence is uniform there. Each $k_i>0$ is a release rate in units of $\tau$, with $k_0=1/2$. The visible region has index 0. Any other label has vanishing stationary weight and is called hidden. These labels refer to spatial regions, even when the trajectory is fully observed.
+
+On a unit flat three-torus take angularly uniform smooth shells of radius $a w_i/(4\pi h_i)$ and vanishing relative thickness. Newton's shell theorem gives Eq.~\eqref{eq:cal}. On a unit flat two-torus use smooth bumps of radius $\exp[-2\pi h_i/(a w_i)]$. The construction works on general closed manifolds by the local Green singularity. For instance, with $\tau=\log(1/a)$ in three dimensions, $w_i=a^{\alpha_i}$ gives a family of power-law radii. The weights are properties of the system and may be held fixed while varying the observed length $xT$.
+
+\emph{How the entry cost survives.}---Define the fractions $Z_i=T^{-1}\int_0^T(w_i p_i/r)(X_t)\,\dd t$. The joint law of $S_T/(\sg T)$ and $Z$ satisfies a full large-deviation principle of speed $\tau$ and rate
+\begin{equation}
+ \mathcal I(y,z)=
+ \frac{(\sqrt{z_0}-\sqrt y)^2}{2}
+ +\sum_{i>0}\left[k_i z_i+\alpha_i\mathbf 1_{\{z_i>0\}}\right]
+ \label{eq:joint}
+\end{equation}
+on $y\ge0$, $z_i\ge0$, $\sum_i z_i=1$, with infinite rate elsewhere. A zero fraction pays no activation cost. The same result holds with literal time fractions on the supports. The fixed cost $\alpha_i$ is incurred as soon as a region carries a positive macroscopic fraction. It is paid once in the cheapest history, even if the assigned duration is very short.
+
+Here is the mechanism behind Eq.~\eqref{eq:joint}. Mixture large deviations and time-dependent transition kernels can both generate entry costs~\cite{Biggins,Dietz}. For these stationary diffusions, starting in a rare region and finding it later must both be controlled on the logarithmic scale. Weak convergence of the clock alone would miss those costs.
+
+Tilt the original process by $a\sum_i\theta_i w_i p_i$ with $\theta_i<k_i$. Its principal eigenvalue is $a[\theta_0/(1-2\theta_0)+o(1)]$. The positive eigenfunction $f$, with volume average one, stays uniformly bounded above and away from zero. Indeed the original centered resolvent of $-\mathcal L$ has leading potential $2G$ on each shrinking support. Pairing the eigenvalue equation in integral form with $p_i$ gives $\int p_i f\,\dd\mu=(1-\theta_i/k_i)^{-1}+o(1)$. The hidden labels constrain the admissible tilts even though their weights disappear from the eigenvalue limit.
+
+Under the corresponding change of path measure, visiting distinct required regions $i\in D$ by original time $s$ has probability at most
+\begin{equation}
+ C_D(1+a s)^{|D|}\prod_{i\in D}w_i .
+ \label{eq:visit}
+\end{equation}
+The proof uses positive Green potentials, which also govern occupation laws for Brownian trajectories~\cite{Sznitman}. Near support $i$ a potential for $p_i$ is of order $1/(a w_i)$ and away from its center it is bounded. A positive resolvent series corrects it for the tilt. After division by $f$ its tilted generator is bounded above. Stopping it at the first hit gives the single-visit bound, and ordering the hits gives Eq.~\eqref{eq:visit}. Stopping the tilt itself at $U_T$ then gives the local upper bound by optimizing $\sum_i\theta_i z_i-y\theta_0/(1-2\theta_0)$ and adding the entry costs.
+
+For the reverse bound, reaching the next support within original time $1/a$ consumes negligible laboratory time on a set of probability at least $c w_i$. After entry, stop on exiting a small fixed neighborhood. At \emph{every} level crossed on the support the conditional mean remaining local time, scaled by $a$, lies between two uniform bounds converging to $1/k_i$ by Eq.~\eqref{eq:cal} and the strong Markov property. This bounds its survival function between two exponentials with rates tending to $k_i$. A stay contributing $z_i T$ costs $k_i z_i$ and can be realized in negligible original time. Concatenate the hidden stays and generate the visible share by the tilt above. Finally, the Poisson equation for the centered integrand in $A_T$ and the martingale in Eq.~\eqref{eq:therm} give exponential equivalence of $S_T/(\sg T)$ and $U_T/T$ at speed $\tau$. The separate proofs include the visit estimate, endpoint arguments and the case of several visible regions.
+
+\emph{Recovering the missing branches.}---For a total fraction $x$ of hidden time, the cheapest allocation uses one hidden label. Including the visible option gives the entropy rate
+\begin{align}
+ J(y)&=\min_{0\le x\le1}
+ \left[F(x)+\tfrac12(\sqrt{1-x}-\sqrt y)^2\right],\nonumber\\
+ F(x)&=\min_i(\alpha_i+k_i x).
+ \label{eq:recover}
+\end{align}
+The line $x/2$ from label 0 does not reduce the cost below the all-visible option. Define $J_{\rm v}=(1-\sqrt y)^2/2$. A label $k<1/2$ gives a line $\alpha+k-ky/(1-2k)$ on $0\le y\le(1-2k)^2$ and $\alpha+J_{\rm v}$ thereafter. The minimum with $J_{\rm v}$ develops a downward slope jump when $0<\alpha<1/2-k$. On the active line the typical hidden share conditional on $S_T\le ym$ is $1-y/(1-2k)^2$. Arbitrarily many switches can be prescribed by placing more lines with increasing negative slope magnitude and increasing successive crossing points.
+
+For any sequence of real biases $\xi$ for which $z=\lim\sg\xi(1+\xi)/a$ exists, the terminal pressure $P(z)=\lim\tau^{-1}\log\E_\nu \e^{\xi S_T}$ obeys
+\begin{equation}
+ P(z)=
+ \begin{cases}
+ \max\{z/(1-2z),-F(1)\},&z<1/2,\\
+ +\infty,&z\ge1/2 .
+ \end{cases}
+ \label{eq:pressure}
+\end{equation}
+The formula extends to $z=-\infty$ with value $-F(1)$. Girsanov changes the drift to $(1+2\xi)u$ and replaces the exponential by $\exp[\sg\xi(1+\xi)A_T]$. At finite $z$ the clock principle and its tail estimates apply. Maximizing in $y$ first in Eq.~\eqref{eq:recover} leaves a convex function of $x$. Only the endpoints matter. At $z=-\infty$ a stay covering the entire recording and consuming arbitrarily little original time on the scale $\tau$ supplies the required lower bound. At a fixed geometry, taking the infinite-time pressure first erases the entry costs. The limiting plateau then uses $\min_i k_i$.
+
+Every fixed bias $-s$, $0<s<1$, has exponent $-F(1)$. Under its normalized tilt $|S_T|\le\eps\tau$ with probability approaching one, by comparing the neighboring biases $-s\pm h$. Thus the overlap $\E\min(1,\e^{-S_T})$ has the same exponent. This overlap equals twice the minimum equal-prior error for time reversal and lies between $p(T)$ and $2p(T)$ by stationary reversal. At length $xT$, the entry costs in units of $x\tau$ change to $\alpha_i/x$. Hence
+\begin{equation}
+ -\tau^{-1}\log p(xT)\longrightarrow F(x) .
+ \label{eq:prefixF}
+\end{equation}
+The convergence is uniform by monotonicity of the overlap and continuity of $F$. Similarly $-\tau^{-1}\log\Prob(S_T\le ym)\to J(y)$ uniformly up to the mean. The centered Poisson equation for $q-r$, where $q=2|u|^2/\sg$, yields $v\sim4\sg^2 T/a$ since $a\int rGr\,\dd\mu\to1$. This proves Eq.~\eqref{eq:result}. A uniform error in the scaled prefix logs changes the inferred curve by at most the same amount. Rounding the minimizing $x$ down on a grid of mesh $\Delta$ adds at most $\Delta/2$ in the limiting cost.
+
+\begin{figure*}[t]
+ \includegraphics[width=.94\textwidth]{spherical_tails.pdf}
+ \caption{A separate finite-parameter test on a driven circle with a transverse spherical clock. Two smooth radial profiles have rates $1/2$ and $0.15$, the latter of weight $\exp(-0.04\tau)$. Points are estimates from discretizing the radial measures and numerically inverting a diffusion resolvent~\cite{Abate}. The gap measures the height above the chord at the limiting switch $y=(0.7-\sqrt{0.056})^2$. Its value at $\tau=600$ is $0.01156$, compared with a limit of $0.01846$. Varying quadrature and inversion settings changed the three tested exponents by less than $6\times10^{-6}$ on the reported grid.}
+ \label{fig:sphere}
+\end{figure*}
+
+\emph{Two indistinguishable pressures.}---Consider two clocks sharing region 0 and a deep region A of rate $\ell$, of weight $\exp[-(\kappa-\ell)\tau]$ with $0<\ell<\kappa<1/2$. Use a further weight $w=\exp(-\eta\tau)$ for a separate region B of rate $\kappa$ in one model and C of rate $1/2$ in the other. Choose $\delta=a=1/\tau$ and $w_0$ by normalization. The two clocks coincide outside B and C. Both have $F(1)=\kappa$. For any fixed cumulant order $n$, their infinite-time cumulants per unit time differ by at most $C_n a^{1-n}w$ by analytic comparison of the two tilted eigenvalue equations.
+
+Take $\ell=1/20$, $\kappa=1/5$ and $\eta=1/100$ as in Fig.~\ref{fig:prefix}. The probability of $S_T\le m/8$ is larger under B by a factor $\exp[(89/3600+o(1))\tau]$. These records typically spend $47/72$ of the time in B. In the other model, they spend $137/162$ of the time in A. At the much shorter fraction $x=1/25$ the sign exponents are $0.018$ and $0.020$. Recording one bit at that time over $\exp(0.019\tau)$ independent starts distinguishes the two models with vanishing error. At the same sample size the terminal event $S_T\le m/8$ is absent with probability tending to one under both laws. Figure~\ref{fig:sphere} checks a nonconvex cost directly in a separate diffusion example.
+
+\emph{How expensive is a bit?}---Compression of trajectory evidence for time reversal has been studied using finite readings, noisy jump timings and binary state sensors~\cite{Lim,Jiang,Keraitis}. We ask a different binary question. Which of the two known stationary clocks produced the data? For an explicit version take a driven circle with independent Brownian motion on a unit flat three-torus in the original clock, lifting the shell profiles from the transverse factor. Use equal relative shell widths $a$ and a common smooth radial bump. For any $0<\ell<\kappa<1/2$ choose
+\begin{equation}
+ 0<\eta<\frac{(\kappa-\ell)(1-2\kappa)}
+ {(\sqrt{1-2\ell}+\sqrt{2(\kappa-\ell)})^2}
+\end{equation}
+so B changes the true rate. Suppose one retains only $\mathbf1_{\{S_{xT}\le y\sg xT\}}$ on each independent recording, with $0<x\le1$, $0\le y\le1$ chosen in advance of that recording, possibly using earlier bits. If the sample size is $\exp[(\beta+o(1))\tau]$, the sharp boundary is
+\begin{equation}
+ \beta_{\rm one\ side}=\min\{2\eta,\eta/(1-2\kappa)\},
+ \qquad \beta_{\rm full}=\eta .
+ \label{eq:boundary}
+\end{equation}
+Below the respective boundary the best equal-prior error tends to $1/2$. Above it consistent testing is possible. Signs alone attain the one-sided boundary.
+
+To see the obstruction, couple the two paths until they hit either differing support. Equation~\eqref{eq:visit} bounds their full-record variation distance by $Cw(1+\tau)$. A differing success bit additionally requires a low-entropy record visiting a differing region. The joint upper bound charges at least $H=\eta+xJ_\kappa(y)$, where $J_\kappa$ is the branch at rate $\kappa$ without its activation. With $b=xJ_{\rm v}(y)$, the squared Hellinger distance of the bits costs at least $\max(H,2H-b)$ on the exponential scale. Since $J_\kappa\ge 2\kappa J_{\rm v}$, its minimum is bounded below by the first expression in Eq.~\eqref{eq:boundary}. Conditional Hellinger affinities compose across independent starts~\cite{Pensia}.
+
+For $\kappa\le1/4$ take the sign just after the two prefix curves separate. For $\kappa>1/4$ take the sign at an independent exponential time in units of $1/a$, truncated at $T$. A resolvent calculation gives a probability difference proportional to $w$, sufficient at exponent $2\eta$. Finally, a single two-sided bit $\mathbf1_{\{|S_a|\le c\,w a^{5/2}\}}$ with fixed $c>0$ attains the full-record exponent. The short-time entropy has a different local variance in B and C. Both window probabilities are of order $w$ and so is their difference. This saves independent records at the price of exponentially fine entropy resolution.
+
+The reconstruction separates the cost of accessing a region from that of remaining there. The terminal pressure sees only the least expensive way to lose a whole recording. The time dependence of the sign error reveals the costs of losing shorter fractions, which determine the missing entropy tails.
+
+\bibliography{fluctuation_refs}
+\end{document}

@@ -1,0 +1,878 @@
+% Compile with tectonic fluctuation_proofs.tex or pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,fancyhdr}
+\definecolor{ink}{HTML}{123B54}
+\definecolor{accent}{HTML}{16675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={},
+ pdftitle={Recovering Nonconvex Entropy-Production Fluctuations from Time-Reversal Errors. Proofs and verification}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Entropy fluctuations and time-reversal errors}
+\fancyhead[R]{\small\color{ink} Proofs and verification}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mD}{\mathsf D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\hid}{\mathcal H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\pp}{\mathcal P}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\bfseries\color{accent} RESEARCH DRAFT\quad / \quad PROOFS AND VERIFICATION}\\[7pt]
+{\LARGE\bfseries\color{ink} Recovering Nonconvex Entropy-Production\\[3pt] Fluctuations from Time-Reversal Errors}\\[7pt]
+{\small 28 December 2026}
+\end{center}
+
+A rare visit and a long stay have different costs. If the stationary weight of a slow region is exponentially small in the observation scale, using that region costs a fixed amount even for a short fraction of the record. Its holding cost then grows in proportion to the duration. The fixed cost survives a joint large-deviation limit and can make the entropy rate function nonconvex.
+
+These notes give a direct proof for smooth stationary diffusions. Section~\ref{sec:model} states the joint law of the time spent in each region and the entropy. Sections~\ref{sec:potential}--\ref{sec:joint} prove it without replacing rare visits by weak limits. Sections~\ref{sec:projection}--\ref{sec:prefix} derive the reconstruction formula. Sections~\ref{sec:pair}--\ref{sec:bitproof} give sharp sample exponents for a binary experiment. Each recording starts independently in stationarity.
+
+\section{Clocks and a joint large-deviation principle}\label{sec:model}
+
+Let $M$ be a fixed closed connected Riemannian manifold of dimension $d\ge2$. Denote normalized volume by $\mu$ and use it for unmarked spatial integrals. The Laplacian $\Delta$ is nonpositive. Fix a smooth divergence-free vector field $u\not\equiv0$, allowing zeros. For a real $b$ let
+\begin{equation}
+ \calL_b=\tfrac12\Delta+b\,u\cdot\nabla,\qquad
+ B_s=\int_0^s r(Y_v)\,\dd v,\qquad U_T=B^{-1}(T),\qquad X_T=Y_{U_T},
+ \label{eq:clock}
+\end{equation}
+where $Y$ has generator $\calL_b$, $r>0$ is smooth and $\int r=1$. Then $X$ has generator $\calL_b/r$ and is stationary when $Y_0$ has law $\nu=r\mu$. We write $\Prob^b_\nu$ for this law and use $b=1$ unless indicated. The original clock $Y$ starts under $\nu$, although its own invariant law is $\mu$.
+
+Under $b=1$, the log likelihood of the record relative to its time reversal is
+\begin{equation}
+ S_T=2\int_0^T u^\flat(X_v)\circ\dd X_v=\sg A_T+M_T,\qquad
+ [M]_T=2\sg A_T,\qquad A_T=\int_0^{U_T}q(Y_v)\,\dd v,
+ \label{eq:entropy}
+\end{equation}
+with $\sg=2\int|u|^2$ and $q=2|u|^2/\sg$. Indeed, the adjoint of $\calL_1/r$ in $L^2(\nu)$ is $\calL_{-1}/r$. The change of drift gives the likelihood and the Stratonovich correction vanishes by $\divg u=0$. In particular $\E_\nu S_T=\sg T$ for every $r$. For any real $\xi$,
+\begin{equation}
+ \E_\nu \e^{\xi S_T}=\E^{1+2\xi}_\nu\exp\{\sg\xi(1+\xi)A_T\}.
+ \label{eq:change}
+\end{equation}
+For each fixed experiment, $U_T\le T/\min r$, so bounded-time Girsanov applies in the original clock. All time-reversal formulas below refer to the stationary path laws with the usual reversal of time and no additional parity operation.
+
+\subsection*{Geometry and observation scale}
+
+Let $a\downarrow0$, $\tau\uparrow\infty$ and $T=\tau/a$. There is no constraint on their relative speeds. Suppress their index throughout. Work with a fixed finite set of labels $i$, probability densities $p_i\ge0$ that are smooth with supports $\mathcal B_i$ shrinking to distinct fixed centers, and
+\begin{equation}
+ r=\delta+\sum_i v_i,\quad v_i=w_i p_i,\quad
+ \delta>0,\quad w_i>0,\quad \delta+\sum_iw_i=1,\quad
+ \delta\longrightarrow0,\quad w_i\longrightarrow W_i .
+ \label{eq:r}
+\end{equation}
+The visible labels $\vis$ have $W_i>0$. All remaining labels comprise $\hid$. Write
+\begin{equation}
+ \alpha_i=\lim\frac{-\log w_i}{\tau}\in[0,\infty],\qquad
+ \sup_{x\in \mathcal B_i}\left|a w_i Gp_i(x)-h_i\right|\longrightarrow0,\qquad
+ k_i=\frac1{2h_i},
+ \label{eq:height}
+\end{equation}
+where $G=(-\Delta)^{-1}$ acts on the mean-zero part with $G1=0$ and $0<h_i<\infty$. Here $\alpha_i=0$ for visible labels. A hidden label can have zero, positive or infinite $\alpha_i$. We can always take subsequences for these limits. No ordering of depths is needed.
+
+Define laboratory occupation fractions by
+\begin{equation}
+ Z_i=\frac1T\int_0^T \frac{v_i}{r}(X_t)\,\dd t
+     =\frac1T\int_0^{U_T}v_i(Y_s)\,\dd s,\qquad
+ \sum_i Z_i=1-\delta\,U_T/T .
+ \label{eq:share}
+\end{equation}
+The difference between $Z_i$ and the literal time fraction in $\mathcal B_i$ is at most $\delta U_T/T$ since the supports are disjoint.
+
+\begin{thm}[Joint law]\label{th:joint}
+The vector $(U_T/T,Z)$ under $\Prob^b_\nu$ satisfies a full large-deviation principle at speed $\tau$, for every bounded sequence of real $b$. Its good rate function is infinite outside $y\ge0$, $z_i\ge0$, $\sum z_i=1$. On that domain it is
+\begin{equation}
+ \mathcal I(y,z)=
+ \sum_{j\in\vis}k_j\big(\sqrt{z_j}-\sqrt{W_j y}\big)^2
+ +\sum_{i\in\hid}\big(k_i z_i+\alpha_i\one_{\{z_i>0\}}\big).
+ \label{eq:joint}
+\end{equation}
+A zero occupation costs no activation even at $\alpha_i=\infty$. The same result holds for $(A_T/T,Z)$, and under the forward law for $(S_T/(\sg T),Z)$. All three first coordinates can be retained together, with finite rate only when equal. The $Z_i$ can be replaced by literal time fractions.
+\end{thm}
+
+Thus a label with vanishing equilibrium weight pays a finite cost to carry any macroscopic share if $0<\alpha_i<\infty$. This is fully compatible with ergodicity at every fixed parameter. The limit concerns a sequence of stationary experiments, each with its own smooth positive clock.
+
+\subsection*{Examples on every such manifold}
+
+Let $V_M$ be the unnormalized volume and set
+$\gamma_2=V_M/(2\pi)$ and $\gamma_d=V_M/((d-2)|\mathbb S^{d-1}|)$ for $d>2$. In dimension two use the pushforward of any fixed smooth probability bump on the Euclidean unit disk by dilation of radius $R_i=\exp[-h_i/(\gamma_2 a w_i)]$ and the exponential map at the center. In dimension $d>2$ choose an independent uniform direction and radius
+\begin{equation}
+ R_i(1+\varepsilon_i D),\qquad
+ R_i=(\gamma_d a w_i/h_i)^{1/(d-2)},\qquad
+ \varepsilon_i\downarrow0 ,
+ \label{eq:radius}
+\end{equation}
+where $D$ has a smooth probability density compactly supported in $(-1,1)$. Push the resulting measure forward in normal coordinates and take the density with respect to $\mu$.
+
+The Green kernel has leading singularity $\gamma_2\log(1/\operatorname{dist})$ in dimension two, and $\gamma_d\operatorname{dist}^{2-d}$ in higher dimensions. The remainder in dimension two is bounded and in higher dimensions is $o(\operatorname{dist}^{2-d})$ uniformly near the diagonal. These local estimates follow by integration of the short-time heat kernel parametrix. On a shrinking chart the ratio of geodesic to Euclidean distance tends uniformly to one. The two-dimensional logarithmic integral at fixed rescaled points is uniformly bounded after removing $\log(1/R_i)$. In higher dimensions the spherical average of $|x-\rho\omega|^{2-d}$ is $\max(|x|,\rho)^{2-d}$ by Newton's theorem. This proves \eqref{eq:height}, including arbitrarily small $w_i$. The maximum of $Gp_i$ is on its support since $\Delta Gp_i=1$ outside. Other centers contribute uniformly bounded potentials locally. In particular,
+\begin{equation}
+ a\int r G r\ \longrightarrow\ \sum_{j\in\vis} W_j h_j .
+ \label{eq:scale}
+\end{equation}
+For the single visible depth $h_0=1$ used in the Letter, the intrinsic inverse energy $(\int r G r)^{-1}$ is asymptotic to $a$. In the constructions, $w_i$ in a radius can be replaced by a positive asymptotically equivalent quantity.
+
+The argument also covers clocks lifted from a closed base $N$ to $N\times P$ if the original dynamics projects to the stated base diffusion. The potential and occupation estimates then hold on $N$ and the entropy identities hold on the product. A vanishing projected drift is permissible. This extension will give an explicit example with a driven coordinate and a transverse mobility field.
+
+\section{Uniform estimates in the original clock}\label{sec:potential}
+
+Write $R_b=(-\calL_b)^{-1}$ on the mean-zero part, $R_b1=0$. In the rest of the proof constants are uniform for $b$ in any fixed compact subset of $\R$. Set
+\begin{equation}
+ P_b f = R_b f+C_0\int f,\qquad P_b^*=P_{-b} .
+\end{equation}
+We choose $C_0$ so that $P_b$ has a nonnegative kernel. To see that one constant suffices, integrate the heat kernel with its invariant density subtracted. For times $\le1$ the integrand is at least $-1$. For times $\ge1$ the convergence to the invariant density is uniformly exponential by the Poincar\'e inequality on centered functions, with fixed-time kernel bounds at both ends. These follow from uniform ellipticity and the smooth bounded family of drifts. The kernels are uniformly bounded off any neighborhood of the diagonal. Dynkin's formula gives, for $h\ge0$,
+\begin{equation}
+ \E_x^b\int_0^s h(Y_v)\,\dd v
+ =s\int h+P_bh(x)-\E_x^b P_bh(Y_s)\le s\int h+P_bh(x).
+ \label{eq:pot}
+\end{equation}
+
+\begin{lem}[Removing a bounded drift]\label{lem:green}
+If $p\ge0$ has mass at most one, $t\downarrow0$ and $t\sup Gp=O(1)$, then
+$\nn{t R_b p-2t Gp}_\infty=o(1)$. In particular $a w_iP_b p_i\to 1/k_i$ uniformly on $\mathcal B_i$, with the same limit for its global maximum. For any fixed $d_i\ge0$,
+\begin{equation}
+ \sup_x a P_b\left(\sum_i d_i v_i\right)(x)
+ \ \longrightarrow\ \max_i d_i/k_i.
+ \label{eq:sup}
+\end{equation}
+\end{lem}
+\begin{proof}
+On continuous mean-zero functions put $K_b f=2bG\divg(uf)$. This is compact by elliptic regularity in $W^{1,p}$ for $p>d$ and compact embedding. The kernel of $I-K_b$ is zero by elliptic regularity and the maximum principle for $\calL_b$. The inverse is bounded uniformly on compact sets of real $b$ by continuity. For $w=tR_b p$ we have $(I-K_b)w=2t Gp$. Since $G$ is bounded below, $w$ is uniformly bounded. Integration against $w$ gives $\int|\nabla w|^2=2t\int p w=O(t)$, so $w\to0$ in $L^2(\mu)$. Compactness now gives $\nn{K_b w}_\infty=o(1)$, as every subsequential uniform limit is zero distributionally. Apply this with $t=a w_i$ and $p=p_i$. Equation~\eqref{eq:sup} follows by separating fixed neighborhoods of the centers, since the potentials from other centers are uniformly bounded there.
+\end{proof}
+
+\subsection*{An original-time tilt}
+
+For real numbers $\theta_i<k_i$ set
+\begin{equation}
+ V_\theta=\sum_i\theta_i v_i,\qquad
+ \Psi(\theta)=\sum_{j\in\vis}\frac{W_j\theta_j}{1-\theta_j/k_j}.
+ \label{eq:Psi}
+\end{equation}
+The principal eigenpair on the compact manifold is normalized by
+\begin{equation}
+ (\calL_b+a V_\theta)f=a\rho f,\qquad f>0,\qquad \int f=1 .
+ \label{eq:eigen}
+\end{equation}
+
+\begin{lem}[Tilt and concentration]\label{lem:tilt}
+For each fixed admissible $\theta$ there are uniform bounds $0<c\le f\le C$ and $\rho\to\Psi(\theta)$. Define $\mathbb Q_x^\theta$ by
+\begin{equation}
+ \frac{\dd\mathbb Q_x^\theta}{\dd\Prob_x^b}\bigg|_{\mathcal F_s}
+ =\frac{f(Y_s)}{f(x)}
+ \exp\left\{a\int_0^s V_\theta(Y_v)\,\dd v-a\rho s\right\}.
+ \label{eq:rn}
+\end{equation}
+For every fixed $v>0$, the occupation vector $T^{-1}\int_0^{vT}(v_i(Y_s))_i\,\dd s$ concentrates under $\mathbb Q_x^\theta$ at $v\nabla\Psi(\theta)$, with exponentially small probability at speed $\tau$ outside each fixed neighborhood, uniformly in $x$.
+\end{lem}
+\begin{proof}
+Integrate \eqref{eq:eigen} to get $\rho=\int V_\theta f$. Jensen's inequality for the Feynman--Kac semigroup started in $\mu$, followed by the long-time limit at the fixed parameter, gives $\rho\ge\int V_\theta\ge-C$. Alternatively, integrate the equation for $\log f$. We have
+\begin{equation}
+ f=1+aP_b[(V_\theta-\rho)f].
+ \label{eq:fred}
+\end{equation}
+Let $V^+=\sum_i(\theta_i)_+ v_i$. By \eqref{eq:sup}, $\nn{aP_b(V^++C)}_\infty<r_0<1$ for all sufficiently small $a$. Positivity in \eqref{eq:fred} gives a uniform upper bound on $f$ and hence on $|\rho|$. For the lower bound write $f(x)=\e^{-a\rho}\E_x^b[\e^{a\int_0^1 V_\theta} f(Y_1)]$. The mean of $f(Y_1)$ is bounded below by a strictly positive constant by the uniform fixed-time heat kernel bound. Apply Jensen after weighting by $f(Y_1)$ and normalizing. The negative part of the exponent has uniformly bounded mean by \eqref{eq:pot}, \eqref{eq:sup} and the upper bound on $f$. This proves the two-sided bounds.
+
+Test \eqref{eq:fred} against each $p_i$ and use $P_b^*=P_{-b}$. All cross terms with $j\ne i$ are $O(a)$, as is the term in $\rho$. For $m_i=\int p_i f$, Lemma~\ref{lem:green} gives
+$m_i=1+(\theta_i/k_i)m_i+o(1)$. Hence $\rho=\sum_i\theta_i w_i m_i\to\Psi(\theta)$. The density \eqref{eq:rn} is a positive martingale by the eigenvalue equation. Its quotient with the corresponding density at $\theta\pm\eps e_i$ bounds the log moment generating functions under $\mathbb Q_x^\theta$ by $\tau v[\Psi(\theta\pm\eps e_i)-\Psi(\theta)+o(1)]+O(1)$ for the tilt $\pm a\eps\int_0^{vT}v_i$. The differentiability of $\Psi$ yields the concentration claim.
+\end{proof}
+
+\subsection*{A visit costs its stationary weight, also under the tilt}
+
+\begin{lem}[Visit bound]\label{lem:visit}
+Let $\zeta_i$ be the first visit to $\mathcal B_i$, counting the initial point. The following bounds hold under each tilt of Lemma~\ref{lem:tilt},
+\begin{align}
+ \mathbb Q_\nu^\theta\{\zeta_i\le s\}
+ &\le C w_i(1+a s),\nonumber\\
+ \mathbb Q_x^\theta\{\zeta_i\le s\}
+ &\le C w_i\, a(1+s)
+ \quad\text{when $x$ stays a fixed distance from the center of $\mathcal B_i$.}
+ \label{eq:hit}
+\end{align}
+For any fixed subset $D$ of distinct labels,
+\begin{equation}
+ \mathbb Q_\nu^\theta\{\text{each $\mathcal B_i$, $i\in D$, is visited by $s$}\}
+ \le C_D (1+a s)^{|D|}\prod_{i\in D}w_i .
+ \label{eq:tensor}
+\end{equation}
+One can also require visits to auxiliary supports satisfying \eqref{eq:height} at additional distinct centers with their own weights, without including these weights in $r$ or $V_\theta$.
+\end{lem}
+\begin{proof}
+Take $M_0>|\rho|$ uniformly and put $D_0=V^++M_0$. In both signs of the drift we have $\nn{aP_{\pm b}D_0}_\infty\le r_0<1$. The positive Neumann series defines
+\begin{equation}
+ g=P_b p_i+aP_b(D_0g).
+ \label{eq:barrier}
+\end{equation}
+It converges in sup norm at each parameter. Pairing with $D_0$ and using the adjoint bound gives
+$\int D_0g\le C/a+r_0\int D_0 g$. Consequently $\int D_0g\le C/a$, $\int g\le C$ and $\int r g\le C/a$. The last estimate follows by pairing \eqref{eq:barrier} with $r$ and using $\nn{aP_{-b}r}_\infty\le C$.
+
+We record the pointwise bound $g=O(1)$ off any fixed neighborhood of the $i$th center. Away from all centers this follows from the interior $L^1$ to sup estimate for the equation
+$\calL_b g=1+a\int D_0g-a M_0g$ and $\int g\le C$. For a different center $j$ take a fixed small ball around it and a concentric ball of half the radius. On the annulus the preceding bound applies. For $x$ in the smaller ball, the part of $aP_b(D_0 g)(x)$ from outside the larger ball is bounded by the separated kernel estimate and $a\int D_0g\le C$. The remaining part is bounded by $r_0$ times the supremum of $g$ on the larger ball. The term $P_b p_i$ is bounded there too. Taking suprema and absorbing $r_0$ gives the claim.
+
+The generator under \eqref{eq:rn} is $\calL_b^\theta=\calL_b+\nabla\log f\cdot\nabla$. By \eqref{eq:barrier},
+\begin{equation}
+ \calL_b^\theta(g/f)
+ =f^{-1}\left[-p_i+1+a\int D_0g+
+       a(V_\theta-\rho-D_0)g\right]\le C-c p_i .
+ \label{eq:driftbar}
+\end{equation}
+At every point of $\mathcal B_i$ we have $g/f\ge c/(a w_i)$ by Lemma~\ref{lem:green}. Stop at $s\wedge\zeta_i$ and use nonnegativity. The bounds on $\int rg$ and on $g$ away from $\mathcal B_i$ give \eqref{eq:hit}. Order the first visits, apply the strong Markov property between distinct supports, and sum over the finitely many possible orders. This gives \eqref{eq:tensor}. All estimates for the source $p_i$ also work when its label is an auxiliary probe.
+\end{proof}
+
+\begin{lem}[Short transitions]\label{lem:transition}
+In the untilted original process, from any point a fixed distance away from $\mathcal B_i$, there is probability at least $c w_i$ of reaching $\mathcal B_i$ by original time $1/a$ while accumulating at most $\eps T$ units of laboratory time up to the visit. Here $\eps>0$ is fixed and parameters are sufficiently far along the sequence.
+\end{lem}
+\begin{proof}
+The expectation of $\int_0^{1/a}p_i(Y_s)\,\dd s$ is at least $1/a-C$ by \eqref{eq:pot}, since the final heat kernel is uniformly bounded and $\int P_b p_i=C_0$. Starting anywhere, it is at most $C/(a w_i)$. By the strong Markov property at the first visit, the chance of visiting by $1/a$ is at least $c w_i$. To remove paths accumulating excessive laboratory time, tilt all $\theta_j$ by the same sufficiently small positive value $\theta$. On the removed event, the inverse of \eqref{eq:rn} at the visit is at most $C\e^{-\theta\eps\tau}$ since $a\rho\zeta_i=O(1)$ and $a\delta\zeta_i\le\delta$. The tilted probability of the visit is at most $Cw_i$ by \eqref{eq:hit}. Subtracting the resulting $o(w_i)$ proves the result.
+\end{proof}
+
+\subsection*{Long stays without a spectral approximation}
+
+\begin{lem}[Uniform local waiting law]\label{lem:local}
+In a small fixed ball around the $i$th center, let $\upsilon$ be the first exit time and
+\[
+ D_i=a w_i\int_0^\upsilon p_i(Y_s)\,\dd s .
+\]
+Uniformly over starts on $\mathcal B_i$, for fixed $x>0$ and $\eta>0$,
+\begin{equation}
+ \lim\frac1\tau\log\Prob^b\{x\tau<D_i\le(x+\eta)\tau,\ \upsilon\le\eta\tau\}
+ =-k_i x ,
+ \label{eq:stay}
+\end{equation}
+provided the fixed ball is chosen sufficiently small depending on $x,\eta$.
+\end{lem}
+\begin{proof}
+Denote the infimum and supremum of $\E_z^b D_i$ over $z\in \mathcal B_i$ by $m$ and $M_1$. Both tend to $1/k_i$. Indeed \eqref{eq:pot} at exit, the separated boundary, and Lemma~\ref{lem:green} give this result. The expected exit time is uniformly bounded, since on a sufficiently small ball of radius $R$ the generator applied to squared distance from the center is bounded below by $d/2$.
+
+For a start on $\mathcal B_i$ put $H(t)=\E^b[(D_i-t)_+]$. At the first crossing of level $t$ by the local integral, on $\{D_i>t\}$ the process is still inside the ball and belongs to $\mathcal B_i$. More precisely, take the infimum of times at which the integral strictly exceeds $t$, with infinite infimum if there is no such time before exit. The local clock is continuous and its value at a finite infimum is $t$. By the strong Markov property,
+\[
+ m\,\Prob^b(D_i>t)\le H(t)\le M_1\,\Prob^b(D_i>t) .
+\]
+Since $H'=-\Prob^b(D_i>t)$ almost everywhere, integration gives
+\begin{equation}
+ \frac{m}{M_1}\e^{-t/m}\le\Prob^b(D_i>t)
+ \le\frac{M_1}{m}\e^{-t/M_1}.
+ \label{eq:sandwich}
+\end{equation}
+Subtract the upper bound at $(x+\eta)\tau$ from the lower bound at $x\tau$. The two exponents differ strictly in the limit. Finally $\sup_z\E_z^b\upsilon\le C R^2$ gives $\sup_z\Prob_z^b(\upsilon>s)\le 2\e^{-c s/R^2}$ by iteration. Choose $R$ so small that $c\eta/R^2>k_i x+1$. Removing late exits preserves the exponent. This argument needs no control on $\tau$ times the error in the convergence of $m$ or $M_1$.
+\end{proof}
+
+\section{Proof of the joint principle}\label{sec:joint}
+
+\subsection*{Upper bound}
+
+For $Y>0$ the event $U_T\ge YT$ implies $\int_0^{YT}\sum_i v_i(Y_s)\,\dd s\le T$. In \eqref{eq:rn} take all $\theta_i=\theta<0$ and write
+\begin{equation}
+ \psi(\theta)=\sum_{j\in\vis}\frac{W_j\theta}{1-\theta/k_j},\quad
+ k_{\rm v}=\min_{j\in\vis} k_j,\quad
+ \bar k=\sum_{j\in\vis}W_jk_j .
+ \label{eq:psi}
+\end{equation}
+Then
+\begin{equation}
+ \Prob_\nu^b(U_T\ge YT)\le C_\theta
+ \exp\{\tau[-\theta+Y(\psi(\theta)+o(1))]\}.
+ \label{eq:largeU}
+\end{equation}
+The $o(1)$ here is independent of $Y$. This proves exponential tightness with any limiting slope below $\bar k$ since $\psi(-\infty)=-\bar k$.
+
+Take a small neighborhood of $(y,z)$ in the domain of \eqref{eq:joint}. Every label in $D=\{i\in\hid:z_i>0\}$ must be visited there. Use \eqref{eq:rn} at $U_T\wedge (y+\eps)T$, and restrict to $|U_T/T-y|\le\eps$, $|Z_i-z_i|\le\eps$ for all $i$. On this event the inverse density is bounded by
+\[
+ C_\theta\exp\big\{\tau[-\theta\cdot z+y\Psi(\theta)+O_\theta(\eps)+o(1)]\big\}.
+\]
+The probability under the tilt is at most the right side of \eqref{eq:tensor} with $s=(y+\eps)T$. Divide logs by $\tau$ and let $\eps\downarrow0$. The resulting local cost is bounded below by
+\begin{equation}
+ \sum_{i\in D}\alpha_i+\sup_{\theta_i<k_i}
+       \{\theta\cdot z-y\Psi(\theta)\}.
+ \label{eq:dual}
+\end{equation}
+Each hidden coordinate gives $k_i z_i$. For a visible coordinate the supremum is $k_i(\sqrt{z_i}-\sqrt{W_i y})^2$, also at the boundary by limits. The relation \eqref{eq:share} and exponential tightness give infinite cost outside the domain. A finite covering of compact sets completes the upper bound. Requiring additional visits in this argument charges their respective $\alpha_i$ once each, including a probe with no clock contribution. A label already counted is never charged twice.
+
+\subsection*{Lower bound}
+
+It suffices first to consider $y>0$, all $z_j>0$ on $\vis$, and finite target cost. Fix the hidden labels with $z_i>0$ in any order. For a small $\eta>0$ perform the following sequence of events in the original clock.
+
+\begin{enumerate}
+ \item If there is a first hidden label, start under the component $p_i\mu$ of $\nu$, of probability weight $w_i$. For each subsequent hidden label use Lemma~\ref{lem:transition} after the preceding exit. Its cost is again $\alpha_i$, up to an $o(1)$ error in units of $\tau$. The preceding fixed ball has positive distance from the next center.
+ \item For each selected hidden label, after entry use Lemma~\ref{lem:local} with $x=z_i$. Up to exit, its clock contribution lies between $z_iT$ and $(z_i+\eta)T$. Other supports are absent on the ball. The background contributes at most $\delta\eta\tau$ there. This costs $k_i z_i$ on the chosen scale.
+\end{enumerate}
+
+There are only finitely many steps. Their total original duration is $O(1/a+\eta\tau)=o(T)$ at fixed $\eta$. Their total laboratory duration, divided by $T$, differs from $\sum_{i\in\hid} z_i$ by at most $C\eta+o(1)$. All transition contributions are bounded by the same error. The strong Markov property and uniformity over entry points allow the probabilities to be multiplied. If no hidden label is selected, the initial law can be left unchanged.
+
+Use the original clock after the final exit for the visible part. Take
+\[
+ \theta_j=k_j(1-\sqrt{W_j y/z_j})\quad(j\in\vis),\qquad
+ \theta_i=0\quad(i\in\hid).
+\]
+Then $\partial_j\Psi=z_j/y$ for $j\in\vis$ and all hidden derivatives vanish. At original times $(y\pm\eps)T$ after the exit the visible shares concentrate at $(1\pm\eps/y)z_j$ under the tilt, with negligible additional hidden shares, by Lemma~\ref{lem:tilt}. Take $0<\eps<y$, then $\eta$ and the concentration tolerances sufficiently small relative to $\eps\sum_{j\in\vis} z_j/y$. With tilted probability tending to one, the laboratory clock crosses $T$ between those times. By monotonicity this realizes a neighborhood of $(y,z)$ of size tending to zero with $\eps$. Charge the inverse density at the later time. The cost is at most
+\[
+ \theta\cdot z-y\Psi(\theta)+O_\theta(\eps)+o(1)
+ =\sum_{j\in\vis} k_j(\sqrt{z_j}-\sqrt{W_j y})^2+O_\theta(\eps)+o(1).
+\]
+Together the two parts give the required lower bound. Boundary points with $y=0$ or some visible $z_j=0$ can be approximated from the preceding domain, maintaining the hidden support, with convergent costs. This also covers a vector assigning all laboratory time to hidden labels.
+
+\subsection*{Transfer to entropy and other currents}
+
+The solution of $\calL_b p=1-q$ of mean zero has uniformly bounded $C^2$ norm for real $b$ in compact sets, by elliptic estimates and uniqueness. Thus $\int_0^s(q(Y_v)-1)\,\dd v$ is a bounded endpoint difference plus a martingale of bracket at most $Cs$. The entropy martingale in the original clock has the same type of bound. Up to $s=KT$, the probability that either absolute error exceeds $\eps T$ is at most $C\e^{-c\eps^2 T/K}$ for large $T$. At speed $\tau=aT$ this is superexponentially small. Use \eqref{eq:largeU} and then $K\to\infty$ to conclude exponential equivalence. The literal occupation fractions follow by the same argument with the deterministic bound $\delta U_T/T$. This proves Theorem~\ref{th:joint}.
+
+In particular, for any finite list of smooth currents
+\[
+ J_T^\beta=\int_0^T\beta(X_t)\circ\dd X_t
+       +\int_0^T g(X_t)\,\frac{\dd t}{r(X_t)},\qquad
+ j_\beta=\int\big[\beta(u)+\tfrac12\divg\beta^\sharp+g\big],
+\]
+the joint large-deviation law at this speed is supported on $J_T^\beta/T=j_\beta y$ in the limiting variables. Apply the same Poisson equation to the centered original-clock drift of each current. This statement does not characterize smaller fluctuation scales for the centered currents.
+
+\section{Projection onto entropy and the pressure of one record length}\label{sec:projection}
+
+Define the cost of assigning laboratory fraction $\rho\in[0,1]$ to the visible regions by
+\begin{align}
+ C(\rho,y)
+ &=\min_{\substack{z_j\ge0,\, j\in\vis\\\sum_{j\in\vis}z_j=\rho}}
+       \sum_{j\in\vis}k_j\big(\sqrt{z_j}-\sqrt{W_j y}\big)^2
+ =\sup_{\theta<k_{\rm v}}\{\theta\rho-y\psi(\theta)\},
+ \label{eq:C}\\
+ F(x)&=\min_i(\alpha_i+k_i x),\qquad 0\le x\le1,\qquad K=F(1).
+ \label{eq:F}
+\end{align}
+For $y,\rho>0$, the dual equality in \eqref{eq:C} follows by setting $z_j=yW_j/(1-\theta/k_j)^2$ at the unique solution of $y\psi'(\theta)=\rho$. At $y=0$ the cost is $k_{\rm v}\rho$, at $\rho=0$ it is $\bar k y$. Both follow by limits.
+
+\begin{prop}[Contraction]\label{prop:con}
+For $y\ge0$ the entropy rate function is
+\begin{equation}
+ J(y)=\min_{0\le x\le1}\left\{F(x)+C(1-x,y)\right\}
+ =\min_i\left\{\alpha_i+
+       \sup_{\theta<\min(k_i,k_{\rm v})}[\theta-y\psi(\theta)]\right\}.
+ \label{eq:J}
+\end{equation}
+It is infinite for $y<0$. It is continuous on $[0,\infty)$, strictly decreasing up to $1$, and equals $C(1,y)$ for $y\ge1$.
+\end{prop}
+\begin{proof}
+For any positive total hidden mass, its cheapest allocation uses only one hidden label. Taking the cheapest available slope among the labels already used can only lower the holding cost, and the other activation costs disappear. A possible extra line $k_{\rm v}x$ from visible labels never decreases $C(1,y)$ because $\theta<k_{\rm v}$ in \eqref{eq:C}. Thus at $x=0$ one includes the all-visible option and \eqref{eq:J} follows by contraction. For its second equality minimize a single line plus $C(1-x,y)$. When $k_i<k_{\rm v}$ and $y\psi'(k_i)<1$, the minimum occurs at $1-x=y\psi'(k_i)$. Otherwise $x=0$ is optimal. The endpoint $y=0$ follows directly. The maximizing $\theta$ is positive for $0<y<1$, since $\psi'(0)=1$. This gives strict decrease of each finite branch, hence of their finite minimum. For $y>1$ the visible maximizer is negative and no hidden cutoff is active.
+\end{proof}
+
+For one visible region with $h_0=1$ write
+\begin{equation}
+ J_{\rm v}(y)=\frac{(1-\sqrt y)^2}{2},\qquad
+ J_k(y)=
+ \begin{cases}
+ k-\dfrac{k}{1-2k}y,&0\le y\le (1-2k)^2,\quad 0<k<1/2,\\
+ J_{\rm v}(y),&\text{otherwise on }y\ge0 .
+ \end{cases}
+ \label{eq:Jk}
+\end{equation}
+Then $C(\rho,y)=(\sqrt\rho-\sqrt y)^2/2$ and $J(y)=\min_i(\alpha_i+J_{k_i}(y))$. If the unique minimizing option at $0<y<1$ uses hidden label $i$ on the linear part, the limiting laboratory fractions conditioned on $S_T\le \sg yT$ are
+\begin{equation}
+ Z_0\longrightarrow y/(1-2k_i)^2,\qquad Z_i\longrightarrow1-y/(1-2k_i)^2 .
+ \label{eq:condition}
+\end{equation}
+All others vanish. The strict decrease of $J$ fixes the minimizing entropy at the endpoint $y$, and the upper bound on the complement of any neighborhood of the unique minimizing fractions costs strictly more by compactness of sublevel sets. The lower bound on the event follows by approaching $y$ from below. A branch crossing can have more than one minimizer. Exponents alone do not specify their mixing probabilities.
+
+\begin{thm}[All real biases with a limiting effective tilt]\label{th:all}
+Let $\xi$ be any real sequence for which $\sg\xi(1+\xi)/a\to z$ on the extended line. Then
+\begin{equation}
+ \lim \frac1\tau\log\E_\nu \e^{\xi S_T} =
+ \begin{cases}
+ \max\{-\psi^{-1}(-z),-K\}, &-\infty<z<\bar k,\\
+ -K, &z=-\infty,\\
+ +\infty, &\bar k\le z\le+\infty .
+ \end{cases}
+ \label{eq:all}
+\end{equation}
+Here $\psi$ maps $(-\infty,k_{\rm v})$ increasingly onto $(-\bar k,\infty)$. Also
+\begin{equation}
+ -\lim\frac1\tau\log \ov_T=K,\qquad
+ \ov_T=\E_\nu\min(1,\e^{-S_T})=2P_{\rm err}(T),
+ \label{eq:overlap}
+\end{equation}
+where $P_{\rm err}$ is the minimum equal-prior probability of misclassifying the direction of time using the full record.
+\end{thm}
+\begin{proof}
+For finite $z$, the changed drift $b=1+2\xi$ in \eqref{eq:change} is bounded. For large $Y$ and fixed $\eps\in(0,1)$,
+\[
+ \Prob_\nu^b(A_T>YT)\le
+ \Prob_\nu^b(U_T>(1-\eps)YT)+C\e^{-c\eps^2YT}
+\]
+by the centered Poisson equation up to $(1-\eps)YT$. Equation~\eqref{eq:largeU} therefore gives uniform exponential tail slopes arbitrarily close to $\bar k$. The Laplace principle applies for $z<\bar k$, including varying tilts converging to $z$. For fixed $\rho$, \eqref{eq:C} gives
+\[
+ \sup_{y\ge0}\{zy-C(\rho,y)\}=-\rho\psi^{-1}(-z) .
+\]
+Indeed one obtains equality by choosing $y=\rho/\psi'(\psi^{-1}(-z))$. The remaining maximization is of the convex function $-(1-x)\psi^{-1}(-z)-F(x)$ on $[0,1]$. Its two endpoint values give \eqref{eq:all}. At finite $z\ge\bar k$, take arbitrarily large fixed $y$ in the local lower bound, using $J(y)\le\bar k(1-\sqrt y)^2$ from $z_j=W_j$. The result diverges even at equality. When $z=+\infty$, Jensen's inequality under \eqref{eq:change} suffices since $\E_\nu^b A_T=T$ for every real $b$.
+
+If $z=-\infty$, then eventually $\xi\in[-1,0]$. The upper bound follows by separating $A_T/T\le\eps$ and its complement, using $J(0)=K$ and taking $\eps\downarrow0$. For the lower bound choose a label attaining $K$, start under its component of $\nu$, and use \eqref{eq:stay} with $x=1$ and tolerance $\eta$. The event costs $K$ and gives $U_T\le\eta\tau$ since the local clock has accumulated more than $T$. Its contribution to \eqref{eq:change} has multiplier at least $\exp[-\sg\nn q_\infty\eta\tau/4]$. Let $\eta\downarrow0$. This step is needed because exponential equivalence on the scale $T$ does not control a fixed interior entropy bias.
+
+For $0<s<1$, $\ov_T\le\E\e^{-sS_T}$. Normalize the tilt $\e^{-s S_T}$ to a probability law. Comparing to $s\pm h$ with $0<h<\min(s,1-s)$, the tilted probability of $|S_T|>\eps\tau$ is at most $2\exp[-h\eps\tau+o(\tau)]$ by \eqref{eq:all}. On the complement, $\min(1,\e^{-S_T})\e^{sS_T}\ge\e^{-\eps\tau}$. Let $\eps\downarrow0$ to obtain \eqref{eq:overlap}. The decision identity follows from integrating the minimum of the two likelihoods.
+\end{proof}
+
+For a single normalized visible region, \eqref{eq:all} becomes $\max\{z/(1-2z),-K\}$ for finite $z<1/2$. Its Legendre--Fenchel transform on $y\ge0$ is precisely $J_K$ in \eqref{eq:Jk}. For a single extra region of rate $k<1/2$ and activation $\alpha$, the true function has a downward slope jump exactly for $0<\alpha<1/2-k$. Indeed, on its linear portion,
+\[
+ J_{\rm v}(y)-J_k(y)=\frac{(\sqrt y-(1-2k))^2}{2(1-2k)} .
+\]
+A positive activation shifts the line up without changing its slope. Crossing the visible branch before tangency gives the strict failure of convexity. The pressure gives the same result for many different such functions. The finite-time moment generating functions themselves can differ.
+
+\section{Reconstruction from shorter records}\label{sec:prefix}
+
+Let $F_T(x)=-(\log\ov_{xT})/\tau$ and $D_T(y)=-\tau^{-1}\log\Prob_\nu(S_T\le\sg Ty)$.
+\begin{thm}[Uniform recovery]\label{th:recover}
+On $[0,1]$ both $F_T\to F$ and $D_T\to J$ are uniform. In particular,
+\begin{equation}
+ \sup_{0\le y\le1}
+ \left|D_T(y)-\min_{0\le x\le1}
+       \left[F_T(x)+C(1-x,y)\right]\right|\ \longrightarrow\ 0 .
+ \label{eq:recover}
+\end{equation}
+The same statement, with an infimum, holds on replacing $\ov_{xT}$ by $\Prob_\nu(S_{xT}\le0)$ or $\E_\nu \e^{-s S_{xT}}$ for any fixed $0<s<1$. Formula~\eqref{eq:recover} continues to hold along sequences for which the hidden $\alpha_i$ do not converge.
+\end{thm}
+\begin{proof}
+For each fixed $x>0$, apply Theorem~\ref{th:all} at the same geometry with $\tau$ replaced by $x\tau$. Every $\alpha_i$ is divided by $x$ and the log normalization is multiplied by $x$. This yields $F(x)$. At $x=0$ both sides are zero. The optimal error decreases with the amount of data because one can discard the later part. The reversed process is stationary, so these comparisons concern restrictions of the same two laws. Likewise the fractional moment decreases by \eqref{eq:change}. The limit $F$ is continuous. A finite partition and monotonicity yield uniform convergence.
+Stationary time reversal gives the exact identities
+\begin{equation}
+ \ov_L=\Prob_\nu(S_L\le0)+\Prob_\nu(S_L<0),\qquad
+ \ov_L/2\le \Prob_\nu(S_L\le0)\le\ov_L ,
+ \label{eq:sign}
+\end{equation}
+including possible atoms at zero. Indeed the term from $S_L>0$ in the overlap is the reversed probability of $S_L>0$, equal to the forward probability of $S_L<0$. The uniform difference in scaled logs is bounded by $(\log 2)/\tau$.
+
+By Theorem~\ref{th:joint}, strict decrease and continuity of $J$, the exponent $D_T(y)$ converges to $J(y)$ for $0<y\le1$. At zero use \eqref{eq:sign}. Monotonicity again gives uniformity. Now \eqref{eq:J} implies \eqref{eq:recover} since an infimum changes by at most the uniform error of its input. The overlap is continuous in time by bounded convergence and continuous entropy paths. Finally every subsequence admits a further one on which all $\alpha_i$ have limits in $[0,\infty]$. The recovery error tends to zero along each such subsequence, proving the last assertion.
+\end{proof}
+
+\subsection*{What must be calibrated}
+
+For a single visible depth $h_0=1$, the two bulk quantities needed for the scale of the formula are simply the population mean $m_T=\E_\nu S_T$ and variance $v_T=\var_\nu S_T$. In fact
+\begin{equation}
+ m_T=\sg T,\qquad
+ v_T\sim4\sg^2 T/a,\qquad
+ \tau\sim4m_T^2/v_T.
+ \label{eq:cal}
+\end{equation}
+To prove this let $p=R_1(q-r)$. It solves $-\calL_1p=q-r$. The corrector for $S_T/\sg-T$ consists of $p(X_0)-p(X_T)$ and the martingale with original-clock integrand $\nabla p+2u/\sg$. Stationarity gives the latter variance
+\[
+ T\int|\nabla p+2u/\sg|^2=T\left(2\int p(q-r)+2/\sg\right)
+\]
+since $u$ is divergence-free. Lemma~\ref{lem:green} gives $\nn p_\infty\le C/a$ and $a\int p(q-r)=2a\int rGr+o(1)\to2$ by \eqref{eq:scale}. The endpoint term has variance $O(a^{-2})$, negligible relative to $T/a$ as $\tau\to\infty$. Cauchy--Schwarz handles its covariance. This proves \eqref{eq:cal}. In observable units, uniformly for $0\le y\le1$,
+\begin{align}
+ -\log\Prob_\nu(S_T\le y m_T)
+ &=\inf_{0\le x\le1}
+ \left\{-\log\Prob_\nu(S_{xT}\le0)
+ +\frac{2m_T^2}{v_T}(\sqrt{1-x}-\sqrt y)^2\right\}
+ +o(m_T^2/v_T).
+ \label{eq:physical}
+\end{align}
+
+With multiple visible regions, one must know $C$. In principle their finite weighted spectrum $\sum_{j\in\vis}W_j\delta_{k_j}$ is identified by the positive part of \eqref{eq:all}. It determines $\psi(\theta)$ for $\theta<0$, and the rational function $\psi(\theta)/\theta$ determines its poles and their weights after merging repeated depths. This is a population identifiability statement. Estimating a rational function's poles from noisy data can be ill-conditioned.
+
+\subsection*{Stability in logarithmic units}
+
+With $C$ fixed, a uniform error $\eps$ in prefix exponents moves the recovered curve by at most $\eps$. On a grid of mesh $\Delta$ containing both endpoints, the additional error for noiseless limiting $F$ is at most $k_{\rm v}\Delta$ if one rounds an optimal $x$ to a suitable grid point. For the single visible case one may directly use $|F(x')-F(x)|\le\frac12|x'-x|$ and
+\[
+ |C(1-x',y)-C(1-x,y)|
+ \le |x'-x|/2+\sqrt{|x'-x|},\qquad 0\le y\le1 .
+\]
+The following sharper one-sided estimate works for all finite spectra. Round $x$ down so that $1-x$ increases by at most $\Delta$. The term $F$ cannot increase, and \eqref{eq:C} shows that $C$ can increase by at most $k_{\rm v}\Delta$. A bound on error in logarithmic units can demand exponentially many samples. Section~\ref{sec:bitproof} quantifies this distinction.
+
+\subsection*{Arbitrarily many corners at fixed pressure}
+
+In the single visible case fix $0<K<1/2$ and choose any $0<k_1<\cdots<k_n<K$. Write $s_i=k_i/(1-2k_i)$. Select small strictly increasing crossings $0<y_1<\cdots<y_{n-1}<\min_i(1-2k_i)^2$ with $J_{\rm v}(y_{n-1})>K$ when $n\ge2$. Set
+\[
+ b_1=K,\qquad b_{i+1}=b_i+(s_{i+1}-s_i)y_i,\qquad
+ \alpha_i=b_i-k_i>0.
+\]
+Realize $w_i=\e^{-\alpha_i\tau}$ by \eqref{eq:radius} or the disk construction. The lines $b_i-s_i y$ are encountered successively on the lower envelope. Indeed adjacent differences change sign at the prescribed ordered crossings, so the order follows by telescoping. Near the crossings the visible curve lies above $K$ and all the relevant branches are on their linear portions. There are at least $n-1$ downward slope jumps with identical $K$, hence identical limits in \eqref{eq:all}. For one fixed set of physical clocks, changing $T$ can instead expose the costs through the continuous curve $F$.
+
+\subsection*{Which long-time pressure is being used}
+
+For a fixed smooth $r$, let $\Lambda_r(\xi)=\lim_{L\to\infty}L^{-1}\log\E_\nu\e^{\xi S_L}$. It is a principal eigenvalue and real analytic on the real line. For a sequence of profiles in the single visible case,
+\begin{equation}
+ \lim\Lambda_r(a z/\sg)/a=
+ \max\{z/(1-2z),-\min_i k_i\},\quad
+ \lim\Lambda_r(-s)/a=-\min_i k_i.
+ \label{eq:iterated}
+\end{equation}
+Here $z<1/2$ and $0<s<1$. For $z\ge1/2$ the first limit diverges. Indeed, at each parameter choose an auxiliary horizon $L$ sufficiently large to approximate its infinite-time pressure in units of $a$ to a vanishing tolerance and also make $aL\gg 1+\max_i|\log w_i|$. Theorem~\ref{th:all} then applies with every activation exponent zero. This argument does not assert uniform convergence in observation time. In the joint limit at $T=\tau/a$, the positive activations in \eqref{eq:joint} can survive.
+
+\section{A pair with distinct rates and identical limiting pressures}\label{sec:pair}
+
+Let $a\downarrow0$, $\tau=1/a$, $T=a^{-2}$ and $\delta=a$. Choose
+\begin{equation}
+ 0<\ell<\kappa<1/2,\quad d_\ell=1-2\ell,\quad d_\kappa=1-2\kappa,\quad
+ 0<\eta<\eta_*=
+ \frac{(\kappa-\ell)d_\kappa}
+      {(\sqrt{d_\ell}+\sqrt{2(\kappa-\ell)})^2}.
+ \label{eq:pairpars}
+\end{equation}
+Take four distinct centers and profiles with the following weights and rates,
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+label & stationary component weight & $k_i$\\
+\midrule
+$0$ & $w_0=1-a-w_A-w$ & $1/2$\\
+$A$ & $w_A=\exp[-(\kappa-\ell)\tau]$ & $\ell$\\
+$B$ & $w=\exp[-\eta\tau]$ & $\kappa$\\
+$C$ & $w$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $0,A,B$ in model $\mathsf B$ and $0,A,C$ in model $\mathsf C$, with the same background, visible component, and component $A$. In particular the clocks coincide outside $\mathcal B_B\cup \mathcal B_C$ and
+$\int|r_{\mathsf B}-r_{\mathsf C}|=2w$. The decoy $C$ ensures an exact common geometry away from the two differing supports. The terminal exponents are
+\begin{align}
+ J^{\mathsf C}(y)&=\min\{J_{\rm v}(y),\kappa-\ell+J_\ell(y)\},\nonumber\\
+ J^{\mathsf B}(y)&=\min\{J^{\mathsf C}(y),\eta+J_\kappa(y)\}.
+ \label{eq:pairJ}
+\end{align}
+Both have $K=\kappa$ in \eqref{eq:all}, and the iterated limits \eqref{eq:iterated} coincide as well. Let $t_*=d_\kappa/(1+\sqrt{2(\kappa-\ell)/d_\ell})$. At $y=t_*^2$ the two branches of $J^{\mathsf C}$ coincide and exceed $J_\kappa$ by $\eta_*$, proving strict separation. The prefix curves are
+\begin{equation}
+ F^{\mathsf C}(x)=\min\{x/2,\kappa-\ell+\ell x\},\qquad
+ F^{\mathsf B}(x)=\min\{F^{\mathsf C}(x),\eta+\kappa x\}.
+ \label{eq:pairF}
+\end{equation}
+They start to differ just after $x_\times=\eta/(1/2-\kappa)$, which is strictly before the first crossing in $F^{\mathsf C}$ by \eqref{eq:pairpars}.
+
+In the numerical example $\ell=1/20$, $\kappa=1/5$, $\eta=1/100$, both terminal sign exponents are $1/5$. At $y=1/8$ one finds
+\begin{equation}
+ J^{\mathsf C}(1/8)=139/720,\qquad J^{\mathsf B}(1/8)=101/600,\qquad
+ J^{\mathsf C}(1/8)-J^{\mathsf B}(1/8)=89/3600 .
+ \label{eq:numbers}
+\end{equation}
+The dominant hidden fraction in the conditioned records moves from $137/162$ in $A$ under $\mathsf C$ to $47/72$ in $B$ under $\mathsf B$, by \eqref{eq:condition}.
+
+\subsection*{A coupling of complete records}
+
+\begin{lem}[Exact agreement until the first differing support]\label{lem:couple}
+For any physical duration $L$ and the two full stationary path laws,
+\begin{equation}
+ w\le\big\|\Prob^{\mathsf B}_{[0,L]}-\Prob^{\mathsf C}_{[0,L]}\big\|_{\TV}
+ \le Cw(1+aL).
+ \label{eq:couple}
+\end{equation}
+The total variation convention is the supremum over events. The upper bound also applies to all measurements of the paths, including entropy.
+\end{lem}
+\begin{proof}
+At the initial time the total variation is exactly $w$ by disjointness of the two differing profiles. Couple the initial mixture labels identically, matching positions unless the differing label is chosen. On a match, use the same original diffusion. The two time changes agree until the first hit of either differing support. For $j=B,C$ the probability of hitting by $U_L$ under either law is at most $C w(1+aL)$. Indeed, stop \eqref{eq:pot} for $h=p_j$ at the hit or $U_L$. Use $P_1p_j\ge c/(aw)$ on the target, $\int rP_1p_j\le C/a$ by adjointness, and $\E_\nu U_L=L$ by stationarity. This proves the upper bound. In the coupling, if the observations ever differ, each record has visited at least one of the two differing supports by the common observation horizon, including at time zero in the case of mismatched initial labels.
+\end{proof}
+
+The complete path laws hence differ by less than every algebraic order in $a$ on any fixed polynomial horizon $L\le a^{-m}$. Every fixed-order joint moment of entropy measurements on such a horizon has the same property. Indeed $r\ge a$ bounds the original duration by $L/a$, so all fixed-order moments of the path supremum are polynomially bounded by the martingale maximal inequality. Apply Cauchy--Schwarz to the failure event of the coupling.
+
+\subsection*{Infinite-time cumulants agree to all algebraic orders}
+
+\begin{prop}[Analytic comparison]\label{prop:cumul}
+For each fixed $n\ge1$ we have
+\begin{equation}
+ |\Lambda_{r_{\mathsf B}}^{(n)}(0)-\Lambda_{r_{\mathsf C}}^{(n)}(0)|
+ \le C_n a^{1-n} w,\qquad
+ \lim\frac{a^{n-1}}{\sg^n}\Lambda_{r}^{(n)}(0)=n!\,2^{n-1}
+ \label{eq:cumul}
+\end{equation}
+for either member $r$ of the pair.
+\end{prop}
+\begin{proof}
+Set $\lambda_r(z)=\Lambda_r(az/\sg)/a$, $b=1+2az/\sg$, $v=z(1+az/\sg)q$. For small complex $z$ solve the centered eigenfunction equation, normalized by $\int f=1$,
+\begin{equation}
+ f=1+a R_b[(v-\lambda r)f],\qquad
+ \lambda=\frac{\int v f}{\int r f}.
+ \label{eq:fix}
+\end{equation}
+All operator bounds below hold for the transpose drift $-b$ too. For complex $b$ near $\pm1$ we have $R_b=(I-K_b)^{-1}2G$ by the compact argument of Lemma~\ref{lem:green}, with uniformly bounded inverse on the centered continuous functions. The bound $G(x,y)\ge-C$ and \eqref{eq:height} give
+$\nn{aG(rg)}_\infty\le C\nn g_\infty$. Thus for a fixed sufficiently small disk of $z$, substitution of the quotient makes \eqref{eq:fix} a strict contraction on $\nn{f-1}_\infty\le1/4$ in the affine space of mean-one continuous functions. The quotient has Lipschitz constant $O(|z|)$ there. Uniform Picard iteration yields analytic $f$ and $\lambda=O(|z|)$. For real $z$ the eigenfunction is positive, hence the eigenvalue equals the indicated scaled pressure. The transpose has the same eigenvalue, first on the real line and then by analyticity. Uniform boundedness, \eqref{eq:iterated} near zero and the analytic convergence theorem give the second statement by Cauchy's formula.
+
+For two clocks $r,r'$ take the eigenfunction $f_r$ and the transpose eigenfunction $g_{r'}$. Bilinear integration by parts in their equations gives
+\[
+ \lambda_r\int r f_r g_{r'}=\lambda_{r'}\int r' f_r g_{r'} .
+\]
+All integrals here are bilinear, without complex conjugation. The denominators stay away from zero since $f_r,g_{r'}$ are within $1/4$ of one. It follows that
+$|\lambda_r-\lambda_{r'}|\le C|z|\int|r-r'|$. Cauchy's derivative estimates prove the first claim. At fixed geometry these derivatives of the principal eigenvalue are the extensive cumulant rates by analytic perturbation of the simple leading eigenvalue.
+\end{proof}
+
+\section{Sharp sample costs for one-bit observations}\label{sec:bitproof}
+
+For this section take $M=\mathbb T^1\times\mathbb T^3$ with unit flat factors, $u$ a nonzero constant along the first factor, and $r$ lifted from the transverse $\mathbb T^3$. Use \eqref{eq:radius} on that base with a common smooth probability density $f_D$ and relative width $\varepsilon_i=a$. The component probabilities, rates and geometry are exactly those in Section~\ref{sec:pair}. In the original clock the driven Brownian motion is independent of the transverse path. Hence
+\begin{equation}
+ S_L\,\big|\,U_L\ \sim\ \mathcal N(\sg U_L,2\sg U_L),
+ \qquad A_L=U_L .
+ \label{eq:conditional}
+\end{equation}
+For the preceding joint principle one applies the occupation argument on the transverse base with zero drift. Formula~\eqref{eq:conditional} and the same exponential-equivalence estimates give its entropy version. The analytic comparison applies on the product since $Gr$ for a lifted clock is the lifted base potential, and the required uniform bounds remain valid.
+
+An observer knows both candidate systems and obtains $N$ independent stationary starts. Let $\tau^{-1}\log N\to\beta$. For a given class of measurements, a sharp sample exponent $b_*$ means that the best equal-prior error tends to $1/2$ for $\beta<b_*$, while some allowed procedure makes both error probabilities tend to zero for $\beta>b_*$. No assertion is made at equality. This experiment asks which of the two clocks produced a record. It differs from the forward-versus-reverse test whose error appears in the reconstruction formula.
+
+\begin{thm}[Sample exponents]\label{th:bits}
+For the pair \eqref{eq:pairpars}, complete records of duration $T$ have sharp sample exponent $\eta$. A single two-sided magnitude bit on each record already attains this exponent. If instead one keeps only a bit of the form
+\begin{equation}
+ \one_{\{S_{xT}\le y\sg xT\}},\qquad 0<x\le1,\qquad 0\le y\le1 ,
+ \label{eq:bit}
+\end{equation}
+the sharp sample exponent is
+\begin{equation}
+ b_*=\min\left\{2\eta,\frac{\eta}{1-2\kappa}\right\}.
+ \label{eq:bitrate}
+\end{equation}
+The choices $(x,y)$ may vary with parameters and depend on all earlier bits and independent randomization, before observing the next record. Taking $y=0$ alone suffices to attain \eqref{eq:bitrate}.
+\end{thm}
+
+For $\ell=1/20$, $\kappa=1/5$, $\eta=1/100$, one-sided threshold bits require exponent $1/60$ while magnitude bits require $1/100$. In contrast, the two terminal lower-tail probabilities at $y=1/8$ have exponents at least $101/600$ by \eqref{eq:numbers}. A population of size $\exp[(1/50+o(1))\tau]$ can distinguish the clocks by signs at a suitable shorter time, even though it will yield no hits of that terminal tail with probability tending to one.
+
+\subsection*{Proof of the lower bounds}
+
+For full records use \eqref{eq:couple} and tensorization of total variation. The distance for $N$ independent records is at most $C N w(1+\tau)$, which tends to zero when $\beta<\eta$.
+
+For \eqref{eq:bit}, write $p_{\mathsf B}$ and $p_{\mathsf C}$ for the two success probabilities. We show that the squared Hellinger distance of the Bernoulli laws satisfies
+\begin{equation}
+ \sup_{x,y}\left[
+  (\sqrt{p_{\mathsf B}}-\sqrt{p_{\mathsf C}})^2+
+  (\sqrt{1-p_{\mathsf B}}-\sqrt{1-p_{\mathsf C}})^2
+ \right]\le \exp[-(b_*-o(1))\tau].
+ \label{eq:hell}
+\end{equation}
+It suffices to consider any sequence of choices along which $x\to x_0$ and $y\to y_0$. For $x_0>0$ put
+\begin{align}
+ b_0&=x_0 J_{\rm v}(y_0),\qquad
+ H=\eta+x_0 J_\kappa(y_0),\nonumber\\
+ G_0&=\min\{b_0,\kappa-\ell+x_0 J_\ell(y_0), H\}.
+ \label{eq:H}
+\end{align}
+Uniformity in $y$ from Theorem~\ref{th:recover}, applied to the sequence of horizons $xT$ and rescaled speeds $x\tau$, gives $p_{\mathsf B}=\exp[-(G_0+o(1))\tau]$. More importantly,
+\begin{equation}
+ |p_{\mathsf B}-p_{\mathsf C}|\le\exp[-(H-o(1))\tau].
+ \label{eq:excess}
+\end{equation}
+To verify this, in the coupling of Lemma~\ref{lem:couple} a differing bit requires success on one of the records and a visit there to $\mathcal B_B$ or $\mathcal B_C$. For each law apply the joint upper bound with a required visit, treating the absent center as an auxiliary probe in Lemma~\ref{lem:visit}. At least $\eta$ is paid for the visit. If $A$ carries no macroscopic share, the cheapest possible holding and visible cost is bounded below by $x_0 J_\kappa(y_0)$, since neither differing center has smaller rate than $\kappa$. If $A$ carries positive mass, the additional cost is at least $\kappa-\ell+x_0 J_\ell(y_0)$. This too is at least $x_0 J_\kappa(y_0)$, because $J_\kappa(y)-J_\ell(y)\le\kappa-\ell$ from the minimization over hidden fractions. These upper bounds on probability hold for the entire lower tail by monotonicity of the branches on $[0,1]$ and exponential equivalence. They also hold when $y_0=0$ by approaching from positive thresholds. This proves \eqref{eq:excess}.
+
+For $x_0=0$, take $G_0=b_0=0$ and $H=\eta$. The uniform sign estimate \eqref{eq:sign} and monotonicity in $y$ show $p_{\mathsf B}\ge \exp[-o(\tau)]$. Equation~\eqref{eq:couple} gives \eqref{eq:excess} in this case. We also need a uniform lower bound on the failure probability in the Bernoulli experiment. With $L=xT>0$ and $Z=S_L-\sg L$, \eqref{eq:conditional} gives
+\[
+ \E Z^2\ge 2\sg L,\qquad
+ \E Z^4\le C\big[(L/a)^4+(L/a)^2\big]
+\]
+since $U_L\le L/a$. For any centered variable, interpolation and Cauchy--Schwarz imply
+$\Prob(Z>0)\ge(\E Z^2)^2/(4\E Z^4)$, using $\E Z_+=\E|Z|/2$. Thus $1-p_{\mathsf B}$ is bounded below by an inverse polynomial in $1/a$ uniformly for $0<L\le a^{-2}$ and $0\le y\le1$. This is $\exp[-o(\tau)]$ for the chosen $\tau=1/a$.
+
+The squared Hellinger distance is therefore at most $\exp[-(2H-G_0-o(1))\tau]$, by rationalizing each square root difference. Now $G_0\le\min(H,b_0)$ and $J_\kappa(y)\ge2\kappa J_{\rm v}(y)$ on $[0,1]$ by \eqref{eq:Jk}. Consequently
+\begin{align}
+ 2H-G_0&\ge \max\{H,2H-b_0\}\nonumber\\
+ &\ge\max\{\eta+2\kappa b_0,\ 2\eta+(4\kappa-1)b_0\}
+ \ \ge\ b_* .
+ \label{eq:Hbound}
+\end{align}
+The last minimum over $b_0\ge0$ occurs at the crossing for $\kappa<1/4$ and at zero for $\kappa\ge1/4$. This proves \eqref{eq:hell} by subsequence compactness.
+
+For adaptive choices, condition on the history and the random seed. Each conditional Hellinger affinity is at least $1-\frac12\exp[-(b_*-o(1))\tau]$. Successive integration over the bits gives the $N$th power of this bound as a lower bound on the full affinity. It tends to one when $\beta<b_*$. The resulting total variation tends to zero, ruling out consistent distinction even with adaptive design.
+
+\subsection*{Achievability by signs}
+
+If $\kappa\le1/4$, take $x$ just above $x_\times$ in \eqref{eq:pairF}. The sign exponents differ, and the smaller one can be made arbitrarily close to $\eta/(1-2\kappa)$ from above. Given $\beta$ strictly above that value, use a subpopulation with exponent strictly between the two distinct sign exponents and below $\beta$. A single success is then sufficient for a consistent decision by \eqref{eq:sign} and the elementary no-success probability.
+
+For $\kappa>1/4$, the optimum is $2\eta$. We need the first difference of probabilities on a shorter scale, since both order-one probabilities then have zero logarithmic cost. We give a resolvent argument which also verifies that a sign protocol can distinguish the pair without knowing subleading corrections to the common visible component.
+
+For $v>0$, $\lambda>0$, define
+\begin{equation}
+ D_r(v,\lambda)=\int_0^\infty \e^{-\lambda t}\E_\nu\e^{-vU_{t/a}}\,\dd t
+ =\int r f_r,\quad
+ (-\Delta/2+v+a\lambda r) f_r=a r,\quad g_r=1-\lambda f_r .
+ \label{eq:lapres}
+\end{equation}
+The equation is on the transverse base by Feynman--Kac. Then $0\le g_r\le1$ and $(-\Delta/2+v+a\lambda r)g_r=v$. Integrating the equation and using symmetry of the resolvent gives the exact bilinear identity
+\begin{equation}
+ D_r(v,\lambda)-D_{r'}(v,\lambda)
+ =-\lambda^{-1}\int (r-r')g_r g_{r'} .
+ \label{eq:bilinear}
+\end{equation}
+Indeed $1-\lambda D_r=\int rg_r=v\int(1-g_r)/(a\lambda)$, and subtracting the equations for $g_r,g_{r'}$ after cross multiplication yields \eqref{eq:bilinear}.
+
+Write $P_v=(-\Delta/2+v)^{-1}$. Then $g_r=1-a\lambda P_v(rg_r)$. The kernel of $P_v$ is positive, bounded away from the singular diagonal on separated sets, and has the same leading singularity as $2G$. Hence on an absent support $g_r\to1$ uniformly. Against an included profile, symmetry and the shell computation give
+\[
+ \int p_i g_r=1-\frac{\lambda}{k_i}\int p_i g_r+o(1),
+ \qquad \int p_i g_r\longrightarrow \frac{k_i}{k_i+\lambda}.
+\]
+This applies even to exponentially small weights. Therefore for each fixed $v,\lambda>0$,
+\begin{equation}
+ \frac{D_{r_{\mathsf B}}-D_{r_{\mathsf C}}}{w}
+ \ \longrightarrow\
+ \frac{1}{\lambda+\kappa}-\frac{1}{\lambda+1/2}.
+ \label{eq:lin}
+\end{equation}
+The left side is bounded in absolute value by $2/\lambda$ by \eqref{eq:bilinear}, uniformly in $v$.
+
+By \eqref{eq:conditional}, the sign probability at fixed $U$ is
+\[
+ \Phi(-\sqrt{\sg U/2})
+ =\frac1\pi\int_0^{\pi/2}
+      \exp[-\sg U/(4\sin^2\theta)]\,\dd\theta .
+\]
+Here $\Phi$ is the standard normal distribution function. This identity follows by integrating an isotropic two-dimensional Gaussian over a half-plane in polar coordinates. Choose $t$ independently with density proportional to $\e^{-\lambda t}$ on $(0,\tau)$ and observe the sign at physical time $t/a$. By \eqref{eq:lin} and dominated convergence, the two marginal sign probabilities differ by
+\begin{equation}
+ w\,\frac{\lambda}{2}
+ \left[\frac1{\lambda+\kappa}-\frac1{\lambda+1/2}+o(1)\right].
+ \label{eq:linear-sign}
+\end{equation}
+Truncation at $\tau$ contributes $o(w)$ to the difference by \eqref{eq:couple} integrated against $\e^{-\lambda t}$. Sample means of independent bits therefore separate the models if $Nw^2\to\infty$, using the midpoint of the two known-model probabilities. This proves achievability for threshold bits throughout the parameter range.
+
+\subsection*{A two-sided bit attains the complete-record exponent}
+
+Finally take just one short measurement at physical time $L=a$. Retain the bit
+\begin{equation}
+ \one_{\{|S_a|\le b\, w a^2\sqrt a\}},\qquad b>0\text{ fixed}.
+ \label{eq:magnitude}
+\end{equation}
+We show that its two probabilities are $O(w)$ and differ by $c_b w+o(w)$ with $c_b>0$. This is a narrower, two-sided window than \eqref{eq:bit} permits. The bit requires sufficient precision to resolve an exponentially small interval of entropy.
+
+The transverse shell radius on the unit flat three-torus is $R_i=a w_i/(4\pi h_i)$. Parametrize a point in the shell by $d=(|x-x_i|/R_i-1)/a$. On that shell,
+\begin{equation}
+ w_i p_i(x)=\frac{16\pi^2 h_i^3 f_D(d)}
+                   {a^4 w_i^2(1+a d)^2}.
+ \label{eq:profile}
+\end{equation}
+Condition on starting under label $i=B$ or $C$, with $d$ fixed and $f_D(d)>0$. The original diffusion up to a fixed multiple of $a^5 w^2$ moves a distance $O_{\Prob}(a^{5/2}w)$, which is $o_{\Prob}(aR_i)$. By continuity of the bump, $r(Y_s)/r(Y_0)\to1$ uniformly in probability up to that multiple. Bracketing the inverse clock by two such times gives
+\[
+ \frac{U_a}{a^5 w^2}\longrightarrow
+ \frac1{16\pi^2 h_i^3 f_D(d)}
+ \quad\text{in probability}.
+\]
+The drift in \eqref{eq:conditional}, in the units of the window, vanishes. Integrating over $d$ gives the limiting bit probability for this initial component,
+\begin{equation}
+ L(h_i)=\int_{-1}^1 f_D(d)
+ \left[2\Phi\left(b\sqrt{\frac{8\pi^2 h_i^3 f_D(d)}{\sg}}\right)-1\right]\dd d .
+ \label{eq:window}
+\end{equation}
+Bounded convergence in the starting coordinate is valid even if the bump vanishes near the edges. The function $L(h)$ is strictly increasing for $h>0$.
+
+On the common initial mixture, of unnormalized density $r_{\rm co}=a+v_0+v_A$, hitting either $\mathcal B_B$ or $\mathcal B_C$ by $U_a$ has probability $O(aw)=o(w)$ under either law. In the proof of \eqref{eq:couple}, the initial bound improves to $\int r_{\rm co}P_0 p_i=O(1)$ by separation and $\int P_0p_i=C_0$. The expected stopped original time is still at most $a$ by domination by the stationary initial measure. Thus the common part changes the difference by $o(w)$. Its contribution to either probability is at most $Cw$. In fact, visits to $A$ have probability $O(w_A)=o(w)$ by \eqref{eq:hit} with optional stopping as in \eqref{eq:couple}. In the absence of visits to the three hidden supports, $r\le C a^{-4}$ by \eqref{eq:profile}, whence $U_a\ge c a^5$. Conditional on the transverse path, a Gaussian with this minimum variance hits the window in \eqref{eq:magnitude} with probability at most $Cw$. The event of avoiding the supports is measurable with respect to that transverse path.
+
+It follows that the bit probabilities differ by $w[L(h_B)-L(h_C)+o(1)]$ and are both of order $w$. A sample mean separates the models for $Nw\to\infty$ by its variance bound $Cw/N$. Together with the complete-record lower bound, this finishes Theorem~\ref{th:bits}.
+
+\subsection*{Scope of the testing result}
+
+The comparison is between two specified, known clocks at a common parameter. It is a lower bound for uniformly correct estimation of the missing branch over any larger class containing the pair. It does not give the minimax rate for such a larger class. For instance, an estimator recovering $J(1/8)$ to less than half the gap in \eqref{eq:numbers} for both examples would immediately distinguish them. The two-sided protocol exchanges sample number for resolution. Fixed instrumental noise can destroy its advantage. The one-sided theorem allows a single preselected threshold per independently started trajectory. Adaptive stopping within a record, many correlated prefixes of one record, or different threshold ranges are separate statistical experiments.
+
+\section{Independent finite-parameter checks}\label{sec:numeric}
+
+The checks below are deterministic. They use a spherical diffusion, a separate renewal process, and direct minimization of the limiting formula. They do not enter the proof of the large-deviation principle. All scripts run on one CPU thread.
+
+\subsection*{Finite entropy tails of a driven spherical model}
+
+For a direct check of nonconvexity, take $M=\mathbb S^1\times\mathbb S^3$ with unit radii, $\sg=4$, constant drift along the first factor, and a clock depending on the polar angle of the second. Use the shell construction \eqref{eq:radius} around opposite poles with radial bump proportional to $\exp[-1/(1-d^2)]$ on $(-1,1)$. Set
+\[
+ a=\delta=1/\tau,\quad T=\tau^2,\quad
+ w_1=\e^{-0.04\tau},\quad w_0=1-a-w_1,\quad
+ k_0=1/2,\quad k_1=0.15,\quad \varepsilon_i=a .
+\]
+The limiting entropy rate switches at $y_*=(0.7-\sqrt{0.056})^2$. For $y_1=0.03$ and $y_2=0.3844$, define the departure of the finite-time tail exponent from its chord by
+\begin{equation}
+ \Delta_\tau =
+ D_T(y_*)-D_T(y_1)
+ -\frac{y_*-y_1}{y_2-y_1}\big[D_T(y_2)-D_T(y_1)\big].
+ \label{eq:gap}
+\end{equation}
+A positive value witnesses failure of convexity. The numerical result at $\tau=600$ is $0.0115592$. The limiting value from \eqref{eq:Jk} is $0.0184640$.
+
+\begin{center}
+\includegraphics[width=.985\linewidth]{spherical_tails.pdf}
+\end{center}
+\noindent{\small The points are computed by radial discretization and Laplace inversion of the diffusion clock. The solid blue curves show the analytic limits. The chord uses the two finite-time endpoints.}
+
+Write $V=r-\delta$, $C_s=\int_0^s V(Y_v)\,\dd v$ in original time on the sphere. Then $\Prob(U_T\le s)=\Prob(C_s\ge T-\delta s)$. We compute this probability through a radial quadrature. Replace each smooth radial law by $n$ concentric spherical shells with equal masses at the mid-quantiles of its radius. This approximates the radial additive functional using spherical local times. For fixed geometry the radial local time has a jointly continuous version on closed subintervals of $(0,\pi)$, which follows from the one-dimensional local-time formula on intervals avoiding the poles. Thus this quadrature converges for fixed original horizon and fixed interior starting point. Equivalently the quadrature below discretizes an integral equation with a continuous radial kernel on the supports. The observed grid shifts are numerical diagnostics, without a uniform error theorem in the shrinking geometry.
+
+For the discrete radial measure with locations $r_j$ and masses $m_j$, put $v_j=\sqrt{m_j}$ in this subsection and $K_\lambda=(v_i R_\lambda(r_i,r_j)v_j)_{ij}$, where $R_\lambda$ is the radial resolvent of $\Delta/2$ relative to the probability measure $(2/\pi)\sin^2 r\,\dd r$. For $\lambda>0$ the kernel is
+\begin{equation}
+ R_\lambda(r,s)=
+ \frac{\pi\sinh(\omega\min(r,s))\sinh(\omega(\pi-\max(r,s)))}
+      {\omega\sinh(\omega\pi)\sin r\sin s},
+ \qquad \omega^2=2\lambda-1 .
+ \label{eq:sphere}
+\end{equation}
+Use the continuous value at $\omega=0$. Multiplication by $\sin r$ turns the radial equation into a Dirichlet equation for $-\partial_r^2/2+\lambda-1/2$, proving the identity. For the shell model let $H_\lambda=K_\lambda^{-1}$. Then
+\begin{equation}
+ \int_0^\infty\e^{-\lambda s}\Prob_\nu(C_s>h)\,\dd s
+ =\frac{1}{\lambda}v^\top
+    (I+\delta H_\lambda/\lambda)\,\e^{-hH_\lambda}v,\qquad h>0 .
+ \label{eq:radial}
+\end{equation}
+To derive this, take a second Laplace transform in $h$ with variable $z>0$. The Feynman--Kac resolvent restricted to the shell measure gives the vector $\lambda^{-1}(I+zK_\lambda)^{-1}v$ for the transformed mean of $\e^{-z C_s}$. Its uniform-volume average is obtained by integrating its resolvent equation. Starting under $\nu$ therefore gives the double transform of the tail as
+\[
+ \lambda^{-1}v^\top(K_\lambda+\delta I/\lambda)(I+zK_\lambda)^{-1}v .
+\]
+Invert in $z$ to obtain \eqref{eq:radial}. The finite shell equation also follows by approximating each shell with smooth radial measures and applying the resolvent identity. The kernel is continuous at every positive interior radius. Analytic continuation in $\lambda$ to the right half-plane uses the Dirichlet problem. The inverse of $K_\lambda$ is tridiagonal. In increasing order put $g_j=r_j-r_{j-1}$ with both endpoints $0,\pi$ appended and $u_j=\sin r_j/\sqrt{\pi m_j}$. Solving on each intervening interval with fixed endpoints gives diagonal $u_j^2\omega[\coth(\omega g_j)+\coth(\omega g_{j+1})]$ and adjacent entry $-u_j u_{j+1}\omega/\sinh(\omega g_{j+1})$.
+
+For Gaussian entropy noise in \eqref{eq:conditional} let $Z$ be an independent standard normal variable. Then for $y>0$,
+\begin{equation}
+ \Prob(S_T\le\sg Ty)=
+ \E_Z\,\Prob\left(U_T\le
+ T\left(\sqrt{y+Z^2/(2\sg T)}-Z/\sqrt{2\sg T}\right)^2\right).
+ \label{eq:gauss}
+\end{equation}
+Solve the scalar quadratic inequality in $\sqrt{U_T/T}$ to see this. The normal average also removes any ambiguity at exact equality in the clock inequality.
+
+The file \texttt{spherical\_tails.py} evaluates \eqref{eq:radial} by Fourier inversion with Euler averaging and \eqref{eq:gauss} by Gaussian quadrature. For each target $s=yT$ the first grid uses $\Re\lambda=0.305/\tau$, spacing $\pi/(m s)$ with $m=\max(2,\lceil0.72/y\rceil)$, $16$ radial nodes per shell, and $14$ normal nodes. Partial Fourier sums are averaged with binomial weights of order $30$ after $\max(30,\lceil\tau/7\rceil)$ groups of $m$ terms. The normal quadrature is evaluated at the same frequency grid with its own horizon and local threshold. The infinite trapezoidal sum aliases later periods with weights bounded in total by $(\exp[2m s\Re\lambda]-1)^{-1}$ since the inverted function lies in $[0,1]$. This bound excludes truncation and roundoff errors.
+
+The three-point diagnostic was repeated over nine horizons from $\tau=120$ to $600$. Reducing the radial nodes to $8$ changes the reported entropy exponents by at most $5.91\times10^{-6}$. Changing to $0.302/\tau$, adding two to $m$, using twelve extra groups, Euler order $38$ and $22$ normal nodes changes them by at most $1.54\times10^{-9}$. The largest sampled residual $\nn{K_\lambda H_\lambda-I}_\infty$ was below $2.41\times10^{-8}$. At the largest horizon the absolute summation condition estimate at $y_*$ was about $6.4\times10^3$. We restrict to this finite range to avoid growing cancellation. The script outputs the values in \texttt{sphere\_tails.csv}, \texttt{sphere\_gap.csv} and \texttt{sphere\_curve.csv}.
+
+\subsection*{A separate radial check of the sign response}
+
+For a check on the much smaller scale $w$, compare a visible north shell and a hidden south shell of rate $\kappa$ against the same visible shell and a south shell of rate $1/2$. Here $w=\exp[-0.01/a]$, $\delta=a$, $\sg=4$, and the exponential duration has $\lambda=1$ in \eqref{eq:linear-sign}. The component $A$ is omitted. Both candidate south shells are compared to a common unnormalized base measure of mass $1-w$. Allowing $\int r\ne1$ in \eqref{eq:lapres} gives
+\[
+ \lambda(D_r-D_{r'})=\int(r-r')(1-g_rg_{r'}).
+\]
+This follows by the same bilinear calculation. The normalization terms cancel when subtracting the two perturbations. Comparing each candidate to the common base avoids subtracting nearly equal order-one numbers. The common base has no charge at the south pole, which suffices for the asymptotic calculation.
+
+The script \texttt{figures.py} solves $g=v/(v+a\lambda\delta)-a\lambda P_{v+a\lambda\delta}[(r-\delta)g]$ on the shell profiles using \eqref{eq:sphere}. The angular Gaussian integral uses $\theta=(\pi/2)t^3$ to resolve its endpoint. Radial and angular orders $(72,64)$ and $(36,32)$ give a maximum change below $1.77\times10^{-6}$ in the normalized response. At $1/a=5000$ we obtain $0.08333419$ and $0.03703726$ for $\kappa=0.20,0.35$, respectively, compared with limits $1/12$ and $1/27$. These numbers refer to the untruncated exponential duration, which has the same normalized limit. Results are in \texttt{spherical.csv}.
+
+\subsection*{An independent renewal calculation}
+
+As a check on the branch selection in \eqref{eq:numbers}, consider the following separate renewal process. Choose an initial delay $D$ by sampling $i$ with weights $w_i$ and then an exponential of rate $k_i$. Independently, at original time $y\tau$, take Poisson counts $N_i$ of means $\lambda_i=y\tau w_i k_i$ and add $N_i$ independent exponential delays of rate $k_i$ for each $i$. Write the sum after the initial delay as $L_{y\tau}$. In this auxiliary process $w_0=1-w_A-w$ with no uniform background. The inverse clock has lower-tail probability $P=\Prob(D+L_{y\tau}>\tau)$. The limiting costs for $0<y<1$ are \eqref{eq:pairJ}. To see this, split by the deepest label encountered. Exponentially tilt the retained delays at any $\theta$ below the smallest rate encountered. The limiting log moment per $\tau$ is $y\theta/(1-2\theta)$. Under the tilt, a required hidden label still occurs with probability at most $C_\theta(1+\tau)w_i$ by Poisson thinning and the initial mixture. This gives the corresponding upper bounds. Matching lower bounds follow by selecting an initial label and a delay close to $x\tau$, then tilting only visible delays to supply the remaining $(1-x)\tau$. Hidden terms can be left unrestricted for this one-sided event. Minimizing over $x$ gives \eqref{eq:J}.
+
+For a direct evaluation, let $\bar k_0=1/2$, $p_i=k_i/\bar k_0$, $q_i=1-p_i$, $g_i(z)=p_i z/(1-q_i z)$. Each delay is the sum of a geometric number of exponentials of rate $\bar k_0$. The probability generating function of the total phase count is
+\[
+ G(z)=\sum_i w_i g_i(z)\ F_0(z),\qquad
+ F_0(z)=\exp\Big\{\sum_i\lambda_i(g_i(z)-1)\Big\}.
+\]
+If $f_n=[z^n]F_0$, differentiation yields
+$n f_n=\sum_i\lambda_i p_i\sum_{l=1}^n l q_i^{l-1} f_{n-l}$.
+All coefficients are nonnegative. Multiply $[z^n]G$ by the gamma survival probability of $n$ phases and sum. The omitted tail is bounded by $G(1.08)\,1.08^{-(n_{\max}+1)}$. The relative truncation bound is below $\e^{-27}$ on the reported grid. This bound excludes floating-point error. The data \texttt{renewal.csv} refer solely to this renewal example. The diffusion theorem was proved directly in Sections~\ref{sec:potential}--\ref{sec:joint}.
+
+\begin{center}
+\includegraphics[width=.99\linewidth]{verification.pdf}
+\end{center}
+\noindent{\small Left, the renewal lower-tail costs at $y=1/8$. Right, the spherical resolvent check of the sign response. Dashed lines denote analytic limits. The script also writes \texttt{reconstruction.csv} for the grid error in the prefix minimum.}
+
+\section{Relation to previous work}
+
+The entropic-time decomposition is due to
+\href{https://doi.org/10.1103/PhysRevLett.119.140604}{Pigolotti, Neri, Rold\'an and J\"ulicher (2017)}.
+The time-arrow likelihood experiment follows
+\href{https://doi.org/10.1103/PhysRevLett.115.250602}{Rold\'an et al.\ (2015)}.
+The failure of Legendre inversion for a nonconvex function is standard, as reviewed by
+\href{https://doi.org/10.1016/j.physrep.2009.05.002}{Touchette (2009)}.
+\href{https://doi.org/10.1007/s10955-018-2186-7}{Vroylandt and Verley (2019)}
+derive nonconvex rates under loss of ergodicity and study the persistence of initial conditions. In a heterogeneous ring,
+\href{https://doi.org/10.1103/PhysRevE.90.042123}{Gingrich, Vaikuntanathan and Geissler (2014)}
+identify localized and circulating trajectories and use the Maxwell construction for the long-time rate.
+\href{https://doi.org/10.1103/PhysRevResearch.6.013077}{Stuhrmann and Coghi (2024)}
+relate dynamical phase coexistence to waiting times.
+The present joint limit explicitly retains an activation cost for each region carrying macroscopic time, while every finite system remains stationary and elliptic.
+
+Mixture laws are treated in \href{https://doi.org/10.1214/ECP.v9-1106}{Biggins (2004)}. The nonhomogeneous chains in \href{https://doi.org/10.1214/105051604000000990}{Dietz and Sethuraman (2005)} evolve with kernels changing during a trajectory. \href{https://doi.org/10.1016/j.spa.2023.09.001}{Landim (2023)} gives a multiscale expansion of long-time occupation costs. Here each path uses a single time-homogeneous generator. A mixture over starts alone would not control subsequent visits. This is the purpose of Lemmas~\ref{lem:visit}--\ref{lem:local}. Green operators for occupation statistics have a broad history, including \href{https://doi.org/10.1007/s00574-013-0025-7}{Sznitman's Brownian interlacement analysis (2013)}. The spherical computation uses the Fourier inversion approach of \href{https://doi.org/10.1007/BF01158520}{Abate and Whitt (1992)}.
+
+For communication constraints, \href{https://doi.org/10.1109/TIT.2023.3334024}{Pensia, Jog and Loh (2024)} study quantizers of likelihood evidence for general binary hypotheses. Their results explain why an unrestricted bit can be very efficient. The class \eqref{eq:bit} restricts the physical statistic itself. Entropy compares the two directions of time within one model. It is generally not the likelihood ratio between models $\mathsf B$ and $\mathsf C$. The recent preprint \href{https://arxiv.org/abs/2612.32069}{Limkumnerd (2026)} studies finite readings preserving time-arrow information in jump networks, including slow-link localization. Two Zenodo preprints concern \href{https://doi.org/10.5281/zenodo.24375761}{noisy trajectories with an extra timing bit} and \href{https://doi.org/10.5281/zenodo.25525276}{continuous binary block sensors on rings}. Theorem~\ref{th:bits} concerns the number of independent stationary starts needed to distinguish two clocks sharing the same leading terminal pressure. The new claims here are confined to the proved model class and observation protocols.
+
+\end{document}

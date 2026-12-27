@@ -1,0 +1,789 @@
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,bm}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vt}{\vartheta}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\vstar}{V_\infty}
+\newcommand{\ctrl}{\mathcal B}
+\newcommand{\gstar}{g_{\mathrm s}}
+\newcommand{\argt}{\operatorname{artanh}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newcommand{\theoremtext}[1]{\smallskip\par\noindent\textbf{#1.}\enspace}
+\newcommand{\prf}{\smallskip\par\noindent\textit{Proof.}\enspace}
+\newcommand{\eop}{\unskip\nobreak\hfill\(\square\)\par}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{When extra hidden states lower the cost of a reversible binary sensor record}
+
+\begin{abstract}
+We determine when a six-state Markov chain can dissipate less than any four-state realization of a time-reversible binary sensor record. The answer is a sharp curve in two observable kinetic parameters. A seventh state never improves the six-state minimum. The proof reduces small networks to paired visible jumps and nearest-neighbor internal motion, and gives a convex lower certificate for this class at arbitrary dimension. A different regime appears when the two decay rates of the probability of observing no switch coincide. The four-state cost diverges logarithmically, the six-state minimum has half its leading coefficient, and eight states suffice to reduce the divergence to at most a double logarithm. Every fixed state budget incurs divergent cost, yet finite chains with growing budgets keep it bounded. The required number of states grows on the scale of the iterated logarithm.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A binary signal may have exactly the same probability as its time reverse and still exclude every equilibrium Markov explanation. The probability of another switch immediately after a switch can be too small for detailed balance. This obstruction, quantified for a sensor by Dobrynin and Stroujkova \cite{DS}, poses an inverse problem. Given the entire stationary law of the signal, what is the least stationary entropy production rate of any Markov mechanism compatible with it?
+
+Work on this question uses waiting times, counts and optimization over hidden networks \cite{Skinner,Ehrich,Nitzan,Pietzonka}. One must specify both the data and the allowed mechanisms. Short records and a bound on each microscopic escape rate lead to a different minimum \cite{Roco}. Finite observation tests can miss irreversibility that longer records force \cite{Cao}. Here we fix all correlations of the switching times and allow unbounded microscopic speeds. We count occupied states of the microscopic chain, including those distinguished by the measured sign. At a fixed finite budget an exact-law optimum exists under general assumptions \cite{Aznagulov}. Its behavior as the budget grows can depend strongly on the signal. In a renewal example, every finite realization admits a cheaper finite replacement \cite{Gao}.
+
+The correlated sensor of Ref.~\cite{DS} is especially useful because the entire family of records has a two-dimensional matrix representation under each sign. Ref.~\cite{DS} minimized the cost among sign-symmetric four-rate models. Park \cite{Park} established equality of the four- and five-state optima and a strict improvement at six for a one-parameter subfamily. The construction inserts a third phase on each side and reduces the current on a costly internal edge. We will find the exact region where six states can save dissipation, allowing arbitrary distributions of states between signs, jump rates and edges. We also determine the first two plateaus in the state budget and prove that \emph{one} label with only two states prevents a saving, whatever the number of states under the other label.
+
+The role of extra states changes as two persistence rates coalesce. In the four-state reference chain, a finite current persists on each internal edge while the reverse flux vanishes. Increasing the budget allows that current to fall in stages as the rates become more asymmetric. This gives a singular separation between optimizing at any fixed state count and optimizing over all finite counts.
+
+\section{The measured law and results}
+\label{sec:setup}
+
+\subsection{A three-parameter signal}
+
+We use stationary finite-state continuous-time Markov chains with row generator $Q$, positive stationary weights $\pi_i$, and deterministic labels $+$ and $-$. Each microscopic state is fixed by time reversal. In units $k_B=1$ the entropy production rate is
+\begin{equation}
+ \sigma=\sum_{i<j}(F_{ij}-F_{ji})\log\frac{F_{ij}}{F_{ji}},
+ \qquad F_{ij}=\pi_i Q_{ij}.
+ \label{eq:cost}
+\end{equation}
+Absent pairs cost zero. An unpaired positive flux gives infinite cost, so every finite-cost graph has reciprocal support. No irreducibility assumption is necessary.
+
+Rescale time to make the stationary rate of observed flips one. For the model of Ref.~\cite{DS} in physical units, let $\mu$ be this rate, let $s_{\rm ph}^2$ be the second derivative at zero of the probability of no flip, and let $h_{\rm ph}$ be the mean of its two exponential decay rates. The dimensionless parameters are
+\begin{equation}
+ s=s_{\rm ph}/\mu,\qquad d=\sqrt{1-s^2},\qquad
+ h=h_{\rm ph}/\mu=1+g .
+\end{equation}
+The regime of interest has $0<d<\min(1,g)$. Multiply all costs below by $\mu$ to return to physical rates. We use
+\begin{align}
+ a&=1-d,\quad b=1+d,\quad s^2=ab,\quad W=g^2-d^2,\nonumber\\
+ \omega&=\sqrt W,\qquad r=h-\omega,\quad R=h+\omega,\nonumber\\
+ \phi(x)&=(x-h)^2-W=(x-r)(x-R).
+ \label{eq:params}
+\end{align}
+
+The reference chain has two phases per sign. Their visible rates are $a,b$ and their hidden rates are $g+d,g-d$, respectively. A visible jump flips both the sign and the phase. A hidden jump flips only the phase. The four states have equal probability. Swapping the phases under both signs turns the generator into its transpose and preserves both labels. Thus the record is reversible. Its successive dwells are correlated. For instance the density at zero of a complete dwell sampled at a switch is $s^2$, and the joint density at the origin of two consecutive complete dwells is $s^2$, greater than $s^4$ \cite{DS,Park}.
+
+For later use the following products specify the full record. Conditional on the initial sign, the density of a window with successive gaps $t_0,\ldots,t_k$ and $k$ switches, including the two boundary gaps, is
+\begin{equation}
+ \ell\,\ex^{T_0t_0}M_0\ex^{T_0t_1}\cdots M_0\ex^{T_0t_k}e,
+ \quad \ell=(1,1),\quad e=(1,0)^{\mathsf T},
+ \label{eq:law}
+\end{equation}
+where the two signs have probability $1/2$ and
+\begin{equation}
+ T_0=\begin{pmatrix}0&2h-s^2\\-1&-2h\end{pmatrix},\qquad
+ M_0=\begin{pmatrix}0&s^2\\1&0\end{pmatrix}.
+ \label{eq:canonical}
+\end{equation}
+These matrices act on coefficients in the basis consisting of the constant function and the visible rate. In particular $M_0^2=s^2 I$. Taking $k=0$ gives the persistence at a stationary time,
+\begin{equation}
+ G(t)=\ex^{-ht}\left[\cosh(\omega t)+
+             \frac{g}{\omega}\sinh(\omega t)\right].
+ \label{eq:persistence}
+\end{equation}
+The first three derivatives of $G$ at zero identify the family member for $d>0$ \cite{DS}. A general competitor must satisfy Eq.~\eqref{eq:law} for every window.
+
+\subsection{Two plateaus and a threshold}
+
+Write $V_N$ for the infimum of Eq.~\eqref{eq:cost} at fixed record over at most $N$ occupied states, and $\vstar=\inf_N V_N$. The four-rate optimum of Ref.~\cite{DS}, Eq.~(11), is
+\begin{equation}
+ U=2d A,\qquad A=\atanh d+\atanh(d/g).
+ \label{eq:four}
+\end{equation}
+Define
+\begin{align}
+ m&=s^2\left(\frac{A}{d}-\frac{g}{W}\right),\nonumber\\
+ \ctrl(d,g)&=m^2+\frac{4d^2 h(g+d^2)}{W^2}.
+ \label{eq:B}
+\end{align}
+
+\theoremtext{Theorem 1}
+Each sign needs at least two states. A realization with only two states under either sign costs at least $U$, regardless of the other sign. For all $0<d<\min(1,g)$,
+\begin{align}
+ V_4&=V_5=U,\qquad V_6=V_7,\nonumber\\
+ V_6<U&\quad\Longleftrightarrow\quad
+     \ctrl(d,g)>1\quad\Longleftrightarrow\quad g<\gstar(d).
+ \label{eq:main}
+\end{align}
+The unique root $\ctrl(d,\gstar)=1$ satisfies
+\begin{align}
+ 2<\gstar(d)&<1+\sqrt{1+3d^2},\nonumber\\
+ \gstar(d)&=2+\frac{51}{40}d^2+O(d^4).
+ \label{eq:threshold}
+\end{align}
+When $g\ge\gstar(d)$ the bound $\sigma\ge U$ also holds at any dimension if the future test spaces under both signs have dimension two, or if both past test spaces do. Section~\ref{sec:reduction} defines these spaces.
+
+Figure~\ref{fig:phase} shows how the weak-driving threshold $g=2$ shifts at finite $d$. It is the exact threshold through seven states. A higher-dimensional realization can have unobservable internal modes in both time directions. The theorem does not exclude a saving by such a realization above the curve.
+
+\begin{figure}[!t]
+ \centering\includegraphics[width=\columnwidth]{phase.pdf}
+ \caption{State budgets for the reversible record. The solid curve is the exact boundary for savings with six or seven states. The dashed line is the small-$d$ limit. The points show where two examples from Sec.~\ref{sec:examples} lie. The pole collision occurs at the lower edge $g=d$.}
+ \label{fig:phase}
+\end{figure}
+
+\subsection{A singular limit of the state budget}
+
+Fix $d\in(0,1)$ and put $\eps=g-d$. Then $\omega^2=\eps(2d+\eps)$, and the two decay rates of Eq.~\eqref{eq:persistence} approach each other. We use $\log^* x$ for the number of natural logarithms required to bring $x$ to a value at most one.
+
+\theoremtext{Theorem 2}
+As $\eps\downarrow0$ at fixed $d$,
+\begin{align}
+ V_4=V_5&\sim d\log(1/\eps),\nonumber\\
+ V_6=V_7&\sim \tfrac d2\log(1/\eps),\nonumber\\
+ V_8&=O\big(\log\log(1/\eps)\big).
+ \label{eq:smallcaps}
+\end{align}
+Every fixed $V_N$ diverges. In contrast, $\vstar$ stays bounded and bounded away from zero. More precisely, let $n_C$ be the fewest occupied states needed for a cost at most $C$, with $n_C=\infty$ for an infeasible budget. There is a finite $C_d$ such that for every fixed $C\ge C_d$,
+\begin{equation}
+ 2-o(1)\ \leq\ \frac{n_C}{\log^*(1/\eps)}
+                   \ \leq\ 4+o(1).
+ \label{eq:logstar}
+\end{equation}
+The lower estimate holds for every fixed $C$.
+
+The iterated logarithm grows extremely slowly. The scaling concerns a singular limit and does not imply that a large chain will be needed at experimentally accessible parameters. In fact the first reductions in Eq.~\eqref{eq:smallcaps} already occur in small networks.
+
+\section{Reduction at a small state budget}
+\label{sec:reduction}
+
+\subsection{What the record resolves}
+
+Let $T_\pm$ be the diagonal blocks of $Q$ and $P_+,P_-$ its off-diagonal blocks. Thus $T_\pm$ retains the loss due to visible transitions. Write $\lambda_\pm$ for the conditional stationary rows and $c_\pm=P_\pm\one$ for the visible exit columns. The analog of Eq.~\eqref{eq:law} starts with $\lambda_\pm$, uses the corresponding alternating blocks, and ends with $\one$. Equality of the scalar products extends to all words in $T_\pm,P_\pm$ by differentiating the gap lengths at zero.
+
+Under each sign let $\mathcal W_\pm$ be the span of all future test columns. These are words starting under that sign and ending in $\one$, including the empty word. The past space $\mathcal W_\pm^*$ is the span of the past rows ending under that sign, identified with columns using the positive weights $\lambda_\pm$. Equivalently these are the future spaces of the reversed chain. Define
+\begin{equation}
+ \mathcal N_\pm=\mathcal W_\pm\cap(\mathcal W_\pm^*)^\perp .
+\end{equation}
+The scalar table of past against future tests has rank two. Its rank is at most two by Eq.~\eqref{eq:canonical}, and the rows $\lambda_\pm,\lambda_\mp P_\mp$ tested against $\one,c_\pm$ give the minor
+\begin{equation}
+ \begin{pmatrix}1&1\\1&s^2\end{pmatrix}
+\end{equation}
+with determinant $-d^2$. Therefore
+\begin{align}
+ \dim\mathcal W_\pm-\dim\mathcal N_\pm&=2,\nonumber\\
+ \dim\mathcal W_\pm+\dim\mathcal W_\pm^*&\le n_\pm+2
+ \label{eq:rank}
+\end{align}
+for $n_\pm$ states under each sign. Prefixing a test shows that $T_\pm$ preserves both $\mathcal W_\pm$ and $\mathcal N_\pm$, and $P_\pm$ maps the corresponding spaces under the other sign into these spaces.
+
+When $\dim\mathcal W_+=2$, every future column is uniquely specified by its two tests in the minor. In the basis $[\one,c_+]$ the identities of the reference model then hold on the full future space. In particular, writing $P=P_+$ and $S=P_-$, one has
+\begin{align}
+ T_+ c_+&=(2h-s^2)\one-2h c_+,\nonumber\\
+ PS\one&=s^2\one,\qquad PS c_+=s^2 c_+ .
+ \label{eq:twodim}
+\end{align}
+Here $c_+>0$. The stochastic matrix $PS/s^2$ has reciprocal support. Each of its connected components is closed and the maximum principle implies that $c_+$ is constant on each component. Distinct values of $c_+$ cannot share a visible neighbor. The use of both past and future tests and of two rapid switches follows the ideas of Park \cite{Park}. In general the rank in Eq.~\eqref{eq:rank} alone does not imply a two-dimensional future space.
+
+\subsection{Two values on one side}
+
+Suppose $\dim\mathcal W_+=2$ and $c_+$ takes exactly two distinct values. This includes $n_+=2$. We show that the entropy rate cannot be less than that of a four-state model by retaining a little more of the observed path. On the $+$ side reveal which of the two values of $c_+$ is present at each time. Leave the $-$ side completely unresolved.
+
+Let $L$ be the two-column matrix of indicators of the two $+$ classes, let $\bm x$ be their exit values, and set
+\begin{align}
+ D_+&=\diag(\bm x),\qquad D_-=s^2D_+^{-1},\nonumber\\
+ C_\pm&=[\one,D_\pm\one],\qquad
+ B_\pm=C_\pm T_0 C_\pm^{-1}.
+\end{align}
+The matrices $C_\pm$ are invertible, and $D_\pm C_\mp=C_\pm M_0$. Put $\widetilde\lambda_\pm=\ell C_\pm^{-1}$. The following identities follow by matching the coefficients in the two future directions on the $+$ side, or by testing the indicated columns with the conditional stationary row on the $-$ side,
+\begin{align}
+ T_+L&=LB_+,\qquad \lambda_+ L=\widetilde\lambda_+,\nonumber\\
+ P\ex^{T_-t}SL&=L D_+\ex^{B_-t}D_-,\nonumber\\
+ P\ex^{T_-t}\one&=L D_+\ex^{B_-t}\one,\nonumber\\
+ \lambda_-\ex^{T_-t}SL&=\widetilde\lambda_-\ex^{B_-t}D_-,\nonumber\\
+ \lambda_-\ex^{T_-t}\one&=\widetilde\lambda_-\ex^{B_-t}\one .
+ \label{eq:bridge}
+\end{align}
+For example multiply the second line by $C_+$ and use $L C_+=[\one,c_+]$. Acting on either of these columns, the left side has coefficient matrix $M_0\ex^{T_0 t}M_0$. The same coefficient matrix is obtained on the right. Indicator projectors on the two $+$ classes preserve the span of $L$. Thus Eq.~\eqref{eq:bridge} remains sufficient when inserting such projectors anywhere on the $+$ stretches, which proves equality of the augmented path laws.
+
+These formulas define a genuine four-state chain with diagonal blocks $B_\pm$ and visible blocks $D_\pm$. Indeed $B_\pm\one=-D_\pm\one$. The off-diagonals of $B_+$ are nonnegative by the first line of Eq.~\eqref{eq:bridge}. For $B_-$ use the derivative of the second line at zero. The zero-time matrix $PSL=L D_+ D_-$ has no cross-class entries. Hence only paths with one internal jump on the $-$ side contribute to the derivative between distinct classes. Their reverse paths also have positive rates, so the effective off-diagonal support is reciprocal. The same holds on the $+$ side. Both conditional stationary rows are positive, the second by $\lambda_- S L=\widetilde\lambda_- D_-$ and the return identity. Stationarity follows from $\ell(T_0+M_0)=0$.
+
+To compare costs, use the relative entropy of a stationary window of length $t$ against its reversal. For the full chain this is $t\sigma$, since the path log ratio is the sum of $\log(F_{ij}/F_{ji})$ over jumps. In the effective chain every complete $-$ stretch has known entry and exit states once the adjacent $+$ classes are revealed. Its internal log ratio telescopes between those endpoints, since there is only one internal pair. The visible jumps are also specified. An initial or final truncated $-$ stretch can hide only a bounded log ratio, independently of the observation time. Conditional averaging of the likelihood ratio over unobserved paths therefore changes its logarithm by at most a bounded amount. The augmented record of the effective chain has relative entropy $t\sigma_{\rm eff}+O(1)$. The original chain produces exactly this augmented record. Data processing followed by $t\to\infty$ gives
+\begin{equation}
+                       \sigma\ge\sigma_{\rm eff}.
+ \label{eq:dp}
+\end{equation}
+No Markov property of the projected $-$ dynamics of the original chain is needed.
+
+\subsection{The four-state comparison}
+
+For completeness we give a direct symmetrization of the effective chain. In this paragraph $x_{\epsilon,l}$ and $x_{\epsilon,h}$ denote the low and high exit values under sign $\epsilon=\pm1$, in increasing order on each side. The reciprocal products are $s^2$, so for some $t>0$ and $\xi\in\mathbb R$,
+\begin{equation}
+ x_{\epsilon,l}=s\ex^{\epsilon\xi-t},\qquad
+ x_{\epsilon,h}=s\ex^{\epsilon\xi+t}.
+\end{equation}
+By Eq.~\eqref{eq:twodim} the hidden generator $H=B_\epsilon+D_\epsilon$ satisfies $H\bm x=\phi(\bm x)$ in each sign, with the scalar function applied entrywise. The low rate is below one by the mean constraint. Thus the low-to-high internal rate is positive and so is its reverse. The two rates are $\phi(x_l)/(x_h-x_l)$ and $-\phi(x_h)/(x_h-x_l)$. In particular $r<x_{\epsilon,h}<R$.
+
+Write $u_w=\log(w/s)$ for $w=r,R$. The allowed interval is $u_r+|\xi|<t<u_R-|\xi|$. The current in conditional units, twice the stationary cycle current, is
+\begin{equation}
+ J=\frac{\cosh t-s\cosh \xi}{\sinh t}.
+\end{equation}
+This follows by taking the low-phase mass to be $(x_h-1)/(x_h-x_l)$ in each sign. Multiplying the four forward rates around the cycle and dividing by the reverse product gives
+\begin{equation}
+ \sigma_{\rm eff}
+ =J\sum_{w=r,R}\atanh
+ \frac{\sinh u_w \sinh t}{\cosh u_w\cosh t-\cosh \xi}.
+ \label{eq:symmetrize}
+\end{equation}
+Indeed for each factor $w$ of $\phi$ the ratio of the products at the low and high endpoints is
+$\ex^{-2t}[\cosh(u_w+t)-\cosh\xi]/[\cosh(u_w-t)-\cosh\xi]$.
+The exponential factors cancel the visible rate product.
+
+At fixed $\cosh\xi/\cosh t$ each term of Eq.~\eqref{eq:symmetrize} is proportional to $\atanh(k z)/z$ for $z=\tanh t$ and a fixed $k>0$. This is increasing in $z$. Setting $\xi$ to zero and $t$ to $\operatorname{arcosh}(\cosh t/\cosh\xi)$ keeps the ratio fixed and reduces $t$. The new value lies between $t-|\xi|$ and $t$, hence is admissible. In the symmetric case Eq.~\eqref{eq:symmetrize} reduces to
+\begin{equation}
+ 2J\atanh\frac{hJ}{g+d^2},\qquad
+ J=\frac{\cosh t-s}{\sinh t}\ge d .
+\end{equation}
+The last inequality follows by squaring, with equality at $\cosh t=1/s$. This gives $U$, as in Ref.~\cite{DS}. Equation~\eqref{eq:dp} now proves the two-state-side claim and $V_4=V_5=U$.
+
+\subsection{Why a seventh state cannot help}
+
+Suppose first that both future spaces have dimension two. Writing $c$ for the full visible rate and $M$ for the off-diagonal blocks of $Q$, the pointwise conditions are
+\begin{equation}
+ M c=s^2\one,\qquad Q c=-2h(c-\one),\qquad
+ H c=\phi(c),
+ \label{eq:closure}
+\end{equation}
+where $H=Q-M+\diag(c)$ contains hidden jumps alone. Conversely these relations and the conditional means $\lambda_\pm c_\pm=1$ reproduce every product in Eq.~\eqref{eq:law}. The maximum principle following Eq.~\eqref{eq:twodim} gives
+\begin{equation}
+             c_i c_j=s^2
+ \quad\text{on each visible pair } i\leftrightarrow j .
+ \label{eq:pair}
+\end{equation}
+In fact all visible neighbors of $i$ have the same value and $M c=s^2\one$ fixes it. Both signs consequently have the same number of distinct exit values. Aggregate equal values within each sign by adding stationary masses and fluxes. This preserves the pointwise conditions by averaging over each source class. The cost can only fall by the log-sum inequality. The aggregation need not preserve other microscopic observables.
+
+It remains to justify reduction to these conditions with only six or seven states. By the preceding comparison the only relevant splits are $3+3$ and $3+4$. Reverse the entire stationary chain if needed. This preserves the record and the cost, and Eq.~\eqref{eq:rank} allows us to take $\dim\mathcal W_+=2$ on the three-state side. Two distinct exit values there already imply $\sigma\ge U$. With three distinct values Eq.~\eqref{eq:twodim} and the maximum principle yield
+\begin{equation}
+                         PS=s^2 I_3 .
+ \label{eq:threeI}
+\end{equation}
+In particular $P$ has rank three. Since $P\mathcal N_-\subset\mathcal N_+=0$, the $3+3$ case gives $\mathcal N_-=0$ and hence Eq.~\eqref{eq:closure}.
+
+For $3+4$, there are three cases.
+\begin{enumerate}
+ \item If $\dim\mathcal W_-=2$, Eq.~\eqref{eq:closure} already holds.
+ \item If $\dim\mathcal W_-=4$, then $\dim\mathcal W_-^*=2$. The weighted adjoint of $P$ maps $\mathcal W_+^*$ injectively into $\mathcal W_-^*$ by Eq.~\eqref{eq:threeI}. Thus both reverse spaces have dimension two. Apply Eq.~\eqref{eq:closure} in reverse time.
+ \item If $\dim\mathcal W_-=3$, then $\mathcal N_-=\ker P$. This line is invariant under $T_-$ and annihilated by $\lambda_-$. Thus $\lambda_-$ lies in the row space of $P$. Its strict positivity and Eq.~\eqref{eq:threeI} imply that each $-$ state has exactly one visible neighbor. Let $L$ be the four-by-three indicator matrix of the groups defined by this neighbor. Put $D=\diag(c_+)$ and $K=D^{-1}P$. Then $K L=I$, $K S=s^2D^{-1}$ and $\lambda_-=(\lambda_- L)K$. Invariance of $\ker K$ gives
+ \begin{equation}
+              K T_-=(K T_- L)K .
+ \end{equation}
+ Aggregating the stationary fluxes on the $-$ side therefore gives diagonal block $K T_- L$ and visible blocks $D,s^2D^{-1}$. The displayed intertwining gives the entire original law upon multiplying out the window products. This six-state model costs no more, and the $3+3$ argument applies.
+\end{enumerate}
+This proves $V_7=V_6$. In particular, to decide whether six states can save dissipation it suffices to optimize models satisfying Eq.~\eqref{eq:closure} with three matched pairs.
+
+
+\section{A one-dimensional flow problem}
+\label{sec:flows}
+
+We now work with Eq.~\eqref{eq:closure} at arbitrary dimension after aggregating equal exit values. Each sign has one copy of a set of distinct values $x$ or their partners
+\begin{equation}
+                           x^*=s^2/x .
+\end{equation}
+Opposite signs are matched by the visible jumps. Denote their conditional masses by $p(x)$ and $p^*(x^*)$. Both sides have total mass and mean exit rate one.
+
+\subsection{Eliminating long hidden edges}
+
+Order each sign by its own increasing visible rate. Consider a hidden edge of rightward flux $E$ and leftward flux $F$ spanning an intermediate node, with gaps $u,v$ on either side of that node. Write $D=u+v$. Replace the edge by the two ordered pairs of rightward and leftward fluxes
+\begin{equation}
+ \left(\frac{ED}{u},\frac{Ev}{u}+F\right),\qquad
+ \left(E+\frac{Fu}{v},\frac{FD}{v}\right).
+ \label{eq:split}
+\end{equation}
+Both pairs carry the current $E-F$, preserving stationarity. Multiplication by the signed step sizes shows that their contributions to $H c$ agree with the old ones at all three nodes. The forward to backward ratios multiply to $E/F$, so the added pairs together cost precisely the old edge cost. Combining with existing pairs can only reduce dissipation. Iterating leaves a nearest-neighbor chain in each sign.
+
+For a matched pair write
+\begin{equation}
+ \alpha_x=p(x)x,\quad \beta_x=p^*(x^*)x^*,\quad j_x=\alpha_x-\beta_x .
+\end{equation}
+All flows in one sign are in conditional units. For the first sign define the two piecewise constant functions
+\begin{align}
+ J(y)&=\sum_{x>y}j_x,\nonumber\\
+ Z(y)&=\sum_{x>y}\big[x j_x-p(x)\phi(x)\big].
+ \label{eq:tails}
+\end{align}
+Both vanish outside the support interval. For $Z$ this uses $x x^*=s^2$ and the mass and mean constraints. On a gap $(l,u)$ the rightward and leftward fluxes are uniquely
+\begin{equation}
+       \frac{Z-lJ}{u-l},\qquad \frac{Z-uJ}{u-l}.
+ \label{eq:edgeflux}
+\end{equation}
+Their difference is the net current across the cut. To obtain the second formula, multiply the stationarity equation by the exit value and sum over the states to the right of the cut, subtracting their drift equations. Equivalently the formula follows by telescoping $H c=\phi(c)$ from the high endpoint. Use the same rule on the opposite sign in its own order, replacing $j_x$ by $-j_x$.
+
+These formulas are also sufficient. Given such masses and positions, if both fluxes on each gap are positive or both vanish, divide them by their source masses to obtain the hidden rates. The divergence and drift equations hold at every node. This yields the full target law by Eq.~\eqref{eq:closure}. When there are three pairs, the three positions and one free mass in each sign give a five-variable problem for $V_6$, with the reference model always available. No unconstrained search over six-state generators is required.
+
+\subsection{A convex representation}
+
+On each gap in Eq.~\eqref{eq:edgeflux}, the cost is $J\log[(Z-lJ)/(Z-uJ)]$. Thus the conditional hidden cost in one sign is
+\begin{equation}
+ \mathcal H(p,p^*)=\int_0^\infty\frac{J(y)^2}{Z(y)-yJ(y)}\,\dd y .
+ \label{eq:perspective}
+\end{equation}
+The integrand is zero for a missing edge. The total cost is
+\begin{equation}
+ 2\sigma=\sum_x j_x\log\frac{\alpha_x}{\beta_x}
+              +\mathcal H(p,p^*)+\mathcal H(p^*,p).
+ \label{eq:both}
+\end{equation}
+The factor two comes from the mass $1/2$ in each sign. The integrand in Eq.~\eqref{eq:perspective} is a convex function of the two linear flux variables. A missing level can be inserted at zero mass for the purpose of this formula by splitting a gap without changing its integral.
+
+To obtain a lower bound, take a continuous field $\theta$ and primitives $W_0,L_0$ such that
+\begin{equation}
+ W_0'=\theta^2,\qquad L_0'=2\theta-W_0 .
+\end{equation}
+Bounding the integrand below by $2\theta J-\theta^2(Z-yJ)$ and integrating the tail sums gives
+\begin{equation}
+ \mathcal H(p,p^*)\ge
+ \sum_x \big[j_x L_0(x)+p(x)\phi(x)W_0(x)\big].
+ \label{eq:dual}
+\end{equation}
+The constants in the primitives cancel. In the reference two-phase model $J=d$ and $Z=hd$ throughout $(a,b)$, so the maximizing field there is $1/(h-y)$. Continue it by constants outside that interval. Explicitly, put $w=\min(b,\max(a,x))$, $z=x-w$, and take
+\begin{align}
+ \theta&=(h-w)^{-1},\qquad W_0=\theta+z\theta^2,\nonumber\\
+ L_0&=-\log(h-w)+z\theta-\half z^2\theta^2 .
+ \label{eq:field}
+\end{align}
+This continuation remains finite for exit rates above $h$.
+
+For a single pair define
+\begin{align}
+ B_0(x)&=\frac{\phi(x)W_0(x)}{x}
+                -\frac{2A}{d}\left(1-\frac{s^2}{x}\right),\nonumber\\
+ 2F(x)&=\half[B_0(x)+B_0(x^*)],\nonumber\\
+ 2G_0(x)&=\half[B_0(x^*)-B_0(x)]+L_0(x^*)-L_0(x).
+ \label{eq:pairfunctions}
+\end{align}
+The subtracted term has expectation $U$ in each sign under its outgoing visible flux. With
+\begin{equation}
+ q_x=\frac{\alpha_x-\beta_x}{\alpha_x+\beta_x},\qquad
+ \E(q)=2q\atanh q,
+\end{equation}
+Eqs.~\eqref{eq:both} and \eqref{eq:dual} give
+\begin{align}
+ 2(\sigma-U)&\ge\sum_x(\alpha_x+\beta_x)\,\mathcal R(x,q_x),\nonumber\\
+ \mathcal R(x,q)&=\E(q)+2F(x)-2q G_0(x).
+ \label{eq:remainder}
+\end{align}
+The convex conjugate satisfies $\E^*(2w+\sinh 2w)=2\sinh^2w$, with optimizer $q=\tanh w$. Consequently $\mathcal R(x,q)\ge0$ for every $q$ if and only if
+\begin{align}
+ F(x)&\ge0,\qquad |G_0(x)|\le\Theta(F(x)),\nonumber\\
+ \Theta(F)&=\asinh\sqrt F+\sqrt{F(1+F)}.
+ \label{eq:scalar}
+\end{align}
+At $x=b$, $F=d^2/s^2$, $G_0=\atanh d+d/s^2$, and the remainder vanishes at $q=d$. The matching statement holds at $x=a$ and $q=-d$.
+
+\subsection{From local instability to an exact threshold}
+
+The following scalar property of Eq.~\eqref{eq:field} is proved in Appendix~\ref{app:threshold}.
+\theoremtext{Lemma 1}
+If $\ctrl\le1$, Eq.~\eqref{eq:scalar} holds for every $x>0$. If $\ctrl>1$, then $\Theta(F)<G_0$ for $x<b$ sufficiently close to $b$.
+
+When $\ctrl\le1$ the lemma gives $\sigma\ge U$ for every model obeying Eq.~\eqref{eq:closure}, regardless of the number of phases. To see why the opposite sign gives an actual six-state saving, fix an $x\in(s,b)$ with negative minimum remainder, and let $q$ minimize $\mathcal R(x,q)$. Insert a third matched pair into the reference model with conditional masses
+\begin{equation}
+       p(x)=\frac{\tau(1+q)}{2x},\qquad
+       p^*(x^*)=\frac{\tau(1-q)}{2x^*}.
+ \label{eq:insert}
+\end{equation}
+Adjust the two old masses in each sign to preserve normalization and mean one. The adjustment is linear in $\tau$. At $\tau=0$ all the gap fluxes from Eq.~\eqref{eq:edgeflux} are positive, including those of the subdivided edges. Thus they remain positive for sufficiently small $\tau>0$, and all the actual rates are finite.
+
+The slack in Eq.~\eqref{eq:dual} is quadratic in $\tau$. Indeed the pointwise slack is
+$[J-\theta(Z-yJ)]^2/(Z-yJ)$ and the reference denominator is at least $d(g-d)>0$ throughout the integration interval. The old endpoint remainders also start at second order because they vanish at their minimizing biases. We obtain the exact first variation
+\begin{equation}
+  2(\sigma-U)=\tau\,\mathcal R(x,q)+O(\tau^2)<0 .
+ \label{eq:negative}
+\end{equation}
+The third pair typically has different rates in the two signs. Restricting it to the fixed point $x=s$ can miss this instability. Together with the reductions in Sec.~\ref{sec:reduction} and the root analysis in Appendix~\ref{app:threshold}, this proves Theorem~1.
+
+\section{Two parameter choices}
+\label{sec:examples}
+
+Park's family \cite{Park} corresponds to $d=3/5$ and $3/5<g\le33/50$. The inserted pair there has $x=s=4/5$. Theorem~1 gives the exact six-state threshold $\gstar(3/5)\simeq2.38499$ at the same $d$. Thus a saving persists for an extended range of hidden relaxation rates.
+
+A second example comes from the noisy Poisson sensor of Ref.~\cite{DS}. A telegraph environment flips at rate $\gamma$ and is sampled at Poisson rate $f$. Each refresh agrees with the environment with probability $(1+\eta)/2$. For $f=2\gamma$ one has $d=\eta^2/(2-\eta^2)$ and $g=1+2d$. At $\eta=\sqrt{3}/2$ these give $d=3/5$ and $g=11/5$. This record is above the weak-driving threshold $g=2$ and admits a strict six-state saving. For example choose
+\begin{align}
+ (x_1,x_2,x_3)&=(2/5,31/20,202/125),\nonumber\\
+ p_2&=1/8,\qquad p_2^*=31/250 .
+ \label{eq:poisson}
+\end{align}
+The outer masses in each sign are determined by the mean and normalization. Equations~\eqref{eq:tails} and \eqref{eq:edgeflux} give positive fluxes. Rational bounds on the logarithms give $2.6850\times10^{-6}<U-\sigma<2.6851\times10^{-6}$, as verified by the accompanying code together with the entire matrix law. Figure~\ref{fig:net} shows the redistribution of current. The kinetic parameters refer to the record. A cheaper generator need not preserve the autonomous dynamics of the environment.
+
+\begin{figure}[tbp]
+ \centering\includegraphics[width=\columnwidth]{network.pdf}
+ \caption{A six-state realization for the noisy Poisson record of Eq.~\eqref{eq:poisson}. Bold numbers give visible exit rates. Arrows give net currents in conditional units, rounded to three decimals. Each edge supports jumps in both directions. An extra visible pair carries part of the current that would otherwise traverse the right-hand internal links.}
+ \label{fig:net}
+\end{figure}
+
+
+\section{When the persistence rates coalesce}
+\label{sec:collision}
+
+At fixed $d$, as $\eps=g-d\downarrow0$,
+\begin{align}
+ G(t)&\longrightarrow (1+dt)\ex^{-(1+d)t},\nonumber\\
+ \phi(x)&=(x-b)^2-2\eps(x-1).
+ \label{eq:coalesce}
+\end{align}
+At a highest visible rate in a model satisfying Eq.~\eqref{eq:closure}, the drift must point inward or vanish. Thus the rate is confined to $[r,R]$ and the drift magnitude is at most $W$. The reference chain drives current $d$ through an internal pair whose high-to-low flux tends to zero. Equation~\eqref{eq:four} gives $U\sim d\log(1/\eps)$.
+
+\subsection{Exactly half the logarithmic coefficient}
+
+Use the reduction to three matched pairs. Write $x_1<x_2<x_3$ for the first sign and $x_3^*<x_2^*<x_1^*$ for the second. The outward fluxes at the low and high ends of the first sign are
+\begin{equation}
+ A_+=\frac{p_1\phi(x_1)}{x_2-x_1},\qquad
+ D_+=\frac{-p_3\phi(x_3)}{x_3-x_2}.
+ \label{eq:AD}
+\end{equation}
+Under the second sign the outward fluxes $A_-,D_-$ follow by reversing the order and starring the positions and weights. Put
+\begin{equation}
+ I=p_1^* x_1^*-p_1 x_1,\qquad J=p_3 x_3-p_3^* x_3^*.
+\end{equation}
+On the first sign the flows paired with $A_+,D_+$ are $A_+-I,D_++J$. On the second they are $A_--J,D_-+I$. This gives an explicit cost formula in the five free variables of Sec.~\ref{sec:flows}.
+
+For a lower bound take any sequence $\eps\to0$ and pass to subsequences of positions and masses. As $x_3,x_1^*\in[r,R]$, the outer positions tend to $a,b$ in both signs. Let $z$ be the limit of $x_2$. Use the limiting weights $L,H$ for the low and high phases of the first sign and $L',H'$ for the low and high phases of the second. Retain the symbols $I,J$ for limiting currents.
+
+If $a<z<b$ the high-end gaps stay positive. By Eq.~\eqref{eq:AD}, $D_\pm=O(\eps)$, hence $I,J\ge0$ in the limit. Define $X=z-a$ and $Y=b-z$. The two mean constraints give
+\begin{equation}
+ H=\frac{1-z+X L}{Y},\qquad
+ H'=\frac{z-s^2+aY L'}{bX}.
+\end{equation}
+Since $I=bH'-aL$ and $J=bH-aL'$, one obtains
+\begin{equation}
+ X I+Y J=dY+2d X L .
+\end{equation}
+The low-end reverse flux is nonnegative, giving $X I\le4d^2 L$. Consequently
+\begin{equation}
+             J+\frac{X}{2d} I\ \ge d,\qquad I+J\ge d .
+ \label{eq:currentbound}
+\end{equation}
+If $z=b$, then $L=H'=1/2$ and $I=d$. The high-end gap of the second sign stays positive. If $z=a$, the first sign instead gives $J=d$ on a gap staying positive. In every case the total limiting current on high-end pairs with $O(\eps)$ outward flux is at least $d$. Each positive limiting current $j$ contributes a lower limit of at least $j/2$ to the cost divided by $\log(1/\eps)$. All other pairs have nonnegative cost. This proves the lower bound, including sequences with vanishing node masses or gaps.
+
+For the matching upper bound set $x_1=a$, $x_3=b$, and $x_2=b-\delta$ with $\delta>0$. Choose a fixed $t'\in(0,1/2)$, a fixed $0<\eta<d$, and middle masses
+\begin{equation}
+                 p_2^*=t',\qquad
+                 p_2=(d+a t'-\eta)/b .
+ \label{eq:asym}
+\end{equation}
+Normalization and the mean give the outer masses. All are positive for small $\delta$ since both middle masses are strictly between zero and $1/2$. At $\eps=0$ and as $\delta\downarrow0$, $I\to d$, $J\to\eta$. The strict inequality $J+X I/(2d)>d$ for small fixed $\delta$ gives $A_+-I>0$, by the same algebra as in Eq.~\eqref{eq:currentbound}. Also $A_-\to\infty$. For each such fixed $\delta$, the rates are therefore feasible for sufficiently small $\eps>0$. Only the two high-end pairs contribute to the logarithmic coefficient, which is $(I+J)/2$. Taking $\eps\downarrow0$, then $\delta\downarrow0$ and $\eta\downarrow0$ proves the second estimate in Eq.~\eqref{eq:smallcaps}.
+
+This construction deliberately breaks the symmetry between the two signs. When the extra level comes near the highest exit rate under one sign, its visible partner comes near the lowest exit rate under the other. Only one of the two costly pairs can then have a vanishing limiting current.
+
+
+\subsection{A bounded-cost construction}
+
+We next distribute the fall in current over several high-rate levels under both signs. In each sign use the same $2n$ phases with high and low exit rates
+\begin{equation}
+            b_k=b-u_k,\qquad a_k=s^2/b_k,
+              \quad 0\le k<n.
+\end{equation}
+Visible jumps lead to the opposite sign and the partner of the same index. For $n\ge2$, set
+\begin{align}
+ w_0&=1,\quad w_{k+1}=\ex^{-4/\sqrt{w_k}},\quad
+          \ell_0=d/128,\nonumber\\
+ u_k&=\ell_0 w_{k+1}/w_k\quad(k<n-1),\qquad u_{n-1}=0 .
+ \label{eq:ladder}
+\end{align}
+Write $S_n=\sum_{k<n}w_k$. Take conditional masses $q w_k/S_n$ at $b_k$ and $(1-q)w_k/S_n$ at $a_k$, choosing $q$ for mean rate one. The ratios $w_{k+1}/w_k$ are at most $1/16$ and successive ratios decrease by at least a factor 16. The latter follows from monotonicity of $\ex^{-4/\sqrt w}/w^2$ for $w\le1$.
+
+We give the details ensuring nonnegative rates even at the thinnest levels. Since $a\le a_k\le a+\ell_0$,
+\begin{equation}
+ 0\le1-(a_k+b_k)/2
+      =\frac{(b-b_k)(b_k-a)}{2b_k}\le d u_k .
+\end{equation}
+Using $b_k-a_k\ge d$ it follows that $1/2\le q\le1/2+\ell_0$. Put
+\begin{align}
+ \eta_k&=q b_k-(1-q)a_k,\qquad d/2\le\eta_k\le2d,\nonumber\\
+ T_k&=\sum_{j=k}^{n-1}w_j\eta_j,\qquad J_k=T_k/S_n .
+\end{align}
+The high-side gap ending at $b_k$ carries current $J_k$. For $k=0$ this is the central gap $(a_0,b_0)$. For $k\ge1$ the low-side gap starting at $a_k$ also carries $J_k$. In the notation of Eq.~\eqref{eq:edgeflux}, write $K=Z/J$ on each such gap. The high and low expressions are
+\begin{align}
+ T_k K_k^{\rm H}
+      &=\sum_{j\ge k}w_j[\eta_j b_j-q\phi(b_j)],\nonumber\\
+ T_k K_k^{\rm L}
+      &=\sum_{j\ge k}w_j[\eta_j a_j+(1-q)\phi(a_j)] .
+ \label{eq:ladderK}
+\end{align}
+The second line uses the tail on the other side of the cut. These expressions agree on the central gap.
+
+For $k<n-1$, $\phi(b_j)\le u_j^2$ and
+\begin{align}
+ T_k(K_k^{\rm H}-b_k)
+ &\ge w_{k+1}\tfrac d2(u_k-u_{k+1})-2w_k u_k^2 \nonumber\\
+ &\ge w_k u_k^2[d/(4\ell_0)-2].
+\end{align}
+As $T_k\le4d w_k$, this gives $K_k^{\rm H}-b_k\ge u_k^2/d$. For the outermost level,
+\begin{equation}
+ K_{n-1}^{\rm H}-b=2q\eps d/\eta_{n-1}\ge\eps/2.
+\end{equation}
+On the low side $\phi(a_j)\ge d^2$ and $1-q\ge1/4$ give $K_k^{\rm L}-a_{k-1}\ge d/8-\ell_0\ge d/16$. Thus Eq.~\eqref{eq:edgeflux} gives positive fluxes throughout and the construction is exact.
+
+The visible cost is at most $2d\log(3b/a)$. A gap $(l,u)$ contributes $J\log[1+(u-l)/(K-u)]$ in conditional units. The two identical signs contribute one copy of this sum to $\sigma$. The low gaps together cost at most $4d\log(33)\sum_k w_k$. The high gaps except the outermost together cost at most
+\begin{equation}
+ 4d\sum_{k<n-1} w_k
+       \left[\log(1+2d^2/\ell_0^2)+8/\sqrt{w_k}\right].
+\end{equation}
+Both sums are bounded uniformly in $n$. The last high gap costs at most
+\begin{equation}
+                 4d w_{n-1}\log(1+4d/\eps).
+\end{equation}
+Choose the first $n\ge2$ such that $w_{n-1}\log(1+4d/\eps)\le1$. Since $v_k=1/\sqrt{w_k}$ obeys $v_{k+1}=\exp(2v_k)$, the number of states $4n$ is at most $4\log^*(1/\eps)+O_d(1)$. This proves the upper bound in Eq.~\eqref{eq:logstar}. For eight states instead take $n=2$, $w_1=1/\log(1+4d/\eps)$ and $u_0=\ell_0 w_1$. For sufficiently small $\eps$ the same positivity estimates apply. The central gap costs $O(\log(1/w_1))$, while all other costs remain bounded. This proves the last estimate in Eq.~\eqref{eq:smallcaps}.
+
+The original visible lower bound $2d\atanh d$ of Ref.~\cite{DS} already keeps $\vstar$ strictly positive as $\eps\downarrow0$. The construction bounds the unrestricted infimum from above without taking a continuum process as an admissible realization.
+
+
+\section{A necessary state count for bounded cost}
+\label{sec:count}
+
+We prove the lower bound of Eq.~\eqref{eq:logstar} directly from the silent paths of one sign. No condition on the dimension of its past or future space is used. A near collision gives a long interval of times on which $\ex^{rt}G(t)$ grows approximately linearly. A cluster with comparable values of a positive Perron vector cannot sustain this growth by itself. We quantify how many clusters must communicate at bounded cost.
+
+Fix one sign with $n$ microscopic states, conditional row $\lambda$ and killed block $T$. Take a unit time step and put $P=\ex^T$, $B=\ex^r P$. Both $P$ and its weighted adjoint $P^\dagger$ in $L^2(\lambda)$ are substochastic. For the latter use $\lambda P\le\lambda$ by stationarity. The spectral radius of $B$ is one by $\lambda B^k\one=\ex^{rk}G(k)$ and positivity of $\lambda$. Hidden support is reciprocal, so $B$ splits into disconnected irreducible components. Choosing a positive Perron vector in each gives a strictly positive $u$ with $B u\le u$.
+
+Two uniform estimates will be used. First, for $k\ge1$ and $r\le1+d<2$,
+\begin{equation}
+ \max\big(\|B^k\|_\infty,\|(B^\dagger)^k\|_\infty\big)
+       \le M_n(k)=(20 n k)^n .
+ \label{eq:schur}
+\end{equation}
+Indeed the Euclidean operator norm of either matrix is at most $\sqrt n\,\ex^2$. In complex Schur form the diagonal has norm at most one and the strictly upper triangular part norm at most $1+\sqrt n\,\ex^2$. Every word with $n$ strictly upper factors vanishes even with diagonal factors interspersed. Summing the remaining binomial bounds and converting norms gives Eq.~\eqref{eq:schur}. No eigenvector condition number enters.
+
+Second, a unit window silent in this sign, with specified endpoint states $i,j$, has probability $\lambda_iP_{ij}/2$. Coarsen all other windows to a single outcome. This projection commutes with reversal, so for $\sigma\le C$,
+\begin{equation}
+ \sum_{ij}\lambda_i P_{ij}\log
+           \frac{\lambda_iP_{ij}}{\lambda_jP_{ji}}
+                    \le2 C .
+ \label{eq:coststep}
+\end{equation}
+
+Start from singleton clusters. Suppose the ratio of largest to smallest $u$ within each cluster is at most $K\ge1$. Let $k=\lceil8 K/d\rceil$. For sufficiently small $\eps$, $g-\omega\ge d/2$. If $2\omega k\le1$, Eq.~\eqref{eq:persistence} gives
+\begin{align}
+ \lambda B^k\one
+ &=1+\frac{g-\omega}{2\omega}\left(1-\ex^{-2\omega k}\right)
+       \ge 1+2K .
+ \label{eq:growth}
+\end{align}
+Paths of the matrix product that stay inside one cluster contribute at most $K$ in total. To see this, restrict $B$ to a cluster. The same $u$ restricted to that cluster remains superharmonic, so each row sum of the restricted power is at most the local ratio. Average with the starting probabilities.
+
+All other paths have at least one crossing. A union bound over its position and Eq.~\eqref{eq:schur} bound their total contribution above by
+\begin{equation}
+       k\,\ex^2 M_n(k)^2
+                  \sum_{i,j\text{ across clusters}}\lambda_i P_{ij}.
+\end{equation}
+The adjoint power bounds the weight arriving at $i$ by $\lambda_i M_n(k)$, and the forward power bounds the weight leaving $j$ by $M_n(k)$. Therefore some crossing has $x=\lambda_iP_{ij}\ge\delta$ where
+\begin{equation}
+            \delta=\frac{K}{k\,\ex^2 n^2 M_n(k)^2}.
+\end{equation}
+Its reverse weight $x'=\lambda_j P_{ji}$ satisfies $x'\ge(\delta/2)\exp(-4C/\delta)$. Indeed if $x'<x/2$ the pair contribution to Eq.~\eqref{eq:coststep} is at least $(x/2)\log(x/x')$. The two inequalities $B_{ij}u_j\le u_i$ and $B_{ji}u_i\le u_j$ now allow merging the two clusters with the new uniform ratio bound
+\begin{equation}
+             K'=\frac{2K^2}{\delta}\exp(4C/\delta).
+ \label{eq:merge}
+\end{equation}
+
+Starting at $K_0=1$, iterate the deterministic bound in Eq.~\eqref{eq:merge}. There are at most $n-1$ mergers. Equation~\eqref{eq:growth} cannot still hold with all states in a single cluster, so
+\begin{equation}
+                  1/\omega < 2\lceil 8K_{n-1}/d\rceil .
+ \label{eq:finalK}
+\end{equation}
+This already proves cost divergence at any fixed state count. To read off the dependence on $n$, choose a sufficiently large $L=L(C,d)$ independent of $n$. Equation~\eqref{eq:merge} gives $K'\le\exp[(L n K)^{L n}]$. Increasing $L$ if necessary, the variables $S_j=(LnK_j)^{(Ln)^2}$ satisfy $S_{j+1}\le\exp S_j$ and $S_j\ge2\lceil8K_j/d\rceil$. Thus
+\begin{equation}
+ \log^*(1/\omega)
+ \le n-1+\log^* S_0
+ \le n+\log^* n+O_{C,d}(1).
+\end{equation}
+The iterated logarithms of $1/\omega$ and $1/\eps$ differ by $O_d(1)$. Each sign obeys the same lower bound, which proves Eq.~\eqref{eq:logstar} and Theorem~2.
+
+\section{Discussion}
+
+Matching the complete record constrains how memory can propagate across a visible switch. If one label has just two states, resolving these states retains the full entropy rate of the effective four-state comparison. A third state on each side creates a new possibility. The visible jumps can pay an extra cost to reduce the current through a nearly irreversible internal step. The scalar certificate determines exactly when this exchange is favorable through seven states.
+
+Near the coalescence of the two persistence rates, a small number of additional states can change even the order of growth of the cost. Bounds based on stationary silent intervals also show why increasing rates in a fixed network cannot substitute for increasing its state count. The two sides of Eq.~\eqref{eq:logstar} leave a factor of two in the leading state count. Other open questions include the exact all-dimension cost at fixed $d,g$, the possibility of savings above $\gstar$ by networks with additional modes in both time directions, and the optimal growth law of $V_N$ for fixed $N\ge8$. The results here concern the exact stationary law. Resolving a nearly degenerate pair of decay rates from finite data is a separate statistical problem.
+
+\section*{Data and code availability}
+The accompanying CPU script generates the figures, checks the polynomial signs in Appendix~\ref{app:threshold}, and verifies the full-law identities and entropy budgets of finite examples. The results are analytical. No experimental data were used.
+
+
+\appendix
+\section{The scalar certificate}
+\label{app:threshold}
+
+This appendix proves the root properties in Theorem~1 and the pointwise inequalities of Lemma~1. The basic idea is to test the curvature of the dual remainder at a reference endpoint. Its sign turns out to control the entire interval and, with the continuation in Eq.~\eqref{eq:field}, the exterior as well.
+
+\subsection{Existence and location of the root}
+
+Put $\eta_0=\atanh d$, $\nu=\atanh(d/g)$, so $A=\eta_0+\nu$. Multiplication of $\ctrl-1$ by $\sinh^2(2\eta_0)$ gives
+\begin{align}
+ &(2A-\sinh 2\nu)^2-\sinh^2(2\eta_0)\nonumber\\
+ &\hspace{6mm}{}+4\sinh^2\nu\,\sinh(2A)\sinh(2\eta_0).
+\end{align}
+Its derivative in $\nu$ divided by $8\sinh^2\nu$ is
+\begin{align}
+ &\sinh(2\nu)-2A \nonumber\\
+ &{}+\sinh(2\eta_0)[\coth\nu\,\sinh(2A)+\cosh(2A)]>0 .
+\end{align}
+It follows that $\ctrl$ decreases with $g$, from infinity to a value below one. At $g=2$ use the power series bound $A/d\ge3/2+3d^2/8+33d^4/160$. Substitution into $W^2(\ctrl-1)$ gives the positive lower bound
+\begin{align}
+ \frac{3z^2}{25600}\big(&363z^6-2310z^5+5259z^4-19120z^3\nonumber\\
+ &{}+60608z^2-75520z+261120\big)
+\end{align}
+with $z=d^2<1$. Thus $\gstar>2$. The first two terms of $W^2(\ctrl-1)$ about $d=0$ are
+\begin{align}
+ &-\frac43 g(g-2)(g+1)^2 d^2\nonumber\\
+ &{}+\frac{4(g+1)^2}{45g^2}
+  (2g^4-4g^3+36g^2+2g+5)d^4.
+\end{align}
+The remainder is $O(d^6)$ locally uniformly near $g=2$. Dividing by $d^2$ and using the implicit function theorem gives Eq.~\eqref{eq:threshold}.
+
+To bound the root from above and prepare for the interior estimate, define
+\begin{equation}
+ J_1=1-\frac{m^2}{s^2}-\frac{d^2(h^2-s^2)}{W^2}.
+\end{equation}
+Direct substitution gives
+\begin{equation}
+ s^2 J_1=1-\ctrl+\frac{d^2 h^2(3d^2-g^2+2g)}{W^2}.
+ \label{eq:J1}
+\end{equation}
+We claim $J_1>0$ at $g_0=1+\sqrt{1+3d^2}$. Here $W=2gh/3$, $h^2-s^2=2W$, and $A=\atanh(3d/g)$. With $X=(3d/g)^2\in(0,1)$ the claim becomes $f(X)<k(X)$ where
+\begin{align}
+ f(X)&=\half\left[(3-X/3)\frac{\atanh\sqrt X}{\sqrt X}-1\right],\nonumber\\
+ k(X)&=\sqrt{\frac{1-X/3}{1-X}}.
+\end{align}
+In taking the positive square root one may use $A/d-g/W\ge1$ for $g\ge2$, from $\atanh d/d\ge1+d^2/3$ and $g/W-\atanh(d/g)/d\le d^2/(g W)$.
+
+Both functions start at one, and $(3-X)(1-X) k'=k$. For $n\ge1$ the coefficient of $X^n$ in $f$ is $(8n-5)/[3(4n^2-1)]$, so that of $(3-X)(1-X) f'-f$ is
+\begin{equation}
+ -\frac{32n^3-60n^2+40n-21}
+ {3(2n-3)(2n-1)(2n+1)(2n+3)}<0.
+\end{equation}
+Its constant coefficient is zero. Hence $f/k$ strictly decreases, proving the claim. Equation~\eqref{eq:J1} gives $\gstar<g_0$ and $J_1>0$ at $\gstar$. For $g\ge\gstar$,
+\begin{equation}
+ \partial_g J_1=\frac{2d^2}{W^3}
+ \left[2g(h^2-s^2)-hW-2mW\right]>0,
+\end{equation}
+since $m\le1$ bounds the bracket below by $(g+1)(g^2+3d^2)$. We have proved $J_1>0$ throughout the region $\ctrl\le1$.
+
+\subsection{Between the two reference rates}
+
+Interchanging $x,x^*$ leaves $F$ fixed and changes the sign of $G_0$, so it suffices to take $s\le x\le b$. Use the coordinates
+\begin{align}
+ c&=\half(x+x^*),\quad z=\half(x-x^*)=\sqrt{c^2-s^2},\nonumber\\
+ D&=h^2+s^2-2hc=W+2h(1-c),\qquad
+ C=\frac1{s^2}+\frac{A}{d}.
+\end{align}
+Then $s\le c\le1$ and
+\begin{align}
+ F&=Cc-1-\frac{A}{d}-\frac{(c-1)(h-c)}{D},\nonumber\\
+ G_0&=Cz+\frac{(c-1)z}{D}-\atanh\frac{z}{h-c}.
+ \label{eq:interior}
+\end{align}
+Here primes will denote derivatives with respect to $c$. Define
+\begin{equation}
+ L=c-\frac{s^2 A}{d}+\frac{s^2(h-c)}{D}.
+\end{equation}
+The identities
+\begin{align}
+ z^2-s^2F&=(c-1)L,\nonumber\\
+ zG_0'&=c F'+2h(c-1)(hc-s^2)/D^2
+\end{align}
+give the derivative of $T=\Theta(F)-G_0$ wherever $F>0$,
+\begin{equation}
+ \frac{z T'}{c-1}
+ =\frac{F' L}{z\sqrt{F(1+F)}+cF}
+              -\frac{2h(hc-s^2)}{D^2}.
+ \label{eq:Tslope}
+\end{equation}
+At $c=1$, $T=0$, $F=d^2/s^2$, $F'=(1+m)/s^2$, and $L=1-m$. The right side of Eq.~\eqref{eq:Tslope} tends to $(1-\ctrl)/(2d^2)$. For $\ctrl>1$ we have $T'>0$ just to the left of $1$, hence $T<0$ there. This proves the instability part of Lemma~1.
+
+Suppose now that $\ctrl\le1$. First, $G_0\ge0$ follows from $C\ge2$ and
+\begin{equation}
+ \frac{1}{z}\atanh\frac{z}{h-c}+\frac{1-c}{D}
+ \le\frac{h+1-2c}{D}\le\frac{g+2}{g^2-1}<2 .
+\end{equation}
+Next put
+\begin{equation}
+ J(c)=1-s^2\left(\frac{A}{d}-\frac{h-c}{D}\right)^2
+           -\frac{z^2(h^2-s^2)}{D^2}.
+\end{equation}
+Then $J(1)=J_1>0$, $L(1)>0$, and
+\begin{equation}
+ J'=-\frac{2(h^2-s^2)}{D^2}\left(L+\frac{2h z^2}{D}\right).
+\end{equation}
+Moving left from $1$, $J$ stays positive while $L>0$. A first zero of $L$ is impossible, since there $J\le1-c^2/s^2\le0$. This proves $L>0$ and $J>0$ throughout, and $s^2 F=z^2+(1-c)L>0$.
+
+To finish the interior proof we show that the right side of Eq.~\eqref{eq:Tslope} decreases with $c$. Indeed
+\begin{equation}
+ F''=-\frac{2W(h^2-s^2)}{D^3}<0,\qquad
+ (F/L)'=J/L^2>0 .
+\end{equation}
+Thus $F'>0$ is decreasing. The ratio $z^2/F$ increases because the numerator is convex and vanishes at $s$, while $F$ is positive and concave. Consequently
+\begin{equation}
+ \frac{z\sqrt{F(1+F)}+cF}{L}
+ =\frac{F}{L}\left(\sqrt{z^2+z^2/F}+c\right)
+\end{equation}
+increases. The last term subtracted in Eq.~\eqref{eq:Tslope} increases as well. The endpoint value of its right side is nonnegative, so $T'\le0$ for $s<c<1$ and $T\ge0$. Continuity includes the center.
+
+\subsection{Exterior rates}
+
+We give a polynomial sign certificate to handle all $x\ge b$ in one step. Set $y=x/b-1$, $q=1+m$, and
+\begin{align}
+ \tau&=\frac{2d h(g+d^2)}{W^2},\qquad \xi=\tau/q,\nonumber\\
+ K&=b(q+a\tau),\qquad L=\frac{s^2 b^2}{2(g-d)^2}.
+\end{align}
+These are local variables in this calculation. With $\ctrl\le1$ we have $z_0=2-q-2d\xi=(1-\ctrl)/q\ge0$. Also $m\ge s^2$ by the bound on $A/d-g/W$ above, so $0\le\xi\le d/2$.
+
+Primes now denote $y$ derivatives. Define
+\begin{align}
+ N={}&2d^2+2d(2d+q)y+[2d^2+(3d+1)q]y^2\nonumber\\
+   &{}+K y^3+L y^4,\nonumber\\
+ R_0={}&(1+y)N'-2N,\nonumber\\
+ P_0={}&R_0+2a[q+(q+b\tau)y]-2L y^3(2+y).
+\end{align}
+Substituting the constant continuation of $\theta$ from Eq.~\eqref{eq:field} into Eq.~\eqref{eq:pairfunctions} gives
+\begin{align}
+ 2F&=\frac{N}{s^2(1+y)^2},\nonumber\\
+ (2F',2G_0')&=\frac{(R_0,P_0)}{s^2(1+y)^3}.
+\end{align}
+All three numerators are positive for $y\ge0$ and $P_0$ is independent of $L$. Since $\Theta'(F)=\sqrt{(1+F)/F}$, it suffices to prove
+\begin{equation}
+ \mathcal P=2s^2(1+y)^2 R_0^2-N(P_0^2-R_0^2)\ge0 .
+ \label{eq:certificate}
+\end{equation}
+Indeed this gives $(\Theta(F)-G_0)'\ge0$ starting at equality.
+
+It suffices to set $L=0$ in Eq.~\eqref{eq:certificate}. Both $R_0$ and $R_0/N=(1+y)N'/N-2$ are nondecreasing in $L$, as $Ly^4$ has the highest power in $N$. Thus $\mathcal P/N$ is nondecreasing as well. At $L=0$ the polynomial has degree eight in $y$ and zero constant. The following exact coefficient check is included to make the finite algebra reproducible. Divide by $s^2q^2$, put $\tau=q\xi$, cancel common factors, and set $q=2-2d\xi-z_0$. For each coefficient $C_i$ of $y^i$, let $I$ be its total degree in $(d,\xi)$ and let $J$ be its degree in $\xi$. Make the substitution
+\begin{equation}
+ d=\frac{u}{1+u},\qquad \xi=\frac{d v}{2(1+v)}
+\end{equation}
+and multiply $C_i$ by $(1+u)^I[2(1+v)]^J$. Every coefficient in $u,v,z_0$ is nonnegative. Checksums are given below. Here is pseudocode for the expansion of each monomial $c\,d^k\xi^l z_0^p$ using exact arithmetic.
+\begin{verbatim}
+for i in 1,...,8:
+    B = zero coefficient table
+    for (k,l,p), c in terms(C[i]):
+        for r in k+l,...,I:
+            for t in l,...,J:
+                B[r,t,p] += c * 2**(J-l) *
+                  binom(I-k-l,r-k-l) *
+                  binom(J-l,t-l)
+    assert min(B) >= 0
+\end{verbatim}
+The substitutions cover $0<d<1$ and $0\le\xi<d/2$. Continuity includes the other endpoint. This proves Eq.~\eqref{eq:certificate} and completes the proof of Lemma~1.
+
+\begin{center}
+ \small Nonzero coefficient counts and sums\par\smallskip
+ \begin{tabular}{crr@{\hspace{1.6em}}crr}
+ $i$&Count&Sum&$i$&Count&Sum\\
+ \midrule
+ 1&1&8&5&100&20467592\\
+ 2&36&29544&6&100&12669080\\
+ 3&60&728944&7&100&4404360\\
+ 4&64&1246392&8&21&5202\\
+ \end{tabular}
+ \end{center}
+\onecolumngrid
+\vspace*{2\baselineskip}
+\twocolumngrid
+
+
+\bibliography{references}
+\end{document}

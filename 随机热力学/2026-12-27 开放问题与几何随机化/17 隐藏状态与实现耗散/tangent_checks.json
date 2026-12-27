@@ -1,0 +1,122 @@
+{
+  "precision": 180,
+  "tests": [
+    {
+      "branch": "tangent",
+      "drive": 0.001,
+      "shift": 0.1553452158490467,
+      "distance": 0.00015534521584904668,
+      "relative_identity_error": 6.893033550001325e-156,
+      "scaled_gain": 0.0018231702392459055,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036517019942376543,
+      "integral_over_scale": 0.0018285317549917486,
+      "excess_over_scale": 4.469374895673466e-152,
+      "scaled_ninth_order_gain": 6.834722269217142e-06
+    },
+    {
+      "branch": "below",
+      "drive": 0.001,
+      "shift": 0.1553452158490467,
+      "distance": 0.0011553452158490466,
+      "relative_identity_error": 3.47276713227831e-148,
+      "scaled_gain": 0.001823058017189776,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.003651247652481837,
+      "integral_over_scale": 0.0018281896352920612,
+      "excess_over_scale": 1.6240498318444734e-155,
+      "scaled_ninth_order_gain": 0.00281148519481364
+    },
+    {
+      "branch": "fine",
+      "drive": 0.001,
+      "shift": 0.1553452158490467,
+      "distance": 1e-09,
+      "relative_identity_error": 3.044307894193199e-138,
+      "scaled_gain": 0.001823187670984257,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036517725761195216,
+      "integral_over_scale": 0.0018285849051352646,
+      "excess_over_scale": 4.2038326165630535e-137,
+      "scaled_ninth_order_gain": 1.823187670984257e-21
+    },
+    {
+      "branch": "tangent",
+      "drive": 1e-05,
+      "shift": 0.15555344859569006,
+      "distance": 1.5555344859569006e-06,
+      "relative_identity_error": 3.1057361554530096e-138,
+      "scaled_gain": 0.0018289311853386346,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579160709788033,
+      "integral_over_scale": 0.001828984885640169,
+      "excess_over_scale": -2.5583779187001535e-134,
+      "scaled_ninth_order_gain": 6.883927639130417e-06
+    },
+    {
+      "branch": "below",
+      "drive": 1e-05,
+      "shift": 0.15555344859569006,
+      "distance": 1.1555534485956901e-05,
+      "relative_identity_error": 1.152056532186162e-140,
+      "scaled_gain": 0.0018289300424298518,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579114987962983,
+      "integral_over_scale": 0.0018289814563664463,
+      "excess_over_scale": 4.522941491257089e-137,
+      "scaled_ninth_order_gain": 0.0028220662686792926
+    },
+    {
+      "branch": "fine",
+      "drive": 1e-05,
+      "shift": 0.15555344859569006,
+      "distance": 1e-15,
+      "relative_identity_error": 2.8263500615268968e-111,
+      "scaled_gain": 0.0018289313631219086,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579167821978163,
+      "integral_over_scale": 0.0018289854190759074,
+      "excess_over_scale": 1.500455318281758e-106,
+      "scaled_ninth_order_gain": 1.8289313631219085e-33
+    },
+    {
+      "branch": "tangent",
+      "drive": 1e-07,
+      "shift": 0.1555555344856003,
+      "distance": 1.5555553448560032e-08,
+      "relative_identity_error": 4.4292151237631337e-122,
+      "scaled_gain": 0.0018289889003201799,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579783376519083,
+      "integral_over_scale": 0.0018289894373317282,
+      "excess_over_scale": -1.520395289435311e-116,
+      "scaled_ninth_order_gain": 6.884421814973842e-06
+    },
+    {
+      "branch": "below",
+      "drive": 1e-07,
+      "shift": 0.1555555344856003,
+      "distance": 1.1555555344856003e-07,
+      "relative_identity_error": 1.472422066290826e-124,
+      "scaled_gain": 0.0018289888888890166,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579782919272,
+      "integral_over_scale": 0.0018289894030381836,
+      "excess_over_scale": -5.825627285740174e-119,
+      "scaled_ninth_order_gain": 0.00282217235249893
+    },
+    {
+      "branch": "fine",
+      "drive": 1e-07,
+      "shift": 0.1555555344856003,
+      "distance": 1e-21,
+      "relative_identity_error": 1.6603729813088865e-82,
+      "scaled_gain": 0.0018289889020983606,
+      "target": 0.001828989483310471,
+      "local_over_scale": -0.0036579783447646397,
+      "integral_over_scale": 0.001828989442666279,
+      "excess_over_scale": -2.812119326898421e-77,
+      "scaled_ninth_order_gain": 1.8289889020983607e-45
+    }
+  ]
+}

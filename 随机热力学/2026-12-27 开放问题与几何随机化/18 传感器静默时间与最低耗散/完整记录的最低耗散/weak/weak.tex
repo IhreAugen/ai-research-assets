@@ -1,0 +1,706 @@
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,longbibliography,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,bm}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ex}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vt}{\vartheta}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\vstar}{V_\infty}
+\newcommand{\ctrl}{\mathcal B}
+\newcommand{\gstar}{g_{\mathrm s}}
+\newcommand{\argt}{\operatorname{artanh}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newcommand{\theoremtext}[1]{\smallskip\par\noindent\textbf{#1.}\enspace}
+\newcommand{\prf}{\smallskip\par\noindent\textit{Proof.}\enspace}
+\newcommand{\eop}{\unskip\nobreak\hfill\(\square\)\par}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Ep}{\mathbb E}
+\newcommand{\Qp}{\mathcal Q}
+\newcommand{\Uc}{U_0}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sign}{\epsilon}
+\begin{document}
+\title{Minimum dissipation compatible with a reversible sensor record at weak driving}
+\begin{abstract}
+We determine how the number of microscopic states affects the minimum entropy production compatible with a reversible binary signal. For a sensor with two persistence rates the first dependence on state count is quadratic in the short-time return deficit, or fourth order in its square root. The result is uniform over all finite budgets and their infimum, without bounds on rates or assumptions on the hidden topology. Below a critical kinetic ratio, every extra pair of states reduces the fourth-order cost and no finite budget attains the unrestricted coefficient. After projecting the visible exit rate onto the two observable directions, the optimal distribution of the resulting coordinate converges to a rescaled beta law. The loss at a finite budget decays as the inverse square of the number of levels. The proof uses geometric means of stationary fluxes and a variational problem on the line. Finite chains realizing the upper estimates reproduce the full correlated record exactly at every sufficiently small positive drive.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In a stationary Markov jump process, detailed balance pairs every transition with an equally frequent reverse transition. When an observer sees only a binary label, even a perfectly time-reversible record may fail a different test of equilibrium. Its probability of a very rapid return after a switch can be too small. Dobrynin and Stroujkova \cite{DS} showed that such a deficit for a binary sensor forces a positive entropy production rate in every compatible finite-state realization. They also determined the least cost in a sign-symmetric four-rate family.
+
+The inverse problem asks what can be saved by allowing arbitrarily many hidden states while preserving the whole record. Dissipation estimates from partial observations include bounds from waiting times, counts and hidden-network optimization \cite{Skinner,Ehrich,Nitzan,Pietzonka}. A bound on microscopic rates can select a particular optimum even from short-time data \cite{Roco}. We impose no rate bound. At fixed state count, compactification gives existence of an optimum \cite{Aznagulov}, but taking the infimum over counts introduces a separate question. A finite optimum can fail to exist in a renewal process \cite{Gao}. For the correlated sensor of Ref.~\cite{DS}, Park \cite{Park} proved a strict reduction from five to six states for a subfamily with nearly coincident persistence rates.
+
+Here we study the opposite limit, where the signal approaches a memoryless telegraph process while its two kinetic scales remain separated. To leading order, every cost-minimizing mechanism has to transport the same current over the same effective distance. The cost of that transport is quadratic and does not detect how the current is distributed over intermediate levels. The first distinction between architectures comes from the fourth-order cost of finite jumps. A competition between reducing their sizes and paying for variation of the visible rates produces a sharp change in the usefulness of extra states.
+
+The result concerns the exact law at each positive drive. Optimizing a model that fits the observed law only through a given order in the drive would give a different inverse problem. In particular, we must allow hidden modes which cancel from the observed probabilities. The proof does not suppose that the microscopic generator preserves a two-dimensional space of rate functions.
+
+\section{Signal and main results}
+\label{sec:results}
+
+Consider a stationary finite-state continuous-time Markov chain with row generator $Q$, positive stationary row $\pi$, and labels $\sign_i=\pm1$. All states are even under time reversal. Visible jumps change the sign, and hidden jumps preserve it. Put $F_{ij}=\pi_i Q_{ij}$ for distinct states. In units $k_B=1$,
+\begin{equation}
+             \sigma=\sum_{i\ne j}F_{ij}\log(F_{ij}/F_{ji}).
+ \label{eq:entropy}
+\end{equation}
+Absent pairs contribute zero. A positive one-way flux gives infinite cost. Write $V_N$ for the infimum at a given stationary record over at most $N$ occupied microscopic states and $V_\infty=\inf_N V_N$.
+
+Measure time in units of the reciprocal mean visible rate $1/\mu$. The normalized record is specified by
+\begin{equation}
+ 0<d<\min(1,g),\qquad s=\sqrt{1-d^2},\quad h=1+g .
+\end{equation}
+One realization has two phases per sign, with visible rates $1\pm d$ and hidden rates $g\mp d$ in the corresponding phases. Every jump changes phase. Only the visible jumps change the sign. This chain has uniform stationary weights. Interchanging the phases under both signs gives the reversed chain and leaves the observed record unchanged. The cost of this model, the optimum in the four-rate family \cite{DS}, is
+\begin{equation}
+                U=2d\big[\atanh d+\atanh(d/g)\big].
+ \label{eq:U}
+\end{equation}
+
+Let $M$ contain the visible entries of $Q$ and zeros elsewhere. The killed generator for intervals with no switch is $T=Q-M$. The full observed law, conditional on either initial sign of probability $1/2$, has density for gaps $t_0,\ldots,t_k$ in a window with $k$ switches
+\begin{equation}
+ e_1^{\mathsf T}\ex^{T_0t_0}M_0\ex^{T_0t_1}\cdots
+                          M_0\ex^{T_0t_k} e_1,
+ \label{eq:law}
+\end{equation}
+where $e_1=(1,0)^{\mathsf T}$ and
+\begin{equation}
+ Q_0=\begin{pmatrix}0&0\\0&-2h\end{pmatrix},\qquad
+ M_0=\begin{pmatrix}1&-d\\d&-1\end{pmatrix},\quad
+ T_0=Q_0-M_0 .
+\end{equation}
+In the reference model these are matrices in the basis of the constant and the centered phase variable, equal to $+1$ at the higher visible rate. The first and last intervals in Eq.~\eqref{eq:law} are truncated by the window. The probability of no switch starting at a stationary time is
+\begin{align}
+ G(t)&=\ex^{-ht}\left[\cosh(\omega t)
+                        +\frac{g}{\omega}\sinh(\omega t)\right],\nonumber\\
+ \omega&=\sqrt{g^2-d^2},\qquad \zeta=g-\omega.
+ \label{eq:G}
+\end{align}
+In particular, $d^2=1-G''(0)$ measures the short-time return deficit. The mean of the two decay rates is $h$. In physical units multiply dimensionless costs by $\mu$ and use $d^2=1-G_{\rm ph}''(0)/\mu^2$. The slopes and rates here refer to the record. A competing generator may differ from the original physical sensor.
+
+Each sign must have at least two states since Eq.~\eqref{eq:G} is not a single exponential. Successive full dwells are dependent. For example, $M_0^2=s^2 I$ gives a complete-dwell density $s^2$ at zero and a joint density $s^2$ at the origin for two consecutive dwells, compared with the product $s^4$ \cite{Park}.
+
+\subsection{The first architecture-dependent term}
+
+For fixed $g$ put
+\begin{align}
+ \Gamma&=(1+1/g)^2,\qquad \beta=\frac{2-g}{6g},\nonumber\\
+ G_\infty&=\frac{[3-\sqrt{1+4g}]_+^2}{24g},
+ \qquad [x]_+=\max(x,0).
+ \label{eq:constants}
+\end{align}
+Symbols $G_m$ with a subscript will denote variational gains, and $G(t)$ the persistence.
+
+\theoremtext{Theorem 1}
+There are nondecreasing gains $G_m$ with limit $G_\infty$ such that, for $N\ge4$ and $m=\lfloor N/2\rfloor$,
+\begin{equation}
+             V_N=U-\Gamma G_m\,d^4+o(d^4).
+ \label{eq:main}
+\end{equation}
+The remainder divided by $d^4$ tends to zero uniformly in $N$, including $N=\infty$. In particular
+\begin{equation}
+  G_2=0,\qquad
+  G_3=\frac{[1-\sqrt{(1+g)/3}]_+^2}{2g}.
+ \label{eq:first}
+\end{equation}
+For $g\ge2$ all gains are zero. For $0<g<2$,
+\begin{equation}
+                  G_m<G_{m+1}<G_\infty
+                  \quad\text{for every finite }m\ge2 .
+ \label{eq:strict}
+\end{equation}
+Consequently the unrestricted cost is
+\begin{align}
+ V_\infty={}&2(1+1/g)d^2\nonumber\\
+     &+\left[\frac{2}{3}(1+1/g^3)-\Gamma G_\infty\right]d^4
+               +o(d^4).
+ \label{eq:full}
+\end{align}
+
+Figure~\ref{fig:gains} compares the cases $m=3$ and $m=\infty$. For each fixed finite $m$ and $g<2$, Eqs.~\eqref{eq:main} and \eqref{eq:strict} imply $V_{2m+1}>V_{2m+2}$ for sufficiently small $d>0$. The required smallness can depend on $m$. Likewise the coincidence of the fourth-order coefficients for $2m$ and $2m+1$ states does not assert equality at every positive $d$. A vanishing gain at $g=2$ leaves open the role of higher orders. These distinctions matter when comparing a weak-driving expansion with a fixed-drive test.
+
+\begin{figure}[!t]
+ \centering\includegraphics[width=\columnwidth]{gains.pdf}
+ \caption{Fraction of the four-state quartic cost that can be saved. The denominator is the $d^4$ coefficient in Eq.~\eqref{eq:U}. Four and five states give zero on this scale. The transition at $g=2$ concerns fourth order at fixed $g$.}
+ \label{fig:gains}
+\end{figure}
+
+\subsection{A variational problem on the line}
+
+Let $p$ be any probability law on distinct nodes $x_1<\cdots<x_l$ with mean zero and variance one. Write $X(x)=x$, $p f=\int f\,\dd p$ and set
+\begin{equation}
+ \Uc=X^2-1,\quad V=p\Uc^2,\quad
+ M_p(x)=2g\int_{(x,\infty)} t\,p(\dd t).
+ \label{eq:zero}
+\end{equation}
+With $d_i=x_{i+1}-x_i$ and $M_i=M_p(x_i)>0$, let $H_p$ be the positive Laplacian on the nodes in $L^2(p)$ with energy
+\begin{equation}
+ \E_p(f)=\ip{f}{H_p f}_p
+       =\sum_{i=1}^{l-1}\frac{M_i}{d_i}(f_{i+1}-f_i)^2 .
+ \label{eq:energy}
+\end{equation}
+It has $H_p X=2g X$ by telescoping. The inverse below acts on mean-zero functions. Define
+\begin{align}
+ f_p&=H_p^{-1}\Uc,\qquad
+ G(p)=\beta V-\ip{\Uc}{f_p}_p,\nonumber\\
+ G_m&=\sup_{\#\operatorname{supp}p\le m}G(p).
+ \label{eq:var}
+\end{align}
+The two terms of $G(p)$ quantify the potential saving from spreading the levels and the cost of maintaining the required drift. The inverse term is computable by one-dimensional tail sums,
+\begin{equation}
+       \ip{\Uc}{f_p}_p=
+        \sum_{i=1}^{l-1}\frac{d_i}{M_i}
+               \left(\sum_{j>i}p_j\Uc(x_j)\right)^2 .
+ \label{eq:tail}
+\end{equation}
+
+\theoremtext{Theorem 2}
+For $0<g<2$ put
+\begin{align}
+ \kappa&=\frac{3-\sqrt{1+4g}}{8g},\qquad
+ \lambda=\kappa^{-1},\qquad L=\lambda-4g,\nonumber\\
+ \alpha&=2g/L,\qquad B=\sqrt{\lambda/L}.
+ \label{eq:kappa}
+\end{align}
+All are positive. The gain supremum in Eq.~\eqref{eq:var} is attained at every finite $m$. As $m\to\infty$ the maximizing measures converge weakly to
+\begin{equation}
+ p_*(\dd x)=\frac{(1-x^2/B^2)^{\alpha-1}}{B\,\mathrm B(1/2,\alpha)}
+              \ind_{\{|x|<B\}}\,\dd x .
+ \label{eq:beta}
+\end{equation}
+Here $\mathrm B$ is the beta function. The precise loss from limiting the number of levels is
+\begin{align}
+ (m-1)^2(G_\infty-G_m)&\longrightarrow K_g,\nonumber\\
+ K_g&=\frac{\kappa^2}{3}
+       \left(\int_{\mathbb R} M_{p_*}(x)^{1/3}\,\dd x\right)^3 .
+ \label{eq:K}
+\end{align}
+The law in Eq.~\eqref{eq:beta} also describes a projected coordinate of \emph{any} sequence of microscopic realizations achieving Eq.~\eqref{eq:full} through fourth order. Its definition in Sec.~\ref{sec:coordinate} does not assume a chain of nearest neighbors.
+
+
+
+The proof has three steps. We first compress an arbitrary exact realization and bound its cost using two positive quadratic forms. Next we realize every finite $p$ by an exact Markov chain and show that its cost saturates the lower estimate to fourth order. Finally we solve the limiting variational problem and the finite-count asymptotics.
+
+\section{Two quadratic forms and an observable direction}
+
+\subsection{Geometric means of opposing fluxes}
+
+Use sums over ordered pairs in either the visible set $\mathrm v$ or the hidden set $\mathrm h$. Omit absent edges. Write
+\begin{align}
+ a_{ij}&=\frac{F_{ij}+F_{ji}}{2},\qquad
+ y_{ij}=\frac{F_{ij}-F_{ji}}{F_{ij}+F_{ji}},\nonumber\\
+ c_{ij}&=\sqrt{F_{ij}F_{ji}}=a_{ij}\sqrt{1-y_{ij}^2},\nonumber\\
+ R_A&=\sum_A(a_{ij}-c_{ij}),\qquad
+ m_i=\sum_{j:(i,j)\in{\rm v}}a_{ij}.
+ \label{eq:flux}
+\end{align}
+The weights $m_i$ form a probability law since $\sum_{\rm v}a_{ij}=1$. We use $m f=\sum_i m_i f_i$ when $m$ acts as a measure. Put $\Delta f=f_j-f_i$ inside edge sums and suppress edge subscripts where no ambiguity results.
+
+The entropy contributions satisfy the scalar inequality
+\begin{equation}
+ \sigma_A=2\sum_A a y\atanh y
+           \ \ge\ 4R_A+\frac16\sum_A a y^4 .
+ \label{eq:scalar}
+\end{equation}
+Indeed the coefficient of $y^{2n}$ in $2y\atanh y-4(1-\sqrt{1-y^2})$ is $[2-4\binom{2n}{n}/4^n]/(2n-1)$. It vanishes at $n=1$, is $1/6$ at $n=2$, and stays positive.
+
+The two forms we need are
+\begin{align}
+ B_{\rm v}(w)&=s\,\pi w^2-\sum_{\rm v}c\,w_iw_j,\nonumber\\
+ B_{\rm h}(w)&=m w^2-(1+\zeta)\pi w^2\nonumber\\
+     &\quad{}+\sum_{\rm h}(a-c)w_i^2+\half\sum_{\rm h}c(\Delta w)^2 .
+ \label{eq:forms}
+\end{align}
+They are positive semidefinite. To see this, the full law implies
+\begin{equation}
+ \pi M^{2k}\one=s^{2k},\qquad
+ \pi\ex^{Tt}\one=G(t).
+\end{equation}
+The first identity follows by sending all intervals to zero, since $M_0^2=s^2I$. Positivity of the boundary rows and columns bounds the spectral radius of $M$ by $s$ and the spectral abscissa of $T$ by $-1-\zeta$. For reciprocal support choose strictly positive right Perron vectors separately on each component. For either matrix $D=M,T$ let $Du\le\rho u$ with the corresponding spectral bound. Replacing its off-diagonals by $\sqrt{\pi_iD_{ij}\pi_jD_{ji}}/\pi_i$ gives a self-adjoint matrix $D_{\rm geom}$. For every pair, use
+\begin{align}
+ 2\sqrt{\pi_i D_{ij}\pi_jD_{ji}}\,w_iw_j
+ &\le\pi_iD_{ij}\frac{u_j}{u_i}w_i^2
+       +\pi_j D_{ji}\frac{u_i}{u_j}w_j^2 .
+\end{align}
+Summing gives $\ip{w}{D_{\rm geom}w}_\pi\le\rho\pi w^2$. The diagonal contribution of $-T$ is obtained from $\pi_i(-Q_{ii})=\sum_{j\ne i}a_{ij}$ by stationarity. This proves Eq.~\eqref{eq:forms}.
+
+Testing the constants gives
+\begin{align}
+ B_{\rm v}(\one)&=R_{\rm v}-(1-s)\ge0,\nonumber\\
+ B_{\rm h}(\one)&=R_{\rm h}-\zeta\ge0.
+ \label{eq:constant}
+\end{align}
+The second estimate uses the long silent intervals to bound the cost of the hidden jumps. A related geometric estimate appears for renewal signals in Ref.~\cite{Gao}. Here the two forms constrain different edge sets. Together they already give the correct quadratic term of Eq.~\eqref{eq:full}.
+
+\subsection{Compression without a closure assumption}
+\label{sec:coordinate}
+
+Let $\mathcal A$ denote the unital real algebra generated by $Q,M$. In $L^2(\pi)$ consider
+\begin{align}
+ \mathcal W&=\mathcal A\one,\qquad \mathcal S=\mathcal W\cap\mathcal N^\perp,\nonumber\\
+ \mathcal N&=\{w\in\mathcal W:\ \pi A w=0
+                         \text{ for every }A\in\mathcal A\}.
+\end{align}
+Here $\mathcal W$ contains all future test functions of the unlabeled switch process. Its subspace $\mathcal N$ is invisible to every past test. Both are invariant under $Q$ and $M$. The orthogonal compression to $\mathcal S$ represents the action on $\mathcal W/\mathcal N$. Products of compressed matrices therefore reproduce the compressed products.
+
+By differentiating Eq.~\eqref{eq:law} and dropping the initial sign, all scalar words $\pi A\one$ equal the corresponding two-dimensional products. Their past-future pairing has rank two, witnessed by the determinant $s^2-1=-d^2$ from testing $\one,M\one$ against $\pi,\pi M$. Thus $\dim\mathcal S=2$. Put $b=M\one$, $\bar b=M^\dagger\one$ with the adjoint in $L^2(\pi)$. The constant $\one$ belongs to $\mathcal S$. Let $x$ be the unit vector parallel to $\operatorname{proj}_{\mathcal S}b-\one$ and oriented so $\ip{x}{b}_\pi>0$. Then
+\begin{align}
+ \pi x&=0,\qquad \pi x^2=1,\nonumber\\
+ \ip{x}{b}_\pi&=d_1,\quad \ip{x}{\bar b}_\pi=-d_2,\qquad
+                      d_1d_2=d^2,\nonumber\\
+ \ip{x}{Mx}_\pi&=-1,\qquad \ip{x}{Qx}_\pi=-2h .
+ \label{eq:coord}
+\end{align}
+Indeed in the quotient $M^2\one=s^2\one$ and $Q b=-2h(b-\one)$ by the word identities. Since the projection of $b$ is $\one+d_1x$, these two equalities determine both compressed matrices. They need not hold pointwise before projection.
+
+The coordinate used in Theorem~2 is
+\begin{equation}
+                             X_i=\sign_i x_i .
+ \label{eq:orient}
+\end{equation}
+The sign factor ensures that a visible jump between nearly opposite values of $x$ maps to a small step in $X$. It also keeps track of the state budget separately under each sign.
+
+
+\subsection{Consequences of a near-optimal quadratic cost}
+
+Take a sequence $d\downarrow0$ and any exact realizations with $\sigma\le U+O(d^4)$. Such a restriction is sufficient for lower bounds on the infima because the four-state chain is feasible for all budgets considered. The number of states and the individual rates may vary with $d$. Equations~\eqref{eq:scalar} and \eqref{eq:constant} give
+\begin{align}
+ B_{\rm v}(\one)+B_{\rm h}(\one)+\sum_{{\rm v},{\rm h}}a y^4
+       &=O(d^4),\nonumber\\
+ \sum_{\rm v}a y^2&=d^2+O(d^4),\nonumber\\
+ \sum_{\rm h}a y^2&=d^2/g+O(d^4).
+ \label{eq:budget}
+\end{align}
+For the second-moment estimates use
+$0\le1-\sqrt{1-y^2}-y^2/2\le y^4/2$.
+
+Let $D_x=m x^2-1$. From Eq.~\eqref{eq:coord} and stationarity,
+\begin{align}
+ 2D_x&=\sum_{\rm v}a(x_i+x_j)^2\ge0,\nonumber\\
+ 4g-2D_x&=\sum_{\rm h}a(\Delta x)^2,\nonumber\\
+ d_1+d_2&=\sum_{\rm h}a y\Delta x=2\sum_{\rm v}a y x_i\ge2d .
+ \label{eq:exact}
+\end{align}
+In the second line use $\sum_{{\rm v},{\rm h}}a(\Delta x)^2=-2\ip{x}{Qx}_\pi=4h$. Cauchy--Schwarz on the hidden current forces $D_x=O(d^2)$ and $d_1+d_2=2d+O(d^3)$. Expanding two squares now gives
+\begin{align}
+ \sum_{\rm h}a\left(y/d-\Delta x/(2g)\right)^2&=O(d^2),\nonumber\\
+ \sum_{\rm v}a\left(y/d-x_i\right)^2&=O(d^2).
+ \label{eq:alignment}
+\end{align}
+In particular, uncontrolled growth of the total hidden jump rate does not cause a loss in the weighted squared-step identity.
+
+The $X$ laws under $m$ have subsequential weak limits $p$. Their second moments converge to one and are uniformly integrable along the sequence. This follows from the visible estimate in Eq.~\eqref{eq:alignment} and the bounded fourth moment of $y/d$ under $a_{\rm v}$. In particular $pX^2=1$ and
+\begin{equation}
+               pX^4\le\liminf\sum_{\rm v}a(y/d)^4 .
+ \label{eq:fourthv}
+\end{equation}
+The laws under $\pi$ have the same weak limits. Indeed Cauchy--Schwarz for the bilinear form $B_{\rm v}(\one,k)$ with $|k|\le1$ gives $|(m-\pi)k|=O(d^2)$ using $R_{\rm v}=O(d^2)$ and Eq.~\eqref{eq:budget}. Since the visible arcs are symmetrically weighted and $\sum_{\rm v}a(\Delta X)^2=2D_x$, the two conditional laws under the two labels converge to the same $p$. At total budget $N$ each limit has at most $\lfloor N/2\rfloor$ atoms. If the split varies, pass to a further subsequence with a fixed smaller side.
+
+For every bounded Lipschitz $k(X)$, $B_{\rm v}(k)=O(d^2)$ by the same estimates and the small visible step. Thus $B_{\rm v}(\one,k)=O(d^3)$. Expanding its row sums gives the sharper convergence
+\begin{equation}
+            \frac{(m-\pi)k(X)}{d^2}\ \longrightarrow\
+                         \half p(\Uc k).
+ \label{eq:measure}
+\end{equation}
+Here $\sum_{\rm v}(a-c)k(X_i)/d^2\to p(X^2 k)/2$ by Eqs.~\eqref{eq:budget} and \eqref{eq:alignment}. The coefficient in Eq.~\eqref{eq:measure} is fixed by matching the flip correlations.
+
+\section{A lower bound through fourth order}
+\label{sec:lower}
+
+\subsection{A limiting measure of hidden jumps}
+
+Represent the squared displacement on hidden edges as a measure on pairs of coordinates,
+\begin{equation}
+ \nu_d=\half\sum_{\rm h}a_{ij}(\Delta X)^2\,\delta_{(X_i,X_j)} .
+\end{equation}
+Its mass tends to $2g$ by Eq.~\eqref{eq:exact}. Along a further subsequence let $\nu$ be its vague limit, meaning convergence against continuous test functions of compact support. For a smooth function define
+\begin{equation}
+ D f(u,v)=\frac{f(v)-f(u)}{v-u},\qquad D f(u,u)=f'(u).
+\end{equation}
+If $f'$ is compactly supported, $Df$ is continuous and vanishes at infinity. Thus the integrals against the uniformly bounded measures converge.
+
+Apply stationarity to the state function $\sign_i f(X_i)$. The hidden term in its mean increment is $\sum_{\rm h}a y\sign_i\Delta f$. The visible term is $-2\sum_{\rm v}a y\sign_i f(X_i)$ by edge reversal. Divide by $d$ and use Eq.~\eqref{eq:alignment}. The errors vanish by Cauchy--Schwarz, since $\sum_{\rm h}a(\Delta f)^2$ is bounded by the squared-step estimate times $\|f'\|_\infty^2$. We obtain
+\begin{equation}
+               \int D f\,\dd\nu=2g\,p[X f(X)].
+ \label{eq:Stein}
+\end{equation}
+The constant test yields $pX=0$. Take smooth compactly supported derivatives increasing to $1$, with primitives zero at the origin. Monotone convergence on both sides gives $\nu(\mathbb R^2)=2g$. Thus there is no lost mass at infinity and $\nu_d$ converges weakly. Taking derivatives increasing to $3x^2$ in the same way gives
+\begin{equation}
+   \int(u^2+uv+v^2)\,\dd\nu=2g\,pX^4<\infty .
+ \label{eq:cubic}
+\end{equation}
+
+For brevity define
+\begin{align}
+ \E_\nu(f,k)&=\int Df\,Dk\,\dd\nu,\quad
+ \E_\nu(f)=\E_\nu(f,f),\nonumber\\
+ D_\nu&=\int (u-v)^2\,\dd\nu .
+\end{align}
+Since $D\Uc=u+v$, Eq.~\eqref{eq:cubic} gives
+\begin{equation}
+       D_\nu+3\E_\nu(\Uc)=8g(1+V).
+ \label{eq:tradeoff}
+\end{equation}
+Equation~\eqref{eq:Stein} applied to $x k(x)$ gives the companion identity
+\begin{equation}
+ \int[k(u)+k(v)]\,\dd\nu
+       =4g\,p(X^2 k)-\E_\nu(\Uc,k).
+ \label{eq:ends}
+\end{equation}
+
+The entropy paid for finite hidden steps satisfies
+\begin{equation}
+                 \liminf\sum_{\rm h}a(y/d)^4
+                  \ \ge\ \frac{D_\nu}{8g^4}.
+ \label{eq:fourthh}
+\end{equation}
+Indeed on edges with $\Delta x\ne0$ the ratio $z=(y/d)/\Delta x$ approaches $1/(2g)$ in squared mean under the weights of $\nu_d$ by Eq.~\eqref{eq:alignment}. Counting also this ratio as a mark on each edge gives joint weak convergence to $\nu$ with constant mark. The left side dominates the lower limit of the integral of $2(u-v)^2 z^4$ against those marked measures. Truncating this nonnegative continuous integrand proves Eq.~\eqref{eq:fourthh}. No uniform fourth-moment bound on the microscopic coordinate itself is needed.
+
+Finally, $Df$ equals the average derivative on the interval connecting $u,v$, including the limiting point interval. Cauchy--Schwarz there and Eq.~\eqref{eq:Stein} applied to a primitive of $f'^2$ yield
+\begin{equation}
+        \E_\nu(f)\le\int_{\mathbb R}M_p(t) f'(t)^2\,\dd t .
+ \label{eq:interp}
+\end{equation}
+Here $M_p$ is defined by Eq.~\eqref{eq:zero}, also for general $p$. Equivalently, draw an interval according to $\nu/(2g)$ and then a uniform point on it. Its law has density $M_p/(2g)$, the zero-bias transform of $p$ \cite{ZeroBias}. This relation expresses what the stationary current fixes even when the graph is unknown.
+
+\subsection{Testing the hidden form at second order}
+
+Let $k$ first be smooth and compactly supported, evaluated at $X$. Equations~\eqref{eq:measure} and \eqref{eq:ends} give
+\begin{align}
+ \frac{B_{\rm h}(\one,k)}{d^2}
+ &\longrightarrow \frac{1+1/g}{2}\,p(\Uc k)
+                          -\frac{\E_\nu(\Uc,k)}{8g^2},\nonumber\\
+ B_{\rm h}(k)&\longrightarrow\E_\nu(k).
+ \label{eq:Bhlimit}
+\end{align}
+For the first line the term from the hidden geometric deficit is
+\begin{equation}
+ \frac1{d^2}\sum_{\rm h}(a-c)k(X_i)
+       \longrightarrow\frac1{8g^2}\int[k(u)+k(v)]\,\dd\nu .
+\end{equation}
+Indeed replacing $(a-c)/d^2$ by $a(\Delta X)^2/(8g^2)$ costs $o(1)$ in total variation by Eqs.~\eqref{eq:budget} and \eqref{eq:alignment}. For the second line the difference between $a$ and $c$ in the energy is bounded by a constant times $R_{\rm h}=O(d^2)$.
+
+Now use $B_{\rm h}(\one+d^2 k)\ge0$ to bound $B_{\rm h}(\one)$ below. The expansions of $4(1-s+\zeta)$ and $U$, together with Eqs.~\eqref{eq:scalar}, \eqref{eq:fourthv}, \eqref{eq:fourthh} and \eqref{eq:tradeoff}, give
+\begin{align}
+ &\liminf\frac{\sigma-U}{d^4}
+ \ \ge\ \frac{1+1/g^3}{6}V-\frac{\E_\nu(\Uc)}{16g^4}\nonumber\\
+ &\hspace{9mm}{}-4(1+1/g)p(\Uc k)+\frac{\E_\nu(\Uc,k)}{g^2}-4\E_\nu(k).
+ \label{eq:before}
+\end{align}
+The subsequence may be chosen initially to realize the lower limit. Smooth cutoffs extend the limiting expression to functions of at most quadratic growth whose derivatives have at most linear growth. This uses the finite fourth moment of $p$ and Eq.~\eqref{eq:cubic}, after the passage to the limit. In particular substitute
+\begin{equation}
+        k=\frac{\Uc}{8g^2}-\frac{1+1/g}{2}f .
+ \label{eq:k}
+\end{equation}
+All energy terms involving $\Uc$ cancel. The result is
+\begin{equation}
+ \liminf\frac{\sigma-U}{d^4}
+ \ \ge\ -\Gamma\left[\beta V-2p(\Uc f)+\E_\nu(f)\right].
+ \label{eq:master}
+\end{equation}
+
+At a finite state budget choose $f$ approximating the linear interpolant of $f_p$ from Eq.~\eqref{eq:var}. The corners can be smoothed in shrinking intervals, with convergence of nodal values and of the integral in Eq.~\eqref{eq:interp}. Since $M_p$ is constant on each gap, that integral for the linear interpolant is $\E_p(f_p)$. Thus Eq.~\eqref{eq:master} bounds the lower limit by $-\Gamma G(p)$ from below, proving the required finite-budget lower estimate. For an unrestricted sequence a polynomial test will suffice in Sec.~\ref{sec:solve}.
+
+
+\section{Exact finite-state recovery}
+\label{sec:recovery}
+
+We construct an exact chain for every finite $p$ with zero mean and unit variance. The nodes and weights may be asymmetric. In this section the $x_i$ denote these prescribed node positions. Each visible sign has one copy of every node, with conditional mass $p_i$. A visible jump changes sign and keeps the node index. Let $Z(t)=p\exp(tX)$. Choose $a>0$ and $c$ by
+\begin{align}
+ s^2 Z(a) Z(-a)&=1,\quad
+ c=\half\log[Z(-a)/Z(a)],\nonumber\\
+ b_i^\epsilon&=s\exp\big[\epsilon(a x_i+c)\big]\quad(\epsilon=\pm1).
+ \label{eq:rate}
+\end{align}
+The product $Z(a)Z(-a)$ is an even function increasing for $a>0$ as $p$ is nondegenerate. Its expansion is $1+a^2+O(a^4)$. Thus $a=d+O(d^3)$ and $c=O(d^3)$. Both conditional mean rates equal one and $b_i^+b_i^-=s^2$. In particular
+\begin{equation}
+ b_i^\epsilon=1+\epsilon d x_i+\half d^2\Uc(x_i)+O(d^3).
+ \label{eq:bexp}
+\end{equation}
+
+Within each sign, allow hidden jumps only between consecutive nodes. In that sign abbreviate $b_i=b_i^\epsilon$ and $b_i^*=b_i^{-\epsilon}$. Write $A_i$ for the conditional flux from $i$ to $i+1$, $B_i$ for its reverse, and $D_i=b_{i+1}-b_i$. Require
+\begin{align}
+ A_i-B_i&=\sum_{j\le i}p_j(b_j^*-b_j),\nonumber\\
+ A_i D_i-B_{i-1}D_{i-1}
+       &=p_i[(b_i-h)^2-\omega^2] .
+ \label{eq:recur}
+\end{align}
+Missing endpoint terms vanish. Starting from the left, the second equation determines $A_i$ and the first then determines $B_i$. The last drift equation follows from summing the others. Indeed the required sum of drifts is $p b^2-s^2$, which also equals $\sum_i(A_i-B_i)D_i$ by summation by parts and the reciprocal products. Dividing the second equation by $\epsilon d$ and taking $d\to0$ gives
+\begin{equation}
+                  A_i,B_i\ \longrightarrow\ M_i/d_i>0 .
+\end{equation}
+Thus this construction has positive finite rates for small $d>0$ for each fixed node law.
+
+The first equation imposes stationarity. Dividing the hidden fluxes by source weights defines a hidden generator $H$ with $H b=(b-h)^2-\omega^2$ pointwise in each sign. The complete generator then satisfies
+\begin{equation}
+                   M b=s^2\one,\qquad
+                   Q b=-2h(b-\one).
+ \label{eq:exactlaw}
+\end{equation}
+The action on $\one,(b-\one)/d$ is precisely that in Eq.~\eqref{eq:law}. The conditional starting rows have coordinates $(1,0)$, proving the entire law, including the correlations between any number of intervals.
+
+\subsection{Sharpness of the fourth-order estimate}
+
+Here $B_{\rm v}(\one)=0$ exactly by equal masses of the paired nodes and $b_i^+b_i^-=s^2$. It remains to show that optimizing the hidden form to second order suffices. In either sign write $K_d$ for the self-adjoint matrix of the hidden form in $L^2(p)$ after conditioning on that sign. Its lowest eigenvalue is exactly zero. Indeed a killed nearest-neighbor chain on a line is diagonally similar to its geometric symmetrization, by matching each successive off-diagonal ratio. Its largest eigenvalue is $-1-\zeta$ by the persistence in that sign and positive Perron overlap. Thus $K_d=-T_{\rm geom}-(1+\zeta)I$ has a simple zero mode. At $d=0$, $K_0=H_p$, with a strictly positive spectral gap off the constants.
+
+The first equation of Eq.~\eqref{eq:recur} implies that $y_{i,i+1}/d\to\epsilon d_i/(2g)$. The local sum of squared displacements per unit time under the limiting reversible chain is $4g X^2-H_p\Uc$. This identity follows by expanding the square and using $H_p X=2g X$. Applying Eq.~\eqref{eq:bexp} to the row sums in Eq.~\eqref{eq:forms} gives
+\begin{equation}
+ K_d\one=d^2\left[\frac{1+1/g}{2}\Uc
+                        -\frac{H_p\Uc}{8g^2}\right]+O(d^3).
+\end{equation}
+Take $k$ from Eq.~\eqref{eq:k} with $f=f_p$. Then $K_d(\one+d^2 k)=O(d^3)$. The gap away from the zero eigenvalue stays positive at small $d$, so the quadratic-form slack is $O(d^6)$.
+
+There are finitely many positive fluxes for this fixed law, and all imbalances are $O(d)$. The scalar inequality \eqref{eq:scalar} is therefore an equality up to $O(d^6)$. The leading visible imbalance is $\epsilon d x_i$, and the limiting hidden measure is supported on consecutive pairs with energy exactly $\E_p$. Repeating the expansion in Eq.~\eqref{eq:before} with the fixed nodal trial function gives
+\begin{equation}
+                  \sigma=U-\Gamma G(p)d^4+o(d^4).
+ \label{eq:recover}
+\end{equation}
+No singular rate limit is required for a fixed $p$. Combining this construction with the finite-count lower bound proves Eq.~\eqref{eq:main} for every finite $N$. The explicit pair construction is also useful because it does not require any assumption that all competitors share its topology.
+
+\section{Solving the gain problem}
+\label{sec:solve}
+
+For $g\ge2$ we have $\beta\le0$. Equation~\eqref{eq:master} with $f=0$ gives a nonnegative fourth-order excess over $U$. The symmetric law on $\{-1,1\}$ attains zero. For any $g>0$ and any centered two-point distribution of unit variance, $\Uc$ is proportional to $X$. Therefore
+\begin{equation}
+             G(p)=(\beta-1/(2g))V
+                       =-\frac{1+g}{6g}V\le0 .
+\end{equation}
+This proves $G_2=0$ in all cases. For the rest of this section assume $0<g<2$.
+
+\subsection{Sharp unrestricted bound and a useful identity}
+
+The gain has the variational representation
+\begin{equation}
+ G(p)=\min_f\left\{\beta V-2p(\Uc f)+\E_p(f)\right\},
+ \label{eq:min}
+\end{equation}
+since the minimizers solve $H_p f=\Uc$ up to a constant. The number $\kappa$ from Eq.~\eqref{eq:kappa} is the smaller root of
+\begin{equation}
+                 \beta-2\kappa+\frac{8g}{3}\kappa^2=0 .
+\end{equation}
+Substituting $f=\kappa\Uc$ in Eq.~\eqref{eq:master} and using Eq.~\eqref{eq:tradeoff} gives
+\begin{equation}
+ \liminf\frac{\sigma-U}{d^4}
+ \ge -\Gamma\frac{8g\kappa^2}{3}
+              +\frac{\Gamma\kappa^2}{3}D_\nu .
+ \label{eq:unrestricted}
+\end{equation}
+Here $8g\kappa^2/3=G_\infty$ in Eq.~\eqref{eq:constants}.
+
+For a finite $p$ set $D(p)=\sum_i M_i d_i^3$. Integrating the primitive of $4x^2$ against $p$ gives
+$\int 4x^2 M_p(x)\,\dd x=8g(1+V)/3$.
+On a gap, replacing the derivative $2x$ by its average loses $d_i^2/3$ in mean square. Thus
+\begin{equation}
+ \E_p(\Uc)=8g(1+V)/3-D(p)/3.
+\end{equation}
+The exact square completion in Eq.~\eqref{eq:min} is
+\begin{equation}
+ G_\infty-G(p)=\frac{\kappa^2}{3}D(p)+
+                         \E_p(f_p-\kappa\Uc).
+ \label{eq:gaps}
+\end{equation}
+Both terms have a simple origin. A discrete jump misses variation of the derivative inside its interval. The second term measures how far the relaxation of $X^2-1$ is from a single mode at rate $\lambda$.
+
+\subsection{The optimal distribution}
+
+We first derive a necessary law for attaining the bound. For a sequence of microscopic realizations with
+$(\sigma-U)/d^4\to-\Gamma G_\infty$, Eq.~\eqref{eq:unrestricted} forces $D_\nu=0$. Hence $\nu$ is on the diagonal. The integral in Eq.~\eqref{eq:interp} is then exact by Eq.~\eqref{eq:Stein}. Vary $f=\kappa\Uc+\tau b$ in Eq.~\eqref{eq:master}, for either sign of $\tau$ and every smooth compactly supported $b$. The linear coefficient must vanish,
+\begin{equation}
+            \lambda\,p(\Uc b)=\int 2x M_p(x)b'(x)\,\dd x .
+ \label{eq:euler}
+\end{equation}
+Using $\dd M_p=-2g x\,p(\dd x)$, integrate by parts to get the measure identity
+\begin{equation}
+       [\lambda-(\lambda-4g)x^2]\,p(\dd x)
+                                  =2M_p(x)\,\dd x .
+ \label{eq:density}
+\end{equation}
+As $M_p\ge0$, the support lies in $[-B,B]$. In the interior $M_p$ is absolutely continuous and satisfies
+$M_p'/M_p=-4g x/(\lambda-L x^2)$ wherever positive. The linear differential equation and normalization give
+\begin{equation}
+ M_*(x)=\frac{g B}{\alpha\,\mathrm B(1/2,\alpha)}
+                     (1-x^2/B^2)_+^\alpha .
+ \label{eq:Mp}
+\end{equation}
+Its limits at the endpoints vanish. The derivative relation for $M_p$ therefore excludes endpoint atoms. Equation~\eqref{eq:density} now gives Eq.~\eqref{eq:beta}. The projected coordinate is forced to have this limit along every optimal sequence. For $g>2$, $f=0$ in Eq.~\eqref{eq:master} instead forces $V=0$ at equality. At $g=2$ variations around $f=0$ force $p(\Uc b)=0$ for all such $b$, again giving the symmetric two-point law.
+
+The same limiting law holds for any sequence of finite node distributions with $G(p)\to G_\infty$. We give a tightness argument because higher moments could otherwise be lost through tiny weights at distant nodes. For any $t$ and smooth compactly supported $b$, use $f=t\Uc+b$ in Eq.~\eqref{eq:min}. The linear interpolant minimizes the integral of $M_p f'^2$ at fixed nodal values. We get
+\begin{align}
+ G(p)\le{}&(\beta-2t+8gt^2/3)V+8gt^2/3
+                       -2p(\Uc b)\nonumber\\
+           &{}+\int M_p(x)[4t x b'(x)+b'(x)^2]\,\dd x.
+ \label{eq:compact}
+\end{align}
+Taking $b=0$ and $t=3/(8g)$ gives a strictly negative coefficient of $V$ and hence bounded fourth moments on maximizing sequences. Weak limits preserve the first two moments. The functions $M_p$ converge pointwise at continuity points of the limiting tail, with a uniform bound from the first absolute moment. At $t=\kappa$ the $V$ term in Eq.~\eqref{eq:compact} cancels. Passing to the limit and varying $b$ around zero gives Eq.~\eqref{eq:euler} for the limit. This proves its uniqueness whenever the supremum is approached.
+
+
+\subsection{Existence and strict improvement at every finite count}
+
+For a finite cap $m$, take a maximizing sequence. The negative-coefficient test just used gives compactness up to a subsequence, preserving the cap and the first two moments. Take $t=3/(8g)$ in Eq.~\eqref{eq:compact}. All terms on the right other than $V$ converge, and lower semicontinuity of the fourth moment gives the correct upper bound for the term with negative coefficient. At the limiting finite distribution choose $t\Uc+b$ to approximate the linear interpolation of $f_p$ between the extreme nodes. Outside that interval $M_p=0$, so it can be joined to $t\Uc$ and smoothed, preserving convergence of values and energy. The upper limit of the sequence of gains is therefore at most $G(p)$. This proves existence, even allowing merging nodes or vanishing weights.
+
+Here is a local variation showing why an additional level helps. Suppose an optimum has $l\ge3$ distinct nodes with positive weights. The three constraints $p1=1$, $pX=0$, $pX^2=1$ have independent gradients in weights and positions. A dependence would yield a quadratic vanishing together with its derivative at every node. Fix the additive constant of the minimizer $f$ in Eq.~\eqref{eq:min} by $f_1=0$, and extend the expression off the constraint surface with $\Uc=x^2-1$ and $M_i$ defined by the right tails. The minimizing Hessian with this gauge is positive definite locally. We may differentiate the value holding the nodal $f_i$ fixed.
+
+Let $f$ also denote its linear interpolant, with slope $v_i$ on gap $i$, and put $I(x)=\int_{x_1}^x f'(y)^2\,\dd y$. A quadratic $P$ of Lagrange multipliers gives the mass derivatives
+\begin{align}
+ W(x)&=\beta\Uc(x)^2-2\Uc(x) f(x)+2g x I(x)-P(x),\nonumber\\
+ W(x_j)&=0 .
+ \label{eq:W}
+\end{align}
+Indeed differentiating the energy with respect to a mass $p_j$ contributes $2g x_j I(x_j)$. Moving an interior node $x_j$ gives
+\begin{align}
+ 0={}&4x_j(\beta\Uc(x_j)-f_j)+2g I(x_j)-P'(x_j)\nonumber\\
+       &{}+\frac{M_j v_j^2-M_{j-1} v_{j-1}^2}{p_j}.
+ \label{eq:node}
+\end{align}
+Here the last two squared slopes come from changing the two adjacent gap lengths. Using
+\begin{align}
+ p_j\Uc(x_j)&=M_{j-1}v_{j-1}-M_j v_j,\nonumber\\
+ 2g p_j x_j&=M_{j-1}-M_j
+\end{align}
+in the one-sided derivatives of $W$ yields
+\begin{align}
+ W'_+(x_j)&=(M_{j-1}/p_j)(v_j-v_{j-1})^2,\nonumber\\
+ W'_-(x_j)&=-(M_j/p_j)(v_j-v_{j-1})^2.
+ \label{eq:bend}
+\end{align}
+At least one slope changes. Otherwise $f$ is affine and $H_p f$ cannot equal the quadratic $\Uc$ at three or more distinct nodes. Thus some point $y$ inside a gap has $W(y)>0$.
+
+Insert mass $\tau$ at $y$ and adjust three old weights using the invertible Vandermonde system to preserve the constraints. At $\tau=0$ the minimizing value at the new node is the linear interpolation because the two adjacent conductances have the same numerator $M_i$. The enlarged Hessian remains positive definite with the same gauge. The first derivative of the gain is $W(y)>0$ since the old residuals vanish. This strictly improves the distribution. For an optimum on two nodes, the positive three-node improvement follows from the next calculation. Thus every finite maximum uses the full cap and the inequalities in Eq.~\eqref{eq:strict} are strict, provided the unrestricted bound is approachable.
+
+\subsection{Three nodes in closed form}
+
+Let the three nodes be $s_0<y<t_0$, put $b=pX^3$, and $Q_2=\Uc-bX$. Orthogonality to $1,X$ implies that $Q_2$ is the remaining eigenvector of $H_p$, of eigenvalue $\ell$. Evaluate the eigenvalue equation at each outer node $x=s_0,t_0$, using $H_p X=2g X$. This gives
+\begin{equation}
+           (\ell-2g)(x^2-bx)-2g yx-\ell=0 .
+\end{equation}
+Equality $\ell=2g$ is impossible at both endpoints. Since $s_0t_0=-\ell/(\ell-2g)<0$, we have $\ell>2g$. Write $R=\ell/(\ell-2g)$. Then $s_0+t_0=b+(R-1)y$. Taking the expectation of $X(X-s_0)(X-y)(X-t_0)=0$ gives
+\begin{equation}
+                pQ_2^2=V-b^2=(R-1)(1+by-y^2).
+\end{equation}
+Consequently
+\begin{align}
+ G(p)&=-\frac{1+g}{6g}b^2+\Delta(\ell)(1+by-y^2),\nonumber\\
+ \Delta(\ell)&=\frac{2g}{\ell-2g}\left(\beta-\frac1\ell\right).
+ \label{eq:three}
+\end{align}
+For a positive gain one needs $\Delta>0$. Then $1+by-y^2\le1+b^2/4$ and $\Delta<1/\ell<1/(2g)$, since $\beta<1/(2g)$. This gives $G(p)\le\Delta$, with equality only for $b=y=0$. Every $R>1$ is realized by the symmetric support $0,\pm\sqrt R$ with total outer mass $1/R$. Maximizing $(R-1)[\beta-(R-1)/(2gR)]$ gives $R=\sqrt{3/(1+g)}$ and Eq.~\eqref{eq:first}. The calculation fixes the limiting node distribution, without asserting uniqueness of a finite-drive Markov chain.
+
+\section{Approaching the unrestricted value}
+\label{sec:mesh}
+
+The optimal distribution in Eq.~\eqref{eq:beta} can be approached using a family of finite reversible chains on the projected coordinate. These chains determine the zero-drive weights in the exact recovery of Sec.~\ref{sec:recovery}. We choose their first two nonconstant modes exactly to remove the second term of Eq.~\eqref{eq:gaps}.
+
+For a fixed $\delta>0$ choose $n+1$ quantile nodes $-1=y_0<\cdots<y_n=1$ of the density
+\begin{equation}
+         q_\delta(y)\ \propto\
+                   \big[(1-y^2)^\alpha+\delta\big]^{1/3}
+                   \qquad (-1\le y\le1).
+ \label{eq:quant}
+\end{equation}
+It is symmetric with largest gaps at the ends. Define a rescaled grid and diffusion coefficients
+\begin{align}
+ b_n&=\sqrt{\frac{\lambda}{L+2g(y_1-y_0)}},\qquad
+ x_i=b_n y_i,\nonumber\\
+ d_i&=x_{i+1}-x_i,\qquad P_i=\lambda-Lx_i^2 .
+\end{align}
+At the endpoints take inward rates $2g b_n/d_0$. For interior points use rates to the right and left
+\begin{align}
+ r_i^+&=\frac{P_i-2g x_i d_{i-1}}{d_i(d_i+d_{i-1})},\nonumber\\
+ r_i^-&=\frac{P_i+2g x_i d_i}{d_{i-1}(d_i+d_{i-1})}.
+ \label{eq:jacobi}
+\end{align}
+Both are positive since $P_i>P_0=2g b_n d_0$ inside. The positive Laplacian $H$ of this birth-death chain satisfies $H X=2g X$ and $H\Uc=\lambda\Uc$, including the endpoints. The first relation fixes the mean of its invariant law to zero, the second fixes the variance to one. Reversibility and the first relation determine the conductances by summing over each tail, so $H=H_p$. Therefore $f_p=\kappa\Uc$ and the only loss in Eq.~\eqref{eq:gaps} is the first term. As
+\begin{equation}
+          D(p)\le 2g\,\max_i d_i^2\to0 ,
+\end{equation}
+these measures approach $G_\infty$. This completes the sharpness proof in Eqs.~\eqref{eq:unrestricted} and \eqref{eq:main} at unrestricted dimension. It suffices to first fix a finite grid, apply Eq.~\eqref{eq:recover} as $d\downarrow0$, and then refine the grid. No interchange of an uncontrolled expansion and a divergent microscopic rate is needed.
+
+For the exact loss constant, any measure with $n$ gaps satisfies by H\"older's inequality
+\begin{equation}
+        n^2D(p)\ \ge\
+              \left(\int_{\mathbb R} M_p(x)^{1/3}\,\dd x\right)^3.
+ \label{eq:holder}
+\end{equation}
+Along finite maximizers, $p\Rightarrow p_*$ by Sec.~\ref{sec:solve}. The tails $M_p$ converge almost everywhere to $M_*$. Fatou's lemma in Eq.~\eqref{eq:holder} and then Eq.~\eqref{eq:gaps} give the lower estimate for $K_g$.
+
+In the regularized quantile construction, $b_n\to B$ and $n d_i$ approaches $B/q_\delta(y_i)$ uniformly for fixed $\delta$ by continuity and strict positivity. The measures converge to $p_*$ by their gain convergence. Their supports stay bounded and $M_p$ is bounded, so
+\begin{equation}
+       n^2 D(p)\longrightarrow
+              B^2\int_{-B}^B
+              \frac{M_*(x)}{q_\delta(x/B)^2}\,\dd x .
+\end{equation}
+Now send $\delta\downarrow0$. Dominated convergence gives precisely $\big(\int M_*^{1/3}\big)^3$, establishing Eq.~\eqref{eq:K}. For explicit evaluation,
+\begin{equation}
+ \int M_*^{1/3}=B\,M_*(0)^{1/3}\,
+                              \mathrm B(1/2,1+\alpha/3).
+\end{equation}
+Regularizing the quantile density avoids assuming uniform mesh convergence at its zeros.
+
+\begin{figure}[tbp]
+ \centering\includegraphics[width=\columnwidth]{mesh.pdf}
+ \caption{Approach to the continuous optimal distribution at $g=1$. The upper panel uses the cumulative distribution, finite even at the integrable endpoint singularities of $p_*$. The lower panel compares the loss for explicit grids with the sharp asymptotic constant. The quantile grid here uses $\delta=0$ for illustration. A uniform grid need not attain this constant.}
+ \label{fig:mesh}
+\end{figure}
+
+\subsection{Uniformity in the dimension}
+
+For fixed $g$ we now have pointwise convergence of $(U-V_N)/d^4$ to $\Gamma G_{\lfloor N/2\rfloor}$ for every finite $N$ and at infinity. Both the approximants and their limits are nondecreasing in $N$. Choose a large finite $M$ so $\Gamma(G_\infty-G_M)$ is small. For $N\ge2M$, squeeze the approximants between their values at $2M$ and infinity. The remaining finite set converges uniformly. This proves the uniform assertion in Theorem~1. It is an absolute estimate on the $d^4$ scale and gives no relative control on a smaller, shrinking difference of two state budgets.
+
+
+\section{Two physical consequences}
+
+\subsection{Kinetic matching of a noisy Poisson sensor}
+
+In the sensor of Ref.~\cite{DS} an environment flips at rate $\gamma$. At Poisson sampling rate $f$ the stored sign is refreshed with probability $(1+\eta)/2$ of agreeing with the environment. Write $\rho=\sqrt{1-\eta^2}$, $z=f/(2\gamma)$ and $f_0=2\gamma/\rho$. On the dissipative side $f<f_0$, the normalized parameters follow from the four-rate model,
+\begin{align}
+ \mu&=\gamma z\frac{1+\rho^2 z}{1+z},\qquad
+ d^2=\frac{\eta^2(1-\rho^2 z^2)}{(1+\rho^2 z)^2},\nonumber\\
+ g&=\frac{(1+z)^2}{z(1+\rho^2z)}-1 .
+\end{align}
+At fixed $0<\eta<1$ and $f\uparrow f_0$ one has $\mu\to\gamma$, $g\to1/\rho$ and
+$d^2\sim\eta^2\rho(f_0-f)/[\gamma(1+\rho)^2]$.
+
+The unrestricted limit in Eq.~\eqref{eq:main} also holds along any $g\to g_0>0$, with the gain evaluated at $g_0$ and $U$ evaluated at the actual parameters. Indeed the quadratic estimates are uniform on compact positive $g$ intervals. Equations~\eqref{eq:Stein} and \eqref{eq:master} then use the limiting $g_0$. For the reverse estimate take fixed finite grids chosen at $g_0$, whose positive fluxes and expansions in Sec.~\ref{sec:recovery} persist continuously in $g$. Consequently the physical saving obeys
+\begin{equation}
+ \lim_{f\uparrow f_0}\frac{\gamma\,\mu(U-V_\infty)}{(f_0-f)^2}
+   =\frac{\eta^4\rho^2}{(1+\rho)^2}G_\infty(1/\rho).
+ \label{eq:matching}
+\end{equation}
+Here $G_\infty(g)$ emphasizes the dependence on the kinetic ratio. The right side is positive precisely for $0<\eta<\sqrt3/2$. The linear approach of the optimum to zero is unaffected by enlarging the architecture. The quadratic correction is sensitive to the sampling accuracy.
+
+\subsection{A price for microscopic states}
+
+Suppose each occupied state adds a cost $\eta d^4$ per unit time in the normalized clock, with $\eta>0$ here denoting a price. Such a regularization distinguishes the entropy cost from the resources needed to construct the mechanism \cite{Aznagulov}. Subtract $V_\infty$ from the optimum with price and divide by $d^4$. The limiting excess as $d\to0$ is
+\begin{equation}
+       \min_{m\ge2}\{\Gamma(G_\infty-G_m)+2\eta m\}.
+\end{equation}
+This follows from uniformity and the lower price at $2m$ than at $2m+1$ for the same limiting gain. If $0<g<2$, letting $\eta\downarrow0$ \emph{after} this weak-driving limit yields, by Eq.~\eqref{eq:K},
+\begin{align}
+         m&\sim(\Gamma K_g/\eta)^{1/3},\nonumber\\
+ \text{minimum excess}&\sim3(\Gamma K_g)^{1/3}\eta^{2/3}.
+\end{align}
+For $g\ge2$ the limiting price problem selects four states. These ordered limits carry no conclusion about an arbitrarily small price at fixed drive.
+
+\section{Discussion}
+
+For this signal the stationary frequency of immediate returns and the decay of long silent intervals together fix the leading cost. Matching the intervening correlations is essential for the fourth-order result. A projected coordinate common to the two visible signs converts that part of the inverse problem to a one-dimensional transport calculation. It also explains the pairwise state count. The same limiting coordinate distribution has to fit under both labels.
+
+The beta law describes an optimal distribution of projected visible exit rates. It is not a statement that the actual physical environment has a continuum of states. A fixed sufficiently fine finite grid gives any prescribed accuracy in the fourth-order coefficient while reproducing the original signal exactly. Conversely, for $g<2$ no fixed budget achieves the best coefficient. Whether the exact minimum at a fixed positive drive is attained by a finite model remains a separate issue.
+
+The fixed-drive and weak-driving distinctions are especially clear at $g=2$. The exact six-state threshold for this same record is $2+51d^2/40+O(d^4)$, as established by a different flow comparison in the accompanying study \cite{Finite}. A strict improvement is therefore possible at $g=2$ even though every fourth-order saving vanishes there. The next nonzero term on the critical line and the dependence of the optimal budget on the drive remain open in the present treatment.
+
+\section*{Data and code availability}
+The accompanying CPU script evaluates the variational formulas, constructs finite exact realizations, tests the full matrix identities and generates the figures. The examples involve no experimental data.
+
+
+\bibliography{references}
+\end{document}

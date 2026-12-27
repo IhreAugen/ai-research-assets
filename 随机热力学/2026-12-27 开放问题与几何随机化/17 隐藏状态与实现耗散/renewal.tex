@@ -1,0 +1,1885 @@
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\one}{\bm 1}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Jp}{\mathcal J}
+\newcommand{\Iid}{\mathrm I}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pr}[1]{\left(#1\right)}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\doiurl}[2]{\href{https://doi.org/#1}{#2}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\prooftext}{\par\noindent\textit{Proof.}\ }
+\newcommand{\qedmark}{\unskip\nobreak\hfill\(\square\)\par}
+\begin{document}
+\title{Hidden states and minimum dissipation in a reversible binary renewal process}
+\date{December 28, 2026}
+\begin{abstract}
+A binary renewal signal can be invariant under time reversal while every
+finite Markov process generating it dissipates. We determine how the least
+entropy production depends on the number of hidden states near an exponential
+waiting law with two visible decay rates. Write $a^2$ for the deficit of
+the entry-time density at zero, in units of the mean dwell. The leading
+cost is independent of the state budget. At order $a^4$ we reduce the
+optimization over arbitrary hidden graphs to a scalar probability law
+and a tridiagonal linear system. Below a threshold in the rate parameter,
+each additional state strictly lowers this coefficient. The optimal
+projected distribution approaches a symmetric beta law, and the cost
+gap decays as the inverse square of the state count, with an explicit
+prefactor in a joint weak-drive, large-count limit. At the threshold the
+quartic saving vanishes. We resolve the narrower crossover between three
+and four total states and obtain an optimal saving of
+$64a^6/2187+o(a^6)$ per visit at the threshold. The exact local
+boundary for a strict saving is analytic. The saving vanishes cubically
+in the distance to that boundary. The competitors match
+the full stationary path law. Neither hidden transition rates nor
+unobservable relaxation modes are bounded.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose a detector records whether a molecule is in a particular
+conformation or in any of several other conformations. Even if every
+record and its time reverse are equally likely, the statistics inside
+one observed level can exclude detailed balance. One sign is a shortage
+of very short visits. An equilibrium chain tends to leave through the
+same microscopic routes by which it entered. If it usually enters at
+one set of states and leaves through another, internal currents must
+connect the two sets. The record can then constrain the entropy produced
+by transitions that the detector never sees.
+
+Inference from stationary trajectories has been studied through waiting
+times, currents, and optimization over compatible hidden mechanisms
+\cite{Seifert,Skinner,Ehrich,Nitzan}. Here we assume that the entire
+stationary path law and the physical clock are given. We ask how much
+the least dissipation can fall as we admit larger hidden networks.
+This separates an issue in thermodynamic inference from statistical
+uncertainty in the data. Even with perfect data the smallest exact
+hidden model need not give the least dissipation.
+
+Aznagulov \cite{Aznagulov} established attainment under a fixed state
+budget and introduced a positive price per state. For a binary signal
+obtained from a driven triangle, the revised paper also established a
+positive floor independent of dimension. Related bounds and explicit
+three- versus four-state comparisons appear in
+Refs.~\cite{Floor,Architecture}. Gao and Gao \cite{Gao} proved that no
+finite mechanism reaches the infimum for the triangle and a larger
+two-rate family. Their bounds put the saving from extra states at most
+at fourth order near equilibrium. They left open the value of the
+infimum, the rate of approach in the state count, and whether a single
+additional state always helps.
+
+We find the sharp weak-drive coefficients and the large-count law in a
+specified joint limit. The kinetic reason for a change at fourth order
+is that the observed law fixes two quadratic costs. One pays for the
+difference between the entrance and exit distributions. The other pays
+for moving probability inside the observed block. Many mechanisms can
+pay both costs to leading order. At next order, spreading one large
+current imbalance over a sequence of smaller ones can save entropy.
+The required changes in the local entrance and exit rates compete with
+that saving. The competition selects a particular distribution of hidden
+relaxation amplitudes. It also produces a threshold above which the
+fourth-order saving vanishes.
+
+\section{Observation law and results}
+\label{sec:results}
+
+Complete visits alternate independently between two labels $A$ and $B$.
+The $A$ dwell is exponential at any prescribed positive rate. Time is in
+units of the mean complete $B$ dwell throughout, except when explicitly
+converting rates. Let $H(t)$ be the probability of no exit for time $t$
+given label $B$ at a stationary instant. We prescribe
+\begin{align}
+ \widehat H(z)&=\frac{z+1+h}{(z+1)(z+1+h)+a^2},\label{eq:H}\\
+ h&>0,\qquad 0<a<\min(1,h/2).\nonumber
+\end{align}
+The complete dwell starts at entry, so its survival function is $-H'$
+and its density is $f_B=H''$. In particular
+\begin{equation}
+ f_B(0)=1-a^2,\qquad
+ \widehat f_B(z)=\frac{(1-a^2)z+1+h+a^2}{(z+1)(z+1+h)+a^2}.
+ \label{eq:fb}
+\end{equation}
+The two decay rates are
+\begin{equation}
+ \omega_-=1+\zeta,\qquad \omega_+=1+h-\zeta,\qquad
+ \zeta=\frac{h-\sqrt{h^2-4a^2}}2 .
+ \label{eq:poles}
+\end{equation}
+Thus $h=\omega_-+\omega_+-2$ and $a^2=(\omega_--1)(\omega_+-1)$
+are measured properties of the law. As $a\to0$ the fast exponential
+loses its weight. We call $a$ the drive parameter without requiring
+that every microscopic rate be a smooth function of it.
+
+We allow finite stationary Markov jump processes with deterministic
+labels, with each microscopic state invariant under time reversal.
+For directed stationary fluxes $u,v$ on the two orientations of an
+edge, its contribution to the irreversibility rate in units of $k_B$ is
+\begin{equation}
+ \Jp(u,v)=(u-v)\log(u/v).
+\end{equation}
+Both zero gives zero and one zero gives infinity. This is the standard
+entropy production under local detailed balance \cite{Seifert}. All
+logarithms are natural. Write $F_m$ for the infimum of the rate divided
+by the observed frequency of $B$ entries, over at most $m+1$ total
+states, $m\ge2$. A reset reduction leaves one $A$ state and at most $m$
+states, or phases, in $B$. Let $F_\infty=\inf_m F_m$. The observed
+renewal process itself is time reversible, since reversing the order of
+independent visits leaves their joint stationary law unchanged.
+
+\subsection{Leading cost and the role of the state count}
+
+Define
+\begin{align}
+ A&=4(1+1/h),& C&=\frac43+\frac{16}{3h^3},\nonumber\\
+ \Gamma&=(1+1/h)^4,& \beta&=\frac{3-h}{3(1+h)} .
+ \label{eq:basic}
+\end{align}
+For the full family the two-phase optimum is
+\begin{equation}
+ F_2=4a\atanh a+2a\atanh(2a/h).
+ \label{eq:F2}
+\end{equation}
+We give a proof in Sec.~\ref{sec:two}. The first terms are $Aa^2+Ca^4$.
+For $0<h<3$ set
+\begin{equation}
+ \kappa=\frac{1-2h/(3\sqrt{1+h})}{1+4h/3}.
+ \label{eq:kappa}
+\end{equation}
+Set $\kappa=0$ for $h\ge3$.
+
+\begin{theorem}[Weak drive]\label{th:main}
+For fixed $h>0$, as $a\downarrow0$,
+\begin{equation}
+ F_m=Aa^2+(C-\Gamma G_m)a^4+o(a^4),
+ \label{eq:exp}
+\end{equation}
+uniformly in $m=2,3,\ldots,\infty$. The remainder for $m=\infty$ is
+$O_h(a^5)$. For $0<h<3$,
+\begin{align}
+ 0=G_2&<G_3<\cdots<G_\infty,\nonumber\\
+ G_3&=h\left(\frac{1-\sqrt{h/3}}{1+h}\right)^2,
+ &G_\infty&=\frac{4h}3\kappa^2.
+ \label{eq:G}
+\end{align}
+For $h\ge3$ every $G_m$ is zero. The finite coefficients are maxima
+of the probability problem in Eq.~\eqref{eq:reduced}.
+\end{theorem}
+
+Thus for $h<3$ and each fixed $m$, adding one phase strictly decreases
+the optimum once $a$ is sufficiently small. The required smallness can
+depend on $m$. A separate argument in Sec.~\ref{sec:nonattain}, using
+the local structure theorem of Gao and Gao \cite{Gao}, gives
+$F_m>F_\infty$ for all finite $m$ simultaneously at sufficiently small
+fixed $a$. This also covers $2<h<3$, where the limiting decay-rate
+ratio exceeds three.
+
+For the large-count result with $0<h<3$, put
+\begin{equation}
+ \lambda=\kappa^{-1}-1,\quad
+ \theta=\frac{h}{\lambda-2h},\quad
+ b_*=\sqrt{\frac{\lambda}{\lambda-2h}} .
+ \label{eq:jacpar}
+\end{equation}
+Here $\lambda>2h$. The limiting density on $(-b_*,b_*)$ and
+the function governing the size of the gaps are
+\begin{align}
+ p_*(x)&=\frac{(1-x^2/b_*^2)^{\theta-1}}
+                  {b_*\,\mathrm{B}(1/2,\theta)},\nonumber\\
+ M_*(x)&=h\int_x^{b_*}s p_*(s)\,\dd s,\nonumber\\
+ K_h&=\frac{\kappa^2}3\left(\int_{-b_*}^{b_*} M_*^{1/3}\,\dd x\right)^3 .
+ \label{eq:law}
+\end{align}
+Here $\mathrm{B}$ is the beta function. The coordinate $x$ measures
+the local imbalance between entries and exits in units of $a$.
+It is defined precisely in Sec.~\ref{sec:flux}.
+
+\begin{theorem}[Large state counts]\label{th:joint}
+For $0<h<3$, any sequence of finite exact mechanisms whose per-visit
+cost differs from $F_\infty$ by $o(a^4)$ as $a\downarrow0$ has the
+limiting imbalance law $p_*$ after reset reduction. Moreover
+\begin{align}
+ (m-1)^2(G_\infty-G_m)&\longrightarrow K_h,\label{eq:iter}\\
+ \frac{(m-1)^2}{a^4}(F_m-F_\infty)&\longrightarrow \Gamma K_h
+ \label{eq:joint}
+\end{align}
+in Eq.~\eqref{eq:iter} as $m\to\infty$, and in Eq.~\eqref{eq:joint}
+as $m\to\infty$, $a\to0$, $am^2\to0$.
+\end{theorem}
+
+The last restriction matters. An absolute error of order $a^5$ can
+compete with an $a^4/m^2$ gap. We do not infer a large-$m$ rate at
+fixed nonzero $a$.
+
+\subsection{A narrower crossover at four total states}
+
+The fourth-order threshold alone does not decide whether an extra
+phase helps at $h=3$. The following result resolves this question for
+the smallest two budgets. Write $[u]_+=\max(u,0)$.
+
+\begin{theorem}[First extra phase]\label{th:critical}
+For fixed real $\tau$ and $h=3+\tau a$,
+\begin{equation}
+ \lim_{a\to0}\frac{F_2-F_3}{a^6}
+ =\frac4{243}\max_{-1\le y\le1}(1-y^2)[-\tau-8y/3]_+^2 .
+ \label{eq:critical}
+\end{equation}
+At $h=3$ the limit is $64/2187$. For $\tau>8/3$ the two costs are
+equal for sufficiently small $a$. The same equality holds for every
+fixed $h>3$ at sufficiently small $a$.
+\end{theorem}
+
+The sixth-order saving at $h=3$ requires an off-center added phase
+in the construction below. It has occupation of order $a$ and a
+departure rate of order $1/a$. Figure~\ref{fig:hierarchy} contrasts
+this regime with the ordinary fourth-order saving. At the boundary
+$\tau=8/3$ the maximizing location reaches the left endpoint and
+Eq.~\eqref{eq:critical} gives zero. The following result resolves
+the remaining question of strict improvement.
+
+\begin{theorem}[Local boundary]\label{th:boundary}
+In a neighborhood of $(a,h)=(0,3)$ with $a>0$, the inequality
+$F_3<F_2$ holds exactly for $h<h_c(a)$, where $h_c$ is analytic and
+\begin{equation}
+ h_c(a)=3+\frac83 a+\frac7{45}a^2+O(a^3).
+ \label{eq:hc}
+\end{equation}
+Along any approach with $a\to0$ and $\chi=(h_c(a)-h)/a\to0^+$,
+\begin{equation}
+ F_2-F_3\sim \frac4{2187}a^6\chi^3 .
+ \label{eq:inner}
+\end{equation}
+In particular on $h=3+8a/3$ the saving is asymptotic to
+$(4/2187)(7/45)^3a^9$.
+\end{theorem}
+
+Both crossover theorems compare three and four total states. The
+unrestricted cost at these higher orders remains undetermined.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.975\textwidth]{hierarchy.pdf}
+ \caption{Dependence on the kinetic parameters. (a) Fraction
+ $100\,\Gamma G_m/C$ of the two-phase quartic coefficient saved by
+ three phases and by optimization over all finite phase counts.
+ (b) Exact-law three-phase examples of cost $T$ in the crossover
+ $h=3+\tau a$, using the fixed location $y=-1/\sqrt2$ and the
+ occupation in Eq.~\eqref{eq:occupy}. Open symbols give the predicted
+ limits for this location. It maximizes Eq.~\eqref{eq:critical} at
+ $\tau=0$. At the other values it provides a feasible saving.}
+ \label{fig:hierarchy}
+\end{figure*}
+
+
+\subsection{The driven triangle on its original clock}
+\label{sec:triangle}
+
+On a triangle with clockwise rates one and reverse rates $q$, report
+$A$ at one specified vertex and $B$ elsewhere. This is the benchmark
+$P_q$ of Refs.~\cite{Aznagulov,Architecture,Gao}. Each $A$ visit
+restarts the process. The $B$ dwell has mean $2/(1+q)$ in the original
+units, and direct elimination of its two phases gives
+\begin{equation}
+ h=2,\qquad a=\frac{1-q}{1+q},\qquad
+ V_{m+1}(P_q)=\frac{1+q}{3}F_m ,
+ \label{eq:triangle}
+\end{equation}
+where $V_n$ denotes the least rate over at most $n$ total states.
+In particular $V_3=(1-q)\log(1/q)$, as in Ref.~\cite{Architecture}.
+The visit costs for $m=2,3,\infty$ share a leading $6a^2$ and have
+quartic coefficients $2$, $1.9621173071\ldots$, and
+$1.9467891506\ldots$, respectively. Thus
+\begin{equation}
+ \lim_{q\uparrow1}\frac{V_3(P_q)-V_\infty(P_q)}{(1-q)^4}
+ =\frac{\Gamma G_\infty}{24}=0.0022171187\ldots .
+ \label{eq:triangle-limit}
+\end{equation}
+The bound of Gao and Gao \cite{Gao} puts the limit at most at
+$1/144$. Appendix~\ref{sec:witness}
+provides independent finite-drive upper bounds at $q=1/20$ from
+rational networks, without extrapolating the weak-drive expansion.
+
+\section{Fluxes and the two-phase reference}
+\label{sec:flux}
+
+\subsection{Reduction to a reset}
+
+Collapse all $A$ states to one state. Retain the stationary fluxes
+inside $B$, sum the fluxes across the boundary separately at each
+$B$ state, and divide by the corresponding stationary masses to
+obtain rates. The log-sum inequality and deletion of $A$-internal
+edges can only lower the cost \cite{Skinner,Architecture,Gao}.
+The entrance distribution and the killed dynamics in $B$ are
+unchanged. The new $A$ holding time has the prescribed exponential
+law since its mean is the $A$ occupation divided by the visit
+frequency. The reset makes successive complete visits independent.
+These dwell laws determine the entire stationary observation,
+including the length-biased visit containing the time origin. Any
+unused states can be discarded. If the original chain is reducible,
+ergodicity of the observed process implies that each closed class of
+positive stationary mass already gives that same law.
+
+Use row-vector distributions and a killed generator $S$ inside $B$.
+The entrance row $\alpha$, exit column $t$, occupation row $\mu$ per
+visit, and exit flux $\delta$ satisfy
+\begin{align}
+ t&=-S\one,\qquad \mu=\alpha(-S)^{-1},\qquad
+ \delta_i=\mu_i t_i,\nonumber\\
+ \alpha\one&=\delta\one=\mu\one=1,\quad
+ H(u)=\mu\ee^{uS}\one,\quad \alpha t=1-a^2 .
+ \label{eq:reset}
+\end{align}
+The mean dwell being one makes $\mu$ a probability distribution.
+We may restrict to finite cost, hence reciprocal support on each
+edge, including the reset boundary. Define
+\begin{align}
+ \rho_i&=(\alpha_i+\delta_i)/2,\quad
+ \xi_i=(\alpha_i-\delta_i)/(2\rho_i),\nonumber\\
+ C_{ij}&=\mu_i S_{ij}=c_{ij}(1+y_{ij}),\qquad
+ C_{ji}=c_{ij}(1-y_{ij}) .
+ \label{eq:flux}
+\end{align}
+Set $\xi_i=0$ at a missing cut. Internal edges are oriented once,
+$\Delta g=g_i-g_j$ in that orientation, and $\sum_e$ sums over
+those edges. Subscripts on $c,y$ are suppressed in edge sums.
+Write $\rho g=\sum_i\rho_i g_i$ and use products inside expectations
+pointwise. Balance and the cost per visit take the forms
+\begin{align}
+ \rho(\xi g)&=\sum_e c y\,\Delta g,\label{eq:flow}\\
+ F&=4\rho(\xi\atanh\xi)+4\sum_e c y\atanh y .
+ \label{eq:cost}
+\end{align}
+The first term pays for making the exit distribution different from
+the entrance distribution. The second pays for the currents needed
+to maintain that difference.
+
+\subsection{An exact optimum for two phases}
+\label{sec:two}
+
+The short-dwell inequality of Refs.~\cite{Architecture,Gao} can be
+applied twice here. Put $q_i=\sqrt{\alpha_i\delta_i}/\mu_i$.
+The initial density fixes $\mu q^2=1-a^2$. Hence
+\begin{equation}
+ \rho\sqrt{1-\xi^2}=\mu q\le\sqrt{1-a^2}.
+\end{equation}
+As a function of $\sqrt{1-u^2}$, $u\atanh u$ is convex decreasing.
+For example with $u=\tanh v$, $v>0$, its derivative in that
+variable is $-v/\sinh v-\cosh v$. Jensen's inequality gives
+$F_\partial\ge4a\atanh a$ for the boundary cost.
+
+For two phases write $\mu=(p,1-p)$,
+$\alpha=(p+u,1-p-u)$, and $\delta=(p-v,1-p+v)$. The initial
+density fixes $uv=a^2p(1-p)$, and relabeling allows $u,v>0$.
+Both poles in Eq.~\eqref{eq:H} occur, so
+$\operatorname{tr}(-S)=2+h$. The two internal fluxes are fixed by
+the trace and balance,
+\begin{align}
+ C_{12}&=hp(1-p)+pu+(1-p)v,\nonumber\\
+ C_{21}&=hp(1-p)-(1-p)u-pv.
+ \label{eq:pairflux}
+\end{align}
+Let $s=\zeta/a\in(0,1)$, so $h=a(s+s^{-1})$. Consider a second
+pair of boundary distributions with $u'=sv/a$ and $v'=su/a$ at
+the same $p$. Direct multiplication gives
+\begin{align}
+ (1+u'/p)(1+v'/(1-p))&=\frac{s C_{12}}{ap(1-p)},\nonumber\\
+ (1-v'/p)(1-u'/(1-p))&=\frac{s C_{21}}{ap(1-p)} .
+\end{align}
+Both factors in the second line are positive since their product
+is positive and $u'v'/[p(1-p)]=s^2<1$. The cost of this artificial
+boundary is $(s/a)\Jp(C_{12},C_{21})$. Applying the same boundary
+inequality to its deficit $s^2$ gives the lower bound
+$4a\atanh s=2a\atanh(2a/h)$ on the internal cost.
+Both inequalities are saturated by $p=1/2$, $u=v=a/2$. The
+corresponding matrix is
+\begin{equation}
+ S_0=\begin{pmatrix}
+ -1-h/2&h/2+a\\ h/2-a&-1-h/2
+ \end{pmatrix}.
+\end{equation}
+Its determinant, trace, and the values $H(0)=1$, $H'(0)=-1$
+give Eq.~\eqref{eq:H}. This proves Eq.~\eqref{eq:F2} and
+feasibility throughout the parameter range.
+
+\section{Reduction to a scalar probability problem}
+\label{sec:reduce}
+
+The quantity that survives optimization over the hidden graph is
+a saturated linear-response coordinate. On the boundary it is
+$X_i=\xi_i/a$. In the interior, where some phases might never
+touch the reset, we instead measure a conditional persistence from
+each phase,
+\begin{equation}
+ Z=\frac{2+h}{a}\left[\frac{(\Iid-S)^{-1}\one}{\widehat H(1)}
+                         -\one\right].
+ \label{eq:Z}
+\end{equation}
+The resolvent discounts survival at unit rate. Large $Z_i$ indicates
+a phase from which the system stays in $B$ longer than average.
+We will show that $Z$ agrees with $X$ to leading order in boundary
+mean square. In particular there is no need to postulate two-mode
+dynamics separately at each hidden phase. Such a postulate can
+exclude valid realizations \cite{Aznagulov}.
+
+For a probability law $p$ on $\RR$ with mean zero and variance one,
+write $x$ for its identity coordinate and set
+\begin{equation}
+ U(x)=x^2-1,\quad V=pU^2,\quad
+ M_p(s)=h\int_{(s,\infty)}x\,p(\dd x).
+ \label{eq:profile}
+\end{equation}
+The nonnegative function $M_p/h$ is the density of the zero-bias
+distribution \cite{Goldstein}. Equivalently, integration of a
+primitive gives $\int M_p g'=h\,p(xg)$.
+For finite support $x_1<\dots<x_l$, let
+\begin{align}
+ d_i&=x_{i+1}-x_i,\qquad M_i=M_p(x_i),\nonumber\\
+ \cE_p(g)&=\sum_{i=1}^{l-1}\frac{M_i}{d_i}(g_{i+1}-g_i)^2
+           =\inner{g}{H_p g}_p .
+ \label{eq:nearest}
+\end{align}
+The positive Laplacian $H_p$ in $L^2(p)$ satisfies $H_p x=h x$.
+The optimal finite-count coefficient is
+\begin{align}
+ f_p&=(\Iid+H_p)^{-1}U,\qquad
+ G(p)=\beta V-p(U f_p),\nonumber\\
+ G_m&=\max_{\#\supp p\le m}G(p).
+ \label{eq:reduced}
+\end{align}
+Each candidate requires one tridiagonal solve. The term $p(U f_p)$
+is positive unless $x^2$ is constant. It measures the cost of
+accommodating fluctuations in the squared imbalance. The factor
+$\beta$ decides whether those fluctuations offer any competing
+benefit at fourth order.
+
+\subsection{A lower bound insensitive to fast rates}
+\label{sec:energy}
+
+Write $\phi(u)=1-\sqrt{1-u^2}$ in this section. Geometrically
+symmetrize $-S$ by leaving its diagonal unchanged and replacing
+off-diagonal entries by $-\sqrt{C_{ij}C_{ji}}/\mu_i$. Balance gives
+the quadratic form
+\begin{align}
+ \cQ(w)&=\rho w^2+\sum_e c(\Delta w)^2
+                 +2\sum_e c\phi(y)w_iw_j\nonumber\\
+       &\ge(1+\zeta)\mu w^2.
+ \label{eq:ground}
+\end{align}
+To see the last inequality, take the positive right Perron vector
+$r$ in each reciprocal internal component with $Sr=-\omega r$.
+The smallest component decay has positive overlap with both $\mu$
+and $\one$, so $\omega\ge\omega_-$ on every component. Subtracting
+$\omega$ times the squared norm from its form leaves a sum of squares,
+one per edge,
+\begin{equation}
+ \left(\sqrt{C_{ij}r_j/r_i}\,w_i-
+       \sqrt{C_{ji}r_i/r_j}\,w_j\right)^2 .
+ \label{eq:squares}
+\end{equation}
+On a tree the edge ratios can all be matched. The constant trial
+recovers the internal estimate in Ref.~\cite{Gao}. The nonconstant
+trial below is needed at fourth order.
+
+The coefficient inequality
+\begin{equation}
+ u\atanh u\ge 2\phi(u)+u^4/12,\qquad |u|<1
+\end{equation}
+follows termwise from the convergent series. Since
+$\mu q=\sqrt{1-a^2-\var_\mu q}$, Eq.~\eqref{eq:ground} at $w=\one$
+and the boundary inequality give
+\begin{align}
+ F_\partial&\ge4a^2+a^4+4\var_\mu q+\rho\xi^4/3,\nonumber\\
+ F_{\rm int}&\ge4\zeta+\tfrac13\sum_e c y^4 .
+ \label{eq:coarse}
+\end{align}
+The leading coefficient $A$ is already forced.
+
+It suffices to consider sequences with $F\le Aa^2+O(a^4)$, by
+Eq.~\eqref{eq:F2}. Define $Y_e=y_e/a$. Equation~\eqref{eq:coarse}
+and $0\le\phi(u)-u^2/2\le u^4/2$ imply
+\begin{align}
+ \rho X^4+a^{-4}\var_\mu q+\sum_e c Y^4 &= O(1),\nonumber\\
+ \rho X^2=1+O(a^2),\qquad \sum_e c Y^2&=1/h+O(a^2).
+ \label{eq:bounds}
+\end{align}
+The identity $\rho-\mu=\mu(q-1)+\rho\phi(\xi)$, interpreted as a
+signed measure, gives
+\begin{equation}
+ |(\rho-\mu)g|\le O(a^2)(\norm{g}_\mu+\norm{g}_\rho).
+ \label{eq:dual}
+\end{equation}
+All these estimates are independent of the graph size and its
+maximum rate.
+
+\subsection{Alignment of flux and persistence}
+\label{sec:align}
+
+Equations~\eqref{eq:H} and \eqref{eq:reset} give
+\begin{align}
+ \mu Z&=0,\qquad \alpha Z=a,\nonumber\\
+ (\Iid-S)Z&=a\one+(2+h)(\one-t)/a .
+ \label{eq:res}
+\end{align}
+Set $b=(\rho-\mu)Z/a$. Testing against $Z$ in $L^2(\mu)$ and using
+Eq.~\eqref{eq:flow} gives two exact identities,
+\begin{align}
+ \sum_e c(\Delta Z)^2+\mu Z^2+\rho Z^2&=(2+h)(1-2b),\nonumber\\
+ \rho(XZ)=\sum_e c Y\,\Delta Z&=1-b .
+ \label{eq:balances}
+\end{align}
+Testing instead against $Z^3$ bounds $\mu Z^4+\rho Z^4$ uniformly.
+Indeed the elementary identity
+\begin{align}
+ u^3(u-v)={}&(u^4-v^4)/4\nonumber\\
+ &+(u-v)^2(3u^2+2uv+v^2)/4
+\end{align}
+leaves a nonnegative edge term and a boundary term
+$(\alpha+3\delta)Z^4/4\ge\rho Z^4/2$. Thus, with
+$T=\mu Z^4+\rho Z^4$,
+\begin{align}
+ T/2 &\le a\mu Z^3+(2+h)
+ \left[\rho(X Z^3)-\frac{(\rho-\mu)Z^3}{a}\right]\nonumber\\
+ &\le O(T^{3/4}+T^{1/2}).
+\end{align}
+The last step uses Eq.~\eqref{eq:dual} and
+$a\norm Z_\infty=O(1)$, since each discounted survival lies in $[0,1]$.
+
+Now expand the following squares. All terms proportional to $b$
+cancel by Eq.~\eqref{eq:balances},
+\begin{align}
+ h^2\sum_e c(Y-\Delta Z/h)^2&+2\rho(X-Z)^2\nonumber\\
+ &= (\rho-\mu)Z^2+O(a^2)=O(a^2).
+ \label{eq:align}
+\end{align}
+This is the essential constraint on near minimizers. The internal
+current imbalance has to be a gradient of conditional persistence
+to leading order. Very fast hidden transitions obey the same estimate.
+
+
+\subsection{The limiting edge measure}
+\label{sec:edge}
+
+Along a subsequence the laws of $Z$ under $\mu$ and $\rho$ and of
+$X$ under $\rho$ have a common limit $p$, of mean zero, variance one,
+and finite fourth moment. This follows from Eqs.~\eqref{eq:bounds},
+\eqref{eq:dual}, and \eqref{eq:align}. A finite phase cap also caps
+the number of atoms of $p$. To keep track of the order-$a^2$ change
+in mean boundary traffic, put
+\begin{equation}
+ \ell_a=(q-\mu q)/a^2 .
+\end{equation}
+Take a joint weak limit of $(Z,\ell_a)$ under $\mu$ and denote the
+conditional mean of the second variable at $x$ by $\ell(x)$. Then
+$p\ell=0$, $p\ell^2\le\liminf\mu\ell_a^2$, and for bounded continuous
+$g$,
+\begin{equation}
+ \frac{(\rho-\mu)g(Z)}{a^2}
+ \longrightarrow p[(\ell+U/2)g].
+ \label{eq:defect}
+\end{equation}
+In fact $\mu q=1-a^2/2+O(a^4)$ and
+$\rho\phi(\xi)/a^2=\rho X^2/2+O(a^2)$ in total variation.
+The second moments of $\ell_a$ and the fourth moments of $X$ control
+the limit.
+
+Give each unoriented edge mass $c(\Delta Z)^2$, split equally
+between $(Z_i,Z_j)$ and $(Z_j,Z_i)$, to define $\nu_a$ on $\RR^2$.
+For a function $g$ let $Dg(s,t)=[g(s)-g(t)]/(s-t)$, continued by the
+derivative on the diagonal. For every fixed Lipschitz $g$ the flow
+identity and Eq.~\eqref{eq:align} give
+\begin{equation}
+ \int Dg\,\dd\nu_a=h\,\rho[Xg(X)]+O_g(a).
+ \label{eq:zero}
+\end{equation}
+Diagonal values do not affect this finite-$a$ formula. Its error
+follows by replacing $\Delta Z$ by $hY$ in one factor of
+$\sum_e c\,\Delta Z\,\Delta g(Z)$.
+
+The total mass tends to $h$. For smooth $g$ with compactly supported
+derivative, $Dg$ is continuous and vanishes at infinity. Any vague
+limit $\nu$ therefore satisfies
+\begin{equation}
+ \int Dg\,\dd\nu=h\,p[xg(x)] .
+ \label{eq:stein}
+\end{equation}
+Taking nonnegative smooth derivatives increasing to one and anchoring
+the primitives at zero recovers mass $h$. Thus no edge energy escapes
+to infinity. Repeating with derivatives increasing to $3x^2$ gives
+\begin{equation}
+ \int(s^2+st+t^2)\,\dd\nu=h\,p x^4 .
+ \label{eq:cubic}
+\end{equation}
+Define $\cE_\nu(g,k)=\int Dg\,Dk\,\dd\nu$ and
+$\cE_\nu(g)=\cE_\nu(g,g)$. If
+$\mathcal D=\int(s-t)^2\dd\nu$, Eq.~\eqref{eq:cubic} reads
+\begin{equation}
+ 3\cE_\nu(U)+\mathcal D=4h(1+V).
+ \label{eq:identity}
+\end{equation}
+Also $\liminf \sum_e cY^4\ge \mathcal D/h^4$. For instance, set
+$D_R(a)=\int\min\{(s-t)^2,12R^2\}\dd\nu_a$.
+Multiply the tangent inequality for $Y^4$ at $\Delta Z/h$ by
+$\min(1,12R^2/(\Delta Z)^2)$ on each nonzero gap. Cauchy's
+inequality and Eq.~\eqref{eq:align} give
+\begin{equation}
+ \sum_e cY^4\ge D_R(a)/h^4-O_R(a).
+ \label{eq:truncated}
+\end{equation}
+Let $a\to0$ and then $R\to\infty$.
+
+There are two useful consequences of Eq.~\eqref{eq:stein}. Apply it
+to $xk(x)$ and express its divided difference by the product rule.
+Apply it next to a primitive of $(g')^2$ and use the Cauchy inequality
+on every edge interval. These steps yield
+\begin{align}
+ \int[k(s)+k(t)]\dd\nu&=2h\,p(x^2 k)-\cE_\nu(U,k),\nonumber\\
+ \cE_\nu(g)&\le\int_\RR M_p(x)g'(x)^2\,\dd x .
+ \label{eq:interval}
+\end{align}
+For finite support, $M_p$ is constant on each gap. Among extensions
+of given nodal values the integral on the right is smallest for
+linear interpolation, and then equals $\cE_p(g)$. This is how the
+ordered chain in Eq.~\eqref{eq:nearest} enters a bound on every graph.
+
+\subsection{Fourth order and the matching construction}
+\label{sec:fourth}
+
+Use $w_i=1+a^2 k(Z_i)$ in Eq.~\eqref{eq:ground} for a smooth bounded
+test $k$ with compact support. In the cross term,
+$2c\phi(y)/a^2$ differs from $c(\Delta Z)^2/h^2$ by $O(a)$ in
+total variation on the edges. This follows from
+Eqs.~\eqref{eq:bounds} and \eqref{eq:align}. Using
+$\zeta=a^2/h+a^4/h^3+O(a^6)$, Eqs.~\eqref{eq:defect} and
+\eqref{eq:interval} give
+\begin{align}
+ \liminf\frac{F-Aa^2}{a^4}
+ \ge{}&\frac43+\frac4{h^3}+\frac V3+4p\ell^2+
+             \frac{\mathcal D}{3h^4}\nonumber\\
+ &+4\big[-2p(\ell k)-(1+2/h)p(Uk)\nonumber\\
+ &\hspace{15mm}+\cE_\nu(U,k)/h^2-\cE_\nu(k)\big].
+ \label{eq:fourth}
+\end{align}
+In detail, the constant and boundary terms of the trial give
+$-2p[(\ell+U/2)k]+2pk/h$ inside the brackets. The internal
+cross term contributes $-\int[k(s)+k(t)]\dd\nu/h^2$. The remaining
+Dirichlet term is $-\cE_\nu(k)$. Equation~\eqref{eq:fourth} extends
+by smooth cutoffs to functions of at most quadratic growth with
+derivative of at most linear growth, by Eq.~\eqref{eq:cubic} and
+the finite fourth moment of $p$.
+
+Complete the square in $\ell$ and set
+\begin{equation}
+ k=\tfrac12\big[h^{-2}U-(1+1/h)^2 f\big].
+ \label{eq:k}
+\end{equation}
+Using Eq.~\eqref{eq:identity}, the right-hand side of
+Eq.~\eqref{eq:fourth} becomes
+\begin{align}
+ C+4p(\ell-k)^2
+ -\Gamma\big[\beta V-2p(Uf)+p f^2+\cE_\nu(f)\big].
+ \label{eq:certificate}
+\end{align}
+At finite support choose $f$ approaching the interpolant of $f_p$
+in values and in the weighted derivative norm in
+Eq.~\eqref{eq:interval}. Smooth approximations with transitions
+only near the finitely many corners suffice. The upper bound on
+$\cE_\nu(f)$ therefore gives a cost coefficient at least
+$C-\Gamma G(p)$. Indeed
+\begin{equation}
+ G(p)=\min_g\{\beta V-2p(Ug)+p g^2+\cE_p(g)\}.
+ \label{eq:dualG}
+\end{equation}
+For arbitrary support take $f=\kappa U$. When $h<3$,
+$\beta-2\kappa+(1+4h/3)\kappa^2=0$, so the bound becomes
+\begin{equation}
+ C-\Gamma\frac{4h\kappa^2}{3}
+ +4p(\ell-k)^2+\frac{\Gamma\kappa^2}{3}\mathcal D.
+ \label{eq:unbound}
+\end{equation}
+For $h\ge3$, $f=0$ gives at least $C-\Gamma\beta V\ge C$.
+
+We next construct an exact realization attaining the finite-support
+coefficient for any fixed $p$. Use $f=f_p$ in Eq.~\eqref{eq:k}
+and set
+\begin{align}
+ r^\circ&=U/2+k,\qquad b=p(xr^\circ),\qquad \mu_i=p_i,\nonumber\\
+ z_i&=x_i\big(\sqrt{1+a^2b^2}-ab\big),\qquad t_i=1-az_i,\nonumber\\
+ \alpha_i&=p_i(1+az_i+2a^2r^\circ_i).
+ \label{eq:recover}
+\end{align}
+Then $p r^\circ=0$, $\mu z=0$, $\alpha z=a$ and
+$\alpha\one=\delta\one=1$. With $\Delta_i=z_{i+1}-z_i$ and
+$R(z)=-hz-a(1+z^2)$, choose right and left fluxes $P_i,N_i$
+on the $i$th gap recursively,
+\begin{align}
+ P_i\Delta_i-N_{i-1}\Delta_{i-1}&=p_iR(z_i),\nonumber\\
+ P_i-N_i&=\sum_{j\le i}(\alpha_j-\delta_j).
+ \label{eq:recursion}
+\end{align}
+Set missing outer fluxes to zero. The last drift equation follows
+by summation, using $\alpha z=a$ and $\delta z=-a\mu z^2$.
+At $a=0$ both fluxes equal $M_i/d_i>0$. All rates on this support
+are therefore positive for sufficiently small $a$.
+
+Dividing fluxes by the occupations and choosing the diagonal to
+give exits $t$ yields $\mu S=-\alpha$ and
+\begin{equation}
+ S\one=-\one+az,\qquad Sz=-a\one-(1+h)z.
+ \label{eq:span}
+\end{equation}
+This closed two-dimensional evolution proves the exact transform
+in Eq.~\eqref{eq:H}. It is a sufficient construction. The general
+lower bound allowed realizations with no such invariant subspace.
+
+For clarity, the fourth-order equality can be checked without a
+long expansion of logarithms. Let $B_a$ be the self-adjoint operator
+of Eq.~\eqref{eq:ground}. Here $B_0=\Iid+H_p$ and the ground
+eigenvalue of $B_a$ is precisely $1+\zeta$ by tree equality in
+Eq.~\eqref{eq:squares}. Since $y_i/a\to-d_i/h$ and the squared
+step rate at node $i$ is $2h x_i^2-(H_p U)_i$ at zero drive,
+\begin{align}
+ (B_a-1-\zeta)\one
+ =a^2[r^\circ+U/h-H_pU/(2h^2)]+O(a^3).
+\end{align}
+Equation~\eqref{eq:k} gives
+$(\Iid+H_p)k=H_pU/(2h^2)-(1/2+1/h)U$.
+The residual on $\one+a^2k$ is thus $O(a^3)$. The positive spectral
+gap above the simple ground state for this fixed graph makes the
+quadratic-form slack $O(a^6)$. Moreover,
+$q=1+a^2(r^\circ-x^2/2)+O(a^3)$, so $\ell_a\to k$. Equation~\eqref{eq:span}
+gives $Z=z$. All scalar Taylor bounds used above are equalities
+through order four, and the graph realizes the nearest-neighbor
+energy. This proves the matching coefficient $C-\Gamma G(p)$.
+
+
+\section{Solving the optimization over probability laws}
+\label{sec:solve}
+
+On a two-point support $U$ is proportional to $x$, so
+$G=(\beta-1/(1+h))V\le0$. The symmetric law on $\{-1,1\}$
+attains zero. When $h\ge3$, $\beta\le0$ gives the same optimum at
+every count. In this section assume $0<h<3$.
+
+\subsection{Exact deficit and existence of finite maximizers}
+
+Define $D_p=\sum_i M_i d_i^3$. Integrating $4x^2 M_p(x)$ over
+the gaps and comparing with the squared secant slope of $U$ gives
+\begin{equation}
+ \cE_p(U)=4h(1+V)/3-D_p/3 .
+\end{equation}
+The trial $\kappa U$ in Eq.~\eqref{eq:dualG} then yields the
+identity
+\begin{align}
+ \frac{4h}3\kappa^2-G(p)
+   =\frac{\kappa^2}3D_p+\norm{f_p-\kappa U}_{\Iid+H_p}^2 .
+ \label{eq:gap}
+\end{align}
+The squared norm includes both the $L^2(p)$ norm and the energy.
+The first term on the right is the loss from finite spacings.
+The second measures how far $U$ is from an eigenfunction with
+eigenvalue $\lambda$.
+
+A maximizer exists at every finite cap. To prove this without
+excluding vanishing weights or remote nodes, let
+$b_0=1/(1+4h/3)$. Testing Eq.~\eqref{eq:dualG} with $b_0 U$
+gives $G\le(\beta-b_0)V+4h b_0^2/3$, where $\beta-b_0<0$.
+A maximizing sequence thus has bounded fourth moment. Its weak
+limit retains mean and variance and cannot gain atoms beyond the cap.
+For upper semicontinuity test with $b_0 U+g$ for smooth compactly
+supported $g$ and bound the energy by the integral in
+Eq.~\eqref{eq:interval}. This bounds $G$ by
+\begin{align}
+ &(\beta-b_0)V+4h b_0^2/3+2(b_0-1)p(Ug)+pg^2\nonumber\\
+ &\qquad+\int M_p(x)\big[4b_0xg'(x)+g'(x)^2\big]\,\dd x .
+ \label{eq:usc}
+\end{align}
+All terms other than $V$ pass to the limit by uniform integrability
+of the first moment and pointwise convergence of $M_p$ away from
+atoms. The negative coefficient of $V$ controls any fourth moment
+lost in the limit. At the limiting distribution one can approximate
+the linear interpolant of its minimizer by functions $b_0U+g$,
+since $M_p$ vanishes outside the support hull. This proves upper
+semicontinuity along the sequence and hence existence.
+
+\subsection{The first extra phase}
+
+On three points $s<y<t$, write $b=p x^3$. Besides $1$ and $x$ the
+remaining eigenfunction is $Q=U-bx$. Denote its eigenvalue by $\ell$.
+At either outer node the equation $H_pQ=\ell Q$ reads
+\begin{equation}
+ (\ell-h)(x^2-bx)-hyx-\ell=0.
+\end{equation}
+This excludes $\ell=h$ and gives $st=-\ell/(\ell-h)<0$, hence
+$\ell>h$. Put $R_0=\ell/(\ell-h)$. Then $s+t=b+(R_0-1)y$.
+Averaging $x(x-s)(x-y)(x-t)=0$ gives
+$pQ^2=(R_0-1)(1+by-y^2)$. Thus
+\begin{align}
+ G&=-\frac{h b^2}{3(1+h)}+\Delta(\ell)(1+by-y^2),\nonumber\\
+ \Delta(\ell)&=\frac{h}{\ell-h}\left(\beta-\frac1{1+\ell}\right).
+ \label{eq:three}
+\end{align}
+A positive gain requires $\Delta>0$. In that case
+$1+by-y^2\le 1+b^2/4$ and
+$\Delta<h/[(1+h)(1+\ell)]$ since $\beta<1/(1+h)$.
+It follows that $G\le\Delta$, with equality precisely at $b=y=0$.
+The symmetric law on $0,\pm\sqrt{R_0}$ with total outer weight
+$1/R_0$ realizes each $\ell>h$. The maximum is at
+$1+\ell=(1+h)/(1-\sqrt{h/3})$, giving Eq.~\eqref{eq:G}. The
+uniqueness here concerns the limiting three-point law.
+
+\subsection{Why every fixed additional phase helps}
+\label{sec:insert}
+
+Take a maximizing distribution with $l\ge3$ positive weights.
+Allow both the weights and the distinct locations to vary. The
+constraints on mass and the first two moments have independent
+gradients, since a quadratic vanishing with its derivative at
+every node is zero. In differentiating Eq.~\eqref{eq:dualG} one
+can keep the optimal nodal values of $f=f_p$ fixed. Extend $f$
+linearly across each gap, with slopes $v_i$, and put
+$I(x)=\int_{x_1}^x f'(s)^2\dd s$. For a quadratic $P$ of
+multipliers define
+\begin{equation}
+ W(x)=\beta U^2-2Uf+f^2+hx I(x)-P(x).
+ \label{eq:W}
+\end{equation}
+Use the right tail formula for $M_i$ also off the constraint
+surface. Weight stationarity gives $W(x_j)=0$. Moving an interior
+node with its nodal value fixed gives
+\begin{align}
+ 0={}&4x_j(\beta U_j-f_j)+h I(x_j)-P'(x_j)\nonumber\\
+    &+(M_j v_j^2-M_{j-1}v_{j-1}^2)/p_j .
+\end{align}
+The linear system for $f$ gives
+$p_j(U_j-f_j)=M_{j-1}v_{j-1}-M_jv_j$.
+Since $M_{j-1}-M_j=hp_j x_j$, the right derivative of
+Eq.~\eqref{eq:W} is
+\begin{equation}
+ W'_+(x_j)=\frac{M_{j-1}}{p_j}(v_j-v_{j-1})^2 .
+ \label{eq:kink}
+\end{equation}
+At least one slope changes. Otherwise $(\Iid+H_p)f$ would be
+affine, whereas $U$ is quadratic on at least three points.
+
+Choose a new point with $W>0$ just to the right of such a node.
+Give it mass $\ep$ and adjust three old weights to preserve all
+three moments, using the nonsingular Vandermonde matrix. At zero
+new mass the energy-minimizing new value of $f$ is exactly the
+linear interpolation. The enlarged quadratic problem still has an
+invertible Hessian because the two adjacent conductances are
+positive and the old masses anchor the constant mode. The derivative
+of $G$ is therefore the new value of $W$, as the adjusted old weights
+multiply zeros. This is strictly positive. Equation~\eqref{eq:three}
+already shows $G_3>G_2$. By induction each finite maximizer uses
+the entire budget and every adjacent inequality is strict.
+
+\subsection{The limiting law and its recovery}
+\label{sec:jacobi}
+
+Consider a sequence with $G(p)$ approaching $4h\kappa^2/3$.
+Replace $b_0$ by $\kappa$ in the calculation of Eq.~\eqref{eq:usc}
+with the coefficient of $V$ now
+$\beta-2\kappa+(1+4h/3)\kappa^2=0$. Varying $g$ with either sign
+shows that every weak limit obeys
+\begin{equation}
+ \lambda\,p(Ug)=\int 2x M_p(x)g'(x)\,\dd x.
+ \label{eq:jacobi}
+\end{equation}
+The same condition holds for any unrestricted network sequence
+saturating Eq.~\eqref{eq:unbound}. Indeed, retain the zero square
+there at the optimal test and vary $f$ around $\kappa U$ in
+Eq.~\eqref{eq:certificate}, using the upper integral bound on
+$\cE_\nu(f)$. Since $\dd M_p=-hx\,p(\dd x)$,
+Eq.~\eqref{eq:jacobi} is equivalent to
+\begin{equation}
+ [\lambda-(\lambda-2h)x^2]p(\dd x)=2M_p(x)\dd x .
+ \label{eq:jacobiODE}
+\end{equation}
+The identity $\lambda>2h$ follows from Eq.~\eqref{eq:kappa}.
+Nonnegativity restricts the support to $[-b_*,b_*]$.
+In the interior, $M_p$ solves a first-order equation with solution
+proportional to $(b_*^2-x^2)^\theta$. Its one-sided endpoint limits
+vanish. The derivative measure thus excludes any endpoint atom.
+Normalization gives Eq.~\eqref{eq:law} and
+\begin{equation}
+ M_*(x)=\frac{h b_*}{2\theta\,\mathrm B(1/2,\theta)}
+             (1-x^2/b_*^2)_+^\theta .
+ \label{eq:Mstar}
+\end{equation}
+This is the stationary weight of a Jacobi diffusion
+\cite{Pearson} in the following sense. The continuum operator
+$-p_*^{-1}(M_* g')'$ has linear drift in the corresponding
+Markov generator and a quadratic diffusivity $M_*/p_*$. Its first
+two nonconstant polynomial eigenfunctions are $x$ and $U$.
+The limit identifies a distribution of a projected coordinate.
+It does not identify a unique microscopic process.
+
+To attain this limit, take $n=m-1$ gaps and quantile nodes
+$-1=y_0<\dots<y_n=1$ of the symmetric density
+\begin{equation}
+ g_\epsilon(y)\ \propto\ (1-y^2)^{\theta/3}+\epsilon,
+ \qquad -1\le y\le1,
+ \label{eq:mesh}
+\end{equation}
+for fixed $\epsilon>0$. The largest gaps are at the ends. Put
+\begin{align}
+ b_n^2&=\frac{\lambda}{\lambda-2h+h(y_1-y_0)},\quad x_i=b_n y_i,
+ \nonumber\\
+ P_i&=\lambda-(\lambda-2h)x_i^2,\qquad d_i=x_{i+1}-x_i.
+\end{align}
+Construct a reference birth-death chain with inward endpoint rates
+$h b_n/d_0$ and interior right and left rates
+\begin{align}
+ r_i^+&=\frac{P_i-hx_i d_{i-1}}{d_i(d_i+d_{i-1})},\qquad
+ r_i^-=\frac{P_i+hx_i d_i}{d_{i-1}(d_i+d_{i-1})}.
+ \label{eq:birth}
+\end{align}
+They are strictly positive since $P_i>P_0=h b_n d_0$ inside.
+Its positive Laplacian satisfies $Hx=h x$, $HU=\lambda U$,
+including at the endpoints. Its stationary law $p_m$ therefore
+has the correct mean and variance. Reversibility and the linear
+eigenfunction force $H=H_{p_m}$. Hence $f_{p_m}=\kappa U$
+exactly and only the spacing term remains in Eq.~\eqref{eq:gap}.
+Since $D_{p_m}\le h\max_i d_i^2$, the bound is attained in the
+limit and $p_m$ converges to $p_*$.
+
+The upper and lower bounds now prove Eq.~\eqref{eq:exp} for
+every fixed $m$ and for $\infty$. Uniformity follows by squeezing
+all $m\ge M$ between the costs at $M$ and $\infty$, choosing $M$
+large to make $G_\infty-G_M$ small, and handling the remaining
+finitely many counts individually. This argument concerns absolute
+errors after division by $a^4$.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.975\textwidth]{jacobi.pdf}
+ \caption{Recovery by finite birth-death chains.
+ (a) Cumulative probability of the projected coordinate at $h=2$.
+ The limiting density is integrably singular at both endpoints.
+ (b) Spacing deficit scaled by the predicted large-count constant.
+ Symbols use the feasible quantile meshes with $\epsilon=0$ in
+ Eq.~\eqref{eq:mesh}. Each gives a lower bound on $G_m$. The proof takes
+ positive regularization to zero after the mesh limit to control
+ endpoint errors.}
+ \label{fig:jacobi}
+\end{figure*}
+
+\subsection{The inverse-square gap and the price of a state}
+
+For $n$ gaps, H\"older's inequality and the piecewise constancy
+of $M_p$ give
+\begin{equation}
+ n^2 D_p\ge\left(\int M_p(x)^{1/3}\,\dd x\right)^3 .
+ \label{eq:holder}
+\end{equation}
+Use Eq.~\eqref{eq:gap} for the maximizing laws and Fatou's lemma
+to obtain the lower bound in Eq.~\eqref{eq:iter}. For the quantile
+nodes with fixed $\epsilon>0$, the scaled spacing $n d_i$ converges
+uniformly to $b_*/g_\epsilon(x/b_*)$ under the natural rescaling
+of each interval. Therefore
+\begin{equation}
+ n^2D_{p_m}\longrightarrow
+ b_*^2\int_{-b_*}^{b_*}\frac{M_*(x)}{g_\epsilon(x/b_*)^2}\,\dd x .
+\end{equation}
+Taking $\epsilon\downarrow0$ by dominated convergence gives the
+matching bound. The cube-root density is familiar from scalar
+quantization \cite{Gray}. The density here is proportional to the cube root of the
+cumulative signed current $M_*$. The integral
+in Eq.~\eqref{eq:law} equals
+$b_*M_*(0)^{1/3}\mathrm B(1/2,1+\theta/3)$.
+Figure~\ref{fig:jacobi} illustrates convergence of the discrete laws and costs.
+Appendix~\ref{sec:joint} controls the remainder on graphs of
+unbounded size and proves Eq.~\eqref{eq:joint}.
+
+For a price $\eta a^4$ per used state per visit, define the excess
+\begin{equation}
+ \mathcal P=\min_{m\ge2}\{F_m+\eta a^4(m+1)\}-F_\infty .
+\end{equation}
+Take $0<h<3$, $\eta\to0$ and $a=o(\eta^{2/3})$. Any optimal
+count satisfies
+\begin{align}
+ m&\sim(2\Gamma K_h/\eta)^{1/3},\nonumber\\
+ \mathcal P&\sim3a^4(\Gamma K_h/4)^{1/3}\eta^{2/3}.
+ \label{eq:price}
+\end{align}
+Indeed, a trial at the indicated count bounds every minimizing
+count by a constant multiple of it. The strict fixed-count gap
+forces the optimizer to diverge. The joint limit then applies
+along the optimizer, and minimizing the sum of an inverse square
+and a linear price gives Eq.~\eqref{eq:price}. The state price
+is a resource constraint as in Ref.~\cite{Aznagulov}. A physical
+device would require an independent model for that price.
+
+
+\section{A consequence for nonattainment}
+\label{sec:nonattain}
+
+The fixed-budget expansion leaves a logical possibility. For any
+particular small $a$ a very large finite mechanism could attain the
+unrestricted infimum. A separate necessary condition for a true
+finite optimizer excludes that possibility in the following range.
+
+\begin{corollary}\label{cor:nonattain}
+Assume the structural result of Gao and Gao
+\cite[Proposition 2.2]{Gao}. For each fixed $0<h<3$ there is a
+positive $a_0(h)$ such that $F_m>F_\infty$ for every finite $m$
+whenever $0<a<a_0(h)$.
+\end{corollary}
+
+\prooftext
+The cited result requires a simple strictly dominant real pole and
+an internally irreducible reference with positive cuts and reciprocal
+support. Equations~\eqref{eq:poles} and the two-phase reference
+supply both. The structural proposition is stated without the
+additional rate-ratio condition used in the final nonattainment
+theorem of Ref.~\cite{Gao}. In each internal component of a putative
+finite optimizer it implies either reversibility or a single pair
+of positive hazards $u\pm v$ interchanged between forward and
+reverse exit rates. In particular $X^2$ is constant in each
+component, including zero in a reversible one.
+
+Suppose there were finite optimizers along $a\to0$. Theorems
+\ref{th:main} and \ref{th:joint}, with the square retained in
+Eq.~\eqref{eq:unbound}, force $p=p_*$ and
+$\ell=dU$, where
+\begin{equation}
+ d=\tfrac12[h^{-2}-(1+1/h)^2\kappa]>0 .
+ \label{eq:d}
+\end{equation}
+The slack of Eq.~\eqref{eq:ground} at $w=\one$ is nonnegative
+component by component and totals $O(a^4)$ by Eq.~\eqref{eq:bounds}.
+Weight each component by any bounded continuous $\psi(X^2)$ and
+divide by $a^2$. In the weighted edge term use
+\begin{align}
+ \sum_e c Y^2\psi
+ &=h^{-1}\sum_e cY\,\Delta Z\,\psi+O(a)\nonumber\\
+ &=h^{-1}\rho[X Z\psi]+O(a)
+\end{align}
+because $\Delta\psi=0$. Equation~\eqref{eq:defect} holds also
+with bounded continuous tests of $X$ in place of $Z$, by
+Eq.~\eqref{eq:align}, the total variation estimate on $\mu-\rho$,
+and the bounded second moment of $\ell_a$. The limit of the
+weighted slack therefore gives
+\begin{equation}
+ (d+1/2+1/h)\,p_*[U\,\psi(x^2)]=0 .
+\end{equation}
+Choosing $\psi(s)=(s-1)/(1+s)$ contradicts Eq.~\eqref{eq:law}.
+Fixed-cap attainment \cite{Aznagulov,Gao} turns this obstruction
+into the strict inequalities in the corollary.
+\qedmark
+
+Gao and Gao \cite[Theorem 1.1]{Gao} treat
+$\omega_+\le3\omega_-$ for the full range of admissible drives
+in that region. For $2<h<3$ and small $a$ this inequality fails,
+while the limiting distribution argument still applies. None of
+the coefficient formulas or the crossover below relies on the
+external structural proposition.
+
+\section{The first extra phase at the quartic threshold}
+\label{sec:crossover}
+
+For three $B$ phases we can go further because the missing
+relaxation mode has only one direction in which to cancel after
+time reversal is allowed. This yields an exact scalar formulation
+and a way to keep track of the next-order cost when an added phase
+has very small occupation.
+
+\subsection{A two-dimensional invariant subspace at three phases}
+
+The moments $\mu S^k\one$ have a Hankel matrix of rank two by
+Eq.~\eqref{eq:H}. For three phases its leading $3\times3$ block
+factors into the observability matrix with rows $\mu S^j$ and the
+reachability matrix with columns $S^j\one$, $j=0,1,2$. One factor
+must be singular. With the adjoint in $L^2(\mu)$, reversing the
+chain interchanges the two roles. It preserves both the cost and
+the stationary renewal law. We may therefore assume
+$\one,S\one,S^2\one$ linearly dependent. The span has dimension
+two because both visible poles occur. Choosing
+$z=(\one-t)/a$ gives Eq.~\eqref{eq:span} by the two required
+eigenvalues. In particular $Z=z$. This argument applies to at most
+three phases. In higher dimensions cancellations need not be
+one-sided \cite{Aznagulov}.
+
+Merge equal $z$ values by summing masses and fluxes. For a long
+edge with fluxes $P,N$ spanning two successive distances $d_1,d_2$,
+let $d'=d_1+d_2$ and $j=P-N$. Replace the edge by two pairs,
+\begin{align}
+ &(P d'/d_1,\ P d'/d_1-j),\nonumber\\
+ &(N d'/d_2+j,\ N d'/d_2).
+ \label{eq:split}
+\end{align}
+The currents agree. The two inner fluxes multiplied by their
+respective distances both equal $P d_2+N d_1$, so the intermediate
+drift is unchanged. The endpoint drifts are also unchanged and
+the two log ratios add to $\log(P/N)$. Pooling fluxes on each
+shorter edge can only lower cost. Repetition reduces any model
+obeying Eq.~\eqref{eq:span} to an ordered chain. The argument also
+covers disconnected supports with zero currents on missing gaps.
+
+\subsection{An exact identity for the cost}
+
+On an ordered chain let $r_i=\alpha_i/\mu_i$ be the reverse exit rate.
+The forward exit rate is $t_i=1-az_i$. On each interval
+$(z_i,z_{i+1})$ define
+\begin{equation}
+ j=P_i-N_i,\qquad W(z)=P_i\Delta_i-j(z-z_i).
+ \label{eq:affine}
+\end{equation}
+Extend both by zero outside the hull. Viewing $\mu$ as an atomic
+measure on the nodes, Eq.~\eqref{eq:recursion} is equivalent to
+\begin{align}
+ \dd j&=(r-t)\dd\mu,\qquad \dd W=-j\,\dd z+R\,\dd\mu,\nonumber\\
+ F&=\int\Jp(r,t)\,\dd\mu+\int\frac{j^2}{W}\,\dd z .
+ \label{eq:cont}
+\end{align}
+Indeed the endpoint values of $W$ on the interval are
+$P_i\Delta_i$ and $N_i\Delta_i$. The integral of $j^2/W$ is
+$j\log(P_i/N_i)$, with zero understood on a missing edge.
+For the two-phase optimum $j=-a$ and $W=h/2+az$ on $(-1,1)$.
+
+On the reference interval $[-1,1]$ choose
+\begin{align}
+ \Phi(z)&=-\frac{2a}{h+2az},\qquad
+ \cA(z)=\Phi(z)+A_0,\nonumber\\
+ \cB(z)&=\log(h+2az)+A_0z+B_0,\nonumber\\
+ A_0&=-2\atanh a-\frac{2a}{1-a^2}-\atanh(2a/h),\nonumber\\
+ B_0&=\frac{2a^2}{1-a^2}-\tfrac12\log(h^2-4a^2).
+ \label{eq:potential}
+\end{align}
+Extend $\Phi$ by its two constant endpoint values outside $[-1,1]$.
+Continue $\cA,\cB$ continuously using $\cA'=\Phi^2$ and
+$\cB'=\cA-2\Phi$, which also hold on the reference interval.
+Completing the square in $j^2/W$ and integrating by parts using
+Eq.~\eqref{eq:cont} replaces the term
+$\int(2\Phi j-\Phi^2 W)\dd z$ by
+$\int[\cA R+\cB(r-t)]\dd\mu$.
+
+For each $z$ with $t>0$ let $r_0=t v$ minimize
+$\Jp(r,t)+\cB(r-t)$, so
+$\log v+1-1/v+\cB=0$. Its minimum is
+$-t(v+v^{-1}-2)$. Write $E_i\ge0$ for the excess of the actual
+value above this minimum. At a missing cut, $r_i=t_i=0$, use
+$r_0=E_i=0$ with $\Jp(0,0)=0$. Define
+\begin{align}
+ P_0&=4a^3/(1-a^2)+2a-h A_0,\nonumber\\
+ D(z)&=\cA R-t(v+v^{-1}-2)-F_2-P_0 z .
+ \label{eq:D}
+\end{align}
+Because $\mu\one=1$ and $\mu z=0$, the exact decomposition is
+\begin{equation}
+ F-F_2=\sum_i\mu_i[D(z_i)+E_i]
+       +\int W(j/W-\Phi)^2\,\dd z .
+ \label{eq:criticaldual}
+\end{equation}
+Here $\Phi$ is the ratio $j/W$ of the two-phase reference. This
+choice makes the last square vanish there.
+
+Inside $(-1,1)$ the quantity $K=(h+2az)j+2aW$ is constant on
+each open gap. There the square in Eq.~\eqref{eq:criticaldual} integrates
+$K^2/[(h+2az)^2W]$. Its jumps are
+\begin{align}
+ [K]_i&=\mu_i[Q_0(z_i)+(h+2az_i)(r_i-r_0(z_i))],\nonumber\\
+ Q_0(z)&=(h+2az)(r_0-t)+2aR(z).
+ \label{eq:Kjump}
+\end{align}
+At $z=\pm1$, direct substitution gives $r_0=1+az$,
+$D=D'=0$ and $Q_0=0$. Set $w=az$ and $u=w^2-a^2$.
+Taylor expansion jointly in $w,a$ gives
+\begin{align}
+ D(z)&=u^2[-\Gamma\beta+c_5(h)w+O(a^2+w^2)],\nonumber\\
+ c_5(h)&=\frac{2(h+1)^3(h^2-3h+4)}{3h^5},\nonumber\\
+ r_0(z)&=1+w+u[1+h^{-2}+O(a+|w|)],\nonumber\\
+ Q_0(z)&=u[(h+1)^2/h+O(a+|w|)] .
+ \label{eq:expD}
+\end{align}
+These expansions use the analytic formulas of
+Eq.~\eqref{eq:potential}, before the exterior continuation. They
+are local in $w$ and uniform for $h$ near three. To check
+the factorization, $\cA/a$ and $P_0/a$ extend analytically at $a=0$
+in these variables. The double zeros at $w=\pm a$ supply $u^2$
+in $D$, and the remaining analytic factor is even in $a$ at fixed
+$w$. Its constant and linear coefficients in $w$ can be obtained
+at $a=0$ by using the trial $r=1+w+(1+h^{-2})w^2$.
+The stationarity error is $O(w^3)$, so this substitution changes
+the minimized value only at order $w^6$.
+
+
+\subsection{Why an off-center insertion matters}
+
+At $h=3+\tau a$, $-\Gamma\beta=(64/243)\tau a+O(a^2)$
+and $c_5(3)=512/729$. A node with fixed location $y$ has a local
+term in Eq.~\eqref{eq:expD} of order $a^5(1-y^2)^2$ with sign
+set by $\tau+8y/3$. Its occupation also changes the constant
+$K$ across the node and costs the square of that change. A mass
+of order $a$ balances the two effects. The sign-sensitive term
+explains why a symmetric insertion at zero misses the leading
+gain at $h=3$. For the bounded trial constructions here and
+below we use the analytic formulas of Eq.~\eqref{eq:potential}
+on their entire hulls, which satisfy $h+2az>0$. The identity
+\eqref{eq:criticaldual} remains exact with this choice. The
+constant continuation is for the lower bounds on arbitrary models.
+
+For an explicit construction fix $-1<y<1$ and assign mass
+$\ep=c a$ there with $c>0$. Define $D_0$ and the two outer
+locations $s,t'$ by
+\begin{equation}
+ D_0=\frac{\ep(1-y^2)}{1-\ep(1+y^2)},\quad
+ s+t'=D_0 y,\quad st'=-(1+D_0).
+ \label{eq:criticalnodes}
+\end{equation}
+Choose the two remaining masses by normalization and mean zero.
+These three nodes have variance one and zero third moment, by the
+quadratic equation for $s,t'$. They have positive weights for small
+$a$. Use Eq.~\eqref{eq:recover} with $x=z$ and
+$f=U/(1+\ell)$, $\ell=h(1+D_0)/D_0$ as in Eq.~\eqref{eq:three}.
+The drift recursion stays positive even as the central mass vanishes.
+At $a=0$ the two gaps have fluxes $h/[2(1+y)]$ and
+$h/[2(1-y)]$ in both directions. Their ratios to the central
+occupation diverge as $1/a$.
+
+In this construction $r_i-r_0(z_i)=O(a^3|U(z_i)|)$ and
+$\mu U^2=O(a)$. Thus $\sum_i\mu_i E_i=O(a^7)$.
+The two gap values $K_1,K_2$ obey
+\begin{align}
+ (K_2-K_1)/a^3&\longrightarrow (16/3)c\,U(y),\nonumber\\
+ \int K\,\dd z&=-\int z\,\dd K=O(a^4)
+ \label{eq:Kfit}
+\end{align}
+by Eq.~\eqref{eq:Kjump}, $\mu(z U)=0$, and $\mu|U|=O(a)$.
+The second relation minimizes the weighted sum of squared gap
+values at the order required. Also $W\to3/2$ uniformly on both
+gaps. Substitution gives the constructed cost $T$,
+\begin{align}
+ \lim_{a\to0}\frac{T-F_2}{a^6}
+ =\frac{64}{243}(1-y^2)^2
+ \left[(\tau+8y/3)c+4(1-y^2)c^2\right].
+ \label{eq:criticaltrial}
+\end{align}
+Its minimizing nonnegative occupation parameter is
+\begin{equation}
+ c=\frac{[-\tau-8y/3]_+}{8(1-y^2)} .
+ \label{eq:occupy}
+\end{equation}
+Zero means keep two phases. Maximizing the gain over $y$ gives
+the right side of Eq.~\eqref{eq:critical}. At $\tau=0$ the choice
+is $y=-1/\sqrt2$, $c=\sqrt2/3$. The matching lower bound for
+all mechanisms with four total states is proved in
+Appendix~\ref{sec:criticalproof}. Its estimates allow vanishing
+masses, colliding locations, and unbounded locations.
+
+\subsection{Where the saving disappears}
+\label{sec:innerMain}
+
+The onset can be located by varying the occupation of a phase
+infinitesimally close to $z=-1$. Define the analytic function
+\begin{align}
+ Q_*(a,h)&=\left.\frac{D(z)}{(w^2-a^2)^2}\right|_{w=-a}
+     =\left.\frac{\partial_w^2 D(w/a)}{8a^2}\right|_{w=-a}.
+ \label{eq:qstar}
+\end{align}
+Here the quotient is evaluated by continuation. With
+$H_0=h-2a$ and $B_1=2/H_0+A_0/a$, differentiation of
+Eq.~\eqref{eq:D} gives
+\begin{align}
+ 8a^2 Q_*=-\frac{8a}{H_0^2}
+    -\frac{2(1-a)}{1+a}B_1-\frac{(1-a)^2}2 B_1^2 .
+ \label{eq:qformula}
+\end{align}
+One uses $\partial_w v=-v^2(\partial_w\cB)/(1+v)$ and
+$v=(1-a)/(1+a)$ at the endpoint. Equations~\eqref{eq:expD}
+and \eqref{eq:qformula} give
+\begin{align}
+ \partial_h Q_*(0,3)&=64/243,\nonumber\\
+ Q_*(a,3+8a/3)&=-448a^2/10935+O(a^3).
+\end{align}
+Hence $Q_*(a,h_c(a))=0$ defines an analytic curve with the
+expansion in Eq.~\eqref{eq:hc}. On $[-1,1]$, as $(a,h)\to(0,3)$, we have
+\begin{align}
+ D(z)&=a^4 U(z)^2[Q_*+a(z+1)B(z)],\nonumber\\
+ B(z)&\longrightarrow512/729
+ \label{eq:localQ}
+\end{align}
+uniformly for the interior formula. Thus a phase just to the
+right of $-1$ has negative
+local cost if $Q_*<0$. We show how to keep the excess $E_i$
+exactly zero when inserting it. This matters when the gain can
+be smaller than any prescribed power of $a$.
+
+Write
+\begin{align}
+ r_0(z)&=1+az+a^2U(z)L(z),\nonumber\\
+ L(z)&=C_0+a z C_1+O(a^2),\qquad C_0=1+h^{-2},\nonumber\\
+ C_1&=\frac{2(h^3+3h-2)}{3h^3} .
+ \label{eq:Linner}
+\end{align}
+This expansion follows from the stationarity equation for $v$.
+For mass $\ep$ at $y$ near $-1$, choose the outer two positions
+and the remaining weights so that $\mu\one=1$, $\mu z=0$ and
+\begin{align}
+ \mu(UT_0)&=\mu(UT_1)=0,\nonumber\\
+ T_0&=1+azL,\qquad T_1=(L-C_0 T_0)/a.
+ \label{eq:regular}
+\end{align}
+These constraints impose $\mu r_0=1$ and $\mu(zr_0)=a$, as
+required by Eq.~\eqref{eq:recursion} for $\alpha_i=\mu_i r_0(z_i)$.
+At $a=0$ we have $T_0=1$ and $T_1=(C_1-C_0^2)z$, where
+$C_1-C_0^2=-(h+1)^2(h^2-2h+3)/(3h^4)\ne0$.
+At $\ep=0$ the outer positions are $\pm1$. In the last two
+moment equations their derivatives give independent rows
+proportional to $(-1,1)$ and $(1,1)$ at $a=0$. One remaining
+weight is fixed by the mean. The implicit function theorem
+therefore supplies analytic positions and weights.
+
+For $\ell=y+1>0$ small this gives
+\begin{equation}
+ z_1+1=O(\ep\ell),\qquad z_3-1=O(\ep\ell^2).
+ \label{eq:shift}
+\end{equation}
+Indeed both shifts vanish for $\ep=0$ or $\ell=0$. When $\ell=0$
+the derivative of the right position is zero, since the first
+variation of all moments is canceled by $\mu_1 z_1'=-\ep$ at
+fixed weights. Both gap fluxes are positive by the endpoint
+drifts. In particular the left flux grows as $1/\ell$ and the
+corresponding current stays bounded. With $\ell$ fixed, the
+derivative of $F-F_2$ at $\ep=0$ is precisely $D(y)$.
+The endpoint terms have double zeros and the integral square
+is of second order. This proves strict gain for $Q_*<0$.
+
+The near-boundary optimum is approached with
+$\ep=a/3$ and $\ell=\chi/8$. Appendix~\ref{sec:criticalproof}
+proves the converse for $Q_*\ge0$. Appendix~\ref{sec:innerProof}
+derives the sharp near-boundary saving.
+
+\section{Discussion}
+
+The observable parameter $a^2$ quantifies a deficit of immediate
+returns. It forces a difference in the entrance and exit traffic
+and, by stationarity, a flow inside the observed block. Their
+leading costs depend only on the size of the deficit and the
+second relaxation scale. The advantage of extra states first
+appears when the nonlinear costs of distributing the current among
+edges and varying the local escape rates can be distinguished.
+
+For $h<3$, finite networks approximate a continuous distribution
+of conditional persistence. The state count affects the optimum
+through an integral over the current carried across each coordinate
+level. Regions with large current benefit from finer spacing.
+At $h=3$ the limiting law collapses to two atoms. A rare phase
+at an asymmetric location then captures a smaller saving that a
+regular expansion at fixed positive occupations would miss.
+Near the boundary of strict improvement, this extra phase
+approaches one of the original phases in persistence. Its short
+distance in this coordinate reduces both its gain and the penalty
+for changing the current. Their balance gives the cubic law in
+Eq.~\eqref{eq:inner}.
+
+The results describe the full-law problem only in the stated
+limits. At fixed nonzero drive, the rate of convergence in the
+number of phases remains open even for the driven triangle. The
+exact equality of the three- and four-state costs on one side of
+the crossover leaves higher budgets undecided. An extension to
+time-reversal-odd states or to correlated successive visits would
+change the optimization constraints. In applications a measured
+waiting law also carries sampling and time-resolution errors, while
+the present comparison holds that law fixed.
+
+\appendix
+\section{Uniform remainder and the joint count limit}
+\label{sec:joint}
+
+Two issues prevent direct use of a formal expansion at varying
+dimension. The projected coordinates may be large, and the edge
+traffic can diverge. We handle the first by a bounded test in the
+lower bound and the second by expanding flux ratios on the
+recovery meshes.
+
+\subsection{A bounded quadratic test}
+
+For $R>1$ fixed write $\chi_R(x)=\max(-R,\min(R,x))$ and
+$U_R=\chi_R^2-1$. Use $k=dU_R$ with $d$ from Eq.~\eqref{eq:d}.
+Define
+\begin{equation}
+ L=h^{-4}-\Gamma\kappa^2=4d/h^2-4d^2,\qquad J_0=4hL/3 .
+ \label{eq:L}
+\end{equation}
+Both $d$ and $L$ are positive. We write $O_R$ for bounds allowing
+dependence also on the fixed $h$ and the initial cost budget in
+Eq.~\eqref{eq:bounds}.
+
+The finite-$a$ version of Eq.~\eqref{eq:fourth}, after completing
+the square and using Eq.~\eqref{eq:truncated}, is
+\begin{align}
+ \frac{F-Aa^2}{a^4}\ge{}&
+ \frac43+\frac4{h^3}+\frac{D_R(a)}{3h^4}\nonumber\\
+ &+\rho[U(X)^2/3-4k(X)^2\nonumber\\
+ &\hspace{10mm}-4(1+2/h)U(X)k(X)]\nonumber\\
+ &+4[\cE_{\nu_a}(U,k)/h^2-\cE_{\nu_a}(k)]-O_R(a).
+ \label{eq:Qfinite}
+\end{align}
+For the error estimate use
+\begin{align}
+ \frac{(\rho-\mu)k(Z)}{a^2}={}&\mu[\ell_a k(Z)]
+   +\tfrac12\rho[U(X)k(Z)]+O_R(a^2).
+\end{align}
+This follows from the two expansions after Eq.~\eqref{eq:defect}.
+Completing $\mu\ell_a^2-2\mu[\ell_a k(Z)]\ge-\mu k(Z)^2$
+requires no fourth moment of $\ell_a$. Equation~\eqref{eq:align}
+allows replacing $Z$ by $X$ in a bounded Lipschitz test under
+$\rho$ at cost $O_R(a)$ even when multiplied by $U(X)$, since
+$\rho X^4$ is bounded. The product $x k(x)$ is globally Lipschitz,
+so Eq.~\eqref{eq:zero} gives the product identity in
+Eq.~\eqref{eq:interval} with $\nu_a$, $\rho$, $X$ and error
+$O_R(a)$. All other errors in the bounded trial are controlled by
+$\sum_e cY^4=O(1)$ and the total variation estimate preceding
+Eq.~\eqref{eq:fourth}.
+
+On an interval between $s$ and $t$, denote the uniform average by
+an overbar and set $b(x)=2x\,\mathbf{1}_{|x|<R}$.
+Then $DU=\overline{2x}$ and $DU_R=\bar b$. Since $U_R$ clips
+$U$ at the top, $DU\,DU_R\ge(DU_R)^2$. Moreover
+\begin{align}
+ \overline{b^2}-\overline{2x}\,\bar b
+ =\operatorname{Cov}(2x,b)
+ \le \min\{(s-t)^2/3,4R^2\}.
+ \label{eq:cov}
+\end{align}
+The first bound uses monotonicity of $2x-b$. The second uses
+$\overline{2x}\,\bar b\ge0$. The energy terms and the $D_R(a)$
+term in Eq.~\eqref{eq:Qfinite} therefore dominate
+\begin{align}
+ &\frac{\Gamma\kappa^2}3D_R(a)
+        +L\int D(4\chi_R^3/3)\,\dd\nu_a\nonumber\\
+ &\qquad=\frac{\Gamma\kappa^2}3D_R(a)
+        +J_0\rho[X\chi_R(X)^3]-O_R(a).
+ \label{eq:transport}
+\end{align}
+This step avoids any estimate that would require uniform
+integrability of fourth powers along a minimizing sequence.
+
+Put $b_1=1/3+\Gamma\min(\beta,0)
+=4d^2+4d(1+2/h)-J_0$. For all sufficiently large fixed $R$,
+\begin{align}
+ b_1U^2-4d^2U_R^2-4d(1+2/h)UU_R \qquad&\nonumber\\
+       +J_0(x\chi_R^3-2x^2+1)&\ge0 .
+ \label{eq:scalar}
+\end{align}
+Indeed this even expression vanishes on $[-R,R]$. Its right
+derivative at $R$ has leading term
+$R^3(2b_1+8d^2-J_0)$, and its second derivative for $x\ge R$ is
+\begin{equation}
+ 4b_1(3x^2-1)-8d(1+2/h)(R^2-1)-4J_0 .
+\end{equation}
+For $h\le3$, $b_1=1/3$ and, with $t=\sqrt{1+h}$,
+\begin{align}
+ d&=\frac{t-1}{2(t+1)(2t-1)},\nonumber\\
+ \frac23-J_0&=
+ \frac{2(t-1)(2t^3+2t^2+t-1)}{(t+1)^2(2t-1)^2}>0 .
+\end{align}
+Thus the first coefficient is positive and the second derivative
+is positive for large $R$ since
+$12b_1-8d(1+2/h)=10b_1-2J_0+8d^2>0$.
+For $h>3$, direct substitution of $d=1/(2h^2)$ and
+$J_0=4/(3h^3)$ gives both signs.
+
+Combining Eqs.~\eqref{eq:Qfinite}--\eqref{eq:scalar} and using
+$\rho X^2=1+O(a^2)$ proves
+\begin{align}
+ \frac{F-Aa^2}{a^4}\ge{}&C-\Gamma G_\infty
+   +\frac{\Gamma\kappa^2}{3}D_R(a)\nonumber\\
+ &-\Gamma\min(\beta,0)\rho[U(X)^2]-O_R(a).
+ \label{eq:uniform}
+\end{align}
+
+
+\subsection{Counting gaps of the projected graph}
+
+Fix $0<h<3$ and enlarge $R$ so that $R>b_*$. Distribute the mass
+of each projected edge uniformly over its interval, obtaining the
+density
+\begin{equation}
+ L_a(x)=\sum_{e:\,x\ {\rm between}\ Z_i,Z_j}c|\Delta Z|.
+ \label{eq:La}
+\end{equation}
+Orient each edge from larger to smaller $Z$. By flow balance the
+same sum with $hcY$ in place of $c|\Delta Z|$ is
+$h\sum_{Z_i>x}\rho_i X_i$. The $L^1$ distance between the two
+functions is at most
+\begin{equation}
+ h\sum_e c|\Delta Z|\,|Y-\Delta Z/h|=O(a).
+\end{equation}
+Along any sequence achieving the unrestricted quartic coefficient,
+the flow tail converges pointwise to $M_*$ by Eq.~\eqref{eq:align},
+weak convergence, and uniform integrability of $X$. The limiting
+law has no atoms. Since the flow tail is bounded, $L_a\to M_*$
+in $L^1([-R,R])$.
+
+Partition $[-R,R]$ at all interior $Z_i$ values. There are at most
+$m+1$ intervals $I$. On each such interval the density $L_a$ is
+constant, and every contributing edge spans at least $|I|$. Hence
+\begin{align}
+ D_R(a)&\ge\sum_I L_a|_I\,|I|^3\nonumber\\
+ &\ge\frac1{(m+1)^2}
+        \left(\int_{-R}^R L_a(x)^{1/3}\,\dd x\right)^3 .
+ \label{eq:jointlower}
+\end{align}
+The integral converges by the compact-interval $L^1$ convergence.
+Uniformity in Eq.~\eqref{eq:exp} implies that sequences minimizing
+$F_m$ with $m\to\infty$ achieve the unrestricted quartic coefficient.
+One can equivalently use minimizing sequences of error
+$o(a^4/m^2)$. Equations~\eqref{eq:uniform} and
+\eqref{eq:jointlower} give the joint lower bound once the matching
+unrestricted upper estimate is established.
+
+\subsection{Uniform recovery even when the rates diverge}
+
+On the symmetric grids of Eq.~\eqref{eq:birth}, $z=x$ and
+$r^\circ=(1/2+d)U$ in Eq.~\eqref{eq:recover}. The support is bounded by
+$b_*$. For a cut with $x_i\le0$, symmetry and $p|x|\ge1/b_*$
+give $\sum_{j\le i}p_j\le2b_* M_i/h$.
+Indeed the average of $|x|$ on a leftmost tail is no smaller
+than on all nonpositive nodes. For $x_i>0$ use the right tail
+instead. The net flux
+\begin{equation}
+ j_i=P_i-N_i=-2a M_i/h+2a^2\sum_{j\le i}p_j r^\circ_j
+\end{equation}
+is $O(|a| M_i)$ uniformly, including for complex $a$ near zero.
+The telescoped drift equation gives
+\begin{align}
+ P_i d_i=M_i-a\sum_{j\le i}p_j(1+x_j^2)
+               -\sum_{j<i}j_j d_j .
+ \label{eq:telescope}
+\end{align}
+On the left, $M_j\le M_i$ for $j<i$ and $\sum d_j\le2b_*$.
+On the right, telescope from the opposite end for $N_i$.
+Since $j_i d_i/M_i=O(|a|d_i)$, both fluxes divided by $M_i/d_i$
+equal $1+O(|a|)$ uniformly. Positivity on a common real interval
+follows.
+
+With the analytic logarithm near one, the internal cost on a
+common complex disk is
+\begin{equation}
+ \sum_i j_i\log(P_i/N_i)=O\Big(|a|^2\sum_i M_i d_i\Big)
+                        =O_h(|a|^2).
+\end{equation}
+The boundary cost obeys the same bound. Reflection together with
+$a\mapsto-a$ preserves the cost. Cauchy's estimates now make the
+error $O_h(a^6)$ uniformly after subtracting the known fourth-order
+polynomial for each such mesh. Sending the mesh size to zero gives
+the unrestricted upper estimate. For $h\ge3$ the two-phase cost
+suffices instead. This proves the remainder in Theorem~\ref{th:main}.
+
+For the joint upper bound use a fixed $\epsilon>0$ in
+Eq.~\eqref{eq:mesh}, take the limit superior, and then decrease
+$\epsilon$ to zero. Since $am^2\to0$, the $O_h(a^5)$ unrestricted
+error and the $O_h(a^6)$ mesh error are negligible compared with
+$a^4/m^2$. This proves Eq.~\eqref{eq:joint}.
+
+\section{Bounds for the first additional phase}
+\label{sec:criticalproof}
+
+After time reversal if needed, merging and splitting as in
+Sec.~\ref{sec:crossover}, it suffices to treat ordered chains
+obeying Eq.~\eqref{eq:span}. The estimates below apply to this
+class even with more phases. Only for at most three phases have
+we reduced arbitrary exact mechanisms to this class.
+
+\subsection{Exterior continuation and the equality criterion}
+
+Consider $a\to0$ with $h\to3$, or with fixed $h>3$. Write $q_e$
+for $D/(w^2-a^2)^2$ at $z=e$, $e=\pm1$, evaluated from the
+interior. Thus $q_-=Q_*$. We use the constant continuation of
+$\Phi$ from Sec.~\ref{sec:crossover}. On the exterior side
+$w=e(a+\delta)$, $\delta\ge0$, expansion gives
+\begin{align}
+ D={}&4a^2q_e\delta^2+
+ a\left[\frac{4(h^4+3)}{3h^4}+O(a)\right]\delta^3\nonumber\\
+ &+\left[\frac{h^4+6h^2-3}{3h^4}+O(a+\delta)\right]\delta^4 .
+ \label{eq:outer}
+\end{align}
+For details put $w_e=ea$ and $p_e=-2/(h+2w_e)$. Use
+\begin{align}
+ \cA/a&=A_0/a+p_e+p_e^2(w-w_e),\nonumber\\
+ \cB&=\cB(e)+(A_0/a-p_e)(w-w_e)
+                   +p_e^2(w-w_e)^2/2 .
+\end{align}
+The second derivative of $D$ agrees at the join since the
+possible change is proportional to $r_0-t-\Phi R=0$ there.
+For the cubic term use the derivative of $v$ given after
+Eq.~\eqref{eq:qformula} with $v=(1+w_e)/(1-w_e)$.
+For the quartic at $a=0$, the trial
+$v=1+2w+(3-1/h^2)w^2$ is stationary up to $O(w^3)$.
+
+For completeness $D$ stays positive on the rest of the exterior
+for small $a$. In fact $-h+o(1)\le w\le1$ by the drift
+at the leftmost node and exit nonnegativity. For $a\to0$ at
+fixed nonzero $w$ the local expression before minimization in
+$r=1+v'$ becomes, with $h$ now its limiting value,
+\begin{align}
+ \Jp(1+v',1-w)-4wv'+(2w^2/h^2)(v'-w).
+ \label{eq:outerlimit}
+\end{align}
+This limit can be evaluated directly at the limiting minimizer,
+since $v$ solving the stationarity equation is continuous and
+finite, including when $t\to0$. For $v'\ge w$ use
+$\Jp(1+v',1-w)\ge4wv'$ with equality only at $w=v'=0$.
+For $wv'\le0$ this inequality is immediate. For $wv'>0$
+fix $s=(1+v')/(1-w)$ and apply the arithmetic-geometric mean
+inequality to obtain
+$|wv'/(w+v')|\le\tanh(|\log s|/4)<|\log s|/4$.
+For $v'<w$ the bound
+$\Jp(b,c)\ge2(b-c)^2/(b+c)$ gives
+\begin{align}
+ \Jp(1+v',1-w)-4wv'\ge{}&
+ -2w^2(v'-w)\nonumber\\
+ &+\frac{2(v'-w)^2(1-w)^2}{2+v'-w}.
+\end{align}
+This proves strict positivity in Eq.~\eqref{eq:outerlimit}
+since $h>1$. If both fluxes vanish use Eq.~\eqref{eq:outerlimit}
+directly. Compactness away from $w=0$ finishes the argument.
+
+For $Q_*\ge0$ near $(0,3)$, Eq.~\eqref{eq:localQ} gives
+$D\ge0$ inside and $q_e\ge0$ at both ends. The two higher
+coefficients in Eq.~\eqref{eq:outer} are positive, so the
+cost identity proves $F\ge F_2$. For fixed $h>3$ use
+$-\Gamma\beta>0$ in Eq.~\eqref{eq:expD} instead. This proves
+the equalities of Theorems~\ref{th:critical} and
+\ref{th:boundary}, including the region $\tau>8/3$. In fact
+these equalities hold within the class satisfying
+Eq.~\eqref{eq:span} in either direction at any phase count.
+
+For $h=3+\tau a$, $q_e=O(a)$, hence $D\ge-O(a^7)$ on the
+exterior by minimizing the quadratic plus cubic terms of
+Eq.~\eqref{eq:outer}. For $\chi=(h_c-h)/a\to0^+$,
+$q_-=-(64/243+o(1))a\chi$ and $q_+>0$, so the corresponding
+lower bound is $-O(a^7\chi^3)$.
+
+\subsection{An estimate on each gap}
+
+It remains to treat $h\to3$ and $F\le F_2$. The $\mu$-law of
+$z=Z$ tends to equal probabilities at $\pm1$. Indeed the proof
+of Eq.~\eqref{eq:certificate} applies with $h\to3$ because its
+bounds are locally uniform. At $\beta=0$, a cost no greater
+than $F_2$ requires
+\begin{equation}
+ -2p(Uf)+pf^2+\cE_\nu(f)\ge0
+\end{equation}
+for every smooth compactly supported $f$. Scaling $f$ with either
+sign forces $U=0$ almost surely. The mean fixes the probabilities.
+In particular
+\begin{align}
+ \int|j|\,\dd z &\le\sum_i|\alpha_i-\delta_i|\,|z_i|=O(a),
+ \nonumber\\
+ W&\le \int |j|\,\dd z+h\mu[(-z)_+]\le3/2+o(1) .
+\end{align}
+The first line uses Eq.~\eqref{eq:bounds} and the bounded second
+moment of $Z$ under $\rho$. The second follows by integrating
+Eq.~\eqref{eq:cont} from the left, using $R(z)\le-hz$.
+
+On $[-1,1]$ put
+\begin{equation}
+ g(z)=\left[\frac{D(z)}{a^3 Q_0(z)}\right]_+ ,
+ \qquad g(-1)=g(1)=0.
+\end{equation}
+This function is uniformly bounded in the two regimes under
+consideration. Since $Q_0\le0$ on this interval,
+$D\ge a^3 g Q_0$. The jump identity \eqref{eq:Kjump} turns
+this inequality into a bound involving $K$. The correction
+for replacing $r$ by $r_0$ satisfies
+\begin{equation}
+ E_i-a^3g(z_i)(h+2az_i)(r_i-r_0)\ge-C a^6g(z_i)^2 .
+\end{equation}
+To see this, strict convexity around $r_0\to1$ and the tangent
+lines outside that neighborhood give
+$E_i\ge c\min(|r_i-r_0|^2,|r_i-r_0|)$ uniformly inside.
+Integrating $\int g\,\dd K=-\int g'K\,\dd z$ and using
+the bound on $W$ now gives
+\begin{align}
+ F-F_2\ge{}&(2/27+o(1))\int_{-1}^1 K^2\,\dd z
+       -a^3\int_{-1}^1 g'K\,\dd z\nonumber\\
+       &-O(a^6\mu g^2)-\mathcal R_{\rm out}.
+ \label{eq:Kg}
+\end{align}
+Here $g$ is set to zero outside, and $\mathcal R_{\rm out}$
+is $O(a^7)$ on a fixed ray or $O(a^7\chi^3)$ in the
+near-boundary regime. On a missing gap take $K=0$.
+
+For each gap let $I_i=(z_i,z_{i+1})\cap(-1,1)$, omitting
+empty intersections. Minimizing the quadratic in the constant
+$K$ separately on each $I_i$ yields
+\begin{align}
+ F_2-F\le{}&(27/8+o(1))a^6
+     \sum_i\frac{[g(\sup I_i)-g(\inf I_i)]^2}{|I_i|}\nonumber\\
+ &+O(a^6\mu g^2)+\mathcal R_{\rm out}.
+ \label{eq:chords}
+\end{align}
+This estimate charges only the changes that can occur with the
+available number of phases.
+
+On a fixed ray $h=3+\tau a$ we have uniform convergence
+\begin{equation}
+ g(z)\longrightarrow
+ \tfrac4{81}(1-z^2)[-\tau-8z/3]_+
+ \label{eq:gfixed}
+\end{equation}
+with uniformly bounded Lipschitz constants, by analytic
+factorization in Eq.~\eqref{eq:expD}. Thus $\mu g^2=o(1)$.
+For three phases, at most two clipped intervals occur. Their
+outer endpoints tend to $-1$ and $1$ by the limiting law.
+A gap with length tending to zero contributes $o(1)$ to the
+sum. If an interior breakpoint has limiting position $y$,
+the limit of the sum is the square of Eq.~\eqref{eq:gfixed}
+at $y$ times $2/(1-y^2)$. Without such a point the sum tends
+to zero. This proves the lower bound matching
+Eq.~\eqref{eq:criticaltrial}, completing Theorem~\ref{th:critical}.
+
+\section{Approaching the exact boundary}
+\label{sec:innerProof}
+\begin{table}[tb]
+\caption{Checks on $h=3+8a/3$ at 180 decimal digits. The last
+column uses a feasible four-state cost $T$ from the implicit
+construction. The last row gives the analytic limits.}
+\label{tab:tangent}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+$a$ & $(h_c-h)/a^2$ & $10^6(F_2-T)/a^9$\\
+\hline
+$10^{-3}$ & 0.15534522 & 6.83472227\\
+$10^{-5}$ & 0.15555345 & 6.88392764\\
+$10^{-7}$ & 0.15555553 & 6.88442181\\
+$0^+$ & 0.15555556 & 6.88442681
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Let $a\to0$ and $\chi=(h_c(a)-h)/a\to0^+$. The mean value
+theorem in $h$ gives $Q_*=-(64/243+o(1))a\chi$, even if
+$\chi$ is smaller than any power of $a$. Equations
+\eqref{eq:expD} and \eqref{eq:localQ} imply
+\begin{equation}
+ \frac{g(-1+\chi s)}{\chi^2}
+ \longrightarrow G(s)=\frac8{81}s[1-8s/3]_+,\qquad s\ge0 .
+ \label{eq:innerprofile}
+\end{equation}
+The rescaled functions have uniformly bounded Lipschitz constants
+and support in $[0,3/8+o(1)]$ by analyticity of the factors
+before taking the positive part. The error in
+Eq.~\eqref{eq:chords} is consequently $o(a^6\chi^3)$.
+
+At least one of the at most two intervals has length bounded
+below. Its contribution to the sum in Eq.~\eqref{eq:chords} is
+$O(\chi^4)$. For the other interval use the variable $s$.
+Lengths tending to zero in this variable give $o(\chi^3)$
+by the Lipschitz bound, and lengths tending to infinity give
+$o(\chi^3)$ by boundedness. Thus the limit superior of the sum
+divided by $\chi^3$ is at most
+\begin{equation}
+ \max_{0\le u<v}\frac{[G(v)-G(u)]^2}{v-u}
+   =\left(\frac8{81}\right)^2\max_{0\le s\le3/8}s(1-8s/3)^2 .
+\end{equation}
+To verify the equality, truncate intervals going beyond the
+support. On it the secant slope of the parabola is affine in
+the midpoint, so at fixed length its greatest absolute value
+occurs at an endpoint. The maximum is at length $s=1/8$.
+Including the factor $27/8$ proves the upper bound $4/2187$
+on the normalized saving.
+
+For the reverse bound use Eq.~\eqref{eq:regular} with
+$\ep=ca$ and $y=-1+s\chi$ for fixed $c,s>0$.
+The short gap has length $(s+o(1))\chi$ and
+$W\to3/2$ uniformly on both gaps by the drifts and limiting
+masses. As in Sec.~\ref{sec:innerMain}, evaluate this construction
+with the analytic interior potentials on the entire bounded hull.
+The local excesses are zero. By Eq.~\eqref{eq:shift} the two
+outer $D$ terms are $o(a^6\chi^3)$, and the right jump in
+Eq.~\eqref{eq:Kjump} gives $K_2=O(a^3\chi^2)$.
+The jump at the added phase gives
+\begin{equation}
+ K_2-K_1=-(32/3+o(1))cs\,a^3\chi .
+\end{equation}
+Substituting in the integral square and the remaining local term
+gives the trial cost $T$,
+\begin{equation}
+ \frac{T-F_2}{a^6\chi^3}\longrightarrow
+  \frac{256}{243}s^2[(-1+8s/3)c+8s c^2] .
+\end{equation}
+The values $s=1/8$, $c=1/3$ attain $-4/2187$, completing
+Theorem~\ref{th:boundary}. Table~\ref{tab:tangent} checks the
+asymptotic prediction against the direct sum of edge costs.
+
+
+
+\section{Finite-drive upper bounds and reproducibility}
+\label{sec:witness}
+
+For $q=1/20$, $a=19/21$, $h=2$, Eq.~\eqref{eq:triangle}
+multiplies the cost per visit by $7/20$. The benchmark is far
+from the expansion point. In Table~\ref{tab:witness} each row is
+a separate exact realization. The entries bound the infimum
+from above and do not establish the optimum at those counts.
+
+\begin{table}[!htbp]
+\caption{Certified realizations of $P_{1/20}$ on its original
+clock. The last column rounds each rate upward.}
+\label{tab:witness}
+\begin{ruledtabular}
+\begin{tabular}{ccc}
+Total states & $B$ phases & Rate upper bound\\
+\hline
+4&3&2.765996444471\\
+5&4&2.746984738133\\
+6&5&2.739391238060\\
+7&6&2.735549308422\\
+13&12&2.729396905187\\
+36&35&2.727645179022\\
+91&90&2.727443244459
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The accompanying integer arrays specify each $z_i$ and the
+interior entries of $\mu$ and $\alpha$ as rationals. Solve for
+the two outer entries of each probability vector using
+$\mu z=0$ and $\alpha z=a$. Use $t=\one-az$ and
+Eq.~\eqref{eq:recursion}. The verifier checks positivity,
+balance, and both identities of Eq.~\eqref{eq:span} with rational
+arithmetic. For a positive ratio, invert if necessary and remove
+powers of two to reduce the argument $r$ to $[1,2]$.
+For $v=(r-1)/(r+1)$ use
+\begin{align}
+ 0\le\log r-2\sum_{j=0}^{27}\frac{v^{2j+1}}{2j+1}
+ \le\frac{2v^{57}}{57(1-v^2)} .
+\end{align}
+The same enclosure is used for $\log 2$. Directed rational rounding
+gives an interval narrower than $10^{-20}$ before decimal display.
+Combining the last row with Ref.~\cite[Sec.~2.4]{Gao} yields
+\begin{equation}
+ 2.701012<V_\infty(P_{1/20})<2.727443244459.
+\end{equation}
+
+The certificate checker uses standard Python rational arithmetic.
+Separate scripts check polynomial identities and generate the
+figures and numerical tests. These include asymmetric
+recovery chains with an independent resolvent evaluation at four
+positive arguments. Only the analytic closure in Eq.~\eqref{eq:span}
+or its exact rational verification certifies the entire waiting law.
+
+\bibliography{renewal_refs}
+\end{document}

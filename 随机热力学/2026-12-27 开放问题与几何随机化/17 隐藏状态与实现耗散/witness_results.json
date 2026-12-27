@@ -1,0 +1,72 @@
+[
+  {
+    "total_states": 4,
+    "entropy_rate": [
+      "2.76599644447063",
+      "2.76599644447064"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 5,
+    "entropy_rate": [
+      "2.74698473813267",
+      "2.74698473813268"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 6,
+    "entropy_rate": [
+      "2.73939123805912",
+      "2.73939123805913"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 7,
+    "entropy_rate": [
+      "2.73554930842140",
+      "2.73554930842141"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 13,
+    "entropy_rate": [
+      "2.72939690518680",
+      "2.72939690518681"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 36,
+    "entropy_rate": [
+      "2.72764517902182",
+      "2.72764517902183"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  },
+  {
+    "total_states": 91,
+    "entropy_rate": [
+      "2.72744324445861",
+      "2.72744324445862"
+    ],
+    "certified_width_below": "1e-20 before decimal display",
+    "all_rates_reciprocal": true,
+    "stationarity_and_full_law": "exact"
+  }
+]
