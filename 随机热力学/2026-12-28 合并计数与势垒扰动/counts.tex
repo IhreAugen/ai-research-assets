@@ -1,0 +1,442 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{quiet}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={When can two transitions share a fluctuation relation?}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} Stationary event counts}
+\fancyhead[R]{\small\sffamily\color{quiet} Research draft \enspace$\cdot$\enspace 28 December 2026}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}When can two transitions share a fluctuation relation?\par}
+\end{center}
+
+\begin{abstract}
+A detector reports the sign of a jump on either of two edges, erases the edge
+label and stops after $n$ reports. Sampling the first report from the stationary
+event stream fixes the boundary law experimentally. We classify the finite
+networks for which an exact scalar fluctuation relation holds at every $n$
+on an open set of independent barrier changes. The slope must vanish.
+The test is that every simple cycle carrying nonzero signed count has zero
+affinity. A two-event covariance rules out robust bias, and a reduction to
+reversible blocks and two-terminal excursions proves sufficiency even with
+hidden dissipation. Three visible edges invalidate sufficiency. In a
+seven-state detector the imbalance of three equal signs reads the direction
+of an invisible current and bounds entropy production per report.
+\end{abstract}
+
+\section{What an unlabelled counter sees}
+
+A detector can resolve the direction of a step while confusing the
+transitions that caused it. Can an exponential ratio extracted from one
+step predict the complete count distribution after any number of steps?
+We require the prediction to survive local changes in kinetic barriers,
+allowing the fitted slope to change. The initial condition is operational.
+Choose a typical visible jump from a long stationary event list and include
+it as the first of $n$ observations. Starting at a typical \emph{time} and
+waiting for the first jump generally samples a different law.
+
+Harunari, Garilli and Polettini \cite{beat} proved a fixed-count relation
+for one observed edge with a preferred initialization. Garilli, Harunari and
+Polettini \cite{many} kept transition types and mixed currents and specified
+preferred laws in Sec.~5.3. Raghu and Neri \cite{raghu} discuss the extension
+to generic currents. Ertel and Seifert \cite{blur} treat entropy inference
+from blurred transitions. Cycle criteria for long-time symmetries
+\cite{ag,bc} concern a different limit. Our criterion involves a related
+cycle condition, but fixes the event boundary law, drops labels and waiting
+times, and asks for exact identities at \emph{every finite count}. It does
+not identify a general effective affinity from a tilted principal root.
+
+Consider a finite connected undirected loopless graph, with positive rates
+$k_{ij}=t_e r_{ij}$ and $k_{ji}=t_e r_{ji}$ on $e=\{i,j\}$. Here $r$ is
+fixed, and all $t_e>0$ may be varied independently. All states are even
+under time reversal. A jump on either of two marked edges registers
+$d_{ij}=+1$ in the chosen direction and $d_{ji}=-1$ in reverse. Other
+jumps have $d=0$. Write $X_\ell$ for the $\ell$th recorded sign,
+$S_n=\sum_{\ell=1}^n X_\ell$, $\pi$ for the stationary time law and
+$\nu=\sum_{ij}|d_{ij}|\pi_i k_{ij}$ for the event intensity. The first
+directed visible mark $i\to j$ has probability $\rho_{ij}=\pi_i k_{ij}/\nu$.
+This Palm law makes the sign sequence stationary in event index. Reversal
+reverses the order and changes every sign.
+
+\begin{theorem}[Stationary two-edge classification]\label{th:main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item On a nonempty open set of barrier factors, for each setting there is
+a common real $A$ such that
+\begin{equation}
+ \Pp(S_n=s)=\ee^{As}\Pp(S_n=-s) \quad\text{for every $n\ge1$ and $s$.}
+ \label{eq:fr}
+\end{equation}
+\item The preceding condition holds for $n=1,2$ alone.
+\item Each simple oriented cycle $C$ satisfies
+\begin{equation}
+ d(C)\mathcal F(C)=0,\qquad
+ d(C)=\sum_{ij\in C} d_{ij},\qquad
+ \mathcal F(C)=\sum_{ij\in C}\log(r_{ij}/r_{ji}).
+ \label{eq:cycle}
+\end{equation}
+\item At every positive setting the sign process is invariant under
+reversing order and changing signs.
+\end{enumerate}
+On the open set $A=0$. The result includes bridges and disconnected
+hidden graphs. It also allows distinct parallel channels with separate
+barriers if two-edge circuits are counted as simple cycles.
+\end{theorem}
+
+\section{Two events and independent barriers}
+
+Put $p=\Pp(X_1=+1)$ and $C_1=\Pp(++)-p^2$. Both signs have positive
+probability. The first count imposes $\ee^A=p/(1-p)$. By stationarity
+$\Pp(--)= (1-p)^2+C_1$, so the second test reads
+\begin{equation}
+ D=\Pp(++)(1-p)^2-\Pp(--)p^2=(1-2p)C_1=0.
+ \label{eq:test}
+\end{equation}
+This tests only observed signs. It makes no Markov assumption on them.
+
+To see the parameter dependence, let $Q$ be the row generator and $K$
+its killed version obtained by deleting the visible off-diagonal rates
+while retaining all escape rates. Put $R_{i\ell}=k_\ell$ if mark $\ell$
+starts at $i$, and zero otherwise. Then
+\begin{equation}
+ H=(-K)^{-1}R,\qquad P_{\ell m}=H_{\operatorname{end}(\ell),m}.
+ \label{eq:next}
+\end{equation}
+The first formula integrates the probability of a hidden segment followed
+by a visible exit. Every state can reach an exit, so $-K$ is invertible.
+Stationary flux balance gives $\rho P=\rho$, since the vector of
+post-event fluxes is $\pi(-K)$. Thus $p,C_1$ are rational functions of
+the barriers without poles in the positive orthant.
+
+Increase one visible factor $t_e$ alone to infinity. In the stationary
+tree sum at each root there is a spanning tree using $e$, hence each
+root weight is affine with strictly positive leading coefficient. The
+endpoint probabilities stay bounded away from zero. The fast edge
+therefore supplies an asymptotic fraction one of events, with equal
+probabilities of the two directions because its net current is balanced
+by bounded rates elsewhere. Immediately after one such jump the reverse
+jump occurs next with probability tending to one. Consequently $C_1\to
+-1/4$. A product of rational functions vanishing on an open set vanishes
+identically, and $C_1$ is not the zero function. Equation~\eqref{eq:test}
+forces $p\equiv1/2$. This step works for \emph{any} finite number of marked
+edges.
+
+To isolate any simple cycle, retain a connected spanning unicyclic subgraph
+containing it and send other barriers to zero. Stationarity is continuous
+at this connected limit. The attached trees have zero current. The
+remaining signed current is $d(C)$ times the common circulation, which
+vanishes precisely when the forward and backward products along the
+cycle agree. Since the original signed current $\nu(2p-1)$ vanishes
+identically, \eqref{eq:cycle} follows.
+
+Conversely, \eqref{eq:cycle} implies zero signed mean for any number of
+marks. In the stationary tree formula, multiplying a tree directed into
+$i$ by $k_{ij}$ closes one directed cycle. Summing over the possible
+removed edges multiplies the weight by $d(C)$. Pairing opposite cycles
+with identical incoming trees gives a factor equal to the difference
+of forward and reverse cycle products. Backtracking along the same
+channel has zero count. This establishes the mean claim and shows that
+the numerator of the signed mean before normalizing by $\nu$ is
+multi-affine in the barrier factors.
+
+\section{Why two marked edges suffice}
+
+A block is a maximal biconnected subgraph, with a bridge taken as its
+own block. Parallel edges form a block when they constitute a maximal
+bundle with no larger biconnected extension. A one-form on a connected
+graph is a gradient if and only if it integrates to zero on every cycle.
+
+\begin{lemma}\label{lem:block}
+Under \eqref{eq:cycle} each block has either gradient count or gradient
+log rate ratio.
+\end{lemma}
+\begin{proof}
+Take a cycle with nonzero count in the block. Its log rate ratio integrates
+to zero, so a potential for that ratio exists on the cycle. Grow this
+subgraph by adjoining paths with distinct old endpoints and new
+interiors, including missing single edges. Such a path exists while the
+block is unfinished, since a remaining component attaching at just one
+vertex would give a cut vertex. Adding a path preserves biconnectivity.
+
+For any distinct old endpoints $x,y$ there are two simple $x$--$y$
+paths with different counts. Indeed, link $x,y$ to distinct vertices of
+the original cycle by disjoint paths, stopping at the first contacts.
+This is the two-path form of Menger's theorem, since removing one
+vertex still leaves a connection from the surviving set to the surviving
+cycle vertices. Endpoints on the cycle may use trivial paths. The two
+cycle arcs give counts differing by the original nonzero count. For an
+original digon the same two arcs are the parallel channels. Close the
+new path with whichever old path yields a nonzero count. The log ratio
+integrates to zero on this new cycle by \eqref{eq:cycle}, extending the
+potential along the new path. Induction proves the claim.
+\end{proof}
+
+If a nongradient log-ratio block contains a marked edge, its count is a
+gradient. A single marked edge in a cyclic block lies on a cycle and
+cannot by itself give a gradient. Thus both marks lie in this block.
+Deleting them splits it into exactly two connected pieces. Indeed, a
+nonconstant gradient supported only on those edges forces disconnection,
+and deleting the first nonbridge leaves a connected block, so deleting
+the second creates at most two pieces. Both marks point from the same
+piece to the other. Exterior attachments cannot reconnect the pieces
+because the block-cut incidence graph is a tree. The signs alternate,
+and stationarity gives each phase probability $1/2$. This proves the
+full word symmetry in this case, even for a driven block.
+
+In all remaining cases the marked blocks are reversible. Retain the
+path of blocks joining them in the block-cut tree, or just the common
+block. Excursions into side branches return to the same attachment and
+give no signs. Between the retained marked blocks there can be an
+arbitrary hidden network, but it meets them in at most two terminals.
+Erase the time spent in its interior. Starting at one terminal, each
+entrance into the interior either returns there or first reaches the
+other terminal. The resulting trace adds a rate from $x$ to $y$ equal
+to the direct hidden rate plus the sum over interior entrances of the
+entrance rate times the probability to hit $y$ before returning to $x$.
+The reverse rate is also positive when the terminals are distinct.
+This two-state link admits detailed balance. If the two blocks share
+a vertex no link is needed.
+
+The trace is reversible. Rescale detailed-balance weights on successive
+pieces to agree at their common vertex. These weights give the
+stationary law of the trace, also obtained by restricting and
+renormalizing the original law (eliminate the interior in the stationary
+equations). Hence stationary visible event probabilities are unchanged.
+A reversible stationary record assigns equal probabilities to any
+visible word and its reversed, direction-inverted word. For example,
+in \eqref{eq:next} the trace Green matrix $G=(-K)^{-1}$ satisfies
+$\pi_iG_{ij}=\pi_jG_{ji}$ by detailed balance, which telescopes with
+the visible rates in the word probability. This proves condition 4.
+It immediately implies condition 1 with $A=0$, completing the proof.
+
+For a graph test one can work block by block. Integrate each form along
+a spanning tree and test all leftover edges. At least one of the two
+potentials must extend in each block. This avoids enumerating all
+cycles. In contrast, testing the \emph{product} in \eqref{eq:cycle}
+on a single cycle basis can miss the sum of two basis cycles.
+
+\section{Falsification at finite settings}
+
+There are distinct tests for a single apparatus and for structural
+robustness. At one fixed setting define $Z(z)=\operatorname{diag}
+(z^{d_\ell})$ on the four directed marks. The count generating function
+is $\rho[Z(z)P]^n\1$, also for $n=0$. The target symmetry is invariance
+under $z\mapsto\ee^{-A}/z$. Subtract the two expressions using a block
+diagonal matrix of dimension eight. Cayley--Hamilton over the field of
+rational functions in $z$ shows that equality for $n=1,\ldots,7$ suffices
+at that setting, since the zeroth difference is zero. This is a test
+of full histograms. A fitted line through a few bins does not suffice.
+
+For the open-set question, a deterministic test using exact one-event
+means checks $p=1/2$ on a Cartesian grid of two distinct positive values
+per barrier. Multi-affinity of the signed tree numerator proves
+sufficiency. For an economical randomized test, take each barrier
+independently and uniformly on a set of $L$ positive levels. In a
+nonrobust model the probability of finding $p=1/2$ is at most $|V|/L$,
+since the nonzero numerator has total degree $|V|$ on a graph with
+vertex set $V$. This polynomial bound follows by induction on the
+number of variables, counting roots in the last variable outside the
+zero set of its leading coefficient. Independent repetitions multiply
+the bound. Exact equality is a population-level statement.
+
+An alternative local intervention is possible if the mean is already
+biased. Hold every barrier fixed except one visible multiplier $t$.
+Write $p=N_+/N$ with directed tree fluxes as numerators. Both $N_+$
+and $N$ have degree at most two in $t$, and $N-2N_+$ has degree at most
+one. Only two rows of $(-K,R)$ depend on $t$, so Cramer's rule gives
+$H$ a common denominator $B$ and numerators of degree at most two.
+Thus $\Pp(++)$ has degree at most four over $NB$, and $C_1$ degree
+at most six over $N^2B$. The numerator of $D$ has degree at most seven.
+The biased setting and the fast-edge limit exclude identical
+cancellation. Any eight distinct positive settings of that edge must
+expose a violation, even in an arbitrarily short interval. There is
+no uniform lower bound on its magnitude.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{events.pdf}
+\caption{All channels are bidirectional. Thick teal arrows give positive
+reports, thin red arrows the preferred hidden direction, and gray lines
+a symmetric bypass. (a) Interchanging the triangles flips all signs at
+$t=1$. (b) Changing a single barrier breaks the count identity with
+fixed cycle affinities. (c) Three reporters expose the direction of
+a hidden cycle despite zero mean for every barrier choice.}
+\label{fig:net}
+\end{figure}
+
+\paragraph{A tuned all-count cancellation.}
+In Fig.~\ref{fig:net}(a), the cycles $(0,1,2,0)$ and $(0,3,4,0)$ have
+forward and backward rates $3$ and $1$, except for multiplying both
+rates of $01$ by $t$. The positive marks are $0\to1$ and $3\to0$.
+At $t=1$ the swap of the cycles preserves the law and negates every
+sign. Thus every count is symmetric. With $H_0=6t^2+11t+9$, direct
+substitution in \eqref{eq:next} gives
+\begin{align}
+ 1-2p&=-9(t-1)/(2H_0),\\
+ C_1&=-\frac{3(4t+9)(468t^5+519t^4+1222t^3+754t^2+954t+243)}
+                   {16H_0^2(39t^2+131t+90)} .
+\end{align}
+Consequently $D'(1)=27/2704$ and $D\ne0$ at every other positive
+setting. For $t=2$ the measured $p$ is $119/220$ and
+$D=17544357/2704592000$. Independent stationary two-report samples
+can be used without taking ratios of rare bins. For example, estimate
+$p,\Pp(++),\Pp(--)$ by their frequencies in $N$ independent records.
+With probability at least $1-\alpha$ all three errors are at most
+$\epsilon=\sqrt{\log(6/\alpha)/(2N)}$ by Hoeffding's inequality and
+a union bound. The plug-in error in $D$ is at most $3\epsilon$ by the
+triangle inequality. For overlapping windows a dependence analysis
+is required.
+
+\section{Three edges can report a current at zero bias}
+
+The distinction between the first two counts and all counts is sharp in
+the number of marked edges. Consider Fig.~\ref{fig:net}(c). Rates on
+the core $i\to i+1$ (modulo three) are $v_i+J$, with reverse rates
+$v_i>0$ and $v_i+J>0$. Attach three symmetric visible edges
+$0\to3$, $4\to1$, $2\to5$ with respective rates $a,b,c>0$ in each
+direction. A hidden path $0$--$6$--$3$ has symmetric rates $2h$ on
+each edge. The stationary time law is uniform. The core carries current
+$J/7$. Every simple cycle satisfies \eqref{eq:cycle}, even after
+independent barrier changes. The only cycle using a visible edge is the
+equilibrium bypass cycle. Hence $p=1/2$ robustly.
+
+\begin{proposition}[Triple imbalance]\label{pr:triple}
+Let $u=ah/(a+h)$, $d=(a+u,b,c)^\tr$, $S=a+b+c$ and
+$M=\operatorname{diag}(d)-Q_{\rm core}$, with $Q_{\rm core}$ the row
+generator of the isolated triangle. Then
+\begin{equation}
+ \Delta=\Pp(+++)-\Pp(---)=-\frac{u b c J}{2S\det M}.
+ \label{eq:triple}
+\end{equation}
+In this family the sign of the first asymmetric histogram identifies
+the direction of core circulation. In entropy units $k_{\rm B}=1$ the
+entropy production per visible event obeys
+\begin{equation}
+ \frac{\sigma}{\nu}=\frac{J}{2S}\sum_{i=0}^2\log(1+J/v_i)
+ \ \ge\ 864\,\Delta^2 .
+ \label{eq:entropy}
+\end{equation}
+The constant is a conservative bound for this geometry.
+\end{proposition}
+\begin{proof}
+Eliminating 6 replaces the hidden path by a symmetric link of rate
+$h$. From 3 the chance of a silent return to 0 is $r=h/(a+h)$.
+Eliminating silent round trips leaves a visible inward exit of
+effective rate $hr'=ha/(a+h)=u$, where $r'=1-r$.
+With $G=M^{-1}$, the next visible mark from core state $i$ has
+probabilities $aG_{i0},uG_{i0},bG_{i1},cG_{i2}$ for $A+,A-,B-,C+$,
+respectively. Row and column balance give $Gd=\1$ and $d^\tr G=\1^\tr$.
+
+The middle event of $+++$ can only be $A+$, since $B+$ must follow
+$B-$ and $C+$ must precede $C-$. Likewise the middle of $---$ is $A-$.
+Multiplying the first mark flux, middle transition probability and
+last sign probability gives, with $g=G_{00}$,
+\begin{align}
+ (2S/u)\Pp(+++)&=(ug+bG_{10})(ag+cG_{02}),\\
+ (2S/u)\Pp(---)&=(ag+cG_{20})(ug+bG_{01}).
+\end{align}
+Using the two balance identities reduces the difference to
+$b(G_{10}-G_{01})=-bcJ/\det M$ by cofactors. This proves
+\eqref{eq:triple}. Zero mean also gives
+$\Pp(S_3=1)-\Pp(S_3=-1)=-3\Delta$.
+
+For the cost bound, write $w_i=v_i+J/2$, $x=|J|/(2S)$,
+$F=|\sum_i\log(1+J/v_i)|$ and $L=\det M/(d_0d_1d_2)$. Take $J\ne0$.
+Expanding in diagonal entries and retaining the constant and first-order
+terms in the core rates yields
+\[
+ L\ge 1+T,\qquad T=\sum_i w_i(1/d_i+1/d_{i+1}).
+\]
+The omitted principal minors of $-Q_{\rm core}$ are nonnegative.
+The identity for entropy follows by summing steady flux times log
+ratio on the core. Since $F\ge |J|\sum_i 1/w_i$, Cauchy--Schwarz gives
+\[
+ FT\ge |J|\left(\sum_i\sqrt{1/d_i+1/d_{i+1}}\right)^2
+ \ge \frac{54|J|}{\sum_i d_i}\ge 54x .
+\]
+The second inequality follows from $1/d_i+1/d_{i+1}\ge
+4/(d_i+d_{i+1})$ and convexity of the inverse square root.
+Now $|\Delta|=xu/(d_0L)\le x/(2L)$. Therefore
+$xF\ge 54x^2/(L-1)\ge216\Delta^2 L^2/(L-1)\ge864\Delta^2$.
+The case $J=0$ is immediate.
+\end{proof}
+
+For $a=b=c=h=v_i=1$, $J=2$, the exact values are
+$\Pp(+++)=25/1323$, $\Pp(---)=19/882$ and
+$\Delta=-1/378$. The cost is $\log3$ per event. Reversing all core
+rates changes the sign of $\Delta$. Neither waiting times nor edge
+labels enter this test. The bound assumes the displayed architecture
+and symmetric reporter rates. The theorem for two edges places no such
+restrictions.
+
+\section{Checks and scope}
+
+The accompanying rational calculation solves stationary balance and
+killed hitting equations on the full graphs, without applying the block
+reduction. It compares Eq.~\eqref{eq:triple} against 192 choices of rates
+and their reversed cores. It also tests all 38 connected labelled simple
+graphs on four vertices, all marked pairs and both relative orientations,
+with equilibrium rates or one edge driven at a ratio of two. Among 2214
+configurations, 1098 satisfy the cycle criterion. All passed the first
+seven histogram tests under both barrier settings. Of the remaining
+1116 configurations, 12 passed at both settings. For those settings
+the Cayley--Hamilton test implies exact symmetry, illustrating why a
+few correlated interventions cannot certify robustness.
+
+The open set includes the measured barriers. Correlated perturbations
+can preserve exchange symmetries, as in the twin triangles. A different
+first-event law can permit a nonzero finite-count slope. The third-edge
+example rules out extending the cycle test verbatim. A classification
+with arbitrary numbers of ports and a sharp optimization of the cost
+at fixed triple imbalance remain open.
+
+\begin{thebibliography}{9}
+\bibitem{beat} P. E. Harunari, A. Garilli and M. Polettini,
+\emph{Beat of a current}, Phys. Rev. E \textbf{107}, L042105 (2023).
+\doi{10.1103/PhysRevE.107.L042105}.
+\bibitem{many} A. Garilli, P. E. Harunari and M. Polettini,
+\emph{Fluctuation relations for a few observable currents at their own beat},
+J. Phys. A \textbf{57}, 455003 (2024). \doi{10.1088/1751-8121/ad7c9b}.
+\bibitem{raghu} A. Raghu and I. Neri,
+\emph{Effective affinity for generic currents in Markov processes},
+J. Stat. Phys. \textbf{192}, 50 (2025).
+\doi{10.1007/s10955-025-03433-w}. See also \arxiv{2406.08926}, p.~29.
+\bibitem{blur} B. Ertel and U. Seifert,
+\emph{Estimator of entropy production for partially accessible Markov
+networks based on the observation of blurred transitions},
+Phys. Rev. E \textbf{109}, 054109 (2024). \doi{10.1103/PhysRevE.109.054109}.
+\bibitem{ag} D. Andrieux and P. Gaspard, \emph{Network and thermodynamic
+conditions for a single macroscopic current fluctuation theorem},
+C. R. Physique \textbf{8} (2007). \doi{10.1016/j.crhy.2007.04.016}.
+\bibitem{bc} A. C. Barato and R. Chetrite, \emph{On the symmetry of current
+probability distributions in jump processes}, J. Phys. A \textbf{45},
+485002 (2012). \doi{10.1088/1751-8113/45/48/485002}.
+\end{thebibliography}
+\end{document}
