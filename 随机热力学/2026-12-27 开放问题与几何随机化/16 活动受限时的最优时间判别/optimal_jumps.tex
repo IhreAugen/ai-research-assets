@@ -1,0 +1,584 @@
+% Research manuscript for internal review. No authorship or submission assigned.
+% Run tectonic optimal_jumps.tex in the directory containing the accompanying figures.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Information and accuracy favor different Markov networks for detecting the arrow of time},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Id}{\mathbb I}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\braket}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\KL}{D_{\rm KL}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{1.4em}
+
+\begin{document}
+\title{Information and accuracy favor different Markov networks for detecting the arrow of time}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+Which stationary Markov jump process best distinguishes a movie from its time reversal at fixed mean entropy production and mean number of jumps? For time-even states and equal priors, we reduce the network design to a convex problem over the strengths of independent signed entropy increments. A three-state ring with a single strength maximizes mutual information. The minimum probability of a wrong decision instead requires an absolutely continuous distribution of strengths. No finite network attains it, yet five states suffice to beat the information-optimal design. At short times the optimal spread grows linearly in time and lowers the error at cubic order. At long times the homogeneous and optimal errors have the same exponential rate but different prefactors. Their optimal-to-homogeneous ratio tends to a value strictly between $2/\mathrm e$ and one, with both constants sharp.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Imagine a molecular machine whose steady trajectory is to reveal whether a movie is playing forward or backward. A dissipative step gives a directional cue. Repeating the same step makes the cues easy to interpret, but two equal and opposite steps cancel exactly. Is the best strategy to invest the same amount of dissipation in each step, or to use a range of step sizes?
+
+We allow the rates and the network to vary. We fix both the mean entropy production and the mean number of jumps in a movie of prescribed duration. We require microscopic time reversal to leave the states unchanged, and observe the full stationary path. Time reversal is an operational route from entropy production to statistical discrimination \cite{seif,parr,roldan,hase1,hase2}. Two natural measures are the information gained about the direction \cite{feng} and the probability of a correct decision. We show that the two lead to different designs, even for a single binary question.
+
+There is a well-developed literature on bounds involving thermodynamic and kinetic resources \cite{pig,piet,finite,tku,del}. Detailed fluctuation relations also bound the frequency of negative entropy production \cite{salazar}. Paths with zero production affect finite-time uncertainty relations \cite{nullE}. Related work connects one-step divergences to dissipation \cite{threebound} and optimizes the compression of the record of a given process \cite{bits}. Here we retain the complete record and optimize the underlying process. One needs the cancellations at \emph{all} jump counts, as well as their dependence on the network. A method based on the midpoint of the fluctuation symmetry handles both. It reduces the entire network optimization to a distribution of independent, signed entropy increments. A converse construction realizes every discrete choice on a single homogeneous graph.
+
+The reduction also relates the problem to the combination of binary channels \cite{combine}. In our problem the resource per observation is the mean log likelihood ratio of a jump and the number of observations is random. Equal strength maximizes the mutual information. For the decision error, the unique optimum in the closure has a bounded \emph{density} of strengths. No finite network attains it. This happens for every positive duration and both budgets strictly positive. At short times, the optimal distribution broadens linearly in time. At long times, even the leading prefactor of the error detects the difference, although the exponential rates agree.
+
+\section{From stationary paths to independent observations}
+\label{sec:reduction}
+
+Let $k_{ij}$ be the rates of a finite irreducible continuous-time Markov chain, with positive rates in both directions on every edge. The rates are constant and the initial law is the invariant probability $\pi$. Parallel channels may be included if the observer resolves each jump and its reverse. Set $k_{\rm B}=1$ and take natural logarithms. Write $F_{ij}=\pi_i k_{ij}$ for the steady traffic. Orient each edge $e$ with $F_e^+\ge F_e^-$, and define
+\begin{align}
+ t_e&=\tfrac12\log(F_e^+/F_e^-),\qquad
+ \Gamma=\sum_e(F_e^++F_e^-),\nonumber\\
+ w_e&=(F_e^++F_e^-)/\Gamma,\quad
+ w=\sum_e w_e\,\delta_{t_e}.
+ \label{eq:marks}
+\end{align}
+Thus $t$ denotes \emph{half} the magnitude of the entropy increment, rather than physical time. The stationary entropy production rate $\sigma$ and the duration $T$ determine the two dimensionless budgets
+\begin{align}
+ x&=\Gamma T,\qquad m=\sigma/\Gamma=\int h(t)\,\dd w(t),\nonumber\\
+ h(t)&=2t\tanh t,\qquad s(t)=\sech t,\qquad v=h^{-1}(m).
+ \label{eq:budget}
+\end{align}
+We take $x,m>0$. The entropy here is the time-reversal log likelihood. Equating this to a heat cost requires the appropriate local detailed balance and channel resolution.
+
+A fair coin chooses forward playback or its time reverse. Denote the stationary path law by $\Prob$ and its reversal by $\Prob^R$. With $S=\log(\dd\Prob/\dd\Prob^R)$ and $\Prob_{\rm mix}=(\Prob+\Prob^R)/2$, define
+\begin{align}
+ B&=2P_{\rm err}^{\rm opt}=\E_{\Prob}\min(1,\ee^{-S}),\nonumber\\
+ H&=\E_{\Prob_{\rm mix}}\,h_{\rm b}((1+\ee^{-S})^{-1}).
+ \label{eq:scores}
+\end{align}
+Here $h_{\rm b}(p)=-p\log p-(1-p)\log(1-p)$. The mutual information is $\log 2-H$. At a tie $S=0$ the optimal rule guesses at random.
+
+\begin{proposition}[An exact replacement]\label{prop:replace}
+For fixed $x$ and $w$ the following experiment minimizes both $B$ and $H$. Draw $N\sim{\rm Poisson}(x)$. At each of the $N$ observations draw $t$ independently from $w$ and report $t$ and a sign. With forward playback the sign probabilities are $(1\pm\tanh t)/2$. Reverse playback exchanges them. In particular the optimal overlap for this $w$ is
+\begin{align}
+ B_x(w)&=\int_\R g(q)\exp\{x[\phi_w(q)-1]\}\,\dd q,
+ \label{eq:obj}\\
+ g(q)&=\frac{1}{\pi(1+q^2)},\quad
+ \phi_w(q)=\int s(t)\cos(qt)\,\dd w(t).\nonumber
+\end{align}
+For $n$ distinct strengths this experiment is realized by an ordinary chain on $2n+1$ states.
+\end{proposition}
+
+\begin{proof}
+Stationarity equates forward and reversed escape rates. Thus $S$ is the sum of $\pm 2t_e$ along the path. At the tilt $(-1+\ii q)/2$ the negative generator on functions is
+\begin{align}
+ (K_q f)_i={}&\sum_{j\ne i} k_{ij} f_i \nonumber\\
+ &-\sum_{j\ne i}\frac{\sqrt{F_{ij}F_{ji}}}{\pi_i}
+ \ee^{(\ii q/2)\log(F_{ij}/F_{ji})} f_j .
+\end{align}
+This is self-adjoint in $L^2(\pi)$. The spectral theorem at the unit vector $\one$ and scalar Jensen give
+\begin{align}
+ \E_\Prob\ee^{(-1+\ii q)S/2}
+ &=\braket{\one}{\ee^{-T K_q}\one}_{\pi}\nonumber\\
+ &\ge\ee^{-T\braket{\one}{K_q\one}_{\pi}}
+ =\ee^{x[\phi_w(q)-1]}.
+ \label{eq:herm}
+\end{align}
+The right side is the tilt for the independent observations. Multiplying by $g(q)$ and integrating gives the comparison for $B$, since the Fourier transform of $g$ is $\exp(-|r|)$ at $r=S/2$. For $H$ the corresponding function is
+\[
+ G(r)=\cosh r\,\log(2\cosh r)-r\sinh r.
+\]
+Indeed $H=\E_\Prob[\ee^{-S/2}G(S/2)]$. Since $(1-\partial_r^2)G=\sech r$, the Fourier weight is $[2(1+q^2)\cosh(\pi q/2)]^{-1}$, also positive. Both comparisons are equalities if and only if $K_q\one$ is constant over states for every $q$. This follows from equality in Jensen and continuity in $q$.
+
+For $w=\sum_{j=1}^n w_j\delta_{t_j}$ on the cyclic group of order $2n+1$, jump from any state by the displacement $\pm j$ with rate
+\begin{equation}
+ \frac{\Gamma w_j}{2}(1\pm\tanh t_j).
+ \label{eq:realize}
+\end{equation}
+The invariant law is uniform. The observed displacements are distinguishable, the total rate is constant and all sign probabilities conditional on strength are independent of the state. This proves realizability with no parallel edges.
+\end{proof}
+
+This reduction is simultaneous for the two costs. It does not identify the path law of an arbitrary network with a Poisson process. It bounds the loss of directional evidence when the next available jumps depend on the current state.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.985\textwidth]{optimal_activity.pdf}
+ \caption{\label{fig:av}How variability improves the decision. (a) Densities estimated from grid-optimal traffic allocations, with $v=1$ and $x$ the mean number of jumps. Dotted lines indicate estimated support endpoints. The information-optimal distribution is a point mass on the dashed line. (b) Relative reduction of the error against this single strength at the same two budgets. The teal curve reoptimizes the strengths at each $x$. The dashed curve uses the same five-state machine at all durations. (c) Ratio of optimal to single-strength error for long movies. The dots are midpoints of numerical upper and lower estimates on Eq.~\eqref{eq:limit}, separated by less than $1.4\times10^{-4}$. The value at zero is a limit.}
+\end{figure*}
+
+\section{Information selects a single strength}
+
+\begin{theorem}\label{thm:information}
+For every $x,m>0$, the smallest conditional entropy is achieved by a homogeneous three-state ring with strength $v$. Every maximizing network for mutual information has $w=\delta_v$ and satisfies the equality condition of Proposition~\ref{prop:replace}.
+\end{theorem}
+
+\begin{proof}
+In the independent experiment condition on $N$ and all observations except one. Suppose the resulting prior on forward playback is $p$, and put $b=|2p-1|$. The strength of the remaining observation is independent of the direction. At reliability $u=\tanh t\in[0,1)$ its information gain is
+\[
+ I_b(u)=h_{\rm b}((1+bu)/2)-h_{\rm b}((1+u)/2).
+\]
+As a function of the mean entropy cost $z(u)=2u\operatorname{artanh}u$, this gain is concave. To see it, both first derivatives vanish at zero and
+\[
+ \frac{I_b''(u)}{z''(u)}
+ =\frac{(1-b^2)(1-u^2)}{4(1-b^2u^2)}
+\]
+decreases for $b<1$. Thus $I_b'/z'$ decreases, by writing it as a weighted average on $[0,u]$. The gain is strictly concave in cost for every nondegenerate prior. Replacing one strength distribution by the constant $v$ can only increase information. Do this successively for every observation and then average over $N$. Strictness for a variable strength follows even from the event $N=1$. Apply Proposition~\ref{prop:replace}.
+\end{proof}
+
+In fact the same network minimizes the Hellinger affinity $\E_\Prob\ee^{-S/2}$. Indeed, $s(h^{-1}(z))$ is strictly convex in $z$. In the variable $u$ this follows by taking the ratio of the second derivatives of $\sqrt{1-u^2}$ and $z(u)$, equal to $-\sqrt{1-u^2}/4$ and strictly increasing. Apply Jensen at $q=0$ in Eq.~\eqref{eq:herm}. The optimum is $\exp[-x(1-s(v))]$.
+
+\section{Accuracy selects a distribution}
+\label{sec:accuracy}
+
+Write $B_*(x,m)$ for the infimum of $B$ over networks. We use a probability measure $w$ on $[0,\infty)$ to allow limits of increasing numbers of strengths. Put
+\begin{align}
+ \bar w&=\tfrac12\int s(t)(\delta_t+\delta_{-t})\,\dd w(t),\nonumber\\
+ Q_w&=\ee^{-x}\sum_{j=0}^{\infty}\frac{x^j}{j!}\bar w^{*j},
+ \label{eq:poisson}\\
+ D_w(t)&=s(t)\int\ee^{-|t-r|}\,\dd Q_w(r).\label{eq:variation}
+\end{align}
+Here the zeroth convolution is $\delta_0$ and $Q_w$ is a subprobability. Its Fourier transform is $\exp[x(\phi_w-1)]$. In particular, $B_x(w)=\int\ee^{-|r|}\dd Q_w(r)$. The first variation of $B_x$ in a signed direction $w'-w$ is $x\int D_w\,\dd(w'-w)$.
+
+\begin{theorem}[Optimal error]\label{thm:density}
+For any $x,m>0$ there is a unique solution $w_*$ of
+\begin{equation}
+ B_*(x,m)=\min_{w\,:\ \int h\,\dd w=m} B_x(w).
+ \label{eq:min}
+\end{equation}
+Its support is compact in $(0,\infty)$ and it has a bounded density. It is characterized by numbers $\lambda>0$ and $C$ with
+\begin{align}
+ D_{w_*}(t)+\lambda h(t)&\ge C\quad(t\ge0),\nonumber\\
+ D_{w_*}(t)+\lambda h(t)&= C\quad(t\in\supp w_*).
+ \label{eq:slack}
+\end{align}
+No finite network achieves $B_*$. If $\ee^x<1+2x$, the support is a single interval, with density bounded below there up to a set of measure zero.
+\end{theorem}
+
+\subsection{Existence, the supporting line and absence of nontrivial ties}
+
+First minimize over $\int h\,\dd w\le m$. This set is weakly compact, since $h$ grows to infinity, and $B_x$ is continuous by dominated convergence in Eq.~\eqref{eq:obj}. It is strictly convex. Two distinct probabilities have different transforms $\phi_w$ by injectivity of Fourier transformation of finite even measures and strict positivity of $s$. The difference holds on an open set of frequencies.
+
+Write $D=D_{w_*}$. The optimizer also minimizes $\int D\,\dd w$ on this set by first variation. The constraint is saturated since $D>0$ and $D(t)\to0$ as $t\to\infty$. Indeed, with slack one could mix in a small amount of a sufficiently large finite strength. The minimum of this linear functional as a function of the upper budget is convex, positive at each finite budget, and tends to zero at infinity. A supporting line at $m$ has strictly negative slope $-\lambda$. Evaluating it on point masses gives Eq.~\eqref{eq:slack} with $C=\int D\,\dd w_*+\lambda m$. Equality on the support follows by continuity and the mean constraint. Conversely the two conditions imply optimality by convexity. Since $h$ diverges, the contact set is compact.
+
+Extend all functions evenly to the line and put $Q=Q_{w_*}$. The nonnegative function
+\begin{equation}
+ W(t)=\cosh t\,[D(t)-C+\lambda h(t)]
+\end{equation}
+satisfies the distributional equation
+\begin{equation}
+ (1-\partial_t^2)W=2Q-4\lambda\cosh t\,\dd t .
+ \label{eq:obstacle}
+\end{equation}
+Indeed $(1-\partial_t^2)\exp(-|t|)=2\delta_0$ and $(1-\partial_t^2)(2t\sinh t)=-4\cosh t$.
+
+At any contact, the left derivative of $W$ is nonpositive and the right derivative is nonnegative. An atom of $Q$ would give a \emph{downward} jump of the derivative of size twice the mass. Thus there is no such atom at a contact. In particular the no-jump mass excludes zero from the contact set. The one-jump part of $Q$ excludes every atom of $w_*$. This explains why a discrete design loses. Atoms create exact ties that a small spread can break before paying the full cost of changing the strengths.
+
+It follows that $B_*$ is strictly below the error of every finite network. Conversely approximate $w_*$ on its compact support by point masses, preserving each bin's mass and mean $h$. Proposition~\ref{prop:replace} and continuity realize the infimum in Eq.~\eqref{eq:min} as a limit of finite networks. Even imposing a fixed finite maximum number of strengths gives a strictly positive gap. Indeed distributions with at most that many atoms form a closed subset in the compact problem with the inequality constraint.
+
+\subsection{Why the optimum has a density}
+
+The exclusion of atoms still allows a singular continuous measure. To rule it out, let $K=\supp w_*$ on the positive line. Since $w_*$ is nonatomic, $Q$ has no atoms there. Thus $W'$ is continuous and locally of bounded variation there. Both $W$ and $W'$ vanish on $K$. The restriction of the measure $W''$ to $K$ is zero. Indeed, between any two points of $K$ its total mass is zero by the fundamental theorem for functions of bounded variation. Each open gap between them has zero mass for the same reason. Subtract the gaps by countable additivity. This proves vanishing on all intervals after restriction to $K$, since the measure has no atoms.
+
+Equation~\eqref{eq:obstacle} gives $Q|_K=2\lambda\cosh t\,\dd t|_K$. The one-jump part is a positive submeasure, so
+\begin{equation}
+ \frac{\dd w_*}{\dd t}\le
+ \frac{4\lambda\ee^x}{x}\cosh^2 t\,\mathbf 1_K(t).
+ \label{eq:density}
+\end{equation}
+This is a finite bound since $K$ is compact. In the independent optimal experiment the only remaining exact tie has probability $\ee^{-x}$, the event of no jump.
+
+To prove the last assertion of Theorem~\ref{thm:density}, observe that the one-jump \emph{symmetric} density obeys $\dd\bar w/\dd t\le2\lambda\ee^x\cosh t/x$ on the line. Convolving this upper bound with $\bar w$ preserves it, since $\int\cosh t\,\dd\bar w=1$ and the measure is even. Thus the sum of the densities of all terms of $Q$ with two or more jumps is bounded by
+\[
+ 2\lambda\cosh t\,\frac{\ee^x-1-x}{x}.
+\]
+If $\ee^x<1+2x$, this is strictly below $2\lambda\cosh t$. On any open gap in $K$ the one-jump term is absent. Equation~\eqref{eq:obstacle} would give $W''>0$ there, impossible for a nonnegative function vanishing at both ends. On $K$ the missing amount must come from the one-jump density, giving a strictly positive lower bound on $\dd w_*/\dd t$. This completes the proof.
+
+\section{How fast does heterogeneity help?}
+\label{sec:short}
+
+Let $B_{\rm hom}=B_x(\delta_v)$ and define
+\[
+ u(z)=\tanh(h^{-1}(z)),\quad
+ d=\tanh v+v\sech^2 v,\quad b=\tfrac12d^2 .
+\]
+Here $u$ is strictly increasing and strictly concave. The following limit is taken at fixed $m>0$.
+
+\begin{theorem}[Short movies]\label{thm:short}
+If $t\sim w_*$, then
+\begin{align}
+ \frac{h(t)-m}{x}&\ \Longrightarrow\ {\rm Uniform}[-b,b],\nonumber\\
+ B_{\rm hom}-B_*&=\frac{\sech^2 v\,d}{48}\,x^3+O_m(x^4)
+ \qquad(x\downarrow0).
+ \label{eq:short}
+\end{align}
+With at most $n$ distinct strengths the coefficient of the optimal saving is multiplied by $1-1/n^2$.
+\end{theorem}
+
+We first locate the unrestricted optimizer. In the variable $z=h(t)$ the function $D$ in Eq.~\eqref{eq:slack} converges uniformly to $r(z)=1-u(z)$ with error $O(x)$, since $Q=\delta_0+O(x)$ in total variation. The minimum of the linearized problem at each upper budget $z$ therefore differs by $O(x)$ from $r(z)$, by Jensen. Its supporting slopes at $m$ converge to $r'(m)$ by comparison to secants on either side. Hence $\lambda\to u'(m)>0$ and $C\to r(m)+mu'(m)$. The contact set lies in a fixed compact set. By strict convexity of $r$, it then shrinks to $m$.
+
+Near $m$, the derivative in $z$ of $D$ differs from $r'$ by $O_m(x)$ uniformly. This follows from Eq.~\eqref{eq:variation} since the exponential kernel has bounded one-sided derivatives and the remainder measure has mass $O(x)$. At every contact the derivative is $-\lambda$. Since $r''(m)>0$, any two contacts are at distance $O_m(x)$ in $z$. Their convex hull contains $m$.
+
+Now suppose $Z=h(t)=m+xY$ with $\E Y=0$ and $Y$ uniformly bounded. Conditioned on one observation the overlap is $1-\E u(Z)$. With two observations, the larger magnitude determines the sign of the sum, including random tie breaking in case of cancellation. The overlap is therefore
+\[
+ 1-\E\max\{u(Z),u(Z')\}
+ =1-\E u(Z)-\tfrac12\E|u(Z)-u(Z')|,
+\]
+where the prime denotes an independent copy. For $j\ge3$ the difference from equal strength is $O_m(jx)$ by coupling the sign probabilities and using that $\min(1,\ee^{-S})$ is Lipschitz in $S$. Poisson averaging with $\kappa=-u''(m)>0$ gives
+\begin{align}
+ \frac{B_x(w)-B_{\rm hom}}{x^3}
+ &=\frac{\kappa}{2}\E Y^2
+ -\frac{u'(m)}4\E|Y-Y'|+O_m(x).
+ \label{eq:quantile}
+\end{align}
+The first term is the loss on single jumps. The second term is the gain on pairs of steps that would have tied.
+
+Let $y(p)$ be the quantile of $Y$ on $0<p<1$. Then $\E|Y-Y'|=2\int_0^1(2p-1)y(p)\,\dd p$. Completing the square in Eq.~\eqref{eq:quantile} gives the unique minimizing quantile $u'(m)(2p-1)/(2\kappa)$ and the minimum coefficient $-u'(m)^2/(24\kappa)$. Using $u'(m)=\sech^2v/(2d)$ and $\kappa=\sech^2v/(2d^3)$ gives Eq.~\eqref{eq:short}. The uniform remainder and comparison with this trial quantile imply convergence in mean square of the quantiles.
+
+For discrete designs with a fixed number of strengths it remains to rule out rare, far separated strengths that could escape the expansion. The following argument also explains the scale of the improvement.
+
+Set $L(z)=u(m)+u'(m)(z-m)-u(z)$ and $\ell=\E L(Z)$. One has $|u(z)-u(m)|^2\le C_m L(z)$ by Taylor expansion locally and boundedness of $u$ elsewhere. The preceding coupling for each $j\ge3$ bounds the difference in conditional overlaps by $C_m j\sqrt\ell$. Indeed the change for one replacement is bounded by a constant times $|u(z)-u(m)|$, using the local inverse near $u(m)$ and bounded loss outside. Thus $B_x(w)\le B_{\rm hom}$ implies
+\[
+ x\ell\le C_m x^2\sqrt{\ell}
+\]
+for small $x$, by the exact formulas at counts one and two. It suffices to consider $\ell=O_m(x^2)$.
+
+The variables $V=(u(Z)-u(m))/(x u'(m))$ have bounded second moments and means tending to zero. On any weakly convergent subsequence with limit $V_0$, the first absolute moments and mean pair differences converge, while $\liminf\ell/x^2\ge\kappa\E V_0^2/2$ by local Taylor expansion and truncation. Consequently the coefficient in Eq.~\eqref{eq:quantile} with $Y=V_0$ bounds the lower limit from below. The limit still has at most $n$ atoms. The best step approximation to $b(2p-1)$ by $n$ levels takes its average on each of $n$ equal intervals, since the squared error is proportional to the sum of the cubes of their lengths. It loses $1/n^2$ of the saving. Using these bounded levels for $Y$ attains the coefficient and proves Theorem~\ref{thm:short}.
+
+\section{An error bound uniform in the budgets}
+\label{sec:universal}
+
+How much can one lose by choosing the information-optimal ring? A comparison with a smoothed error gives
+\begin{equation}
+ \tfrac12 B_{\rm hom}< B_* < B_{\rm hom}.
+ \label{eq:half}
+\end{equation}
+In particular the improvement cannot change the exponential rate at large $x$.
+
+To prove the left inequality, introduce the auxiliary score with Fourier weight $g_2(q)=2/[\pi(1+q^2)^2]$, whose transform is $G_2(r)=(1+|r|)\ee^{-|r|}$. Positivity gives the same reduction as in Proposition~\ref{prop:replace}. We claim that constant strengths minimize this score. For a symmetric pair of remaining observations with total half-entropy magnitudes $a$, it suffices to study the function
+\[
+ F_a(t)=s(t)[G_2(t-a)+G_2(t+a)]/2,\quad a\ge0 .
+\]
+Indeed the symmetric law of the remaining half-entropy in the tilted measure is a positive mixture of such pairs. For $t\le a$ one obtains $\ee^{-a}(1+a-h(t)/2)$. For $t\ge a$ one obtains
+\[
+ F_a(t)=(1-\tanh t)[(1+t)\cosh a-a\sinh a].
+\]
+These pieces match with two derivatives. On the second piece,
+\[
+ \frac{\dd F_a}{\dd h}
+ =-\frac{\cosh a}{2}
+ +\frac{\cosh a\,\tanh^2 t+a\sinh a\,\sech^2 t}
+ {2(\tanh t+t\sech^2 t)}.
+\]
+The derivative of the fraction with respect to $t$ has the sign of
+$\tanh t\,t-a\tanh a$ for $t>0$. Hence $F_a$ is convex in $h$. Jensen, applied one strength at a time conditional on the jump count, gives the claim.
+
+For a constant strength the tilted law $Q_{\delta_v}$ has positive mass away from zero, so the smoothed score is strictly larger than $B_{\rm hom}$. For the optimal distribution it is at most $2B_*$, by $g_2\le 2g$ and nonnegative tilted transform. This proves Eq.~\eqref{eq:half}.
+
+\section{The long-movie limit}
+\label{sec:long}
+
+The strength distribution collapses to $\delta_v$ as the observation time grows, but the homogeneous ring misses a finite fraction of the attainable accuracy gain. The structure of the correction is easiest to state on a circle. Write
+\begin{align}
+ q_j&=2\pi j/v\quad(j\in\mathbb Z),\qquad
+ P_j=\frac{g(q_j)}{\sum_k g(q_k)},\label{eq:peaks}\\
+ S_v&=\sinh v,\quad C_v=\cosh v,\quad D_v=S_vC_v+v,\nonumber\\
+ c_v(u)&=1-\cosh u+\frac{S_vC_v}{D_v}u\sinh u\nonumber\\
+ &\hspace{14mm}-\frac{S_v^2}{D_v}(u\cosh u-\sinh u).
+ \label{eq:cv}
+\end{align}
+For $0<u\le v/2$ this cost is strictly positive. Put
+\begin{equation}
+ r_j(u)=1-\frac{1-\cos(q_j u)}{c_v(u)},\quad
+ r_j(0)=1-\frac{q_j^2}{c_v''(0)}.
+ \label{eq:r}
+\end{equation}
+
+\begin{theorem}[Sharp prefactor]\label{thm:long}
+For fixed $v>0$ as $x\to\infty$,
+\begin{align}
+ B_{\rm hom}
+ &\sim \frac{\coth(v/2)}{\sqrt{2\pi x\,s(v)}}\,
+             \ee^{-x(1-s(v))},\label{eq:hom}\\
+ \frac{B_*}{B_{\rm hom}}&\longrightarrow R(v)
+ =\min_{\eta\ge0}\sum_{j\in\mathbb Z} P_j
+    \exp\left(\int r_j\,\dd\eta\right),
+ \label{eq:limit}\\
+ \frac{2}{\mathrm e}&<R(v)<1,\quad
+ R(0+)=1,\quad R(+\infty)=\frac2{\mathrm e}.
+ \label{eq:rate}
+\end{align}
+The minimum in Eq.~\eqref{eq:limit} runs over finite positive measures on $[0,v/2]$. The minimizing measure is unique. It has no atom at zero and $\int_{(0,v/2]}\dd\eta/c_v=\infty$.
+\end{theorem}
+
+In particular, improving on the homogeneous ring by a nonzero fraction at long times requires tuning the network to the duration. The iterated limit in Eq.~\eqref{eq:rate} amounts to a $26.4\%$ saving in the error. It first takes long movies at fixed entropy per step and then increases the entropy per step. The result is not uniform under reversal of these limits. At fixed $x$, the no-jump lower bound $\ee^{-x}$ and $B_{\rm hom}\to\ee^{-x}$ imply a ratio tending to one as $v\to\infty$.
+
+Here is the mechanism. The factor $\ee^{-x(1-s(v))}$ comes from $q=0$, where a single strength is optimal by strict convexity. For a single strength, however, \emph{every} $q_j$ is just as good a peak. The other peaks measure the extra ties caused by lattice spacing. A small amount of traffic at a different strength can lower all those peaks while only slightly increasing the peak at zero. The relative investment in the two effects is precisely the measure in Eq.~\eqref{eq:limit}. We prove this next, leaving the universal constant to Appendix~\ref{app:constant}.
+
+\subsection{Resolving all the peaks}
+\label{sec:resolve}
+
+Let $\dot s$ be the derivative of $s(h^{-1}(z))$ at $z=m$. Put
+\begin{align}
+ D(t)&=s(t)-s(v)-\dot s[h(t)-m],\nonumber\\
+ p_v(t)&=\frac{D(t)}{s(t)}
+ =1-\frac{(S_v+vC_v)\cosh t-S_v t\sinh t}{D_v}.
+ \label{eq:price}
+\end{align}
+In this section $D$ is the tangent deficit, independent of $w$. It is positive except at $v$, where it vanishes quadratically, and grows linearly at infinity. In fact the smooth strictly positive second derivative in the cost variable follows from the strict derivative-ratio comparison above. At the peaks one has exactly
+\begin{align}
+ x[\phi_w(q_j)-s(v)]
+ &=\int \tilde r_j(t)\,\dd\eta_x(t),\nonumber\\
+ \tilde r_j(t)&=1-\frac{1-\cos(q_jt)}{p_v(t)},\nonumber\\
+ \dd\eta_x&=xD(t)\,\dd w(t) .
+ \label{eq:weighted}
+\end{align}
+Each $\tilde r_j$ extends continuously to the compactified half-line, including $t=v$ by Taylor expansion and $t=\infty$ with value one. In particular the excess height at the central peak on a logarithmic scale is the total mass of $\eta_x$.
+
+That mass is bounded for any sequence with bounded ratio to $B_{\rm hom}$. Indeed $\phi_w(q)\ge\phi_w(0)-q^2\sup_t[t^2 s(t)]/2$, which gives a uniform lower bound of order $x^{-1/2}\ee^{x(\phi_w(0)-1)}$ on Eq.~\eqref{eq:obj}. For the homogeneous upper estimate, integrate over each period, using $1-\cos\theta\ge2\theta^2/\pi^2$ for $|\theta|\le\pi$. The sum of the suprema of $g$ over these periods is finite. Hence $\int D\,\dd w=O(1/x)$ and $w\Rightarrow\delta_v$.
+
+Pass to a subsequence $\eta_x\Rightarrow\eta$ on the compactification. For each fixed $j$,
+\[
+ \phi'_w(q_j)=O_j(1/x),\qquad
+ \phi''_w(q_j)\longrightarrow -v^2s(v).
+\]
+For the first estimate subtract from $-ts(t)\sin(q_jt)$ its tangent in the variable $h(t)$ at $v$. The tangent integrates to zero. The remainder is bounded by a constant times $D(t)$, by Taylor expansion near $v$ and linear growth at infinity. The second estimate follows by weak convergence. Third derivatives are uniformly bounded by $\sup t^3 s(t)$. Thus, around each peak $q=q_j+y/\sqrt x$, the normalized integrand tends to
+\[
+ g(q_j)\exp\left\{\int\tilde r_j\,\dd\eta
+                    -\tfrac12 v^2 s(v)y^2\right\}.
+\]
+Uniform negative curvature in a fixed neighborhood gives an integrable Gaussian majorant in $y$. On compact sets away from peaks the decay is exponential by locally uniform convergence of $\phi_w$.
+
+No peaks escape in this calculation. On $I=[v/2,2v]$ the mass of $w$ tends to one. Dropping the other nonnegative losses and applying Jensen to the normalized restriction $w_I$ yields, for some fixed $b_v>0$,
+\[
+ \ee^{-x[\phi_w(0)-\phi_w(q)]}
+ \le\int_I\ee^{-b_v x(1-\cos(qt))}\,\dd w_I(t).
+\]
+Integrating over $|q|>L$ with weight $g$ and summing the period bounds uniformly in $t\in I$ gives $O_v(1/(L\sqrt x))$ for $L$ large. This proves the Laplace expansion. For $\eta=0$, using $\sum_j g(q_j)=v\coth(v/2)/(2\pi)$ gives Eq.~\eqref{eq:hom}. For general $\eta$, the ratio tends to the sum in Eq.~\eqref{eq:limit} with $\tilde r_j$ in place of $r_j$.
+
+Conversely any finite positive sum of masses $\eta_i$ at fixed $t_i\ne v,\infty$ is recovered by giving those strengths probabilities $\eta_i/[xD(t_i)]$ and choosing the single remaining strength to impose the mean $m$. The latter differs from $v$ by $O(1/x)$, so contributes vanishing weighted mass. Approximation by finite sums suffices, even at $v$ and infinity, since each $\tilde r_j\le1$, the $P_j$ are summable and the total masses are bounded. The term $j=0$ makes sublevel sets bounded in mass. Compactness gives existence and proves convergence of the optimal values.
+
+\subsection{Which strengths survive?}
+
+We reduce the domain of the variational problem. Since $p_v'(t)$ has the sign of $t\coth t-v\coth v$, $p_v$ decreases up to $v$ and increases thereafter. For $0<u\le v/2$ one finds
+\[
+ p_v(v+u)-p_v(v-u)
+ =\frac{2S_v^2}{D_v}(u\cosh u-\sinh u)>0.
+\]
+Consequently among all $t$ at distance $u$ from $v\mathbb Z$ the smallest cost is uniquely at $v-u$, with $p_v(v-u)=c_v(u)$. Every $\cos(q_jt)$ is unchanged by this choice. Replacing any other point strictly reduces at least the term $j=1$ in the objective. Mass at any other multiple of $v$, or at infinity, only increases all terms. This proves the reduction to Eq.~\eqref{eq:limit}, including the continuous value at $t=v$.
+
+Strict convexity of the exponential implies that two minimizers must give identical integrals of every $r_j$. Taking second differences in $j$ then identifies all cosine coefficients of the two measures multiplied by $(1-\cos(q_1 u))/c_v(u)$. This weight extends to a continuous, strictly positive function on $[0,v/2]$, and cosine polynomials are dense there. Thus the measures agree. The optimizer is nonzero. Adding a mass $b$ at zero to the zero measure gives the objective
+\[
+ \ee^b\sum_j P_j\,\ee^{-b q_j^2/c_v''(0)}
+\]
+whose right derivative at zero is $-\infty$, since $\sum P_jq_j^2$ diverges. This proves $R(v)<1$.
+
+Let $\eta$ be optimal, $C=\int\dd\eta$, and write
+\begin{align}
+ \psi_j&=\int(1-r_j)\,\dd\eta,\quad
+ Z=\sum_jP_j\ee^{-\psi_j},\nonumber\\
+ A_j&=P_j\ee^{-\psi_j}/Z,\quad
+ Y(u)=\sum_j A_j\cos(q_j u).
+ \label{eq:posterior}
+\end{align}
+A first variation by a mass at $u>0$ gives
+\begin{equation}
+ Y(u)\ge1-c_v(u),\qquad
+ \text{equality on }\supp\eta\cap(0,v/2].
+ \label{eq:dual}
+\end{equation}
+In particular Fatou's lemma gives $\sum_j A_j q_j^2\le c_v''(0)=(S_vC_v-v)/D_v$. There is no mass at $u=0$. If there were, $A_j$ would have Gaussian tails, and varying that mass in either direction would give equality in the second-moment bound. Then the analytic even function $Y$ would violate Eq.~\eqref{eq:dual} near zero, since
+\[
+ 1-c_v(u)=1-\tfrac12 c_v''(0)u^2
+          +\frac{S_v^2}{3D_v}u^3+O_v(u^4).
+\]
+If the measure $\nu=\eta/c_v$ on $(0,v/2]$ had finite mass, then all $\psi_j$ would be bounded, contradicting the finite second moment. In particular the contacts accumulate at zero. Thus $\sum A_j q_j^2=c_v''(0)$ by dominated convergence along contacts.
+
+This is an unusual long-time design. The order-$1/x$ allocation is made on the side of \emph{weaker} jumps. It must use infinitely many scales near $v$. An ordinary variance perturbation at $v$ corresponds to an atom at zero in Eq.~\eqref{eq:limit} and is strictly suboptimal. The remaining traffic restores the prescribed mean. The weighted convergence in Eq.~\eqref{eq:weighted} does not assert that a finite-time optimum has no strengths above $v$.
+
+\section{A five-state example and discussion}
+
+A small change in network architecture is enough to observe both sides of the tradeoff. Set $v=1$, so $m=2\tanh 1$. Compare the three-state ring to a five-state ring with displacements one and two, strengths $4/5$ and $6/5$, and probabilities $p$ and $1-p$. Here $p=[h(6/5)-m]/[h(6/5)-h(4/5)]\simeq0.5090$. Use Eq.~\eqref{eq:realize}. The two machines have the same exponential waiting-time law and entropy rate.
+
+At $x=4$ the overlap decreases from $0.10971513$ to $0.10654001$. The probability of a wrong decision drops by $2.89\%$ relative to the original error. Yet the direction information \emph{decreases} by $0.002636$ nats. The optimum over all networks has $B_*\simeq0.1047493$ at these budgets. The fixed five-state design eventually loses to the homogeneous design because its Hellinger exponent is strictly smaller. Indeed the central peak alone bounds its overlap from below by a constant times $x^{-1/2}\exp[-x(1-\int s\,\dd w)]$. Figure~\ref{fig:av} shows the consequences of optimizing the design separately for each duration.
+
+The discontinuous decision depends on small likelihoods near a tie. Mutual information rewards a different feature, namely the reduction of posterior entropy across all records. The distinction is already present without hidden states, measurement noise or a waiting time that depends on position. A common strength, the best design for acquiring information, pays an avoidable cost for exact cancellations.
+
+All comparisons use a fixed observation interval and equal prior probabilities. Changing the prior moves the decision threshold away from ties. A sequential test changes the observation cost itself \cite{roldan}. Finally our realization argument uses a network whose number of states can grow. A fixed graph or limits on individual rates impose additional constraints. At fixed $m$ and $x$, the exact optimal architecture at a prescribed number of states remains open.
+
+\appendix
+\section{A sharp constant for the limiting ratio}\label{app:constant}
+
+We prove Eq.~\eqref{eq:rate}. The proof distinguishes cancellation on the real line from cancellation modulo one homogeneous strength. It can be cheaper to suppress a lattice peak than its continuum counterpart.
+
+Use $\nu=\eta/c_v$ for the optimal measure of Sec.~\ref{sec:long}. Then
+\begin{equation}
+ C=\int c_v\,\dd\nu,\qquad
+ \psi(q)=\int (1-\cos(qu))\,\dd\nu(u).
+ \label{eq:psi}
+\end{equation}
+Here $\int u^2\,\dd\nu<\infty$ by the positive quadratic behavior of $c_v$ at zero. In particular $\psi(q_j)=\psi_j$. Let $L$ be a real random variable of characteristic function $\exp[-\psi(q)]$. For example sum the signed Poisson jumps with magnitudes $u$ and intensity $\nu$, signs independent and fair. Truncating small jumps and passing to the mean-square limit constructs $L$ without any finite jump count assumption.
+
+\subsection{A real-line comparison}
+
+Write $c_\infty(u)=1-(1+u)\ee^{-u}$ for $u\ge0$ and $C_\infty=\int c_\infty\,\dd\nu$. We claim
+\begin{equation}
+ \ee^{C_\infty}\E\ee^{-|L|}\ge 2/\mathrm e.
+ \label{eq:real}
+\end{equation}
+The expectation equals $\int g(q)\ee^{-\psi(q)}\,\dd q$. Use $g_2(q)=2/[\pi(1+q^2)^2]$ as the probability in Jensen's inequality for the logarithm of this integral. By the Fourier transform of $g_2$,
+\[
+ \int g_2\psi=C_\infty,\qquad
+ \int g_2\log(g_2/g)=1-\log 2 .
+\]
+The last integral follows by differentiating $\int(1+q^2)^{-z}\dd q=\sqrt\pi\,\Gamma(z-1/2)/\Gamma(z)$ at $z=2$. Jensen now gives Eq.~\eqref{eq:real}. Equality occurs for $\psi(q)=\log(1+q^2)$, generated by $\dd\nu=2\ee^{-u}\dd u/u$ on the whole positive line.
+
+\subsection{The cost of folding onto a circle}
+
+Let $d_v(r)=\dist(r,v\mathbb Z)$. Periodizing $\exp(-|r|)$ and normalizing at zero gives
+\begin{equation}
+ K_v(r)=\sum_jP_j\cos(q_jr)
+ =\frac{\cosh(v/2-d_v(r))}{\cosh(v/2)}.
+\end{equation}
+Thus $Z=\E K_v(L)$ and $R(v)=\ee^C Z$. With $a=2/(\ee^v-1)$,
+\begin{equation}
+ K_v(r)-\ee^{-|r|}\ \ge\ a[1-K_v(r)] .
+ \label{eq:fold}
+\end{equation}
+Indeed, at $d=d_v(r)$ and $\theta=\tanh(v/2)$ one has $K_v(r)-\ee^{-d}=(1-\theta)\sinh d$ while $1-K_v(r)\le\theta\sinh d$.
+
+For $v\ge21/10$ we will use the elementary estimate
+\begin{equation}
+ C_\infty-C\le \tfrac{12}{5}a C.
+ \label{eq:penalty}
+\end{equation}
+Suppose $R(v)\le 2/\mathrm e$. Then $1/Z\ge\ee^{1+C}/2$. Equation~\eqref{eq:fold} gives
+\begin{align}
+ \log\frac{Z}{\E\ee^{-|L|}}
+ &\ge 1-\frac{\E\ee^{-|L|}}{Z}
+ \ge a(1/Z-1) \nonumber\\
+ &\ge a(\ee^{1+C}/2-1)>\tfrac{12}{5}a C .
+ \label{eq:strict}
+\end{align}
+The last inequality follows by minimizing the difference over $C\ge0$. Its minimum before multiplication by $a$ is $(12/5)[2-\log(24/5)]-1>0$. Combining Eqs.~\eqref{eq:penalty} and \eqref{eq:strict} yields $\ee^C Z>\ee^{C_\infty}\E\ee^{-|L|}$, contradicting Eq.~\eqref{eq:real}. For $v\le21/10$, simply retain $j=0$ in Eq.~\eqref{eq:limit}. This gives $R(v)\ge 2\tanh(v/2)/v>2/\mathrm e$ and also proves $R(0+)=1$.
+
+For completeness, write $r=v/2\ge21/20$. From Eq.~\eqref{eq:cv}, for $0<u\le r$,
+\begin{align}
+ D_v(c_\infty-c_v)
+ &= v(\sinh u-u\ee^{-u})\nonumber\\
+ &\quad-S_v\ee^{-v}(u\cosh u-\sinh u) \nonumber\\
+ &\le v(\sinh u-u\ee^{-u}).
+\end{align}
+The ratio $(\sinh u-u\ee^{-u})/c_\infty(u)$ is increasing, since the ratio of derivatives is $1+(\ee^{2u}-1)/(2u)$. Similarly $c_\infty(2r)/c_\infty(r)$ decreases by the derivative ratio $4\ee^{-r}$, and is less than $11/5$ for $r\ge21/20$. Using $D_v>\ee^{2v}/4$ in this range gives
+\begin{align}
+ \frac{c_\infty(u)-c_v(u)}{c_\infty(u)}
+ &\le \frac{v\ee^r c_\infty(2r)}{2D_v c_\infty(r)}
+ < \frac{44}{5}r\ee^{-3r}\nonumber\\
+ &< \frac{24/5}{\ee^{2r}+19/5}.
+\end{align}
+For the last step multiply through by the denominator. Both $r\ee^{-r}$ and $r\ee^{-3r}$ are decreasing here, and the left product is less than $4.74$ at $r=21/20$. The final inequality rearranges to $c_\infty-c_v\le(12/5)a c_v$ and proves Eq.~\eqref{eq:penalty}.
+
+Finally use the trial measure $\dd\nu=2\ee^{-u}\mathbf 1_{0<u\le v/2}\dd u/u$. As $v\to\infty$, $c_v(u)\to c_\infty(u)$. The costs are at most one and uniformly $O(u^2)$ near zero for $v\ge2$. Dominated convergence gives $C\to2\log2-1$. The variables $L$ converge in law to the distribution with transform $1/(1+q^2)$. Since $K_v$ is bounded and converges locally uniformly to $\exp(-|r|)$, their mean $Z$ tends to $1/2$. This proves sharpness of $2/\mathrm e$.
+
+\section{Computation and checks}\label{app:comp}
+\subsection{Finite durations}
+
+For a feasible discrete trial $w$ put $d_w=D_w/B_x(w)$. Convexity of $\log B_x$ by H\"older's inequality gives for every $l\ge0$
+\begin{align}
+ \frac1x\log\frac{B_x(w)}{B_*}
+ &\le \int d_w\,\dd w-\inf_{t\ge0}F_l(t),\nonumber\\
+ F_l(t)&=d_w(t)+l[h(t)-m].
+ \label{eq:gap}
+\end{align}
+This controls the gap to the continuum optimum even if the grid optimizer is approximate.
+
+Take strengths on a uniform grid of spacing $\Delta$ including $v$. Then $Q_w$ lies on $\Delta\mathbb Z$. Between neighboring grid points $D_w(t)$ is affine in $u=\tanh t$, because each term of Eq.~\eqref{eq:variation} is proportional to $1+u$ or $1-u$. In this variable $h''=4/(1-u^2)^2$. The minimum in Eq.~\eqref{eq:gap} on a grid cell is bounded below by the smaller endpoint value minus $l\Delta^2\exp(4\Delta)/2$, using the linear interpolation error and the ratio of the extreme $\cosh t$ on the cell. Beyond the last point $t_{\max}$, use $l[h(t_{\max})-m]$.
+
+For computation, normalize $Q_w$ by its mass. Its characteristic function is $\exp\{x[\phi_w(q)-\phi_w(0)]\}$. Multiplying by the wrapped Cauchy density relative to uniform measure,
+\begin{equation}
+ \frac{1-\ee^{-2\Delta}}{1-2\ee^{-\Delta}\cos\theta+\ee^{-2\Delta}},
+ \qquad\theta=q\Delta\pmod{2\pi},
+\end{equation}
+allows a single Fourier transform to evaluate the objective, gradient and Hessian. We use a Newton method on the occupied nodes, adding points where Eq.~\eqref{eq:slack} is violated. We retain exact linear constraints up to numerical precision.
+
+For $N$ Fourier samples set $J=t_{\max}/\Delta$. Given at most $n$ jumps and frequencies through $2J$, replacing $\ee^{-|j|\Delta}$ by its periodic sum introduces error bounded by $2\ee^{-[N-(n+2)J]\Delta}/(1-\ee^{-N\Delta})$ if $N>(n+2)J$. Truncation adds at most a Poisson tail times $(1+\ee^{-N\Delta})/(1-\ee^{-N\Delta})$, using the fact that the normalized intensity is at most $x$. The code retains an analytic allowance for both effects. Doubling the quadrature size and independently evaluating the homogeneous law from a difference of Poisson counts give log overlap changes below $3\times10^{-14}$ across the grid of Fig.~\ref{fig:av}(b). An independent convolution up to 32 jumps at $x=4$ checks both five-state scores. The Poisson tail is below $2\times10^{-19}$.
+
+\subsection{Long movies}
+
+Upper estimates in Fig.~\ref{fig:av}(c) use nonnegative intensities on the grid $u=kv/N$, $1\le k\le N/2$. Then $\psi_j$ is periodic in $j$, and the $P_j$ can be summed by residue class using the same wrapped Cauchy kernel. For lower estimates, let $a_j$ be any finitely supported symmetric probability on the integers satisfying
+\begin{equation}
+ \sum_j a_j[1-\cos(q_j u)]\le c_v(u),
+ \qquad 0\le u\le v/2.
+ \label{eq:dualcheck}
+\end{equation}
+Jensen gives $R(v)\ge\exp[-\sum_j a_j\log(a_j/P_j)]$ by averaging the exponents in Eq.~\eqref{eq:limit}. At zero divide Eq.~\eqref{eq:dualcheck} by $u^2$ and take the continuous limit to include the constraint for $r_j(0)$.
+
+We truncate the distribution in Eq.~\eqref{eq:posterior} to $|j|\le N/2$, putting omitted weight at zero. We can further reduce the nonzero weights by a common factor, returning the excess to zero. To verify Eq.~\eqref{eq:dualcheck} between mesh points, divide both sides by $u^2$. On a cell of width $\Delta'$ a sufficient margin at its endpoints is
+\[
+ (\Delta')^2\left(4+\sum_j a_j q_j^4\right)/96.
+\]
+Indeed $c_v^{(4)}\le4$ from Eq.~\eqref{eq:price} on $t=v-u\in[v/2,v]$. The second derivative of $f(u)/u^2$ for $f(0)=f'(0)=0$ equals $\int_0^1 z^2(1-z)f^{(4)}(zu)\,\dd z$. Apply the chord error bound to the difference. We use $N=512$ or 1024 and $\Delta'=v/65536$.
+
+The scripts \texttt{activity.py} and \texttt{circle.py} generate Fig.~\ref{fig:av}, the grid estimates and diagnostics. The optimization and interpolation bounds are analytic. Numerical evaluations use double precision without interval enclosures of roundoff. None of the theorems depend on the numerical results.
+
+\begin{thebibliography}{99}
+\bibitem{seif} Udo Seifert, \href{https://doi.org/10.1088/0034-4885/75/12/126001}{Stochastic thermodynamics, fluctuation theorems and molecular machines}, Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+
+\bibitem{parr} J. M. R. Parrondo, C. Van den Broeck, and R. Kawai, \href{https://doi.org/10.1088/1367-2630/11/7/073008}{Entropy production and the arrow of time}, New J. Phys. \textbf{11}, 073008 (2009).
+
+\bibitem{roldan} Édgar Roldán, Izaak Neri, Meik Dörpinghaus, Heinrich Meyr, and Frank Jülicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+
+\bibitem{hase1} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers}, arXiv:2605.24365 (2026).
+
+\bibitem{hase2} Yoshihiko Hasegawa, \href{https://arxiv.org/abs/2610.26617}{Statistical decision theory in thermodynamics}, arXiv:2610.26617 (2026).
+
+\bibitem{feng} Edward H. Feng and Gavin E. Crooks, \href{https://doi.org/10.1103/PhysRevLett.101.090602}{Length of Time's Arrow}, Phys. Rev. Lett. \textbf{101}, 090602 (2008).
+
+\bibitem{pig} Todd R. Gingrich, Jordan M. Horowitz, Nikolay Perunov, and Jeremy L. England, \href{https://doi.org/10.1103/PhysRevLett.116.120601}{Dissipation Bounds All Steady-State Current Fluctuations}, Phys. Rev. Lett. \textbf{116}, 120601 (2016).
+
+\bibitem{piet} Patrick Pietzonka, Andre C. Barato, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.93.052145}{Universal bounds on current fluctuations}, Phys. Rev. E \textbf{93}, 052145 (2016).
+
+\bibitem{finite} Patrick Pietzonka, Felix Ritort, and Udo Seifert, \href{https://doi.org/10.1103/PhysRevE.96.012101}{Finite-time generalization of the thermodynamic uncertainty relation}, Phys. Rev. E \textbf{96}, 012101 (2017).
+
+\bibitem{tku} Van Tuan Vo, Tan Van Vu, and Yoshihiko Hasegawa, \href{https://doi.org/10.1088/1751-8121/ac9099}{Unified thermodynamic--kinetic uncertainty relation}, J. Phys. A \textbf{55}, 405004 (2022).
+
+\bibitem{del} Jean-Charles Delvenne and Gianmaria Falasco, \href{https://doi.org/10.1103/PhysRevE.109.014109}{Thermokinetic relations}, Phys. Rev. E \textbf{109}, 014109 (2024).
+
+\bibitem{salazar} Domingos S. P. Salazar, \href{https://doi.org/10.1103/PhysRevE.104.L062101}{Detailed fluctuation theorem bound for apparent violations of the second law}, Phys. Rev. E \textbf{104}, L062101 (2021).
+
+\bibitem{nullE} Abhaya S. Hegde, André M. Timpanaro, and Gabriel T. Landi, \href{https://doi.org/10.1103/nbp6-kmyv}{Tightening the thermodynamic uncertainty relations with null-entropy events: What we learn when nothing happens}, Phys. Rev. E \textbf{113}, 034111 (2026).
+
+\bibitem{threebound} Kaifa Chen, \href{https://doi.org/10.5281/zenodo.24434406}{A Three-Layer Bound on Entropy Production: From the Hellinger Rate to the Jensen--Shannon Divergence}, Zenodo preprint (2026).
+
+\bibitem{bits} Surachate Limkumnerd, \href{https://arxiv.org/abs/2612.32069}{Two Bits of Irreversibility}, arXiv:2612.32069 (2026).
+
+\bibitem{combine} I. Sutskover, S. Shamai, and J. Ziv, \href{https://doi.org/10.1109/TIT.2005.844077}{Extremes of Information Combining}, IEEE Trans. Inf. Theory \textbf{51}, 1313--1325 (2005).
+\end{thebibliography}
+\end{document}
