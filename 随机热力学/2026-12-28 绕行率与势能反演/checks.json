@@ -195,5 +195,361 @@
       "relative_error_max": 1.0781859932090343e-15
     }
   ],
-  "note": "Exact quartic rank tests. Numerical genus-two comparisons. No theorem uses quadrature."
+  "packet_coefficients": {
+    "cases": 45,
+    "max_relative_error": 1.2487197434872646e-08,
+    "quadrature": "Hermite 64 x 64 and 96 x 96 against polar average",
+    "orders": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "note": "Planar multiplier only. Scaled by N^d."
+  },
+  "diagonal_orders": [
+    {
+      "genus": 2,
+      "total": 3,
+      "increments_at_orders_0_to_g_minus_1": [
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 3,
+      "total": 6,
+      "increments_at_orders_0_to_g_minus_1": [
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 4,
+      "total": 10,
+      "increments_at_orders_0_to_g_minus_1": [
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 5,
+      "total": 15,
+      "increments_at_orders_0_to_g_minus_1": [
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 6,
+      "total": 21,
+      "increments_at_orders_0_to_g_minus_1": [
+        11,
+        0,
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 7,
+      "total": 28,
+      "increments_at_orders_0_to_g_minus_1": [
+        13,
+        0,
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 8,
+      "total": 36,
+      "increments_at_orders_0_to_g_minus_1": [
+        15,
+        0,
+        11,
+        0,
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 9,
+      "total": 45,
+      "increments_at_orders_0_to_g_minus_1": [
+        17,
+        0,
+        13,
+        0,
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    }
+  ],
+  "adjacent_moments": {
+    "cases": 20,
+    "max_gap": 2.1566082253343666e-14,
+    "max_error": 1.9984014443252818e-14,
+    "grid_nodes": 256,
+    "fourier_orders": [
+      16,
+      24
+    ],
+    "model": "period 2pi, generator dxx+a*sin(x)*dx, current dx"
+  },
+  "decoder_jacobians": [
+    {
+      "genus": 2,
+      "m": 2,
+      "k": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "rank": 8,
+      "rows": 8,
+      "cols": 10,
+      "gram_det": 0
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 3,
+      "rows": 3,
+      "cols": 4,
+      "gram_det": 0
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "rank": 6,
+      "rows": 6,
+      "cols": 6,
+      "gram_det": 1
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rank": 8,
+      "rows": 9,
+      "cols": 8,
+      "gram_det": 5
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "rank": 10,
+      "rows": 12,
+      "cols": 10,
+      "gram_det": 84
+    },
+    {
+      "genus": 2,
+      "m": 4,
+      "k": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 4,
+      "rows": 4,
+      "cols": 4,
+      "gram_det": 1
+    },
+    {
+      "genus": 2,
+      "m": 4,
+      "k": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "rank": 6,
+      "rows": 8,
+      "cols": 6,
+      "gram_det": 16
+    },
+    {
+      "genus": 3,
+      "m": 5,
+      "k": 1,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 4,
+      "rows": 5,
+      "cols": 4,
+      "gram_det": 3
+    }
+  ],
+  "lifted_tensor": [
+    {
+      "t": "1",
+      "density_error": "1/6",
+      "orbit_error": "1/36",
+      "recovered": true
+    },
+    {
+      "t": "1/2",
+      "density_error": "1/12",
+      "orbit_error": "1/144",
+      "recovered": true
+    },
+    {
+      "t": "1/4",
+      "density_error": "1/24",
+      "orbit_error": "1/576",
+      "recovered": true
+    },
+    {
+      "t": "1/8",
+      "density_error": "1/48",
+      "orbit_error": "1/2304",
+      "recovered": true
+    },
+    {
+      "t": "1/16",
+      "density_error": "1/96",
+      "orbit_error": "1/9216",
+      "recovered": true
+    },
+    {
+      "t": "1/32",
+      "density_error": "1/192",
+      "orbit_error": "1/36864",
+      "recovered": true
+    },
+    {
+      "t": "1/64",
+      "density_error": "1/384",
+      "orbit_error": "1/147456",
+      "recovered": true
+    }
+  ],
+  "note": "Exact ranks & orbit algebra. Numerical kernels & block moments. No theorem uses quadrature."
 }

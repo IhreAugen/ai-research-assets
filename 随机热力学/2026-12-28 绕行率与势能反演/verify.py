@@ -1,4 +1,4 @@
-"""Genus two and three checks. No simulated paths, fitting, or random inputs.
+"""Surface, planar kernel and block checks. No simulated paths, fitting, or random inputs.
 
 Use the normalization of the double cover y^2=F(z) of the square torus,
 F(z)=theta(z-a) theta(z+a) / theta(z)^2, a=1/4. See the paper for
@@ -256,6 +256,203 @@ def two_disk_checks():
     return tests
 
 
+def packet_checks():
+    """Planar contraction Q(z,w)=(z-w)^d at even d.
+
+    Use Fourier multiplier (kx+i*ky)/(kx-i*ky) for the complex symmetric
+    response. For h=exp(-|z|^2/2)*cos(N*dtheta.x), multiplication by z^j
+    sends a Gaussian at k0 to (-i*(k-k0))^j times that same Fourier
+    Gaussian. The two pure contributions yield a polar integral cut off
+    at r=N by angular averaging. The mixed terms at the origin integrate
+    to zero. This is a local kernel check, not a surface PDE solve.
+    """
+    from math import comb, factorial
+    from scipy.special import roots_hermite, gammainc
+    rows=[]
+    for d in (0,2,4,6,8):
+        # Sum_i,j (-1)^j C(d,j) z^i w^j, i=d-j.
+        assert sum((-1)**j*comb(d,j) for j in range(d+1))==int(d==0)
+        for order in range(d+1):
+            assert sum((-1)**j*comb(d,j)*factorial(j)//factorial(j-order)
+                       for j in range(order,d+1)) == (factorial(d) if order==d else 0)
+        for theta in (0.,.31,1.07):
+            for N in (10,16,24):
+                w0 = N*np.exp(1j*theta)
+                target=(PI/2)*(2j)**d*factorial(d)*np.exp(1j*(d+2)*theta)
+                exact = target*(gammainc(d+1,N*N)-(d+1)*gammainc(d+2,N*N)/(N*N))
+
+                def full_integral(n):
+                    # Angular averaging is independent of this quadrature.
+                    x,q=roots_hermite(n)
+                    z=x[:,None]+1j*x[None,:]
+                    def entry(center):
+                        u=z+center
+                        v=u/u.conj()
+                        return q @ ((2j*z)**d*v) @ q
+                    return (N**d/4)*(entry(w0)+entry(-w0)+2*np.exp(-N*N)*entry(0))
+
+                a,b0=full_integral(64),full_integral(96)
+                err=max(abs(a-exact),abs(b0-exact))/abs(exact)
+                assert err<2e-5, (d,N,theta,err)
+                rows.append(dict(order=d,N=N,angle=theta,scaled_real=float(b0.real),
+                                 scaled_imag=float(b0.imag),coarse_real=float(a.real),
+                                 coarse_imag=float(a.imag),formula_real=float(exact.real),
+                                 formula_imag=float(exact.imag),relative_error=float(err)))
+    table("packet.csv",rows)
+    return dict(cases=len(rows),max_relative_error=max(x["relative_error"] for x in rows),
+                quadrature="Hermite 64 x 64 and 96 x 96 against polar average",
+                orders=[0,2,4,6,8],note="Planar multiplier only. Scaled by N^d.")
+
+
+def feature_rank_checks():
+    """Exact spanning for a rational normal canonical image in affine charts."""
+    import sympy as sy
+    checks=[]
+    for g in range(2,10):
+        # The model differentials are z^j dz/y on a hyperelliptic curve.
+        # Vanishing to order d at the diagonal is tested by the first d
+        # derivatives on the second variable, as polynomial identities.
+        basis=[(i,j) for i in range(g) for j in range(i,g)]
+        matrix=[]
+        rank=0
+        sizes=[]
+        for d in range(g):
+            for power in range(2*g-1-d):
+                row=[int(i+j-d==power)*(sy.ff(i,d)+sy.ff(j,d)) for i,j in basis]
+                matrix.append(row)
+            new=sy.Matrix(matrix).rank()
+            assert new-rank==(2*(g-d)-1 if d%2==0 else 0)
+            sizes.append(new-rank)
+            rank=new
+        assert rank==g*(g+1)//2
+        checks.append(dict(genus=g,total=rank,increments_at_orders_0_to_g_minus_1=sizes))
+    return checks
+
+
+def lag_checks():
+    """Direct two-block moments against corrector identities on a circle.
+
+    The independent variable is the arc in radians, period 2*pi.
+    Compare Fourier projection at two cutoffs for U=a*cos(x). The
+    derivatives at the real tilt z=0 of exp(T*L_z) give the moments.
+    Compare these with a Poisson solve and the exact long-time value.
+    """
+    from scipy.linalg import expm
+
+    def calc(a,T,K):
+        # Nonorthogonal real Fourier coordinates 1, cos x, sin x, ...
+        # Orthogonal under uniform quadrature after sqrt(2) rescaling.
+        x=np.arange(256)*(2*PI/256)
+        m=np.arange(1,K+1)[None,:]
+        z=x[:,None]*m
+        V=np.column_stack((np.ones_like(x),np.sqrt(2)*np.cos(z),np.sqrt(2)*np.sin(z)))
+        Vx=np.column_stack((np.zeros_like(x),-np.sqrt(2)*m*np.sin(z),np.sqrt(2)*m*np.cos(z)))
+        Vxx=-V*np.r_[0,m.ravel()**2,m.ravel()**2]
+        drift=a*np.sin(x[:,None])
+        L=V.T@(Vxx+drift*Vx)/len(x)
+        L1=V.T@(2*Vx+drift*V)/len(x)
+        p=np.exp(-a*np.cos(x))
+        p=p/p.sum()
+        mean=p@V
+        assert np.max(abs(mean@L))<1e-10 and np.max(abs(L[:,0]))<1e-12
+        n=V.shape[1]
+        Id=np.eye(n)
+        Zero=np.zeros_like(L)
+        # Taylor coefficients to order two. Apply column 0 for a terminal 1.
+        M=expm(T*np.block([[L,L1,Id],[Zero,L,L1],[Zero,Zero,L]]))
+        P=M[:n,:n]
+        D=M[:n,n:2*n]
+        D2=2*M[:n,2*n:]
+        raw=float(mean@D2[:,0]/(2*T))
+        adj=-float(mean@D@D[:,0])
+        # Endpoint correction modulo constant on mean-zero subspace.
+        f=np.linalg.solve(-L+np.outer(Id[:,0],mean),L1[:,0])
+        w=V@(f-P@f)
+        S=float(p@(w*w))
+        asymp=float(1/i0(a)**2)
+        corrected=asymp+float(p@((V@f)*w))/T
+        B=float(p@(1+Vx@f)**2)
+        # Sum the whole series of lags via a stable inverse on centered inputs.
+        center=Id-np.outer(Id[:,0],mean)
+        tail=mean@D@np.linalg.solve(Id-P+np.outer(Id[:,0],mean),center@D[:,0])
+        by_lags=raw+float(tail/T)
+        return np.array([raw,adj,S,corrected,asymp,B,by_lags])
+
+    rows=[]
+    for a in (0.,.05,.4,1.,2.):
+        for T in (.02,.2,1.,5.):
+            x=calc(a,T,16)
+            y=calc(a,T,24)
+            gap=np.max(np.abs(x-y))
+            err=max(abs(y[1]-y[2]),abs(y[0]-y[3]),abs(y[5]-y[4]),abs(y[6]-y[4]))
+            assert err<2e-10 and gap<2e-9, (a,T,x,y)
+            assert (a==0 and abs(y[1])<1e-14) or (a!=0 and y[1]>0)
+            row=dict(amplitude=a,T=T,refinement_gap=float(gap),formula_error=float(err))
+            labels=["finite_half_rate","negative_adjacent","predicted_adjacent",
+                    "predicted_half_rate","asymptotic","corrector","summed_lags"]
+            row.update({name:float(v) for name,v in zip(labels,y)})
+            row.update({"coarse_"+name:float(v) for name,v in zip(labels,x)})
+            rows.append(row)
+    table("lag.csv",rows)
+    return dict(cases=len(rows),max_gap=max(x["refinement_gap"] for x in rows),
+                max_error=max(x["formula_error"] for x in rows),grid_nodes=256,
+                fourier_orders=[16,24],model="period 2pi, generator dxx+a*sin(x)*dx, current dx")
+
+
+def endpoint_checks():
+    """Rational tangent checks for the exact endpoint decoder, not global inversion."""
+    import sympy as sy
+    def tangent(z,g,m):
+        # Hyperelliptic chart 1,z,z^2 up to a nonzero complex scalar.
+        # The triple rows take Re dz, Im dz and Re z dz.
+        # For (5,1) use the canonical rows 1,x,y of the quartic
+        # x^4+y^4=1 at (0,1) and (1,0), taking dimension five.
+        if (g,m)==(3,5):
+            x,y=z
+            return sy.Matrix([[1,0],[0,1],[x,0],[0,x],[y,0]])
+        X,Y=z
+        return sy.Matrix([[1,0],[0,1],[X,-Y], [Y,X]][:m])
+    pts=[(0,0),(1,0),(0,1),(1,1),(2,-1)]
+    cases=[(2,2,4),(2,3,1),(2,3,2),(2,3,3),(2,3,4),
+           (2,4,1),(2,4,2),(3,5,1)]
+    results=[]
+    for g,m,k in cases:
+        use=[(0,1),(1,0)] if g==3 else pts[:k+1]
+        E=sy.zeros(m*k,2*(k+1))
+        for j in range(k):
+            E[j*m:(j+1)*m,2*j:2*j+2]=-tangent(use[j],g,m)
+            E[j*m:(j+1)*m,2*j+2:2*j+4]=tangent(use[j+1],g,m)
+        rank=E.rank()
+        assert rank==min(m*k,2*(k+1))
+        results.append(dict(genus=g,m=m,k=k,points=use,rank=rank,
+                            rows=E.rows,cols=E.cols,gram_det=int((E.T*E).det())))
+    return results
+
+
+def exchange_checks():
+    """Discrete algebra check. The averaging involution swaps symbols 0/1,2/3,4/5."""
+    from fractions import Fraction as Rat
+    p=[Rat(x,12) for x in (1,1,2,2,3,3)]
+    r=[Rat(x,48) for x in (1,-1,-1,1,2,-2)]
+    tests=[]
+    def l1(x):
+        return sum(map(abs,x))
+    for t in [Rat(1,2**i) for i in range(7)]:
+        mu=[x+t*y for x,y in zip(p,r)]
+        v=[mu[i^1] for i in range(6)]
+        orbit=[(mu[i]*mu[j]+v[i]*v[j])/2 for i in range(6) for j in range(6)]
+        e=[sum(orbit[6*i:6*i+6]) for i in range(6)]
+        tensor=[orbit[6*i+j]-e[i]*e[j] for i in range(6) for j in range(6)]
+        assert e==p
+        assert all(tensor[6*i+j]==t*t*r[i]*r[j] for i in range(6) for j in range(6))
+        # Invert using a nonzero diagonal and a rational square root here.
+        rec=[e[j]+tensor[j]/(t*r[0]) for j in range(6)]
+        assert rec==mu and l1(tensor)==(t*l1(r))**2
+        tests.append(dict(t=str(t),density_error=str(t*l1(r)),
+                          orbit_error=str(l1(tensor)),recovered=True))
+    return tests
+
+
 def main():
     error = check_form()
     reference = coefficients(160,16,14)
@@ -289,7 +486,12 @@ def main():
                 genus_three_quartic_sections_exact=quartics,
                 local_kernel=local_kernel_checks(),
                 cross_kernel=two_disk_checks(),
-                note="Exact quartic rank tests. Numerical genus-two comparisons. No theorem uses quadrature.")
+                packet_coefficients=packet_checks(),
+                diagonal_orders=feature_rank_checks(),
+                adjacent_moments=lag_checks(),
+                decoder_jacobians=endpoint_checks(),
+                lifted_tensor=exchange_checks(),
+                note="Exact ranks & orbit algebra. Numerical kernels & block moments. No theorem uses quadrature.")
     (BASE/"checks.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf8",newline="\n")
     print(gap,last,error,info["max_variance_ratio_error"])
     for row in rows[-6:]:

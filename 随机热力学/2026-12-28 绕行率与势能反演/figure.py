@@ -1,4 +1,4 @@
-"""Build plots solely from projection.csv and variance.csv."""
+"""Build the two figures from projection.csv, variance.csv and lag.csv."""
 import csv
 from pathlib import Path
 import numpy as np
@@ -67,3 +67,32 @@ ax.grid(alpha=.2)
 ax.legend(frameon=False,fontsize=8,loc="upper left")
 fig.savefig(BASE/"winding.pdf",bbox_inches="tight",metadata={"CreationDate":None,"ModDate":None})
 fig.savefig(BASE/"winding.png",dpi=190,bbox_inches="tight")
+plt.close(fig)
+
+# Transition rates and adjacent-block covariances, computed without path sampling.
+lag=read("lag.csv")
+fig,(left,right)=plt.subplots(1,2,figsize=(8.9,3.05),layout="constrained")
+for ax,title,ylabel in [
+    (left,"a   Finite-block variance",r"$\mathbb{E}[Y_0^2]/(2T)$"),
+    (right,"b   Reversal at the shared endpoint",r"$-\mathbb{E}[Y_0Y_1]$")]:
+    ax.set_title(title,loc="left",fontsize=10)
+    ax.set_xlabel(r"Block length  $T$")
+    ax.set_ylabel(ylabel)
+    ax.set_xscale("log")
+    ax.set_xticks([.02,.2,1,5],["0.02","0.2","1","5"])
+    ax.set_xlim(.0145,7.)
+    ax.grid(alpha=.18)
+left.set_ylim(.04,1.06)
+right.set_yscale("log")
+right.set_ylim(1e-5,3.5)
+for a,col,mark in [(.4,teal,"o"),(1,ink,"s"),(2,red,"^")]:
+    sub=[v for v in lag if float(v["amplitude"])==a]
+    T=np.array([float(v["T"]) for v in sub])
+    opts=dict(color=col,marker=mark,ms=4.4,mfc="white",lw=1.45)
+    left.axhline(float(sub[0]["asymptotic"]),ls="--",color=col,lw=.95,alpha=.82)
+    left.plot(T,[float(v["finite_half_rate"]) for v in sub],**opts)
+    right.plot(T,[float(v["negative_adjacent"]) for v in sub],label=f"$a={a}$",**opts)
+left.text(.018,.43,"Dashed lines show\nlong-time values",color=gray,fontsize=8)
+right.legend(frameon=False,loc="upper left",fontsize=8.5)
+fig.savefig(BASE/"blocks.pdf",bbox_inches="tight",metadata={"CreationDate":None,"ModDate":None})
+fig.savefig(BASE/"blocks.png",dpi=175,bbox_inches="tight")
