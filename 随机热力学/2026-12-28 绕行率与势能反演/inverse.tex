@@ -50,19 +50,21 @@
 \newcommand{\dom}{\mathcal D}
 \begin{abstract}
 Can long-time winding statistics identify a potential on a fixed
-closed surface of genus at least two? For a nonhyperelliptic surface
-the full marked rate identifies every sufficiently small target among
-all smooth potentials modulo constants. On a hyperelliptic surface we
-recover the even part of a transformed density and obtain uniqueness
-for small invariant targets. We continue the measured principal root
-to large complex tilts. A transverse derivative gives interpolation
-conditions at the zeros of holomorphic differentials. Moving the zeros
-turns these into pointwise constraints. On either type of surface,
+closed surface of genus at least two? In genus at least three the
+full marked rate identifies every sufficiently small smooth target
+among all smooth potentials up to constants and isometry. In genus
+two this holds for analytic metrics with small analytic targets
+and for several smooth classes. We continue one spectral branch to
+large complex tilts. Moving the zeros of holomorphic differentials
+recovers the even part and the square of the odd part of a transformed
+density on a hyperelliptic surface. Moving two pairs independently
+also fixes the relative sign. In every genus considered,
 two selected currents already give the Dirichlet energy of a small
 target and separate Brownian motion from every nonconstant potential.
-Every invisible first variation at the Brownian point splits at second
-order. Any finite list of cumulants or real tilts can miss pairs of
-different energies. Under a spatial regularity bound we give a
+At a small target each nonconstant perturbation invisible to first
+order in the full data splits at second order. Any finite list of
+cumulants or real tilts can miss pairs of different energies.
+Under a spatial regularity bound we give a
 finite-order test against zero. These results use exact data from
 one spectral branch.
 \end{abstract}
@@ -128,11 +130,13 @@ in every real winding direction.
 
 The first claim is global uniqueness of the fiber through the Brownian
 point. Section~\ref{family} constructs further singleton fibers.
-With the full $2g$ directions, Theorem~\ref{recover} in
-Section~\ref{full} gives pairwise injectivity on an open neighborhood
-of zero in the nonhyperelliptic case. Its hypothesis is on the
-complex structure of the known metric. It applies in particular
-to smooth plane quartics, while every genus-two surface is hyperelliptic.
+With the full $2g$ directions, Theorems~\ref{recover}, \ref{magnitude}
+and \ref{pairs} give pairwise injectivity near zero up to isometry
+on all surfaces of genus at least three and under additional hypotheses
+in genus two. The proof splits according to the complex structure
+of the known metric. Smooth plane quartics are nonhyperelliptic,
+while every genus-two surface is hyperelliptic. Corollary~\ref{twoder}
+requires no additional hypotheses in genus two.
 Markings can be transported by any known isometry. If the data are
 given up to induced isometry actions, apply the results after pulling
 back the rival potential.
@@ -1261,6 +1265,559 @@ sections on each fixed surface. The example tests the last rank
 calculation alone. It requires no independence assumption on the
 Abel images of these particular ramification points.
 
+\section{The sign question on a hyperelliptic surface}\label{odd}
+
+The first transverse derivative gave the even part of $q_U\vol$.
+We now obtain the magnitude of its odd part. In a chart an area
+density will mean its coefficient relative to $\dd x\dd y$.
+For a two-form $F$ write $F^\pm=(F\pm\iota^*F)/2$.
+Products of densities below use the same coordinates on both sides.
+
+\begin{theorem}[Odd part]\label{magnitude}
+Under the hyperelliptic hypotheses of Theorem~\ref{recover}, put
+$D=(\vol)^-$, $O_U=(q_U\vol)^-$ and similarly for $V$. Pointwise,
+\[
+ O_U^2=O_V^2,\qquad D(O_U-O_V)=0.
+\]
+The following conclusions hold.
+\begin{enumerate}
+\item If the locus where $D\ne0$ is dense, then $V=U$ modulo a
+constant. This includes any real analytic metric in conformal
+coordinates for which $\iota$ is not an isometry.
+\item If $O_U$ has no zero of infinite order, or is identically zero,
+there is uniqueness up to a constant and an isometry. In particular
+this holds for real analytic targets with real analytic metric.
+\end{enumerate}
+The competitor need only be smooth.
+\end{theorem}
+
+We prove the result using a second term in the large-tilt expansion.
+All estimates here are for fixed smooth coefficients. In particular
+we use no limit with a potential depending on the frequency other
+than the explicit smooth tilt terms below.
+
+\subsection{An inverse acting on an odd density}
+
+Use a fixed $\iota$-invariant smooth conformal area $\dd S$ of the
+same total area as $\vol$, obtained by averaging. Use $A_S(b)$,
+$R_S(b)$ for the corresponding operators and $\av{\cdot}_S$ for
+normalized integration. Changing the area multiplies the equation by
+a smooth positive factor and changes the mean normalization. The
+tilts $b=\lambda_n+\sigma$ from Section~\ref{full} work for
+both areas. In fact the finite matrices consist of integrals of
+two-forms, the pairing on one-forms is conformally invariant, and
+the stationary phase coefficients for two-forms are unchanged.
+We take $\gamma_n=\lambda_n/n\to\gamma$ with $\gamma_n-\gamma=O(1/n)$
+as in the construction, using a good limiting offset in both signs.
+
+Let $F$ be a smooth odd two-form and set
+$u_b=R_S(b)(F/\dd S)$, of mean zero for $\dd S$.
+Choose an odd $(1,0)$-form $\chi$ with $\pb\chi=F$. Subtract an
+appropriate holomorphic differential so that $\chi$ vanishes at
+every zero of $\gamma$. This is possible for any simple-zero
+$\gamma$ on a hyperelliptic surface. The zeros occur in $r$ pairs
+and the evaluations on one point per pair have rank $r$.
+Indeed a zero above a branch value would have even multiplicity.
+Define $\chi_n$ in the same way for $\gamma_n$, using a fixed
+complement and smooth dependence, so $\chi_n\to\chi$ smoothly.
+Define the bounded, generally discontinuous, mean-zero function
+\[
+ w_\gamma(F)=\frac{1}{2\ii}
+       \left(\frac{\chi}{\gamma}
+                 -\av{\chi/\gamma}_S\right).
+\]
+It is even under $\iota$ and independent of the choice of $\chi$.
+The scalar integral below is unnormalized, with
+$F=F_j(z)\,\dd x\dd y$ near each zero $p_j$.
+
+\begin{lemma}[Two terms for an odd source]\label{oddinv}
+With the notation above,
+\begin{align}
+ n u_b&\longrightarrow w_\gamma(F)\qquad\text{in }L^2,\nonumber\\
+ n^2\int_X F u_b&\longrightarrow
+ \int_X |\nabla w_\gamma(F)|_{\rm bil}^2\,\dd S
+     +\frac{\pi}{8}\sum_j\frac{F_j(p_j)^2}{|\gamma'(p_j)|^2}.
+ \label{oddexp}
+\end{align}
+The bilinear Dirichlet integral is taken in the finite-part sense
+specified below. It scales by $a^{-2}$ on replacing $\gamma$ by
+$a\gamma$, while the sum scales by $|a|^{-2}$.
+The first limit has error $O(n^{-c})$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+Put $v=\pb u_b$. The exact equation is
+\[
+ (\pa+b\wedge)v=F/(-2\ii),\qquad
+ \int_X Fu_b=\int_X\chi_n\wedge v .
+\]
+Write $E=E_{\lambda_n}$. A particular solution is $v^0=E^{-1}
+T_\sigma(E F/(-2\ii))$, where $T_\sigma$ is a fixed right inverse
+of $\pa+\sigma\wedge$ from Section~\ref{large}. By the refined
+one-input oscillatory estimate, $\|v^0\|_2=O(\sqrt{\log n}/n)$.
+Here the right inverse can be chosen bounded from $H^{-1}$ to $L^2$
+as well as from $L^2$ to $H^1$, by elliptic inversion on the orthogonal
+complement of the smooth kernel.
+
+We need a scalar oscillatory calculation for $\int\chi_n\wedge v^0$.
+We give the details also for a general smooth test form $\xi$.
+Use local holomorphic coordinates with $\gamma_n=z\,\dd z$ at
+each zero (obtained by the square root of twice a primitive).
+The coordinate phase is
+$E=\text{const}\cdot\exp[n(z^2-\bar z^2)/2]$ there.
+All charts and cutoffs may be taken with uniform smooth bounds as
+$\gamma_n\to\gamma$. Write $\sigma=\dd h$ locally, $h$ holomorphic.
+The kernel of the right inverse near the diagonal, on the scalar
+equation $(\pa_z+\sigma_z)v_{\bar z}=-F_j/4$, is
+\[
+ \frac{\ee^{h(y)-h(x)}}{\pi(\bar x-\bar y)}
+\]
+with Euclidean area in $y$, up to a smooth kernel. Indeed
+$\pa_z(1/(\pi\bar z))=\delta_0$ \cite[p.~2]{abel}. Patching this local inverse with
+a partition in the source coordinate and cutoffs equal to one nearby
+leaves smooth errors. Applying the exact inverse to these errors and
+subtracting projection onto its finite smooth kernel still gives
+smooth kernels, by elliptic regularity in both variables (the local
+inverse and its transpose map smooth data to smooth data). A smooth
+kernel contributes $O(n^{-2})$ by stationary phase in both variables,
+improved to $O(n^{-3})$ when the test vanishes at every critical point.
+
+\paragraph{The diagonal calculation.}
+Away from critical points the first two local coefficients of
+$v^0_{\bar z}$, when paired with a test near the diagonal, are
+\begin{equation}
+ \frac{a}{nG}-\frac{1}{n^2G}(\pa_z+\sigma_z)(a/G),
+ \qquad a=-F_j/4,\quad\gamma_n=G\,\dd z . \label{outercoeff}
+\end{equation}
+For example, insert this expansion with one extra term into the
+equation for a compactly supported source away from the zeros.
+The residual is $O_{L^2}(n^{-3})$, and the projection of the
+approximate solution after multiplication by $E$ is rapidly decreasing
+by nonstationary phase. This also accounts for the smooth part
+off such source patches.
+
+At a zero the local integral, writing $x,y$ as complex coordinates and
+$u=x-y,\ m=(x+y)/2$, has phase
+$\exp[-n(mu-\bar m\bar u)]$. The amplitude apart from $1/(\pi\bar u)$ is
+\[
+ H(m,u)=b_0(m+u/2)a(m-u/2)
+        \exp[h(m-u/2)-h(m+u/2)]
+\]
+with smooth local cutoffs understood. Here $b_0$ is the test
+coefficient including the factor $-2\ii$ from the wedge. The cutoffs
+are constant in a neighborhood of the critical pair and the test is
+$-2\ii(\chi_n)_z$ there in the vanishing case. Substitute $u=w/n$
+and Taylor expand $H$ in its second variable through linear order
+before integrating in $w$. The prefactor is $1/n$. The error is
+$O(n^{-3})$ by integrating in $m$ first. Indeed all fixed $m$ derivatives
+of the Taylor remainder are bounded by $C|w|^2/n^2$ on a fixed compact
+$m$ set, and integration by parts gives arbitrary decay in $w$.
+
+For clarity the three distributional integrals in $w$ against
+$\exp[-(mw-\bar m\bar w)]$ are
+\begin{equation}
+ \frac1{\pi\bar w}\ \mapsto\ \frac1m,\qquad
+ \frac{w}{\pi\bar w}\ \mapsto\ {\rm pv}\,\frac1{m^2},\qquad
+ \frac1\pi\ \mapsto\ \pi\delta_0(m).
+ \label{transforms}
+\end{equation}
+The last is Fourier inversion in two real variables with frequency
+scale two. The first follows by applying $\pa_{\bar m}$, using the
+last identity and homogeneity of degree $-1$. The second follows by
+applying $-\pa_m$ to the first, with circular principal value.
+The leading integral is therefore $\int H(m,0)/m$. The next one is
+\[
+ {\rm pv}\int\frac{H_u(m,0)}{m^2}\,\dd^2m
+      +\pi H_{\bar u}(0,0).
+\]
+For the first term $H_u=(b_0' a-b_0 a')/2-h'b_0 a$ on the diagonal,
+where prime denotes $\pa_m$. Integrating by parts in the circular
+principal value gives precisely the second expression in
+\eqref{outercoeff} against $b_0$. Here we use
+$\pa_m({\rm pv}\,m^{-2})=-2\,{\rm fp}\,m^{-3}$ with circular
+excision, obtained by angular integration at the inner boundary.
+Cutoffs near the diagonal can be placed on $a$, with the output
+cutoff one there. Summing gives \eqref{outercoeff} on the punctured
+surface with circular excision at the zeros. For the vanishing test,
+$\pb\chi_n=F$ gives $\pa_{\bar z}(\chi_n)_z=F_j/(2\ii)$.
+Thus $H_{\bar u}(0,0)=F_j(0)^2/8$. This yields the extra local term
+$\pi F_j(0)^2/8$, or $\pi F_j(p_j)^2/(8|\gamma_n'(p_j)|^2)$
+in arbitrary holomorphic coordinates.
+
+\paragraph{Correction, norms and the remaining terms.}
+These scalar estimates show that $nv^0-\pb w_{\gamma_n}(F)$
+is $O(n^{-1})$ in some $H^{-M}$ with $M$ fixed and large. Indeed
+the coefficient $a/G$ is exactly the local coefficient of
+$\pb w_{\gamma_n}(F)$ and the remainder bounds above use only a
+finite number of smooth seminorms of the test. This weak derivative
+has size $O(1/|z|)$ near each zero, uniformly bounded in $L^{4/3}$,
+hence in $H^{-1/2}$. There is no point mass in the first derivative
+of the bounded ratio, by excising a circle. Since $nv^0$ is
+$O(\sqrt{\log n})$ in $L^2$, interpolation gives convergence with
+a power rate in $H^{-1}$. The correction from $v^0$ to $v$ has the
+form $E^{-1}\sum t_l\nu_l(\sigma)$ as before. All holomorphic test
+pairings of the leading derivative vanish. Thus $t_l=O(n^{-1})$
+by the $O(n)$ matrix inverse applied to $O(n^{-2})$ pairings.
+The correction times $n$ goes to zero in $H^{-1}$ with a power
+rate by the smooth oscillatory estimate. It contributes $O(n^{-3})$
+against $\chi_n$, since $\chi_n$ vanishes at the critical points.
+In particular $\|\nabla u_b\|_2=O(\sqrt{\log n}/n)$.
+Apply the inverse of $\pb$ on its range. The difference between
+$w_{\gamma_n}$ and $w_\gamma$ in $L^2$ is also polynomially small
+by boundedness on disks of radius $n^{-1/4}$ and the quotient rule
+on their complement. This proves the first limit.
+
+The leading scalar term is $\int F w_{\gamma_n}(F)=0$ by parity.
+For the next term write $\widetilde w=\chi_n/(2\ii\gamma_n)$.
+In the chosen coordinates $b_0=4G\widetilde w$ and $a/G=\pa_{\bar z}
+\widetilde w$. Thus the second bulk coefficient is
+\[
+ -4\int_X\widetilde w(\pa_z+\sigma_z)
+                  \pa_{\bar z}\widetilde w\,\dd^2 z
+ =4\int_X(\pa_z\widetilde w)(\pa_{\bar z}\widetilde w)\,\dd^2z
+\]
+in conformal charts with circular excision. The $\sigma$ term
+integrates to zero since $\sigma$ is holomorphic and
+$\widetilde w^2$ is bounded. For the other boundary term, near
+a zero $\widetilde w=A+B\bar z/z+O(|z|)$ with bounded derivative
+of the remainder. The product $\widetilde w\,\pa_{\bar z}\widetilde w
+\,\dd\bar z$ has zero leading angular average on each circle.
+This justifies the integration by parts. The leading degree $-2$
+term of the final integrand has zero angular average as well, and
+the rest is $O(1/|z|)$. This defines the finite part, continuously
+in $\gamma_n$, independent of the choice of holomorphic coordinate
+since circles change by a scale and a relative $O(|z|)$ perturbation.
+Together with the local term this proves \eqref{oddexp} and its
+scaling assertions.
+\end{proof}
+
+\paragraph{A local normalization check.}
+For $G=z$ and $h=0$, test the local kernel with
+$b_0(x)=-\bar x\exp(-|x|^2)$ and $a(y)=-\exp(-|y|^2)/4$ on the plane.
+The integral is exactly $\pi/[8(n^2+1)]$. In $(m,u)$ coordinates
+the term proportional to $\bar m/\bar u$ vanishes by angular
+integration after taking the Gaussian transform in $m$ and the
+remaining term is a Gaussian integral. Thus the scaled limit is
+$\pi/8$, independently checking the point coefficient. For
+$n=0,1/2,1,2,4,8,16$ polar quadrature using the angular $J_0$
+integral \cite{theta} and Cartesian Hermite quadrature after a
+one-dimensional Gaussian transform agree with the exact integral
+within $7.6\times 10^{-15}$ in absolute error.
+
+\subsection{Isolating the odd component of the measured root}
+
+Let $b=\lambda_n+\sigma$ as above and add an antiholomorphic tilt
+$\beta/n$ with fixed $\beta$. For the moment use $\beta$ in a small
+open neighborhood of zero. In the invariant area the eigenvalue
+equation at spectral parameter $\lambda$ becomes
+\begin{equation}
+ \begin{gathered}
+ \big[A_S(b)+T_n+W+o\big]h=0,\qquad
+ T_n=-2\beta^\sharp\cdot\nabla/n,\\
+ W=\frac{((q_U-\lambda)\vol)^+}{\dd S}-2(b,\beta)_S/n,\qquad
+ o=\frac{O_U-\lambda D}{\dd S}.
+ \end{gathered}
+ \label{betaeq}
+\end{equation}
+The letter $o$ here denotes an odd function, and $W$ is even. All
+metric operations on the right use $\dd S$. In particular
+$\beta$ is odd under pullback, just as $b$ is. Both $T_n$ and
+$A_S(b)$ kill constants and have zero-mean range. On the mean-zero
+space put
+\[
+ R=R_S(b),\qquad K=R(I+T_nR)^{-1},\qquad
+ P h=h-\av h_S .
+\]
+We have $\|K\|=O(\log n/n)$ by \eqref{moving} and
+$\|T_n R\|=O(\sqrt{\log n}/n)$. Bilinear transposition gives
+$K^\tr=\iota^* K\iota^*$. Below, inverses on functions are understood
+to act after $P$.
+
+For $h$ of mean one and $H=W+o$ the remaining scalar equation is
+\begin{equation}
+ 0=\av{H}_S-\av{H K H}_S+\av{H K(H K H)}_S
+              +O((\log n/n)^3). \label{scalar}
+\end{equation}
+This is the Neumann expansion of the exact mean equation, converging
+uniformly for $\lambda,\beta$ in fixed bounded sets for large $n$.
+The first scalar term is $\av{q_U}-\lambda-2\av{(b,\beta)_S}_S/n$.
+Thus the exact equation has a unique bounded root near
+\[
+ \lambda_0=\av{q_U}-2\av{(\gamma,\beta)_S}_S,\qquad
+ \lambda=\lambda_0+O(\log n/n).
+\]
+Indeed take a fixed large disk and use Rouch\'e's theorem, with a
+uniformly invertible mean-zero block. At $\beta=0$ this is the root
+obtained from the original path. Continuing in $\beta$ within any
+fixed ball thus gives the same root for $U,V$ by equality of the
+full germ and the Fredholm argument of Section~\ref{full}. We may
+work on a ball containing any prescribed finite list of $\beta$.
+Theorem~\ref{recover} gives exactly the same $W$ for both potentials
+at this common $\lambda$.
+
+\paragraph{Cancellation in the scalar equation.}
+Terms with an odd number of occurrences of $o$ cancel within each
+degree, by transposition followed by $\iota$. The quadratic difference
+therefore depends only on $\av{o K o}_S$. Here one can replace $K$
+by $R$ with error $o(n^{-2})$. Indeed $K-R=-K T_n R$, and
+$\|\nabla R o\|_2=O(\sqrt{\log n}/n)$ by the proof of
+Lemma~\ref{oddinv}. Its expansion \eqref{oddexp} applies with the
+limiting source $F=O_U-\lambda_0D$, since $o$ lies in a fixed
+finite-dimensional space of odd smooth functions and the scaled
+quadratic forms converge there by polarization.
+
+The cubic terms with two odd factors are
+\[
+ \av{(K^\tr o)W(Ko)}_S+2\av{W K(o\,K o)}_S .
+\]
+Let $w=w_\gamma(F)$, $W_0=\lim W$ and $o_0=F/\dd S$.
+By Lemma~\ref{oddinv}, $nKo\to w$, $nK^\tr o\to-w$ with a power
+rate, using $K-R=O((\log n)^{3/2}/n^2)$ and the parity of $w$.
+The first scaled term tends to $-\av{W_0w^2}_S$.
+In the other term $n(o\,K o)$ may be replaced by $o_0w$ since
+$\norm{nK}=O(\log n)$. We claim
+\begin{equation}
+ nK(o_0w)\longrightarrow \tfrac12 P(w^2)\quad\text{in }L^2 .
+ \label{quadtransport}
+\end{equation}
+Here the input is bounded but may not be smooth. The leading transport
+operator $L_\gamma=-2\gamma^\sharp\cdot\nabla$ satisfies
+$L_\gamma w=o_0$ weakly, by the definition of $w$.
+Smooth $w^2/2$ by multiplying by cutoffs vanishing in disks of radius
+$\delta=n^{-1/4}$ about the zeros and equal to one outside twice
+those disks, then subtract the mean. Denote the result by $v_\delta$.
+Since $|\gamma|=O(|z|)$, $\nabla w=O(1/|z|)$ and
+$\nabla^2 w=O(1/|z|^2)$ there,
+\[
+ \|(A_S(b)+T_n)v_\delta/n-o_0w\|_2
+ \ \le C(\delta+n^{-1}\delta^{-2}).
+\]
+The leading cutoff derivative is bounded on a set of area $O(\delta^2)$.
+The remaining terms use $b-n\gamma=O(1)$. Apply $nK$ to the error
+and let $n$ grow. This proves \eqref{quadtransport}.
+As $\av{W_0}_S=0$ by the choice of $\lambda_0$, the second scaled
+term tends to $\av{W_0w^2}_S$ and cancels the first.
+
+\paragraph{The local squares.}
+Subtract \eqref{scalar} at the common root for $U,V$ and multiply
+by $n^2$. Only the difference of the two limits in \eqref{oddexp}
+remains, for $F=O_U-\lambda_0D$ and $O_V-\lambda_0D$. We may prescribe
+$\lambda_0$ by choosing $\beta$ proportional to $\bar\gamma$.
+Repeat with $\ii\gamma$ and $-\ii\beta$. The integral terms reverse
+sign and the point terms agree. Adding gives
+\begin{equation}
+ \sum_{p_j:\gamma(p_j)=0}
+ \frac{(O_U-\lambda_0D)_j^2-(O_V-\lambda_0D)_j^2}
+      {|\gamma'(p_j)|^2}=0. \label{squares}
+\end{equation}
+The subscript denotes the density coefficient at the indicated zero.
+This holds for any simple-zero differential and any fixed $\lambda_0$.
+
+We finish by separating the pairs in \eqref{squares}.
+On an affine hyperelliptic chart take
+$\gamma=\prod_{\ell=1}^r(x-x_\ell)\,\dd x/y$, $y^2=P(x)$, with
+distinct unbranched $x_\ell$. The two points over a root have
+opposite odd densities and the same squared weight. Write
+$G(x)$ for $|P(x)|$ times the numerator in \eqref{squares} on
+either sheet in the $x$ coordinate. Then
+\[
+ \sum_{j=1}^r G(x_j)\prod_{k\ne j}|x_j-x_k|^{-2}=0 .
+\]
+For $r=1$ this reads $G(x_1)=0$. For $r\ge2$, let $x_2$ tend to
+$x_1$ after multiplying by $|x_1-x_2|^2$. The two surviving terms
+are equal with nonzero weight, again giving $G(x_1)=0$.
+By continuity the numerator vanishes everywhere. Comparing the
+constant and linear coefficients in $\lambda_0$ proves the two
+identities of Theorem~\ref{magnitude}.
+
+Where $D$ is nonzero these identities give $O_U=O_V$. Otherwise
+$O_V=\pm O_U$ pointwise. If $O_U$ has no flat zero, the sign is
+global. In fact the closures of the positive and negative choices
+on $\{O_U\ne0\}$ are disjoint since all derivatives of $O_U$ would
+vanish at a common point. Their union is $X$, which is connected.
+A global minus sign with a nonzero odd density of this kind requires
+$D=0$ everywhere. Then $\iota$ is an isometry and
+$q_V=q_U\circ\iota$. Simplicity of the ground state proves the
+conclusions, including the case $O_U=0$.
+\hfill$\square$
+
+\subsection{Two moving pairs determine the relative sign}
+
+\begin{theorem}[All smooth targets in genus at least three]\label{pairs}
+If $g\ge3$, the full marked winding germ of every sufficiently small
+smooth target determines it among all smooth potentials up to constants
+and isometry. The only possible extra choice on a hyperelliptic surface
+is composition with $\iota$ when that involution is an isometry.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{recover} only the hyperelliptic case remains.
+Use the other part of \eqref{oddexp}. The finite-part Dirichlet
+integrals for $O_U-\lambda_0D$ and $O_V-\lambda_0D$ coincide for
+every fixed $\lambda_0$ and every simple-zero $\gamma$ by subtraction
+of the local squares. By polarization the cross Dirichlet integral
+vanishes for
+\[
+ F=O_U-O_V,\qquad G=O_U+O_V-2\lambda_0D .
+\]
+By Theorem~\ref{magnitude}, $F G=0$ pointwise. We prove that one of
+$F,G$ must vanish identically. Suppose otherwise and choose disjoint
+small disks $A,B$ in the unbranched part of the base sphere with
+$F\ne0$ above $A$ and $G\ne0$ above $B$. Then $G=0$ above $A$ and
+$F=0$ above $B$.
+
+Take
+$\gamma=(x-a)(x-b)P_0(x)\,\dd x/y$ with $a\in A$, $b\in B$ and
+the other $r-2$ distinct roots fixed outside the closed disks and
+away from branch points. The even functions $w_\gamma(F)$ and
+$w_\gamma(G)$ descend to the base sphere. In unbranched coordinates
+put
+\[
+ h_F(x)=-y(x)F_x(x)/4,\qquad
+ H_F(x)=\frac{h_F(x)}{(x-a)(x-b)P_0(x)} ,
+\]
+where $F_x$ is the density in the $x$ chart on the chosen sheet.
+The sign changes cancel, so this is independent of the sheet.
+Then $\pa_{\bar x}w_\gamma(F)=H_F$ on the sphere in that chart,
+with the same equation for $G$. These identities extend weakly
+across the exceptional points. At a root the ratio defining $w$
+is bounded with derivative $O(1/|x-a|)$ in the corresponding
+coordinate. At a branch point $w$ lifts to a smooth even function,
+so the descended function has bounded first derivatives off the
+point in a local base chart, by Taylor expansion in the square-root
+coordinate. We may take infinity unbranched and distinct from the
+roots, and $H_F,H_G=O(|x|^{-2})$ there.
+
+For $a,b$ in the two disks the cross Dirichlet integral is ordinary
+and can be written
+\begin{equation}
+ -\frac{8}{\pi}\int_{\mathbb C^2}
+       \frac{H_F(x)H_G(t)}{(x-t)^2}\,\dd^2x\,\dd^2t=0.
+ \label{pairintegral}
+\end{equation}
+Indeed integration by parts identifies the two cross terms, since
+at each root at least one function is continuous with bounded
+gradient locally if its source vanishes there. More explicitly,
+when a smooth source vanishes at the center, the expansion
+$A+B\bar z/z+O(|z|)$ has $B=0$ and the derivative is bounded.
+The boundary integral of a constant times an exact differential
+vanishes, and the remaining boundary error tends to zero.
+The cross integral upstairs equals
+$8\int H_F\,\pa_x w_\gamma(G)\,\dd^2x$ by conformal invariance
+and degree two. The Cauchy kernel gives
+$\pa_x w_\gamma(G)=-\pi^{-1}\int H_G(t)/(x-t)^2\,\dd^2t$
+where $H_F(x)\ne0$, since $H_G$ vanishes in a neighborhood of
+such a point. This follows directly by the Cauchy integral formula
+with a large outer circle and small excisions at the exceptional
+points. The differentiated outer contribution tends to zero.
+
+Here is an absolute convergence check, including for supports
+with touching closures. Near an unbranched point the smooth functions
+$h_F,h_G$ satisfy
+$|h_F(x)h_G(t)|\le C_m|x-t|^m$ for every $m$ on compact sets,
+since all derivatives of one vanish wherever the other is nonzero.
+The remaining simple factors $1/|x-a|,1/|t-a|$ are separately
+integrable. Near a branch value take $x=z^2,t=w^2$ centered there,
+choosing signs so $|z-w|\le|z+w|$. Up to bounded smooth factors
+$H_F(x)=O(|F_z(z)|/|z|)$ with $F_z$ the upstairs density, and
+likewise for $G$. The product of upstairs densities is
+$O(|z-w|^m)$ and $|z-w|^2\le|x-t|$. Thus even after division
+by $|x-t|^2$ the residual singularities are integrable by taking
+$m=4$. At infinity use inversion, under which the Cauchy derivative
+kernel times $\dd x\dd t$ is invariant. These estimates also
+give local integrability in the parameters $a,b$, by the same
+simple-pole bounds or by integrating in the parameters first.
+
+Now take the distributional derivative $\pa_{\bar a}\pa_{\bar b}$
+of \eqref{pairintegral} on $A\times B$. Only the factor $1/(x-a)$
+can contribute to the first derivative because $H_G$ vanishes on
+$A$. Only $1/(t-b)$ contributes to the second. More formally use
+cutoffs on slightly larger disks where the opposite source vanishes,
+then test on smaller disks. The differentiated part has $x,t$ in
+separated disks and no diagonal singularity. Using
+$\pa_{\bar a}(x-a)^{-1}=-\pi\delta_x(a)$ we obtain
+\[
+ \frac{8\pi\,h_F(a)h_G(b)}{(a-b)^4P_0(a)P_0(b)}=0 .
+\]
+This contradicts the choice of disks. Thus if $F$ is nonzero,
+$G$ must vanish identically for every $\lambda_0$. Taking two
+values gives $D=0$ and $O_U=-O_V$. The conclusion follows as in
+Theorem~\ref{magnitude}.
+\end{proof}
+
+\paragraph{Checking the mixed derivative.}
+In the plane take $P_0=1$ and two unit-mass radial densities
+$h_F,h_G$ in disjoint disks centered at $p,q$, proportional to
+$(1-\rho^2)^2$ for normalized radius $\rho<1$ and zero outside.
+Around each disk integrate the left side of \eqref{pairintegral}
+counterclockwise in its own pole, dividing by $2\pi\ii$ each time.
+The two residues give opposite denominators $x-t$ and $t-x$.
+The mean-value formula in each disk then gives $8/(\pi(p-q)^4)$,
+also obtained by integrating the mixed derivative divided by $\pi^2$.
+Two direct product quadratures on four pairs of disks have maximum
+relative error below $1.7\times10^{-15}$. This tests the planar
+kernel calculation. The test densities are independent of any
+surface model.
+
+\subsection{The order at which an invisible perturbation appears}
+
+\begin{corollary}[Second-order separation]\label{twoder}
+In every genus $g\ge2$, let $U$ satisfy the smallness condition of
+Theorem~\ref{recover}. Along any smooth curve through $U$ with
+nonconstant velocity, the first two derivatives of the full marked
+germ cannot both vanish. In genus at least three, nonconstant
+first-order invisible velocities exist only if the surface is
+hyperelliptic, $\iota$ is an isometry and $U$ is invariant.
+In that case they are exactly the nonconstant odd velocities up to
+additive constants.
+\end{corollary}
+\begin{proof}
+Only the hyperelliptic case needs proof by Corollary~\ref{inf}.
+Replace the curve by its Taylor polynomial through the order in
+question, so all spectral quantities depend holomorphically on its
+parameter $t$ near zero. Suppose the germ is unchanged through order
+$k$, with $k=1$ or $2$. Write
+\[
+ q_{U(t)}\vol=q_U\vol+t F_1+t^2 F_2+O(t^3),\qquad
+ o_*=O_U-\lambda_0 D .
+\]
+The energy limit and the transverse derivative argument apply
+coefficient by coefficient through order $k$. In particular every
+$F_j$ with $1\le j\le k$ has zero integral and is odd. For clarity,
+the coefficients of the continued eigenvalue are unchanged on the
+selected paths by the identity theorem. The estimate leading to
+\eqref{testb} has a leading term linear in the transformed potential,
+and the uniform error for small complex $t$ stays $o(1)$ upon
+coefficient extraction. Thus the interpolation argument applies to
+each coefficient separately.
+
+In \eqref{scalar} use the root at $t=0$ in place of the moving root.
+Through order $k$ this substitution leaves the equation unchanged.
+In particular $W$ is fixed to this order. The expansions and
+cancellation giving \eqref{squares} apply to these coefficients.
+Indeed the Neumann remainder is uniform on a fixed small complex
+$t$-disk and the quadratic and cubic limits use a finite span of
+smooth inputs, so polarization suffices. Rotation and separation
+of the zeros give
+\[
+ o_* F_1=0,\qquad
+ F_1^2+2o_*F_2=0\quad\text{if } k=2 .
+\]
+At a point with $F_1\ne0$ the first identity forces $o_*=0$,
+contradicting the second for $k=2$. Hence $F_1=0$ for $k=2$,
+forcing constant velocity by the equation $L_Uv=0$.
+
+For $k=1$ the first identity holds for every $\lambda_0$.
+The cross Dirichlet integral of $F_1$ and $o_*$ vanishes as well,
+by the same coefficient extraction before rotation. When $g\ge3$
+the two-disk argument shows that if $F_1\ne0$ as a density,
+$o_*$ must vanish identically for every $\lambda_0$.
+Thus $D=O_U=0$. The metric is invariant and so is $U$ by ground-state
+simplicity. Since $L_U$ now commutes with $\iota$, oddness of
+$F_1=-\tfrac12(L_Uv)\vol$ forces the even part of $v$ to be constant.
+Conversely at such a target evenness in the winding variable and
+the isometry give $\Lambda_{U+t v}=\Lambda_{U-t v}$ for odd $v$.
+\end{proof}
+
 \section{A genus-two check}\label{example}
 
 Let $z=x+\ii y$ on the square torus, $a=1/4$, and
@@ -1347,11 +1904,11 @@ formulas. They do not certify continuation from noisy data.
 \paragraph{Open questions.}
 The finite-order test assumes explicit priors. Inequality~\eqref{support}
 needs the energy and variance. Neither gives stable continuation of
-noisy data. For general hyperelliptic targets the odd component of
-the transformed density remains to be analyzed. We have not separated
-every pair of such small potentials up to isometry, produced an
-inequivalent equal-rate pair or removed the target smallness hypothesis
-in Theorem~\ref{recover}.
+noisy data. In genus two it remains to exclude or realize
+independent sign choices across flat zeros of the odd
+density when the area agrees with its pullback on an open set.
+We have not produced an inequivalent equal-rate pair or removed
+the smallness hypothesis for general targets.
 
 \clearpage
 \begin{thebibliography}{99}\small\raggedright
@@ -1378,7 +1935,8 @@ Math 241, Berkeley (1996), canonical systems and Abel--Jacobi theorem.
 \bibitem{kadets} B. Kadets, Sectional monodromy groups of projective
 curves, \doi{10.1112/jlms.12375}, \arxiv{1809.07293}.
 \bibitem{theta} NIST Digital Library of Mathematical Functions,
-\href{https://dlmf.nist.gov/20.2}{Sec.~20.2} (theta functions) and
+\href{https://dlmf.nist.gov/20.2}{Sec.~20.2} (theta functions),
+\href{https://dlmf.nist.gov/10.9}{Sec.~10.9} and
 \href{https://dlmf.nist.gov/10.32}{Sec.~10.32} (Bessel integrals).
 \end{thebibliography}
 \end{document}

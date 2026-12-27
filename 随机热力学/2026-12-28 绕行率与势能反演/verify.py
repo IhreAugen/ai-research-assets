@@ -181,6 +181,81 @@ def quartic_checks():
     return results
 
 
+def local_kernel_checks():
+    """Scalar Cauchy kernel on the plane, b=-conj(x)*exp(-|x|^2), a=-exp(-|y|^2)/4.
+
+    Compare polar integration of the original kernel after angular averaging
+    with Cartesian quadrature in m=(x+y)/2 and u=x-y. In both cases the
+    odd angular contribution proportional to conj(m)/conj(u) is zero.
+    """
+    from scipy.special import j0, roots_hermite
+    tests = []
+    for n in (0,.5,1,2,4,8,16):
+        target = PI/(8*(1+n*n))
+        # Integrate radii X=sqrt(2)|m|, Y=|u|/sqrt(2) with argument 2nXY.
+        deg = int(100+36*n)
+        x,weights = roots_legendre(deg)
+        x = 4*(x+1)
+        weights = 4*weights*x*np.exp(-x*x)
+        polar = (PI/2)*(weights @ j0(2*n*x[:,None]*x[None,:]) @ weights)
+        # Factor the four-dimensional Gaussian into two real 2D factors.
+        # Integrate out the difference coordinate by its Gaussian transform.
+        h,w = roots_hermite(int(112*(1+n*n)))
+        cartesian = np.dot(w,np.exp(-(n*h)**2))**2/8
+        assert abs(polar-target)<3e-13 and abs(cartesian-target)<3e-13
+        tests.append(dict(n=n,polar_degree=deg,cartesian_degree=len(h),formula=target,
+                          polar=float(polar),cartesian=float(cartesian),
+                          scaled=float(n*n*polar)))
+    return tests
+
+
+def two_disk_checks():
+    """Test the sign and normalization of the mixed derivative in Section 8.3.
+
+    Integrate the undifferentiated planar cross kernel twice in its moving
+    poles (counterclockwise contours divided by 2*pi*i). Use unit-mass,
+    radial densities on separate disks. The double residue and the disk
+    mean-value identity give 8/pi/(p-q)^4. This is a kernel check, without
+    any assumption that these artificial inputs are real surface data.
+    """
+    def circle(m):
+        return np.exp(2j*PI*np.arange(m)/m)
+
+    def disk(center,radius,n):
+        s,w=roots_legendre(n)
+        s=(1+s)/2
+        w=(w/2)*3*(1-s)**2
+        z=center+radius*np.outer(np.sqrt(s),circle(3*n))
+        return z.ravel(), np.repeat(w/(3*n),3*n)
+
+    def quadrature(p,q,n,m):
+        length=abs(p-q)
+        x,wx=disk(p,.07*length,n)
+        t,wt=disk(q,.09*length,n)
+
+        def contour(center,radius):
+            dz=radius*circle(m)
+            z=center+dz
+            # Integral of da/((x-a)(t-a)) divided by 2*pi*i.
+            return ((dz/m)/(x[:,None]-z)) @ (1/(t[None,:]-z[:,None]))
+
+        ia=contour(p,.24*length)
+        ib=contour(q,.29*length)
+        return (-8/PI)*(wx @ ((ia*ib)/(x[:,None]-t)**2) @ wt)
+
+    tests=[]
+    for p,q in [(-1,1),(-.2+.3j,.5+.8j),(1.3j,-.7),(.36-.27j,-.2+.1j)]:
+        exact=8/PI/(p-q)**4
+        values=[quadrature(p,q,n,m) for n,m in [(6,32),(10,64)]]
+        err=max(abs(v-exact) for v in values)
+        assert err<5e-12*abs(exact)
+        tests.append(dict(p=str(p),q=str(q),theory=str(exact),
+                          rule="(radial,angular,contour)=(6,18,32) and (10,30,64)",
+                          coarse=str(complex(values[0])),fine=str(complex(values[1])),
+                          relative_error_max=float(err/abs(exact))))
+    return tests
+
+
 def main():
     error = check_form()
     reference = coefficients(160,16,14)
@@ -212,6 +287,8 @@ def main():
                 variance_checks=len(var),max_variance_ratio_error=float(max(x["ratio_error"] for x in var)),
                 expected_limit={"s=0, n odd":0,"s=0.5j, n even":0},
                 genus_three_quartic_sections_exact=quartics,
+                local_kernel=local_kernel_checks(),
+                cross_kernel=two_disk_checks(),
                 note="Exact quartic rank tests. Numerical genus-two comparisons. No theorem uses quadrature.")
     (BASE/"checks.json").write_text(json.dumps(info,indent=2)+"\n",encoding="utf8",newline="\n")
     print(gap,last,error,info["max_variance_ratio_error"])
