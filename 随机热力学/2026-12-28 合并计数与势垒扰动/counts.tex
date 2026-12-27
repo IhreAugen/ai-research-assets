@@ -4,7 +4,7 @@
 \definecolor{ink}{HTML}{16364B}
 \definecolor{sea}{HTML}{00665F}
 \definecolor{quiet}{HTML}{506779}
-\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={When can two transitions share a fluctuation relation?}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={Fluctuation relations with erased transition labels}]{hyperref}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{quiet} Stationary event counts}
@@ -34,21 +34,24 @@
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries\color{ink}When can two transitions share a fluctuation relation?\par}
+{\LARGE\bfseries\color{ink}Fluctuation relations with erased transition labels\par}
 \end{center}
 
 \begin{abstract}
-A detector reports the sign of a jump on either of two edges, erases the edge
-label and stops after $n$ reports. Sampling the first report from the stationary
-event stream fixes the boundary law experimentally. We classify the finite
-networks for which an exact scalar fluctuation relation holds at every $n$
-on an open set of independent barrier changes. The slope must vanish.
-The test is that every simple cycle carrying nonzero signed count has zero
-affinity. A two-event covariance rules out robust bias, and a reduction to
-reversible blocks and two-terminal excursions proves sufficiency even with
-hidden dissipation. Three visible edges invalidate sufficiency. In a
-seven-state detector the imbalance of three equal signs reads the direction
-of an invisible current and bounds entropy production per report.
+A detector reports only the sign of each visible jump, beginning
+with a typical event from a stationary list. We classify when the
+net count after any $n$ reports obeys an exact scalar fluctuation
+relation under independent changes of kinetic barriers. The slope
+must vanish. For two visible edges, every simple cycle with nonzero
+count must have zero affinity, and this suffices. With three edges
+one further obstruction occurs. Three branches can reveal a hidden
+circulation precisely when their access directions and bypasses
+admit a matching. The imbalance of three equal signs measures the
+obstruction. For arbitrary numbers of edges we give a weighted
+graph test and a cutoff linear in the number of states incident
+to the detector. A family of paths on a driven triangle first
+breaks symmetry within three reports of that cutoff. Count
+histograms alone also give entropy bounds.
 \end{abstract}
 
 \section{What an unlabelled counter sees}
@@ -76,7 +79,7 @@ not identify a general effective affinity from a tilted principal root.
 Consider a finite connected undirected loopless graph, with positive rates
 $k_{ij}=t_e r_{ij}$ and $k_{ji}=t_e r_{ji}$ on $e=\{i,j\}$. Here $r$ is
 fixed, and all $t_e>0$ may be varied independently. All states are even
-under time reversal. A jump on either of two marked edges registers
+under time reversal. A jump on any of the marked edges registers
 $d_{ij}=+1$ in the chosen direction and $d_{ji}=-1$ in reverse. Other
 jumps have $d=0$. Write $X_\ell$ for the $\ell$th recorded sign,
 $S_n=\sum_{\ell=1}^n X_\ell$, $\pi$ for the stationary time law and
@@ -86,7 +89,7 @@ This Palm law makes the sign sequence stationary in event index. Reversal
 reverses the order and changes every sign.
 
 \begin{theorem}[Stationary two-edge classification]\label{th:main}
-The following conditions are equivalent.
+For two marked edges the following conditions are equivalent.
 \begin{enumerate}
 \item On a nonempty open set of barrier factors, for each setting there is
 a common real $A$ such that
@@ -109,6 +112,11 @@ On the open set $A=0$. The result includes bridges and disconnected
 hidden graphs. It also allows distinct parallel channels with separate
 barriers if two-edge circuits are counted as simple cycles.
 \end{theorem}
+
+Theorem~\ref{th:three} gives a reachability test for three edges.
+Theorem~\ref{th:graph} handles arbitrarily many edges. In the latter
+two theorems the symmetry concerns the sum of signs. Equality for
+every individual word is a stronger requirement.
 
 \section{Two events and independent barriers}
 
@@ -244,7 +252,8 @@ on a single cycle basis can miss the sum of two basis cycles.
 
 \section{Falsification at finite settings}
 
-There are distinct tests for a single apparatus and for structural
+Here we still consider two marked edges. There are distinct tests
+for a single apparatus and for structural
 robustness. At one fixed setting define $Z(z)=\operatorname{diag}
 (z^{d_\ell})$ on the four directed marks. The count generating function
 is $\rho[Z(z)P]^n\1$, also for $n=0$. The target symmetry is invariance
@@ -396,6 +405,558 @@ labels enter this test. The bound assumes the displayed architecture
 and symmetric reporter rates. The theorem for two edges places no such
 restrictions.
 
+\section{Classification for three marked edges}\label{three}
+
+There is a structural test for when a third reporter matters.
+Assume \eqref{eq:cycle}. Call a block driven if its log rate ratio is
+not a gradient. A \emph{three-terminal block} here means a purely
+hidden driven block $B$ with the three marks in branches attached at
+three different vertices $t_1,t_2,t_3$ of $B$. A branch includes its
+attachment and everything reached on leaving $B$ there. Such a block
+is unique if it exists, by the tree of blocks and cut vertices.
+
+For branch $i$, write the positive report as $a_i\to b_i$. Assign it
+a list from the three symbols $+,-,0$ by the following rules.
+\begin{itemize}
+\item Include $+$ if a hidden path from $t_i$ can reach $a_i$ without
+visiting $b_i$. Include $-$ if it can reach $b_i$ without visiting
+$a_i$. A zero-length path is allowed. Avoidance includes the start.
+\item Include $0$ if the edge has a hidden bypass, that is, a path
+between $a_i$ and $b_i$ avoiding that channel.
+\end{itemize}
+A matching means that one can choose one symbol from each list with
+all three distinct. This is a test of the underlying graph and directions.
+
+\begin{theorem}[Three reports suffice for three edges]\label{th:three}
+For three marked edges the following are equivalent.
+\begin{enumerate}
+\item The finite-count relation \eqref{eq:fr} holds for every count
+on a nonempty open set of independent barrier settings.
+\item It holds for the first three counts on such a set.
+\item Condition \eqref{eq:cycle} holds and either there is no
+three-terminal block or its three lists have no matching.
+\end{enumerate}
+In this case the count histograms are symmetric at every positive
+setting. If \eqref{eq:cycle} holds and there is a matching, the triple
+imbalance is nonzero on an open dense set of settings. In particular,
+a driven three-terminal block with three bridge reporters can be
+invisible to every count, regardless of their directions.
+\end{theorem}
+
+\subsection{Reduction to three separate branches}
+
+By Section~2 the first two counts already force \eqref{eq:cycle}.
+In a driven block with marks, the count is a gradient by
+Lemma~\ref{lem:block}. Contract the components of hidden edges
+within this block. The resulting connected graph of marks has no
+loops or bridges and is bipartite by parity of the potential. With
+at most three edges it has just two vertices, since a connected
+bridgeless bipartite graph on three or more vertices needs at least
+four edges. All its marks point the same way across this cut.
+
+If all three marks are there, the signs alternate. If two are there,
+split the graph at the attachment through which one reaches the
+third. Excursions on the first side from this vertex back to it give
+even alternating words, each equal to its sign-inverted reversal.
+On the other side the single marked block is reversible. Retaining
+the attachment, the path of intervening hidden blocks reduces to a
+reversible two-terminal link as in Section~3. Excursion words on
+this side therefore also have the reversal symmetry, by reversing
+paths in the trace. The successive nonempty excursion words are
+independent and identically distributed by the strong Markov property.
+A typical event chooses a length-biased word and a uniform location
+in it, with independent neighboring words. This construction preserves
+the symmetry. All relevant mean lengths are finite on the finite graph.
+
+Now all marked blocks may be taken reversible. Any driven hidden
+block meeting the subtree of reports through at most two vertices
+can be erased or replaced by its two-terminal trace. More explicitly,
+retain only paths of blocks between marked blocks, discarding side
+excursions. A remaining hidden block has at most three distinct
+attachments leading to marks. If every driven one has at most two,
+the reduced graph is a tree of reversible pieces glued at cut
+vertices. This gives full word symmetry. Otherwise we are left with
+the three-terminal block in the statement.
+
+\subsection{When can the hidden circulation reach three terminals?}
+
+Trace the block on $t_1,t_2,t_3$ and write $Q$ for its row generator,
+excluding branch excursions. Use the stationary time weights
+$\mu_i=\pi_{t_i}$ of the original graph without normalizing them.
+Side branches have zero net flux at their sole attachment. Elimination
+of the other block vertices gives $\mu^\tr Q=0$. With indices taken
+cyclically, put
+\[
+ j=\mu_iQ_{i,i+1}-\mu_{i+1}Q_{i+1,i}.
+\]
+
+\begin{lemma}\label{lem:ports}
+For three distinct terminals in a biconnected block, $j$ vanishes
+identically under independent barrier variation if and only if the
+block is reversible.
+\end{lemma}
+\begin{proof}
+A reversible trace is reversible. For the converse call a simple
+cycle accessible if the three terminals can be joined to three
+distinct cycle vertices by mutually vertex-disjoint paths meeting
+the cycle only at their ends. If such a cycle has nonzero affinity,
+retain it and the three paths, extend by trees to a spanning
+unicyclic graph and let all other barriers tend to zero. The trace
+on the three contacts has nonzero circulation. Eliminating each
+series path along the cycle preserves the product of rate ratios
+along it. This follows by eliminating one degree-two vertex at a
+time, with the same escape denominator in either direction.
+If the terminals are on pendant paths instead of the contacts,
+bring the contacts to the terminals by sending all pendant path
+barriers to infinity. For detail, first trace each nontrivial
+pendant path to a link with rates $Lr_i$ from terminal to contact
+and $Ls_i$ back, $r_i,s_i>0$. In the limit the off-diagonal contact
+rates out of $i$ in the terminal trace are multiplied by $r_i/s_i$
+(or by one at a trivial path). Indeed upon entering contact $i$,
+the probability to move next to contact $k$ is its rate divided
+by $Ls_i+O(1)$, and from $k$ one returns to its own terminal
+with probability $1-O(L^{-1})$. Additional moves between nonterminal
+contacts have probability $O(L^{-2})$ from the first contact.
+These row factors preserve the cycle affinity. Thus finite positive
+settings give a nonreversible trace. Connected limiting graphs
+suffice by continuity.
+
+We show that vanishing affinity on accessible cycles extends a
+potential to the whole block. Begin with a cycle through the first
+two terminals, which exists by biconnectivity. If possible start
+with one through all three. Otherwise link the third terminal to
+the cycle by two internally disjoint paths with distinct first
+contacts, using Menger's theorem. The contacts must lie strictly
+on opposite arcs between the first two terminals, since otherwise
+one of the cycles through the new path contains all three.
+The old cycle and either new cycle are accessible. The missing
+terminal can reach a contact along the unused arc or path. Thus
+the potential extends to this initial biconnected subgraph.
+
+Adjoin ears as in Lemma~\ref{lem:block}. For any ear endpoints
+$x,y$, order the old vertices from $x$ to $y$ so that each internal
+vertex has both an earlier and a later neighbor. One may add an
+auxiliary $xy$ edge to use an $st$-numbering \cite{st}, or start
+with a cycle through $x,y$, order its two arcs increasingly and
+insert each successive ear between its endpoints. Choose an increasing
+$x$--$y$ path through the middle terminal in this order, following
+earlier and later neighbors in the two directions. Link the earlier
+terminal to this path by descending until first contact, and the
+later one by ascending. The contacts lie on opposite sides of the
+middle terminal, and the paths are disjoint. Hence the new ear and
+the increasing path form an accessible cycle. Its zero affinity
+extends the potential. This proves the lemma.
+\end{proof}
+
+\subsection{Three numbers from one reporting branch}
+
+Suppress the branch index for a moment. Excursions from its terminal
+back to it carry words of reports. Weight each by its departure rate
+per unit time spent at the terminal times its subsequent probability.
+Use $u$ to count reports and $z$ for their signed sum. Set
+\[
+ m=(z+z^{-1})/2,\qquad d=(z-z^{-1})/2 .
+\]
+Let $C$ be the weighted sum of the generating monomials of all
+nonempty prefixes, $B$ that of all nonempty suffixes and $\ell$
+the weighted sum of one minus the full-word monomial. Silent
+excursions do not contribute. The one-mark branch is reversible
+after tracing away side excursions and two-terminal links. Thus
+$B(u,z)=C(u,1/z)$ and $\ell$ is invariant under $z\mapsto1/z$.
+
+Normalize detailed-balance weights to one at the terminal. Trace
+hidden vertices down to the terminal and the two endpoints $a,b$
+of the mark. Write $x,y$ for the hidden conductances from the
+terminal to $a,b$, $h$ for the hidden conductance between $a,b$
+and $w>0$ for the marked conductance. Conductance is rate times
+the local equilibrium weight. Hidden conductances can be zero.
+Set
+\[
+ K=xy+h(x+y),\qquad
+ \beta=\frac{w(x+y)}{2K+w(x+y)},\qquad
+ \alpha=\frac{w(x-y)}{2K+w(x+y)} .
+\]
+For terminal $a$ use the limit $x\to\infty,y=0$ with $h$ the
+hidden parallel conductance, and for terminal $b$ exchange $x,y$.
+The three generating quantities are
+\begin{align}
+ C&=\kappa [u(m+\alpha d)+\beta u^2],&
+ B&=\kappa [u(m-\alpha d)+\beta u^2],\nonumber\\
+ \ell&=\kappa[1-(1-\beta)um-\beta u^2],&
+ \kappa&=\frac{w[2K+w(x+y)]}{\det R}, \label{eq:arm}\\
+ R&=\begin{pmatrix}x+h+w&-h-wuz\\-h-wu/z&y+h+w\end{pmatrix}.
+ \nonumber
+\end{align}
+Indeed $C=(x,y)R^{-1}(wuz,wu/z)^\tr$ sums paths up to the
+chosen last report in a prefix and
+$\ell=x+y-(x,y)R^{-1}(x,y)^\tr$ sums returns. Multiplying the two
+rows by their local weights cancels the holding-time denominators.
+Direct inversion gives \eqref{eq:arm}. At a coincident endpoint
+the same expressions follow by starting directly with the jump
+out of the terminal and stopping at the next return. Equivalently
+insert a fast link to that endpoint, for which an immediate return
+has zero report weight and successive nontrivial departures before
+return have vanishing rate in the limit. The factor $\kappa$ is
+invariant under inversion of $z$, with $\kappa(0,z)>0$.
+
+The closure of the possible points $(\alpha,\beta)$ contains
+exactly the following corners of their bounding triangle, and
+the point always belongs to the convex hull of its listed corners:
+\[
+ +\ \longleftrightarrow\ (1,1),\qquad
+ -\ \longleftrightarrow\ (-1,1),\qquad
+ 0\ \longleftrightarrow\ (0,0).
+\]
+In fact $x>0$ and $y>0$ correspond to the two reachability tests
+respectively. The probability of hitting $a$ before $b$ from the
+terminal in the hidden network is $x/(x+y)$, by trace reduction.
+If both endpoints are accessible, either can be favored arbitrarily
+by reducing all hidden rates into the other via its incident barriers.
+A path to the favored endpoint still exists and the finite component
+of the start after deletion is absorbed there. This argument can
+equally be applied before tracing, so it needs no independent
+tunability of effective conductances. At a coincident endpoint
+the ratio is fixed at zero or one. Also $K>0$ exactly when there is
+a bypass, by connectivity of the hidden three-vertex trace.
+Varying $w$ alone then takes $\beta$ arbitrarily close to zero
+or one, with $\alpha/\beta$ fixed. In this variation the normalized
+weights and hidden conductances are fixed because the marked block
+is reversible. With no bypass $\beta=1$ and only one sign is
+accessible. This proves the corner assertions.
+
+\subsection{The factor measured by three reports}
+
+Put $M=\operatorname{diag}(\ell_i)-Q$ and let
+$H_n(z)=\E z^{S_n}$. Write $D_*=\det[(1,\alpha_i,\beta_i)]_{i=1}^3$,
+where the displayed triples are rows. Then
+\begin{equation}
+ \nu\sum_{n\ge1}u^n[H_n(z)-H_n(1/z)]
+ =
+ \frac{2j\,u^3d^3\,\kappa_1\kappa_2\kappa_3}{\det M}\,D_* .
+ \label{eq:trifactor}
+\end{equation}
+In particular
+\begin{equation}
+ \Delta=\frac{j\,\prod_i\kappa_i(0,z)}
+                 {4\nu\det M(0,z)}\,D_* .
+ \label{eq:sign}
+\end{equation}
+The factors at $u=0$ are independent of $z$.
+
+To prove this, count all stationary windows per unit original time,
+initially for $z>0$ fixed and $u$ small. Windows inside a single
+excursion have symmetric generating function by its reversal law.
+For a window spanning distinct excursions the first contributes
+a suffix and the last a prefix. Per unit time at each terminal,
+intervening complete excursions have generating weight encoded by
+the diagonal loss $\ell_i$. Summing yields
+$\sum_{i,k}\mu_i B_i (M^{-1})_{ik} C_k$ for these windows.
+Indeed the expected sum of final-prefix weights starting at $i$
+obeys $M f=C$ by conditioning on the next core transition or
+branch excursion, including the option to skip that whole excursion
+with its generating weight. At $u=0$ the loss is strictly positive
+at each terminal, so this inverse and the series are well defined.
+Stationarity gives the original rate $\nu H_n$ for windows of length
+$n$. This uses physical time only to normalize their number.
+
+By cofactors and stationarity,
+$\mu_i(M^{-1})_{i,i+1}-\mu_{i+1}(M^{-1})_{i+1,i}
+=j\ell_{i+2}/\det M$. The constant term vanishes since
+$\operatorname{adj}(-Q)$ has identical rows proportional to $\mu^\tr$.
+Inverting $z$ swaps $B,C$. The difference is therefore $j/\det M$
+times the determinant with columns $B,C,\ell$. Substitution of
+\eqref{eq:arm} gives \eqref{eq:trifactor}, since $m^2-1=d^2$.
+Its $u^3z^3$ coefficient gives \eqref{eq:sign}.
+
+The determinant $D_*$ is affine in each row. If no matching exists
+it vanishes by expansion in the listed corners. If a matching exists,
+tune the branches independently toward the three different corners.
+Their determinant is nonzero. The block barriers can separately
+make $j\ne0$ by Lemma~\ref{lem:ports}. Thus the rational triple
+imbalance is not identically zero, proving Theorem~\ref{th:three}.
+For three bridge reporters every $\beta_i=1$. In the example of
+Fig.~\ref{fig:net}(c) the lists are $\{+,0\},\{-\},\{+\}$, and
+\eqref{eq:sign} reduces to \eqref{eq:triple}.
+
+\paragraph{Three terminals on no common simple cycle.}
+Take $K_{2,3}$ with terminals $0,1,2$ and hubs $3,4$.
+All six hidden channels have unit rates except $4\to0$ of rate
+two. Attach symmetric marks $0\to5,6\to1,2\to7$ with rates
+$2,1,3$ and a hidden parallel channel $0$--$5$ with rate three
+both ways. The three terminals cannot lie on a common simple cycle.
+Initially the terminal trace is reversible by the $1,2$ exchange
+symmetry of the hidden core, so all counts are symmetric. Double
+the two rates of $3$--$1$ alone. The full eight-state calculation
+now gives $\Delta=-4/22313$ with the same cycle affinities.
+
+\section{An arbitrary number of visible edges}\label{manyedges}
+
+For more reporters there is a general graph criterion with signed
+weights. It involves two coverings of the vertices. Unlike the
+two- and three-edge tests, its size can grow exponentially. It also
+gives a cutoff in the number of reports that can be much smaller
+than the dimension of a doubled mark chain.
+
+Let $N$ be the number of states, $m_0$ the number incident to at least
+one visible channel. Count parallel channels separately. Use two
+formal variables $u,z$ and put
+\[
+ w_e=u^{|d_e|}z^{d_e}
+\]
+for a directed channel $e$ of count $d_e$. Consider the following
+weighted collection.
+\begin{enumerate}
+\item Choose a visible channel $j\to i$ and a spanning tree
+oriented toward $j$, its tail. This first covering gives one term
+of the stationary incoming flux at $i$.
+\item Choose a simple directed path from $i$ to a vertex $k$,
+possibly the length-zero path. Choose one visible departure from
+$k$, with arbitrary destination. Put one outgoing channel at each
+vertex off the path. Its trajectory either reaches the path or
+enters a disjoint directed cycle. Retain the whole choice for each
+of these possibilities.
+\end{enumerate}
+
+The distinguished arrival has no generating weight. The second covering
+marks its path with the product of the $w_e$ along it. The final
+visible departure has no generating weight. For each disjoint cycle
+$C$ multiply by $1-\prod_{e\in C}w_e$. Every channel chosen, including
+both boundary channels and all tree edges, contributes its fixed
+directed rate $r_e$. For the barrier multiset, count every occurrence
+of each undirected channel in both coverings, regardless of orientation.
+Expand the cycle factors. Write $A_{L,n,s}$ for the resulting signed
+sum of fixed rate products at a given multiset $L$ and powers $u^nz^s$.
+
+\begin{theorem}[A weighted graph classification]\label{th:graph}
+For any nonempty set of marks the following are equivalent.
+\begin{enumerate}
+\item The finite-count relation holds on a nonempty open set of
+independent barriers for all counts.
+\item It holds there through $n=\max(2,m_0-1)$.
+\item Condition \eqref{eq:cycle} holds and the two coverings satisfy
+\[
+ A_{L,n,s}=A_{L,n,-s}
+ \qquad(3\le n\le m_0-1,\quad 1\le s\le n)
+\]
+for every barrier multiset $L$. Only $s$ of the parity of $n$
+need be compared.
+\end{enumerate}
+When these hold, every positive setting has symmetric counts.
+After the cycle check, a failure has a witness of degree at most
+three in each visible barrier and at most two in each hidden barrier.
+\end{theorem}
+
+\begin{proof}
+The first two counts impose \eqref{eq:cycle} and hence zero bias,
+as proved above. It remains to resolve exact symmetry. Set
+$D=-K$, let $V$ contain the visible rates alone, and write $V_z$
+for those rates multiplied channel by channel by $z^{d_e}$.
+Define $T=D-u V_z$, with unchanged escape diagonal. Let $\tau_i$
+be the usual sum of directed rate products of trees into $i$, using
+the actual rates including barriers. Put $c=V\1$, $a^\tr=\tau^\tr V$
+and $Z=\tau^\tr c$. The post-event law is $a^\tr/Z$.
+Since $D\1=c$ and $D^{-1}V_z$ advances to the next event with
+the signed weight, the exact generating function including $H_0=1$
+is
+\begin{equation}
+ \sum_{n\ge0}u^n H_n(z)
+   =\frac{a^\tr T^{-1}c}{Z}
+   =\frac{a^\tr\operatorname{adj}(T)c}{Z\det T}.
+ \label{eq:res}
+\end{equation}
+The denominator is invariant under $z\mapsto 1/z$. In fact every
+principal minor of $T$ is invariant. In the permutation expansion
+pair orientations of each nontrivial directed cycle independently.
+If its count is nonzero its two rate products agree by
+\eqref{eq:cycle}. A backtrack on the same channel has zero count.
+
+The $(i,k)$ entry of the adjugate is the sum over simple paths
+$i\to k$ of the product of rates and $w_e$ along the path times
+the complementary principal minor. One proof is to insert a
+distinguished entry $-h$ at $(k,i)$ and compare coefficients of
+$-h$ in the determinant. The cycle containing this entry leaves
+precisely the path, with its signs canceled, also for $k=i$.
+Expand each remaining diagonal as a sum of all outgoing rates.
+For a given assignment of one outgoing channel per remaining
+vertex the nontrivial permutation cycles form an arbitrary subset
+of its directed cycles. Selecting one contributes minus the product
+of its $w_e$. This proves the two-covering rule, a directed version
+of the cycle expansion related to \cite{forest}. The first tree
+and arrival have precisely the weight $a_i$ and the final departure
+gives $c_k$.
+
+Only the rows incident to marks can contain $u$, so the adjugate
+after multiplication by $c_k$ has degree at most $m_0-1$, as
+row $k$ is excluded. A monomial of degree $n$ in $u$ has $|s|\le n$ and
+$s\equiv n\pmod 2$. By symmetry of the complementary minor,
+only paths with nonzero count can contribute to the difference.
+
+Since $\det T$ has nonzero constant coefficient, vanishing of all
+histogram differences through $m_0-1$ is equivalent to vanishing
+of the entire antisymmetric numerator. The coefficients of the
+barrier monomials must vanish separately on an open set.
+The numerator has total degree $2N$ in barriers. In the first
+covering a hidden edge can occur at most once, a visible one twice.
+In the second a hidden edge may occur twice only as a backtrack
+cycle, whose factor is zero. A visible edge can occur twice.
+Thus separate degree is at most four for visible and two for
+hidden edges before cancellations. To remove the fourth power,
+send one visible barrier to infinity with all others fixed.
+The histogram becomes symmetric for each fixed $n$, because the
+first $n$ events alternate with asymptotically equal phase
+probabilities, as in Section~2. Since the coefficient of $u^n$
+in the antisymmetric numerator is the convolution of the histogram
+differences with the common denominator of degree at most four in
+that barrier, it is little-oh of the fourth power. Its fourth-degree
+coefficient vanishes for all other positive settings, as claimed.
+\end{proof}
+
+Consequently four levels for each visible barrier and three for
+each hidden one suffice for polynomial interpolation of this
+difference. The zero-mean check uses only two levels. With random
+independent settings from $L$ positive levels a nonzero witness is
+missed with probability at most $\min(1,2N/L)$ by the polynomial
+argument in Section~4. This assumes exact histograms. At a fixed
+setting with no cycle assumption, the doubled-chain argument instead
+works through count $4r-1$ for $r$ visible channels, allowing the
+slope fitted from the first count.
+
+\subsection{A family with late first failure}\label{late}
+
+The growing cutoff is necessary even for trees attached to one
+driven triangle. For each $L\ge2$ attach three simple paths to the
+three vertices in cyclic order. The paths have lengths $1,L,L+1$.
+Only the triangle is hidden. Give each root height zero. Along
+each path let heights alternate $0,1,0,1,\ldots$, except at the
+last vertex of each longer path. At an even exceptional depth
+use height $2$ instead of $0$, and at an odd one use $-1$ instead
+of $1$. Orient each report toward increasing height. Choose any
+positive rates with nonzero triangle affinity.
+
+\begin{proposition}\label{pr:late}
+For all positive barrier settings this network has symmetric counts
+through $2L$. The first failure occurs at $2L+1=m_0-4$.
+\end{proposition}
+\begin{proof}
+The argument preceding \eqref{eq:trifactor} still applies before
+inserting the single-edge expressions. The difference is $j/\det M$
+times the determinant with columns $B,C,\ell$, divided by $\nu$
+for probability normalization. The full count on a returning path
+excursion is zero. Thus $\ell$ is independent of $z$. Divide each
+row by its own $\ell_i$. Its last entry becomes one. Its middle entry is
+\[
+ \frac{C_i}{\ell_i}=\sum_{n\ge1}u^n\E_i z^{h(X_n)} ,
+\]
+where the walk starts at its root and uses only this path, jumping
+outward with probability one at the root, with the usual jump
+probabilities elsewhere. Here $h$ denotes height. This follows by
+decomposing the walk into successive excursions, each complete
+one contributing only $u$ to the power of its length. The first
+column is obtained by inverting $z$.
+
+Subtract the first row from the other two. For a path of length
+$k=L$ or $L+1$ its first difference occurs at $u^k$ and equals
+\[
+ p_k\big(z^{-h_k}-z^{-b_k},\ z^{h_k}-z^{b_k},\ 0\big),
+ \qquad b_k=k\bmod 2 ,
+\]
+where $p_k>0$ is the probability of reaching its tip in $k$ steps
+and $h_k$ the exceptional height. Indeed path parity alone determines
+all ordinary heights. The determinant of the two leading pairs is,
+up to sign, $p_L p_{L+1}(z-z^{-1})^3$. The remaining scalar factor
+has nonzero constant term because $j\ne0$ and each departure rate
+is positive. This gives precisely the stated onset. There are
+$2L+2$ marked edges and $2L+5$ incident vertices.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{delays.pdf}
+\caption{(a) Three different branches at a driven hidden block
+admit the matching $+,-,0$. All channels are bidirectional.
+(b) A different family of three paths delays failure to within
+three reports of the upper cutoff. (c) The first gap becomes small
+even for a fixed nonzero core affinity. Markers are exact rational
+calculations at integer $L$.}
+\label{fig:delayed}
+\end{figure}
+
+\paragraph{Cost of detecting the first failure.}
+Use unit rates in both directions on the paths and rates $(3,4,5)$
+clockwise and $(1,2,3)$ backward on the three corresponding triangle
+edges. Compare this model with its stationary reversal, using only
+independent copies of $S_{2L+1}$. Define
+\[
+ \delta_L=\frac1{100(L+1)4^L}.
+\]
+Under the forward model the probabilities of $3,-3$ in some order
+are $31\delta_L/2,29\delta_L/2$, with $p_n$ denoting the law of $S_n$ and
+$p_{2L+1}(3)-p_{2L+1}(-3)=(-1)^{L+1}\delta_L$.
+Indeed the time weights are uniform. A sum of magnitude three
+forces endpoints at the two exceptional tips. There is time for
+exactly the two monotone paths and no extra report. Starting with
+the required directed mark has probability $1/[4(L+1)]$. The
+additional path steps after the first on each side give a factor
+$2^{1-2L}$. The probability of leaving the core through the other
+required path is the corresponding entry of
+\[
+ (I-Q)^{-1}=\frac1{100}
+ \begin{pmatrix}40&30&30\\28&41&31\\32&29&39\end{pmatrix}.
+\]
+This proves the claim. Only the two remaining bins $\pm1$ are
+possible by parity and the height range. Their total is
+$1-30\delta_L$ and their difference is minus three times the
+gap at $3$ by zero mean. Reversal exchanges the signs.
+
+At any fixed positive error tolerance below $1/2$ on each hypothesis the
+required sample size is $\Theta(\delta_L^{-1})$. For necessity,
+one count has total variation distance $4\delta_L$ between the
+two models, and $n_{\rm rec}$ independent counts have distance at
+most $4n_{\rm rec}\delta_L$ by coupling. For sufficiency, average
+$\1_{\{S=3\}}-\1_{\{S=-3\}}$. Its mean has magnitude $\delta_L$
+and its variance is at most $30\delta_L$. Chebyshev's inequality
+now suffices. No shorter fixed count distinguishes the pair.
+This conclusion is for the specified histograms. It makes no claim
+for ordered words, longer records or overlapping windows.
+Figure~\ref{fig:delayed} compares this gap with a second setting
+where path step $k$ from root $i$ has rate $k+i+1$ both ways
+($i=0,1,2$) and the two rates of triangle edge $i$ are multiplied
+by $1+i$.
+
+\subsection{A histogram bound with no architecture assumption}
+
+Let $p_n^-(s)=p_n(-s)$ and split the
+stationary entropy production rate into visible and hidden channels,
+$\sigma=\sigma_{\rm v}+\sigma_{\rm h}$, each a sum of
+$\pi_i k_{ij}\log(\pi_i k_{ij}/\pi_j k_{ji})$ over both orientations
+of its channels. Both parts are nonnegative. Then
+\begin{equation}
+ D_{\rm KL}(p_n\Vert p_n^-)
+ \le \frac{n\sigma_{\rm v}+(n-1)\sigma_{\rm h}}{\nu}
+ \le n\frac{\sigma}{\nu}.
+ \label{eq:hist}
+\end{equation}
+This is a data-processing argument for the stationary event boundary,
+related to inference with blurred transitions \cite{blur}.
+Retain the microscopic path from its first through its $n$th
+report, inclusive, including all intervening waiting times but no
+outer holding times. The log ratio to its reversed path is exactly
+the sum of the indicated log flux ratios. Indeed the initial mark
+has weight $\pi_i k_{ij}/\nu$, the reversed path starts at the
+opposite endpoint of the final mark, and intervening holding factors
+cancel. The stationary weights telescope. Each of the $n$ reports
+contributes $\sigma_{\rm v}/\nu$ in expectation and each of the
+$n-1$ gaps contributes $\sigma_{\rm h}/\nu$. For the latter,
+partition a stationary trajectory into successive gaps and divide
+the hidden jump reward rate by the report rate, using the ergodic
+theorem and finite mean return times. Projecting to the sum yields
+\eqref{eq:hist} by the log-sum inequality.
+
+At zero sign bias the total variation distance at $n=3$ is
+$4|\Delta|$. Pinsker's inequality therefore gives
+$\sigma/\nu\ge(32/3)\Delta^2$ on every such network, improved to
+$16\Delta^2$ if the visible channels are individually balanced.
+The seven-state bound in \eqref{eq:entropy} uses much more structure.
+
 \section{Checks and scope}
 
 The accompanying rational calculation solves stationary balance and
@@ -410,12 +971,30 @@ seven histogram tests under both barrier settings. Of the remaining
 the Cayley--Hamilton test implies exact symmetry, illustrating why a
 few correlated interventions cannot certify robustness.
 
+For three branches there are five possible lists, namely the two
+singleton signs, those signs with a bypass, and the full list.
+For all 125 ordered triples and three settings each, the direct
+chain and \eqref{eq:sign} agree. All 91 patterns with a matching
+were detected in at least one setting. The 34 other patterns
+never signaled. The complete transform difference at $u=1/5$ and
+$z=3/2$ was also checked against \eqref{eq:trifactor} by rational
+inversion on the original mark chain.
+
+Independent enumeration of the two coverings on thirteen graphs
+reproduced \eqref{eq:res} at two settings and two argument pairs
+per graph. The tests include a reversible parallel bundle and a
+driven six-cycle with gradient count. The late-failure family
+was checked at $L=2,\ldots,10$ with two settings each. For instance
+at $L=2$ with unit path rates and hidden clockwise and reverse
+rates $(3,4,5)$ and $(1,2,3)$, the first asymmetry appears at
+$n=5$ with $p_5(3)-p_5(-3)=-1/4800$.
+
 The open set includes the measured barriers. Correlated perturbations
 can preserve exchange symmetries, as in the twin triangles. A different
-first-event law can permit a nonzero finite-count slope. The third-edge
-example rules out extending the cycle test verbatim. A classification
-with arbitrary numbers of ports and a sharp optimization of the cost
-at fixed triple imbalance remain open.
+first-event law can permit a nonzero finite-count slope. The weighted
+criterion is finite but does not yet give an efficient reachability
+test for four or more edges. The smallest possible universal cutoff
+and sharp cost at prescribed triple imbalance remain open.
 
 \begin{thebibliography}{9}
 \bibitem{beat} P. E. Harunari, A. Garilli and M. Polettini,
@@ -438,5 +1017,11 @@ C. R. Physique \textbf{8} (2007). \doi{10.1016/j.crhy.2007.04.016}.
 \bibitem{bc} A. C. Barato and R. Chetrite, \emph{On the symmetry of current
 probability distributions in jump processes}, J. Phys. A \textbf{45},
 485002 (2012). \doi{10.1088/1751-8113/45/48/485002}.
+\bibitem{st} S. Even and R. E. Tarjan, \emph{Computing an $st$-numbering},
+Theor. Comput. Sci. \textbf{2}, 339--344 (1976).
+\doi{10.1016/0304-3975(76)90086-4}.
+\bibitem{forest} R. Kenyon, \emph{Spanning forests and the vector
+bundle Laplacian}, Ann. Probab. \textbf{39}, 1983--2017 (2011).
+\doi{10.1214/10-AOP596}, \arxiv{1001.4028}.
 \end{thebibliography}
 \end{document}

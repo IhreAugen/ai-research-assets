@@ -87,7 +87,13 @@ def twin(t):
 
 def examples():
     ring = [(0, 1, 4, 1), (1, 2, 4, 1), (2, 0, 4, 1)]
+    # Three terminals of K_{2,3} are not on any common simple cycle.
+    leaves=[(0,5,2,2),(6,1,1,1),(2,7,3,3)]
+    core=[(t,i,1+(t==4 and i==0),1) for t in (3,4) for i in (0,1,2)]
+    core.append((0,5,3,3))
+    core2=[(a,b,c*(1+(j==1)),d*(1+(j==1))) for j,(a,b,c,d) in enumerate(core)]
     return {
+        "theta_tuned": (leaves,core), "theta_one_barrier": (leaves,core2),
         "cut": ([(0, 1, 4, 1), (0, 2, 1, 4)], [(1, 2, 4, 1)]),
         "two_ports": ([(0, 3, 2, 1), (4, 1, 1, 3)], ring),
         "twin": twin(1), "one_barrier": twin(2),
@@ -186,18 +192,349 @@ def small_graphs():
                 missed_both=sum(r[-3] and not any(r[-2:]) for r in rows))
 
 
+def det3(a):
+    return sum(a[0][i]*(a[1][i-2]*a[2][i-1]-a[1][i-1]*a[2][i-2])
+               for i in range(3))
+
+
+def arms(labels,setting):
+    """Five possible lists including terminal coincidences and parallel channels.
+
+    Normalize every terminal weight to one. For internal endpoints we vary
+    the equilibrium weights without changing conductances between settings.
+    """
+    vis=[]
+    back=(2,4,5)
+    j=3
+    hid=[(i,(i+1)%3,j+back[i],back[i]) for i in range(3)]
+    rows=[]
+    losses=[]
+    exposure=0
+    n=3
+    for i,code in enumerate(labels):
+        w=(i+1)**2+1+setting*(2*i+3)
+        h=1+2*i+setting*(i+2) if '0' in code else 0
+        if code=='+-0':
+            x=(i+1)**2+3+setting
+            y=2*i+1+setting*(i+3)**2
+            # Both endpoints are separate from the terminal.
+            a,b=n,n+1
+            n+=2
+            pa,pb=i+2,2*i+3
+            hid.extend([(i,a,x,F(x,pa)),(i,b,y,F(y,pb)),(a,b,F(h,pa),F(h,pb))])
+            vis.append((a,b,F(w,pa),F(w,pb)))
+            k=x*y+h*(x+y)
+            den=2*k+w*(x+y)
+            rows.append((1,F(w*(x-y),den),F(w*(x+y),den)))
+            losses.append(F(w*den,(x+h+w)*(y+h+w)-h*h))
+        else:
+            # Coincident terminal and one endpoint.
+            a,b=i,n
+            n+=1
+            pb=i+2
+            if h:
+                hid.append((a,b,h,F(h,pb)))
+            vis.append((a,b,w,F(w,pb)) if code[0]=='+' else (b,a,F(w,pb),w))
+            beta=F(w,2*h+w)
+            rows.append((1,beta if code[0]=='+' else -beta,beta))
+            losses.append(F(w*(2*h+w),h+w))
+        exposure+=2*w
+    M=[[0]*3 for _ in range(3)]
+    for i in range(3):
+        M[i][i]=losses[i]+j+back[i]+back[i-1]
+        M[i][(i+1)%3]=-j-back[i]
+        M[i][i-1]=-back[i-1]
+    c=det3(rows)
+    pred=j*losses[0]*losses[1]*losses[2]*c/(4*exposure*det3(M))
+    return vis,hid,c,pred
+
+
+def resolvent(v,h,u,z):
+    """Exact sum of all count transforms for fixed u,z, directly on the mark chain."""
+    rho,P=events(v,h)
+    diag=[u*z**((-1)**i) for i in range(len(rho))]
+    mat=[[int(i==k)-diag[i]*p for k,p in enumerate(row)] for i,row in enumerate(P)]
+    f=solve(mat,[[x] for x in diag])
+    return sum(x*y[0] for x,y in zip(rho,f))
+
+
+def full_arm_factor(labels,setting,u,z):
+    """Independent rational test of the full two-variable formula."""
+    v,h,_,_=arms(labels,setting)
+    m=(z+1/z)/2
+    d=(z-1/z)/2
+    Q=[[0]*3 for i in range(3)]
+    for i,k,fw,bw in h[:3]:
+        Q[i][i]+=fw
+        Q[k][k]+=bw
+        Q[i][k]-=fw
+        Q[k][i]-=bw
+    prod_k=F(1)
+    rows=[]
+    exposure=0
+    for i,code in enumerate(labels):
+        a,b,fw,bw=v[i]
+        if code=='+-0':
+            w=fw*(i+2)
+            x=next(e[2] for e in h if e[:2]==(i,a))
+            y=next(e[2] for e in h if e[:2]==(i,b))
+            bypass=next(e[2] for e in h if e[:2]==(a,b))*(i+2)
+            k=x*y+bypass*(x+y)
+            den=2*k+w*(x+y)
+            alpha=w*(x-y)/den
+            beta=w*(x+y)/den
+            cap=w*den/((x+bypass+w)*(y+bypass+w)-(bypass+w*u*z)*(bypass+w*u/z))
+        else:
+            w=F(fw if a==i else bw)
+            bypass=next((e[2] for e in h if e[:2]==(i,max(a,b))),0)
+            beta=w/(2*bypass+w)
+            alpha=beta if a==i else -beta
+            cap=w*(2*bypass+w)/(bypass+w)
+        exposure+=2*w
+        rows.append((1,alpha,beta))
+        prod_k*=cap
+        Q[i][i]+=cap*(1-(1-beta)*u*m-beta*u*u)
+    theory=2*3*u**3*d**3*prod_k*det3(rows)/(exposure*det3(Q))
+    measured=resolvent(v,h,u,z)-resolvent(v,h,u,1/z)
+    assert measured==theory
+    return measured
+
+
+def branch_tests():
+    data=[]
+    choices=('+','-','+0','-0','+-0')
+    for labels in product(choices,repeat=3):
+        matching=any(all(x in group for x,group in zip(p,labels))
+                     for p in permutations('+-0'))
+        exposed=False
+        for setting in range(3):
+            v,h,det,pred=arms(labels,setting)
+            r=metrics(v,h,length=5)
+            delta=r['pmf'][2].get(3,F(0))-r['pmf'][2].get(-3,F(0))
+            assert r['p']==F(1,2) and delta==pred
+            assert (r['first'][0] if r['first'] else 0)==(3 if det else 0)
+            exposed|=bool(delta)
+            check=full_arm_factor(labels,setting,F(1,5),F(3,2))
+            data.append([*labels,int(matching),setting,det,pred,delta,check])
+        if not matching:
+            assert not exposed
+    with Path('branches.csv').open('w',newline='',encoding='ascii') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow('arm1 arm2 arm3 matching setting det prediction Delta transform_gap'.split())
+        w.writerows(data)
+    matched=set(tuple(r[:3]) for r in data if r[3])
+    detected=set(tuple(r[:3]) for r in data if r[-2])
+    assert detected<=matched
+    return dict(total=len(data),classes=len(choices)**3,matching=len(matched),
+                detected=len(detected),missed=[list(x) for x in sorted(matched-detected)],
+                odds=dict(u="1/5",z="3/2"),exact_transform=True)
+
+
+def paths(L,setting):
+    """All path edges are visible, the triangle is invisible."""
+    h=[(i,(i+1)%3,(3+i)*(1+i*setting),(1+i)*(1+i*setting)) for i in range(3)]
+    v=[]
+    first=3
+    for i,n in enumerate((1,L,L+1)):
+        a=i
+        for j in range(1,n+1):
+            step=(1 if j%2 else -1)*(-1 if j==n and i else 1)
+            w=(j+i+1)**setting
+            v.append((a,first,w,w) if step==1 else (first,a,w,w))
+            a=first
+            first+=1
+    return v,h
+
+
+def delay_tests():
+    rows=[]
+    for L,setting in product(range(2,11),range(2)):
+        v,h=paths(L,setting)
+        r=metrics(v,h,length=2*L+2)
+        assert r['p']==F(1,2) and r['first'][0]==2*L+1
+        pmf=r['pmf'][2*L]
+        delta=pmf.get(3,0)-pmf.get(-3,0)
+        assert delta and pmf.get(1,0)-pmf.get(-1,0)==-3*delta
+        assert all(pmf.get(s,0)==pmf.get(-s,0) for s in pmf if abs(s)>3)
+        p3=pmf.get(3,F(0))
+        pm3=pmf.get(-3,F(0))
+        if not setting:
+            eps=F(1,100*(L+1)*4**L)
+            assert delta==(-1)**(L+1)*eps and p3+pm3==30*eps
+            rev=[(a,b,d,c) for a,b,c,d in h]
+            inv=law(*events(v,rev),2*L+1)
+            assert all(inv[n].get(-s,0)==p for n,hist in enumerate(r["pmf"][:-1])
+                       for s,p in hist.items())
+        rows.append([L,setting,len(v),2*L+5,r['first'][0],delta,-3*delta,p3,pm3])
+    with Path('delay.csv').open('w',newline='',encoding='ascii') as f:
+        w=csv.writer(f,lineterminator='\n')
+        w.writerow('L setting visible_channels incident_vertices first_failure gap3 gap1 p3 pm3'.split())
+        w.writerows(rows)
+    return dict(tests=len(rows),first_failure_min=rows[0][4],first_failure_max=rows[-1][4],
+                reversed_pairs=len(rows)//2)
+
+
+def cycle_polynomial(cycles,chosen):
+    """Product of (1-u^length z^net) over remaining directed cycles."""
+    p={(0,0):1}
+    for cc in cycles:
+        n=sum(abs(chosen[i][3]) for i in cc)
+        s=sum(chosen[i][3] for i in cc)
+        if not n:
+            return {}
+        q=defaultdict(int,p)
+        for (k,a),f in p.items():
+            q[k+n,a+s]-=f
+        p={k:x for k,x in q.items() if x}
+    return p
+
+
+def coverings(v,h):
+    """Use one outgoing channel at each vertex in each covering.
+
+    Delete a boundary edge on the unique cycle of the first covering
+    to obtain an oriented tree. The second boundary can precede a cycle.
+    No determinant or hitting probability enters this enumeration.
+    """
+    from math import prod
+    edges=v+h
+    N=1+max(max(i,j) for i,j,a,b in edges)
+    out=[[] for i in range(N)]
+    for k,(i,j,a,b) in enumerate(edges):
+        out[i].append((j,k,a,int(k<len(v))))
+        out[j].append((i,k,b,-int(k<len(v))))
+
+    first=[defaultdict(int) for _ in out]
+    second=[defaultdict(int) for _ in out]
+    denom=defaultdict(int)
+    for choice in product(*out):
+        rates=prod(x[2] for x in choice)
+        mult=tuple(sorted(x[1] for x in choice))
+        paths0=[]
+        parts=[]
+        cycles=set()
+        for start in range(N):
+            x=start
+            path=[]
+            while x not in path:
+                path.append(x)
+                x=choice[x][0]
+            cc=frozenset(path[path.index(x):])
+            paths0.append(path)
+            parts.append(cc)
+            cycles.add(cc)
+        if len(cycles)==1:
+            for j in next(iter(cycles)):
+                i,_,_,mark=choice[j]
+                if mark:
+                    first[i][mult]+=rates
+        plain=cycle_polynomial(cycles,choice)
+        for (n,s),coef in plain.items():
+            denom[mult,n,s]+=coef*rates
+        for i,path in enumerate(paths0):
+            other=cycle_polynomial(cycles-{parts[i]},choice)
+            n=s=0
+            for k in path:
+                mark=choice[k][3]
+                if mark:
+                    remainder=other if k in parts[i] else plain
+                    for (l,d),coef in remainder.items():
+                        second[i][mult,n+l,s+d]+=rates*coef
+                n+=abs(mark)
+                s+=mark
+    numerator=defaultdict(int)
+    for i in range(N):
+        for (b,n,s),coef in second[i].items():
+            if coef:
+                for a,p in first[i].items():
+                    numerator[tuple(sorted(a+b)),n,s]+=p*coef
+    return first,denom,numerator
+
+
+def check_coverings():
+    from math import prod
+    cases=examples()
+    cases.pop('one_barrier')
+    # The one-barrier pair is already parameterized by the twin case.
+    for L in [2,3]:
+        cases['path'+str(L)]=paths(L,0)
+    ring=examples()['two_ports'][1]
+    cases['all_bridges']=([(0,3,1,1),(4,1,2,2),(2,5,3,3)],ring)
+    cases['parallel_reversible']=([(0,1,1,2),(1,0,4,2),(1,2,3,1),
+                                  (2,0,2,3)],[(0,2,6,4)])
+    cases['gradient_square']=([(0,1,3,1),(1,2,5,1),(3,2,1,2),(0,3,3,4)],[])
+    cases['gradient_hexagon']=([(0,1,3,1),(1,2,5,1),(2,3,2,4),
+                                (4,3,1,2),(5,4,3,1),(0,5,3,4)],[])
+    cases['shuffled_hexagon']=([(0,1,3,1),(2,1,5,1),(2,3,2,4),
+                                (4,3,1,2),(4,5,3,1),(0,5,3,4)],[])
+    results={}
+    for name,(v,h) in cases.items():
+        first,den,num=coverings(v,h)
+        m=len({x for i,j,a,b in v for x in (i,j)})
+        assert all(n<=m-1 and abs(s)<=n and not (s+n)%2
+                   for (a,n,s),c in num.items() if c)
+        symmetric=all(c==den.get((a,n,-s),0) for (a,n,s),c in den.items())
+        assert symmetric==(name!='twin')
+        bad=sorted((n,s,a,c-num.get((a,n,-s),0)) for (a,n,s),c in num.items()
+                   if s>0 and c!=num.get((a,n,-s),0))
+        # Include coefficients whose positive counterpart was absent.
+        missing=sorted((n,-s,a,-c) for (a,n,s),c in num.items()
+                       if s<0 and c and (a,n,-s) not in num)
+        bad=sorted(bad+missing)
+        if symmetric:
+            assert all(n>=3 and all(a.count(e)<=(3 if e<len(v) else 2)
+                                         for e in set(a)) for n,s,a,c in bad)
+            witness=(bad[0] if bad else None)
+            if name.startswith('path'):
+                assert witness[0]==2*int(name[-1])+1
+        else:
+            witness=None
+        for t in ([1]*len(v+h),[i+2 for i in range(len(v+h))]):
+            def factor(a):
+                return prod(t[e] for e in a)
+
+            def test(p):
+                return sum(c*factor(a)*u**n*z**s for (a,n,s),c in p.items() if c)
+
+            E=[(i,j,a*b0,b*b0) for (i,j,a,b),b0 in zip(v+h,t)]
+            V,H=E[:len(v)],E[len(v):]
+            Z=sum(c*factor(a) for d in first for a,c in d.items())
+            for u,z in [(F(1,5),F(3,2)),(F(2,9),F(4,7))]:
+                assert test(num)==Z*test(den)*(1+resolvent(V,H,u,z)), (name,t,u,z)
+            if symmetric:
+                laws=law(*events(V,H),m+1)
+                for n in range(1,m+2):
+                    for s in range(1,n+1,2) if n%2 else range(2,n+1,2):
+                        gap=laws[n-1].get(s,0)-laws[n-1].get(-s,0)
+                        if not witness or n<witness[0]:
+                            assert not gap
+                        elif n==witness[0]:
+                            dn=sum(c*factor(a) for k,r,a,c in bad if k==n and r==s)
+                            d0=sum(c*factor(a) for (a,k,r),c in den.items() if not k)
+                            assert dn==gap*Z*d0
+        results[name]=dict(visible=v,hidden=h,incident=m,cycle_check=symmetric,
+                           numerator_terms=sum(bool(c) for c in num.values()),
+                           witness_terms=len(bad) if symmetric else None,
+                           first_witness=witness)
+    return results
+
+
 if __name__ == "__main__":
     report = {}
     for key, pair in examples().items():
         out = metrics(*pair, length=11)
         print(key, {k: v for k, v in out.items() if k != "pmf"})
         assert (out['first'][0] if out['first'] else 0) == {
-            'one_barrier': 2, 'three_ports': 3}.get(key, 0)
+            'one_barrier': 2, 'three_ports': 3,'theta_one_barrier':3}.get(key, 0)
         report[key] = dict(visible=pair[0], hidden=pair[1], **out)
     assert report['one_barrier']['p'] == F(119, 220)
     assert report['three_ports']['first'][2] == F(1, 126)
+    assert report['theta_one_barrier']['first'][2] == F(12,22313)
     report['triple_tests'] = triple_check()
     report['graph_tests'] = small_graphs()
+    report['branch_tests'] = branch_tests()
+    report['delay_tests'] = delay_tests()
+    report['covering_tests'] = check_coverings()
     print(report['triple_tests'], report['graph_tests'])
     with Path('sweep.csv').open('w', encoding='ascii', newline='') as f:
         w = csv.writer(f, lineterminator='\n')
