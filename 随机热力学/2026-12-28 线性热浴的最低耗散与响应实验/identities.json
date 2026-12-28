@@ -1,0 +1,19 @@
+{
+  "sympy": "1.14.0",
+  "residuals": {
+    "oscillator determinant": "0",
+    "oscillator transform": "0",
+    "oscillator cost": "0",
+    "oscillator derivative": "0",
+    "optimal variance": "0",
+    "single derivative": "0",
+    "single optimal rate": "0",
+    "single cost": "0",
+    "equal pair cost": "0",
+    "equal pair data": "0",
+    "chord": "0",
+    "center derivative": "0",
+    "optimal center": "0",
+    "unbounded span": "0"
+  }
+}

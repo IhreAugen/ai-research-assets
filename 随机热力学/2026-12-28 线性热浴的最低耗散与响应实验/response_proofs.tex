@@ -1,0 +1,762 @@
+% AI-assisted research draft. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{amsthm,booktabs,xcolor,graphicx}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sy}{\operatorname{sym}}
+\newcommand{\sk}{\operatorname{skew}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\smin}{\sigma_{\mathrm{min}}}
+\newcommand{\F}{\mathrm{F}}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Least dissipation from response measurements, proofs and certificates},pdfauthor={}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+\begin{document}
+\title{Least dissipation from response measurements\\ Proofs, constructions and certificates}
+\date{Research draft, December 2026}
+\begin{abstract}
+These notes give a finite characterization of the least steady entropy production compatible with observed fluctuations and calibrated forces in an overdamped linear bath. Parts I--IV cover complete curves and selection of directions. Parts V--VIII cover a finite number of Laplace measurements when the observed covariance has a single relaxation rate. Parts IX--XI give exact and noisy scalar examples. The last part records the checks, including two rejected calculations. All statements allow an arbitrary finite number of even hidden coordinates. The noise is positive definite, the readout instantaneous and the passive covariance exact.
+\end{abstract}
+\maketitle
+
+\section{Thermal convention and projection inequality}\label{s:setup}
+
+Let $x\in\R^n$, $y=Cx\in\R^m$ with $\rank C=m$. Thermal energy and Boltzmann's constant are set to one. With the unperturbed drift denoted by $-A$, write
+\begin{equation}
+ \dd x=(-Ax+DC^\top U h(t))\,\dd t+\sqrt{2D}\,\dd W,\qquad
+ AP+PA^\top=2D,\quad P=\E_0[xx^\top].
+ \label{p:ou}
+\end{equation}
+$W$ has independent standard components. The real matrix $A$ has eigenvalues of strictly positive real part, $D=D^\top>0$ is also the mobility, and the unforced initial law is stationary. $P>0$ follows by integrating the Lyapunov equation. The columns of $U\in\R^{m\times p}$ select forces conjugate to $U^\top y$, with perturbing potential $-h^\top U^\top y$. A deterministic impulse changes the mean. For $t\ge0$ the recorded matrices are
+\begin{equation}
+ K(t)=C\ee^{-tA}PC^\top,\qquad R_U(t)=C\ee^{-tA}DC^\top U,\qquad R=R_I .
+ \label{p:data}
+\end{equation}
+Use right limits at zero. $K(-t)=K(t)^\top$. The stationary Gaussian path law is fixed by $K$. We always compare to the same forcing rule, including when $D$ changes between candidate sources. Measurement of an externally prescribed state increment would give a different input matrix.
+
+For a square matrix $M$, put $\sy M=(M+M^\top)/2$, $\sk M=(M-M^\top)/2$. Under ordinary reversal of all coordinates, with no reversed control parameter, the stationary current velocity is $-J P^{-1}x$, where $J=\sk(AP)$. Integrating its squared $D^{-1}$ norm gives the rate in the absence of the probe,
+\begin{equation}
+ \sigma=\tr(P^{-1}J^\top D^{-1}J)
+       =\tr(D^{-1}APA^\top)-\tr A .\label{p:rate}
+\end{equation}
+The last identity follows by expanding $AP=D+J$ and using $\tr(P^{-1}J)=0$. The rate vanishes precisely at detailed balance. This calculation uses the Einstein relation and the specified parity. It excludes velocities treated as odd, feedback in the detector and a mobility with an uncalibrated antisymmetric part.
+
+Any real invertible state change $x=Lz$ maps $(A,P,D,C)$ to $(L^{-1}AL,L^{-1}PL^{-\top},L^{-1}DL^{-\top},CL)$. Both records and the rate are unchanged. Choose $LL^\top=P$ and work initially at unit covariance. The transformed drift matrix $M=S+\Omega$ has $S=\sy M>0$ and $\Omega=\sk M$. Conversely any such matrix gives a stable source with mobility $S$ and covariance $I$ since each eigenvalue has positive real part. Its cost is
+\begin{equation}
+ e(M)=\tr(\Omega^\top S^{-1}\Omega)
+     =\tr(S^{-1}MM^\top)-\tr M.
+ \label{p:white}
+\end{equation}
+
+\begin{lem}[Compression]\label{l:cut}
+In any orthonormal splitting into kept and discarded coordinates, $e(M_{11})\le e(M)$. Equality holds precisely when $\Omega_{12}=\Omega_{22}=0$ and $S_{21} S_{11}^{-1}\Omega_{11}=0$. If the kept subspace is invariant for $M$ or $M^\top$, equality is equivalent to a direct sum with an independent equilibrium source.
+\end{lem}
+\begin{proof}
+For a column $v$ the block inverse gives
+\begin{equation}
+ v^\top S^{-1}v
+ =v_1^\top S_{11}^{-1}v_1+
+ \left\| (S_{22}-S_{21}S_{11}^{-1}S_{12})^{-1/2}
+ (v_2-S_{21}S_{11}^{-1}v_1)\right\|^2 .\label{p:schur}
+\end{equation}
+Apply this to the retained columns of $\Omega$. The omitted columns must be zero for equality, hence also $\Omega_{21}=0$. This leaves just the stated vanishing condition on the residual. Invariance on either side then forces $S_{21}=0$.
+\end{proof}
+
+The smaller process uses the compression of the drift and diffusion as a new source. A general projection of a sample path can have memory. Each use below therefore requires a separate proof that the new source reproduces the specified records.
+
+\section{Full curves and minimal dimension}\label{s:minimal}
+
+Assume that the joint record $[K,R_U]$ has a real minimal realization of dimension $d$,
+\begin{equation}
+ [K(t),R_U(t)]=C\ee^{-tA}[B,E],\qquad F=[B,E].
+ \label{p:real}
+\end{equation}
+Here $A,C$ denote the realized matrices, with $C$ of full row rank as required by $K(0)>0$. The columns of $B$ represent the complete passive measurement even when $U$ has fewer than $m$ columns. Existence of a finite stable strictly proper rational Laplace transform is necessary. At the level of exact analytic data the matrices can be obtained by factoring the block Hankel matrix with entries $CA^{i+j}F$, computed from signed derivatives at zero. To recall the argument, the factorization has observation blocks $CA^i$ and input blocks $A^j F$. The shifted array contains $A$ between the same factors. At full rank one solves for this middle matrix with a left and a right inverse. The first row and column blocks recover $C,F$. Exact agreement of the resulting functions with the data is part of the premise. No finite collection of derivatives with an unknown degree bound suffices by itself to establish that agreement.
+
+\begin{thm}[Physical completions]\label{t:complete}
+For the fixed minimal realization \eqref{p:real}, define
+\begin{align}
+ \mathcal P=\{P=P^\top>0:\quad &D(P)=\sy(AP)>0,\nonumber\\
+ &PC^\top=B,\qquad PA^\top C^\top U=2E-ABU\} .\label{p:domain}
+\end{align}
+A thermal source in some finite dimension exists exactly when $\mathcal P$ is nonempty. The infimum of the physical rate in all dimensions equals the infimum of
+\begin{equation}
+ f(P)=\tr[D(P)^{-1}APA^\top]-\tr A
+ \label{p:cost}
+\end{equation}
+on $\mathcal P$. If the least rate is attained, all larger rates are possible. A source attaining the minimum can exceed dimension $d$ only by independent equilibrium coordinates after a state change.
+\end{thm}
+\begin{proof}
+In unit covariance coordinates write $H=CL$, $F'=[H^\top,S H^\top U]$. Retain the span of $M^j F'$ for all $j\ge0$. This space is invariant for $M$ and contains $\ran H^\top$. The response input of the compressed source is the projection of $S H^\top U$, because the observed directions lie in the kept space. The projected solution from either input equals its old solution, and the realization is now reachable.
+
+In those coordinates retain next the span of $(M^\top)^jH^\top$. It contains $\ran H^\top$ and is invariant for $M^\top$. Its orthogonal complement is invariant for $M$ and invisible at all times. If $\Pi$ is projection onto the retained coordinates, $\Pi M=M_{11}\Pi$, hence $\Pi M^j F'=M_{11}^j\Pi F'$. The two projected inputs are again physical. The projected output retains the curves and reachability, and it is observable by construction. Neither step increases the cost, by Lemma~\ref{l:cut}. Observability, reachability and the projection formulas also hold with no applied probes.
+
+Two reachable observable realizations of the same curves are similar. Indeed map each combination $\sum_j A^j Fv_j$ to the corresponding combination in the second realization. A relation in the first has zero image under all observation blocks in the second by equality of the signed derivatives, and therefore vanishes by observability. Reversing the map gives an inverse, and the map intertwines the drifts and inputs. Thus the reduced physical covariance can be expressed in the specified coordinates. The equations $PC^\top=B$ and $D(P)C^\top U=E$ give exactly \eqref{p:domain}. Conversely each feasible $P$ defines a physical model by \eqref{p:ou}. Stability also follows from its strictly positive whitened symmetric part.
+
+For a minimizer both compressions must preserve the cost. The equality case of Lemma~\ref{l:cut} then gives only decoupled equilibrium coordinates, with zero readout on them. To increase any realized cost by $q\ge0$, append an unobserved two-dimensional block of unit covariance with drift matrix $I+\sqrt{q/2}\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$. Its cost is $q$.
+\end{proof}
+
+This reduction extends the passive minimal-realization argument to calibrated inputs. It is important to minimize the joint realization. A force can excite states which passive regression never visits. Conversely, a minimal realization of the impulse response alone can miss states needed for $K$. Both errors affect the lower bound.
+
+
+\section{Existence and strict convexity along covariance geodesics}\label{s:convex}
+
+\begin{lem}[Compact sublevels]\label{l:compact}
+If $\mathcal P$ is nonempty then every nonempty sublevel of $f$ in $\mathcal P$ is compact.
+\end{lem}
+\begin{proof}
+Take $f(P)\le b$ and $P=LL^\top$. For $M=L^{-1}AL$, $S=\sy M$ and $H=CL$ one has
+\begin{equation}
+ \|H\|_{\F}^2=\tr K(0),\qquad
+ \|M\|_{\F}^2\le \|S\|_2\tr(S^{-1}MM^\top)
+ \le \tr A\,(\tr A+b).
+ \label{p:bound}
+\end{equation}
+Here $\|\cdot\|_2$ on matrices denotes the operator norm. Let $\cO$ stack the matrices $CA^j$ and let $\cT$ concatenate $A^jF$ for $0\le j<d$. The blocks of $\cO L$ are $HM^j$, hence bounded. A fixed left inverse gives a bound on $L$. The blocks of $L^{-1}\cT$ are $M^j[H^\top,SH^\top U]$, also bounded by \eqref{p:bound}. A fixed right inverse gives a bound on $L^{-1}$. Thus $P$ and $P^{-1}$ are bounded independently of the factor chosen.
+
+Since $A$ is invertible, $M^{-1}=L^{-1}A^{-1}L$ is uniformly bounded. The inequality $\tr(S^{-1}MM^\top)\ge \tr(S^{-1})/\|M^{-1}\|_2^2$ keeps $S$ away from singularity. In the original basis the same holds for $D(P)=LSL^\top$. Limits therefore lie in $\mathcal P$ and retain the upper bound by continuity.
+\end{proof}
+
+For two feasible matrices $P_0=LL^\top$, $P_1$, put
+\begin{equation}
+ V=\log(L^{-1}P_1 L^{-\top}),\quad
+ P_t=L\ee^{tV}L^\top,\quad
+ M_t=\ee^{-tV/2}L^{-1}AL\ee^{tV/2},\quad 0\le t\le1.
+ \label{p:geo}
+\end{equation}
+The logarithm is real symmetric. These are affine-invariant geodesics on positive definite matrices. Only their explicit formula will be needed.
+
+\begin{lem}[The whole path is admissible]\label{l:path}
+$P_t$ satisfies \eqref{p:domain}. Moreover $\lambda_{\min}(\sy M_t)$ is bounded below by the smaller of its two endpoint values.
+\end{lem}
+\begin{proof}
+Write $W=[C^\top,A^\top C^\top U]$. Because $P_0 W=P_1 W$, one has $\ee^V L^\top W=L^\top W$, hence $VL^\top W=0$. All fixed column products remain unchanged.
+
+Let $S_t=\sy M_t$. Twice differentiating gives
+\begin{equation}
+ S_t''=(V^2 S_t-2V S_t V+S_t V^2)/4.
+ \label{p:accel}
+\end{equation}
+Suppose the smallest eigenvalue falls below both endpoint values, and let $\mu$ be its global minimum at $t_0\in(0,1)$. For each unit vector $u$ in the minimum eigenspace of $S_{t_0}$ the scalar $u^\top S_t u$ has an interior minimum. At this point its second derivative is
+\[
+ \tfrac12 (Vu)^\top(\mu I-S_{t_0})(Vu)\le0 .
+\]
+It must vanish, so $V$ maps the entire minimum eigenspace into itself. Take a unit eigenvector of the symmetric restriction of $V$ there. Its Rayleigh quotient for $S_t$ equals its quotient for $M_t$ and is constant under the two cancelling exponential factors in \eqref{p:geo}. This contradicts the strict improvement over both endpoints. Thus $S_t>0$ and $D(P_t)>0$.
+\end{proof}
+
+\begin{thm}[Unique minimum]\label{t:unique}
+On the feasible set the function $f(P_t)$ is strictly convex along every nonconstant path \eqref{p:geo}. There is exactly one minimizing covariance in minimal coordinates. A vanishing derivative along all free symmetric directions certifies this minimizer.
+\end{thm}
+\begin{proof}
+The inverse drift makes the curvature transparent. Put
+\begin{equation}
+ N=M_t^{-1},\qquad T=\sy N=M_t^{-\top} S_t M_t^{-1},\qquad Z=\sk N .
+\end{equation}
+Then $f(P_t)+\tr A=\tr(T^{-1})$ since $T^{-1}=M_t S_t^{-1}M_t^\top$ and
+$\tr(M_t S_t^{-1} M_t^\top)=\tr(S_t^{-1}M_t M_t^\top)$ by expanding $M_t=S_t+\Omega_t$. Equivalently $T=M_t^{-1}S_t M_t^{-\top}$. Differentiation yields
+\begin{align}
+ T'&=(ZV-VZ)/2,\qquad T''=(V^2T-2VTV+TV^2)/4,\\
+ \frac{\dd^2 f}{\dd t^2}
+ &=2\tr(T^{-1}T'T^{-1}T'T^{-1})-\tr(T^{-2}T'').\label{p:curvature}
+\end{align}
+The first term is $2\|T^{-1/2}T'T^{-1}\|_{\F}^2$. In an orthonormal eigenbasis of $T$ with eigenvalues $a_i$, the second term including its minus sign equals
+\begin{equation}
+ \sum_{i<j}\frac{(a_i-a_j)^2(a_i+a_j)}{2a_i^2a_j^2}\,|V_{ij}|^2 .
+ \label{p:sum}
+\end{equation}
+Indeed $T''_{ii}=\frac12\sum_j(a_i-a_j)|V_{ij}|^2$. The curvature vanishes only when $V$ commutes with both $T$ and $Z$, hence with $M_t$. Then it commutes with $L^{-1}AL$. But $CLV=0$ by Lemma~\ref{l:path}, so $CA^jLV=0$ for all $j$. Observability forces $V=0$. Compactness gives attainment, and the strict inequality on any other path proves uniqueness and the stationary point test.
+\end{proof}
+
+For later use, the Euclidean derivative with the trace inner product is
+\begin{equation}
+ \Gamma(P)=A^\top D^{-1} A-\sy(A^\top D^{-1}APA^\top D^{-1}),\qquad D=D(P).
+ \label{p:grad}
+\end{equation}
+This follows from $\delta D=\sy(A\,\delta P)$ and $\delta D^{-1}=-D^{-1}\delta D\,D^{-1}$. The gradient need only vanish on variations annihilating $W$. In particular, along a geodesic to any other feasible $P_1$,
+\begin{equation}
+ f(P_1)\ \ge\ f(P_0)+\tr\{\Gamma(P_0)L\log(L^{-1}P_1L^{-\top})L^\top\}.
+ \label{p:support}
+\end{equation}
+This inequality will turn a rounded numerical candidate into a certified interval. An ordinary affine tangent in $P$ has not been used.
+
+
+\section{When a force is informative}\label{s:forces}
+
+\begin{cor}[Prediction test]\label{c:predict}
+For any compatible complete record, the least rate is unchanged upon adding a compatible new response curve exactly when the old minimizing source predicts that curve.
+\end{cor}
+\begin{proof}
+Sufficiency follows by using the same source. If equality holds, a minimizer of the enlarged record exists by Lemma~\ref{l:compact} and is also a minimizer for the old record. By Theorems~\ref{t:complete} and \ref{t:unique} it differs from the old minimal optimum only by a change of coordinates and unobserved independent equilibrium modes. Such modes do not couple to any force conjugate to the same readout. This proves necessity even if an extra curve increases the degree.
+\end{proof}
+
+Here is the converse experimental design question. Given the full data and its minimizing realization, how many linear combinations of forces would suffice to preserve its lower bound? The answer is a property of the measured system. It allows the directions to be chosen after the full record is known.
+
+Take \eqref{p:real} minimal with $U=I_m$ and write $P_*$ for its minimizing covariance. Let $\cH=\ker C\subset\R^d$, $\Pi_{\cH}$ its Euclidean orthogonal projector, and
+\begin{equation}
+ Q=\Pi_{\cH} A^\top C^\top,\qquad
+ G=\Gamma(P_*)|_{\cH\times\cH}.
+ \label{p:probe}
+\end{equation}
+The restriction is as a bilinear form. Denote its positive, negative and zero indices by $(n_+,n_-,n_0)$.
+
+\begin{thm}[Minimum number of retained forces]\label{t:inertia}
+Keeping only $R_U=RU$ along with $K$ preserves the least rate exactly when $G$ vanishes as a bilinear form on
+\begin{equation}
+ \mathcal W_U=\cH\cap(\ran QU)^\perp.
+ \label{p:free}
+\end{equation}
+The least possible rank of $U$ is $\max(n_+,n_-)$. This holds even when the passive curves have smaller realization degree than the complete data.
+\end{thm}
+\begin{proof}
+With the fixed full realization and only the selected inputs, the allowed symmetric variations annihilate $C^\top$ and $A^\top C^\top U$. These are exactly all symmetric matrices supported on $\mathcal W_U$. Since $P_*$ is interior relative to these conditions, stationarity is equivalent to vanishing of the restricted form. Necessity follows at once. For sufficiency one must check that the reduced list of inputs still reaches the whole realization. Otherwise the unrestricted minimum might be computed in a smaller dimension.
+
+Whiten at $P_*$. Suppose the reachable space of the reduced inputs is proper. In its orthogonal splitting,
+\begin{equation}
+ M=\begin{pmatrix}M_1&B_{12}\\0&M_2\end{pmatrix},\qquad
+ H=[H_1,0],\qquad B_{12}^\top H_1^\top U=0 .
+ \label{p:lost}
+\end{equation}
+The last identity follows from the lower block of $(\sy M)H^\top U$. All covariances $\diag(I,\ee^\tau I)$ with $\tau\le0$ keep both input matrices fixed. After whitening this path the off-diagonal drift block becomes $\ee^{\tau/2} B_{12}$, preserving positivity by interpolation with the block diagonal. The rate tends to the finite sum $e(M_1)+e(M_2)$ as $\tau\to-\infty$.
+
+The curvature proof of Theorem~\ref{t:unique} requires only observability, feasibility and fixed passive columns. Observability has not changed. Therefore the rate on this nonconstant geodesic has strictly positive second derivative on $(-\infty,0]$. If its derivative were zero at zero it would be strictly negative at $-1$ and bounded above by that negative number to the left of $-1$. This would contradict the finite limit at $-\infty$. Stationarity is thus impossible after a loss of reachability. The reduced list must give a minimal realization, and stationarity suffices by Theorem~\ref{t:unique}.
+
+Finally $\mathcal W_I$ is totally isotropic for $G$ by full optimality. Every subspace of $\cH$ containing it can be obtained as $\mathcal W_U$, since the orthogonal complement of $\mathcal W_I$ in $\cH$ is $\ran Q$. Choose one preimage under $Q$ of each basis vector of the desired complement. The maximum dimension of a totally isotropic extension of $\mathcal W_I$ is $n_0+\min(n_+,n_-)$. To see this, include the radical and quotient by it, then rescale the form to $I_{n_+}\oplus(-I_{n_-})$. Either coordinate projection is injective on an isotropic space. The two projections have equal inner products, so the space is a graph of an isometry between subspaces. Extend orthonormal bases until the smaller factor is exhausted and lift back. The codimension of this extension gives the stated number.
+\end{proof}
+
+In applications the inertia test should distinguish very small eigenvalues from exact zero. A rounded stationary covariance can split a null direction. The rational example below avoids this ambiguity.
+
+\begin{prop}[Worst case before the experiment]\label{p:adaptive}
+No deterministic adaptive strategy using fewer than $m$ independent directions is guaranteed to reproduce the full lower bound, even when the passive degree is known to equal the full degree.
+\end{prop}
+\begin{proof}
+Use $C=[I_m,0]$ and $A=\left(\begin{smallmatrix}2I&I\\I&2I\end{smallmatrix}\right)$ with $P=I$. This source is at equilibrium. Follow the strategy along its observed responses. Let $u$ be a unit vector perpendicular to every chosen direction. Perturb $P$ to $\diag(I,I+\delta uu^\top)$, preserving $D(P)>0$ for sufficiently small $|\delta|$. All passive curves and all chosen responses are unchanged. Indeed $PC^\top$ is fixed and the change in $PA^\top C^\top$ has lower block $\delta uu^\top$. The passive realization is reachable and observable since $[C^\top,AC^\top]$ is invertible. With all directions, the same column test fixes the entire covariance. For $\delta\ne0$, $AP$ has a nonzero skew part. The full minimum is strictly positive but the strategy still returns the equilibrium record.
+\end{proof}
+
+\subsection{Two distinct optimal force lines}
+
+In the example of Fig.~\ref{fig:dir} set
+\begin{equation}
+ A=\begin{pmatrix}2&1&1&0\\ -1&3&0&1\\ 1&-1&4&1\\ 1&-1&-2&5\end{pmatrix},\qquad
+ C=[I_2,0],\qquad P_*=I_4 .\label{p:A0}
+\end{equation}
+Use the curves generated by these matrices. Positive definiteness of $\sy A$ follows by elimination. The determinants of $[C^\top,A^\top C^\top]$ and $[C^\top,Ae_1,A^2e_1]$ are $1$ and $-2$. Thus the passive realization is minimal and the two probe columns together fix $P_*$. Identify $\cH$ with the last two coordinates. Then $Q$ is the identity in this plane and
+\begin{equation}
+ (1,t)G(1,t)^\top=-\frac{8}{159135}(24408t^2+56525t-9312).
+ \label{p:cone}
+\end{equation}
+The two roots give the two force lines $(-t,1)$ with angles about $22.0387^\circ$ and $98.7795^\circ$ modulo $180^\circ$. These lines preserve the minimum with one force. Neither coordinate direction suffices. The minimum with both is $390/103$. The interval calculations in Sec.~\ref{s:check} cover both coordinate forces separately.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.90\textwidth]{directions.pdf}
+\caption{\label{fig:dir}The passive law in \eqref{p:A0} is fixed throughout. (a) Response difference between the passive minimizing model and the model giving the full data for an impulse along coordinate 2. (b) Minimum rate for the indicated forces, rounded to three decimal places. (c) One force $U=(\cos\theta,\sin\theta)^\top$. The two marked maxima follow from \eqref{p:cone}. The lower dotted line is the passive minimum.}
+\end{figure}
+
+
+\section{What one passive relaxation rate implies}\label{s:tri}
+
+From now on the whole passive curve is known and equal to
+\begin{equation}
+ K(t)=\ee^{-t} I_m,\qquad t\ge0 .\label{p:passive}
+\end{equation}
+This includes a covariance $K_0\ee^{-\lambda t}$ after whitening the outputs and measuring time in units of $1/\lambda$. If $y'=T y$ then the conjugate force in the original coordinates is $T^\top h'$. Thus $R'(t')=T R(t'/\lambda)T^\top/\lambda$ for the rescaled impulse kernel. Physical entropy rates are obtained by multiplying dimensionless rates by $\lambda$.
+
+\begin{lem}[Triangular representation]\label{l:tri}
+Without raising the cost and while keeping the entire response, any source of \eqref{p:passive} can be put in the form
+\begin{equation}
+ P=I,\quad C=[I_m,0],\quad
+ A=\begin{pmatrix} I_m&2G^\top\\0&B\end{pmatrix},\quad
+ D=\begin{pmatrix} I_m&G^\top\\G&S\end{pmatrix},\quad
+ S=\sy B,\quad S-GG^\top>0.
+ \label{p:block}
+\end{equation}
+Here $B$ denotes the hidden drift, distinct from the passive input in Sec.~\ref{s:minimal}. Conversely these matrices are sufficient. For $s>0$ the measured quantity
+\begin{equation}
+ Z(s)=\frac{I_m-(1+s)\widehat R(s)}{2},\qquad
+ \widehat R(s)=\int_0^\infty\ee^{-st} R(t)\,\dd t
+ \label{p:measure}
+\end{equation}
+satisfies
+\begin{equation}
+ Z(s)=G^\top(B+sI)^{-1}G .\label{p:Z}
+\end{equation}
+\end{lem}
+\begin{proof}
+Whiten the state and compress to the observable subspace as in Theorem~\ref{t:complete}, without a reachability cut. The input in every force direction projects correctly. Now $CC^\top=I_m$. Differentiating \eqref{p:passive} yields $C\ee^{-tA}(A-I)C^\top=0$ for every $t\ge0$. Observability gives $(A-I)C^\top=0$. Rotate $C$ to $[I_m,0]$. This proves the triangular form, and the strict inequality is precisely the Schur condition for $D>0$. Conversely the first $m$ columns give the desired passive law. Applying $C(sI+A)^{-1}$ to $(I_m,G^\top)^\top$ gives \eqref{p:Z}.
+\end{proof}
+
+Thus an equilibrium response would give $Z=0$. The small signal below is the deviation after this subtraction. The impulse itself is the linear-response derivative, measured in the limit of weak forcing. Its deviation from the equilibrium prediction is varied by changing the source, independently of the force used to estimate that derivative.
+
+Write $J=\sk B$, $T_0=S-GG^\top$. Applying \eqref{p:schur} to the skew columns of \eqref{p:block} gives the useful sum of positive terms
+\begin{equation}
+ \sigma=\|G\|_{\F}^2+\tr(G^\top T_0^{-1}G)
+ +\tr\!\left[(J-GG^\top)^\top T_0^{-1}(J-GG^\top)\right].
+ \label{p:total}
+\end{equation}
+Independently the hidden principal block gives
+\begin{equation}
+ \sigma\ \ge\ e(B)=\tr(J^\top S^{-1}J).
+ \label{p:hidden}
+\end{equation}
+If $G\ne0$, this last inequality is strict by the omitted columns in Lemma~\ref{l:cut}. For later reference, if $X_s=(B+sI)^{-1}G$ then
+\begin{equation}
+ Z(s)=X_s^\top(B^\top+sI)X_s,\quad
+ \sy Z(s)=X_s^\top(S+sI)X_s,\quad
+ \sk Z(s)=-X_s^\top J X_s .
+ \label{p:parts}
+\end{equation}
+In particular the right and left null spaces of any reading both equal $\ker G$ and are independent of $s$. We allow an empty hidden block for identically zero data.
+
+
+\section{Finite measurements, attainment and a Gram characterization}\label{s:finite}
+
+\begin{thm}[Finite positive rates]\label{t:finite}
+Fix $N$ positive rates $s_i$ and prescribe the $m\times m$ readings $Z_i=Z(s_i)$ together with \eqref{p:passive}. If feasible, the least rate is attained with at most $\rank [X_{s_1},\ldots,X_{s_N}]\le Nm$ hidden states after compression of an optimal model. The uniform bound $Nm$ also holds for closed sets of allowed reading tuples. No prior bounds on hidden relaxation rates are needed.
+\end{thm}
+\begin{proof}
+First compress the hidden space onto the span of all columns of $X_{s_i}$. If $L$ has orthonormal columns spanning this space then
+\begin{equation}
+ (L^\top B L+s_i I)L^\top X_{s_i}=L^\top G,\qquad
+ (L^\top G)^\top L^\top X_{s_i}=Z_i .
+\end{equation}
+The matrices $L^\top G,L^\top B L$ are admissible as principal compressions in \eqref{p:block}. Lemma~\ref{l:cut} gives the cost bound. This includes real linearly dependent columns and repeated measurements.
+
+Apply the cut to a minimizing sequence with $\sigma\le b_0$. After passing to a subsequence the hidden dimension is constant. Diagonalize $S=\diag(\lambda_i)$ by orthogonal hidden rotations and order the eigenvalues. By \eqref{p:total}--\eqref{p:hidden},
+\begin{equation}
+ \|G\|_{\F}^2\le b_0,\qquad
+ \|G_{i,:}\|^2<\lambda_i,\qquad
+ \sum_j |J_{ij}|^2\le b_0\lambda_i .
+ \label{p:rates}
+\end{equation}
+The strict row bound follows from $S-GG^\top>0$. Take subsequential limits in $[0,\infty]$ of the $\lambda_i$. Split indices into those tending to zero, those tending to positive finite values and those tending to infinity. Retain just the middle group. Its $G$, $J$ and $S$ have convergent subsequences. Skew symmetry bounds each coupling by the smaller of the two row bounds.
+
+For each measured $s>0$, the solutions $X=(B+sI)^{-1}G$ satisfy $\|X\|_{\F}\le\sqrt{b_0}/s$ and
+\begin{equation}
+ \sum_i(\lambda_i+s)\|X_{i,:}\|^2=\tr(X^\top G)\le b_0/s .
+\end{equation}
+Consequently the fast rows of $X$ vanish. The slow rows vanish as well since $(\lambda_i+s)X_{i,:}=G_{i,:}-(JX)_{i,:}$ and the right side tends to zero by \eqref{p:rates}. In the middle rows all the couplings to removed rows are bounded. The remaining equations converge to the invertible middle system with the same shift $s$. The limiting $Z_i$ therefore come entirely from the retained block. If it is empty they are all zero.
+
+It remains to exclude singular diffusion in the retained model. Along the sequence, compress away all slow and fast rows, keeping the visible coordinates. This compression need not reproduce the measurements before taking the limit but it lowers the cost. Its triangular drift matrices converge to an invertible matrix, since the retained hidden symmetric part has a positive limit. Their traces are bounded. As in \eqref{p:bound}, \eqref{p:white} now bounds the traces of the inverse compressed mobilities, so their limit is positive definite. The limiting model is feasible by closedness of the data set, and by continuity its cost cannot exceed the infimum. A final span cut is possible. This proves attainment.
+\end{proof}
+
+The argument uses strictly positive shifts. At zero a very slow mode can make a finite contribution while its coupling tends to zero. The conclusion has not been extended to measurements on the imaginary axis or a finite list of impulse times.
+
+\subsection{A finite matrix test with dependent columns}
+
+Define block arrays
+\begin{equation}
+ \mathcal Z=[Z_1,\ldots,Z_N],\quad
+ E=[I_m,\ldots,I_m],\quad
+ \Lambda=\diag(s_1 I_m,\ldots,s_N I_m).
+\end{equation}
+For a symmetric positive semidefinite $Nm\times Nm$ candidate $H$ put
+\begin{equation}
+ N_H=\mathcal Z^\top E-H\Lambda,\quad
+ L_0=\mathcal Z^\top\mathcal Z,\quad
+ T=\sy N_H-L_0,\quad V=L_0-\sk N_H .
+ \label{p:gram}
+\end{equation}
+
+\begin{prop}[Finite Gram test]\label{p:gramtest}
+The readings are feasible if and only if some $H\ge0$ satisfies
+\begin{equation}
+ \ker H\subseteq\ker\mathcal Z\cap\ker N_H\cap\ker N_H^\top,\qquad
+ T\ge0,\qquad\ker T=\ker H .
+ \label{p:kern}
+\end{equation}
+Minimizing
+\begin{equation}
+ \tr[(H^\dagger+T^\dagger)L_0]
+ +\tr(H^\dagger V^\top T^\dagger V)
+ \label{p:gramcost}
+\end{equation}
+over this set gives the least rate. The dagger is the Moore--Penrose inverse. The kernel restrictions matter even if all the individual readings are nonsingular.
+\end{prop}
+\begin{proof}
+After the span cut let $X=[X_{s_1},\ldots,X_{s_N}]$ have full row rank. Then $G^\top X=\mathcal Z$ and $BX+X\Lambda=GE$. Hence $H=X^\top X$ satisfies $X^\top BX=N_H$, $X^\top(S-GG^\top)X=T$ and $X^\top(GG^\top-J)X=V$. These identities give the kernel conditions. Conversely factor $H=X^\top X$ with full row rank and let $Y=X^\dagger$. Set
+\begin{equation}
+ G^\top=\mathcal Z Y,\qquad B=Y^\top N_H Y.
+\end{equation}
+$YX$ projects onto $\ran H$, so the kernel conditions recover $G^\top X=\mathcal Z$ and $X^\top B X=N_H$. The definition of $N_H$ and injectivity of $X^\top$ give $BX+X\Lambda=GE$. The test for $T$ ensures strict positivity of $S-GG^\top$ on the hidden state space. Finally $H^\dagger=YY^\top$, $T^\dagger=Y(S-GG^\top)^{-1}Y^\top$. Substitution in \eqref{p:total} yields \eqref{p:gramcost}. For rank zero the sole model needed is the observed equilibrium process.
+\end{proof}
+
+This formulation removes the unknown dimension. We do not infer convexity of the general many-rate problem from the affine occurrence of $H$ in \eqref{p:gram}. Both rank changes and the skew part of $H\Lambda$ affect that problem.
+
+
+\section{Exact minimum for one matrix reading}\label{s:one}
+
+Fix $s>0$ and write $Z=Z(s)$. Remove any common null directions of $Z$ and $Z^\top$ by an orthogonal change of visible coordinates. The removed visible coordinates in \eqref{p:block} decouple at equilibrium. If the two null spaces differ the measurement is impossible by \eqref{p:parts}. The origin has minimum zero. In this section $Z$ on the active subspace is invertible. Put
+\begin{equation}
+ L=Z^\top Z,\quad M=\sy Z-L,\quad V=L+\sk Z .
+\end{equation}
+
+\begin{thm}[One measurement]\label{t:one}
+Feasibility is equivalent to $M>0$. The exact least rate is the minimum, on the ordinary convex domain $0<H<M/s$, of
+\begin{equation}
+ \Phi(H)=\tr(H^{-1}L)+\tr(T^{-1}L)+\tr(H^{-1}V^\top T^{-1}V),
+ \qquad T=M-sH.
+ \label{p:one}
+\end{equation}
+The minimum is unique in $H$, is attained, and can be realized with as many hidden coordinates as $\rank Z$.
+\end{thm}
+\begin{proof}
+Now $X=(B+sI)^{-1}G$ has independent columns. In the span cut it is square, $H=X^\top X>0$, $X^\top B X=Z^\top-sH$. Thus $T=X^\top(S-GG^\top)X>0$. Conversely any such $H$ can be factored as $X^\top X$ with $X$ invertible. Choose
+\begin{equation}
+ G=X^{-\top} Z^\top,\qquad B=X^{-\top}(Z^\top-sH)X^{-1} .
+ \label{p:rebuild}
+\end{equation}
+These matrices realize $Z$ with $S-GG^\top>0$. Two square factors of the same $H$ differ only by a hidden orthogonal rotation. Equation~\eqref{p:one} follows from \eqref{p:gramcost}. The first two terms diverge at the boundary because $L>0$. Each is strictly convex. For example, along $\delta H=Y\ne0$ the second derivative of the first term is $2\tr(LH^{-1}YH^{-1}YH^{-1})>0$.
+
+For the mixed term put $F=T^{-1/2}V H^{-1/2}$, $U=H^{-1/2}YH^{-1/2}$, $W=T^{-1/2}(-sY)T^{-1/2}$. Expand the two inverses on the affine line at the point of interest. The second derivative is
+\begin{equation}
+ 2\{\|FU\|_{\F}^2+\|WF\|_{\F}^2+
+               \langle WF,FU\rangle_{\F}\}
+ =\|FU\|_{\F}^2+\|WF\|_{\F}^2+\|FU+WF\|_{\F}^2 .
+\end{equation}
+This proves convexity of the mixed term and hence strict convexity of the sum.
+\end{proof}
+
+The gradient used for computation and certification is
+\begin{equation}
+ \nabla\Phi=-H^{-1}(L+V^\top T^{-1}V)H^{-1}
+   +sT^{-1}(L+VH^{-1}V^\top)T^{-1} .
+ \label{p:onegrad}
+\end{equation}
+For any interior point the affine tangent bounds the optimal value by
+\begin{equation}
+ \Phi(H)-\frac{\tr M}{s}\sum_{i,j}|(\nabla\Phi)_{ij}|
+ \ \le\ \smin\ \le\ \Phi(H).
+ \label{p:oneinterval}
+\end{equation}
+Indeed the difference between any two feasible matrices is bounded above and below in Loewner order by $\pm M/s$. Hence each entry has absolute value at most $\tr M/s$.
+
+\subsection{Two explicit solutions}
+
+For $m=1$ write $Z=z$. Then $0\le z<1$ is necessary and sufficient. For $z>0$ use one hidden coordinate with rate $b$ and $G^2=z(s+b)$. Formula \eqref{p:total} gives
+\begin{equation}
+ \sigma(b)=\frac{z(1+b)(s+b)}{b-z(s+b)},\qquad b>\frac{sz}{1-z}.
+\end{equation}
+The derivative has the sign of $(1-z)b^2-2szb-s(1+sz)$. The unique feasible root is $b=\sqrt{s}\,x$, with
+\begin{equation}
+ x=\frac{z\sqrt{s}+\sqrt{1+(s-1)z}}{1-z},\qquad
+ \smin=x^2-1,\qquad
+ z=\frac{\smin}{(\sqrt{1+\smin}+\sqrt{s})^2}.
+ \label{p:scalar}
+\end{equation}
+The formula extends to $z=0$. The last ratio is increasing in $\smin\ge0$, so it also gives the largest possible scalar signal at a given cost.
+
+For $s=1$ take a two-dimensional reading $Z=pI+qJ_2$, where $J_2=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Write $l=p^2+q^2$. For $p>l$ uniqueness and planar rotation symmetry force $H=hI$. Both $L=lI$ and $V^\top V=VV^\top=(l^2+q^2)I$ are scalar. Interchanging $h$ and $p-l-h$ leaves the objective unchanged, giving
+\begin{equation}
+ H=\tfrac12(p-l)I,\qquad
+ \smin=\frac{8(pl+q^2)}{(p-l)^2}.
+ \label{p:rotation}
+\end{equation}
+No equality of the two matrices in the last expression for $V$ is assumed for general data. The mixed example in Sec.~\ref{s:check} uses the full matrix gradient.
+
+
+\section{The cost of a weak matrix signal}\label{s:weak}
+
+\begin{lem}[A bound uniform in the hidden dimension]\label{l:weak}
+For a feasible reading restrict to its active space and put $P_Z=\sy Z$, $K_Z=\sk Z$. Then
+\begin{equation}
+ \sigma\ \ge\ e(B)\ \ge\
+ 4s\,\|(S+sI)^{-1/2}J(S+sI)^{-1/2}\|_{\F}^2
+ \ \ge\ 4s\,\|P_Z^{-1/2}K_ZP_Z^{-1/2}\|_{\F}^2 .
+ \label{p:weaklower}
+\end{equation}
+\end{lem}
+\begin{proof}
+In the eigenbasis of $S$ each unordered off-diagonal pair with eigenvalues $a,b>0$ contributes $J_{ij}^2(1/a+1/b)$ to $e(B)$. The middle inequality is the scalar bound
+\[
+ (1/a+1/b)(a+s)(b+s)
+ =(a+b)+s(a+b)^2/(ab)+s^2(1/a+1/b)\ge8s.
+\]
+For example $a+s\ge 2\sqrt{as}$ and $b+s\ge2\sqrt{bs}$ prove it directly. Equality for a nonzero pair requires $a=b=s$. For the last inequality, \eqref{p:parts} shows that $(S+sI)^{1/2}X_s P_Z^{-1/2}$ has orthonormal columns. Compressing the middle skew matrix to this space gives $-P_Z^{-1/2}K_ZP_Z^{-1/2}$. The Frobenius norm cannot increase.
+\end{proof}
+
+\begin{thm}[Limit at fixed shape]\label{t:weak}
+Let $Z=\rho Z_0$, $P_0=\sy Z_0>0$, $K_0=\sk Z_0$. At fixed $s>0$ as $\rho\downarrow0$,
+\begin{equation}
+ \smin(\rho Z_0)=4s\,\|P_0^{-1/2}K_0P_0^{-1/2}\|_{\F}^2+O(\rho).
+ \label{p:weaklimit}
+\end{equation}
+The value at zero itself is zero. The formula applies on a fixed active space if common null directions are present.
+\end{thm}
+\begin{proof}
+The lower bound follows from Lemma~\ref{l:weak}. With $M=\rho P_0-\rho^2 Z_0^\top Z_0$ use the feasible trial $H=M/(2s)$ for all sufficiently small $\rho>0$. Here $T=M/2$, $V=\rho K_0+\rho^2 Z_0^\top Z_0$. In \eqref{p:one} the first two terms are $O(\rho)$. The last one equals $4s\tr(P_0^{-1} K_0^\top P_0^{-1}K_0)+O(\rho)$ by continuity of the inverse after dividing each small matrix by $\rho$. This gives the matching upper estimate.
+\end{proof}
+
+The difference between two kinds of weak signals already occurs in a single reading. For $p=q=0.3\rho$ in \eqref{p:rotation} the minimum tends to 8, whereas setting $q=0$ gives a minimum tending to zero. The discontinuity owes its force to relative information about the small matrix. Fixed absolute tolerance on $Z$ admits the equilibrium model for small enough $\rho$.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.92\textwidth]{limits.pdf}
+\caption{\label{fig:limits}Limits that probe different assumptions. (a) Minimum for one reading at $s=1$ after scaling three matrices by the horizontal amplitude. The shapes are $0.3(I+J_2)$, the matrix in \eqref{p:sampleZ}, and its symmetric part. (b) Two equal readings at 1 and 4. The upper curve is the excess over 9 in the construction in Sec.~\ref{s:pair}. The lower one is the cost above the hidden block of the same model. (c) Removing rates $t^{-1}$ and $t$ from a four-mode hidden source. The maximum signal change at $.1,.8,9$ tends to zero while the cost difference remains finite. Section~\ref{s:check} specifies all entries.}
+\end{figure}
+
+\section{An oscillatory response with reversible passive records}\label{s:osc}
+
+Consider a measured scalar, and suppose
+\begin{equation}
+ K(t)=\ee^{-t},\qquad R(t)=\ee^{-t}(1-2r\sin t),\qquad 0<r<1 .
+ \label{p:sin}
+\end{equation}
+This is feasible in \eqref{p:block} with $G=(\sqrt r,0)^\top$ and $B=\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$. Indeed $S=I$ and $S-GG^\top>0$. The resolvent gives
+\begin{equation}
+ z(s)=\frac{r(1+s)}{1+(1+s)^2}=\frac{r}{f(s)},\qquad
+ f(s)=1+s+\frac1{1+s}.
+ \label{p:shape}
+\end{equation}
+Using \eqref{p:measure} recovers the stated response by Laplace inversion. With $r=0$ the sole visible mode suffices for both records. The parameter $r$ controls the amplitude of deviation from the equilibrium response.
+
+\subsection{Full curve}
+
+The joint realization for $r>0$ has degree three. The passive input is $e_1$. The response input is $e_1+\sqrt r\,e_2$, so the two inputs and their images reach all three coordinates. The first three observation rows are independent since $CA=(1,2\sqrt r,0)$ and $CA^2=(1,4\sqrt r,-2\sqrt r)$. By \eqref{p:domain}, $P e_1=e_1$ and $P e_2=e_2$. Thus $P=\diag(1,1,x)$. Direct substitution gives
+\begin{align}
+ D(P)&=\begin{pmatrix}1&\sqrt r&0\\\sqrt r&1&(1-x)/2\\0&(1-x)/2&x\end{pmatrix},\qquad
+ d(x)=4\det D(P)=(6-4r)x-x^2-1,\\
+ F_r(x)&=\frac{2[(1-2r)x^2+(4r+2)x+1]}{d(x)} .\label{p:sincost}
+\end{align}
+The feasible interval $d(x)>0$ contains $1$ and has positive endpoints. The sign of $F_r'$ is the sign of $(2r^2-3r+2)x^2+rx-2$. This increasing quadratic on $x>0$ has one positive zero. The minimizer exists in the interior, hence is given by
+\begin{equation}
+ x_*=\frac4{r+\sqrt{17r^2-24r+16}},\qquad \smin=F_r(x_*) .
+ \label{p:sinopt}
+\end{equation}
+At $r=3/4$, the given unit covariance costs 11, while $x_*=8/7$ costs $54/5$. After scaling both hidden coordinates by $\sqrt3$ the drift has upper right row $(1,0)$ and the minimizing covariance is $\diag(1,3,24/7)$. In these rational coordinates the hidden part of $\Gamma$ has entries $(3264,1652,0)/275$ in upper triangular order. Its inertia is $(1,1,0)$. The sole probe is necessary, even though removing it drops the degree by two. This is the degree-changing case of Theorem~\ref{t:inertia}.
+
+As $r\downarrow0$ one has $x_*\to1$, $\smin\to2$. At $r=0$ the full minimum equals zero. Extrapolating the three-dimensional covariance optimization to the point where the realization is no longer minimal would yield an incorrect lower bound.
+
+\subsection{One or two positive rates}
+
+For a single reading \eqref{p:scalar} gives an exact cost tending to zero. For any two distinct fixed rates $0<a<c$ put $z_a=z(a)$, $z_c=z(c)$. A single hidden coordinate with
+\begin{equation}
+ b=\frac{cz_c-az_a}{z_a-z_c},\qquad g^2=z_a(a+b)
+ \label{p:two}
+\end{equation}
+fits both readings via $g^2/(s+b)$. Indeed $f$ is increasing and $f(s)-sf'(s)=1+1/(1+s)+s/(1+s)^2>0$. Thus $b>0$ is independent of $r$ and $g^2=O(r)$. For small enough $r$ we have $b>g^2$, and this model costs $(1+b)g^2/(b-g^2)=O(r)$. This is an upper bound on the two-reading minimum. It does not identify the exact two-reading minimizer at fixed amplitude. Section~\ref{s:pair} gives a different data shape with the opposite limiting behavior.
+
+
+\section{A sharp relative error threshold}\label{s:threshold}
+
+Here $r$ is the strength of the target curve \eqref{p:shape}. A competitor may be any admissible source with the same exact passive law. At each specified rate its reading $z_{\rm obs}$ must lie in
+\begin{equation}
+ (1-\eps)\frac{r}{f(s)}\ \le\ z_{\rm obs}(s)\ \le\
+ (1+\eps)\frac{r}{f(s)},\qquad 0\le\eps<1 .
+ \label{p:noise}
+\end{equation}
+These are deterministic simultaneous bounds. The measured quantities are the transformed scalar deviations defined in \eqref{p:measure}. In terms of the raw Laplace transform, the allowed absolute error is $2\eps r/[(1+s)f(s)]$. There is no implied finite sample confidence level.
+
+\begin{lem}[Removing the skew part]\label{l:comp}
+For any compatible competitor put $z_0(s)=G^\top(S+sI)^{-1}G$, retaining its $G$ and symmetric hidden part. Then $1/z_0(s)$ is concave for $G\ne0$ and
+\begin{equation}
+ z_{\rm obs}(s)\le z_0(s)\le (1+\sigma/(8s))z_{\rm obs}(s).
+ \label{p:compare}
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $Q=(S+sI)^{-1/2}J(S+sI)^{-1/2}$ and $v=(S+sI)^{-1/2}G$. Since the quadratic form sees only the symmetric part of $(I+Q)^{-1}$,
+\[
+ z_{\rm obs}=v^\top(I-Q^2)^{-1}v,\qquad z_0=v^\top v .
+\]
+The nonzero singular values of a real skew matrix come in pairs. Hence $\|Q\|_2^2\le\|Q\|_{\F}^2/2\le\sigma/(8s)$ by Lemma~\ref{l:weak}. Bounding the inverse eigenvalues gives \eqref{p:compare}. Completing the square gives
+\[
+ \frac{1}{z_0(s)}=\min_{G^\top u=1}u^\top(S+sI)u .
+\]
+The right hand side is a pointwise infimum of affine functions of $s$, proving concavity. The comparator is used only to control the shape of the reading. It can still dissipate through its visible coupling.
+\end{proof}
+
+Let $\mathcal S$ be a compact subset of $(0,\infty)$ with extremes $a<c$. Include both endpoints, as is automatic for a finite set. Let $\ell$ denote the affine interpolant of $f(a)$ and $f(c)$, and set
+\begin{equation}
+ \eps_*=\max_{b\in\mathcal S}
+ \frac{\ell(b)-f(b)}{\ell(b)+f(b)} .
+ \label{p:threshold}
+\end{equation}
+
+\begin{thm}[Weak-signal dichotomy]\label{t:tol}
+If $\eps<\eps_*$, all competitors obey a strictly positive lower bound on $\sigma$ independent of $r>0$. For $\eps\ge\eps_*$, a single hidden coordinate suffices with cost $O(r)$ for all sufficiently small $r>0$, even when the whole closed band is measured. Thus the change in limiting behavior occurs exactly at \eqref{p:threshold}.
+\end{thm}
+\begin{proof}
+Take a maximizing interior $b$, set $w=(c-b)/(c-a)$, so $\ell(b)=wf(a)+(1-w)f(c)$. Combining concavity and \eqref{p:compare} with \eqref{p:noise} gives the necessary inequality
+\begin{equation}
+ \frac{wf(a)}{(1+\eps)(1+\sigma/(8a))}
+ +\frac{(1-w)f(c)}{(1+\eps)(1+\sigma/(8c))}
+ \ \le\ \frac{f(b)}{1-\eps}.
+ \label{p:root}
+\end{equation}
+Indeed the left side bounds from below the endpoint interpolation of $r/z_0$, and the right side bounds $r/z_0(b)$ from above. At zero cost the inequality fails exactly when $\eps<(\ell(b)-f(b))/(\ell(b)+f(b))$. The left side then decreases strictly to zero, so the positive root of equality is a uniform lower bound. This bound on the value need not be optimal.
+
+For the converse, convexity gives $\ell(s)\ge f(s)$ throughout the interval. By definition of $\eps_*$ the affine function $\ell(s)/(1+\eps_*)$ lies between $f(s)/(1+\eps_*)$ and $f(s)/(1-\eps_*)$ on $\mathcal S$. Its slope and intercept are positive. Indeed with $x=1+a$ and $z=1+c$,
+\begin{equation}
+ \ell(s)=(1+s)\left(1-\frac1{xz}\right)+\frac1x+\frac1z .
+ \label{p:chord}
+\end{equation}
+Write $\ell(s)/(1+\eps_*)=k(s+d)$, with $k,d>0$. Take the one-mode hidden model of drift $d$ and $G^2=r/k$. Its reading $r/[k(s+d)]$ meets \eqref{p:noise}. For small $r$ its diffusion is positive definite and its cost is $(1+d)r/(kd-r)=O(r)$. It works at equality as well. This proves both assertions, including the case of a set consisting only of the endpoints.
+\end{proof}
+
+For a finite set the optimal rate for the interval-constrained problem is attained at each fixed $r$ by Theorem~\ref{t:finite}. The band result concerns a lower bound and a construction. We do not assert compactness for an arbitrary continuum of data.
+
+\subsection{Placement of the rates}
+
+Set $y=1+b$ with $x,z$ as in \eqref{p:chord}. Then
+\begin{equation}
+ h=\frac{\ell(b)-f(b)}{f(b)}
+   =\frac{(y-x)(z-y)}{xz(1+y^2)},\qquad
+ \frac{\ell(b)-f(b)}{\ell(b)+f(b)}=\frac{h}{2+h}.
+ \label{p:h}
+\end{equation}
+For fixed endpoints the numerator of $\partial_y h$ after multiplying by $xz(1+y^2)^2$ is $(x+z)(1-y^2)+2(xz-1)y$. Its unique positive root lies strictly between $x$ and $z$, giving
+\begin{equation}
+ y_*=\frac{xz-1+\sqrt{(1+x^2)(1+z^2)}}{x+z}.
+ \label{p:place}
+\end{equation}
+Thus one interior rate together with the endpoints reaches the tolerance for an entire band. Holding $y$ fixed, the factor $(y/x-1)(1-y/z)$ increases as $x$ decreases or $z$ increases. The global supremum follows by taking $x\downarrow1$, $z\to\infty$ and maximizing $(y-1)/(1+y^2)$ at $y=1+\sqrt2$. Therefore
+\begin{equation}
+ \sup\eps_*=\frac{4\sqrt2-5}{7}\simeq0.0938363 .
+\end{equation}
+This is a supremum for positive finite rate triples and applies to the shape in \eqref{p:shape}. For fixed endpoints $.1$ and $10$, the best interior rate is about $1.2743892$ with a tolerance of $6.41938\%$.
+
+For the triple $(1/2,1,2)$ the three values of $f$ are $13/6,5/2,10/3$. Here $w=2/3$, $\ell(1)=23/9$, $\eps_*=1/91$, and the comparator at equality has $d=16/7$, $G^2=828r/637$. When $\eps=0$ the bound in \eqref{p:root} is larger than $0.132786857707$. When $\eps=0.01$ it is still larger than $0.011760513908$. At fixed \emph{absolute} error on each of finitely many readings, the equilibrium response is admitted once $r$ is small enough.
+
+
+\subsection{A finite observation window without an unknown tail constant}\label{s:window}
+
+The full response integral can be replaced by a finite-window test for excluding an upper cap on the rate. Define the baseline-subtracted integral, for a scalar readout,
+\begin{equation}
+ z_\tau(s)=\frac{1+s}{2}\int_0^\tau \ee^{-st}\,[\ee^{-t}-R(t)]\,\dd t .
+ \label{p:window}
+\end{equation}
+Subtracting the known equilibrium response over the same window is essential for the following bound. For every competing model in the class,
+\begin{equation}
+ \left|z(s)-z_\tau(s)\right|
+ \le \sigma\,\frac{1+s}{s}\ee^{-s\tau}.
+ \label{p:tail}
+\end{equation}
+Indeed use the observable compression of Lemma~\ref{l:tri}. The impulse deviation is
+\[
+ \ee^{-t}-R(t)=2\int_0^t\ee^{-(t-u)}G^\top\ee^{-uB}G\,\dd u .
+\]
+The semigroup is contractive since $\sy B>0$, as follows by differentiating the squared norm of a solution. The absolute value of the deviation is bounded by $2\|G\|^2(1-\ee^{-t})\le2\sigma$ by \eqref{p:total}. Integration of the tail gives \eqref{p:tail}. The compressed cost cannot exceed the original rate, so this applies even to nonminimal sources.
+
+For example set $\tau=16$, $r=1/100$, and $s=1/2,1,2$. Suppose measured centers for $z_{16}(s)$ lie within $10^{-5}$ of $3/650,1/250,3/1000$, respectively, each with an additional simultaneous absolute error at most $10^{-5}$. These conditions can hold for \eqref{p:sin} since its own neglected tail is bounded by $r\ee^{-16(1+s)}$. If a compatible source had $\sigma\le1/100$, its three full deviations would differ from the nominal values by at most
+\begin{equation}
+ \frac{2}{10^5}+\frac{1+s}{100s}\left(\frac38\right)^{16s}
+ <\frac{1}{100}\frac{r}{f(s)}
+\end{equation}
+at each rate, using $\ee>8/3$. This contradicts \eqref{p:root}. After multiplication by $1+\eps$ the left side at the cap exceeds the right side by $10655/14124022$ for $\eps=1/100$. Thus these finite-window observations alone, given the passive law and calibration, imply $\sigma>0.01$. This test does not assume that every competitor has the oscillatory response. The only use of that example is to choose attainable centers.
+
+\section{Two equal readings at distinct rates}\label{s:pair}
+
+The two-point construction \eqref{p:two} uses strict monotonicity. Here a different pair of readings gives a finite jump in the minimum. Keep the passive law \eqref{p:passive} with $m=1$.
+
+\begin{prop}[Equal pair]\label{p:equal}
+At fixed distinct positive rates $s,t$ prescribe $z(s)=z(t)=z>0$. Every compatible model satisfies $\sigma>(\sqrt{s}+\sqrt{t})^2$. The least rate approaches this constant as $z\downarrow0$. Any fixed nonzero relative tolerance around the two equal readings permits a cost tending to zero.
+\end{prop}
+\begin{proof}
+Compress to at most two hidden coordinates. A single positive rate mode has strictly decreasing readings when $G\ne0$, so two are necessary. Rotate and write
+\begin{equation}
+ G=\binom{\sqrt R}0,\qquad B=\begin{pmatrix}b&h+g\\h-g&c\end{pmatrix},
+ \qquad b,c>0,\quad bc>h^2 .
+\end{equation}
+For a discount $u$, $R/z(u)=u+b+(g^2-h^2)/(u+c)$. Equality of readings forces $m_0=g^2-h^2=(s+c)(t+c)$. Hence
+\begin{equation}
+ \sigma\ge e(B)=\frac{g^2(b+c)}{bc-h^2}>
+ \frac{m_0}{c}=s+t+c+st/c\ge(\sqrt s+\sqrt t)^2 .
+\end{equation}
+For the upper construction choose $c=\sqrt{st}$, $h=0$, $g=\sqrt{m_0}$, $b=z^{-1/2}$ and $R=z(b+c+s+t)$. For small enough $z$ the strict mobility condition is $b>R$. Both readings are exactly $z$. The cost from \eqref{p:total} is
+\begin{equation}
+ \sigma=e(B)+(1+b+m_0/b)\frac{R}{b-R} .
+ \label{p:extra}
+\end{equation}
+Indeed $S-GG^\top=\diag(b-R,c)$ and the skew contribution on the first row changes by $m_0[(b-R)^{-1}-b^{-1}]$. The extra term is $O(\sqrt z)$, and $e(B)=m_0(1/b+1/c)$ tends to $m_0/c$.
+
+Finally suppose $s<t$ and let the allowed fractional error be $\eta>0$. A single fixed rate $b_0$ sufficiently large ensures $(b_0+s)/(b_0+t)\ge1-\eta$. Take $G^2=z(b_0+s)$. The first reading is exact and the second is within tolerance, with a cost $O(z)$ for fixed $b_0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.92\textwidth]{precision.pdf}
+\caption{\label{fig:prec}Weak signals with the oscillatory response \eqref{p:sin}. (a) The full curve and the single reading at 1 give exact minima. For $(1/2,2)$ the plotted one-mode construction is an upper bound. For $(1/2,1,2)$ the plotted lower bound is \eqref{p:root} at zero error. The one- and two-reading curves nearly coincide. (b) The guaranteed bound is positive up to the open thresholds for $(1/2,1,2)$ and $(.1,1.274389\ldots,10)$. (c) Best threshold in a symmetric logarithmic band, with middle rate chosen by \eqref{p:place}. The supremum needs unbounded rate span.}
+\end{figure}
+
+\section{Rational enclosures and independent checks}\label{s:check}
+
+\subsection{Complete curves}
+
+The program \texttt{exact.py} evaluates the gradient and witnesses by rational Gaussian elimination. It uses no spectral estimates from floating point to certify the intervals. For \eqref{p:A0} we may restrict the optimum to cost below 4 using the candidate $I$. Here $\tr A=14$, $\|M\|_{\F}<16$ by \eqref{p:bound}, and $\|CL\|_{\F}^2=2$. The sums of absolute entries of the inverses of the square observation and reachability matrices given after \eqref{p:A0} are 11 and 23. These bounds apply to all four lists of probes. More explicitly, with $P=LL^\top$ the successive observation blocks are $CL$ and $CLM$. The selected reachability columns after multiplication by $L^{-1}$ are $(CL)^\top$, $M(CL)^\top e_1$ and $M^2(CL)^\top e_1$. Since $K(0)=I$, the first column of $(CL)^\top$ has norm one. Consequently
+\begin{align}
+ \|P\|_2 &\le 2\cdot 11^2(1+16^2)=62194,\nonumber\\
+ \|P^{-1}\|_2 &\le 23^2(2+16^2+16^4)=34805026.
+ \label{p:boundsP}
+\end{align}
+The first estimate uses an entry sum in place of the operator norm, as does the second. Neither claims to be tight.
+
+Let $P_c$ be a rational candidate from the code. Positive pivots verify $I/2<P_c<3I$ and $D(P_c)>0$. For an optimizer $P_*$ the eigenvalues of $P_c^{-1/2}P_* P_c^{-1/2}$ and their reciprocals are below $3\cdot10^8$. Since $(8/3)^{21}>3\cdot10^8$ and $\ee>8/3$, its log has norm at most 21. The initial velocity from $P_c$ towards $P_*$ in \eqref{p:support} therefore has entries of absolute value at most 63. This velocity is supported on the free coordinates $\mathcal I$ because the constrained columns stay fixed. We conclude
+\begin{equation}
+ f(P_c)-63\sum_{i,j\in\mathcal I}|\Gamma(P_c)_{ij}|
+ \ \le\ f(P_*)\ \le\ f(P_c).
+ \label{p:num}
+\end{equation}
+The rational refinements use ordinary Newton steps only to locate a trial. The existence, lower estimate and uniqueness do not rely on a stopping criterion for Newton iteration. For no forces $\mathcal I=\{3,4\}$, for force 1 it is $\{4\}$, for force 2 it is $\{3\}$, and it is empty for both.
+
+\begin{table}[ht]
+\caption{\label{tab:cert}Outward rounding of exact bounds. The last row concerns a different experiment.}
+\centering
+\begin{tabular}{lrr}
+\toprule
+Data & Lower & Upper\\
+\midrule
+Passive in \eqref{p:A0} & 2.889370957143 & 2.889370957144\\
+Passive and force 1 & 3.388546194210 & 3.388546194211\\
+Passive and force 2 & 3.731976522190 & 3.731976522191\\
+Passive and both forces & 3.786407766990 & 3.786407766991\\
+One matrix at $s=1$ in \eqref{p:sampleZ} & 7.544198263156 & 7.544198263157\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite readings and failed checks}
+
+The one-reading certificate uses
+\begin{equation}
+ s=1,\qquad Z_0=\begin{pmatrix}1/5&2/25\\-3/25&3/10\end{pmatrix}.
+ \label{p:sampleZ}
+\end{equation}
+The code rounds a refined $H$ to rationals of denominator $10^{18}$, verifies positive pivots for both factors, then evaluates \eqref{p:oneinterval}. The exact inputs, derivatives, upper and lower values are in \texttt{exact.json}. For the noisy three-rate example the code brackets the equality root of \eqref{p:root} by 120 rational bisections at errors $0,1/100,1/92$. In the last case the guaranteed bound is above $0.001418378859$. The proof of the zero-cost limit at or above threshold is the explicit construction, independent of this bisection.
+
+Two failed checks are retained in \texttt{negative.py} and \texttt{negative.json}. An earlier trial estimate $P_c<2I$ fails for both the passive and first-force candidates. The last two principal coordinates of $2I-P_c$ give a negative determinant in each case. The proof now uses $3I$ with exact pivots. In \eqref{p:extra} a term $m_0/c$ in place of $m_0/b$ gives the wrong total. At $s=1,t=4,b=10,c=2,m_0=18,R=1/4$ the common reading is $1/68$. Rescale the last coordinate to give
+\begin{equation}
+ A=\begin{pmatrix}1&1&0\\0&10&1\\0&-18&2\end{pmatrix},\qquad
+ P=\diag(1,1,18).
+\end{equation}
+Direct evaluation of \eqref{p:rate} gives $434/39$, agreeing with \eqref{p:extra} and excluding $2206/195$ from the discarded expression.
+
+
+\subsection{Numerical cross-checks and limits of the results}
+
+\texttt{verify.py} first reruns the rational certificates and then solves the complete and one-reading examples by separate floating point implementations. For \eqref{p:A0} it also solves the one-dimensional stationary equation along each of 303 force lines including both roots of \eqref{p:cone} and the two endpoints of the plotted angular interval, which describe the same line. The random suite uses seed 7301821, hidden dimensions $2,3,5,9$, visible dimensions $1,2,3$ and 20 draws per pair. Each trial constructs $S=0.4I+XX^\top/n$ from a standard Gaussian $n\times n$ matrix, takes the skew part of another independent Gaussian matrix, and rescales an independent Gaussian $G$ to have $\|S^{-1/2}G\|_2$ uniform on $[.04,.8]$. It tests the compressed resolvents for three lists of rates, the entropy inequalities, and the curvature against a centered difference with step $0.0005$. Two cases per dimension pair also use direct quadrature of the impulse response up to time 80. Across these runs the largest recorded transfer discrepancy was $1.15\times10^{-15}$ or less and the largest curvature discrepancy divided by one plus the analytic curvature was below $2.4\times10^{-6}$. These are observations in the recorded environment. They do not certify truncation errors or replace the proofs.
+
+\texttt{finite.py} checks 15 additional Gram reconstructions, including singular $H$. To illustrate the compactness issue in Fig.~\ref{fig:limits}(c) use
+\begin{equation}
+ B=\begin{pmatrix}K&F\\-F^\top&\diag(1/t,t)\end{pmatrix},\quad
+ K=\begin{pmatrix}1&-.6\\.6&2\end{pmatrix},\qquad
+ F=\begin{pmatrix}.3/\sqrt t&.4\\-.1/\sqrt t&-.3\end{pmatrix},\qquad
+ G=(.25,.35,.2/\sqrt t,.5)^\top .
+\end{equation}
+Compare to keeping only the first two hidden coordinates. At $t=10^{10}$ the rates of the two sources are about $1.611435$ and $0.990528$, while the maximum change in the three readings is about $8.05\times10^{-11}$. Individual costs need not converge to the cost of the compressed limit. The proof requires only the one-sided inequality.
+
+The results assume a thermal response with known calibration and an exactly known passive covariance. The band tolerance applies to one family with that passive covariance fixed. Calibration uncertainty, finite sampling of $K$, odd hidden degrees of freedom, a separate unknown detector transfer function and non-Gaussian driving all change the inverse problem. The complete realization proof does not estimate minimal degree from noisy empirical correlations. A near-degenerate gradient or an almost singular Gram matrix should be treated as unresolved without additional error bounds.
+
+The companion paper gives the references and comparison with earlier work. This text is an AI-assisted working draft for independent checking. The supplied files contain synthetic data only.
+\end{document}

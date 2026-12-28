@@ -1,0 +1,213 @@
+% AI-assisted research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sy}{\operatorname{sym}}
+\newcommand{\sk}{\operatorname{skew}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\smin}{\sigma_{\mathrm{min}}}
+\newcommand{\F}{\mathrm{F}}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={How much dissipation can a weak response certify?},pdfauthor={}}
+\begin{document}
+\title{How much dissipation can a weak response certify?}
+\date{Research draft, December 2026}
+\begin{abstract}
+A stationary Gaussian trace can agree exactly with a single equilibrium relaxation while its response requires a hidden circulating current. We minimize the entropy production over overdamped linear sources of arbitrary finite dimension with even coordinates and calibrated forcing. Complete fluctuation and response curves give a strictly convex problem along covariance geodesics. The unique minimum determines which additional forces improve the bound. For a passive record with one relaxation rate, one exponentially weighted response matrix already gives a sharp minimum by ordinary convex optimization. In a scalar example a vanishing deviation from equilibrium requires a finite cost when measured at three rates, although any pair admits a cost tending to zero. We determine the critical relative error and the three rates that reproduce the tolerance of an entire finite band.
+\end{abstract}
+\maketitle
+
+A position trace has covariance $\ee^{-|t|}$ and Gaussian statistics. Reversing the trace changes no probabilities. A calibrated impulse gives a mean response
+\begin{equation}
+ R(t)=\ee^{-t}(1-2r\sin t),\qquad 0<r<1.
+ \label{m:example}
+\end{equation}
+Making $r$ small brings the entire response arbitrarily close to equilibrium. Can the bath producing the trace dissipate arbitrarily little? The answer depends on which aspect of the weak signal is retained. In a class of linear baths the minimum with the full curve approaches 2 in units of the observed decay rate. Measuring just two exponentially weighted integrals loses this guarantee for every fixed pair of positive rates. A third can restore it even in the presence of relative error.
+
+Fluctuation-response violations quantify energy flow in Langevin systems \cite{HS}. Correlation times and asymmetries give complementary lower bounds \cite{DGS,RMS}. The inverse problem here allows all finite hidden dimensions and asks for the least total rate, including unobserved coordinates. Recent manuscripts derive a passive minimal realization and an exact scalar spectral example \cite{Rodgers}, characterize equilibrium ambiguity in minimal linear response models \cite{Ralsin}, and optimize dissipation for calibrated phase readouts \cite{Gladden}. We treat general compatible linear data, allow selected force directions and identify which features survive a finite set of weighted measurements.
+
+\emph{Calibrated forces.}---Set $k_{\rm B}T=k_{\rm B}=1$. The stationary source and instantaneous observation are
+\begin{equation}
+ \dd x=-Ax\,\dd t+\sqrt{2D}\,\dd W,\qquad y=Cx ,
+ \label{m:model}
+\end{equation}
+with $m$ independent readout rows, positive definite mobility $D$, and all eigenvalues of $A$ in the open right half-plane. There are no odd coordinates or reversed fields. Write $P=\E xx^\top$ and $D=\sy(AP)$, where $\sy$ and $\sk$ take the symmetric and skew parts. Under a perturbing potential $-h^\top U^\top y$ the drift gains $DC^\top U h$. The columns of $U$ specify the applied force directions. The covariance and impulse response for $t\ge0$ are
+\begin{equation}
+ [K(t),R_U(t)]=C\ee^{-tA}[PC^\top,DC^\top U] .
+ \label{m:obs}
+\end{equation}
+A delta impulse is normalized by its area. Write $J=\sk(AP)$. We measure the steady entropy rate before forcing \cite{GL},
+\begin{equation}
+ \sigma=\tr(P^{-1}J^\top D^{-1}J)
+       =\tr(D^{-1}APA^\top)-\tr A .
+ \label{m:rate}
+\end{equation}
+The current velocity is $-JP^{-1}x$. We seek the minimum $\smin$ at the measured data. Unobserved independent driven coordinates can make the actual rate arbitrarily high.
+
+\emph{Full curves.}---Use both records to form a minimal real realization $C\ee^{-tA}[B,E]$. One can obtain it from the signed derivatives at zero \cite{HK}. For compatible data this exists. In these fixed coordinates the entire minimization reduces to Eq.~\eqref{m:rate} over
+\begin{align}
+ P&>0,\qquad D=\sy(AP)>0,\qquad PC^\top=B,\nonumber\\
+ PA^\top C^\top U&=2E-ABU .
+ \label{m:conditions}
+\end{align}
+Here and below inequalities on symmetric matrices use the positive definite order. In particular even a test for physical consistency involves only linear matrix constraints for the full curves.
+
+To see why extra dimensions cannot lower the cost, whiten the state to $P=I$, writing the drift matrix as $M=S+\Omega$, $S=\sy M>0$ and $\Omega=\sk M$. The cost is $\tr(\Omega^\top S^{-1}\Omega)$. Compressing $M$ to a principal block lowers or preserves it. For each kept column $v$ of $\Omega$, the Schur complement gives $v^\top S^{-1}v\ge v_1^\top S_{11}^{-1}v_1$. Discarded columns cost a nonnegative amount.
+
+\begin{figure*}[t]
+\includegraphics[width=.955\textwidth]{directions.pdf}
+\caption{\label{f:d}Which force directions carry the bound? (a) Two sources with the same passive law give different responses to a force along the second axis. We subtract the full-data response from the passive minimizer's prediction. (b) Minima with passive data alone, either coordinate force or both. (c) Two tilted forces each recover the full bound on their own. The two maxima are exact. The continuous line joins numerical optimizations.}
+\end{figure*}
+
+First retain the space reached by the two inputs under powers of $M$. Next retain the space spanned by the readout rows under right multiplication by the compressed matrix. The first space is invariant for the drift and the second for its transpose. Both contain the transposed readout. Consequently the projected mobility times the retained readout reproduces the projected physical force input. The two operations preserve both curves and yield a reachable observable realization \cite{Notes}. Equality in the cost at either step requires discarded coordinates to be independent and at equilibrium. The two input identities then give Eq.~\eqref{m:conditions} in any minimal basis.
+
+The decisive property is strict convexity along paths connecting admissible covariances $P_0=LL^\top$ and $P_1$,
+\begin{align}
+ P_t&=L\ee^{tV}L^\top,\qquad V=\log(L^{-1}P_1L^{-\top}),\nonumber\\
+ M_t&=\ee^{-tV/2}L^{-1}AL\ee^{tV/2},\qquad 0\le t\le1 .
+ \label{m:geo}
+\end{align}
+Matching a column product $P_0 w=P_1 w$ implies $VL^\top w=0$ so it stays fixed. Also $\lambda_{\min}(\sy M_t)$ cannot dip below both endpoint values \cite{Notes}. For $T=\sy M_t^{-1}$ the cost plus $\tr A$ equals $\tr T^{-1}$. Differentiating twice gives
+\begin{equation}
+ 2\|T^{-1/2}T'T^{-1}\|_{\F}^2
+ +\sum_{i<j}\frac{(a_i-a_j)^2(a_i+a_j)}{2a_i^2 a_j^2}V_{ij}^2 ,
+ \label{m:hess}
+\end{equation}
+in the eigenbasis of $T$ with eigenvalues $a_i$. Vanishing requires $V$ to commute with $M_t$. Since $CLV=0$, observability then forces $V=0$. Bounded cost also bounds the whitened drift and, by observability and reachability, both $L$ and $L^{-1}$. Compact sublevels give existence \cite{Notes}. Hence there is a unique minimal optimum up to changes of state coordinates.
+
+\emph{Choosing impulses.}---An extra response curve increases the minimum precisely when it disagrees with the prediction of the old optimum, assuming both records are compatible. If the minima agreed, the new optimum would be an old minimizer too. Any extra coordinates allowed at equality are decoupled and thus give the same response.
+
+There is also an exact way to compress a set of measured forces. At the optimum with all directions let $\Gamma$ be the symmetric gradient of Eq.~\eqref{m:rate} in $P$, with $D=\sy(AP)$ varied as well. Restrict its quadratic form to $\ker C$, with positive and negative indices $n_+,n_-$. The smallest number of independent forces retaining the full lower bound is
+\begin{equation}
+ p_{\rm keep}=\max(n_+,n_-) .
+ \label{m:count}
+\end{equation}
+Indeed the free symmetric variations for $U$ are supported on $\ker C\cap\ker(U^\top CA)$. The restricted form must vanish on this space. This condition suffices even when deleting probes could change the minimal dimension \cite{Notes}. The largest possible subspace on which the form vanishes has codimension \eqref{m:count}, obtained by pairing positive and negative directions and including all null directions.
+
+For an explicit test take $C=[I_2,0]$, $P=I$ and
+\begin{equation}
+ A=\begin{pmatrix}2&1&1&0\\-1&3&0&1\\1&-1&4&1\\1&-1&-2&5\end{pmatrix}.
+\end{equation}
+The minimum rises from $2.88937$ with passive data to $390/103$ with both forces. Neither coordinate probe suffices. Either force $(-u,1)$ with $24408u^2+56525u-9312=0$ does (Fig.~\ref{f:d}). This saving is retrospective. Before measuring, any deterministic scheme using fewer than $m$ directions can miss a positive cost even at known realization degree \cite{Notes}.
+
+\emph{A finite set of measurements.}---Now assume the full passive curve is known to be $K(t)=\ee^{-t}I_m$. Set
+\begin{equation}
+ Z(s)=\tfrac12\left[I_m-(1+s)\int_0^\infty \ee^{-st}R_I(t)\,\dd t\right]
+ \label{m:reading}
+\end{equation}
+for $s>0$. This measures a departure from the equilibrium prediction. In unit covariance coordinates retain the observable space. From $C\ee^{-tA}(A-I)C^\top=0$ and observability, $AC^\top=C^\top$. Rotating to $C=[I_m,0]$ gives
+\begin{align}
+ A&=\begin{pmatrix}I_m&2G^\top\\0&B\end{pmatrix},
+ &\sy B-GG^\top&>0,\nonumber\\
+ Z(s)&=G^\top(B+sI)^{-1}G .
+ \label{m:tri}
+\end{align}
+Here $B$ now denotes the hidden drift matrix. For $N$ readings, compress hidden coordinates to the column span of $X_s=(B+sI)^{-1}G$ at the specified rates. Projecting $(B+sI)X_s=G$ shows all readings survive. At most $Nm$ hidden modes suffice. A minimum exists even with no prior bounds on the hidden rates. In a bounded-cost sequence, modes whose symmetric rates vanish or diverge contribute nothing in the limit at fixed positive $s$ \cite{Notes}.
+
+
+\begin{figure*}[t]
+\includegraphics[width=.955\textwidth]{precision.pdf}
+\caption{\label{f:tol}A third weighted integral changes the weak-signal limit. (a) For Eq.~\eqref{m:example}, exact minima with the full curve or the single rate 1. A trial for rates $(1/2,2)$ nearly overlaps the one-rate minimum. The lower bound for $(1/2,1,2)$ stays positive. (b) Guaranteed bounds versus simultaneous relative error on $Z$. The wider band uses rates $(0.1,1.274389\ldots,10)$. (c) Best tolerance as the rate range is extended. The limit is a supremum.}
+\end{figure*}
+
+\emph{One matrix.}---Remove common null directions, which by Eq.~\eqref{m:tri} coincide with $\ker G$ for both $Z$ and $Z^\top$. Put $L=Z^\top Z$, $M=\sy Z-L$, $V=L+\sk Z$. A nonzero reading is feasible exactly when the left and right null spaces agree and $M>0$ on the active space. With $H=X_s^\top X_s$ and $T=M-sH$, the least rate is the minimum of
+\begin{equation}
+ \tr[(H^{-1}+T^{-1})L]+\tr(H^{-1}V^\top T^{-1}V)
+ \label{m:one}
+\end{equation}
+over $0<H<M/s$. The compressed $X_s$ is square and invertible. Any such $H$ gives a source by choosing a square factor $X_s$ and setting $G=X_s^{-\top}Z^\top$ and $B=X_s^{-\top}(Z^\top-sH)X_s^{-1}$. A Schur complement gives Eq.~\eqref{m:one}, strictly convex in $H$ \cite{Notes}. A scalar reading $0\le z<1$ yields
+\begin{equation}
+ \smin=\left(\frac{z\sqrt{s}+\sqrt{1+(s-1)z}}{1-z}\right)^2-1 .
+ \label{m:scalar}
+\end{equation}
+
+A matrix signal can retain a finite cost at vanishing amplitude. At a fixed shape $Z=\rho(P_0+K_0)$ with $P_0$ symmetric positive definite and $K_0$ skew,
+\begin{equation}
+ \lim_{\rho\downarrow0}\smin=4s\|P_0^{-1/2}K_0P_0^{-1/2}\|_{\F}^2 .
+ \label{m:law}
+\end{equation}
+To see the lower bound put $S=\sy B$, $J=\sk B$ and $Q=(S+sI)^{-1/2}J(S+sI)^{-1/2}$. Compression to the hidden block gives
+\begin{equation}
+ \sigma\ge\tr(J^\top S^{-1}J)\ge4s\|Q\|_{\F}^2 .
+ \label{m:cmp}
+\end{equation}
+The last step pairs eigenvalues $a,b$ of $S$ using $(a^{-1}+b^{-1})(a+s)(b+s)\ge8s$. Since $Z=X_s^\top(B^\top+sI)X_s$, the matrix in the norm in Eq.~\eqref{m:law} is an orthogonal compression of $-Q$. The trial $H=M/(2s)$ in Eq.~\eqref{m:one} approaches this lower bound with error $O(\rho)$.
+
+\emph{A third scalar measurement.}---For Eq.~\eqref{m:example} take $G=(\sqrt r,0)^\top$ and $B=\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$ in Eq.~\eqref{m:tri}. The passive mode alone is at equilibrium. The joint realization for $r>0$ has degree three. Equation~\eqref{m:conditions} fixes $P=\diag(1,1,x)$ except for $x$. The full minimum is
+\begin{align}
+ \smin&=\frac{2[(1-2r)x^2+(4r+2)x+1]}{(6-4r)x-x^2-1},\nonumber\\
+ x&=\frac4{r+\sqrt{17r^2-24r+16}} .
+ \label{m:full}
+\end{align}
+As $r\downarrow0$, this approaches 2, whereas at $r=0$ it vanishes. At $r=3/4$ the minimum is $54/5$, below the cost 11 of the unit covariance source.
+
+The transformed response is $z(s)=r/f(s)$ with
+\begin{equation}
+ f(s)=1+s+\frac1{1+s}.
+ \label{m:shape}
+\end{equation}
+For two rates $a<c$ the readings decrease and $s z(s)$ increases. A single hidden mode $g^2/(s+d)$ fits both, with $d=(cz(c)-az(a))/(z(a)-z(c))>0$ independent of $r$ and $g^2=z(a)(a+d)=O(r)$. Its cost $(1+d)g^2/(d-g^2)$ vanishes. In contrast three readings can exclude every such low-cost sequence (Fig.~\ref{f:tol}).
+
+Suppose each transformed reading is allowed relative error $\eps<1$. Let $\ell$ be the line through the endpoint values $f(a),f(c)$. For a third rate $a<b<c$ the exact threshold for a uniform positive guarantee as $r\downarrow0$ is
+\begin{equation}
+ \eps_*=\frac{\ell(b)-f(b)}{\ell(b)+f(b)} .
+ \label{m:eps}
+\end{equation}
+To prove it, take any competing model with measured deviation $z_{\rm obs}$ and set $z_0(s)=G^\top(S+sI)^{-1}G$. This removes the hidden skew part. Then
+\begin{equation}
+ z_{\rm obs}\le z_0\le(1+\sigma/(8s))\,z_{\rm obs} .
+ \label{m:rel}
+\end{equation}
+Indeed for $v=(S+sI)^{-1/2}G$ the observed quadratic form is $v^\top(I-Q^2)^{-1}v$, and $\|Q\|_2^2\le\|Q\|_{\F}^2/2$ by pairing skew singular values. Now use Eq.~\eqref{m:cmp}.
+
+
+The reciprocal $1/z_0=\min_{G^\top u=1}u^\top(S+sI)u$ is concave. With $w=(c-b)/(c-a)$, Eq.~\eqref{m:rel} and the error bars imply
+\begin{equation}
+ \frac{w f(a)}{1+\sigma/(8a)}+
+ \frac{(1-w)f(c)}{1+\sigma/(8c)}
+ \le \frac{1+\eps}{1-\eps} f(b).
+ \label{m:bound}
+\end{equation}
+Below \eqref{m:eps} this yields a strictly positive bound independent of $r$. At and above threshold, $r(1+\eps_*)/\ell(s)$ fits all three error bars. Its reciprocal is affine with positive slope and intercept, giving a one-mode realization of cost $O(r)$. Thus the tolerance is sharp even though the positive bound in Eq.~\eqref{m:bound} may be loose.
+
+For an entire band $[a,c]$, maximize Eq.~\eqref{m:eps} over the interior rate. Convexity of $f$ ensures the very same line fits every intermediate reading at this tolerance. Writing $u=1+a$, $v=1+c$, the best middle rate obeys
+\begin{equation}
+ 1+b=\frac{uv-1+\sqrt{(1+u^2)(1+v^2)}}{u+v}.
+ \label{m:best}
+\end{equation}
+The supremum over finite bands is $(4\sqrt2-5)/7$, about $9.38\%$. For $(1/2,1,2)$ the threshold is $1/91$. Even $1\%$ relative uncertainty still certifies $\sigma>0.0117605$ for every $r>0$ in the example. Fixed absolute uncertainty in the raw integrals admits equilibrium for sufficiently small $r$.
+
+The count of three depends on the shape. For two equal positive scalar readings at distinct $s,t$ the least rate tends to $(\sqrt s+\sqrt t)^2$ as both readings approach zero. Indeed after compression and a hidden rotation one has $G=(g,0)^\top$. The reciprocal signal multiplied by $g^2$ is $u+d+m_0/(u+c)$ at rate $u$, with $c,d$ the two positive hidden diagonal entries. Equality of readings forces $m_0=(s+c)(t+c)$. The hidden circulation alone costs more than $m_0/c$, minimized in the limit at $c=\sqrt{st}$. A diverging $d$ attains the limiting bound \cite{Notes}. Any fixed positive fractional tolerance then destroys the guarantee. The physically useful distinction is whether the measured shape can be approximated by progressively less dissipative models at the stated resolution.
+
+\emph{Experimental resolution.}---The weights in Eq.~\eqref{m:reading} can be applied to the same time-resolved linear response. They can also be implemented by averaging impulses with independent exponentially distributed delays. At rate $s$ this average is $s\widehat R(s)$, with $\widehat R$ the response integral in that equation. If an estimate of $\widehat R(s)$ has absolute error $\delta_s$, the error in the transformed reading is $(1+s)\delta_s/2$ or less. The triple test requires simultaneous control of these errors. For instance at $r=0.01$, $s=1$ and $1\%$ relative tolerance on the deviation, the absolute error budget on $\widehat R(1)$ is $4\times10^{-5}$. This precision becomes more demanding as the signal falls.
+
+A finite record also suffices to exclude a low rate. Subtract the equilibrium response inside the integral and measure $z_\tau=(1+s)\int_0^\tau\ee^{-st}(\ee^{-t}-R(t))\,\dd t/2$. For every competing scalar bath,
+\begin{equation}
+ |z(s)-z_\tau(s)|\le\sigma(1+s)\ee^{-s\tau}/s .
+\end{equation}
+Indeed Eq.~\eqref{m:tri} gives the deviation by convolution of $2G^\top\ee^{-tB}G$ with $\ee^{-t}$. Contractivity and $\|G\|^2\le\sigma$ bound it by $2\sigma$. At $\tau=16$, suppose the three measured centers for rates $(1/2,1,2)$ lie within $10^{-5}$ of $(3/650,1/250,3/1000)$ with an additional absolute error of at most $10^{-5}$ each. Any model with $\sigma\le0.01$ would then meet the full-integral $1\%$ tolerance at $r=0.01$, contradicting Eq.~\eqref{m:bound}. Thus a finite observation window certifies $\sigma>0.01$ without imposing the oscillatory shape on competing sources \cite{Notes}.
+
+A passive trace and its linear response can thus place an operational lower bound on dissipation deep in a hidden bath. This conclusion assumes even variables, calibrated conjugate forcing and an exact passive law. The time weights control how much information remains in a small violation. A third rate chosen to expose curvature can matter more than additional rates close to the two already measured.
+
+\begin{thebibliography}{10}
+\bibitem{HS} T. Harada and S.-i. Sasa, \href{https://doi.org/10.1103/PhysRevLett.95.130602}{Phys. Rev. Lett. \textbf{95}, 130602 (2005)}.
+\bibitem{DGS} A. Dechant, J. Garnier-Brun, and S.-i. Sasa, \href{https://arxiv.org/abs/2303.13038}{Thermodynamic bounds on correlation times (2023)}.
+\bibitem{RMS} P. Raux, A. M. Maier, and U. Seifert, \href{https://doi.org/10.1103/h28h-g7g7}{Lower bounds on entropy production from dynamical correlation functions (2026)}.
+\bibitem{Rodgers} J. Rodgers, \href{https://www.academia.edu/173608272/Minimum_Dissipation_from_Scalar_Gaussian_Spectra_and_Finite_Lag_Bounds_for_Incomplete_Observations}{Minimum Dissipation from Scalar Gaussian Spectra and Finite-Lag Bounds for Incomplete Observations}, online manuscript (2026).
+\bibitem{Ralsin} L. Ralsin, \href{https://www.academia.edu/182073577/The_geometry_of_thermodynamic_equilibrium_Exact_limits_of_experimental_certification_in_linear_Langevin_systems}{The geometry of thermodynamic equilibrium}, online manuscript (2026).
+\bibitem{Gladden} M. Gladden, \href{https://hexagonmath.org/pdf/2612.09159v1}{Exact dissipation floors from partially measured phase fluctuations}, online manuscript (2026).
+\bibitem{GL} C. Godr\`eche and J.-M. Luck, \href{https://doi.org/10.1088/1751-8121/aaf190}{J. Phys. A \textbf{52}, 035002 (2019)}.
+\bibitem{HK} B. L. Ho and R. E. Kalman, \href{https://ntrs.nasa.gov/citations/19670049337}{Effective construction of linear state-variable models from input/output functions}, Regelungstechnik (1966).
+\bibitem{Notes} See the accompanying \emph{Proofs, constructions and certificates} for proofs, explicit realizations, error enclosures, and computational checks.
+\end{thebibliography}
+\end{document}
