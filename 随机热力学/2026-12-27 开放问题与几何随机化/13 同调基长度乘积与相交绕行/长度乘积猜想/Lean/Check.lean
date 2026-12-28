@@ -69,6 +69,22 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Pair.surface_chart_comparison
 #print axioms BKP.Pair.surface_pair_of_claim
 
+#print axioms BKP.thick_from_slices
+#print axioms BKP.thick_from_balls
+#print axioms BKP.ControlledChart.systole
+#print axioms BKP.ControlledChart.area
+#print axioms BKP.normalized_chart_sum
+#print axioms BKP.short_basis_of_charts
+#print axioms BKP.CoreIntegral.Drawing.connected_reduction
+#print axioms BKP.CoreIntegral.change_coefficients
+#print axioms BKP.CoreIntegral.Drawing.core_from_perturbation
+#print axioms BKP.CoreIntegral.Drawing.integral_core_free
+#print axioms BKP.Coarea.Atlas.coarea
+#print axioms BKP.Coarea.Atlas.bounded
+#print axioms BKP.Coarea.tree_from_local
+#print axioms BKP.Coarea.Atlas.band_bound
+#print axioms BKP.Coarea.ball_from_local
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

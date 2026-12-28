@@ -17,14 +17,14 @@
 | 定理 1，第 1 页 | [Target](BKP/Target.lean) 定义曲面的模二主目标 `SurfaceClaim`，[Constants](BKP/Constants.lean) 与 `claim_implies_bkp` 给出最终对数常数换算 | 没有得到无条件的 `SurfaceClaim` 证明 |
 | 归一化，第 15、23 页 | [Area](BKP/Area.lean) 和 [AreaPositive](BKP/AreaPositive.lean) 从光滑度量推出面积有限、非空开集面积正。通过缩放张量、距离、路径、面积和测地线，`surfaceClaim_iff_normalized` 把原目标等价化到面积为 $b$ | 以直径平方为规范的二维 Hausdorff 测度乘 $\pi/4$ 定义面积。与坐标中的黎曼面积元相等仍待形式化 |
 | 引理 3，第 3–4 页 | [Graph](BKP/Graph.lean) 从任意有限多重图给出带费用估计和有向整数圈基。[GraphPath](BKP/GraphPath.lean) 实现路径拼接及模二基 | 应用时须构造实际的图和费用 |
-| 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算 | 距离函数的光滑逼近、单函数共面积、临界值零测、移动正则弧的局部表达。构造的边界仍需辨认为可剖分的曲面边界 |
+| 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算。[Coarea](BKP/Coarea.lean) 和 [CoareaUses](BKP/CoareaUses.lean) 从局部坐标的测度与梯度表达导出全局加权共面积公式并接入分区树 | 距离函数的光滑逼近、坐标里的面积和弧长表示、临界值零测、移动正则弧的局部表达。构造的边界仍需辨认为可剖分的曲面边界 |
 | 引理 6、7，第 10–11 页 | [Singular](BKP/Singular.lean) 定义奇异同调。[Intrinsic](BKP/Intrinsic.lean)、[Local](BKP/Local.lean)、[Represent](BKP/Represent.lean)、[Geodesic](BKP/Geodesic.lean) 和 [Surface](BKP/Surface.lean) 从曲面假设得到闭路代表、极小化、模二最短基的存在。[Pair](BKP/Pair.lean) 给出两点距离等于短弧长 | 闭测地线按恒速局部极小闭路定义，含参数接缝。与光滑测地线方程的等价需另证 |
-| 引理 8、9，第 11–13 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计 | 单位同调长度条件。从平滑距离函数生成 `Slices`，包括共面积、横截交点奇偶性和规则水平圈 |
+| 引理 8、9，第 11–13 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式 | 单位同调长度条件。从平滑距离函数生成 `Slices`，包括共面积的局部前提、横截交点奇偶性和正则水平圈 |
 | 引理 10–14、命题 15，第 13–18 页 | [Constants](BKP/Constants.lean) 处理已知帽面积以后的预算。封帽与接弧的一部分已在下行实现 | 从曲面构造最大独立短缝组、切开、封帽、度量平滑、秩关系、消除短圈和带交数的厚核提升，是主要缺口 |
 | 引理 16、17，第 18–20 页 | [TreeBoundary](BKP/TreeBoundary.lean) 用三角片内边消去和极点小圈的局部同伦识别整组边界同调类。[TreeProjection](BKP/TreeProjection.lean) 给出投影长度上界，允许投影有重叠 | 实际穿孔区域的剖分、局部投影伸缩常数、极点小圈的绕数和源边界参数 |
 | 引理 18，第 20–21 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | 半球与赤道距离、可选有限接触的近似路径、领圈同时内推、避缝和正常穿缝的局部交数 |
 | 引理 19、式 (20)，第 21–23 页 | [TreeSelection](BKP/TreeSelection.lean) 的 `normalized_from_local` 构造实际四块基，选出分支并缩短。[Assembly](BKP/Assembly.lean) 完成乘积和具体容差 | 需提供上列几何数据及厚核、单侧缝和双侧缝的交数。该定理有这些输入，不能直接用于任意光滑曲面 |
-| 引理 20–22，第 23–27 页 | [Lattice](BKP/Lattice.lean) 与 [LatticeGraph](BKP/LatticeGraph.lean) 证明层状全幺模、行列式三反例、整格组合和选行结论 | 还需由嵌入图得到短整数核，在曲面上产生分离圈的有符号坐标，给出真正的整数交数形式 |
+| 引理 20–22，第 23–27 页 | [Lattice](BKP/Lattice.lean)、[LatticeGraph](BKP/LatticeGraph.lean) 与 [CoreIntegral](BKP/CoreIntegral.lean) 从图的面与局部交数条件得到整数厚核，证明层状全幺模、行列式三反例、整格组合和选行结论 | 还需构造补域和逐面零边界，核实局部穿越交数与整同调自由性，在曲面上产生分离圈的有符号坐标，给出真正的整数交数形式 |
 | 引理 23、推论 2，第 27–28 页 | [Pair](BKP/Pair.lean) 的 `pair_of_short_basis` 从短基推出单交结论。[PairMetric](BKP/PairMetric.lean) 的 `surface_pair_of_claim` 接到原主命题并给出切向量线性无关及局部方向 | 需要模二主界、曲面交数形式、秩为 $2g$，以及对角附近的距离平方有二阶连续导数或测地线方程。局部符号与整数交数仍需衔接 |
 
 ### 先看这三个声明
@@ -34,6 +34,29 @@
 3. `Tree.Paired.Boundary.normalized_from_local` 的输出已含常数 64、同一组闭测地线和模二基。阅读时可先展开 `Projected`、`Sources`、`Caps` 与 `CoreFacts`。关键问题是如何从原始曲面构造同一批满足它们的对象。
 
 [展开稿](../bkp-expanded.pdf)给每条穿缝圈的容差是 $16bL_b^2/(1+\sum_i c_i)$。厚核总提升误差取 $bL_b$。连同误差总计不超过 $63bL_b$，因此所需的 $64bL_b$ 仍有余量。
+
+## 一条从局部几何出发、能走到原结论的特例
+
+[Charts.lean](BKP/Charts.lean) 的 `short_basis_of_charts` 给出下面的特例。它用的是 [Target.lean](BKP/Target.lean) 中同一个面积、同调和闭测地线定义。
+
+取 $b>0$，把原度量的距离乘以 $\sqrt{b/A}$。假定在缩放后的曲面上，每一点 $x$ 都有一个以它为原点的坐标图 $e$，满足以下两条。
+
+1. 定义域包含 $B_x(1/2)$，值域是含欧氏圆盘 $B_0(1/8)$ 的凸开集。
+2. $e$ 在 $B_x(1/8)$ 上、$e^{-1}$ 在 $B_0(1/8)$ 上各自是 $21/20$-Lipschitz。
+
+长度小于一的闭路整个落在以它起点为中心的半径 $1/2$ 球里，故能在图中收缩。另一方面，坐标方块 $[-1/12,1/12]^2$ 中离原点最远的点距离为 $\sqrt{2}/12<5/42$。乘 $21/20$ 后小于 $1/8$，所以曲面小球的坐标像覆盖这个方块。把目标坐标换成最大范数，正向 Lipschitz 常数仍至多是 $21/20$。最大范数下按直径平方定义的二维 Hausdorff 测度在这个方块上的值恰是 $1/36$。因此
+
+$$
+A(B_x(1/8))\ge\frac{\pi}{4}\frac{1}{36}\left(\frac{20}{21}\right)^2>\frac1{53}.
+$$
+
+从这里开始用正文引理 9 的证明。打包至多给 $53b$ 个中心，图的短圈基总长至多 $(53b+b)L_b$。取同类极小闭路、用算术几何平均不等式，再恢复原度量，得到基的长度几何平均不超过 $54L_b\sqrt{A/b}$。
+
+这个特例替换的是引理 8 的面积来源。归一化**固定尺度**上的两个坐标条件比逐点存在任意小的光滑图强。不能把它们当成一般光滑曲面的自动性质。正文的切片路线仍在 [Ball.lean](BKP/Ball.lean) 与 [Thick.lean](BKP/Thick.lean) 中保留。若有正文要求的单位同调长度与切片数据，`thick_from_slices` 在归一化面积下给出 $33L_b$。
+
+### 引理 20 中两种基的核对
+
+[CoreIntegral.lean](BKP/CoreIntegral.lean) 和正文都先删去把不同补域隔开的边，用面边界保持模二满射。补集连通以后，每条保留边有横截一次的闭路。正文在生成森林之外的边上测试基本圈，得到单位矩阵。Lean 在引理 3 的标记边上测试同一个图的短圈基，得到对角元为 $1$ 或 $-1$ 的三角矩阵。左乘整数逆矩阵即得相同的左逆。两种基相差一个整可逆变换，最后实际计长度的都是引理 3 的短圈。尚须把可微曲面上的补域、面边界和横截交数构造出来。
 
 ## 复算
 

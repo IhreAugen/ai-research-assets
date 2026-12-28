@@ -30,3 +30,9 @@ public import BKP.TreeBoundary
 public import BKP.TreeProjection
 public import BKP.TreeSelection
 public import BKP.PairMetric
+public import BKP.Thick
+public import BKP.Charts
+public import BKP.CoreIntegral
+public import BKP.Coarea
+public import BKP.CoareaUses
+public import BKP.CoareaBall
