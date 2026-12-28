@@ -1,0 +1,555 @@
+{
+  "phase": "theta=2 pi Re(z)",
+  "critical_values": [
+    -0.25,
+    0.25
+  ],
+  "theta_terms": 7,
+  "frequencies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    12,
+    15,
+    16,
+    21,
+    24,
+    31,
+    32,
+    41,
+    48,
+    55,
+    64,
+    79,
+    80,
+    95,
+    96,
+    127,
+    128
+  ],
+  "offsets": [
+    "0.0",
+    "0.23",
+    "0.5j"
+  ],
+  "tests": 72,
+  "genus": 2,
+  "form_residual": 7.590681521041569e-12,
+  "quadrature": "Duffy, (angular, radial panels, order) = (160,16,14) vs (144,14,12)",
+  "max_refinement_gap": 1.6418752881218803e-11,
+  "max_asymptotic_error_n_ge_95": 0.0043003667818561075,
+  "variance_checks": 51,
+  "max_variance_ratio_error": 3.552713678800501e-15,
+  "expected_limit": {
+    "s=0, n odd": 0,
+    "s=0.5j, n even": 0
+  },
+  "genus_three_quartic_sections_exact": [
+    {
+      "s": "-2",
+      "det": "4",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "-1/1000",
+      "det": "1/500",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "0",
+      "det": "0",
+      "rank": 3,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1/1000",
+      "det": "-1/500",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1/10",
+      "det": "-1/5",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "1",
+      "det": "-2",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    },
+    {
+      "s": "2",
+      "det": "-4",
+      "rank": 4,
+      "bilinear_residues_zero": true
+    }
+  ],
+  "local_kernel": [
+    {
+      "n": 0,
+      "polar_degree": 100,
+      "cartesian_degree": 112,
+      "formula": 0.39269908169872414,
+      "polar": 0.392699081698721,
+      "cartesian": 0.392699081698724,
+      "scaled": 0.0
+    },
+    {
+      "n": 0.5,
+      "polar_degree": 118,
+      "cartesian_degree": 140,
+      "formula": 0.3141592653589793,
+      "polar": 0.31415926535898686,
+      "cartesian": 0.3141592653589793,
+      "scaled": 0.07853981633974672
+    },
+    {
+      "n": 1,
+      "polar_degree": 136,
+      "cartesian_degree": 224,
+      "formula": 0.19634954084936207,
+      "polar": 0.19634954084936174,
+      "cartesian": 0.19634954084936362,
+      "scaled": 0.19634954084936174
+    },
+    {
+      "n": 2,
+      "polar_degree": 172,
+      "cartesian_degree": 560,
+      "formula": 0.07853981633974483,
+      "polar": 0.07853981633974615,
+      "cartesian": 0.07853981633974755,
+      "scaled": 0.3141592653589846
+    },
+    {
+      "n": 4,
+      "polar_degree": 244,
+      "cartesian_degree": 1904,
+      "formula": 0.02309994598227789,
+      "polar": 0.023099945982277093,
+      "cartesian": 0.023099945982281263,
+      "scaled": 0.3695991357164335
+    },
+    {
+      "n": 8,
+      "polar_degree": 388,
+      "cartesian_degree": 7280,
+      "formula": 0.006041524333826525,
+      "polar": 0.006041524333828046,
+      "cartesian": 0.00604152433383315,
+      "scaled": 0.38665755736499496
+    },
+    {
+      "n": 16,
+      "polar_degree": 676,
+      "cartesian_degree": 28784,
+      "formula": 0.0015280119910456192,
+      "polar": 0.0015280119910457857,
+      "cartesian": 0.0015280119910521636,
+      "scaled": 0.39117106970772114
+    }
+  ],
+  "cross_kernel": [
+    {
+      "p": "-1",
+      "q": "1",
+      "theory": "0.15915494309189535",
+      "rule": "(radial,angular,contour)=(6,18,32) and (10,30,64)",
+      "coarse": "(0.15915494309189526-5.519100132374928e-19j)",
+      "fine": "(0.1591549430918951+1.2964353909583608e-18j)",
+      "relative_error_max": 1.5695619617175865e-15
+    },
+    {
+      "p": "(-0.2+0.3j)",
+      "q": "(0.5+0.8j)",
+      "theory": "(-3.6719682776952225-2.8533333517705706j)",
+      "rule": "(radial,angular,contour)=(6,18,32) and (10,30,64)",
+      "coarse": "(-3.6719682776952194-2.8533333517705675j)",
+      "fine": "(-3.6719682776952167-2.8533333517705657j)",
+      "relative_error_max": 1.6262696055391046e-15
+    },
+    {
+      "p": "1.3j",
+      "q": "-0.7",
+      "theory": "(-0.21111192816210228+0.49248926629569717j)",
+      "rule": "(radial,angular,contour)=(6,18,32) and (10,30,64)",
+      "coarse": "(-0.2111119281621022+0.4924892662956969j)",
+      "fine": "(-0.21111192816210206+0.49248926629569634j)",
+      "relative_error_max": 1.608279878155543e-15
+    },
+    {
+      "p": "(0.36-0.27j)",
+      "q": "(-0.2+0.1j)",
+      "theory": "(-8.686625012193439+9.054140405253419j)",
+      "rule": "(radial,angular,contour)=(6,18,32) and (10,30,64)",
+      "coarse": "(-8.68662501219344+9.054140405253415j)",
+      "fine": "(-8.686625012193433+9.054140405253406j)",
+      "relative_error_max": 1.0781859932090343e-15
+    }
+  ],
+  "packet_coefficients": {
+    "cases": 45,
+    "max_relative_error": 1.2487197434872646e-08,
+    "quadrature": "Hermite 64 x 64 and 96 x 96 against polar average",
+    "orders": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "note": "Planar multiplier only. Scaled by N^d."
+  },
+  "diagonal_orders": [
+    {
+      "genus": 2,
+      "total": 3,
+      "increments_at_orders_0_to_g_minus_1": [
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 3,
+      "total": 6,
+      "increments_at_orders_0_to_g_minus_1": [
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 4,
+      "total": 10,
+      "increments_at_orders_0_to_g_minus_1": [
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 5,
+      "total": 15,
+      "increments_at_orders_0_to_g_minus_1": [
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 6,
+      "total": 21,
+      "increments_at_orders_0_to_g_minus_1": [
+        11,
+        0,
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 7,
+      "total": 28,
+      "increments_at_orders_0_to_g_minus_1": [
+        13,
+        0,
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "genus": 8,
+      "total": 36,
+      "increments_at_orders_0_to_g_minus_1": [
+        15,
+        0,
+        11,
+        0,
+        7,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "genus": 9,
+      "total": 45,
+      "increments_at_orders_0_to_g_minus_1": [
+        17,
+        0,
+        13,
+        0,
+        9,
+        0,
+        5,
+        0,
+        1
+      ]
+    }
+  ],
+  "adjacent_moments": {
+    "cases": 20,
+    "max_gap": 2.1566082253343666e-14,
+    "max_error": 1.9984014443252818e-14,
+    "grid_nodes": 256,
+    "fourier_orders": [
+      16,
+      24
+    ],
+    "model": "period 2pi, generator dxx+a*sin(x)*dx, current dx"
+  },
+  "decoder_jacobians": [
+    {
+      "genus": 2,
+      "m": 2,
+      "k": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "rank": 8,
+      "rows": 8,
+      "cols": 10,
+      "gram_det": 0
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 3,
+      "rows": 3,
+      "cols": 4,
+      "gram_det": 0
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "rank": 6,
+      "rows": 6,
+      "cols": 6,
+      "gram_det": 1
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 3,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rank": 8,
+      "rows": 9,
+      "cols": 8,
+      "gram_det": 5
+    },
+    {
+      "genus": 2,
+      "m": 3,
+      "k": 4,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          -1
+        ]
+      ],
+      "rank": 10,
+      "rows": 12,
+      "cols": 10,
+      "gram_det": 84
+    },
+    {
+      "genus": 2,
+      "m": 4,
+      "k": 1,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 4,
+      "rows": 4,
+      "cols": 4,
+      "gram_det": 1
+    },
+    {
+      "genus": 2,
+      "m": 4,
+      "k": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "rank": 6,
+      "rows": 8,
+      "cols": 6,
+      "gram_det": 16
+    },
+    {
+      "genus": 3,
+      "m": 5,
+      "k": 1,
+      "points": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "rank": 4,
+      "rows": 5,
+      "cols": 4,
+      "gram_det": 3
+    }
+  ],
+  "lifted_tensor": [
+    {
+      "t": "1",
+      "density_error": "1/6",
+      "orbit_error": "1/36",
+      "recovered": true
+    },
+    {
+      "t": "1/2",
+      "density_error": "1/12",
+      "orbit_error": "1/144",
+      "recovered": true
+    },
+    {
+      "t": "1/4",
+      "density_error": "1/24",
+      "orbit_error": "1/576",
+      "recovered": true
+    },
+    {
+      "t": "1/8",
+      "density_error": "1/48",
+      "orbit_error": "1/2304",
+      "recovered": true
+    },
+    {
+      "t": "1/16",
+      "density_error": "1/96",
+      "orbit_error": "1/9216",
+      "recovered": true
+    },
+    {
+      "t": "1/32",
+      "density_error": "1/192",
+      "orbit_error": "1/36864",
+      "recovered": true
+    },
+    {
+      "t": "1/64",
+      "density_error": "1/384",
+      "orbit_error": "1/147456",
+      "recovered": true
+    }
+  ],
+  "note": "Exact ranks & orbit algebra. Numerical kernels & block moments. No theorem uses quadrature."
+}

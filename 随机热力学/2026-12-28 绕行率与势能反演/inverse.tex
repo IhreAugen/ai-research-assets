@@ -1,0 +1,2990 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{quiet}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={What winding fluctuations reveal about a potential}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} RANDOM HOMOLOGY \quad / \quad The inverse potential problem}
+\fancyhead[R]{\small\sffamily\color{quiet} Research draft \enspace$\cdot$\enspace 28 December 2026}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}What winding fluctuations reveal about a potential\par}
+\end{center}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\lap}{\Delta}
+\newcommand{\pa}{\partial}
+\newcommand{\pb}{\bar\partial}
+\newcommand{\en}{\mathcal E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\vol}{\dd A}
+\newcommand{\Hol}{\mathcal H}
+\newcommand{\dom}{\mathcal D}
+\begin{abstract}
+Can long-time winding statistics identify a potential on a fixed
+closed surface of genus at least two? In genus at least three the
+full marked rate identifies every sufficiently small smooth target
+among all smooth potentials up to constants and isometry. In genus
+two this holds for analytic metrics with small analytic targets
+and for several smooth classes. We continue one spectral branch to
+large complex tilts. Moving the zeros of holomorphic differentials
+recovers the even part and the square of the odd part of a transformed
+density on a hyperelliptic surface. Moving two pairs independently
+also fixes the relative sign. In every genus considered,
+two selected currents already give the Dirichlet energy of a small
+target and separate Brownian motion from every nonconstant potential.
+At a small target each nonconstant perturbation invisible to first
+order in the full data splits at second order. Any finite list of
+cumulants or real tilts can miss pairs of different energies.
+Under a spatial regularity bound we give a
+finite-order test against zero. These results use exact data from
+one spectral branch.
+We also classify the metrics for which the full winding covariance
+locally identifies Brownian motion. Additional information survives
+in ordered finite intervals. One generic current detects a nonconstant
+potential by its adjacent covariance. Three generic currents over
+three blocks recover the individual endpoints almost surely. We give
+the minimum number of currents and sharp estimation rates for exact
+increments modulo periods in two sampling schemes.
+\end{abstract}
+
+\section{What is measured}
+
+Let $X$ be a closed connected oriented smooth Riemannian surface of genus
+$g\ge2$, with known metric, area element $\vol$ and fixed marking of real
+cohomology. Write $\av{f}=\int_X f\,\vol/\int_X\vol$.
+The generator and invariant density relative to normalized area are
+\begin{equation}
+ L_U=\lap-\nabla U\cdot\nabla,\qquad
+ \rho_U=\ee^{-U}/\av{\ee^{-U}},\qquad \lap=\operatorname{div}\nabla .
+ \label{generator}
+\end{equation}
+This time convention gives free variance $2t$ per Euclidean coordinate.
+Fix $\av{U}=0$ to remove constants. For real harmonic forms $a$, measure
+\begin{equation}
+ \Lambda_U(a)=\lim_{T\to\infty}T^{-1}
+ \log\E\exp\left(\int_0^T a(X_t)\circ\dd X_t\right).
+ \label{data}
+\end{equation}
+Exact forms contribute bounded endpoint terms. An equilibrium start
+suffices. The rate function of the marked homology determines
+\eqref{data} by convex duality. Exponential integrability for every tilt
+follows from the bounded quadratic variation rate and bounded drift of
+each integral. In particular the tails needed for the unbounded linear
+test follow by applying the same bound at twice the tilt.
+
+Galkin and Mariani \cite[Sec.~3.3]{gm} ask what geometry and weight can
+be recovered in the reversible case. We hold the geometry fixed and ask
+about the weight. A circle permits factorization ambiguities, as discussed
+in the companion lecture notes. On a surface we exploit two facts at once.
+A holomorphic one-form is null for the complex bilinear metric, and its
+zeros determine a finite-dimensional obstruction to inversion. A
+measurement of the ground branch differs from access to a whole Bloch
+variety \cite{taim} or to boundary Cauchy data \cite{gt}. In particular
+there is no boundary at which to prescribe a solution.
+
+There are three levels of observation. Sections~2--9 study the
+rate alone. Section~\ref{covclass} asks exactly when its Hessian
+at the origin detects departure from Brownian motion.
+Section~\ref{finiteblocks} keeps extra finite-time data and explains
+how to obtain global identification by changing the recording
+protocol. Those last results do not assert global uniqueness from
+the rate alone.
+
+\begin{theorem}[Two directions and a scalar invariant]\label{energy}
+There is a nonzero holomorphic differential $\alpha$ determined by the
+surface, and a path of complex numbers starting at zero and going to
+infinity, with the following property. Put
+\[
+ q_U=\tfrac14|\nabla U|^2-\tfrac12\lap U,\qquad
+ \en(U)=\av{|\nabla U|^2}.
+\]
+If $\norm{q_U}_\infty<\epsilon_X$ for a positive surface-dependent constant,
+then the germ of $-\Lambda_U(z\alpha)$ continues along this path with
+limit $\en(U)/4$. The real joint germ on
+$\operatorname{span}_{\R}\{\Re\alpha,\Im\alpha\}$ determines this
+continuation. If any smooth real $V$ has the same joint germ as $U$ then
+$\en(V)=\en(U)$.
+\end{theorem}
+
+\begin{corollary}[Uniqueness at Brownian motion]\label{brownian}
+On every such fixed surface, a potential with the same winding rate as
+a constant is constant. Along any smooth curve $U(t)$ through $0$ with
+nonconstant velocity $v$, at least one of the first two derivatives of the
+joint germ is nonzero. This holds even when the first derivative vanishes
+in every real winding direction.
+\end{corollary}
+
+The first claim is global uniqueness of the fiber through the Brownian
+point. Section~\ref{family} constructs further singleton fibers.
+With the full $2g$ directions, Theorems~\ref{recover}, \ref{magnitude}
+and \ref{pairs} give pairwise injectivity near zero up to isometry
+on all surfaces of genus at least three and under additional hypotheses
+in genus two. The proof splits according to the complex structure
+of the known metric. Smooth plane quartics are nonhyperelliptic,
+while every genus-two surface is hyperelliptic. Corollary~\ref{twoder}
+requires no additional hypotheses in genus two.
+Markings can be transported by any known isometry. If the data are
+given up to induced isometry actions, apply the results after pulling
+back the rival potential.
+
+\section{Linearization and selection of the spectral branch}
+
+Locally write $a=\dd F$. The tilted generator is $\ee^{-F}L_U\ee^F$.
+Its coefficients depend only on $a$. Positivity of the heat kernel
+for real tilts gives a simple principal eigenvalue equal to
+\eqref{data}. Conjugating its negative by $\ee^{-U/2}$ gives
+\begin{equation}
+ H_U(a)=-\lap_a+q_U,\qquad
+ \lap_a=\lap+2a^\sharp\cdot\nabla+(a,a).
+ \label{sch}
+\end{equation}
+We used $\operatorname{div}a^\sharp=0$. All products in complex
+parameters are bilinear. The eigenvalue $\lambda_U(a)=-\Lambda_U(a)$
+is locally holomorphic near real tilts by simplicity, and is even
+by transposition. If $h_a,h_{-a}$ are its right and left states,
+normalized by $\av{h_a h_{-a}}=1$, then at every real tilt
+\begin{equation}
+ D_U\Lambda_U(a)[v]=\tfrac12
+ \av{h_a h_{-a}\big(\lap v-\nabla U\cdot\nabla v\big)} .
+ \label{linear}
+\end{equation}
+Indeed differentiate the eigenvalue equation and integrate against
+$h_{-a}$. At $U=0$ the joint null space of the first derivatives is
+the orthogonal complement of the span of $\lap(h_a h_{-a})$.
+This formula tests all tilts, including ones far from zero.
+
+For an example of a large null space, on a hyperelliptic surface with
+invariant metric the sheet exchange acts as $-I$ on harmonic one-forms.
+Evenness gives $\Lambda_{t v}=\Lambda_{-t v}$ for every sheet-odd $v$.
+The two perturbed models are related by isometry. Corollary~\ref{brownian}
+separates both from the unperturbed model at quadratic order. We do not
+infer a pair of inequivalent equal-rate models from a linear null vector.
+
+Write $\alpha=\alpha_1+\ii\alpha_2$ with real harmonic $\alpha_j$.
+For the continuation substitute $(z,\ii z)$ in the holomorphic germ
+in these two real directions. Since $(\alpha,\alpha)=0$,
+\begin{equation}
+ A_z=-\lap_{z\alpha},\qquad
+ (A_z u)\vol=-2\ii(\pa+z\alpha\wedge)\pb u .
+ \label{fact}
+\end{equation}
+This uses $\lap u\,\vol=2\ii\pa\pb u$ in isothermal coordinates.
+The operator kills constants and has mean-zero range by Stokes' theorem.
+The following estimate is the main analytic step.
+
+\begin{lemma}[A path with small inverse]\label{path}
+One can choose $\alpha$ and a continuous path $\Gamma$ from $0$ to infinity
+such that
+\[
+ A_z:H^2_0(X)\to L^2_0(X)\quad\text{is invertible on }\Gamma,\qquad
+ \norm{A_z^{-1}}_{L^2_0\to L^2_0}=O((1+|z|)^{-1/2}).
+\]
+The subscript denotes zero area mean. The path can be chosen piecewise
+smooth and depends only on the surface.
+\end{lemma}
+
+\section{Proof of Lemma~\ref{path}}\label{large}
+
+\subsection{A circle-valued Morse phase}
+
+Choose a real harmonic one-form with periods in $2\pi\mathbb Z$ such that
+$\alpha=\ii\pa\theta$ has simple zeros, where $\dd\theta$ is that
+one-form and $\theta$ is defined modulo $2\pi$. To see existence, the
+canonical system is base point free by Riemann--Roch \cite{riemann}.
+Two holomorphic differentials can be chosen without a common zero
+(avoid finitely many hyperplanes for the second). A regular fiber of
+their quotient gives a differential with only simple zeros. Simplicity
+is open. The real-linear map $\dd\theta\mapsto\ii\pa\theta$ from
+harmonic forms is onto, and rational lattice directions are dense.
+Rescale one such direction. The $2g-2$ zeros $p_j$ are nondegenerate
+critical points of the harmonic phase, each with Hessian signature zero.
+Put $E=\exp(\ii\theta)$.
+
+For $z=n+s$, $n$ a large positive integer, conjugate only the first
+factor of \eqref{fact}. With $D_s=\pa+s\alpha\wedge$ acting on
+$(0,1)$-forms,
+\begin{equation}
+ D_z=E^{-n}D_s E^n .
+ \label{conj}
+\end{equation}
+Below $s$ will lie in a fixed compact set avoiding a discrete exceptional
+set. Local coordinates are used for the phase, while $E$ is global.
+
+\subsection{The finite-dimensional correction}
+
+The map $D_s:H^1(\Omega^{0,1})\to L^2(\Omega^{1,1})$ is surjective
+with a $(g-1)$-dimensional kernel except on a discrete set $\mathcal L$
+containing the integers. Here are details. Its index is $g-1$, by
+Hodge theory at zero and ellipticity. The annihilator of its range
+consists of functions satisfying $\pa f=s\alpha f$ by integration by
+parts. Locally an integrating factor makes $f$ antiholomorphic. For a
+nonzero solution its zeros are isolated with one sign of index, so
+their total index on the trivial line bundle forces none. Thus
+$\dd f/f$ is closed with periods in $2\pi\ii\mathbb Z$. Its $(1,0)$
+part is $s\alpha$ and its $(0,1)$ part is antiholomorphic by closedness.
+It is harmonic, hence purely imaginary by its periods. Consequently
+$s\alpha-\overline{s\alpha}$ must belong to the imaginary integral
+lattice. The converse follows by exponentiation. This is a discrete
+condition on $s$, satisfied at integers by $E^n$.
+
+Denote $\ker D_s$ by $N_s$ off $\mathcal L$. The kernels have local
+holomorphic frames and right inverses bounded from $L^2$ to $H^1$
+on compact patches. Indeed restrict to a fixed complement of the kernel
+at one point and use a Neumann series there. Elliptic regularity gives
+smooth frames in the surface variable with uniform derivative bounds on
+smaller patches. For
+\[
+ \Hol=\left\{\xi\in H^0(X,K_X):\int_X \xi\wedge\bar\alpha=0\right\}
+\]
+we have $N_s\to\overline{\Hol}$ as $s\to0$. More precisely, solve the
+mean-zero projection of $D_s v=0$ on a complement of the antiholomorphic
+forms by the same Neumann series. The full equation for $s\ne0$ imposes
+just $\int_X\alpha\wedge v=0$. The complement can be taken orthogonal
+to all antiholomorphic forms. Thus the limiting $(g-1)$-plane extends
+holomorphically through zero. Integer translates have limiting planes
+$E^{-k}\overline{\Hol}$ by \eqref{conj}.
+
+Fix a basis $\xi_i$ of $\Hol$ and a local frame $\nu_l(s)$ of $N_s$.
+The correction matrix is
+\[
+ B_n(s)_{il}=\int_X E^{-n}\xi_i\wedge \nu_l(s).
+\]
+For $z\ne0$ a form $v$ satisfying $D_z v=F$ for a two-form $F$ of
+zero integral already satisfies $\int_X\alpha\wedge v=0$. Thus exactly
+the $g-1$ remaining constraints $\int_X\xi_i\wedge v=0$ are needed
+for $v$ to lie in the range of $\pb$ on functions. This follows from
+the Hodge decomposition on the closed surface.
+
+\subsection{Choosing paths without a small determinant}
+
+By stationary phase \cite[Ch.~3]{zworski}, uniformly on compact frame
+patches,
+\begin{align}
+ nB_n(s)_{il}&=B(s,\zeta_n)_{il}+O(n^{-1}),\quad
+ \zeta_{n,j}=E(p_j)^{-n},\nonumber\\
+ B(s,\zeta)_{il}
+ &=\sum_j c_j\zeta_j
+       \frac{\xi_i\wedge\nu_l(s)}{\vol}(p_j),\qquad
+ c_j=\frac{2\pi}{\sqrt{|\det_g\nabla^2\theta(p_j)|}}>0 .
+ \label{station}
+\end{align}
+There is no relative signature sign. Local frames may change columns
+by an invertible matrix. We show that for every $\zeta$ in the compact
+subgroup $\mathcal T$ generated by $(E(p_j)^{-1})_j$ (taking closure),
+the determinant as a function of $s$ is not identically zero.
+
+At $s=0$ in the limiting frame and $\zeta=\1$, \eqref{station} is a
+nonzero scalar times a positive Hermitian Gram matrix. In fact a
+holomorphic differential vanishing at all the $p_j$ is a multiple of
+$\alpha$, since their quotient has no poles. Restriction to $\Hol$
+is therefore injective. For any $\zeta\in\mathcal T$ choose an integer
+$k$ so $\zeta\zeta_k$ is as close as desired to $\1$. At $s=k$ in
+the limiting plane, the matrix equals that for $(0,\zeta\zeta_k)$ up
+to frame change. It is invertible there, and hence nearby off $\mathcal L$.
+Analyticity on the connected complement of $\mathcal L$ implies that
+the bad points there are discrete. Integer points themselves will
+always be avoided.
+
+We detail why the choices for successive $n$ can be joined uniformly.
+For every phase in $\mathcal T$ choose a good offset $a\notin\mathcal L$.
+By continuity and compactness use finitely many offsets $a_i$ with
+closed phase sets $T_i$ covering $\mathcal T$ on which they work.
+For every pair $i,j$ the set
+$\{\zeta\in T_i:\zeta\zeta_1\in T_j\}$ is compact. Both $a_i$ and
+$1+a_j$ are good for its phases since
+$N_{1+s}=E^{-1}N_s$. For each such phase join these offsets by a
+piecewise smooth path avoiding $\mathcal L$ and the discrete bad set.
+The same compact path works on a phase neighborhood with a uniform
+bound on inverse matrices in finitely many local frames. A finite
+subcover gives a finite library of paths, with a common bound.
+Select $i(n)$ with $\zeta_n\in T_{i(n)}$ and connect $n+a_{i(n)}$
+to $n+1+a_{i(n+1)}$ using that library translated by $n$.
+Equation~\eqref{station} gives $\norm{B_n(s)^{-1}}\le C n$ throughout
+all selected segments for $n$ sufficiently large. This construction
+does not require the critical values to be rational or independent.
+
+\subsection{Inverse norm}
+
+We record two elementary oscillatory estimates. In local trivializations
+and with fixed smooth volume, for a bounded smooth family $a$ and arbitrary
+$h\in H^1$ they are
+\begin{equation}
+ \norm{E^{\pm n}a}_{H^{-1}}\le C n^{-3/4},\qquad
+ \norm{E^{\pm n}h}_{H^{-1}}\le C n^{-1/2}\norm{h}_{H^1}.
+ \label{osc}
+\end{equation}
+Test against $k\in H^1$, using $H^1\subset L^4$ on this surface.
+Cut out disks of radius $\delta=n^{-1/2}$ about the simple critical
+points. Their contributions are bounded by $C\delta^{3/2}$ and
+$C\delta$, respectively, for normalized inputs. Outside, integrate
+by parts once with the cutoff vector field
+$Y=\chi\nabla\theta/|\nabla\theta|^2$ and factor $1/n$.
+Writing $r$ for distance to the nearest critical point, the bounds
+$|Y|\le C/r$, $|\operatorname{div}Y|\le C/r^2$ include the transition
+annuli. In the first estimate use $\norm{Y}_2=O(\sqrt{\log n})$ and
+$\norm{\operatorname{div}Y}_{4/3}=O(\delta^{-1/2})$. In the second
+use $\norm{Y}_4=O(\delta^{-1/2})$ and
+$\norm{\operatorname{div}Y}_2=O(\delta^{-1})$. These are exactly
+\eqref{osc} by H\"older, and extend to the needed forms componentwise.
+
+For $f\in L^2_0$ set $F=f\,\vol/(-2\ii)$. Solve
+$D_s h=E^n F$ by the bounded right inverse, so
+$\norm{h}_{H^1}\le C\norm{f}_2$. To make $v$ exact for $\pb$, set
+\[
+ v=E^{-n}\left(h+\sum_l t_l\nu_l(s)\right),\qquad
+ B_n(s)t=-\left(\int_X E^{-n}\xi_i\wedge h\right)_i.
+\]
+By the first estimate in \eqref{osc} the right side is
+$O(n^{-3/4}\norm{f}_2)$, hence $|t|\le C n^{1/4}\norm{f}_2$.
+Using both estimates yields $\norm{v}_{H^{-1}}\le C n^{-1/2}\norm{f}_2$.
+Solve $\pb u=v$ with zero mean. The elliptic inverse on its range maps
+$H^{-1}$ to $L^2$ and $H^1$ to $H^2$. This proves the claimed bound
+and surjectivity. The restricted operator has index zero, hence is
+invertible. Finally, $A_z A_0^{-1}$ on $L^2_0$ is identity plus a compact
+analytic perturbation, invertible at zero. Analytic Fredholm theory
+\cite{analytic} makes the exceptional parameters discrete. Join zero
+to the first good segment by a compact path avoiding them. This proves
+Lemma~\ref{path}. \hfill$\square$
+
+
+\paragraph{A refinement for finite-order measurements.}
+We will use the stronger estimate
+$\norm{R_z}=O(\log(2+|z|)/(1+|z|))$ on the same path, with
+$R_z=A_z^{-1}$ on the mean-zero space. Here are details to control
+the logarithm. In the first and second estimates of \eqref{osc} the
+respective factors can be replaced, for $n\ge 3$, by
+$C\sqrt{\log n}/n$ and $C\log n/n$. Use the same disks and the
+bound $\norm h_p\le C\sqrt p\,\norm h_{H^1}$ from Moser--Trudinger
+\cite{moser}, with $p=\max(8,\log n)$. Indeed expanding the exponential
+gives the bound for even $p$ by the factorial estimate, then use
+monotonicity. The disk terms are bounded by
+$C\sqrt p\,\delta^{2-2/p}$ and $C p\,\delta^{2-4/p}$ respectively.
+
+In the outer integral integrate by parts once as before, leaving the
+terms where one derivative hits an input. For a smooth amplitude
+times one $H^1$ input they cost $O(\sqrt{\log n}/n)$ by
+$\norm Y_2$. For two $H^1$ inputs use
+$\norm{Y}_{2p/(p-2)}\le C\sqrt{\log n}$, by radial integration from
+$\delta$ and $\delta^{-4/(p-2)}=O(1)$. Thus the cost is $O(\log n/n)$.
+On the remaining term containing $\operatorname{div}Y$ integrate by
+parts once more, differentiating no input twice. A second vector
+field agreeing with $\nabla\theta/|\nabla\theta|^2$ on the first
+cutoff support gives coefficients bounded by $C n^{-2}r^{-4}$ on
+undifferentiated products and $C n^{-2}r^{-3}$ on first derivatives.
+For the former, H\"older with one or two $L^p$ factors gives
+$C n^{-2}p^{j/2}\delta^{-2-2j/p}$, $j=1,2$. For the latter, one
+derivative in $L^2$ and zero or one other $L^p$ factor cost
+$C n^{-2}p^{j/2}\delta^{-2-2j/p}$, $j=0,1$ (smooth factors and
+their derivatives are bounded). This proves the improvements including
+all cutoff terms. Now $|t|\le C\sqrt{\log n}\norm{f}_2$ in the correction
+above and $\norm{v}_{H^{-1}}\le C(\log n)\norm{f}_2/n$ as claimed.
+
+\section{Reading the Dirichlet energy from one branch}
+
+\begin{proof}[Proof of Theorem~\ref{energy}]
+Put $Qf=f-\av f$ and $R_z=A_z^{-1}$ on the mean-zero space.
+All norms below use normalized area. Write $q=q_U$.
+For $M=\sup_\Gamma\norm{R_z}<\infty$ and
+$\norm q_\infty\le\epsilon_X$ choose $4M\epsilon_X<1/2$.
+An eigenfunction of $A_z+q$ at $|\lambda|\le 2\epsilon_X$ has nonzero
+mean, by the mean-zero equation. Normalize it to $1+w$, $\av w=0$.
+The two equations are
+\begin{align}
+ w&=-\big[I+R_z Q(q-\lambda)\big]^{-1}R_z Qq,\nonumber\\
+ \lambda&=\av q+\av{q w}. \label{schur}
+\end{align}
+Here a function inside an operator product denotes multiplication.
+The inverse has norm at most two. On the circle $|\lambda|=2\epsilon_X$,
+$|\av q+\av{q w}|<2\epsilon_X$. Rouch\'e's theorem gives one simple root
+in the disk, depending holomorphically on parameters near each point
+of the path. At zero tilt it is the ground root, since
+$(-\lap+q_U)\ee^{-U/2}=0$. Thus we have continued precisely the
+measured germ. In particular
+\begin{equation}
+ |\lambda_U(z\alpha)-\av q|\le
+  2\norm{R_z}\norm{q}_2\norm{Qq}_2,\qquad
+ \av q=\en(U)/4 . \label{limit}
+\end{equation}
+
+For a rival $V$ assume only equality of the real two-direction germs.
+Uniqueness of complexification implies equality of the local eigenvalue
+functions on our line. Along each analytic patch of the continued
+branch the family $A_z+q_V-\lambda_U(z\alpha)$ is elliptic Fredholm
+of index zero. It has kernel on the first patch, hence on each subsequent
+patch by the analytic Fredholm alternative and overlaps. We do not
+continue an eigenvector of $V$ across possible collisions. For sufficiently
+large $z$ on the path, the small inverse in Lemma~\ref{path} now makes
+\eqref{schur} valid for $q_V$ at the bounded measured eigenvalue.
+This forces the same limit $\av{q_V}$. The result follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{brownian}]
+Zero Dirichlet energy implies constancy on a connected surface.
+For the second statement let $v=\dot U(0)$, $\dot q=-\lap v/2$.
+Differentiate \eqref{schur} at the Brownian model. On the special
+complex line one gets, with the actual sign of the negative generator,
+\begin{equation}
+ \dot\lambda(z\alpha)=0,\qquad
+ \ddot\lambda(z\alpha)=\tfrac12\en(v)-
+   2\av{\dot q\, R_z\dot q}.
+ \label{split}
+\end{equation}
+The acceleration of $U$ drops out on integration. At $z=0$ the two
+terms cancel. Along $\Gamma$ the second term vanishes in the limit.
+If the second derivative of the real joint germ vanished identically,
+its continuation would vanish, contrary to \eqref{split}. Thus in fact
+the second derivative is nonzero as a germ for every nonconstant $v$.
+\end{proof}
+
+There is an equivalent global test at the Brownian point that avoids
+uniform continuation estimates. The measured germ vanishes on the
+holomorphic line for $U=0$. An equal germ makes $A_z+q_V$ singular for
+every $z$ by analytic Fredholm theory. A single good subsequence of large
+parameters then forces $\av{q_V}=0$. The connected path is what gives
+the extension to nonzero small targets.
+
+\section{Nonconstant potentials with unique data}\label{family}
+
+The energy alone gives a sphere of candidates. A winding variance can
+select a single member. For a nonzero real harmonic form $\eta$ define
+\begin{equation}
+ B_\eta(U)=\tfrac12\frac{\dd^2}{\dd t^2}\Lambda_U(t\eta)\big|_{t=0}
+   =\min_f\av{\rho_U|\eta+\dd f|^2}.
+ \label{variance}
+\end{equation}
+Indeed the minimizing representative $\omega_U=\eta+\dd f_U$ satisfies
+$\operatorname{div}(\rho_U\omega_U^\sharp)=0$. Its Stratonovich integral
+is a martingale with quadratic variation rate $2|\omega_U|^2$.
+The difference from the original integral is a bounded endpoint
+term. The analytic principal root gives the asymptotic variance by
+the local spectral gap. Variation of the minimum gives
+\begin{equation}
+ D B_\eta(U)[v]=-\av{\rho_U(|\omega_U|^2-B_\eta(U))v}.
+ \label{var}
+\end{equation}
+
+\begin{theorem}[Singleton fibers away from zero]\label{targets}
+For each fixed metric and each $\eta\ne0$, there is a smooth curve
+$U_\tau$ of mean-zero smooth potentials through $U_0=0$, nonconstant
+for $0<\tau<\tau_0$, determined locally by
+\begin{equation}
+ -\lap U_\tau+\tau\rho_{U_\tau}(|\omega_{U_\tau}|^2-B_\eta(U_\tau))=0 .
+ \label{target}
+\end{equation}
+For any smooth mean-zero $V$ and sufficiently small $\tau>0$,
+\begin{equation}
+ \tfrac14\en(V-U_\tau)\le
+ \tfrac12\big[\en(V)-\en(U_\tau)\big]
+   -\tau\big[B_\eta(V)-B_\eta(U_\tau)\big].
+ \label{support}
+\end{equation}
+Thus if $V$ has the same two-direction germ and the same $B_\eta$
+as $U_\tau$, it equals $U_\tau$. One may take $\eta=\Re\alpha$, so
+no additional current direction is necessary.
+\end{theorem}
+
+\begin{proof}
+For $U$ in a neighborhood of zero in $C^{2,\gamma}_0$ ($0<\gamma<1$),
+solving the weighted Poisson equation with mean-zero normalization
+gives smooth dependence of $f_U$ by elliptic inversion. Equation
+\eqref{target} maps to $C^{0,\gamma}_0$ with derivative $-\lap$ at
+$(U,\tau)=(0,0)$. The implicit function theorem and bootstrapping
+give a smooth branch. Its tangent is
+\begin{equation}
+ \dot U_0=-(-\lap)^{-1}(|\eta|^2-\av{|\eta|^2})\ne0 .
+ \label{tangent}
+\end{equation}
+A nonzero real harmonic one-form is the real part of a holomorphic
+one-form, which has $2g-2$ zeros counting multiplicity. This is where
+genus matters for the nonconstant branch.
+
+For the global estimate set $U=U_\tau$, $h=V-U$ and $b=|\omega_U|^2$.
+The trial function $f_U$ in \eqref{variance} gives
+\[
+ B_\eta(V)\le F(1),\qquad F(t)=
+ \frac{\av{\rho_U b\,\ee^{-t h}}}{\av{\rho_U\ee^{-t h}}},\qquad
+ F(0)=B_\eta(U),\quad F'(0)=D B_\eta(U)[h].
+\]
+Uniformly for small $\tau$ there is a fixed $C$ with
+$F(1)-F(0)-F'(0)\le C\en(h)$. For $\en(h)\ge1$ this follows from
+bounded $b,\rho_U$ and Poincar\'e. Otherwise Jensen gives a uniform
+positive lower bound on the denominator because $\av h=0$ and $\rho_U$
+is bounded below. The Moser--Trudinger inequality on the fixed closed
+surface \cite{moser} bounds $\av{\ee^{2|h|}}$ uniformly. With
+$\norm h_4^2\le C\en(h)$, differentiating the fraction twice gives
+$\sup_{[0,1]}|F''|\le C\en(h)$ by Cauchy--Schwarz. This proves the
+claimed uniform bound. The cross term of the energy difference cancels
+$\tau F'(0)$ by \eqref{target}. Taking $\tau C\le1/4$ gives
+\eqref{support}. Shrink $\tau_0$ so Theorem~\ref{energy} applies to
+the target. No regularity budget beyond smoothness was used on $V$.
+\end{proof}
+
+The same proof uses any fixed nonnegative combination of variances,
+with the corresponding sum in \eqref{target}. If the centered squared
+norms of the chosen forms are independent, the tangents are independent.
+In particular this constructs a family of dimension at least $g^2-1$
+on any one fixed surface. To see the count, take a basis of holomorphic
+differentials with local coefficients $b_i(z)$. Products
+$b_i(z)\overline{b_j(z)}$ span a real space of dimension $g^2$ under
+Hermitian contractions. A vanishing contraction polarizes to
+$\sum H_{ij} b_i(z)\overline{b_j(w)}=0$ on a coordinate disk by the
+convergent power series in $z,\bar z$. Independence of the differentials
+gives $H=0$. The common metric factor is positive, and rank-one
+Hermitian contractions are squared norms of real harmonic forms up
+to normalization. Centering removes at most one dimension. Choose
+independent centered norms, vary their small positive coefficients,
+and use \eqref{tangent} and the ordinary finite-dimensional rank
+criterion after taking independent linear measurements. This gives
+locally embedded families, each target unique even among unrestricted
+smooth rivals. The existence of these families does not imply that
+every nearby pair of potentials is distinguishable.
+
+\section{What a covariance measurement misses}\label{cov}
+
+\begin{proposition}[Every metric, two currents]\label{match}
+For the very pair $\eta_1=\Re\alpha$, $\eta_2=\Im\alpha$ used in
+Theorem~\ref{energy}, there are nonconstant smooth potentials arbitrarily
+close to zero in $C^\infty$ whose entire two-current asymptotic covariance
+matrix equals the Brownian one. Some even cumulant of order at least
+four must differ.
+\end{proposition}
+\begin{proof}
+Use density coordinates $\rho=1+h$ with $\av h=0$. Write
+$D_{ij}(\rho)$ for the polarization of \eqref{variance}, and $P$ for
+orthogonal projection onto exact one-forms at uniform density. Then
+\begin{equation}
+ D_{ij}(1+h)=D_{ij}(1)+\av{h(\eta_i,\eta_j)}
+     -\av{(P(h\eta_i),P(h\eta_j))}+O(\norm{h}_\infty^3).
+ \label{exp}
+\end{equation}
+Indeed the minimizing correction is
+$-(I+P h)^{-1}P(h\eta_i)$ on the exact subspace. The expansion is
+analytic for small bounded $h$. Since the two forms are pointwise
+orthogonal with common squared length $b$, the linear term is a scalar
+matrix. Also $b$ is nonconstant. Put $l=b-\av b$, so
+$\av{lb}>0$.
+
+We construct three smooth functions $h_i$ with zero mean and
+$\av{h_i b}=0$ whose quadratic terms have independent control of the
+two traceless coordinates. On a disk where $\alpha\ne0$ use a primitive
+of $\alpha$ as coordinate $x+\ii y$. Thus $\eta_1=\dd x,\eta_2=\dd y$.
+Use three disjoint smaller disks and real cutoffs $\chi_j$, normalized
+to have equal positive Euclidean integrals of $\chi_j^2$.
+Choose unit vectors $d_j$ of angles $0,\pi/3,2\pi/3$ and set, before
+subtracting the projection onto $\operatorname{span}\{1,b\}$,
+\[
+ h_j=\chi_j\cos(N d_j\cdot (x,y)).
+\]
+The subtracted terms are $O(N^{-k})$ in every fixed smooth norm
+for every $k$, by integration by parts. As $N\to\infty$,
+\begin{equation}
+ P(h_j\eta_i)= (d_j)_i\chi_j\cos(N d_j\cdot(x,y))\,
+       d_j\cdot(\dd x,\dd y)+O_{L^2}(N^{-1}).
+ \label{packet}
+\end{equation}
+In fact the longitudinal part is the differential of a cutoff sine
+divided by $N$ up to this error. The transverse part is the Hodge
+star of such a differential up to the same error, hence projects
+to zero to that accuracy. The star on one-forms and their Dirichlet
+pairing are conformally invariant in two dimensions.
+
+Set $h=t\sum_{j=1}^3 a_j h_j+t^2 c l$, $a_3=1$.
+After division by $t^2$ the three equations $D(1+h)=D(1)$ extend
+smoothly to $t=0$. Their left sides there converge in $C^1$ in
+$(a_1,a_2,c)$ on bounded sets as $N\to\infty$ to
+\[
+ c\av{lb}I-C\sum_{j=1}^3 a_j^2 d_jd_j^\tr,\qquad
+ C=\frac{\int\chi_j^2\,\dd x\dd y}{2\operatorname{area}(X)}>0 .
+\]
+Here disjoint supports eliminate cross terms in the limit. The last
+map has a zero at $a_1=a_2=1$, $c=3C/(2\av{lb})$, with invertible
+Jacobian since the first two traceless projections are independent.
+Choose one sufficiently large finite $N$ so this regular zero persists,
+then solve at small $t$ by the implicit function theorem. The resulting
+$h$ has nonzero velocity (the packets have asymptotically independent
+$L^2$ norms). Set $U=-\log(1+h)$ modulo a constant.
+Corollary~\ref{brownian} and analyticity and evenness in the tilt
+give the last assertion. In fact some higher cumulant changes by
+first or second order in $t$.
+\end{proof}
+
+This statement concerns two selected currents. If all $2g$ are
+measured the answer can change. For instance, in a metric where a
+basis $\gamma_i$ of real harmonic forms has
+$\sum_i|\gamma_i|^2$ constant (choose this conformal factor, positive
+by base point freeness), the sum of Brownian variances already
+identifies zero. The trial corrections $f=0$ bound the sum from above.
+Equality forces $\operatorname{div}(\rho\gamma_i^\sharp)=0$ for all
+$i$, hence $\dd\rho=0$ because the forms span every cotangent space.
+
+\begin{theorem}[Any finite list of cumulants or tilts]\label{finite}
+Fix a finite list of values of $\Lambda$ and mixed tilt derivatives
+of arbitrary finite orders at real tilts, allowing all homology
+directions. In every smooth neighborhood of zero there is a smooth
+curve of mean-zero potentials on which the entire list is constant
+and the Dirichlet energy is strictly monotone. Distinct members are
+inequivalent under isometries and are separated by the real
+two-direction germ of Theorem~\ref{energy}.
+\end{theorem}
+\begin{proof}
+Denote the finite data map by $G$. At any fixed smooth potential $U$
+its first and second potential derivatives on smooth directions satisfy
+\begin{equation}
+ |D G[v]|\le C_U\norm v_\infty,\qquad
+ |D^2G[v,v]|\le C_U\norm v_\infty^2 .
+ \label{finitebound}
+\end{equation}
+The potential derivatives in \eqref{sch} may suggest otherwise.
+To see \eqref{finitebound}, use the original weighted weak equation
+for the negative tilted generator, with right state $f$ and test $h$.
+Its two bilinear forms are
+\[
+ \av{\ee^{-U}(\dd f+af,\dd h-ah)},\qquad
+ \av{\ee^{-U} f h}.
+\]
+They depend analytically on the potential in the complex $L^\infty$
+norm as bounded forms on $H^1$. Around the simple real principal
+eigenvalue the equation in $H^{-1}$, with one fixed linear normalization
+of $f$, has invertible derivative in $(f,\lambda)$. Indeed at this smooth
+base point elliptic Fredholm theory gives one kernel and one cokernel
+direction with nonzero mass pairing by simplicity. Analytic implicit
+inversion gives a joint analytic germ in the potential and tilt.
+Finite tilt differentiation preserves this local analyticity,
+proving \eqref{finitebound}.
+
+Shrink the given neighborhood so Theorem~\ref{energy} applies and
+choose a smooth $U$ where $D G$ on smooth mean-zero directions has
+maximal rank $r$ there. Select $r$ components $G_0$ and smooth
+mean-zero directions $e_i$ with $DG_0[e_i]$ the coordinate basis.
+Take mean-zero smooth functions $v_N$ of bounded sup norm and
+unbounded Dirichlet energy, for example cutoff coordinate sines with
+their averages removed. Put
+\[
+ h_N=v_N-\sum_i e_i\,DG_{0,i}[v_N].
+\]
+These directions are still bounded in sup norm with energy tending to
+infinity, and $DG_0[h_N]=0$. At fixed $N$ solve the finite-dimensional
+implicit equations
+\[
+ U(t)=U+t h_N+\sum_i c_i(t)e_i,\qquad G_0(U(t))=G_0(U),
+ \qquad c_i(0)=c_i'(0)=0 .
+\]
+For small $t$, the independent columns persist and maximality implies
+that all components of $G$ are constant on this curve. Moreover
+$c_i''(0)=-D^2G_{0,i}[h_N,h_N]=O(1)$ uniformly in $N$. Consequently
+$\en(U(t))''|_0=2\en(h_N)+O(1)>0$ for a sufficiently large finite $N$.
+The argument also works if $r=0$, with no correction terms. Restrict
+to a short interval of strict monotonicity. Theorem~\ref{energy}
+and invariance of energy under isometries give the last conclusions.
+\end{proof}
+
+This is a statement about indistinguishable pairs near zero. It does
+not say that every finite list misses the Brownian point itself.
+For example, the full covariance in the special metric above does
+identify that point. The order at which a pair on the constructed
+curve separates need not be bounded independently of the finite list.
+
+\subsection{How many cumulants exclude a flat potential?}
+
+A useful distinction is whether the goal is recovery of any two
+potentials, or detection of a departure from zero. We give an order
+and error bound for the second goal. Write
+\[
+ \lambda_U(z\alpha)=\sum_{j\ge1} c_j z^j,\qquad
+ r=\norm{R_{z_*}},\qquad q=q_U,\quad E=\en(U).
+\]
+The $c_j$ are known complex linear combinations of order-$j$ joint
+cumulants divided by factorials. They all vanish for Brownian motion.
+$z_*\ne0$ is a point on the path of Lemma~\ref{path}. No measured
+value at that complex point will be needed.
+
+\begin{theorem}[A finite-order Brownian test]\label{order}
+Assume known bounds $\norm q_\infty\le K$ and
+$\norm{Qq}_2^2\le C E$ with $Qq=q-\av q$. Choose $z_*$ so
+$rK\le1/4$ and $r C\le1/16$. There are explicit finite constants
+$L,H\ge1$ defined below, using only the known bounds, operator norms
+and the geometry. For any integer $N\ge1$ with $LH\,2^{-N}\le1/16$,
+put $P_N(z)=\sum_{j=1}^N c_j z^j$. Then
+\begin{equation}
+ E\ \le\ 16 L H_1\sum_{j=1}^N|c_j| (2|z_*|)^j
+ \quad\text{if}\quad
+ \sum_{j=1}^N|c_j|(2|z_*|)^j\le1 .
+ \label{jetbound}
+\end{equation}
+Here $H_1$ is also given below. Thus a finite jet suffices at the flat
+target on this class, with a potentially large amplification of error.
+For coefficient estimates use $|c_j|\le|\widehat c_j|+\delta_j$ when
+the absolute errors are bounded by $\delta_j$.
+\end{theorem}
+\begin{proof}
+Put $Z=2|z_*|$, $A_0=-\lap$. On the mean-zero space define
+\[
+ D(z,\lambda)=I+T(z,\lambda)
+   =Q(A_z+q-\lambda)A_0^{-1}.
+\]
+Take $P$ the first $d$ positive Laplacian modes, including multiplicities,
+$P^\perp=I-P$ there, and choose $d\ge1$ so
+\[
+ 2Z\|\alpha\|_\infty/\sqrt{\mu_{d+1}}+(K+2)/\mu_{d+1}\le1/2
+\]
+with $\mu_j$ the positive eigenvalues. This bounds
+$\norm{T P^\perp}$ on $|z|\le Z,|\lambda|\le2$ by integration by
+parts. The high block $D_{hh}$ on $P^\perp$ is invertible with norm of
+its inverse at most two. Use $l,h$ as low and high block indices.
+Write $a=\mu_1^{-1}$,
+$M=1+2Z\norm{\alpha}_\infty/\sqrt{\mu_1}+(K+2)a$,
+$B=M+2M^2$, and $W=1+2M$.
+
+Normalize the unknown as $u_0+A_0^{-1}y$ with $u_0$ constant.
+The full operator in mean and mean-zero blocks is
+\[
+ \begin{pmatrix}
+ \av q-\lambda& b\\
+ c &D
+ \end{pmatrix},\qquad b y=\av{q A_0^{-1}y},\quad c=Qq .
+\]
+Eliminate its high block. The resulting $(d+1)$-square matrix has
+corner $\av q-\lambda-b_hD_{hh}^{-1}c_h$, row
+$b_l-b_hD_{hh}^{-1}D_{hl}$, column $c_l-D_{lh}D_{hh}^{-1}c_h$
+and block $G=D_{ll}-D_{lh}D_{hh}^{-1}D_{hl}$. Denote its holomorphic
+determinant by $F(z,\lambda)$. This eliminates the \emph{entire} high
+subspace. No spectral truncation of the model has been made.
+The block $G$ has norm at most $B$, the row and column norms are at
+most $aW\norm{c}_2$ and $W\norm{c}_2$ respectively (here
+$\norm{c}_2=\|Qq\|_{L^2}$ denotes a vector norm). Expanding the bordered
+determinant and using $\|\operatorname{adj}G\|\le B^{d-1}$ yields
+\begin{align*}
+ \sup_{|z|\le Z}|F(z,0)|&\le H E,
+ &H&=1+(1/4+2a C)B^d+aW^2 C B^{d-1},\\
+ \sup_{|z|\le Z,|\lambda|\le2}|F(z,\lambda)|&\le H_1,
+ &H_1&=1+(K+2+2a K^2)B^d+a W^2 K^2 B^{d-1}.
+\end{align*}
+We used $\av q=E/4$. Cauchy's estimate bounds $|\partial_\lambda F|$
+by $H_1$ for $|\lambda|\le1$.
+
+At $(z_*,0)$ the full mean-zero block is invertible since $rK\le1/4$.
+Let $L=\max(1,2\norm{A_0 R_{z_*}})^d$. The inverse of $D$
+$D^{-1}=A_0 R_{z_*}(I+Qq R_{z_*})^{-1}$, where $Qq R_{z_*}$ here
+means projection after multiplication, has norm at most $L^{1/d}$.
+Thus $\norm{G^{-1}}\le L^{1/d}$ by compression, so
+$|\det G|\ge 1/L$. The remaining scalar Schur complement at this point
+differs from $E/4$ by at most $2r\norm{Qq}_2^2\le E/8$. Consequently
+$|F(z_*,0)|\ge E/(8L)$.
+
+Near zero $F(z,\lambda_U(z\alpha))=0$. The first $N+1$ Taylor
+coefficients of $F(z,P_N(z))$ through degree $N$ therefore vanish,
+even if the actual branch cannot be continued to $z_*$. Write
+$\delta=\sum_{j=1}^N|c_j| Z^j\le1$. On the radius-$Z$ disk
+$|F(z,P_N)-F(z,0)|\le H_1\delta$. The Schwarz lemma for a zero
+of order at least $N+1$ gives
+\[
+ E/(8L)\le |F(z_*,0)|\le
+ H_1\delta+2^{-N-1}(H E+H_1\delta).
+\]
+Using the prescribed $N$ and $N\ge1$ proves \eqref{jetbound}.
+\end{proof}
+
+For example a fixed Laplacian band limit $\mu_{\max}$ and a known
+gradient bound $G_0$ allow $C=(\sqrt{\mu_{\max}}/2+G_0/4)^2$ by
+\eqref{sch}. A bounded coefficient set then supplies $K$ as well.
+There is also an absolute version with only the prior
+$\norm q_\infty\le K$. With $rK\le1/4$ and the same $L,H_1$, replace
+the two bounds involving $C E$ by $K^2$. This gives, for $\delta\le1$,
+\[
+ E/4 \le 2r K^2+ L H_1(\delta+2^{-N-1}).
+\]
+Choose $z_*$ first, then $N$, then the tolerance. In principle this can
+exclude any preassigned positive energy gap on the bounded class.
+These constants can be very conservative. Theorem~\ref{finite} explains
+why this procedure cannot separate every pair by a fixed finite list.
+
+\begin{corollary}[Exact matching through order $N$]\label{rate}
+For fixed $K$ and the selected pair of currents, if $c_1,\ldots,c_N$
+all vanish (in particular, if the joint cumulant tensors agree with the
+Brownian ones through order $N$), then
+\[
+ \en(U)\ \le\ C_{X,\alpha,K}\,\frac{\log(2+N)}{\sqrt N},
+ \qquad \norm{q_U}_\infty\le K .
+\]
+No optimality of the rate is claimed.
+\end{corollary}
+\begin{proof}
+Here $\delta=0$. We detail the dimension dependence to avoid an
+artificial extra logarithm in choosing $Z$. Take $d=O(1+Z^2)$
+satisfying the high block condition by Weyl's law
+\cite[Ch.~14]{zworski}. The tail estimates on modes above $j-1$
+give, by the minimax formula for singular values,
+\[
+ s_j(T)\le C(1+Z)/\sqrt j,\qquad
+ s_j(G-I)\le C'(1+Z)/\sqrt j .
+\]
+Indeed $G-I=T_{ll}-T_{lh}D_{hh}^{-1}T_{hl}$
+factors through $T P$ (restricted to low inputs) followed by
+a row operator of norm at most two since $\norm{T_{lh}}\le1/2$.
+Thus determinants and adjugate norms of $G$ are bounded by
+$\prod_{j\le d}(1+C'(1+Z)/\sqrt j)\le\exp(C''(1+Z)^2)$, by summing
+$\log(1+x)\le x$. This bounds $H_1$ in the absolute estimate with
+a possibly changed exponential constant, using the same row and
+column estimates as above.
+
+For the reciprocal determinant at $(z_*,0)$, $G^{-1}-I$ is the
+low compression of
+\[
+ D^{-1}-I=\big[2 z_* \alpha^\sharp\cdot\nabla-Q q\big]\,
+     R_{z_*}(I+Q q R_{z_*})^{-1}.
+\]
+Here $Q q$ means projection after multiplication. Crucially,
+$\nabla R_{z_*}$ and $R_{z_*}$ are each sums of a rank at most $g-1$
+map and an operator with singular values bounded by $C/\sqrt j$.
+Indeed in Section~\ref{large}, before the correction, $h$ depends
+boundedly on $f$ into $H^1$ uniformly on the chosen frame patches.
+The embedding into $L^2$ has singular values $O(j^{-1/2})$ by Weyl's
+law for the form Laplacian. Multiplication on either side by $E^{\pm n}$
+is unitary in $L^2$. The inverse of $\pb$ on its range, extended by
+projection, is bounded $L^2\to H^1$ and the remaining correction
+has range dimension at most $g-1$. Hence after the first $g-1$ values
+the singular values of $G^{-1}-I$ are bounded by
+$C(1+Z)/\sqrt{j-g+1}$ for $j\ge g$. For the first $g-1$ use
+$\norm{\nabla R_{z_*}}\le C(1+\sqrt{\log(2+Z)})$ from the corrected
+$v$ in $L^2$ and the elliptic estimate. This yields
+$|\det G|^{-1}\le\exp(C(1+Z)^2)$ by the same product bound.
+
+Thus the factor $L H_1$ in the absolute estimate can be replaced by
+$\exp(C(1+Z)^2)$ with a fixed constant. For large $N$, choose
+$Z=c\sqrt N$ with $c>0$ sufficiently small, and take $|z_*|=Z/2$
+on the continuous path. Then $rK\le1/4$, the Taylor remainder including
+this factor decays exponentially in $N$, and the refined inverse estimate
+gives the stated rate. Bounded $N$ are absorbed since $E\le4K$.
+\end{proof}
+
+\section{Recovery from all winding directions}\label{full}
+
+With all $2g$ directions we can move the zeros of the phase. We use
+only the continuation of the measured principal root, including one
+transverse derivative. Write $\iota$ for the hyperelliptic involution
+when it exists. This involution is conformal and need not be an
+isometry of the given metric.
+
+\begin{theorem}[Recovery with a fixed marking]\label{recover}
+There is a surface-dependent $\epsilon>0$ with the following property.
+Suppose $\|q_U\|_\infty<\epsilon$ and a smooth potential $V$ has the
+same real joint germ in all winding directions.
+\begin{enumerate}
+\item If the complex structure is nonhyperelliptic then $V=U$ up
+to a constant.
+\item If it is hyperelliptic, put $\Omega=(q_V-q_U)\vol$. Then
+$\Omega+\iota^*\Omega=0$. In particular if $U\circ\iota=U$, the
+same uniqueness conclusion holds against arbitrary competitors.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Moving to large holomorphic tilts}
+
+We first justify use of a \emph{single} smallness threshold when the
+differential changes. Write $\mathcal K=H^0(X,K_X)$,
+$A(b)=-\Delta_b$ for $b\in\mathcal K$ and $R(b)$ for its inverse on
+mean-zero functions whenever defined. Define the lattice $\mathcal L_0$
+of such $b$ for which $b-\bar b$ has periods in $2\pi\ii\mathbb Z$.
+Write $E_b$ for the unit-modulus function with
+$\dd E_b/E_b=b-\bar b$ and value one at a fixed base point.
+For $b\notin\mathcal L_0$ put $N_b=\ker(\pa+b\wedge)$ on
+$(0,1)$-forms, as in Section~\ref{large}. The same local frame and
+surjectivity statements hold in these several complex parameters.
+In particular $N_{b+k}=E_k^{-1}N_b$ for $k\in\mathcal L_0$.
+
+Let $\gamma$ be any differential with simple zeros $p_j$. Write
+$r=g-1$, and take $\xi_1,\dots,\xi_r$ a basis of the Hermitian
+orthogonal complement of $\gamma$ in $\mathcal K$. For
+$\zeta\in(S^1)^{2r}$ and $\sigma\notin\mathcal L_0$ define
+\[
+ B_\gamma(\sigma,\zeta)_{il}
+   =\sum_j c_j(\gamma)\zeta_j
+          \frac{\xi_i\wedge\nu_l(\sigma)}{\vol}(p_j),
+ \qquad \{\nu_l(\sigma)\}_{l=1}^r\text{ a frame of }N_\sigma .
+\]
+Here $c_j(\gamma)$ uses the local real phase with differential
+$(\gamma-\bar\gamma)/\ii$ in \eqref{station}. Call an offset good
+if this matrix is invertible. Two elementary facts are important.
+
+\paragraph{There is a good offset for every phase vector.}
+Approach a lattice point $k$ by $\sigma=k+t\gamma$ as $t\to0$.
+The limiting plane is $E_k^{-1}\operatorname{span}\{\bar\xi_i\}$.
+Thus, up to a common nonzero factor, the limiting determinant is
+\begin{equation}
+ \sum_{|I|=r} d_I \zeta_I \prod_{j\in I} E_k(p_j)^{-1},\qquad
+ \zeta_I=\prod_{j\in I}\zeta_j . \label{char}
+\end{equation}
+By Cauchy--Binet, $d_I$ is positive exactly for independent evaluation
+on $I$, and otherwise zero. At least one is positive by the quotient
+argument after \eqref{station}. For every independent $I$ the divisor
+$D_I=\sum_{j\in I}p_j$ has $h^0(D_I)=1$, since $h^0(K_X-D_I)=1$
+and $\deg D_I=g-1$. Thus distinct independent subsets give distinct
+characters of $k$ by Abel's theorem \cite{abel}. Indeed the lattice
+runs through all integral harmonic periods and equality of their
+exponentials tests equality in the Jacobian. Linear independence of
+distinct characters on an abelian group proves that \eqref{char}
+cannot vanish for all $k$. The good offsets are connected by piecewise
+smooth paths. The lattice is discrete and the determinant-zero set
+is a proper analytic set off it. For instance restrict to the complex
+line through two good points, first avoid the lattice and then detour around
+the remaining isolated forbidden points along the compact arc.
+
+\paragraph{Uniform paths at large radius.}
+Take $\lambda\in\mathcal L_0$, $t\to\infty$ with
+$\gamma'=\lambda/t$ in a compact patch of simple-zero differentials,
+labeling zeros locally. At the anchor $\lambda$ set
+$\zeta'_j=E_\lambda(p_j(\gamma'))^{-1}$. For $b=\lambda+\sigma$ the
+finite correction uses $\xi_i$ complementary to $b/t$ instead of
+$\gamma'$, and the columns $E_\lambda^{-1}\nu_l(\sigma)$.
+Thus $t$ times the matrix of actual integrals is
+$B_{\gamma'}(\sigma,\zeta')+O(t^{-1})$ in smoothly chosen bases.
+This is stationary phase with uniform local bounds. In particular
+on any compact set of good triples $(\gamma',\zeta',\sigma)$ the
+inverse argument of Section~\ref{large} gives
+\begin{equation}
+ \norm{R(b)}_{2\to2}\le C\log(t)/t,\qquad
+ \norm{\nabla R(b)}_{2\to2}\le C\sqrt{\log t}. \label{moving}
+\end{equation}
+For the gradient use the $L^2$ norm of the corrected form $v$.
+The same estimates hold for $-b$ whenever the corresponding opposite
+triple is good.
+
+Here is the connection argument needed for a uniform threshold.
+Start on the original path at $n+a_{i(n)}$ in the notation of
+Section~\ref{large}, that is, at the tilt $(n+a_{i(n)})\alpha$.
+Join $\alpha$ to any chosen $\gamma$ by a compact piecewise smooth
+path of simple-zero differentials. Such paths exist by avoiding the
+proper complex discriminant. Multiply this path by $n$, subdivide
+it into arcs of length at most one and take a nearest lattice point
+at each division point, starting at $n\alpha$. Consecutive anchors
+differ by $k$ in a fixed finite set. For all sufficiently large $n$,
+their directions $\lambda/n$ lie in a compact neighborhood of the
+path with only simple zeros. Labels and frames can be chosen on
+finitely many patches.
+
+At each anchor choose an offset from a finite list with a uniform
+margin of invertibility. This is possible by compactness in the
+direction and all phases, using the good-offset result. Include
+the initial offsets $a_{i(n)}\alpha$, which already have this margin
+on the original path. On moving to the next anchor, the new phases
+are, in common local labels,
+\[
+ \zeta''_j=\zeta'_j E_k(p_j(\gamma'))^{-1}+O(n^{-1}).
+\]
+Indeed the critical point moves by $O(n^{-1})$ and the first derivative
+of the old phase there is zero. By $N_{k+\sigma}=E_k^{-1}N_\sigma$
+the next good offset, translated by $k$, is therefore good with
+uniform margin also at the old anchor. Join the two offsets in the
+old coordinates. The connecting paths can be drawn from a finite
+library. For each of the finitely many endpoint pairs, the limiting
+direction-phase pairs arising as $n\to\infty$ form a compact set on
+which both endpoints are good. A compact good path for each limit
+remains good on a neighborhood with a uniform margin. Take a finite
+subcover, which covers all such steps for large $n$ by compactness.
+Thus \eqref{moving} holds on the entire connection. The constants may
+depend on the chosen path of directions, but the bound tends to zero
+as $n\to\infty$.
+
+At the final anchors $\lambda_n$ take a subsequence so the phases
+converge to $\zeta$. We may end at \emph{any fixed} $\sigma$ good for
+$(\gamma,\zeta)$ by including that final offset in the argument.
+For what follows also take $-\sigma$ good for $(-\gamma,\zeta^{-1})$.
+Both conditions hold on a dense open set. The smallness threshold
+on $q_U$ can be taken from Theorem~\ref{energy} with the original
+$\alpha$. Indeed on any additional connection the inverse bound
+is eventually smaller than that on the original path. The length
+of a connection is immaterial for the disk argument in \eqref{schur}.
+
+\subsection{A transverse derivative gives an interpolation constraint}
+
+At $b=\lambda_n+\sigma$ the measured eigenvalue and its derivatives
+in all harmonic directions are the same for $U,V$. To be precise,
+the small simple root for $U$ has holomorphic neighborhoods in the
+full complex tilt space all along the connection. In each neighborhood
+the operator for $V$ at that root must be singular, by continuation
+from the real germ. Locally singularity is the vanishing of a finite
+holomorphic determinant, by eliminating an invertible complementary
+block of the Fredholm operator. This proves propagation by the identity
+theorem also in several parameters. At the final tilt the small inverse
+makes the bounded root simple for $V$ too. Indeed the scalar equation
+\eqref{schur} has right side with $\lambda$-derivative
+$O_V(\|R(b)\|^2)$ on a fixed bounded disk containing the root.
+No uniform restriction on the size of $V$ is involved.
+
+Put $f=q_V-q_U$. It has mean zero by Theorem~\ref{energy}. Fix a smooth
+$(1,0)$-form $\psi$ with $\pb\psi=f\vol$, possible by Hodge theory.
+For a bounded antiholomorphic differential $\beta$ with
+$\int b\wedge\beta=0$ the transverse derivative of the eigenvalue is
+\begin{equation}
+ -2\frac{\av{h_{-b}\,[\beta^\sharp\cdot\nabla h_b+(b,\beta)h_b]}}
+                 {\av{h_{-b}h_b}} . \label{transverse}
+\end{equation}
+This is bilinear differentiation of \eqref{sch}. Normalize both states
+to mean one. For either potential, writing $q$ for its transformed
+potential, we have
+\[
+ h_{\pm b}=1-R(\pm b)Qq+O_{L^2}((\log n/n)^2),\qquad
+ \|\nabla h_{\pm b}\|_2=O(\sqrt{\log n})
+\]
+by \eqref{schur} and \eqref{moving}. The derivative term in
+\eqref{transverse} with left factor one integrates to zero by
+co-closedness. The rest of that term is $O((\log n)^{3/2}/n)$.
+In the multiplication term the constant part integrates to zero,
+all quadratic errors cost $O((\log n)^2/n)$, and the denominator is
+$1+O((\log n/n)^2)$. Subtracting the two derivatives and transposing
+$R(b)$ to $R(-b)$ gives
+\begin{equation}
+ \av{ f\,[R(b)+R(-b)](b,\beta)}=o(1). \label{testb}
+\end{equation}
+
+The test functions in \eqref{testb} admit an exact calculation.
+For a holomorphic basis $\xi_i^{(n)}$ complementary to $b$ as above
+define $\Pi_\pm\beta\in N_{\pm b}$ by
+\[
+ \int_X\xi_i^{(n)}\wedge\Pi_\pm\beta=
+ \int_X\xi_i^{(n)}\wedge\beta\qquad (1\le i\le r).
+\]
+The matrices are invertible by the offset choices. The remaining
+pairing against $b$ is zero on both sides. Since
+$(b,\beta)\vol=\ii b\wedge\beta$, factorization gives
+\[
+ \pb R(\pm b)(b,\beta)=\mp(\beta-\Pi_\pm\beta)/2.
+\]
+The right sides are $\pb$-exact by their vanishing pairings.
+The two direct $\beta$ terms cancel. Integrating against $\psi$ in
+\eqref{testb} now gives $\int\psi\wedge(\Pi_+\beta-\Pi_-\beta)=o(1)$.
+The vectors $(\int\xi_i^{(n)}\wedge\beta)_i$ can be any basis vectors
+using uniformly bounded $\beta$, by choosing the dual antiholomorphic
+basis. Apply stationary phase to numerator and denominator matrices.
+With $L_\gamma(\sigma,\zeta)$ the row obtained by substituting $\psi$
+for $\xi_i$ in $B_\gamma$, we obtain
+\begin{equation}
+ L_\gamma(\sigma,\zeta)B_\gamma(\sigma,\zeta)^{-1}
+ =
+ L_{-\gamma}(-\sigma,\zeta^{-1})
+ B_{-\gamma}(-\sigma,\zeta^{-1})^{-1}. \label{twosides}
+\end{equation}
+Use the same complement basis at $\gamma$ and $-\gamma$.
+
+\subsection{Separating the contributions from different zeros}
+
+For each independent $I$ let $a_I$ be the unique row of coefficients
+such that $\sum_i (a_I)_i\xi_i$ agrees with $\psi$ on $D_I$.
+For $\sigma=k+t\gamma$, $k\in\mathcal L_0$, pass to $t=0$ in
+\eqref{twosides} \emph{after} clearing the determinants. Indeed the
+two limiting kernel planes have smooth frames along this line,
+and the cleared identity, holomorphic in $\sigma$ off the lattice
+in local frames, holds also where a determinant vanishes. Replacing
+row $i$ by $L$ computes the $i$th numerator by Cramer's rule.
+Cauchy--Binet therefore gives
+\begin{equation}
+ \sum_{I,J}d_I d_J (a_I-a_J)
+      \frac{\zeta_I}{\zeta_J}
+      \prod_{u\in I}E_k(p_u)^{-1}\prod_{v\in J}E_k(p_v)=0
+       \quad(k\in\mathcal L_0), \label{characters}
+\end{equation}
+summing over independent subsets. The weights $d_I$ are the same
+on both sides because the opposite phase has the same Hessian
+magnitude and zero signature. No density hypothesis on the phases
+$\zeta$ is used.
+
+\paragraph{Nonhyperelliptic case.}
+The canonical map embeds $X$ as a nondegenerate curve in
+$\mathbb P^{g-1}$ by Riemann--Roch \cite{riemann,abel}. The transverse hyperplane sections have full
+symmetric monodromy by uniform position in characteristic zero
+\cite{kadets}. In particular, on a dense open set of differentials
+every $r$-subset is independent. Indeed at least one is independent,
+and the connected cover of ordered zeros takes it to every other
+subset, so no corresponding minor vanishes identically.
+Here and below general position refers to an open dense set in the
+ordinary topology.
+
+For a generic such section, distinct ordered disjoint pairs $(I,I^c)$
+give characters in \eqref{characters} that coincide with no other
+summand. To check this, consider the finitely many possible nonzero
+integer vectors $m$ of differences of the frequency vectors, each
+with $\sum m_j=0$. A collision means
+$\sum m_j\,{\rm AJ}(p_j)=0$ in the Jacobian. If this holds on an
+open set, continue on the ordered cover and subtract the equation
+under a transposition with $m_i\ne m_j$. It follows that
+$(m_i-m_j)({\rm AJ}(p_i)-{\rm AJ}(p_j))=0$ identically.
+This is impossible. Under $\gamma\mapsto\gamma+t\tau$ the velocity
+of a simple zero in local coordinates is $-\tau(p_i)/\gamma'(p_i)$,
+using coefficients of differentials. One may fix $p_j$ to first
+order while moving $p_i$ by separation of points. The Abel map is
+immersive by base point freeness. Hence these closed collision sets
+have empty interior. The frequency vector of $(I,I^c)$ itself has
+only entries $\pm1$ and identifies that pair uniquely.
+
+\paragraph{Hyperelliptic case.}
+The canonical map factors through the degree-two projection and a
+rational normal curve. Equivalently in a model $y^2=P(x)$ the forms
+are polynomials of degree at most $g-1$ times $\dd x/y$.
+A generic section consists of $r$ distinct unbranched pairs
+$p,\iota p$ whose base coordinates can vary independently.
+Independent subsets select exactly one point per pair by Vandermonde
+interpolation. For such $I,J$ their frequency difference has opposite
+coefficients within each pair. So do all differences of these
+frequencies. No nonzero difference can give an identity in the
+Jacobian, since moving a pair with a nonzero coefficient differentiates
+its Abel difference to twice a nonzero velocity, using
+$\iota^*\xi=-\xi$. Again each disjoint pair gives an isolated
+character generically.
+
+Linear independence of the characters in \eqref{characters}, applied
+after grouping common frequencies, now gives $a_I=a_{I^c}$ for a
+complementary pair in either case. We have proved that at all the
+zeros of a generic $\gamma$, $\psi$ agrees with a \emph{single}
+holomorphic differential. On a hyperelliptic surface this gives
+$\psi+\iota^*\psi=0$ on a dense set, hence everywhere. Applying $\pb$
+gives the claimed odd density. If $U$ is invariant, the test function
+$\ee^{-U/2}$ has quadratic form zero for $-\Delta+q_V$, because it
+does for $-\Delta+q_U$ and $\int\ee^{-U}\Omega=0$. The former operator
+is nonnegative with simple ground state $\ee^{-V/2}$. This proves
+uniqueness in that case.
+
+\subsection{From interpolation to pointwise recovery}
+
+It remains to finish the nonhyperelliptic case, where $r\ge2$.
+In a neighborhood with simple labeled zeros and independent subsets,
+the interpolating differential may be taken smoothly in $\gamma$
+by solving on $r$ zeros in a fixed complement. Differentiate the
+matching equations in $\bar t$ along $\gamma+t\tau$. The points
+move holomorphically. Thus the values
+\[
+ -\pa_{\bar z}\psi_z(p_j)\,
+       \overline{\tau(p_j)/\gamma'(p_j)}
+\]
+are the coefficients at the zeros of a holomorphic differential,
+namely the $\bar t$ derivative of the interpolant. Here $\psi_z$
+is the coefficient of $\dd z$. Multiply that differential by a
+holomorphic $\xi$ and divide by $\gamma$. The sum of residues vanishes.
+Writing $\vol=\rho(z)\,\dd x\dd y$ and $\pb\psi=f\vol$ gives
+\begin{equation}
+ \sum_{j=1}^{2r}\frac{f(p_j)\rho(p_j)}{|\gamma'(p_j)|^2}
+       \xi(p_j)\overline{\tau(p_j)}=0
+       \qquad(\xi,\tau\in\mathcal K). \label{herm}
+\end{equation}
+All factors in this coordinate expression combine invariantly.
+
+We give details of why the $2r$ rank-one Hermitian forms of evaluation
+are generically independent. In a basis of $\mathcal K/\C\gamma$
+normalize their evaluation rows to form the matrix
+$\begin{pmatrix} I_r\\ A\end{pmatrix}$. All entries of $A$ are nonzero and it is invertible,
+by independence of each $r$-subset. Applying the residue theorem to
+$\xi\tau/\gamma$ gives
+\[
+ A^\tr W A=W',\qquad W,W'\text{ invertible diagonal}.
+\]
+A nontrivial dependence in \eqref{herm} would give
+$\bar A^\tr D A=D'$ with $D,D'$ diagonal and $D\ne0$.
+Hence $\bar A^\tr D=D'(W')^{-1} A^\tr W$. Comparing entries,
+the absence of zero entries in $A$ first forces every diagonal entry
+of $D,D'$ to be nonzero. It then forces $\bar A_{ij}/A_{ij}$
+to factor as a row scalar times a column scalar. Consequently every
+two-by-two cross ratio $A_{ij}A_{kl}/(A_{il}A_{kj})$ is real.
+
+This reality fails on a dense open set. Project the evaluation points
+from the span of $r-2$ fixed first rows, leaving two coordinate rows
+and two rows of $A$ on a projective line. Their cross ratio, with a
+suitable ordering, is the displayed quotient. It is holomorphic in
+the ordered section on the general-position locus and meromorphic
+on the ordered cover. It cannot be constant. Full symmetric monodromy
+permutes the four labels while fixing the projection center, so a
+constant value $u$ would satisfy $u=1/u=1-u$, impossible for four
+distinct points. For $r=2$ the projection is the identity. The
+holomorphic open mapping theorem now excludes reality on any open
+set. Thus \eqref{herm} forces $f(p_j)=0$ at all zeros of a generic
+section.
+
+These zeros are dense on $X$. Every point is on a canonical section
+and small perturbations preserve a zero in any chosen neighborhood
+of it by the argument principle. Hence $q_V=q_U$ and the positive
+ground states agree up to scale. This proves Theorem~\ref{recover}.
+\hfill$\square$
+
+\begin{corollary}[Infinitesimal data]\label{inf}
+At any target satisfying the smallness condition of
+Theorem~\ref{recover}, a smooth velocity $v$ invisible to first order in
+the full marked germ is constant in the nonhyperelliptic case.
+In the hyperelliptic case its transformed variation
+\[
+ \tfrac12(\nabla U\cdot\nabla v-\Delta v)\vol
+\]
+must be odd under $\iota$. At $U=0$ with an invariant metric the null
+space is exactly the sheet-odd functions modulo constants.
+\end{corollary}
+\begin{proof}
+The preceding argument applies to the potential derivative, with
+$f=\partial_t q_{U+tv}|_{t=0}$. Indeed the simple root varies
+holomorphically for complex $t$ near zero uniformly on the selected
+paths by the same disk estimates. Its derivative vanishes there by
+continuation, giving $\av f=0$ by \eqref{limit} and Cauchy's estimate.
+The transverse derivative also has vanishing variation. Its remainders
+in \eqref{testb} stay $o(1)$ after differentiation by the same Cauchy
+estimate. The interpolation and residue arguments apply unchanged.
+If $f=0$, $L_Uv=0$ implies constancy. At zero the hyperelliptic
+condition means $\Delta(v+v\circ\iota)=0$ by conformal invariance
+of the Laplacian times area. For an isometric involution the converse
+was proved by evenness in Section~2.
+\end{proof}
+
+\paragraph{An exact rank check in genus three.}
+Take the smooth plane quartic
+\[
+ y^4=F(x)= (x+1)x(x-1)(x-2-\ii s),\qquad s\in\R.
+\]
+The projective closure is smooth by simple roots and the nonzero
+$y$ derivative at infinity. It has genus three. Use the differentials
+$\eta=\dd x/(4y^3)$, $x\eta$, $y\eta$. They are regular and
+independent, as seen in the $y$ coordinate at ramification points
+and the $1/x$ coordinate at infinity. The last one vanishes at the
+four points over the roots $x_j$ of $F$. There
+$\eta=\dd y/F'(x_j)$ to leading order, and the evaluation rows after
+rescaling are $(1,x_j)$. The bilinear relation is
+$\sum_j x_j^a/F'(x_j)=0$ for $a=0,1,2$ by partial fractions.
+In contrast the rows
+$(1,\Re x_j,\Im x_j,|x_j|^2)$ have determinant of magnitude $2|s|$.
+At $s=0$ this section fails the Hermitian rank test, even though
+the curve is smooth and the zeros are simple. The proof uses generic
+sections on each fixed surface. The example tests the last rank
+calculation alone. It requires no independence assumption on the
+Abel images of these particular ramification points.
+
+\section{The sign question on a hyperelliptic surface}\label{odd}
+
+The first transverse derivative gave the even part of $q_U\vol$.
+We now obtain the magnitude of its odd part. In a chart an area
+density will mean its coefficient relative to $\dd x\dd y$.
+For a two-form $F$ write $F^\pm=(F\pm\iota^*F)/2$.
+Products of densities below use the same coordinates on both sides.
+
+\begin{theorem}[Odd part]\label{magnitude}
+Under the hyperelliptic hypotheses of Theorem~\ref{recover}, put
+$D=(\vol)^-$, $O_U=(q_U\vol)^-$ and similarly for $V$. Pointwise,
+\[
+ O_U^2=O_V^2,\qquad D(O_U-O_V)=0.
+\]
+The following conclusions hold.
+\begin{enumerate}
+\item If the locus where $D\ne0$ is dense, then $V=U$ modulo a
+constant. This includes any real analytic metric in conformal
+coordinates for which $\iota$ is not an isometry.
+\item If $O_U$ has no zero of infinite order, or is identically zero,
+there is uniqueness up to a constant and an isometry. In particular
+this holds for real analytic targets with real analytic metric.
+\end{enumerate}
+The competitor need only be smooth.
+\end{theorem}
+
+We prove the result using a second term in the large-tilt expansion.
+All estimates here are for fixed smooth coefficients. In particular
+we use no limit with a potential depending on the frequency other
+than the explicit smooth tilt terms below.
+
+\subsection{An inverse acting on an odd density}
+
+Use a fixed $\iota$-invariant smooth conformal area $\dd S$ of the
+same total area as $\vol$, obtained by averaging. Use $A_S(b)$,
+$R_S(b)$ for the corresponding operators and $\av{\cdot}_S$ for
+normalized integration. Changing the area multiplies the equation by
+a smooth positive factor and changes the mean normalization. The
+tilts $b=\lambda_n+\sigma$ from Section~\ref{full} work for
+both areas. In fact the finite matrices consist of integrals of
+two-forms, the pairing on one-forms is conformally invariant, and
+the stationary phase coefficients for two-forms are unchanged.
+We take $\gamma_n=\lambda_n/n\to\gamma$ with $\gamma_n-\gamma=O(1/n)$
+as in the construction, using a good limiting offset in both signs.
+
+Let $F$ be a smooth odd two-form and set
+$u_b=R_S(b)(F/\dd S)$, of mean zero for $\dd S$.
+Choose an odd $(1,0)$-form $\chi$ with $\pb\chi=F$. Subtract an
+appropriate holomorphic differential so that $\chi$ vanishes at
+every zero of $\gamma$. This is possible for any simple-zero
+$\gamma$ on a hyperelliptic surface. The zeros occur in $r$ pairs
+and the evaluations on one point per pair have rank $r$.
+Indeed a zero above a branch value would have even multiplicity.
+Define $\chi_n$ in the same way for $\gamma_n$, using a fixed
+complement and smooth dependence, so $\chi_n\to\chi$ smoothly.
+Define the bounded, generally discontinuous, mean-zero function
+\[
+ w_\gamma(F)=\frac{1}{2\ii}
+       \left(\frac{\chi}{\gamma}
+                 -\av{\chi/\gamma}_S\right).
+\]
+It is even under $\iota$ and independent of the choice of $\chi$.
+The scalar integral below is unnormalized, with
+$F=F_j(z)\,\dd x\dd y$ near each zero $p_j$.
+
+\begin{lemma}[Two terms for an odd source]\label{oddinv}
+With the notation above,
+\begin{align}
+ n u_b&\longrightarrow w_\gamma(F)\qquad\text{in }L^2,\nonumber\\
+ n^2\int_X F u_b&\longrightarrow
+ \int_X |\nabla w_\gamma(F)|_{\rm bil}^2\,\dd S
+     +\frac{\pi}{8}\sum_j\frac{F_j(p_j)^2}{|\gamma'(p_j)|^2}.
+ \label{oddexp}
+\end{align}
+The bilinear Dirichlet integral is taken in the finite-part sense
+specified below. It scales by $a^{-2}$ on replacing $\gamma$ by
+$a\gamma$, while the sum scales by $|a|^{-2}$.
+The first limit has error $O(n^{-c})$ for some $c>0$.
+\end{lemma}
+\begin{proof}
+Put $v=\pb u_b$. The exact equation is
+\[
+ (\pa+b\wedge)v=F/(-2\ii),\qquad
+ \int_X Fu_b=\int_X\chi_n\wedge v .
+\]
+Write $E=E_{\lambda_n}$. A particular solution is $v^0=E^{-1}
+T_\sigma(E F/(-2\ii))$, where $T_\sigma$ is a fixed right inverse
+of $\pa+\sigma\wedge$ from Section~\ref{large}. By the refined
+one-input oscillatory estimate, $\|v^0\|_2=O(\sqrt{\log n}/n)$.
+Here the right inverse can be chosen bounded from $H^{-1}$ to $L^2$
+as well as from $L^2$ to $H^1$, by elliptic inversion on the orthogonal
+complement of the smooth kernel.
+
+We need a scalar oscillatory calculation for $\int\chi_n\wedge v^0$.
+We give the details also for a general smooth test form $\xi$.
+Use local holomorphic coordinates with $\gamma_n=z\,\dd z$ at
+each zero (obtained by the square root of twice a primitive).
+The coordinate phase is
+$E=\text{const}\cdot\exp[n(z^2-\bar z^2)/2]$ there.
+All charts and cutoffs may be taken with uniform smooth bounds as
+$\gamma_n\to\gamma$. Write $\sigma=\dd h$ locally, $h$ holomorphic.
+The kernel of the right inverse near the diagonal, on the scalar
+equation $(\pa_z+\sigma_z)v_{\bar z}=-F_j/4$, is
+\[
+ \frac{\ee^{h(y)-h(x)}}{\pi(\bar x-\bar y)}
+\]
+with Euclidean area in $y$, up to a smooth kernel. Indeed
+$\pa_z(1/(\pi\bar z))=\delta_0$ \cite[p.~2]{abel}. Patching this local inverse with
+a partition in the source coordinate and cutoffs equal to one nearby
+leaves smooth errors. Applying the exact inverse to these errors and
+subtracting projection onto its finite smooth kernel still gives
+smooth kernels, by elliptic regularity in both variables (the local
+inverse and its transpose map smooth data to smooth data). A smooth
+kernel contributes $O(n^{-2})$ by stationary phase in both variables,
+improved to $O(n^{-3})$ when the test vanishes at every critical point.
+
+\paragraph{The diagonal calculation.}
+Away from critical points the first two local coefficients of
+$v^0_{\bar z}$, when paired with a test near the diagonal, are
+\begin{equation}
+ \frac{a}{nG}-\frac{1}{n^2G}(\pa_z+\sigma_z)(a/G),
+ \qquad a=-F_j/4,\quad\gamma_n=G\,\dd z . \label{outercoeff}
+\end{equation}
+For example, insert this expansion with one extra term into the
+equation for a compactly supported source away from the zeros.
+The residual is $O_{L^2}(n^{-3})$, and the projection of the
+approximate solution after multiplication by $E$ is rapidly decreasing
+by nonstationary phase. This also accounts for the smooth part
+off such source patches.
+
+At a zero the local integral, writing $x,y$ as complex coordinates and
+$u=x-y,\ m=(x+y)/2$, has phase
+$\exp[-n(mu-\bar m\bar u)]$. The amplitude apart from $1/(\pi\bar u)$ is
+\[
+ H(m,u)=b_0(m+u/2)a(m-u/2)
+        \exp[h(m-u/2)-h(m+u/2)]
+\]
+with smooth local cutoffs understood. Here $b_0$ is the test
+coefficient including the factor $-2\ii$ from the wedge. The cutoffs
+are constant in a neighborhood of the critical pair and the test is
+$-2\ii(\chi_n)_z$ there in the vanishing case. Substitute $u=w/n$
+and Taylor expand $H$ in its second variable through linear order
+before integrating in $w$. The prefactor is $1/n$. The error is
+$O(n^{-3})$ by integrating in $m$ first. Indeed all fixed $m$ derivatives
+of the Taylor remainder are bounded by $C|w|^2/n^2$ on a fixed compact
+$m$ set, and integration by parts gives arbitrary decay in $w$.
+
+For clarity the three distributional integrals in $w$ against
+$\exp[-(mw-\bar m\bar w)]$ are
+\begin{equation}
+ \frac1{\pi\bar w}\ \mapsto\ \frac1m,\qquad
+ \frac{w}{\pi\bar w}\ \mapsto\ {\rm pv}\,\frac1{m^2},\qquad
+ \frac1\pi\ \mapsto\ \pi\delta_0(m).
+ \label{transforms}
+\end{equation}
+The last is Fourier inversion in two real variables with frequency
+scale two. The first follows by applying $\pa_{\bar m}$, using the
+last identity and homogeneity of degree $-1$. The second follows by
+applying $-\pa_m$ to the first, with circular principal value.
+The leading integral is therefore $\int H(m,0)/m$. The next one is
+\[
+ {\rm pv}\int\frac{H_u(m,0)}{m^2}\,\dd^2m
+      +\pi H_{\bar u}(0,0).
+\]
+For the first term $H_u=(b_0' a-b_0 a')/2-h'b_0 a$ on the diagonal,
+where prime denotes $\pa_m$. Integrating by parts in the circular
+principal value gives precisely the second expression in
+\eqref{outercoeff} against $b_0$. Here we use
+$\pa_m({\rm pv}\,m^{-2})=-2\,{\rm fp}\,m^{-3}$ with circular
+excision, obtained by angular integration at the inner boundary.
+Cutoffs near the diagonal can be placed on $a$, with the output
+cutoff one there. Summing gives \eqref{outercoeff} on the punctured
+surface with circular excision at the zeros. For the vanishing test,
+$\pb\chi_n=F$ gives $\pa_{\bar z}(\chi_n)_z=F_j/(2\ii)$.
+Thus $H_{\bar u}(0,0)=F_j(0)^2/8$. This yields the extra local term
+$\pi F_j(0)^2/8$, or $\pi F_j(p_j)^2/(8|\gamma_n'(p_j)|^2)$
+in arbitrary holomorphic coordinates.
+
+\paragraph{Correction, norms and the remaining terms.}
+These scalar estimates show that $nv^0-\pb w_{\gamma_n}(F)$
+is $O(n^{-1})$ in some $H^{-M}$ with $M$ fixed and large. Indeed
+the coefficient $a/G$ is exactly the local coefficient of
+$\pb w_{\gamma_n}(F)$ and the remainder bounds above use only a
+finite number of smooth seminorms of the test. This weak derivative
+has size $O(1/|z|)$ near each zero, uniformly bounded in $L^{4/3}$,
+hence in $H^{-1/2}$. There is no point mass in the first derivative
+of the bounded ratio, by excising a circle. Since $nv^0$ is
+$O(\sqrt{\log n})$ in $L^2$, interpolation gives convergence with
+a power rate in $H^{-1}$. The correction from $v^0$ to $v$ has the
+form $E^{-1}\sum t_l\nu_l(\sigma)$ as before. All holomorphic test
+pairings of the leading derivative vanish. Thus $t_l=O(n^{-1})$
+by the $O(n)$ matrix inverse applied to $O(n^{-2})$ pairings.
+The correction times $n$ goes to zero in $H^{-1}$ with a power
+rate by the smooth oscillatory estimate. It contributes $O(n^{-3})$
+against $\chi_n$, since $\chi_n$ vanishes at the critical points.
+In particular $\|\nabla u_b\|_2=O(\sqrt{\log n}/n)$.
+Apply the inverse of $\pb$ on its range. The difference between
+$w_{\gamma_n}$ and $w_\gamma$ in $L^2$ is also polynomially small
+by boundedness on disks of radius $n^{-1/4}$ and the quotient rule
+on their complement. This proves the first limit.
+
+The leading scalar term is $\int F w_{\gamma_n}(F)=0$ by parity.
+For the next term write $\widetilde w=\chi_n/(2\ii\gamma_n)$.
+In the chosen coordinates $b_0=4G\widetilde w$ and $a/G=\pa_{\bar z}
+\widetilde w$. Thus the second bulk coefficient is
+\[
+ -4\int_X\widetilde w(\pa_z+\sigma_z)
+                  \pa_{\bar z}\widetilde w\,\dd^2 z
+ =4\int_X(\pa_z\widetilde w)(\pa_{\bar z}\widetilde w)\,\dd^2z
+\]
+in conformal charts with circular excision. The $\sigma$ term
+integrates to zero since $\sigma$ is holomorphic and
+$\widetilde w^2$ is bounded. For the other boundary term, near
+a zero $\widetilde w=A+B\bar z/z+O(|z|)$ with bounded derivative
+of the remainder. The product $\widetilde w\,\pa_{\bar z}\widetilde w
+\,\dd\bar z$ has zero leading angular average on each circle.
+This justifies the integration by parts. The leading degree $-2$
+term of the final integrand has zero angular average as well, and
+the rest is $O(1/|z|)$. This defines the finite part, continuously
+in $\gamma_n$, independent of the choice of holomorphic coordinate
+since circles change by a scale and a relative $O(|z|)$ perturbation.
+Together with the local term this proves \eqref{oddexp} and its
+scaling assertions.
+\end{proof}
+
+\paragraph{A local normalization check.}
+For $G=z$ and $h=0$, test the local kernel with
+$b_0(x)=-\bar x\exp(-|x|^2)$ and $a(y)=-\exp(-|y|^2)/4$ on the plane.
+The integral is exactly $\pi/[8(n^2+1)]$. In $(m,u)$ coordinates
+the term proportional to $\bar m/\bar u$ vanishes by angular
+integration after taking the Gaussian transform in $m$ and the
+remaining term is a Gaussian integral. Thus the scaled limit is
+$\pi/8$, independently checking the point coefficient. For
+$n=0,1/2,1,2,4,8,16$ polar quadrature using the angular $J_0$
+integral \cite{theta} and Cartesian Hermite quadrature after a
+one-dimensional Gaussian transform agree with the exact integral
+within $7.6\times 10^{-15}$ in absolute error.
+
+\subsection{Isolating the odd component of the measured root}
+
+Let $b=\lambda_n+\sigma$ as above and add an antiholomorphic tilt
+$\beta/n$ with fixed $\beta$. For the moment use $\beta$ in a small
+open neighborhood of zero. In the invariant area the eigenvalue
+equation at spectral parameter $\lambda$ becomes
+\begin{equation}
+ \begin{gathered}
+ \big[A_S(b)+T_n+W+o\big]h=0,\qquad
+ T_n=-2\beta^\sharp\cdot\nabla/n,\\
+ W=\frac{((q_U-\lambda)\vol)^+}{\dd S}-2(b,\beta)_S/n,\qquad
+ o=\frac{O_U-\lambda D}{\dd S}.
+ \end{gathered}
+ \label{betaeq}
+\end{equation}
+The letter $o$ here denotes an odd function, and $W$ is even. All
+metric operations on the right use $\dd S$. In particular
+$\beta$ is odd under pullback, just as $b$ is. Both $T_n$ and
+$A_S(b)$ kill constants and have zero-mean range. On the mean-zero
+space put
+\[
+ R=R_S(b),\qquad K=R(I+T_nR)^{-1},\qquad
+ P h=h-\av h_S .
+\]
+We have $\|K\|=O(\log n/n)$ by \eqref{moving} and
+$\|T_n R\|=O(\sqrt{\log n}/n)$. Bilinear transposition gives
+$K^\tr=\iota^* K\iota^*$. Below, inverses on functions are understood
+to act after $P$.
+
+For $h$ of mean one and $H=W+o$ the remaining scalar equation is
+\begin{equation}
+ 0=\av{H}_S-\av{H K H}_S+\av{H K(H K H)}_S
+              +O((\log n/n)^3). \label{scalar}
+\end{equation}
+This is the Neumann expansion of the exact mean equation, converging
+uniformly for $\lambda,\beta$ in fixed bounded sets for large $n$.
+The first scalar term is $\av{q_U}-\lambda-2\av{(b,\beta)_S}_S/n$.
+Thus the exact equation has a unique bounded root near
+\[
+ \lambda_0=\av{q_U}-2\av{(\gamma,\beta)_S}_S,\qquad
+ \lambda=\lambda_0+O(\log n/n).
+\]
+Indeed take a fixed large disk and use Rouch\'e's theorem, with a
+uniformly invertible mean-zero block. At $\beta=0$ this is the root
+obtained from the original path. Continuing in $\beta$ within any
+fixed ball thus gives the same root for $U,V$ by equality of the
+full germ and the Fredholm argument of Section~\ref{full}. We may
+work on a ball containing any prescribed finite list of $\beta$.
+Theorem~\ref{recover} gives exactly the same $W$ for both potentials
+at this common $\lambda$.
+
+\paragraph{Cancellation in the scalar equation.}
+Terms with an odd number of occurrences of $o$ cancel within each
+degree, by transposition followed by $\iota$. The quadratic difference
+therefore depends only on $\av{o K o}_S$. Here one can replace $K$
+by $R$ with error $o(n^{-2})$. Indeed $K-R=-K T_n R$, and
+$\|\nabla R o\|_2=O(\sqrt{\log n}/n)$ by the proof of
+Lemma~\ref{oddinv}. Its expansion \eqref{oddexp} applies with the
+limiting source $F=O_U-\lambda_0D$, since $o$ lies in a fixed
+finite-dimensional space of odd smooth functions and the scaled
+quadratic forms converge there by polarization.
+
+The cubic terms with two odd factors are
+\[
+ \av{(K^\tr o)W(Ko)}_S+2\av{W K(o\,K o)}_S .
+\]
+Let $w=w_\gamma(F)$, $W_0=\lim W$ and $o_0=F/\dd S$.
+By Lemma~\ref{oddinv}, $nKo\to w$, $nK^\tr o\to-w$ with a power
+rate, using $K-R=O((\log n)^{3/2}/n^2)$ and the parity of $w$.
+The first scaled term tends to $-\av{W_0w^2}_S$.
+In the other term $n(o\,K o)$ may be replaced by $o_0w$ since
+$\norm{nK}=O(\log n)$. We claim
+\begin{equation}
+ nK(o_0w)\longrightarrow \tfrac12 P(w^2)\quad\text{in }L^2 .
+ \label{quadtransport}
+\end{equation}
+Here the input is bounded but may not be smooth. The leading transport
+operator $L_\gamma=-2\gamma^\sharp\cdot\nabla$ satisfies
+$L_\gamma w=o_0$ weakly, by the definition of $w$.
+Smooth $w^2/2$ by multiplying by cutoffs vanishing in disks of radius
+$\delta=n^{-1/4}$ about the zeros and equal to one outside twice
+those disks, then subtract the mean. Denote the result by $v_\delta$.
+Since $|\gamma|=O(|z|)$, $\nabla w=O(1/|z|)$ and
+$\nabla^2 w=O(1/|z|^2)$ there,
+\[
+ \|(A_S(b)+T_n)v_\delta/n-o_0w\|_2
+ \ \le C(\delta+n^{-1}\delta^{-2}).
+\]
+The leading cutoff derivative is bounded on a set of area $O(\delta^2)$.
+The remaining terms use $b-n\gamma=O(1)$. Apply $nK$ to the error
+and let $n$ grow. This proves \eqref{quadtransport}.
+As $\av{W_0}_S=0$ by the choice of $\lambda_0$, the second scaled
+term tends to $\av{W_0w^2}_S$ and cancels the first.
+
+\paragraph{The local squares.}
+Subtract \eqref{scalar} at the common root for $U,V$ and multiply
+by $n^2$. Only the difference of the two limits in \eqref{oddexp}
+remains, for $F=O_U-\lambda_0D$ and $O_V-\lambda_0D$. We may prescribe
+$\lambda_0$ by choosing $\beta$ proportional to $\bar\gamma$.
+Repeat with $\ii\gamma$ and $-\ii\beta$. The integral terms reverse
+sign and the point terms agree. Adding gives
+\begin{equation}
+ \sum_{p_j:\gamma(p_j)=0}
+ \frac{(O_U-\lambda_0D)_j^2-(O_V-\lambda_0D)_j^2}
+      {|\gamma'(p_j)|^2}=0. \label{squares}
+\end{equation}
+The subscript denotes the density coefficient at the indicated zero.
+This holds for any simple-zero differential and any fixed $\lambda_0$.
+
+We finish by separating the pairs in \eqref{squares}.
+On an affine hyperelliptic chart take
+$\gamma=\prod_{\ell=1}^r(x-x_\ell)\,\dd x/y$, $y^2=P(x)$, with
+distinct unbranched $x_\ell$. The two points over a root have
+opposite odd densities and the same squared weight. Write
+$G(x)$ for $|P(x)|$ times the numerator in \eqref{squares} on
+either sheet in the $x$ coordinate. Then
+\[
+ \sum_{j=1}^r G(x_j)\prod_{k\ne j}|x_j-x_k|^{-2}=0 .
+\]
+For $r=1$ this reads $G(x_1)=0$. For $r\ge2$, let $x_2$ tend to
+$x_1$ after multiplying by $|x_1-x_2|^2$. The two surviving terms
+are equal with nonzero weight, again giving $G(x_1)=0$.
+By continuity the numerator vanishes everywhere. Comparing the
+constant and linear coefficients in $\lambda_0$ proves the two
+identities of Theorem~\ref{magnitude}.
+
+Where $D$ is nonzero these identities give $O_U=O_V$. Otherwise
+$O_V=\pm O_U$ pointwise. If $O_U$ has no flat zero, the sign is
+global. In fact the closures of the positive and negative choices
+on $\{O_U\ne0\}$ are disjoint since all derivatives of $O_U$ would
+vanish at a common point. Their union is $X$, which is connected.
+A global minus sign with a nonzero odd density of this kind requires
+$D=0$ everywhere. Then $\iota$ is an isometry and
+$q_V=q_U\circ\iota$. Simplicity of the ground state proves the
+conclusions, including the case $O_U=0$.
+\hfill$\square$
+
+\subsection{Two moving pairs determine the relative sign}
+
+\begin{theorem}[All smooth targets in genus at least three]\label{pairs}
+If $g\ge3$, the full marked winding germ of every sufficiently small
+smooth target determines it among all smooth potentials up to constants
+and isometry. The only possible extra choice on a hyperelliptic surface
+is composition with $\iota$ when that involution is an isometry.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{recover} only the hyperelliptic case remains.
+Use the other part of \eqref{oddexp}. The finite-part Dirichlet
+integrals for $O_U-\lambda_0D$ and $O_V-\lambda_0D$ coincide for
+every fixed $\lambda_0$ and every simple-zero $\gamma$ by subtraction
+of the local squares. By polarization the cross Dirichlet integral
+vanishes for
+\[
+ F=O_U-O_V,\qquad G=O_U+O_V-2\lambda_0D .
+\]
+By Theorem~\ref{magnitude}, $F G=0$ pointwise. We prove that one of
+$F,G$ must vanish identically. Suppose otherwise and choose disjoint
+small disks $A,B$ in the unbranched part of the base sphere with
+$F\ne0$ above $A$ and $G\ne0$ above $B$. Then $G=0$ above $A$ and
+$F=0$ above $B$.
+
+Take
+$\gamma=(x-a)(x-b)P_0(x)\,\dd x/y$ with $a\in A$, $b\in B$ and
+the other $r-2$ distinct roots fixed outside the closed disks and
+away from branch points. The even functions $w_\gamma(F)$ and
+$w_\gamma(G)$ descend to the base sphere. In unbranched coordinates
+put
+\[
+ h_F(x)=-y(x)F_x(x)/4,\qquad
+ H_F(x)=\frac{h_F(x)}{(x-a)(x-b)P_0(x)} ,
+\]
+where $F_x$ is the density in the $x$ chart on the chosen sheet.
+The sign changes cancel, so this is independent of the sheet.
+Then $\pa_{\bar x}w_\gamma(F)=H_F$ on the sphere in that chart,
+with the same equation for $G$. These identities extend weakly
+across the exceptional points. At a root the ratio defining $w$
+is bounded with derivative $O(1/|x-a|)$ in the corresponding
+coordinate. At a branch point $w$ lifts to a smooth even function,
+so the descended function has bounded first derivatives off the
+point in a local base chart, by Taylor expansion in the square-root
+coordinate. We may take infinity unbranched and distinct from the
+roots, and $H_F,H_G=O(|x|^{-2})$ there.
+
+For $a,b$ in the two disks the cross Dirichlet integral is ordinary
+and can be written
+\begin{equation}
+ -\frac{8}{\pi}\int_{\mathbb C^2}
+       \frac{H_F(x)H_G(t)}{(x-t)^2}\,\dd^2x\,\dd^2t=0.
+ \label{pairintegral}
+\end{equation}
+Indeed integration by parts identifies the two cross terms, since
+at each root at least one function is continuous with bounded
+gradient locally if its source vanishes there. More explicitly,
+when a smooth source vanishes at the center, the expansion
+$A+B\bar z/z+O(|z|)$ has $B=0$ and the derivative is bounded.
+The boundary integral of a constant times an exact differential
+vanishes, and the remaining boundary error tends to zero.
+The cross integral upstairs equals
+$8\int H_F\,\pa_x w_\gamma(G)\,\dd^2x$ by conformal invariance
+and degree two. The Cauchy kernel gives
+$\pa_x w_\gamma(G)=-\pi^{-1}\int H_G(t)/(x-t)^2\,\dd^2t$
+where $H_F(x)\ne0$, since $H_G$ vanishes in a neighborhood of
+such a point. This follows directly by the Cauchy integral formula
+with a large outer circle and small excisions at the exceptional
+points. The differentiated outer contribution tends to zero.
+
+Here is an absolute convergence check, including for supports
+with touching closures. Near an unbranched point the smooth functions
+$h_F,h_G$ satisfy
+$|h_F(x)h_G(t)|\le C_m|x-t|^m$ for every $m$ on compact sets,
+since all derivatives of one vanish wherever the other is nonzero.
+The remaining simple factors $1/|x-a|,1/|t-a|$ are separately
+integrable. Near a branch value take $x=z^2,t=w^2$ centered there,
+choosing signs so $|z-w|\le|z+w|$. Up to bounded smooth factors
+$H_F(x)=O(|F_z(z)|/|z|)$ with $F_z$ the upstairs density, and
+likewise for $G$. The product of upstairs densities is
+$O(|z-w|^m)$ and $|z-w|^2\le|x-t|$. Thus even after division
+by $|x-t|^2$ the residual singularities are integrable by taking
+$m=4$. At infinity use inversion, under which the Cauchy derivative
+kernel times $\dd x\dd t$ is invariant. These estimates also
+give local integrability in the parameters $a,b$, by the same
+simple-pole bounds or by integrating in the parameters first.
+
+Now take the distributional derivative $\pa_{\bar a}\pa_{\bar b}$
+of \eqref{pairintegral} on $A\times B$. Only the factor $1/(x-a)$
+can contribute to the first derivative because $H_G$ vanishes on
+$A$. Only $1/(t-b)$ contributes to the second. More formally use
+cutoffs on slightly larger disks where the opposite source vanishes,
+then test on smaller disks. The differentiated part has $x,t$ in
+separated disks and no diagonal singularity. Using
+$\pa_{\bar a}(x-a)^{-1}=-\pi\delta_x(a)$ we obtain
+\[
+ \frac{8\pi\,h_F(a)h_G(b)}{(a-b)^4P_0(a)P_0(b)}=0 .
+\]
+This contradicts the choice of disks. Thus if $F$ is nonzero,
+$G$ must vanish identically for every $\lambda_0$. Taking two
+values gives $D=0$ and $O_U=-O_V$. The conclusion follows as in
+Theorem~\ref{magnitude}.
+\end{proof}
+
+\paragraph{Checking the mixed derivative.}
+In the plane take $P_0=1$ and two unit-mass radial densities
+$h_F,h_G$ in disjoint disks centered at $p,q$, proportional to
+$(1-\rho^2)^2$ for normalized radius $\rho<1$ and zero outside.
+Around each disk integrate the left side of \eqref{pairintegral}
+counterclockwise in its own pole, dividing by $2\pi\ii$ each time.
+The two residues give opposite denominators $x-t$ and $t-x$.
+The mean-value formula in each disk then gives $8/(\pi(p-q)^4)$,
+also obtained by integrating the mixed derivative divided by $\pi^2$.
+Two direct product quadratures on four pairs of disks have maximum
+relative error below $1.7\times10^{-15}$. This tests the planar
+kernel calculation. The test densities are independent of any
+surface model.
+
+\subsection{The order at which an invisible perturbation appears}
+
+\begin{corollary}[Second-order separation]\label{twoder}
+In every genus $g\ge2$, let $U$ satisfy the smallness condition of
+Theorem~\ref{recover}. Along any smooth curve through $U$ with
+nonconstant velocity, the first two derivatives of the full marked
+germ cannot both vanish. In genus at least three, nonconstant
+first-order invisible velocities exist only if the surface is
+hyperelliptic, $\iota$ is an isometry and $U$ is invariant.
+In that case they are exactly the nonconstant odd velocities up to
+additive constants.
+\end{corollary}
+\begin{proof}
+Only the hyperelliptic case needs proof by Corollary~\ref{inf}.
+Replace the curve by its Taylor polynomial through the order in
+question, so all spectral quantities depend holomorphically on its
+parameter $t$ near zero. Suppose the germ is unchanged through order
+$k$, with $k=1$ or $2$. Write
+\[
+ q_{U(t)}\vol=q_U\vol+t F_1+t^2 F_2+O(t^3),\qquad
+ o_*=O_U-\lambda_0 D .
+\]
+The energy limit and the transverse derivative argument apply
+coefficient by coefficient through order $k$. In particular every
+$F_j$ with $1\le j\le k$ has zero integral and is odd. For clarity,
+the coefficients of the continued eigenvalue are unchanged on the
+selected paths by the identity theorem. The estimate leading to
+\eqref{testb} has a leading term linear in the transformed potential,
+and the uniform error for small complex $t$ stays $o(1)$ upon
+coefficient extraction. Thus the interpolation argument applies to
+each coefficient separately.
+
+In \eqref{scalar} use the root at $t=0$ in place of the moving root.
+Through order $k$ this substitution leaves the equation unchanged.
+In particular $W$ is fixed to this order. The expansions and
+cancellation giving \eqref{squares} apply to these coefficients.
+Indeed the Neumann remainder is uniform on a fixed small complex
+$t$-disk and the quadratic and cubic limits use a finite span of
+smooth inputs, so polarization suffices. Rotation and separation
+of the zeros give
+\[
+ o_* F_1=0,\qquad
+ F_1^2+2o_*F_2=0\quad\text{if } k=2 .
+\]
+At a point with $F_1\ne0$ the first identity forces $o_*=0$,
+contradicting the second for $k=2$. Hence $F_1=0$ for $k=2$,
+forcing constant velocity by the equation $L_Uv=0$.
+
+For $k=1$ the first identity holds for every $\lambda_0$.
+The cross Dirichlet integral of $F_1$ and $o_*$ vanishes as well,
+by the same coefficient extraction before rotation. When $g\ge3$
+the two-disk argument shows that if $F_1\ne0$ as a density,
+$o_*$ must vanish identically for every $\lambda_0$.
+Thus $D=O_U=0$. The metric is invariant and so is $U$ by ground-state
+simplicity. Since $L_U$ now commutes with $\iota$, oddness of
+$F_1=-\tfrac12(L_Uv)\vol$ forces the even part of $v$ to be constant.
+Conversely at such a target evenness in the winding variable and
+the isometry give $\Lambda_{U+t v}=\Lambda_{U-t v}$ for odd $v$.
+\end{proof}
+
+\section{A genus-two check}\label{example}
+
+Let $z=x+\ii y$ on the square torus, $a=1/4$, and
+$T(z)=\vartheta_1(\pi z\mid\ii)$. Consider the smooth compact
+normalization of
+\[
+ Y^2=F(z)=\frac{T(z-a)T(z+a)}{T(z)^2}.
+\]
+Theta quasi-periodicity \cite{theta} makes $F$ elliptic. Its simple
+zeros at $\pm a$ and double pole at zero give a connected double cover
+of genus two by Riemann--Hurwitz. The two independent holomorphic forms
+are $\dd z$ and $\dd z/Y$. A smooth metric is the sum of their squared
+moduli, interpreted as a conformal metric, with arbitrary overall
+normalization. The involution $(z,Y)\mapsto(-z,Y)$ acts by $-I$ on
+both forms and is an isometry. It is the hyperelliptic involution,
+distinct from the deck map $(z,Y)\mapsto(z,-Y)$.
+
+\paragraph{Quadratic splitting on real data.}
+For $U=t\sin(2\pi x)$ this isometry sends $U$ to $-U$. The full
+linearization vanishes at zero for this velocity. For the pulled-back
+forms $\dd x,\dd y$, the minimizing representatives in
+\eqref{variance} are $\ee^U\dd x/I_0(t)$ and $\dd y$.
+The first differs from $\dd x$ by an exact periodic differential and
+both are weighted co-closed. This holds in torus charts by conformity
+and extends smoothly across the branch points. Dividing the two
+Dirichlet integrals cancels the normalization of the invariant law.
+Thus, with $I_0$ the modified Bessel function \cite{theta},
+\begin{equation}
+ \frac{B_{\dd y}(U)}{B_{\dd x}(U)}
+   =I_0(t)^2=1+\tfrac12t^2+O(t^4),\qquad
+ \int_X|\nabla U|^2\,\vol=4\pi^2 t^2 .
+ \label{bessel}
+\end{equation}
+This particular splitting is already visible in the covariance,
+unlike the examples of Proposition~\ref{match}.
+
+\paragraph{Why a single sequence of offsets can fail.}
+Choose $\theta=2\pi x$, $\alpha=\ii\pi\dd z$. The complementary form is
+$\xi=\dd z/Y$ by deck parity. For $s$ off the exceptional set a frame
+for $N_s$ is
+\[
+ \nu_s=b_s(z)\overline{\xi},\qquad
+ b_s(z)=\ee^{2\pi s y}\frac{T(\bar z+\ii s)}{T(\bar z)} .
+\]
+Both torus translations preserve $b_s$. Its possible pole over zero
+cancels against the zero of $\overline{\xi}$ and
+$(\pa_z+\ii\pi s)b_s=0$ off that pole. The pullbacks of $\dd x,\dd y$
+have primitive joint periods, since a lifted loop can switch sheets by
+a small loop around a branch value with zero base homology. Hence here
+$\mathcal L=\mathbb Z+\ii\mathbb Z$. At $s=0$ we use the limiting
+one-dimensional frame, not the full two-dimensional kernel.
+
+With the harmless global factor $-4\ii$ removed from $B_n(s)$,
+\eqref{station} reads
+\begin{equation}
+ n\int_{\mathbb T^2}\frac{\ee^{-2\pi\ii n x} b_s(z)}{|F(z)|}
+ \,\dd x\dd y =
+ \frac{\ee^{-2\pi\ii n a} b_s(a)+\ee^{2\pi\ii n a} b_s(-a)}
+ {|F'(a)|}+O(n^{-1}). \label{num}
+\end{equation}
+The coefficient also follows from the two-dimensional Fourier
+transform of $1/|z|$ near each branch value. At $s=0$ the leading
+term cancels for odd $n$. At $s=\ii/2$ it cancels for even $n$ by
+$T(z+1)=-T(z)$ and oddness. The offset $s=0.23$ in Fig.~\ref{fig}
+keeps both leading magnitudes away from zero numerically.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{winding.pdf}
+\caption{A check on the double cover. Left and middle show the normalized
+projection on the left of \eqref{num}, with the two parity limits dashed.
+The right panel compares a Fourier minimization of the real variances to
+\eqref{bessel}. Points use deterministic quadrature.}
+\label{fig}
+\end{figure}
+
+Two Duffy quadratures centered at the branch values differ by at most
+$1.65\times10^{-11}$ in 72 complex projections through $n=128$.
+For $n\ge95$ in the table the maximum discrepancy from the leading
+term is $0.00431$ or less. A 20-mode sine and cosine minimization
+with 512 periodic nodes agrees with the variance ratio in 51 cases
+to $3.6\times10^{-15}$. These are numerical comparisons of prescribed
+formulas. They do not certify continuation from noisy data.
+
+\section{Which winding covariances identify Brownian motion?}\label{covclass}
+
+Fix a complex subspace $W\subset H^0(X,K_X)$ of dimension $m\ge1$.
+The recorded real currents are the real and imaginary parts of a
+basis $\omega_i$ of $W$. Thus we can record any collection of
+conjugate pairs, up to the full $2g$ currents. Write $D(\rho)$ for
+half the asymptotic covariance on this real space, as in
+\eqref{variance}. In a conformal chart write $\omega_i=b_i\,\dd z$
+and $\vol=r\,\dd x\dd y$. Consider the following test on the known
+metric by seeking the identity
+\begin{equation}
+ r(z)=\sum_{ij}H_{ij}b_i(z)\overline{b_j(z)}
+ \quad\text{everywhere, for a fixed Hermitian matrix }H .
+ \label{metricspan}
+\end{equation}
+This is coordinate invariant and uses no unknown potential. The
+matrix, if it exists, is unique by the polarization argument after
+Theorem~\ref{targets}. It need not be positive semidefinite.
+
+\begin{theorem}[The covariance test]\label{covtest}
+For the full $2g$ currents the following are equivalent.
+\begin{enumerate}
+\item Condition \eqref{metricspan} holds.
+\item In a neighborhood of $\rho=1$ the equality $D(\rho)=D(1)$
+forces $\rho=1$.
+\end{enumerate}
+For this full space, if \eqref{metricspan} holds, there are $c,\delta>0$ such that
+\begin{equation}
+ \|D(1+h)-D(1)\|\ \ge c\av{h^2}
+ \qquad(\av h=0,\ \norm h_\infty<\delta).
+ \label{covstable}
+\end{equation}
+The exponent two is sharp. For an arbitrary $W$ the following two statements hold.
+If \eqref{metricspan} holds with $H\ge0$, exact uniqueness holds
+for all smooth positive densities of mean one, with the bound
+\eqref{covstable} on each fixed upper-bounded class.
+If \eqref{metricspan} fails, a smooth curve through $\rho=1$ with
+nonzero velocity has \emph{exactly} the Brownian covariance all along it.
+\end{theorem}
+
+In particular the answer for the full covariance can be read off from
+the area form. In a fixed conformal class the exceptional metrics
+satisfying \eqref{metricspan} for the full space belong to a real
+$g^2$-dimensional linear space of areas. The others form an open dense
+set in smooth positive areas. For the exceptional metrics with $H\ge0$ the minimum
+number of conjugate pairs needed for local identification is
+$\operatorname{rank}H$ for the full basis. Indeed a representation
+using $m$ pairs gives rank at most $m$, and diagonalization attains
+the rank. A single pair cannot suffice because of zeros. For $g=2$
+the canonical map is onto $\mathbb P^1$, so positivity of $r$ forces
+$H>0$ in the full space. To realize an indefinite $H$ for $g\ge3$,
+choose two differentials without common zeros and subtract a small
+multiple of the squared modulus of a third independent one from the
+sum of the first two squared moduli.
+
+\subsection{The bound for a signed combination of variances}
+
+Extend $D$ complex bilinearly. Its entries on
+$(\omega_i,\bar\omega_j)$ and $(\omega_i,\omega_j)$ form a Hermitian
+and a complex symmetric matrix. These constitute all the real data.
+Denote by $L(h)$ the linear variation in the first matrix. It has
+entries $2\int h b_i\bar b_j\,\dd x\dd y/\operatorname{area}(X)$
+in conformal coordinates, with partitions understood. The linear
+variation of the second matrix vanishes. Write $P_{\rm har}$ for
+harmonic projection, $\langle a,b\rangle_0=\av{(a,b)}$ bilinearly.
+The exact defect from the linear trial value for currents $\xi,\eta$ is
+\begin{equation}
+ D(1)(\xi,\eta)+\av{h(\xi,\eta)}-D(1+h)(\xi,\eta)
+  =\langle P(h\xi),(I+P h)^{-1}P(h\eta)\rangle_0 .
+ \label{exactdefect}
+\end{equation}
+Here $P h$ on the exact subspace means projection after multiplication.
+This follows by completing the square in \eqref{variance}. For
+$\|h\|_\infty\le\delta<1/2$, replacing the inverse by $I$ costs
+$O(\delta\av{h^2})$ in these finitely many entries.
+
+On $(1,0)$ forms, Hodge star acts by $-\ii$ and exchanges exact
+and coexact projections. Consequently
+\begin{align}
+ 2\langle P(h\omega_i),P(h\bar\omega_j)\rangle_0
+ ={}&\av{h^2(\omega_i,\bar\omega_j)}\nonumber\\
+ &-\langle P_{\rm har}(h\omega_i),P_{\rm har}(h\bar\omega_j)\rangle_0 .
+ \label{hodgepair}
+\end{align}
+The harmonic projection of $h\omega_i$ is controlled by $\|L(h)\|$
+when $W$ is the full space. For a proper subspace it also involves
+the missing harmonic directions. First suppose $W$ is full. Set
+$d=\|D(1+h)-D(1)\|$ and $s^2=\av{h^2}$. Then
+$\|L(h)\|\le C(d+s^2)$ by \eqref{exactdefect}. Contract the Hermitian
+entries of the defect with $H$. The linear term vanishes by normalization,
+and \eqref{hodgepair} gives
+\[
+ s^2\le C d+C(d+s^2)^2+C\delta s^2.
+\]
+Indeed the first term on the right of \eqref{hodgepair} contracts
+to $2s^2$, and the absolute value of the harmonic contribution is
+bounded by $C\|L(h)\|^2$. Use $s\le\delta$ and $d=O(\delta)$ to
+absorb the quadratic error for small $\delta$. This proves
+\eqref{covstable}. Nonzero smooth mean-zero $h_0$ in the kernel
+of $L$ exist since this is a finite list of functionals.
+Along $t h_0$, \eqref{exp} gives the matching $O(t^2)$.
+
+When $H\ge0$ absorb the eigenvalues into the currents and drop
+zero weights so that $r=\sum|b_i|^2$. For $0<1+h\le M$ the right
+side of \eqref{exactdefect} on each conjugate pair is at least
+$\|P(h\omega_i)\|_2^2/M$. For a fixed smooth positive density
+the inverse on exact forms exists by coercivity. Moreover
+\[
+ \sum_i\|P(h\omega_i)\|_2^2
+ =\|h\|_2^2-\tfrac12\sum_i\|P_{\rm har}(h\omega_i)\|_2^2
+ \ge c_0\|h\|_2^2,\qquad \av h=0 .
+\]
+Indeed this nonnegative form is the identity minus a finite-rank
+operator. Its kernel consists of $h$ with every $h\omega_i$ harmonic
+by \eqref{hodgepair}. Such $h$ must be holomorphic by taking the
+ratio wherever a form is nonzero. The forms have no common zeros,
+so $h$ is constant. The gap on the mean-zero subspace follows.
+Summing the defects proves the asserted bound. For a proper $W$
+with a genuinely indefinite representation we make no sufficiency
+claim.
+
+\subsection{Matching even the dependent covariance entries}
+
+We prove the counterexamples when \eqref{metricspan} fails for
+any $W$. In this case the map $L$ from real smooth mean-zero functions
+onto Hermitian matrices is surjective. A dual obstruction would be a
+nonzero Hermitian contraction of $b_i\bar b_j/r$ equal to a constant.
+A nonzero constant contradicts the hypothesis, and a zero constant
+contradicts polarization. Choose a linear right inverse $J$ of $L$
+with smooth mean-zero values.
+
+It remains to control the complex symmetric data. For a complex
+symmetric test matrix $S$ write
+\[
+ Q_S(z,w)=\sum S_{ij} b_i(z)b_j(w),\qquad
+ B_S(h)=\sum S_{ij}\langle P(h\omega_i),P(h\omega_j)\rangle_0 .
+\]
+Simply sampling $Q_S(z,z)$ can miss whole equations, for example
+$b_1 b_3=b_2^2$ in the standard genus-three hyperelliptic basis.
+We use the order of vanishing of the bidifferential on the diagonal,
+a filtration also used for higher Gaussian maps \cite{frediani}.
+Here it will index distinct angular harmonics of a scalar density
+perturbation. All needed facts are proved below.
+
+Let $\mathcal S_d$ consist of matrices for which $Q_S$ vanishes to
+order at least $d$ along the diagonal. In local coordinates set
+\[
+ C_{S,d}(z)=\sum S_{ij} b_i(z)b_j^{(d)}(z),\qquad S\in\mathcal S_d.
+\]
+By symmetry only even orders occur (use midpoint and difference
+coordinates). Thus for even $d$ the kernel on $\mathcal S_d$ is
+$\mathcal S_{d+2}$. This filtration terminates because for fixed $z$ a nonzero
+differential in $w$ has at most $2g-2$ zeros with multiplicity,
+and $Q_S\equiv0$ forces $S=0$ by independence in each variable.
+Take bases of complements at the successive even orders. At each
+order the corresponding $C_{S,d}$ are linearly independent on any
+coordinate disk by analytic continuation. The matrices across all
+orders form one complex basis.
+
+\paragraph{The leading coefficient at every order.}
+In a disk take $\phi_\theta=x\cos\theta+y\sin\theta$,
+$\chi$ a real smooth compactly supported cutoff, and
+$h_N=\chi\cos(N\phi_\theta)$. Subtract the real $L^2$ projection
+onto the constants and the functions defining $L$. This changes
+$h_N$ by $O(N^{-k})$ in every fixed smooth norm for every $k$.
+For the corrected packet and $S\in\mathcal S_d$ with $d$ even,
+\begin{equation}
+ N^d B_S(h_N)=
+ \frac{2^d\ii^{\,d}\ee^{\ii(d+2)\theta}}{2\operatorname{area}(X)}
+ \int \chi^2 C_{S,d}\,\dd x\dd y+O(N^{-1}).
+ \label{packetall}
+\end{equation}
+Cross terms for finitely many packets of disjoint cutoff supports
+are $O(N^{-k})$ for every fixed $k$.
+
+Here is a local derivation. Write $P(h_N\omega_j)=\dd f_j$.
+By Hodge decomposition the $(1,0)$ part of $\dd f_j$ is half
+$h_N\omega_j$ minus half its harmonic projection. The latter
+projection decays faster than any inverse power, by integration by
+parts with every fixed harmonic form. For one exponential with
+phase $+N\phi_\theta$ write $a=\ii N\ee^{-\ii\theta}/2$.
+An approximation for $f_j$ modulo constants is
+\[
+ \tfrac12\ee^{\ii N\phi_\theta}
+ \sum_{k=0}^{K}(-1)^k a^{-k-1}
+       \pa_z^k(\chi b_j).
+\]
+Its $\pa$ derivative has residual $O_{L^2}(N^{-K-1})$ by telescoping.
+The entire differential has the same accuracy by ellipticity, or
+the equality of the two derivative norms on a closed surface.
+Negative frequency replaces $N$ by $-N$, and cosine takes half the
+sum. Pair with $h_N\omega_i$, removing the first $P$ by orthogonality.
+The local integrand is $2h_N b_i\pa_{\bar z} f_j$ with Euclidean area.
+All terms with fewer than $d$ derivatives on $b_j$ vanish under
+contraction. The first surviving term comes from $k=d$ when
+$\pa_{\bar z}$ hits the exponential. The frequency ratio is
+$\ee^{2\ii\theta}$ and averaging the product gives a factor of $1/2$.
+The oscillatory terms at twice the frequency decay to every order.
+This proves \eqref{packetall} with $K\ge d$. The compact support of
+each approximation, with $K$ arbitrary, proves the cross-term claim.
+
+\paragraph{A regular zero with positive weights.}
+Collect the limits in \eqref{packetall} into a vector, with real
+and imaginary parts of all basis tests as coordinates. First allow
+point evaluations in place of the integrals with $\int\chi^2=1$.
+No nonzero real linear functional is nonnegative on all these vectors.
+Indeed on fixing the point the functional is a trigonometric polynomial
+of zero mean. If nonnegative it must vanish. The distinct positive
+frequencies $d+2$ then separate the orders, and independence of the
+$C_{S,d}$ separates all tests. By taking a finite cover of the unit
+sphere of functionals by strict negative witnesses, choose a finite
+list whose convex hull contains zero in its interior. Move the points
+slightly so that all are distinct and take disjoint small cutoffs.
+The strict interior property persists. Thus there are strictly positive
+weights whose weighted vector sum is zero (first allot a sufficiently
+small positive weight to each vector). The vectors span the space.
+
+Let $k_N(u)$ be the sum of these corrected packets with coefficients
+$u_l$, and put
+\[
+ h=t k_N(u)+t^2 J(v),
+ \qquad v\text{ Hermitian}.
+\]
+Divide $D(1+h)-D(1)$ by $t^2$, and multiply the symmetric equations
+of order $d$ by $N^d$. For each fixed $N$ this extends smoothly
+through $t=0$ by \eqref{exp}. At $t=0$ the symmetric equations are
+independent of $v$ and converge in $C^1$ on bounded $u$-sets to the
+negative sum of the chosen vectors weighted by $u_l^2$. The positive
+square roots give a regular zero in the limit. Freeze surplus
+coefficients using any nonsingular minor. For sufficiently large
+\emph{fixed} $N$ a nearby regular zero exists by stability of a
+nonsingular zero, and the Hermitian equations then determine $v$
+with identity derivative. Finally solve in $t$ by the implicit function
+theorem. All covariances agree exactly, $1+h>0$ for small $t$, and
+the velocity is nonzero by disjointness and the positive limiting
+$L^2$ norms of the packets. This completes the proof of
+Theorem~\ref{covtest}. \hfill$\square$
+
+\section{What is lost when only the long-time rate is retained}\label{finiteblocks}
+
+This section changes the experiment. We keep the actual Stratonovich
+integrals of the \emph{known harmonic representatives} in consecutive
+blocks of fixed duration $T>0$ under stationarity. Boundary corrections
+now matter. In particular a current rounded to a period or modified
+by an exact differential defines a different experiment. No
+small-potential assumption is needed here.
+
+\subsection{Adjacent blocks and a statistical test}
+
+For a real harmonic $\eta$ let $Y_j^\eta$ be its integral on
+$[jT,(j+1)T]$. Put $\mu=\rho_U\vol/\operatorname{area}(X)$,
+$P_t=\exp(t L_U)$ and $b_\eta=-\eta^\sharp\cdot\nabla U$.
+Write $\lambda_*>0$ for a lower bound on the spectral gap of $-L_U$.
+
+\begin{theorem}[One adjacent covariance]\label{adjacent}
+For each $T>0$ the block moments satisfy
+\begin{align}
+ -\E_\mu Y_0^\eta Y_{k+1}^\xi
+   &= (m_\eta,P_{kT}m_\xi)_{L^2(\mu)},\qquad
+ m_\eta=\int_0^T P_s b_\eta\,\dd s,\quad k\ge0, \label{lag}\\
+ \frac{\E_\mu (Y_0^\eta)^2}{2T}
+   &= B_\eta(U)+T^{-1}(f_\eta,(I-P_T)f_\eta)_{L^2(\mu)} ,
+ \label{bias}
+\end{align}
+where $-L_U f_\eta=b_\eta$ and $\int f_\eta\,\dd\mu=0$.
+For a single $\eta$ the adjacent covariance vanishes exactly when
+$\eta^\sharp\cdot\nabla U=0$. For almost every $\eta$ in the real
+harmonic space this forces $U$ constant, simultaneously for all
+smooth $U$. For every nonzero $\eta$, the two consecutive tests for
+$\eta$ and $*\eta$ together have this property.
+\end{theorem}
+
+\begin{proof}
+By the It\^o drift for a harmonic form,
+$\E_x Y_0^\eta=m_\eta(x)=(I-P_T)f_\eta(x)$.
+Reversibility and oddness of the line integral make its conditional
+mean given the final state $-m_\eta$. Conditional independence gives
+\eqref{lag}. The minimizer in \eqref{variance} has
+$\operatorname{div}(\rho_U(\eta+\dd f_\eta)^\sharp)=0$.
+The corrected integral $Y_0^\eta+f_\eta(X_T)-f_\eta(X_0)$ is a
+martingale increment, orthogonal to functions of either endpoint by
+reversal. Taking variances proves \eqref{bias}. The multiplier
+$(1-\ee^{-T\lambda})/\lambda$ is positive on the positive spectrum,
+which proves the null criterion. The two conjugate forms span the
+cotangent space except at finitely many points.
+
+For a single current avoid the countable union of real hyperplanes
+$\int_c *\eta=0$ over nonzero integral homology classes $c$.
+If a smooth nonconstant $U$ were invariant, a regular level avoiding
+the finitely many zeros of $\eta$ would contain a circle tangent
+to $\eta^\sharp$. Orient it along the field. The period of $\eta$
+is strictly positive there, while the period of $*\eta$ is zero,
+a contradiction. Conversely any such nonsingular closed orbit permits
+a nonconstant smooth first integral. On a narrow annulus $*\eta$
+is exact since its period vanishes. Its primitive is a transverse
+coordinate and a smooth bump of this coordinate extends by zero.
+All such potentials give zero adjacent covariance. For example,
+take $*\eta$ with nonzero integral periods in $2\pi\mathbb Z$
+and a nonconstant smooth periodic function of its primitive.
+\end{proof}
+
+For a fixed $\eta$, the negative lag covariances form moments
+of the positive spectral measure of $m_\eta$ on $[0,1]$ under the
+map $\lambda\mapsto\ee^{-T\lambda}$. In particular set
+$S_\eta=-\E_\mu Y_0^\eta Y_1^\eta$.
+The bias in \eqref{bias} lies between $S_\eta/T$ and
+$S_\eta/[T(1-\ee^{-T\lambda_*})]$ by the spectral theorem. Also
+\begin{equation}
+ B_\eta(U)=
+ \frac{\E_\mu (Y_0^\eta)^2}{2T}
+ +\frac1T\sum_{k=0}^\infty\E_\mu Y_0^\eta Y_{k+1}^\eta .
+ \label{lagsum}
+\end{equation}
+This follows by summing the geometric series mode by mode.
+The remainder after $k=0,\ldots,K-1$ is bounded by
+$S_\eta\ee^{-KT\lambda_*}/[T(1-\ee^{-T\lambda_*})]$.
+These statistics use only lagged covariances. Even on the exact
+counterexample curves of Theorem~\ref{covtest}, the adjacent test
+for any measured conjugate pair detects every nonconstant member.
+
+\paragraph{One stationary trajectory.}
+For real symmetric weights $C$ write
+$Z_j=Y_j^\tr C Y_j/(2T)$ or $Z_j=-Y_j^\tr C Y_{j+1}$, where
+$Y$ lists the currents and $\eta_i$ are their forms. In either case
+there is a bound on the variance of the sample mean of $n$ consecutive
+terms, independent of the derivatives of the potential, given by
+\begin{equation}
+ \operatorname{Var}\bar Z\le
+ \frac{12T^2 A_C^2 a^2}{n}
+ \left(2l-1+\frac{2}{\ee^{\lambda_* T}-1}\right),
+ \quad A_C=\sum_{ij}|C_{ij}|\|\eta_i\|_\infty\|\eta_j\|_\infty .
+ \label{lagerr}
+\end{equation}
+Here $(l,a)=(1,1/(2T))$ for the first statistic and $(2,1)$
+for the second. To see the fourth-moment bound use the forward and
+backward martingale decomposition for line integrals (compare
+\cite{lyons}). The drift integrals agree on reversal and the
+Stratonovich integral changes sign, so $Y_j^\eta$ is half the
+difference of two martingale increments. Each has bracket density
+at most $2\|\eta\|_\infty^2$, hence fourth moment at most
+$12 T^2\|\eta\|_\infty^4$ by It\^o's formula for the fourth power.
+Use convexity and Cauchy--Schwarz for products. For lag $k\ge l$,
+conditioning at the two nearest endpoints and using the spectral
+gap bounds the absolute covariance by
+$\operatorname{Var}(Z_0)\ee^{-(k-l)T\lambda_*}$. Sum these bounds,
+including the overlapping terms. For $0<m\le\rho_U\le M$ one may
+take $\lambda_*=(m/M)\lambda_1(-\lap)$ by the variance principle.
+
+For a finite-block version of \eqref{covstable}, the bias in
+\eqref{bias} is $O(\av{h^2}/T)$ for $\norm h_\infty<\delta$.
+Indeed \eqref{exactdefect} bounds the energy of the corrector by
+$C\av{h^2}$, and Poincar\'e bounds its variance. Thus a sufficiently
+large \emph{fixed} $T$, depending only on the metric and currents,
+retains the local lower bound with half the constant. Under a
+positive semidefinite representation use its fixed weighted sum
+of variances. Each nonnegative trial defect is the corrector energy
+and the finite-time bias is at most the fraction
+$(1-\ee^{-\lambda_*T})/(\lambda_*T)<1$ of it, by \eqref{bias}.
+Hence in that case every $T>0$ works given the density bounds.
+
+Chebyshev's inequality with \eqref{lagerr} for the finitely many
+entries now gives fixed-error detection for
+$\|\rho_U-1\|_2\ge\epsilon$ in the local identifiable class with
+$n=O(\epsilon^{-4})$ blocks at fixed $T$. For the adjacent test
+alone and a fixed alternative shape $U=t v$ with
+$\eta^\sharp\cdot\nabla v\ne0$, the leading signal is
+\[
+ S_\eta=t^2\left\|\int_0^T\ee^{s\lap}
+         (\eta^\sharp\cdot\nabla v)\,\dd s\right\|_{L^2(\mu_0)}^2
+       +O(t^3),
+\]
+where $\mu_0$ is normalized area. This follows by the semigroup
+variation formula on the fixed smooth source and a bounded time
+interval. Thus $n=O(|t|^{-4})$ suffices on that ray.
+No uniform constant over shapes is asserted here.
+The power four is necessary in the separate experiment of independent
+centered Gaussian vectors with covariance $2D(\rho)$ whenever
+\eqref{covstable} holds. Take the linear-null direction in its proof.
+A covariance change of order $t^2$ has Gaussian relative entropy
+$O(t^4)$ per draw by the log determinant formula. Tensorization
+and Pinsker's inequality give the lower bound. This last argument
+does not furnish a lower bound for the finite-time path experiment.
+
+\subsection{How many exact block integrals recover the endpoints?}
+
+Keep the unrounded values in $k$ consecutive blocks for the same
+$m$ real harmonic forms. An endpoint decoder is a measurable function
+of these $mk$ numbers returning the $k+1$ ordered positions, with
+probability one. It may use the known geometry. Here generic means
+Lebesgue almost every choice in the indicated finite-dimensional
+real space. The following thresholds concern decoding from a
+\emph{single} such vector. They do not preclude inference from its
+law with fewer measurements.
+
+\begin{theorem}[Endpoint decoding]\label{decoder}
+For $g\ge2$ the minimum number of real harmonic currents allowing
+endpoint decoding is as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Blocks kept & Minimum & Qualification\\
+\midrule
+One & Five & Nonhyperelliptic surface\\
+One & Impossible & Hyperelliptic surface\\
+Two & Four & All surfaces\\
+Three or more & Three & All surfaces\\
+\bottomrule
+\end{tabular}
+\end{center}
+Generic choices attain all finite minima, for every positive block
+duration and every smooth potential. In particular the exact
+stationary law in each sufficient case determines $U$ up to a
+constant, globally, even in genus two. If $m<2g$ the generic
+decoder has no uniform robustness over all winding classes.
+\end{theorem}
+
+We give a direct proof. Almost-sure delay embeddings in deterministic
+dynamics, for example \cite{takens}, use a different data model.
+Here every tuple of endpoints is possible and the \emph{same}
+projection recurs in all blocks.
+
+\paragraph{Lifts and null sets.}
+Use the maximal free abelian cover $\widetilde X$. Integrating a
+basis of $2g$ harmonic forms from a base point gives a real analytic
+map $A:\widetilde X\to\R^{2g}$ in conformal coordinates. It is an
+immersion by base point freeness. Abel's theorem gives injectivity
+since modulo periods this is the Abel--Jacobi embedding, and periods separate
+the decks. Write $F=R A$ for the $m$-row real matrix of our currents.
+The measured increments are $F(x_j)-F(x_{j-1})$ for successive lifts.
+In charts one may fix the starting sheet and take countably many
+choices of the others. Each such choice has strictly positive joint
+density of endpoints, by the positive heat kernel on the connected
+cover and the positive stationary density downstairs. This statement
+uses an arbitrary starting lift over each initial chart. We can thus
+discard product-area null sets and countable unions of them.
+Once uniqueness holds outside such a set, a measurable decoder
+exists. For example restrict the domain of good tuples to a countable
+union of compact subsets of full measure in the chart copies. On a
+compact set the decoded base tuple depends continuously on the data
+when each fiber has a single base tuple, by compactness. Use the first
+compact image containing the observation.
+
+We detail a dimension convention. Real analytic rank and level
+conditions in charts can be covered by countably many analytic
+submanifolds on which the required maps have constant rank. For
+the uses here this follows by taking the open maximal-rank part
+and repeating on lower-dimensional charts. Indeed a nonidentically
+zero analytic equation has its zero set covered by regular zero
+hypersurfaces of suitable derivatives. At a zero take a first
+nonvanishing derivative and remove one differentiation. Restrict
+the equations anew to these hypersurfaces and use induction on
+dimension. Strict inequalities are open conditions. This also proves
+that an analytic subset of full dimension contains an open set.
+Images of charts of smaller dimension have zero volume, by local
+Lipschitz continuity.
+
+\paragraph{One interval.}
+If two ordered pairs of distinct base points have the same full
+difference, Abel's theorem gives
+$[x_1]+[y_0]\sim [y_1]+[x_0]$ on the base. Unequal effective divisors
+here give a degree-two function by cancellation (degree one is
+impossible). Thus on a nonhyperelliptic surface the pairs agree.
+For any two lifted pairs with nonzero vector difference of their
+full readings, equality after projection imposes $m$ independent
+linear conditions on $R$. The set of pairs of pairs and matrices
+has dimension at most $8+2gm-m$. For $m\ge5$ this projects to
+a null subset of $(R,x_0,x_1)$, giving sufficiency by Fubini.
+On a hyperelliptic surface reversing a path and applying $\iota$
+gives exactly the same readings with generically different endpoints
+because $\iota^*$ negates all forms. This sends each open sheet
+of endpoint tuples diffeomorphically to another and preserves the
+null sets. No metric invariance is needed.
+
+\paragraph{Translations of a projected surface.}
+For $m=3$ or $4$, competing tuples must satisfy
+\begin{equation}
+ F(y_j)-F(x_j)=c\in\R^m,\qquad j=0,\ldots,k . \label{shifts}
+\end{equation}
+For $c=0$ the pair dimension bound is now $4+2gm-m<2+2gm$ off
+the diagonal because $A$ is injective. Thus for generic $R$ and
+almost every $x$ there is no other $y$ with $F(y)=F(x)$. If $c$
+is any projected period, translate \emph{every} $y_j$ by the same
+opposite deck and use this result.
+
+For all other shifts we first show that every fiber of
+$G(x,y)=F(y)-F(x)$ over $c$ has dimension at most one if we keep
+$x$ in a full-area open set. It suffices to consider the first
+three rows for local geometry. Write the corresponding map as
+$F_3$, locally the real part of a primitive of three holomorphic
+forms with coefficient vector $b(z)$. On its immersed locus a unit
+normal $n\in S^2$ satisfies $n\cdot b(z)=0$. For generic rows
+there is an open full-area set of points where $F_3$ is immersed
+and the normal map has rank two. Indeed at any fixed point the
+real and imaginary parts of $b$ are independent generically.
+Off the ramification set of the canonical map the value and
+first derivative functionals on holomorphic forms are independent.
+The exceptional points form a finite set by using any nonconstant
+quotient of two forms. Thus generically at the fixed ordinary point
+$n\cdot b'\ne0$, and implicit differentiation gives
+\begin{equation}
+ \dd z=-\frac{\dd n\cdot b}{n\cdot b'},\qquad
+ \dd F_3=-\Re\frac{b\, b^\tr}{n\cdot b'}\,\dd n .
+ \label{normal}
+\end{equation}
+The first equation gives rank two. Apply Fubini over points.
+
+No two such open patches over \emph{distinct base points} can agree
+by a translation of $F_3$. If they did, follow the two patches by
+the same choice of normal on an open set of $S^2$ and compare
+\eqref{normal}. To see why this is impossible, fix a countable
+dense set of normals in advance. For each such normal take it as
+the first coordinate by rotation. Almost every first form has only
+simple zeros. Conditional on that form, at distinct zeros $p,q$,
+the two values
+\[
+ \Re\frac{b_2(p)^2}{b_1'(p)},\qquad
+ \Re\frac{b_2(q)^2}{b_1'(q)}
+\]
+differ for almost every second form. If evaluations are independent,
+this follows by varying one of them. Otherwise the points are a
+hyperelliptic pair, by Riemann--Roch. In coordinates related by the
+involution the ratios are opposite, with generically nonzero real
+part. These are finite exclusions per normal and the ratio is
+coordinate independent at a zero. Since the common normal ranges
+over an open set, equality of the two derivatives is impossible.
+
+For $x$ in the full-area regular set, the first three coordinates
+of $G$ locally determine $x$ from $y$ at fixed $c$. A two-dimensional
+fiber would give open coincident patches. To see this, restrict to an
+analytic two-dimensional stratum, project locally onto $y$, and
+choose a regular $y$ there. Invertibility of both immersions onto
+patches gives the coincidence just excluded. The base points are
+distinct because $c$ is not a projected period. This proves the
+fiber bound.
+
+\paragraph{Counting simultaneous shifts.}
+Cover the pair domain by constant rank charts for $G$, omitting
+$x$ outside its regular set. On a chart of dimension $a$ and rank
+$s$, a shift in its image leaves $a-s$ parameters. Discard charts
+whose image consists only of projected periods. Then $a-s\le1$.
+For $k+1$ such charts the simultaneous locus has dimension at most
+\[
+ \min_j s_j+\sum_j (a_j-s_j).
+\]
+Indeed take the shift on the image chart with smallest rank and
+use the constant rank theorem in all other charts. In local coordinates
+the sections can be extended off the other images for this upper
+bound. For $m=3$, $k=3$ this is at most $3+4=7<8$, so the projection
+onto the four true positions is null.
+
+For $m=4$ the rank is four on an open full-measure set of pairs
+for generic rows. Indeed the tangent planes of the full Abel map
+at two points with different canonical images span four real
+dimensions, and generic projection preserves that rank. The
+exceptional set of pairs has measure zero by Fubini and analyticity.
+Thus any chart with a one-dimensional fiber has dimension at most
+three, and rank at most two. For $k=2$ the bound is then
+$2+3=5<6$ if any chart has a positive-dimensional fiber, and at
+most four otherwise. Longer records are handled by overlapping
+windows. Decoding stationary endpoints gives $\mu$, hence
+$U=-\log\rho_U$ modulo constants.
+
+\paragraph{Why dimension equality fails.}
+If $mk<2(k+1)$, an open chart of maximal rank has positive-dimensional
+fibers of different base tuples. Fubini in constant rank coordinates
+excludes decoding. If $mk=2(k+1)$, we need only the cases
+$(m,k)=(4,1),(3,2)$. The same argument applies if the rank is
+everywhere deficient. Otherwise the rows are independent and a
+chart of base tuples maps diffeomorphically onto an open set in
+$\R^{mk}$. If the projected period group is nondiscrete, a nonzero
+sufficiently small period in the first increment gives overlapping
+open images with different base tuples by changing all subsequent
+sheets. Both charts have strictly positive densities.
+
+If the periods are discrete they form a lattice since they span.
+Reduce the primitive modulo its periods to $f:X\to\mathbb T^m$.
+The map on $X^{k+1}$ to $(\mathbb T^m)^k$ of successive differences
+has even degree. For $k=1$ its mod-two degree is zero because
+interchanging the factors pairs the terms in the top cohomology
+expansion in which exactly two of the four one-forms come from each
+factor. For $k=2$ reversal of the three factors preserves the
+orientation of the source and reverses that of the target
+$(u,v)\mapsto(-v,-u)$ for odd $m=3$. Thus its integer degree is
+zero. Regular values in the open image consequently have at least
+two preimages, giving overlapping local inverse charts. Each integer
+increment shift in the period lattice can be realized independently
+by suitable successive lifts, so the overlap persists for the real
+readings. This proves necessity. \hfill$\square$
+
+\paragraph{Resolution.}
+For generic $R$ with $m<2g$ the periods are dense in $\R^m$.
+In a period basis the first $m$ columns are generically invertible
+and an additional column generates a dense subgroup modulo their
+lattice by the torus character criterion. Consequently even widely
+separated base tuples can give readings arbitrarily close together
+by changing lifts. Each choice has positive probability on small
+open neighborhoods. This rules out a uniform inverse modulus on
+a full-measure set over all lifts. It does not rule out statistical
+consistency with a small-error probability budget or a winding cutoff.
+
+\subsection{Global identification from a single wrapped increment at varying times}
+\label{wrap}
+
+There is a second way to circumvent the one-block ambiguity. Use all
+$2g$ harmonic coordinates, and now keep just their residue in the
+Jacobian (the period torus). For a single stationary interval of
+length $T$, this is $a(X_T)-a(X_0)$, where $a:X\to\operatorname{Jac}(X)$
+is the Abel map. Denote its law by $\nu_T$. The experiment requires
+neither the lift nor the individual positions. Its limit contains
+order-one information lost in the scaled logarithm in \eqref{data}.
+
+\begin{theorem}[A single wrapped increment]\label{phase}
+The limit $\nu_\infty$ as $T\to\infty$ determines $\mu$ exactly
+in the nonhyperelliptic case and up to a single global exchange
+$\mu\leftrightarrow\iota_*\mu$ in the hyperelliptic case.
+Use total variation norm (mass of the variation measure) and let
+$\delta=\|\nu_\infty-\widetilde\nu_\infty\|_{\rm TV}$ for two models.
+The error in $\mu$ is at most $\delta$ in the first case, and at
+most $\delta+2\sqrt{3\delta}$ after the better exchange in the second.
+The exponent $1/2$ in the latter case is sharp.
+
+For any sequence $T_j\to\infty$, the single-block laws $\nu_{T_j}$
+together determine any smooth $U$ up to constants and isometry,
+including on every smooth genus-two surface. The only remaining
+possible exchange is an isometric $\iota$. It also suffices to
+know $\nu_\infty$ and, for a fixed target, one additional duration
+outside a discrete exceptional set in $(0,\infty)$.
+\end{theorem}
+
+\begin{proof}
+Write $d(x,y)=a(y)-a(x)$ and use $\operatorname{dist}$ for Riemannian
+distance. Let $\Pi_T$ be the joint probability of the two endpoints.
+Mixing gives $\Pi_T\to\mu\otimes\mu$ in total variation, for example
+by the spectral gap after a fixed positive smoothing time. Thus the
+Fourier coefficients of the limiting observation are
+$|\int_X \chi(a(x))\,\dd\mu(x)|^2$ over all torus characters $\chi$.
+We invert these squared moduli using the support geometry.
+
+Except on the diagonal, in the nonhyperelliptic case $d$ is injective
+by the divisor argument above. In the hyperelliptic case the fibers
+are exactly the orbits of
+$\mathcal J(x,y)=(\iota y,\iota x)$. Indeed the only moving system of
+degree two consists of the hyperelliptic pairs, by Riemann--Roch
+and the canonical map. The diagonal is null for all the measures
+used here. A known pushforward therefore determines $\Pi_T$ or
+its orbit average $(\Pi_T+\mathcal J_*\Pi_T)/2$, respectively.
+One may lift each point to uniform mass on its fiber. The inverse
+off zero into the orbit space is continuous by compactness and
+the fiber description. The lift preserves total variation distances
+between orbit averages since pushforward and uniform lifting are both
+contractions.
+
+For the limiting orbit average put
+$\mu_e=(\mu+\iota_*\mu)/2$ and $\mu_o=(\mu-\iota_*\mu)/2$.
+Its first marginal gives $\mu_e$, and subtracting
+$\mu_e\otimes\mu_e$ gives $\mu_o\otimes\mu_o$.
+A nonzero real tensor square determines its factor up to one sign,
+including across open sets of zeros. For the stability claim, the
+even error is at most $\delta$, hence the tensor square error is
+$\epsilon\le3\delta$ by the product rule for total variation norms.
+Write $u,v$ for the two odd parts and take $a_0=\|u\|\ge\|v\|$.
+Choose a measurable sign function $s$ with $u(s)=a_0$ and orient
+$v$ so $b_0=v(s)\ge0$. Then
+\[
+ |a_0^2-b_0^2|\le\epsilon,\qquad
+ \|a_0 u-b_0v\|\le\epsilon.
+\]
+For $a_0\ge\sqrt\epsilon>0$ this gives
+$\|u-v\|\le2\epsilon/a_0$. For smaller $a_0$ use $2a_0$.
+The zero-error case follows directly. Adding a small linear odd perturbation
+to an invariant smooth positive probability changes the lifted limit
+only quadratically, proving sharpness. The nonhyperelliptic bound
+follows by marginalization.
+
+If the exchange is not an isometry, we must distinguish the two
+known candidate measures. Both define potentials by their densities
+relative to the given area, and these potentials determine their
+transition kernels. Suppose they have identical observations at
+$T_j$. For every torus character the measured coefficient is
+$(\chi\circ a,P_T(\chi\circ a))_{L^2(\mu)}$, using the Hermitian
+inner product. It is a convergent sum of exponentials with nonnegative
+weights of sum one and discrete exponents tending to infinity.
+Equality on an unbounded sequence forces equality at every positive
+time. If two sums differ, multiply by the exponential of the first
+differing exponent and let $T_j$ tend to infinity. Thus all wrapped
+laws and all lifted orbit averages agree. This argument uses
+exact laws and does not provide stable extrapolation in time.
+
+Here is how short times rule out a nonisometric exchange.
+Write $u=\dd\mu/\vol$, $\tilde u=\dd\widetilde\mu/\vol$.
+Relative to product area the endpoint law has density
+\[
+ \sqrt{u(x)u(y)}\,K_U(T,x,y),
+\]
+where $K_U$ is the kernel of $\exp[-T(-\lap+q_U)]$, by the ground
+state transform. Feynman--Kac bounds $K_U/K_0$ between
+$\exp(\pm T\|q_U\|_\infty)$. Varadhan's formula
+\cite[Sec.~5.2]{hsu} gives $4T\log K_0\to-\operatorname{dist}^2$
+with our time convention. At every pair where
+$\operatorname{dist}(x,y)<\operatorname{dist}(\iota x,\iota y)$,
+divide the common orbit-average density by $K_0(T,x,y)$ and
+pass to the limit. The other term decays exponentially, including
+its fixed area Jacobians. The equal densities are continuous so
+we may do this off the diagonal pointwise. It follows that
+$u(x)u(y)=\tilde u(x)\tilde u(y)$.
+
+Take an open set on which the conformal length factor of $\iota$
+is greater than one. Such a set exists by involutivity. Taking
+$y\to x$ there gives $u(x)=\tilde u(x)$. For a fixed $y$ the two
+distance functions in $x$ cannot be identical throughout that open
+set. Their gradients have norms one and the length factor respectively
+almost everywhere off the two cut loci. Choose an $x$ there with
+unequal distances. The strict inequality treated above proves equality
+at $y$ if it has the indicated sign. In the opposite case apply it at
+$(\iota x,\iota y)$ and use that the candidates are exchanged, so
+$\tilde u/u$ is inverted by $\iota$. Hence the candidates are equal.
+For an isometric involution the exchanged model really has the same
+wrapped laws by reversal. Finally, two distinct nonisometric candidates
+differ in at least one character coefficient at some time. That
+difference is real analytic on $T>0$, with a discrete zero set.
+This proves the last statement.
+\end{proof}
+
+For a finite large $T$, the variation error in the lifted limit is
+at most $C_U\ee^{-\lambda_* T}$ by the same heat-kernel expansion.
+The stability statement concerns error in a \emph{law}. An empirical
+measure on finitely many points is singular with respect to the
+limit. A sampling guarantee in total variation would require an
+additional density estimator or a regularity budget.
+
+\subsection{Independent intervals and ordered sampling}\label{minimax}
+
+The following comparison uses only the period torus. A single
+ordered run contains extra information even when blocks are very
+long. In particular two consecutive wrapped increments in the
+\emph{full} torus determine all three base endpoints almost surely.
+In the nonhyperelliptic case one suffices. In the hyperelliptic
+case each pair has the alternative $(\iota y,\iota x)$. Changing
+only one pair would require two of the three positions to be
+involution partners. Changing both requires the first and last
+positions to coincide. These are null events. Repeating the argument
+with overlapping pairs decodes the full skeleton.
+
+Fix a smooth reference probability $\sigma$, invariant under $\iota$
+in the hyperelliptic case, for instance the average of normalized
+area and its pullback. Put $p=\dd\mu/\dd\sigma$. Take an integer
+$s\ge1$ and consider smooth $p$ with
+\[
+ 0<c\le p\le C,\qquad \|p\|_{H^s(\sigma)}\le B ,
+\]
+where the bounds leave slack at $p=1$. Use the Sobolev norm for
+the conformal metric of area $\sigma$. Write $\mathcal R_n$ for
+the minimax expected $L^2(\sigma)$ error (unsquared). For separate
+hyperelliptic observations minimize the error over a single global
+exchange. For ordered observations require recovery without exchange.
+
+\begin{theorem}[Two sampling rates]\label{minimaxthm}
+The table gives $\mathcal R_n$ for exact wrapped increments as
+$n\to\infty$, up to constants depending on the class and geometry.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Experiment & Nonhyperelliptic & Hyperelliptic\\
+\midrule
+$n$ independent draws of $\nu_\infty$
+ & $n^{-s/(2s+2)}$ & $n^{-s/(4s+2)}$\\
+$n$ ordered differences of $n+1$ i.i.d.\ positions
+ & $n^{-s/(2s+2)}$ & $n^{-s/(2s+2)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same respective bounds hold for $n$ independent stationary
+intervals and for $n$ successive intervals of one stationary path
+when $T\ge C_0\log n$ with sufficiently large fixed $C_0$. For
+the ordered case and either nonhyperelliptic case, both bounds
+hold already at any fixed $T>0$, with constants depending also
+on $T$. For independent intervals and an isometric hyperelliptic
+involution, the slower lower bound still holds at fixed $T$.
+\end{theorem}
+
+A density estimate can be clipped to $[c,C]$, converted by the
+known reference weight and logged to estimate the potential.
+On the hyperelliptic quotient we estimate the two candidates
+related by $\iota_*$ on probabilities. If $\iota$ is not an
+isometry this loss does not require deciding between them.
+Compare the grouped observations in \cite{groups}. Here the
+two densities in the orbit average are related by a known
+involution, so two points in a group suffice.
+
+\begin{proof}
+In the independent limiting experiment uniform lifting gives
+i.i.d.\ pairs with density $p\otimes p$ in the nonhyperelliptic
+case and $p_e\otimes p_e+p_o\otimes p_o$ in the hyperelliptic
+case. Here $p_e,p_o$ denote even and odd parts. The reduction is
+two-way since the original data follow by differencing on the torus.
+One can average over the two lifts in each statistic instead of
+randomizing the lift.
+
+Take the first $M$ real orthonormal Laplace eigenfunctions for the
+reference metric, diagonalizing the involution when present.
+The $L^2$ truncation error is $O(M^{-s/2})$ by the Sobolev bound
+and Weyl's law. For the positions themselves, or the even components
+from the lifted marginals, empirical averages have total mean
+squared coefficient error $O(M/n)$ since the densities are bounded.
+The same holds for the decoded stationary skeleton at fixed $T$
+by summing the spectral-gap bound on lagged covariances, uniformly
+by the bounds on $p$. This proves the ordinary upper bound on taking
+$M$ of order $n^{1/(s+1)}$.
+
+For the odd component let $v$ be its coefficient vector on the
+odd eigenfunctions retained. Its tensor square is the cross moment
+of the two evaluation vectors in a lifted pair. For every unit
+vector $a$ let $f_a$ be the corresponding odd function. Then
+$f_a(x)f_a(y)$ has expectation $(a^\tr v)^2$ and second moment at
+most $C^2$ by the bounded joint density. Estimate these expectations
+on a $1/4$-net of size at most $9^M$. Use the median of the averages
+of $K M$ disjoint groups of comparable size, with $K$ a sufficiently
+large fixed integer. Chebyshev gives individual group failure
+probability at most $1/16$ at threshold $C'\sqrt{M/n}$. The binomial
+bound $2^{KM}(1/16)^{KM/2}$ and a union bound give simultaneous
+accuracy except with probability $\exp(-c' M)$.
+
+Fit $w$ of bounded norm by minimizing the maximum quadratic discrepancy
+on this net (a sufficiently fine finite mesh also works). Thus
+$\|ww^\tr-vv^\tr\|_{\rm op}\le C''\sqrt{M/n}$ by approximating a
+maximizing unit vector on the net. With signs aligned,
+$\|w-v\|^2\le 3\|ww^\tr-vv^\tr\|_{\rm op}$. Indeed the difference
+of squared norms is bounded by the operator error, and applying the
+difference to a direction orthogonal to the smaller vector shows
+that the squared length of the larger vector transverse to the
+smaller is at most that error. Use $1-\cos\theta\le\sin^2\theta$
+for the acute angle. Truncation and $M$ of order $n^{1/(2s+1)}$
+give the second upper rate. The net argument establishes a statistical
+bound without claiming a polynomial-time estimator.
+
+For the lower bounds place $M\asymp h^{-2}$ disjoint smooth bumps
+of radius proportional to $h$ and height $\kappa h^s$ in a coordinate
+disk. Use area coordinates for $\sigma$ and a common fixed profile
+of integral zero. In the hyperelliptic case use a disk disjoint
+from its partner and extend oddly. With independent signs, add them
+to $1$ to obtain densities $1+f$ in the class for fixed small
+$\kappa$. The derivative norms through order $s$ are bounded since
+the supports are disjoint. We have $\|f\|_2\asymp\kappa h^s$.
+Choose $\exp(c_1M)$ sign strings at pairwise Hamming distances
+between $M/4$ and $3M/4$ (up to integer rounding) by greedily
+excluding balls around each string and its negative. This gives
+$L^2$ separation of order $\kappa h^s$ even up to sign.
+For independent positions the relative entropy per sample from
+the reference is at most $\|f\|_2^2$ by the chi-square bound.
+For independent hyperelliptic pairs the lifted density is
+$1+f\otimes f$, so that bound becomes $\|f\|_2^4$. Data processing
+and Fano's inequality \cite{fano} now give the lower bounds with
+$h=n^{-1/(2s+2)}$ and $h=n^{-1/(4s+2)}$ respectively, reducing
+$\kappa$ if necessary.
+
+Finally the conditional transition density relative to $\mu$ at
+time $T$ differs from $1$ in $L^2(\mu\otimes\mu)$ by
+$(\sum_{j\ge1}\ee^{-2\lambda_j(U)T})^{1/2}$. The min--max principle
+for the weighted Dirichlet form gives a uniform positive multiple
+of the ordinary Laplace eigenvalues as lower bounds on $\lambda_j(U)$.
+Weyl's law gives an $O(\ee^{-c_2 T})$ bound for $T\ge1$.
+Telescoping the transition kernels, or tensorizing independent
+pairs, costs $O(n\ee^{-c_2 T})$ in variation. In the ordered case
+each telescoping step averages against the stationary marginal.
+The same bound holds after taking wrapped differences. With $C_0$
+large this is $o(n^{-1})$, enough to transfer both rates since
+clipped loss is bounded.
+
+\paragraph{Matching lower bound for a fixed block duration.}
+For every fixed $T>0$ the ordinary rate remains necessary even
+if all ordered endpoints are supplied. We give the kernel estimate
+because a full-path entropy bound involving $\nabla U$ would lose
+one derivative on the bump family.
+
+Let $J_{p,T}$ denote the joint density of stationary endpoints
+relative to $\sigma\otimes\sigma$. Uniformly for real smooth
+$\|f\|_\infty$ sufficiently small we have
+\begin{equation}
+ J_{1+f,T}=J_{1,T}+B_T f+O_{L^2(\sigma\otimes\sigma)}(\|f\|_\infty^2),
+ \qquad \|B_T f\|_2\le C_T\|f\|_\infty ,
+ \label{smoothkernel}
+\end{equation}
+with $B_T$ linear. Here $p=1$ denotes the reference probability,
+which need not be the normalized metric area.
+
+For clarity, use the fixed scalar product in $L^2(\sigma)$.
+Let $M_p$ denote multiplication, and $E_p$ the operator from
+$H^1$ to $H^{-1}$ with form
+$\int p(\nabla u,\nabla\bar v)\,\dd\sigma$ in the original metric.
+Then $-L_U=M_p^{-1}E_p$ in the weak realization. A contour for
+the exponential of the shifted positive operator $I-L_U$ consists
+of two rays $z=r\ee^{\pm\ii\pi/4}$ from $r=1/2$ to infinity and
+the short joining arc, oriented to enclose the positive spectrum.
+The resolvent in the formula is
+\[
+ \big(E_p+(1-z)M_p\big)^{-1}M_p .
+\]
+Use the sign corresponding to $(I-L_U-z)^{-1}$ with clockwise
+orientation. The contour formula for real positive $p$ follows
+immediately by the scalar spectral theorem in $L^2(p\,\dd\sigma)$.
+
+Equip $H^1$ with the norm
+$\big(\|\nabla u\|_2^2+(1+|z|)\|u\|_2^2\big)^{1/2}$.
+The reference inverse from its dual has uniformly bounded norm,
+since $|1+\lambda-z|\ge c'(1+\lambda+|z|)$ for $\lambda\ge0$ on
+this contour. The perturbation of the pencil in these norms is
+$O(\|f\|_\infty)$. Its Neumann series therefore converges uniformly
+and gives a first-order expansion with a quadratic remainder
+(compare the analytic form method in \cite{vogt}). This also gives
+such an expansion for the inverse from the ordinary $H^{-1}$
+to $H^1$ by the norm inclusions. Sandwich this inverse between
+$H^1\hookrightarrow L^2$ and its dual. Both embeddings have singular
+values $O(j^{-1/2})$ by Weyl's law. Thus the resulting operator is
+Hilbert--Schmidt, with norm controlled by the middle norm
+(use $s_{2j-1}(AB)\le s_j(A)s_j(B)$). The outside $M_p$ factors
+are bounded on $L^2$ and linear in $p$. Integrating with the
+decaying factor $\exp(T(1-z))$ and multiplying by the initial
+density gives \eqref{smoothkernel}, since the resulting integral
+operator is $M_p P_T$ with kernel $J_{p,T}$.
+
+The fixed reference joint density is bounded below by a positive
+constant by compactness and strict heat-kernel positivity. Consequently
+the relative entropy of the joint law from that reference is
+$O_T(\|f\|_\infty^2)$ by the chi-square bound. By the chain rule
+the conditional contribution per step of the stationary skeleton
+is no larger. On our packing $\|f\|_\infty=O(\kappa h^s)$, so the
+same Fano argument proves the fixed-$T$ lower bound. This also
+handles separate nonhyperelliptic intervals, whose readings recover
+both endpoints.
+
+If $\iota$ is an isometry, take odd $f$ in the packing. The symmetry
+of the endpoint law and the isometry imply that the lifted one-block
+density is $(J_{1+f,T}+J_{1-f,T})/2$. Its linear term vanishes
+by \eqref{smoothkernel}. The entropy bound for separate wrapped
+observations is then $O_T(\|f\|_\infty^4)$, proving necessity of
+the slower rate even at a fixed $T$. For this last fixed-time
+experiment we do not infer a matching upper bound from the
+infinite-time inversion.
+\end{proof}
+
+\subsection{Checks of the covariance and block formulas}
+
+\paragraph{Vanishing orders.}
+For the hyperelliptic basis $x^j\dd x/y$, $0\le j<g$, the common
+holomorphic factor in a regular chart does not change the orders.
+Exact ranks of the successive diagonal derivative maps on symmetric
+polynomials, computed in genera two through nine, increase by
+$2(g-d)-1$ for even $0\le d<g$ and by zero for odd $d$.
+Indeed vanishing to order $d$ means divisibility by $(x-t)^d$
+and for even $d$ the quotient is symmetric of bidegree at most
+$(g-1-d,g-1-d)$. Its diagonal restriction gives all powers through
+$2(g-1-d)$. At genus nine the successive nonzero increments are
+$17,13,9,5,1$.
+
+For an independent local normalization of \eqref{packetall}, use
+$Q(z,w)=(z-w)^d$ and $\chi=\ee^{-|z|^2/2}$ on the plane without
+area normalization. The Fourier multiplier for the symmetric pairing
+is $k/\bar k$ for $k=k_x+\ii k_y$. Writing
+$c=N\ee^{\ii\theta}$, each of the two frequency centers contributes
+\[
+ \tfrac14\int_{\C}\ee^{-|u|^2}(2\ii u)^d
+             \frac{u\pm c}{\bar u\pm\bar c}\,\dd^2u.
+\]
+Indeed a factor $z$ in the Gaussian packet becomes $-\ii$ times
+the centered complex frequency under the negative-exponent Fourier
+transform, and Parseval pairs opposite frequencies. The two mixed
+terms are centered at zero and vanish by angular integration.
+For $|u|<N$ expand the denominator about $\pm\bar c$ to take the
+angular average. For $|u|>N$ that average vanishes. With
+$P_j(s)=\int_0^s r^{j-1}\ee^{-r}\,\dd r/(j-1)!$ the sum times $N^d$
+is
+\[
+ \frac{\pi}2(2\ii)^d d!\,\ee^{\ii(d+2)\theta}
+ \left[P_{d+1}(N^2)-\frac{d+1}{N^2}P_{d+2}(N^2)\right].
+\]
+This has precisely the leading coefficient of \eqref{packetall}.
+For $d=0,2,4,6,8$, $N=10,16,24$ and three angles the largest relative
+error of two product Hermite quadratures is below $1.26\times10^{-8}$.
+Large cancellations at high order limit the accuracy.
+
+\paragraph{Transition and endpoint checks.}
+Test \eqref{lag}--\eqref{lagsum} on the circle of length $2\pi$,
+$U=a\cos x$, $\eta=\dd x$. This tests the probabilistic identities,
+independently of the surface results. Use the tilted semigroup of
+$\partial_x^2+a\sin x\,\partial_x+z(2\partial_x+a\sin x)+z^2$
+in a real Fourier basis, differentiating with an upper triangular
+three-block exponential through order two. Compare against a separate
+Poisson solve and the exact $B_\eta=I_0(a)^{-2}$.
+Across 20 amplitude-duration pairs the largest absolute discrepancy
+at 24 modes of each parity is below $2.1\times10^{-14}$, and the
+largest change from 16 modes is below $2.2\times10^{-14}$.
+At $a=1,T=0.2$ the half variance rate is $0.958808$ and
+$-\E Y_0Y_1=0.0140584$, with limiting half rate $0.623860$.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{blocks.pdf}
+\caption{Circle check, $U=a\cos x$ and current $\dd x$.
+Left, half the variance per unit time for four observation lengths.
+Dashed lines are the long-run limits. Right, the negative covariance
+of neighboring blocks. A common color identifies each amplitude in
+both panels. Lines between the measured points guide the eye.}
+\label{blockfig}
+\end{figure}
+
+The script also computes eight exact ranks of successive-difference
+Jacobians, using the hyperelliptic rows $(1,z)$ up to a common factor
+and two points on the Fermat quartic for the five-current case.
+In particular $(m,k)=(3,2)$ attains rank six despite the global
+obstruction in Theorem~\ref{decoder}. Seven rational examples
+on three exchanged pairs test recovery from the tensor square and
+its square-root sensitivity. They test algebra only.
+
+\section{Open questions}
+The finite-order test assumes explicit priors. Inequality~\eqref{support}
+needs the energy and variance. Neither gives stable continuation of
+noisy data. In genus two it remains to exclude or realize
+independent sign choices across flat zeros of the odd
+density when the area agrees with its pullback on an open set.
+We have not produced an inequivalent equal-rate pair or removed
+the smallness hypothesis for general targets using the rate alone.
+For finite blocks, the minimum number of currents for identifying a
+potential from a joint law may be lower than the threshold for
+recovering each individual endpoint. Sharp rates under rounding or
+localization error also remain open.
+
+\clearpage
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\bibitem{gm} A. Galkin and M. Mariani, Asymptotic properties of random
+homology induced by diffusion processes, \arxiv{2406.17683}.
+\bibitem{taim} I. A. Taimanov, Floquet--Bloch functions on non-simply
+connected manifolds, the Aharonov--Bohm fluxes, and conformal invariants
+of immersed surfaces, \arxiv{2403.11161}.
+\bibitem{gt} C. Guillarmou and L. Tzou, Calder\'on inverse problem for
+the Schr\"odinger operator on Riemann surfaces, \arxiv{0904.3804}.
+\bibitem{riemann} B. Eynard, Lecture notes on compact Riemann surfaces,
+\arxiv{1805.06405}.
+\bibitem{zworski} M. Zworski,
+\href{https://math.jhu.edu/~lindblad/633/Zworski_final.pdf}{Semiclassical
+Analysis}, Chs.~3 and 14, stationary phase and Weyl's law.
+\bibitem{analytic} E. Y. Jaffe,
+\href{https://r-grande.github.io/Expository/Analytic\%20Fredholm\%20Theory.pdf}{Analytic Fredholm Theory}, Theorem~1.1.
+\bibitem{moser} S. Bronstein, On the Moser--Trudinger inequality for
+surfaces, \arxiv{2305.06662}.
+\bibitem{abel} C. McMullen,
+\href{https://people.math.harvard.edu/~ctm/home/text/class/berkeley/241/96/course/course.pdf}{Complex Manifolds},
+Math 241, Berkeley (1996), canonical systems and Abel--Jacobi theorem.
+\bibitem{kadets} B. Kadets, Sectional monodromy groups of projective
+curves, \doi{10.1112/jlms.12375}, \arxiv{1809.07293}.
+\bibitem{theta} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/20.2}{Sec.~20.2} (theta functions),
+\href{https://dlmf.nist.gov/10.9}{Sec.~10.9} and
+\href{https://dlmf.nist.gov/10.32}{Sec.~10.32} (Bessel integrals).
+\bibitem{frediani} P. Frediani, Second fundamental form and higher
+Gaussian maps, \arxiv{2208.14794}.
+\bibitem{lyons} T. Lyons and L. Stoica, The limits of stochastic integrals
+of differential forms, \doi{10.1214/aop/1022677253}.
+\bibitem{takens} K. Bara\'nski, Y. Gutman and A. \'Spiewak,
+A probabilistic Takens theorem, \arxiv{1811.05959}.
+\bibitem{hsu} E. P. Hsu,
+\href{https://sayanmuk.github.io/StochasticAnalysisManifolds.pdf}{Stochastic
+Analysis on Manifolds}, Ch.~5, Varadhan's formula.
+\bibitem{groups} A. Ritchie, R. A. Vandermeulen and C. Scott,
+Consistent estimation of identifiable nonparametric mixture models
+from grouped observations, \arxiv{2006.07459}.
+\bibitem{vogt} H. Vogt and J. Voigt, Holomorphic families of forms,
+operators and $C_0$-semigroups, \arxiv{1707.00923}.
+\bibitem{fano} J. Scarlett and V. Cevher, An introductory guide to
+Fano's inequality with applications in statistical estimation,
+\arxiv{1901.00555}.
+\end{thebibliography}
+\end{document}
