@@ -1,0 +1,8 @@
+/.lake
+/.lake/
+/build/
+*.olean
+*.ilean
+*.olean.*
+*.trace
+*.log
