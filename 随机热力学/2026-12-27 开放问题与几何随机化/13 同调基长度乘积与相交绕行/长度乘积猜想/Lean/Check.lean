@@ -104,6 +104,26 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Ball.sliceable_of_levels
 #print axioms BKP.Ball.core_from_levels
 
+#print axioms BKP.Segments.embedded_core_from_balls
+#print axioms BKP.Segments.ShortCore.integral
+#print axioms BKP.Segments.surface_simple_polygons
+#print axioms BKP.Segments.Radial.surface_star
+#print axioms BKP.Intersection.LocallyFlat.dual
+#print axioms BKP.Intersection.LoopSystem.nonsingular
+#print axioms BKP.Intersection.LoopSystem.pairing
+#print axioms BKP.Sard.plane
+#print axioms BKP.Sard.scalar
+#print axioms BKP.Sard.pair
+#print axioms BKP.Sard.triple
+#print axioms BKP.Sard.finite_pair
+#print axioms BKP.Sard.tree_exclusions
+#print axioms BKP.Coarea.Atlas.smooth
+#print axioms BKP.Coarea.smooth_weighted
+#print axioms BKP.Coarea.smooth_critical
+#print axioms BKP.Ball.slices_of_smooth
+#print axioms BKP.Coarea.smooth_in_position
+#print axioms BKP.Coarea.local_of_smooth
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
