@@ -14,12 +14,12 @@
 
 | 位置 | Lean 已证明 | 仍需给出的输入或衔接 |
 | --- | --- | --- |
-| 定理 1，第 1 页 | [Target](BKP/Target.lean) 定义曲面的模二主目标 `SurfaceClaim`，[Constants](BKP/Constants.lean) 与 `claim_implies_bkp` 给出最终对数常数换算 | 没有得到无条件的 `SurfaceClaim` 证明 |
-| 归一化，第 15、23 页 | [Area](BKP/Area.lean) 和 [AreaPositive](BKP/AreaPositive.lean) 从光滑度量推出面积有限、非空开集面积正。通过缩放张量、距离、路径、面积和测地线，`surfaceClaim_iff_normalized` 把原目标等价化到面积为 $b$ | 以直径平方为规范的二维 Hausdorff 测度乘 $\pi/4$ 定义面积。与坐标中的黎曼面积元相等仍待形式化 |
+| 定理 1，第 1 页 | [Target](BKP/Target.lean) 定义曲面的模二主目标 `SurfaceClaim`，[Constants](BKP/Constants.lean) 与 `claim_implies_bkp` 给出最终对数常数换算 | [FullTarget](BKP/FullTarget.lean) 给出完整目标及整基到模二基的换系数。两部分目标都还待证 |
+| 归一化，第 15、23 页 | [Area](BKP/Area.lean) 和 [AreaPositive](BKP/AreaPositive.lean) 从光滑度量推出面积有限、非空开集面积正。通过缩放张量、距离、路径、面积和测地线，`surfaceClaim_iff_normalized` 把原目标等价化到面积为 $b$ | 以直径平方为规范的二维 Hausdorff 测度乘 $\pi/4$ 定义面积。已核定欧氏归一化常数，需从一般曲面推出相应的局部坐标比较 |
 | 引理 3，第 3–4 页 | [Graph](BKP/Graph.lean) 从任意有限多重图给出带费用估计和有向整数圈基。[GraphPath](BKP/GraphPath.lean) 实现路径拼接及模二基 | 应用时须构造实际的图和费用 |
 | 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算。[Coarea](BKP/Coarea.lean) 和 [CoareaUses](BKP/CoareaUses.lean) 从局部坐标的测度与梯度表达导出全局加权共面积公式并接入分区树 | 距离函数的光滑逼近、坐标里的面积和弧长表示、临界值零测、移动正则弧的局部表达。构造的边界仍需辨认为可剖分的曲面边界 |
 | 引理 6、7，第 10–11 页 | [Singular](BKP/Singular.lean) 定义奇异同调。[Intrinsic](BKP/Intrinsic.lean)、[Local](BKP/Local.lean)、[Represent](BKP/Represent.lean)、[Geodesic](BKP/Geodesic.lean) 和 [Surface](BKP/Surface.lean) 从曲面假设得到闭路代表、极小化、模二最短基的存在。[Pair](BKP/Pair.lean) 给出两点距离等于短弧长 | 闭测地线按恒速局部极小闭路定义，含参数接缝。与光滑测地线方程的等价需另证 |
-| 引理 8、9，第 11–13 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式 | 单位同调长度条件。从平滑距离函数生成 `Slices`，包括共面积的局部前提、横截交点奇偶性和正则水平圈 |
+| 引理 8、9，第 11–13 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式 | 单位同调长度条件。下文说明怎样从局部两侧与水平分支得到交点奇偶性和 `Slices` |
 | 引理 10–14、命题 15，第 13–18 页 | [Constants](BKP/Constants.lean) 处理已知帽面积以后的预算。封帽与接弧的一部分已在下行实现 | 从曲面构造最大独立短缝组、切开、封帽、度量平滑、秩关系、消除短圈和带交数的厚核提升，是主要缺口 |
 | 引理 16、17，第 18–20 页 | [TreeBoundary](BKP/TreeBoundary.lean) 用三角片内边消去和极点小圈的局部同伦识别整组边界同调类。[TreeProjection](BKP/TreeProjection.lean) 给出投影长度上界，允许投影有重叠 | 实际穿孔区域的剖分、局部投影伸缩常数、极点小圈的绕数和源边界参数 |
 | 引理 18，第 20–21 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | 半球与赤道距离、可选有限接触的近似路径、领圈同时内推、避缝和正常穿缝的局部交数 |
@@ -34,6 +34,15 @@
 3. `Tree.Paired.Boundary.normalized_from_local` 的输出已含常数 64、同一组闭测地线和模二基。阅读时可先展开 `Projected`、`Sources`、`Caps` 与 `CoreFacts`。关键问题是如何从原始曲面构造同一批满足它们的对象。
 
 [展开稿](../bkp-expanded.pdf)给每条穿缝圈的容差是 $16bL_b^2/(1+\sum_i c_i)$。厚核总提升误差取 $bL_b$。连同误差总计不超过 $63bL_b$，因此所需的 $64bL_b$ 仍有余量。
+
+## 引理 8 的输入现在缩减到了什么
+
+[RegularBall.lean](BKP/RegularBall.lean) 的 `core_from_levels` 给出正文引理 9 同一个系数 $32$。设基圈经过球心，它的每条短半弧都实现距离。沿着它走到对径点时，平滑距离近似 $f$ 从低于 $t$ 走到高于 $t$。
+
+1. [CrossingSign](BKP/CrossingSign.lean) 对每个简单零点 $r$ 除掉 $s-r$，在该点以导数补值。每除一次，端点函数值的乘积变一次号。[SardLine](BKP/SardLine.lean) 由同维 Sard 引理得到沿圈几乎处处正则。[LevelHits](BKP/LevelHits.lean) 将参数展开到实轴上，再用半开区间和不相交分支重排交点。
+2. [Intersection](BKP/Intersection.lean) 由基圈局部两侧得到模二泛函，允许两侧标记随图改变。在每个简单水平圈上，正则性迫使过基圈时切换局部侧。模二零类因此贡献偶数次。这里只需要测试这一条基圈，无须预设整张曲面的非退化相交形式。
+3. [CoareaIso](BKP/CoareaIso.lean)、[CoareaNormalization](BKP/CoareaNormalization.lean) 证明平面等直径不等式和二维测度归一化。[CoareaSurface](BKP/CoareaSurface.lean) 给出 $\mu_{HE}^2=(\pi/4)\mu_H^2$。[CoareaDensity](BKP/CoareaDensity.lean)、[CoareaFrame](BKP/CoareaFrame.lean)、[CoareaCoordinates](BKP/CoareaCoordinates.lean) 从坐标下的局部点对距离比较同时推出面积密度和水平弧长密度，接到共面积公式。
+4. 正则水平仍须有有限个简单可求长闭路分支，且覆盖整个水平。还要构造基圈附近的局部两侧、光滑距离近似、沿圈可微性、梯度控制和正则点的坐标，并证明曲面到直线的临界值为零测集。当前只把这些数据接到了正确的曲面面积和真实闭路，没有从任意光滑曲面直接得到全部数据。
 
 ## 一条从局部几何出发、能走到原结论的特例
 

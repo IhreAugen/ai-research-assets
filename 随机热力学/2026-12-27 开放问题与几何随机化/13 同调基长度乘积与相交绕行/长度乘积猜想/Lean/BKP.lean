@@ -36,3 +36,15 @@ public import BKP.CoreIntegral
 public import BKP.Coarea
 public import BKP.CoareaUses
 public import BKP.CoareaBall
+public import BKP.FullTarget
+public import BKP.CoareaDensity
+public import BKP.CoareaFrame
+public import BKP.CoareaCoordinates
+public import BKP.CoareaIso
+public import BKP.CoareaNormalization
+public import BKP.CoareaSurface
+public import BKP.CrossingSign
+public import BKP.SardLine
+public import BKP.LevelHits
+public import BKP.Intersection
+public import BKP.RegularBall

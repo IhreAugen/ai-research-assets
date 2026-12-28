@@ -85,6 +85,25 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Coarea.Atlas.band_bound
 #print axioms BKP.Coarea.ball_from_local
 
+#print axioms BKP.common_basis_iff
+#print axioms BKP.full_iff_two_claims
+#print axioms BKP.full_implies_bkp
+#print axioms BKP.Coarea.Atlas.of_coordinates
+#print axioms BKP.Coarea.planar_isodiametric
+#print axioms BKP.Coarea.area_eq_pi_div_four
+#print axioms BKP.Coarea.total_area
+#print axioms BKP.Coarea.surface_levels
+#print axioms BKP.Ball.odd_roots_iff
+#print axioms BKP.Ball.odd_level
+#print axioms BKP.Ball.ae_regularOn
+#print axioms BKP.Ball.odd_half
+#print axioms BKP.Ball.LevelCurves.section_exists
+#print axioms BKP.Intersection.Sides.evenHits_of_halves
+#print axioms BKP.Ball.ae_sections
+#print axioms BKP.Ball.Approximation.of_coordinates
+#print axioms BKP.Ball.sliceable_of_levels
+#print axioms BKP.Ball.core_from_levels
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
