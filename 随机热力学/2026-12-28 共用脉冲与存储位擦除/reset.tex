@@ -1,0 +1,186 @@
+% Research draft for internal review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={One reset pulse for unequal memories},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\K}{\mathcal K}
+\newcommand{\av}{\overline{\Sigma}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{One reset pulse for unequal memories}
+\date{Research draft, December 2026}
+\begin{abstract}
+How long must a common gate act to leave the same error probability in memory cells with different relaxation rates? We consider a bounded energy gap, a single bath, and a rate independent of the gate. For $n$ distinct rates in a fixed positive interval the minimum time equals twice the sum of their relaxation times up to an error of order $n^{1/3}$, uniformly in their spacing. At that deadline the entropy production per cell grows linearly with $n$. Extending the deadline by any fixed positive multiple of $n^{1/3}$ reduces the minimum to order $n^{-1/3}$. With more time the optimal excess heat obeys an inverse-time law in the time remaining after this delay. For an entire interval of rates, a two-sided tolerance replaces the number of cells by a quantity of order the logarithm of the inverse tolerance. We obtain its time coefficient and certify finite-time examples without restricting competing gates to a time grid.
+\end{abstract}
+\maketitle
+
+Two memory cells sit on the same gate line. One exchanges particles with a lead twice as often as the other. Each initially holds a particle with probability $1/2$. Even when a single control voltage suffices to lower both occupations below $30\%$, the occupied sites can reveal which cells have slower kinetics. Can one leave exactly $30\%$ in each class, and what does that requirement cost?
+
+Take a gate whose lowest equilibrium occupation is $10\%$. At rates 1 and 2 in common units, the fastest way to bring both probabilities to at most $30\%$ takes $\log 2$. Requiring equality in each class doubles this time. The fastest matching gate first commands $10\%$ for $\log 3$, then $50\%$ for $\log(4/3)$. The mean heat to the bath in equal proportions is $0.68358$ in thermal units. With $50\%$ more time the optimal heat lies between $0.2570700$ and $0.2570719$. The bounds hold over arbitrary measurable commands. Figure~\ref{fig:cost} shows a feasible waveform.
+
+Finite-time erasure in single levels \cite{diana}, work minimization under full control \cite{proesmans}, and general bit-reset penalties \cite{zhen} address how fast a bit can be prepared and at what cost. Uncertain process parameters also affect thermodynamic accounting \cite{korbel}. A close dynamical precedent is the thermal brachistochrone for harmonic oscillators \cite{patron}. After rescaling their variances, the fixed-rate equations coincide with ours. Alternating extreme controls and the singular effect of nearly equal rates already arise there. Simultaneous steering has been demonstrated with two trapped particles \cite{ibanez}. The heat functional here is that of fermionic bits. Our question concerns many distinct rates, the minimum cost of giving up a small fraction of the maximum speed, and what survives at finite readout precision.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{heat.pdf}
+ \caption{Two rates, 1 and 2, carrying equal weight. (a) A pulse at $T=\log 8$ with both final occupations exactly $0.3$. (b) Five bounds on the minimum mean heat at $T=\log m$ for $m=5,8,16,32,128$. The brackets fit inside the markers. The diamond is the exact speed limit, and the horizontal line is the entropy decrease of one cell.}
+ \label{fig:cost}
+\end{figure}
+
+\emph{Experiment.}---A bit exchanges particles with a single reservoir at temperature $T_{\rm bath}$. The rates from 0 to 1 and back are $ru(t)$ and $r[1-u(t)]$. In units of $k_{\rm B}T_{\rm bath}$ the gap is $E=\log[(1-u)/u]$. A common deterministic pulse satisfies
+\begin{equation}
+ \dot p_r=r(u-p_r),\quad p_r(0)=c=\tfrac12,\quad
+ a\le u\le c .
+ \label{dyn}
+\end{equation}
+The gate may jump. The rate $r\in[A,B]$, $0<A<B<\infty$, is constant for each bit, and the controller cannot address bits separately. We require $p_r(T)=b$ for each specified rate, with $0<a<b<c$. The gap may jump back to zero at readout. This is a partial reset from a known prior. A change of the initial probability survives with factor $\exp(-rT)$, so the operation does not eliminate every trace of an arbitrary input. The two-sided variant $|p_r(T)-b|\le\eps$ limits the mutual information of final occupation with the rate label to $\eps^2/[b(1-b)]$ nats for any distribution of labels \cite{supp}.
+
+The states are even under reversal and the reverse gate runs in reverse order. With $\ell(p)=\log[p/(1-p)]$ and binary entropy $S$, the heat and entropy production are
+\begin{align}
+ Q_r&=S(c)-S(p_r(T))+\Sigma_r,\nonumber\\
+ \Sigma_r&=r\int_0^T(u-p_r)[\ell(u)-\ell(p_r)]\,\dd t.
+ \label{heat}
+\end{align}
+This follows by local detailed balance. The gate electronics and subsequent retention are outside the accounting. We average per cell with arbitrary probability weights, denoting the mean by a bar. For exact matching, minimizing heat is equivalent to minimizing $\av$. For tolerance $\eps$, the difference between the mean heat and $S(c)-S(b)+\av$ is $O(\eps)$.
+
+\emph{The cost of a deadline.}---Let $T_*$ be the shortest matching time for $n$ distinct rates. Fix the gate limits, the target and the rate interval. Define
+\begin{equation}
+ D=2\sum_{j=1}^n r_j^{-1},\qquad
+ L=\left(2\sum_{j=1}^n r_j^{-3}\right)^{1/3}.
+ \label{DL}
+\end{equation}
+Both quantities have units of time. As $n$ grows we find
+\begin{align}
+ T_* &= D+O(L),\label{time}\\
+ \av_{\min}(T_*)&\asymp n,\qquad
+ \av_{\min}(T_*+\kappa L)\asymp 1/L .
+ \label{cliff}
+\end{align}
+Here $\kappa>0$ is fixed and $\asymp$ means bounded above and below by positive constant multiples in fixed units. All constants are independent of spacing and population weights. Since $L/D$ is of order $n^{-2/3}$, a vanishing relative change of deadline suffices to change extensive dissipation per cell into a vanishing one. For larger allowances there is a sharp coefficient. Set $Y(p)=2\arcsin\sqrt p$, $d=Y(c)-Y(b)$ and $M=\overline{1/r}$. Then
+\begin{equation}
+ \boxed{\displaystyle
+ \av_{\min}(D+H)\sim \frac{Md^2}{H}
+ \quad\text{if}\quad H/L\to\infty .}
+ \label{law}
+\end{equation}
+Only the time left after the collective delay enters this formula. If $T/D\to\infty$ one recovers the familiar inverse-duration form. The statements leave open the detailed crossover for extra time $o(L)$.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{pulses.pdf}
+ \caption{Eight equally spaced rates from 1 to 2 with $a=0.1$, $b=0.3$. Only the two extreme occupations are shown. (a) The time minimizer visits the two gate limits alternately. (b) Averaging shifted commands over an extra $8L$ produces one smooth pulse with the same exact terminal constraints. The time axes differ.}
+ \label{fig:pulse}
+\end{figure}
+
+\emph{Why close rates still cost time.}---Use backward time $s=T-t$. Write $q(s)=u(T-s)-b$ until $s=T$ and extend by $\Delta=c-b$ thereafter. The measured error is
+\begin{equation}
+ F(r)=p_r(T)-b=r\int_0^\infty q(s)\ee^{-rs}\,\dd s.
+ \label{lap}
+\end{equation}
+Exact constraints annihilate the span $\V$ of the exponentials. With a zero of multiplicity $k$, include $s^j\ee^{-rs}$ for $0\le j<k$. This is the limiting requirement of $k$ distinct merging rates and is also a design for immunity through derivative order $k-1$. Copies with an identical rate impose just one ordinary constraint. For example as two rates 1 and $1+\delta$ merge, $T_*\to1.91795$ at the gate settings above, whereas at $\delta=0$ the time is $\log 2$.
+
+The moment set is convex. At first feasibility a supporting linear functional selects one of the two gate limits wherever its switching function $g\in\V$ is nonzero. Such functions have at most $n-1$ zeros, by repeated use of Rolle's theorem. The extended $q$ must change sign at least $n$ times, since otherwise an interpolant from $\V$ with the same sign changes would have strictly positive pairing with $q$. One change is at the extension to $\Delta$. Hence the unique fastest pulse starts low in forward time and uses exactly $n$ alternating stages \cite{supp}.
+
+\emph{Origin of the two time scales.}---A way to keep all estimates independent of the gaps is to encode the moments as one product
+\begin{equation}
+ \Theta(z)=\prod_{j=1}^n\frac{r_j-z}{r_j+z}.
+\end{equation}
+On the imaginary axis $\Theta(\ii\omega)=\exp[-\ii\theta(\omega)]$ has unit modulus. Its group delay satisfies
+\begin{equation}
+ \theta'(\omega)=2\sum_j\frac{r_j}{r_j^2+\omega^2},
+ \qquad 0\le D-\theta'(\omega)\le L^3\omega^2 .
+ \label{phase}
+\end{equation}
+Thus a low-frequency test of width $L$ experiences a delay $D$ up to a distortion on scale $L$. Related scales occur for exponential sums with a uniform-norm endpoint constraint \cite{chen}. The observable here integrates the sum against a bounded pulse with a prescribed tail.
+
+To see the obstruction, let $U$ be convolution with Fourier multiplier $\Theta(\ii\omega)$, and extend $q$ by zero to the negative half-line. The moment condition says $U^*q=0$ there. Indeed the impulse response away from zero is a sum of the constrained exponentials supported at positive times. A smooth normalized test of width $w\ge L$ centered at $s$ is shifted by $U^*$ to $s-D$ with uniformly rapidly decaying scaled tails by Eq.~(\ref{phase}). Cutting the transformed test off at negative times and estimating its inverse gives, for any fixed smooth compactly supported $\psi$,
+\begin{equation}
+ \left|\int q(t)\psi\left(\frac{t-s}{w}\right)
+ \frac{\dd t}{w}\right|
+ \le C_N\left(1+\frac{D-s}{w}\right)^{-N},\quad s\le D.
+ \label{weak}
+\end{equation}
+Taking $w=L$ excludes a nonzero constant tail before $D-O(L)$. Conversely the orthogonal projection onto $\V$ of bounded data starting at $D+KL$ has sup norm at most $C\ee^{-K}$ times the data norm. This follows by shifting the impulse inversion line to $\Re z=-1/L$ and bounding its primitive. A convergent iteration then cancels all moments without exceeding the gate limits \cite{supp}. This proves Eq.~(\ref{time}).
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{size_effect.pdf}
+ \caption{Equally spaced distinct rates from 1 to 2. (a) The time per rate approaches $2\log 2$. (b) Mean excess heat with equal weights, at the shortest time and for two feasible pulses with $8L$ more time. Both shifted pulses reduce dissipation. The uniform average can perform better for small arrays. These finite-size calculations do not fix the asymptotic powers.}
+ \label{fig:size}
+\end{figure}
+
+\emph{Why the fastest pulse heats up.}---A stronger bulk form of Eq.~(\ref{weak}) holds with a fixed-width nonnegative averaging kernel for $D/4\le s\le3D/4$. Use a smooth Fourier cutoff near zero, where $\theta'>7D/8$, and integrate by parts. In each of order $n$ disjoint fixed-length windows the fastest gate must therefore spend appreciable time at both extremes. An occupation either differs appreciably from the gate or moves appreciably between the two levels. Both require a positive integral of $(u-p_r)^2$, since $\dot p_r=r(u-p_r)$. By Eq.~(\ref{heat}), $\Sigma_r\ge4r\int(u-p_r)^2\dd t$. This proves the linear cost at the deadline. Bounded rates, gaps and a duration of order $n$ supply the upper bound.
+
+For the other deadlines, Eq.~(\ref{weak}) forces an average gate near $b$ around backward time $D-KL$ with $K$ large. A low-cost trajectory must visit an occupation at most $b+o(1)$ by forward time $H+KL$ when $K\to\infty$ sufficiently slowly. The identity $(Y')^2=\ell'$ gives
+\begin{equation}
+ |Y(p_r(t))-Y(c)|\le\sqrt{rt\Sigma_r}+C\Sigma_r
+\end{equation}
+by Taylor expansion and Cauchy--Schwarz. This yields the lower bound in Eq.~(\ref{law}) when $KL=o(H)$, and the lower order in Eq.~(\ref{cliff}) with fixed large $K$. If $H\gg D$, the final occupation alone supplies the estimate.
+
+A single smooth gate gives the upper bounds. For a nonnegative smooth density $k$ on the unit interval flat at both ends, use the extended fastest gate $q_*$ and form
+\begin{equation}
+ q_w(s)=\int_0^1 k(v)q_*(s-wv)\,\dd v,\qquad
+ w=T-T_*.
+ \label{smooth}
+\end{equation}
+Every shifted pulse first holds at $c$ and ends with a hold at $b$. Their weighted average in occupation commands gives a deterministic gate. Its terminal errors equal the original ones times $\int k(v)\exp(-rwv)\dd v$. All zeros are preserved. Averaging voltages directly would lose this property.
+
+At $w=\kappa L$, Eq.~(\ref{weak}) applied to the derivative of the kernel gives $\int|\dot u|^2\dd t=O(1/L)$. The lag $u-p_r$ is its derivative input filtered by $\exp(-rt)$ on positive times. This proves the second upper bound of Eq.~(\ref{cliff}). For $w/L\to\infty$, the centered convolution operator in Eq.~(\ref{phase}) approaches the identity on smooth tests at scale $w$. The unsmoothed pulse then converges weakly at $D+wx$ to $\Delta{\bf1}_{x>0}$. After averaging, the limiting profile is $V(x)=b+\Delta\int_0^x k$. The cost satisfies
+\begin{equation}
+ w\Sigma_r\longrightarrow r^{-1}\int_0^1|(Y\circ V)'|^2\dd x .
+\end{equation}
+Taking profiles nearly linear in $Y$ gives Eq.~(\ref{law}). Figure~\ref{fig:size} shows how the construction works before the asymptotic regime.
+
+\emph{Finite resolution.}---No finite pulse can match a continuum exactly. The entire function $F$ in Eq.~(\ref{lap}) has $F(0)=\Delta$. For a fixed interval $[A,B]$ and tolerance $\eps$, write $\tau=\log(1/\eps)$ and let $K(m)=\int_0^{\pi/2}(1-m\sin^2 v)^{-1/2}\dd v$. The shortest duration is
+\begin{equation}
+ T_\eps=\frac{\tau}{A K(A^2/B^2)}+O(\tau^{1/3}).
+ \label{band}
+\end{equation}
+Equations~(\ref{cliff}) and (\ref{law}) apply with $n$ of order $\tau$, $L$ of order $\tau^{1/3}$ and the leading delay in Eq.~(\ref{band}). Simple relaxation at $u=b$ takes $(\tau+\log\Delta)/A$. For $[1,2]$ the optimal leading time is $59.32\%$ of this value. At $\eps=1/45$, the exact answer is $\log(72/29)$ for the gate settings of Fig.~\ref{fig:pulse}. The two extremes of the band suffice to certify that particular pulse.
+
+For any compact set of rates $\K\subset[A,B]$, including a dense but finite list, select a finite subset $X\subset\K$ maximizing
+\begin{equation}
+ \tau|X|-\sum_{\{r,s\}\subset X}\log\frac{r+s}{|r-s|}.
+ \label{select}
+\end{equation}
+As $|X|\to\infty$ use this list in Eq.~(\ref{DL}) to obtain Eqs.~(\ref{time})--(\ref{law}) at tolerance $\eps$, with $T_*$ replaced by $T_\eps$. This separates copies, locally unresolved rates and the fully resolved array. At fixed finite $|X|$ the formula is not an exact time prescription.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{band.pdf}
+ \caption{Continuum of rates $[1,2]$. (a) Signed residuals of two optimized pulses divided by their peak magnitudes. (b) Minimum worst error bracketed over the full interval at 16 selected durations, compared with direct relaxation and Eq.~(\ref{band}) without its remainder. Lines between certified points guide the eye.}
+ \label{fig:band}
+\end{figure}
+
+The rule has a direct interpretation. Adding a point cannot improve Eq.~(\ref{select}), so $|\Theta_X(r)|\le\eps$ throughout $\K$. Deleting a point $s$ cannot help either, so $|\Theta_{X\setminus\{s\}}(s)|\ge\eps$. The first inequality converts exact zeros at the selected rates into a uniform error bound by analytic division. The second controls interpolation of small residuals back to exact zeros. Each operation costs at most a polynomial factor in the number of selected points. Changing $\tau$ by $O(\log(2+|X|))$ absorbs this factor and changes the delay by at most the same order, by a partial fraction estimate for the ratio of the two products \cite{supp}. For an interval the measure
+\[
+ \frac{\dd s}{\sqrt{(s^2-A^2)(B^2-s^2)}}
+\]
+has constant potential $\pi K(A^2/B^2)/B$ under the interaction in Eq.~(\ref{select}). Equal-mass quadrature gives Eq.~(\ref{band}). The finite-time examples of Fig.~\ref{fig:band} instead use signed supporting functionals and a zero count, so verification does not rely on this asymptotic estimate.
+
+\emph{Tests and scope.}---At equal weights on two rates, we certify the heat in Fig.~\ref{fig:cost} by exact rational endpoint constraints and a continuum convexity bound. On the gate box the integrand $(x-y)[\ell(x)-\ell(y)]$ has directional curvature at least $(200/73)(v-w)^2$ for variations $(v,w)$ in the example. An endpoint inequality for the occupation variation converts this into a quadratic penalty on changes of the gate. Subtracting two endpoint multipliers from the heat gradient and bounding the remaining linear term on each interval gives a global lower bound. At $T=\log 8$ the certified width is less than $1.88\times10^{-6}$ in thermal units \cite{supp}.
+
+The results depend on a fixed kinetic prefactor, a common bounded gate, and a marginal requirement conditional on that prefactor. Independent control of each cell, a one-sided error specification, or a gate-dependent relaxation rate changes the experiment. The calculation isolates the cost of preparing the same visible statistics despite kinetic variation. A bound on switching speed would change the fastest pulse and may soften its excess heat.
+
+\begin{thebibliography}{10}
+\bibitem{diana} G. Diana, G. B. Bagci, and M. Esposito,
+\href{https://doi.org/10.1103/PhysRevE.87.012111}{Phys. Rev. E \textbf{87}, 012111 (2013)}.
+\bibitem{proesmans} K. Proesmans, J. Ehrich, and J. Bechhoefer,
+\href{https://doi.org/10.1103/PhysRevLett.125.100602}{Phys. Rev. Lett. \textbf{125}, 100602 (2020)}.
+\bibitem{zhen} Y.-Z. Zhen, D. Egloff, K. Modi, and O. Dahlsten,
+\href{https://doi.org/10.1103/PhysRevLett.127.190602}{Phys. Rev. Lett. \textbf{127}, 190602 (2021)}.
+\bibitem{korbel} J. Korbel and D. H. Wolpert,
+\href{https://doi.org/10.1103/PhysRevResearch.6.013021}{Phys. Rev. Research \textbf{6}, 013021 (2024)}.
+\bibitem{patron} A. Patr\'on, A. Prados, and C. A. Plata,
+\href{https://doi.org/10.1140/epjp/s13360-022-03150-3}{Eur. Phys. J. Plus \textbf{137}, 1011 (2022)}.
+\bibitem{ibanez} M. Ibanez, A. Patron-Castro, A. Lasanta, C. A. Plata, A. Prados, and R. A. Rica-Alarcon,
+\href{https://arxiv.org/abs/2602.14707}{arXiv:2602.14707 (2026)}.
+\bibitem{supp} See Supplemental Material, \texttt{reset\_proofs.pdf}, for the proofs of uniform delay, minimum dissipation and finite-resolution matching, and details of the rational certificates.
+\bibitem{chen} S. Chen, Universal Airy critical law for large-dimensional sieves, extremal finite tables, and exponential-sum cutoffs, Sec.~5,
+\href{https://hexagonmath.org/pdf/2612.05870v1}{Hexagon 2612.05870v1 (2026)}, preprint.
+\end{thebibliography}
+\end{document}
