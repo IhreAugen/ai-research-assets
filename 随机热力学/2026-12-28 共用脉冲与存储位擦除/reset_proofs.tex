@@ -1,0 +1,564 @@
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix]{revtex4-2}
+\usepackage{amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{prop}{Proposition}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lap}{\mathcal L}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\lgt}{\operatorname{logit}}
+\newcommand{\ess}{\operatorname{ess\,sup}}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\renewcommand{\theequation}{S\arabic{equation}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Supplemental material on a common reset pulse for unequal memories}
+\date{Research draft, December 2026}
+\begin{abstract}
+We give proofs, a pulse construction, the finite-precision version for a band of rates, and independent checks for the numerical examples. The argument uses the linear dependence on the instantaneous equilibrium occupation. It requires neither a prescribed number of switches in the admissible class nor a lower bound on the separation of distinct relaxation rates.
+\end{abstract}
+\maketitle
+
+\section{The experiment and the heat functional}
+
+Let $a<b<c=1/2$ with $a>0$. A gate sets a dimensionless energy difference $E(t)=\log[(1-u(t))/u(t)]$, with $a\le u\le c$. Units are $k_{\rm B}T_{\rm bath}=1$. Between logical states 0 and 1, the transition rates are $ru$ and $r(1-u)$, respectively, with $r\in[A,B]$, $0<A<B<\infty$. This is the single-level relaxation model of Ref.~\cite{diana}. The value of $r$ is fixed for each unit throughout a run. Initially unbiased, the units see one predetermined control, with no observation or feedback. Rates, times and all asymptotic bounds below use a fixed time unit. Define
+\begin{align}
+ \dot p_r&=r(u-p_r),\qquad p_r(0)=c,\qquad
+ \Delta=c-b,\nonumber\\
+ S(p)&=-p\log p-(1-p)\log(1-p),\qquad
+ \ell(p)=\log\frac{p}{1-p},\qquad Y(p)=2\arcsin\sqrt{p}.
+ \label{mod}
+\end{align}
+The two states are even under time reversal. The physical reverse experiment reverses the protocol and starts from the final law of the corresponding rate class. The heat to the bath and the mean total entropy produced obey
+\begin{align}
+ Q_r&=-\int_0^T E(t)\dot p_r(t)\,\dd t=S(c)-S(p_r(T))+\Sigma_r,\nonumber\\
+ \Sigma_r&=r\int_0^T(u-p_r)\big[\ell(u)-\ell(p_r)\big]\,\dd t.
+ \label{ener}
+\end{align}
+Indeed the log ratio of the rates is $-E$ and $S'=-\ell$. Instantaneous changes of gap at fixed occupation carry work and no heat. The gap can jump back to zero at readout with no change in this identity. No retention cost or heat in the drive electronics is included. For absolutely continuous controls or finitely many jumps, the work for the closed schedule equals the bath heat. We optimize over measurable $u$, using Eq.~\eqref{ener} directly. The explicit controls below have bounded variation at each finite size.
+
+The target is $p_r(T)=b$, or $|p_r(T)-b|\le\eps$ in the band experiment. It specifies the marginal for the stated prior. It does not erase the statistical dependence on an arbitrary input exactly. Starting from two different preparations the difference in occupation decays as $\ee^{-rT}$ for every pulse. The two-sided constraint matters. If only $p_r(T)\le b$ is required, then $u=a$ is fastest, by direct comparison, and only the slowest rate matters. Matching the same marginal conditionally on the kinetic label also suppresses leakage about that label. For any distribution $\pi$ of labels,
+\begin{equation}
+ I(r;X_T)=\int D_{\rm KL}({\rm Bern}(p_r(T))\Vert{\rm Bern}(b))\,\dd\pi
+   -D_{\rm KL}({\rm Bern}(\bar p(T))\Vert{\rm Bern}(b))
+   \le\eps^2/[b(1-b)]
+\end{equation}
+by the relative entropy chain rule and $\log z\le z-1$. Here $\bar p$ is the population mean. Zero leakage alone would allow a common error other than $b$. All costs are conditional on the actual rate and then averaged. There is no prior on the memory state available to the controller beyond $p_r(0)=c$.
+
+For any probability weights $\pi$ on the required rates write $\bar\Sigma=\int\Sigma_r\,\dd\pi$ and $M=\int r^{-1}\,\dd\pi$. Set $d=Y(c)-Y(b)>0$. The estimates
+\begin{equation}
+ \Sigma_r\ge 4r\int_0^T(u-p_r)^2\,\dd t,\qquad
+ \Sigma_r\ge r\int_0^T [Y(u)-Y(p_r)]^2\,\dd t
+ \label{metric}
+\end{equation}
+follow from $\ell'\ge4$ and $(Y')^2=\ell'$ by Cauchy--Schwarz. All scalar functions used here have bounded first two derivatives on $[a,c]$.
+For an initial portion of length $h\le T$, Taylor's formula and Eq.~\eqref{metric} imply
+\begin{equation}
+ |Y(p_r(h))-Y(c)|\le \sqrt{rh\Sigma_r}+C\Sigma_r .
+ \label{length}
+\end{equation}
+This follows by integrating $rY'(p_r)(u-p_r)$, replacing its two last factors by $Y(u)-Y(p_r)$ and bounding the quadratic remainder. Constants may depend on $a,b,c,A,B$ only, unless other fixed parameters are indicated. Later estimates uniform in $r$ therefore apply even for $n$-dependent weights, including a point mass.
+
+\section{Exact terminal constraints as a moment problem}
+\label{sec:moments}
+
+Use a backward time $s$ measured from readout and put
+\begin{equation}
+ q(s)=u(T-s)-b\quad(0\le s\le T),\qquad
+ q(s)=\Delta\quad(s>T),\qquad
+ F(z)=z\int_0^\infty q(s)\ee^{-zs}\,\dd s.
+ \label{qdef}
+\end{equation}
+Then $F(r)=p_r(T)-b$. The entire extension is $F(z)=\Delta\ee^{-zT}+z\int_0^Tq(s)\ee^{-zs}\dd s$. In particular $F(0)=\Delta$, so no finite duration works exactly on an interval. The extension by $\Delta$ corresponds to the original equilibrium before the gate moves. It will be essential when interpreting the long-time constraint.
+
+For a list $r_1,\ldots,r_n$, impose zeros of $F$ at these rates, with multiplicity. At distinct rates these are ordinary endpoint constraints. A multiplicity $k$ means immunity to infinitesimal changes of the rate through derivative order $k-1$ at that point. Physical copies with the same rate impose just one equation unless this robustness is requested. Define
+\begin{equation}
+ \cV=\operatorname{span}\{s^j\ee^{-rs}:0\le j<\text{multiplicity of }r\},
+ \qquad q\perp\cV\quad\text{on }[0,\infty).
+ \label{mom}
+\end{equation}
+The orthogonality follows by differentiating $F(z)/z$. A nonzero function in the $n$-dimensional space $\cV$ has at most $n-1$ real zeros with multiplicities. Divide by one of the exponentials and differentiate. This eliminates one dimension, and Rolle's theorem proves the assertion by induction on any compact interval.
+
+\begin{prop}[Exact minimum time]\label{bang}
+The minimum time $T_*$ is finite and positive. Its pulse is unique almost everywhere. In forward time it starts at $a$ and has exactly $n$ alternating intervals at $a,c$. If $g\in\cV$ is positive on $(T,\infty)$ and has $n-1$ simple zeros in $(0,T)$, a pulse taking the lower value where $g>0$ in backward time and the upper value elsewhere is optimal if it meets Eq.~\eqref{mom}. For $n=1$ the condition on interior zeros is empty.
+\end{prop}
+
+\begin{proof}
+For large $T$, cancel the $n$ small tail moments by a linear combination of basis functions restricted to $[0,1]$ using their invertible Gram matrix. This is admissible since zero is interior to $[a-b,\Delta]$. Feasibility is monotone in $T$ by prepending a wait at $c$. Existence follows by weak-star compactness on a common finite interval, extending by $\Delta$ beyond each trial duration. A single rate gives the lower bound $r^{-1}\log[(c-a)/(b-a)]$.
+
+At first feasibility the compact convex set of residual moment vectors has the origin on its boundary. Otherwise a ball survives a sufficiently small decrease of time, since every support function changes by at most $C_n|\delta T|$ uniformly for unit normals. A nonzero supporting functional gives $g\in\cV$ with the origin minimizing $\int qg$. This forces $q=a-b$ on $\{g>0\}$ and $q=\Delta$ on $\{g<0\}$ up to $T_*$ and proves uniqueness. The extended $q$ has at least $n$ sign changes. If it has $j<n$, a subspace of the same exponential form of dimension $j+1$ supplies a nonzero interpolant vanishing at all $j$ switches. Those are its only zeros and they are simple. Choosing its sign makes its product with $q$ positive almost everywhere, contradicting the moments. Thus the $n-1$ interior zeros of $g$ are simple, and a final sign change occurs at $T_*$. In particular $g>0$ throughout the tail. The converse follows by integration against $g$, since any shorter pulse forces $q=\Delta$ on a positive-length interval just to the left of $T$ where the minimizer has $q=a-b$.
+\end{proof}
+
+This argument is an application of the classical linear time-optimal control principle. The corresponding equilibrium connection for harmonic variances, including the singular near-degeneracy limit, was studied in Ref.~\cite{patron}. The two-mode experiment in Ref.~\cite{ibanez} illustrates the cost of the fastest path. The results below concern the scale of this cost as the number of constraints grows and the best heat achievable with extra time.
+
+In forward time let $0=t_0<t_1<\cdots<t_n=T_*$, with alternating levels starting low. For a simple rate the residual equation is
+\begin{equation}
+ b-c=-(c-a)\sum_{\substack{0\le j<n\\ j\ {\rm even}}}
+ \left[\ee^{-r(T_*-t_{j+1})}-\ee^{-r(T_*-t_j)}\right].
+ \label{bangsys}
+\end{equation}
+The Jacobian with respect to the $n$ positive backward switch distances, including $T_*$, is invertible. After passing to moments the columns are evaluations of a basis at the switches times nonzero jumps. Invertibility follows from the zero count. As nodes coalesce use divided differences of $F(z)/z$. They are analytic in the nodes (integrate $F(w)/w$ against the divided-difference Cauchy kernel on a contour enclosing the cluster but not zero). They become derivatives divided by factorials. The implicit function theorem near the confluent solution, and the converse in Proposition~\ref{bang}, prove convergence of every switch. A grid of almost equal distinct rates consequently has a different limit from a list of exact copies with a single constraint.
+
+\section{How much time is forced by a finite list?}
+\label{sec:delay}
+For the rest of the finite-list analysis assume only $r_j\in[A,B]$, with the convention in Eq.~\eqref{mom}, and $n\to\infty$. Introduce
+\begin{equation}
+ D=2\sum_{j=1}^n\frac{1}{r_j},\qquad
+ L^3=2\sum_{j=1}^n\frac{1}{r_j^3},\qquad
+ \Theta(z)=\prod_{j=1}^n\frac{r_j-z}{r_j+z}.
+ \label{delay}
+\end{equation}
+Here $D$ is of order $n$ and $L$ of order $n^{1/3}$. Both have units of time. Repeated or very close poles require no estimates of individual residues.
+
+\begin{thm}\label{delaythm}
+Uniformly over these lists,
+\begin{equation}
+ T_*=D+O(L).
+ \label{timelaw}
+\end{equation}
+\end{thm}
+
+A related uniform-norm endpoint problem for exponential sums uses the same centered multiplier and scales \cite{chen}. The terminal constraints here pair the exponentials with a bounded input having a prescribed constant tail. The proof below supplies the estimates needed for this pairing and for an integrated heat cost. No endpoint asymptotic for a different norm is assumed.
+
+\subsection{Orthogonality on the time axis}
+
+Use the Fourier transform $\widehat f(\omega)=\int_\R \ee^{-\ii\omega t}f(t)\,\dd t$. Write $U$ for the unitary convolution on the line with symbol $\Theta(\ii\omega)$ and $P_\pm$ for multiplication by the indicator of the positive or negative half-line. The impulse response is
+\[
+ (-1)^n\delta_0+h(t){\bf1}_{t>0},\qquad h\in\cV\text{ on }(0,\infty).
+\]
+Indeed the poles are $-r_j$. At each distinct rate the highest pole coefficient is nonzero, even for repeated rates. Thus translates $h(\cdot+v)$ for $v>0$ span $\cV$ on the positive half-line. To see this, a functional killing every translate kills first the coefficient of the highest power of $v$ at each exponential, then all lower ones, by triangular elimination. Extend $q$ by zero for $s<0$. The moment condition is equivalent to $P_-U^*q=0$, since for $v>0$ one has $(U^*q)(-v)=\int_0^\infty h(s+v)q(s)\dd s$. All convolutions act on bounded functions at fixed $n$ by finite signed measures. The identity $UU^*=I$ holds there too, by uniqueness of Fourier transforms of finite measures.
+
+Causality gives $P_-UP_+=0$. The orthogonal projection on $\cV$ in $L^2(0,\infty)$, extended by zero to negative times, is
+\begin{equation}
+ P=P_+UP_-U^*P_+,\qquad
+ P(s,t)=\int_0^\infty h(s+v)h(t+v)\,\dd v\quad(s,t>0).
+ \label{pro}
+\end{equation}
+Indeed $UP_-U^*$ acts as the identity on the negative half-line and leaves its complement invariant. On the latter the kernel displayed has range $\cV$ and kernel $\cV^\perp$. This also verifies the formula on bounded inputs by absolute integration at fixed $n$.
+
+\subsection{A uniform bound beyond the delay}
+
+\begin{lemma}\label{imp}
+For $n$ sufficiently large,
+\begin{align}
+ \sup_{s>0}\left|\int_s^\infty h(t)\,\dd t\right|&\le C,\label{prim}\\
+ |h(D+xL)|&\le C L^{-1}\ee^{-x},\qquad x\ge0.\label{tail}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $\theta(\omega)=2\sum_j\arctan(\omega/r_j)$, so that $\Theta(\ii\omega)=\ee^{-\ii\theta(\omega)}$. Sine inversion of the step at $s$ expresses the left primitive in Eq.~\eqref{prim} as $1/2$ minus $1/\pi$ times
+$\int_0^\infty\sin(s\omega-\theta(\omega))\,\dd\omega/\omega$.
+There is no atom at $s>0$. This formula follows also by integrating the truncated sine integral against the finite impulse measure and using the uniform bound for a linear sine integral.
+On $(0,1/L)$ replace $\theta$ by $D\omega$. The integrated error is bounded by $\int_0^{1/L}C L^3\omega^2\,\dd\omega$. Above $n$ replace it by $n\pi$, with integrated error $O(\int_n^\infty n\omega^{-2}\,\dd\omega)$. The remaining linear sine integrals are uniformly bounded, including at zero slope. In between, on dyadic pieces $[\rho,2\rho]$ the absolute second derivative is bounded below by $c_1 n\rho/(1+\rho^2)^2$ with $c_1>0$. Integration with weight $1/\omega$ gives a bound $C(1+\rho^2)/\sqrt{n\rho^3}$. For completeness, remove a region where the monotone phase derivative has absolute value less than the square root of this lower bound on the curvature. Its length is at most twice the reciprocal square root. Integrate by parts on the remaining intervals, using monotonicity of the reciprocal derivative. Partial summation supplies the factor $1/\rho$. The dyadic bounds sum to $O(1)$ on $[1/L,1]$ and on $[1,n]$.
+
+For Eq.~\eqref{tail} move the inversion line for $-\Theta'(z)$ to $\Re z=-1/L$. The inverse at positive time is $t h(t)$. The derivative decays quadratically at infinity and $1/L<A/2$ eventually. Direct differentiation and Taylor expansion give
+\begin{align}
+ |\Theta'(-1/L+\ii\omega)|&\le Cn(1+\omega^2)^{-1}|\Theta(-1/L+\ii\omega)|,\nonumber\\
+ \log|\Theta(-1/L+\ii\omega)|
+ &=\frac{1}{L}\sum_j\frac{2r_j}{r_j^2+\omega^2}+O(n/L^3)\nonumber\\
+ &\le D/L+C-c_2 L^2\min(\omega^2,1).
+\end{align}
+The remainder is uniform because the logarithms are expanded away from the poles, with only odd powers of the real shift. Integration costs at most $C/L$ after removing $Cn\exp(D/L+C)$. Dividing by $t\ge D$ proves the claim.
+\end{proof}
+
+Let $T=D+KL$ with fixed $K>0$. For a bounded function $w$ supported on $[T,\infty)$, put $H(v)=\int_T^\infty h(t+v)w(t)\,\dd t$. Equation~\eqref{tail} gives $|H(v)|\le C\|w\|_\infty\exp(-K-v/L)$. To use the primitive in Eq.~\eqref{prim}, one needs a uniform variation bound for $H$. The estimate
+\begin{equation}
+ |h'(D+xL)|\le C L^{-2}\ee^{-x}\quad(x\ge0)
+ \label{taild}
+\end{equation}
+follows by inverting the second derivative of $z\Theta(z)$ on the same line. In detail, $(z\Theta)''=2\Theta'+z\Theta''$ is $O(|\omega|^{-2})$ at infinity for each $n$. Its inverse is $t^2h'(t)$ away from zero. Put $G=\Theta'/\Theta$. On that line $|G|\le Cn/(1+\omega^2)$, $|G'|\le Cn/(1+|\omega|)^3$. For $|\omega|\le1$ the multiplier after division by $\Theta$ is at most $C(n+n^2(L^{-1}+|\omega|))$. For $|\omega|>1$ it is bounded by $Cn^2/(1+\omega^2)$. Integration and division by $t^2$ give Eq.~\eqref{taild}. Consequently $|H(0)|+\int_0^\infty|H'|\le C\ee^{-K}\|w\|_\infty$. Integration by parts in Eq.~\eqref{pro} proves
+\begin{equation}
+ \|Pw\|_\infty\le C\ee^{-K}\|w\|_\infty .
+ \label{protail}
+\end{equation}
+Solve $w={\bf1}_{[T,\infty)}(\Delta+Pw)$ by contraction for large fixed $K$. Then $q=(I-P)w$ on the positive half-line has the required tail and exact moments. Before $T$ its absolute value is smaller than $\min(b-a,\Delta)$ by Eq.~\eqref{protail}, increasing $K$ if necessary. This proves the upper time bound and provides a feasible pulse without locating switches.
+
+\subsection{What any feasible pulse must do near readout}
+
+For a real Schwartz test function $\psi$ write $\psi_{s,w}(t)=w^{-1}\psi((t-s)/w)$. We always test the extension of $q$ in Eq.~\eqref{qdef}, including its zero extension at negative time.
+
+\begin{lemma}[Averaging before the delay]\label{aver}
+If $q$ is bounded and satisfies Eq.~\eqref{mom}, then for $w\ge L$, $s\le D$ and every positive integer $N$,
+\begin{equation}
+ |\langle q,\psi_{s,w}\rangle|\le C_{\psi,N}\|q\|_\infty(1+(D-s)/w)^{-N}.
+ \label{averbd}
+\end{equation}
+In the bulk, for some fixed nonnegative Schwartz function $\psi$ of integral one,
+\begin{equation}
+ \sup_{D/4\le s\le 3D/4}|\langle q,\psi_{s,1}\rangle|=o(1)\|q\|_\infty .
+ \label{bulk}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $g=U^*\psi_{s,w}$. In coordinates $v=(t+D-s)/w$, the function $w g(t)$ has Fourier transform in $v$ equal to $\widehat\psi(\xi)\exp(\ii[\theta(\xi/w)-D\xi/w])$. Since
+\begin{equation}
+ 0\le D-\theta'(\omega)\le L^3\omega^2,
+ \label{gd}
+\end{equation}
+the first derivative of the residual phase in $\xi$ is $O(\xi^2)$ for $w\ge L$. The second is $O(|\xi|)$ and derivatives of order $j\ge3$ are $O_j(n/w^j)$ by the rate bounds. Thus the scaled functions are uniformly Schwartz. If $w/L\to\infty$ they converge to $\psi$ in that topology. The same statements hold for $U$ centered at $s+D$, with the opposite phase.
+
+Choose a fixed smooth cutoff $\chi$ equal to zero below $-1$ and one above zero and put $f(t)=\chi(t/w)g(t)$. Because $U^*q$ vanishes on negative times,
+$\langle q,\psi_{s,w}\rangle=\langle q,U f\rangle$.
+Cauchy--Schwarz with weight $1+((t-D)/w)^2$ and Plancherel give
+\begin{equation}
+ \|Uf\|_1\le C\sqrt w\left(\|f\|_2+w^{-1}\|t f\|_2+
+             (L^3/w)\|f''\|_2\right).
+ \label{Lone}
+\end{equation}
+Indeed commuting multiplication by $t$ through $U$ adds the multiplier $\theta'$, and Eq.~\eqref{gd} bounds its deviation from $D$. On the support of the cutoff, the stated Schwartz bounds with center $s-D$ give Eq.~\eqref{averbd}, after taking decay orders larger than $N+3$.
+
+For Eq.~\eqref{bulk}, choose $\psi$ proportional to the square of a nonzero real Schwartz function with smooth compact Fourier support near zero, so that on $\operatorname{supp}\widehat\psi$ one has $\theta'\ge 7D/8$. This is possible uniformly since $r_j\ge A$. For $w=1$ and $t\ge-1$ the phase derivative in the formula for $g(t)$ is $t-s+\theta'\ge c_3(n+|t|)$ for large $n$. Higher derivatives are $O_j(n)$. Repeated integration by parts against the smooth compact amplitude bounds $g$ and its first two derivatives by $C_N(n+|t|)^{-N}$ there. Using $\chi(t)$ in Eq.~\eqref{Lone}, whose derivation holds for every $w>0$, wins over the factor $L^3$. This proves Eq.~\eqref{bulk}.
+\end{proof}
+
+For the lower half of Theorem~\ref{delaythm}, take a nonnegative test function of unit integral supported on $[0,1]$, $w=L$ and $s=D-KL$. If $T\le s$ the pairing would be $\Delta$, contradicting Eq.~\eqref{averbd} for sufficiently large fixed $K$. This completes the proof.
+
+\section{What the deadline costs in heat}\label{sec:heat}
+
+Let $\Sigma_{\min}(T)$ be the infimum of $\bar\Sigma$ under exact matching. Individual estimates below hold for each physical rate. Multiplicities specify constraints and need not prescribe the weights.
+
+\begin{thm}\label{heat}
+Uniformly in the rate list and the weights, the following statements hold.
+\begin{enumerate}
+\item At $T_*$, $\Sigma_{\min}(T_*)$ lies between $c_4 n$ and $C n$ for positive constants independent of $n$.
+\item At $T=T_*+\kappa L$ for any fixed $\kappa>0$, it lies between $c_\kappa/L$ and $C_\kappa/L$ for large $n$.
+\item At $T=D+H$ with $H/L\to\infty$,
+\begin{equation}
+ \Sigma_{\min}(D+H)=(1+o(1))\,M d^2/H .
+ \label{cost}
+\end{equation}
+The upper estimates use a single pulse simultaneously for all the rates.
+\end{enumerate}
+\end{thm}
+
+\subsection{A lower bound at the exact speed limit}
+
+By Proposition~\ref{bang}, at the deadline the target-centered control $q$ takes two values separated from zero, with at most $n$ discontinuities on the positive half-line. We show that it must keep alternating even in the bulk.
+
+Use the fixed $\psi$ in Eq.~\eqref{bulk}. Choose a constant $R>0$ so large that the mass of $\psi$ outside $[-R,R]$, times $2(c-a)$, is less than $\min(b-a,\Delta)/4$. For every center in $[D/4,3D/4]$ both levels occupy at least a fixed amount of time $\eta>0$ in $[s-R,s+R]$. Indeed the average of $q$ tends uniformly to zero, and $\psi$ is nonnegative and bounded. Theorem~\ref{delaythm} places these windows inside the pulse. Select at least $c_5 n$ disjoint windows. For a physical rate $r$, denote the integral of $(p_r-u)^2$ on one such forward window by $e$. The oscillation of $p_r$ there is at most $B\sqrt{2Re}$. Each level is within $\sqrt{2e/\eta}$ of some value of $p_r$ in the window, by integration. Thus
+\[
+ c-a\le 2\sqrt{2e/\eta}+B\sqrt{2Re}.
+\]
+This forces $e$ to be bounded below uniformly. Summation and Eq.~\eqref{metric} prove the lower bound. The upper bound follows from bounded rates and gaps and $T_*=O(n)$. The argument uses the amplitude constraint and exact time optimality, both of which matter.
+
+\subsection{A lower bound for any pulse with extra time}
+
+Choose a fixed nonnegative $\psi$ of integral one supported on $[0,1]$, and $s=D-KL$, $w=L$ in Eq.~\eqref{averbd}. Take $K$ large enough that $s+L\le T_*$. The mean of $u$ in this backward window with test density $\psi_{s,L}$ is at most $b+C_N(1+K)^{-N}$. For each physical rate there is a forward time $h_r\le T-D+KL$ in that window such that
+\begin{equation}
+ p_r(h_r)\le b+C_N(1+K)^{-N}+C\sqrt{\Sigma_r/L}.
+ \label{visit}
+\end{equation}
+This follows by averaging the difference $p_r-u$ using Eq.~\eqref{metric}. In particular for fixed sufficiently large $K$ the bound implies a strictly positive distance from the initial occupation whenever $\Sigma_r=o(1)$. At $T_*+\kappa L$, either $\Sigma_r\ge L^{-1}$ or Eq.~\eqref{length} forces $\Sigma_r\ge c_\kappa/L$. This proves the lower bound in part 2.
+
+For $H/L\to\infty$, if $H/D\to\infty$ simply take $h_r=T$. Otherwise, on any subsequence with $H/D$ bounded, take $K\to\infty$ slowly enough that $KL=o(H)$ and $KL=o(D)$. In proving the lower estimate one can restrict each rate to $\Sigma_r\le 2d^2/(AH)$, as the other rates satisfy it already. Equations~\eqref{visit} and \eqref{length} now yield
+\begin{equation}
+ \Sigma_r\ge (d-o(1))^2/(rH)
+ \label{hle}
+\end{equation}
+uniformly. These two subsequence tests cover every sequence of $H/L\to\infty$. This argument uses an average near the delay, without assuming the gate stays fixed or that a single time works for all rates.
+
+
+\subsection{One deterministic, smoothed pulse}
+
+Let $q_*$ be the extended backward pulse of Proposition~\ref{bang}. Pick a smooth nonnegative function $k$ compactly supported in $(0,1)$, with $\int k=1$. Given $w>0$ define
+\begin{equation}
+ q_w(s)=\int_0^1 k(v)q_*(s-wv)\,\dd v .
+ \label{smooth}
+\end{equation}
+Use $T=T_*+w$ and $u_w(t)=b+q_w(T-t)$. This is a single waveform obtained by averaging instantaneous equilibrium occupations. Averaging the gaps would generally violate Eq.~\eqref{mom}. Each shift represents a forward wait at $c$, the fastest pulse, and a hold at $b$ after reaching it. The Laplace transform of $q_w$ equals that of $q_*$ times $\int_0^1k(v)\ee^{-zwv}\dd v$, so all prescribed zeros with their orders are retained. The extension is constant for $s\ge T$ and vanishes for $s\le0$.
+
+For $w\ge L$, differentiation of the smooth kernel and Eq.~\eqref{averbd} imply
+\begin{equation}
+ |q_w^{(j)}(s)|\le C_{k,N} w^{-j}
+ \left(1+\frac{(D-s)_+}{w}\right)^{-N},
+ \qquad 0\le s\le T,\quad j=0,1,2 .
+ \label{smoothbound}
+\end{equation}
+For $0<\kappa<1$, $w=\kappa L$, use Eq.~\eqref{averbd} at width $L$ with the fixed rescaled test function. Thus the same estimate holds with constants depending on $\kappa$. In either case $\int_0^T|\dot u_w|^2\dd t\le C/w$. Since $u_w(0)=c$ and $u_w-p_r$ is the convolution of $\dot u_w$ with $\mathbf 1_{t>0}\ee^{-rt}$, Eq.~\eqref{ener} and the $L^1$ norm $1/r$ of the kernel give $\Sigma_r\le C/w$. This proves the upper bound in part 2.
+
+It remains to obtain the constant in part 3. Take $w=D+H-T_*\sim H$ and define
+\begin{equation}
+ V_k(x)=b+\Delta\int_{-\infty}^x k(v)\,\dd v.
+\end{equation}
+On compact $x$ intervals the functions $b+q_w(D+wx)$ converge in $C^1$ to $V_k(x)$. Here is a useful justification even when the transition region of the original pulse contains many oscillations. Against a fixed density in the scaled variable $y=(s-D)/w$, the rescaled $q_*$ is exactly $\Delta$ locally on $y>0$ eventually. On $y<0$ test with a smooth compactly supported $\varphi$ there. With $\psi_{D,w}$ formed from $\varphi$, the scaled $U^*\psi_{D,w}$ converges in Schwartz space to $\varphi$ by the proof of Lemma~\ref{aver}. Choose a cutoff $\chi$ equal to one on $[0,\infty)$ and zero below a fixed negative point to the right of $\operatorname{supp}\varphi$. In Eq.~\eqref{Lone} the scaled norms of $f$ now tend to zero, so the pairing with $q_*$ tends to zero. Uniform boundedness permits cutting away $|y|\le\delta$ and then sending $\delta$ to zero. This proves weak convergence to the step $\Delta{\bf1}_{y>0}$, which yields the claimed $C^1$ convergence by convolution, uniform derivative bounds and compactness. For $s<0$ the zero extension is used throughout. Equation~\eqref{smoothbound} gives integrable domination for the squared scaled derivative on the left. On the right the derivative is zero above $1+O(L/w)$.
+
+The same argument gives $\|\dot u_w\|_\infty=O(1/w)$, $\|\dot u_w\|_2=O(w^{-1/2})$ and $\|\ddot u_w\|_2=O(w^{-3/2})$ on the real line with constant continuations. The normalized convolution kernel $r\ee^{-rt}{\bf1}_{t>0}$ approximates the identity on this scale. In fact
+\[
+ \|r(u_w-p_r)-\dot u_w\|_2\le r^{-1}\|\ddot u_w\|_2,\qquad
+ \|u_w-p_r\|_\infty=O(1/w).
+\]
+The first inequality follows by translation of the derivative inside the convolution. Taylor expansion in Eq.~\eqref{ener}, followed by the scaled limit above, gives uniformly
+\begin{equation}
+ w\Sigma_r=\frac{1}{r}\int_0^1\left|\frac{\dd}{\dd x}Y(V_k(x))\right|^2\dd x+o(1).
+ \label{scaled}
+\end{equation}
+The infimum of the integral over the stated $k$ is $d^2$. Cauchy--Schwarz gives the lower bound. To approach it, choose a nonnegative smooth density $\rho$ supported in $(0,1)$ tending to 1 in $L^2(0,1)$, set $Y(V_k(x))=Y(b)+d\int_0^x\rho$, and take $k=V_k'/\Delta$. First take the limsup for each fixed density, then let the integral tend to $d^2$. This proves Eq.~\eqref{cost} together with Eq.~\eqref{hle}. In particular no uniform smoothness assumption on the minimizing sequence was needed for the lower bound.
+
+
+\section{A single rule for finite precision and arbitrary rate sets}\label{sec:pack}
+
+Let $\cK\subset[A,B]$ be compact and nonempty. It may be a finite set with clusters, a whole interval, or it may vary with accuracy. Now require
+\[
+ \sup_{r\in\cK}|F(r)|\le\eps,\qquad \tau=\log(1/\eps),\qquad 0<\eps<\Delta .
+\]
+Only values are tested, without derivatives. Let $T_\eps$ be the minimum time and $\Sigma_{\min,\eps}(T)$ the infimum of the average cost under this constraint, with arbitrary probability weights on $\cK$.
+
+\subsection{Selecting constraints at the requested accuracy}
+
+For a finite subset $X$ of $\cK$, define
+\begin{align}
+ G(r,s)&=\log\frac{r+s}{|r-s|},\qquad G(r,r)=+\infty,\nonumber\\
+ \mathcal E_\tau(X)&=\tau |X|-\sum_{\{r,s\}\subset X}G(r,s),
+ \label{pick}
+\end{align}
+where the sum is over unordered pairs. Let $X_\tau$ be any maximizer. It exists by compactness, since the objective is upper semicontinuous with collisions assigned value $-\infty$, and the pair cost is bounded below by $g_0=\log((B+A)/(B-A))>0$. Adding and deleting one point yields
+\begin{equation}
+ \sum_{s\in X_\tau}G(r,s)\ge\tau\quad(r\in\cK),\qquad
+ \sum_{s\in X_\tau\setminus\{r\}}G(r,s)\le\tau\quad(r\in X_\tau).
+ \label{pack}
+\end{equation}
+In particular $n=|X_\tau|\le1+\tau/g_0$. Both conditions suffice for the estimates below, so global maximization can be replaced by any construction meeting them. Use $D,L$ from Eq.~\eqref{delay} for this set.
+
+\begin{thm}[Resolution dependent delay and heat]\label{pres}
+As $n\to\infty$, uniformly over $\cK$,
+\begin{equation}
+ T_\eps=D+O(L).
+\end{equation}
+All three conclusions of Theorem~\ref{heat} hold with $T_*$ replaced by $T_\eps$ and $\Sigma_{\min}$ by $\Sigma_{\min,\eps}$. The constants in the middle regime may depend on $\kappa$. The cost being minimized is entropy production. The bath heat differs from $S(c)-S(b)+\bar\Sigma$ by at most $O(\eps)$ throughout the admissible class.
+\end{thm}
+
+No multiplicities should be attached to unresolved copies. For example at two distinct rates $r,s$ the selector prefers both to a singleton precisely if $\eps<|r-s|/(r+s)$. This is a statement about the selector. The time theorem is asymptotic and is not an exact two-cell switching formula.
+
+\subsection{A bound on changing the accuracy}
+
+Write $D_X=2\sum_{r\in X}r^{-1}$, $L_X^3=2\sum_{r\in X}r^{-3}$ and $\Theta_X(z)=\prod_{r\in X}(r-z)/(r+z)$. Suppose that $X$ and $Z$ satisfy Eq.~\eqref{pack} at $\tau_X$ and $\tau_Z$ on the same $\cK$. Then
+\begin{equation}
+ |D_X-D_Z|\le C\left(1+|\tau_X-\tau_Z|+\log(1+|X|+|Z|)\right).
+ \label{compset}
+\end{equation}
+To prove it consider $R=\Theta_X/\Theta_Z$. The simple pole at $s\in Z$ has residue of absolute value at most $2B\exp(\tau_Z-\tau_X)$ by Eq.~\eqref{pack}, with zero for a removable singularity. Subtract their partial fractions. The remainder is analytic in the right half-plane, bounded by $1+C|Z|\exp(\tau_Z-\tau_X)$ on the imaginary axis, and has modulus one at infinity. The maximum principle gives the same bound throughout. Adding the fractions back gives a bound $1+C|Z|\exp(\tau_Z-\tau_X)$ on the line $\Re z=A/2$, with an enlarged constant. The three-lines bound on $0\le\Re z\le A/2$ uses $|R|=1$ on the imaginary axis. Taking the right derivative of $\log|R|$ at zero bounds $D_Z-D_X$. Interchanging the sets proves Eq.~\eqref{compset}. This argument only uses sums of interactions, even for exponentially small node gaps.
+
+Set $h=10\log(2+n)$ and let $X_\pm$ be maximizers at $\tau\pm h$. These parameters are positive for large $n$. Equation~\eqref{compset} and $D_X\asymp |X|$ imply first $|X_\pm|=O(n)$ (absorb the logarithm of the unknown size), then
+\begin{equation}
+ D_\pm=D+O(\log(2+n)),\qquad |X_\pm|\asymp n,\qquad L_\pm\asymp L.
+ \label{move}
+\end{equation}
+
+\subsection{An upper construction and a converse}
+
+Match the rates $X_+$ exactly with their shortest pulse. This takes $D+O(L)$ by Theorem~\ref{delaythm} and Eq.~\eqref{move}. For $\Re z\ge0$ the analytic function $F(z)/(A+z)$ has modulus at most $C(1+T)$ by Eq.~\eqref{qdef}. Division by $\Theta_{X_+}$ preserves the bound by the maximum principle, since all zeros cancel, the boundary modulus of the divisor is one and its modulus tends to one at infinity. Thus
+\[
+ \sup_{r\in\cK}|F(r)|\le C(1+T)\exp(-\tau-h)\le\eps
+\]
+for large $n$. This gives a constructive time bound using only exact finite lists.
+
+Conversely, any feasible extended $q$ can be changed by a uniformly small function on the positive half-line to satisfy the exact moments of $X_-$. Write $X=X_-$ here and let $w_j$ have Laplace transform
+\begin{equation}
+ \lap w_j(z)=\frac{2r_j}{r_j+z}\Theta_{X\setminus\{r_j\}}(z),\qquad
+ \eta=\sum_{r_j\in X}
+ \frac{F(r_j)\,w_j}{r_j\Theta_{X\setminus\{r_j\}}(r_j)}.
+ \label{int}
+\end{equation}
+Then $\tilde q=q-\eta$ satisfies Eq.~\eqref{mom} for $X$. Plancherel gives $\|w_j\|_2=\sqrt{2r_j}$. To bound point evaluations on $\cV$, take the functions with transforms
+$\sqrt{2r_j}(r_j+z)^{-1}\prod_{i<j}(r_i-z)/(r_i+z)$.
+They are orthonormal. In an inner product cancel the common factors on the imaginary axis, then evaluate a Laplace transform at the earlier rate to get zero. Each has right limit $\sqrt{2r_j}$ at zero. They span $\cV$, hence evaluation at zero costs at most $(2\sum r_i)^{1/2}$. Translation to the left is an $L^2$ contraction preserving $\cV$, giving the same bound at every positive point. Equation~\eqref{pack} now gives
+\begin{equation}
+ \|\eta\|_\infty\le C n^{3/2}\ee^{-h}=O(n^{-8}).
+ \label{smallcor}
+\end{equation}
+The corrected function is only a test device. We impose neither a gate bound nor a constant tail on $\tilde q$. Applying Eq.~\eqref{averbd} to it, with $D_-,L_-$, bounds the same average for $q$ up to $O(n^{-8})$ for any fixed test. The lower time proof of Theorem~\ref{delaythm} therefore applies with this error, yielding $T_\eps=D+O(L)$.
+
+\subsection{Sharp time and the two heat regimes}
+
+The minimum time is attained by weak-star compactness as before. A constant hold at $b$ eventually meets the band condition, since $A>0$. At first feasibility the compact convex set of functions $F|_{\cK}$ in $C(\cK)$ is disjoint from the open ball of radius $\eps$. Compactness follows from uniform equicontinuity at fixed length and pointwise weak-star continuity. An interior point of the ball would survive a small shortening. Separation gives a nonzero signed measure $\nu$ whose functional is minimized by every feasible pulse at first contact. The switching function is now
+$\int_{\cK}r\exp(-rs)\,\dd\nu(r)$.
+It is entire and cannot vanish identically, since polynomials are dense and $r\ge A$. It has finitely many zeros on the time interval. Thus the time minimizer is unique almost everywhere and takes only the two extreme levels. Using Eq.~\eqref{bulk} for $\tilde q$ and Eq.~\eqref{smallcor} gives the same two-level occupation argument in the bulk. In particular the lower bound of order $n$ applies to every rate in the band. The upper bound follows from boundedness.
+
+Equation~\eqref{visit} for a feasible pulse follows with $D_-,L_-$ and an extra $O(n^{-8})$ term. This proves both remaining lower bounds, since $D_--D=o(L)$ and $p_r(T)=b+O(\eps)$ when using the final time directly. For the upper estimates smooth the actual time minimizer by Eq.~\eqref{smooth}. Each translated tail residual is multiplied by $\exp(-rwv)$, so feasibility is preserved. For $w=\kappa L$ or $w/L\to\infty$ the estimates for $q_w^{(j)}$ in Eq.~\eqref{smoothbound} hold with $D_-,L_-$ and an added $O(n^{-8}w^{-j})$, by applying the lemma to $\tilde q$ and the differentiated kernel to $\eta$. In the scaled coordinate the added term has squared integral at most $C n^{-16}(1+n/w)=o(1)$ after multiplying by $w^j$. It vanishes locally as well. The step limit follows from the pairing argument to the left of $D_-$ and the actual constant tail to its right. The proof of Eq.~\eqref{scaled} and the minimization of its coefficient go through unchanged, including for spacings too small to resolve individually. This proves Theorem~\ref{pres}.
+
+
+\subsection{The whole interval in closed form}\label{sec:whole}
+
+Use the convention $K(m)=\int_0^{\pi/2}(1-m\sin^2 v)^{-1/2}\dd v$ with argument the parameter. For $\cK=[A,B]$,
+\begin{equation}
+ D=\frac{\tau}{A K(A^2/B^2)}+O(\log(2+\tau)),\qquad
+ T_\eps=\frac{\log(1/\eps)}{A K(A^2/B^2)}+O((\log(1/\eps))^{1/3}).
+ \label{band}
+\end{equation}
+Also $n\asymp\tau$ and $L\asymp\tau^{1/3}$. Thus Theorem~\ref{pres} gives Eq.~\eqref{cost} with the explicit leading delay whenever $H\gg\tau^{1/3}$. The coefficients concern a fixed interval of positive length. Sending $B$ to $A$ inside a remainder estimate uniform in $\eps$ is not justified.
+
+Here are details avoiding any approximation hypothesis about the optimizing sets. For
+\[
+ \dd\mu(s)=\frac{\dd s}{\sqrt{(s^2-A^2)(B^2-s^2)}},\qquad
+ J=\mu([A,B]),\qquad P(x)=\int_A^B G(x,s)\,\dd\mu(s)
+\]
+one has
+\begin{equation}
+ J=B^{-1}K(1-A^2/B^2),\qquad
+ P|_{[A,B]}=V=\frac{\pi}{B}K(A^2/B^2),\qquad P'(0)=\frac{\pi}{AB}.
+ \label{conductor}
+\end{equation}
+The first identity follows by setting $s^2=A^2+(B^2-A^2)\sin^2 v$. For complex $z$ approaching the interval from above, differentiate the analytic logarithm with real part $G$ and substitute $t=s^2$. The result is
+\[
+ \int_{A^2}^{B^2}\frac{\dd t}{(t-z^2)\sqrt{(t-A^2)(B^2-t)}}
+ =\frac{\pi}{\sqrt{(A^2-z^2)(B^2-z^2)}}
+\]
+with the branch positive for $0<z<A$. This follows by the same trigonometric substitution and a tangent integral. The real part is zero on the open slit, so the potential is constant there. The logarithmic potential is continuous at both endpoints since the density has at most inverse square-root singularities. Integrating the real derivative from 0 to $A$ gives $V$. This is the same kind of half-plane potential that arises in rational approximation on reflected intervals \cite{zolo}.
+
+Let $s(v)$ be the quantile function of $\mu/J$, $0\le v\le1$. Take the $m$ midpoints $z_j=s((j-1/2)/m)$ and write $Z_m=\{z_j\}$. Uniformly in $x\in[A,B]$,
+\begin{align}
+ \sum_jG(x,z_j)&\ge m V/J-C\log(2+m),\nonumber\\
+ \sum_{i\ne j}G(z_j,z_i)&\le m V/J+C\log(2+m),\nonumber\\
+ D_{Z_m}&=m P'(0)/J+O(1).
+ \label{quad}
+\end{align}
+Indeed $|s(v)-s(v')|\ge c_6|v-v'|^2$, since the measure of any interval of length $\delta$ is $O(\sqrt\delta)$. The singularity at $x=s(v_0)$ is bounded above by $C+2|\log|v-v_0||$. Delete the bin containing $v_0$ and its immediate neighbors. Their integrals multiplied by $m$ are $O(\log(2+m))$. Elsewhere monotonicity on each side of the singularity bounds the summed midpoint error by the variation, also $O(\log(2+m))$. At a midpoint the two neighboring terms are bounded by this order after omitting the diagonal. The last estimate uses monotonicity of $1/s(v)$.
+
+Choose $m$ nearest to $\tau J/V$. Equations~\eqref{quad} meet the two requirements in Eq.~\eqref{pack} with additive errors $O(\log(2+\tau))$. The residue proof of Eq.~\eqref{compset} allows these errors verbatim, increasing the right side by their sum times a constant. Since $n\le1+\tau/g_0$, this proves Eq.~\eqref{band}. Moreover $m$ larger by a sufficiently large multiple of $\log(2+\tau)$ provides the upper construction directly by division by $\Theta_{Z_m}$. Its pulse length is within $O(\tau^{1/3})$ of the optimum. Smoothing that pulse at excess times $H\gg\tau^{1/3}$ attains the optimal leading cost without having to solve the continuous time-optimal problem. The same reasoning works for $X_+$ in the general case.
+
+\subsection{How much accuracy can a given finite list resolve?}
+
+When a fixed finite list is separated and $\eps\to0$, $T_\eps\to T_*$ by monotonicity, compactness and continuity of the moments. The growing-list theorems need $n\to\infty$. For a triangular array of distinct nodes on $[A,B]$, the full list itself satisfies Eq.~\eqref{pack} once $\tau$ exceeds the largest off-diagonal row sum, regardless of the minimum spacing. A cluster of diameter less than $2A\eps$ cannot contribute two selected points by the deletion inequality. Neither fact uses an arbitrary distance threshold for merging nodes.
+
+There is also a finite-size lower certificate. For real $\alpha_j$ on any trial list of distinct rates in $\cK$, define
+\begin{equation}
+ g(s)=\sum_j\alpha_j r_j\ee^{-r_js},\qquad
+ \mathcal B(T)=\Delta\sum_j\alpha_j-(c-a)\int_0^T(g(s))_+\,\dd s .
+ \label{finitecert}
+\end{equation}
+For every pulse, $\sum_j\alpha_j F(r_j)\ge\mathcal B(T)$ by Eq.~\eqref{qdef}, so $\mathcal B(T)>\eps\sum_j|\alpha_j|$ rules out this time and all shorter times. This remains valid when using only a few rates of a continuum. The numerical examples below use equalities and strict inequalities with rational data whenever possible.
+
+
+\section{Finite-time certificates}\label{sec:cert}
+
+Take $a=1/10$, $b=3/10$, $c=1/2$. Write $z=\exp(t-T)$ in forward time. A two-stage pulse at $a$ followed by $c$, with initial and switching coordinates $x=\exp(-T)<y<1$, gives
+\begin{equation}
+ F(r)=1/5-(2/5)(y^r-x^r).
+ \label{two}
+\end{equation}
+At the two exact rates 1 and 2, take $(x,y)=(1/4,3/4)$. Proposition~\ref{bang} gives $T_*=\log 4$ and the mean heat with equal weights is $(14/45)\log 9$. One rate $r=1$ alone takes $\log 2$.
+
+For the entire interval $[1,2]$ and $\eps=1/45$, take $(x,y)=(29/72,61/72)$. Then $F(1)=\eps$ and $F(2)=-\eps$. The function $y^r-x^r$ is increasing there because $x^2\log(1/x)>y^2\log(1/y)$ and $(x/y)^r$ decreases. For example bound $\log(1/x)\ge 2(1-x)/(1+x)$ and $\log(1/y)\le(1-y)/y$ to verify the strict inequality. With $\alpha=(2y,-1)$ in Eq.~\eqref{finitecert}, $g(s)=2\ee^{-s}(y-\ee^{-s})$ changes sign precisely at the switch. Thus equality holds in the finite certificate, and every shortening increases its right side strictly. The optimum is exactly $\log(72/29)$. This proof does not interpolate a rate grid.
+
+\subsection{Convexity controls the error of a candidate waveform}
+
+We give a lower certificate for the mean heat on two exact rates, $r=1,2$, with equal weights. The estimates work for any admissible competitor, including arbitrarily fast oscillations. Define
+\[
+ J(x,y)=(x-y)(\ell(x)-\ell(y)).
+\]
+For $(x,y)\in[1/10,1/2]^2$ its Hessian in direction $(v,w)$ is
+\begin{align}
+ (x+y)\left(\frac v x-\frac w y\right)^2
+ +(2-x-y)\left(\frac v{1-x}-\frac w{1-y}\right)^2
+ \ \ge\ \frac{200}{73}(v-w)^2 .
+ \label{Hess}
+\end{align}
+To check the constant multiply the two differences by $xy$ and $(1-x)(1-y)$ and add, obtaining $v-w$. The denominator in Cauchy--Schwarz is bounded by
+\[
+ \frac{(xy)^2}{x+y}+\frac{(1-x)^2(1-y)^2}{2-x-y}
+ \le\frac{(x+y)^3+(2-x-y)^3}{16}\le\frac{73}{200}.
+\]
+This also proves strict convexity of the integrated cost on the common endpoint set. A minimizer exists at any feasible deadline. Indeed the feasible set is bounded and weakly closed in $L^2$, and the continuous convex entropy production on the gate box is weakly lower semicontinuous. The same argument for existence uses the bounded interval $[a,c]$ at other gate limits and the weak closure of the possibly infinite intersection of endpoint constraints.
+
+Let the trial gate be $u$ and the difference of a competitor from $u$ be $v$. Its occupation difference $w_r$ solves $\dot w_r=r(v-w_r)$ with both endpoints zero. The cross term integrates to zero in $\int (w_r+\dot w_r/r)^2$. By the Dirichlet Poincar\'e inequality,
+\[
+ \|v\|_2^2\le(1+r^2T^2/\pi^2)\|v-w_r\|_2^2.
+\]
+Apply Taylor's formula to $J$ in Eq.~\eqref{ener}. Since both terminal occupations are fixed, the heat difference satisfies
+\begin{align}
+ \bar Q(u+v)-\bar Q(u)&\ge\int_0^T g(t)v(t)\,\dd t+\kappa\|v\|_2^2,\nonumber\\
+ \kappa&=\frac{100}{73}\sum_{r=1,2}\frac{r/2}{1+r^2 T_+^2/9},\qquad T_+\ge T.
+ \label{dualheat}
+\end{align}
+Here $g$ is the heat gradient with any linear combination of the two endpoint gradients subtracted. The contribution from the derivative of the boundary entropy vanishes in all feasible directions. Variation of $\int r\ell(u)(u-p_r)$ and interchange of the two time integrals give
+\begin{align}
+ g(t)&=\sum_{r=1,2}\left\{\frac{r}{2}
+ \left[(u-p_r)\ell'(u)+\ell(u)-R_r(t)\right]-\lambda_r r z^r\right\},\nonumber\\
+ R_r(t)&=\int_t^T r\ee^{-r(s-t)}\ell(u(s))\,\dd s .
+ \label{grad}
+\end{align}
+In the interval interior of the gate box use $\xi=|g|$. At $u=a$ use $\xi=(-g)_+$ and at $u=c$ use $\xi=(g)_+$. Pointwise completion of the square gives
+\begin{equation}
+ \bar Q(u)-\frac{1}{4\kappa}\int_0^T\xi(t)^2\,\dd t
+  \le\inf\bar Q\le\bar Q(u).
+ \label{heatcert}
+\end{equation}
+The infimum here ranges over all measurable controls in the original box at the exact endpoints, with no grid restriction.
+
+\subsection{Rational data and rounding allowances}
+
+The file \texttt{pulses.json} gives successive rational $z$ coordinates, constant occupation commands, and the two real multipliers as fractions. A floating solve proposes these data. After rounding, two interior levels are corrected by a rational linear solve. The verifier reads only the fractions. For each cell $x\le z\le y$ with constant command $u_i$, the update rules are
+\begin{align}
+ p_r(y)&=u_i+[p_r(x)-u_i](x/y)^r,\nonumber\\
+ R_r(x)&=\ell(u_i)+[R_r(y)-\ell(u_i)](x/y)^r .
+\end{align}
+The heat on a cell is the mean of $\ell(u_i)[p_r(y)-p_r(x)]$. Two rational recursions check both endpoints exactly with $p_r(1)=3/10$. For $R_r$ use terminal value zero and backward recursion. On the cell the contribution of rate $r$ to Eq.~\eqref{grad} is
+\begin{align}
+ A_r(x/z)^r+B_r(z/y)^r,\quad
+ A_r&=\frac{r}{2}\frac{u_i-p_r(x)}{u_i(1-u_i)},\nonumber\\
+ B_r&=\frac{r}{2}[\ell(u_i)-R_r(y)]-\lambda_r r y^r .
+\end{align}
+Using the rounded coefficients gives a rational function with second derivative bounded by $\sum_r r[(r+1)|A_r|+(r-1)|B_r|]/x^2$. Multiply this by $(y-x)^2/8$ for the linear interpolation error. Add $10^{-17}$ for coefficient errors. Bound the required positive parts of $g$ and $-g$ by the positive parts of the corresponding endpoint interpolants shifted upward by this combined error. On rescaling a cell to $[0,1]$, the integral of the squared positive part of the line from $\alpha$ to $\beta$ is
+$[(\beta_+)^3-(\alpha_+)^3]/[3(\beta-\alpha)]$ for distinct endpoints, with the continuous value otherwise. Use $\dd t=\dd z/z\le\dd z/x$ and round each loss upward.
+
+The code uses a fixed-point unit $10^{-25}$ for elementary roundings. For $v=1-2u_i\in[0,4/5]$ compute
+$\ell(u_i)=-2\sum_{k=0}^{127}v^{2k+1}/(2k+1)$ up to a tail at most $2(4/5)^{257}/[257(1-(4/5)^2)]$. The base $v$ is rounded down, its rounded square differs from $v^2$ by at most three units, and each odd power has error at most $1+4k$ units by induction. After division by $2k+1$ and flooring, the resulting log error is below $10^{-21}$. With at most $10^4$ cells the future averages propagate that error by convex combinations with at most $10^4$ additional units. The two rounded gradient contributions together differ by less than $10^{-17}$ everywhere. The heat sum with downward cell rounding differs by less than $10^{-16}$, using $|p_r(y)-p_r(x)|\le1$. The implementation subtracts or adds this final allowance, respectively. A truncated positive exponential series certifies $T_+$ for $T=\log m$. All comparisons in \texttt{certify.py} use integers or fractions. The printed decimal endpoints are rounded outwards. The reported cell counts and the noise-free physical model are part of the specification.
+
+
+\subsection{Bracketing the smallest error on a continuum}
+
+For a fixed duration $T$, write $e(T)=\inf_u\max_{1\le r\le2}|F(r)|$. One can also invert this curve. It is continuous by the support bound under shortening and strictly decreasing since a final hold at $b$ multiplies each residual by $\exp(-r\delta T)$, and $e(T)>0$ at finite time. Thus a lower and an upper bound on $e(T)$ bracket a specified target accuracy at that time. They do not give an interval for $T_\eps$ at an unrelated $\eps$.
+
+For an $n$-stage alternating pulse with backward switch locations $s_0=T>s_1>\dots>s_{n-1}>0$, direct integration gives
+\begin{equation}
+ F(r)=c-b+(c-a)\left[\sum_{j=0}^{n-1}(-1)^j\ee^{-rs_j}-(n\bmod2)\right].
+ \label{bandpoly}
+\end{equation}
+To find interesting times we seek $n+1$ points $1=r_0<\dots<r_n=2$ at which the residual alternates between plus and minus the same value, with $F'(r_i)=0$ at the interior points. These $2n$ equations for the switches, interior rates and error are solved at high precision using the analytic Jacobian. Duration is a variable in this search. For the lower bound take the first $n$ points, determine $\alpha$ up to scale by $g(s_j)=0$ for $1\le j<n$, and set $\alpha_n=0$. There is no zero condition at $s_0$. The method is a source of candidate times, without an assumption that the entire curve has this form.
+
+The file \texttt{band\_certify.py} checks saved rational data independently at $n=1,\ldots,16$. For clarity here is the complete logic of the check.
+\begin{enumerate}
+\item Set $\delta=10^{-16}$. Verify opposite derivative signs at each interior $r_i\pm\delta$. There are at most $n-1$ zeros of $F'$ by the zero count of Sec.~\ref{sec:moments}. These disjoint intervals thus contain every interior stationary point. Bound $|F|$ there by $|F(r_i)|+\delta |F'(r_i)|+20000\delta^2$. Indeed $n\le24$, $s_0<39$, so $\sup |F''|\le (2/5)24\cdot39^2<40000$. Include both endpoints. This yields an upper bound.
+\item Normalize the signed weights to unit absolute sum. With $g$ from Eq.~\eqref{finitecert}, check $g(T)>0$, the sign at zero and the appropriate opposite signs at the two sides of each interior $s_j\pm\delta$. There are at most $n-1$ zeros of $g$. Outside the brackets the proposed pulse minimizes the signed functional pointwise. Since $|g'|\le4$, the loss over each misaligned sliver is at most $2(c-a)\delta^2$. Consequently $\sum_j\alpha_j F(r_j)-2n(c-a)\delta^2$ is a lower bound on $e(T)$.
+\item All exponentials have arguments $-x$ with $0\le x\le80$. Evaluate the Taylor polynomial for $\exp(-x/128)$ through degree 70 using Horner's rule with fixed-point unit $10^{-66}$. The input is rounded down and each Horner multiplication with division is floored. Errors from arithmetic at exact scaled input are at most $1/(1-5/8)$ units by contraction, the input contributes at most one unit and the alternating remainder less than one unit. Subtract five units, then square seven times rounding down, which gives a lower estimate with error below $10^{-58}$ (each squaring amplifies by at most two plus one unit). The sign checks use margins $10^{-52}$ for the derivative of $F$ and $10^{-54}$ for $g$. With the stated bounds on $n,T,r$ and the normalized weights, a $10^{-54}$ allowance in the endpoint-error bounds covers all function errors including derivative errors times $\delta$. The intervals in \texttt{band\_bounds.csv} are exact fractions. Rounded values in the plotting table are only for visualization.
+\end{enumerate}
+
+\section{Floating calculations and limits of the comparison}
+
+To cover equally spaced rates $1+j/(n-1)$ at larger $n$, set $m=n-1$ and $z=\exp(-s/m)$ in Eq.~\eqref{mom}. Here $b=(a+c)/2$. The extended sign starts positive at $z=0$, changes sign at each unknown $z_j$ and is orthogonal on $[0,1]$ to $z^{m-1}$ times the polynomials of degree at most $n-1$. We evaluate the equations using the shifted Jacobi basis with parameters $(0,2m-2)$, with the factor $z^{m-1}$ attached. On each sign interval a Gauss--Legendre rule with $\lfloor(n+m)/2\rfloor$ nodes integrates the required polynomials in exact arithmetic. A Newton step uses the evaluation matrix times twice the alternating signs. We initialize at shifted Jacobi zeros with parameters $(1/2,2m-3/2)$. The first zero gives $T_*=-m\log z_0$. Independent constant-gate propagation checks the endpoint of each rate. At very close pairs, we instead use $y=x+1/2$ in Eq.~\eqref{two} and solve $[(x+1/2)^r-x^r-1/2]/(r-1)=0$ with extra digits. The coalescent limit is determined by $(x+1/2)\log(x+1/2)=x\log x$.
+
+For the smooth test pulse take $w=8L$ with cumulative shift weight
+\[
+ H_0(v)=\left[1+\exp\left(\frac{1}{2v}-\frac{1}{2(1-v)}\right)\right]^{-1},\quad 0<v<1,
+\]
+continued by zero and one. Its derivative is smooth on the line, flat at both ends and symmetric, so Eq.~\eqref{smooth} has the same form in forward time with the pre- and post-holds specified above. All smoothing estimates also hold for this density supported on $[0,1]$, as they only require a smooth extension of compact support. We integrate the occupation equation on panels with Gauss collocation of orders 14 and 22. The two orders and the independent heat and entropy integrals test numerical stability. As a comparison take the uniform shift density over length $L$ or $8L$, giving a piecewise linear gate. Evaluate its exact occupation law on each piece and integrate the two costs with Gaussian quadrature. For the length $L$ comparison a separate adaptive Runge--Kutta integration checks five sizes. The uniform density has jumps at the ends and is not covered by the smooth-kernel estimate. At small sizes it sometimes gives the lower heat.
+
+All grid calculations are floating tests. In particular small endpoint errors in an ill-conditioned moment problem do not give certificates for exact equality of the terminal data. The finite-time heat certificates use only \texttt{pulses.json} and the band certificates use only \texttt{band\_pulses.json} as numerical inputs. They are logically independent of the large-grid computations, of convergence of the nonlinear solvers, and of any extrapolation in the number of rates.
+
+\begin{thebibliography}{10}
+\bibitem{diana} G. Diana, G. B. Bagci, and M. Esposito,
+\href{https://doi.org/10.1103/PhysRevE.87.012111}{Phys. Rev. E \textbf{87}, 012111 (2013)}.
+\bibitem{patron} A. Patr\'on, A. Prados, and C. A. Plata,
+\href{https://doi.org/10.1140/epjp/s13360-022-03150-3}{Eur. Phys. J. Plus \textbf{137}, 1011 (2022)}.
+\bibitem{ibanez} M. Ibanez, A. Patron-Castro, A. Lasanta, C. A. Plata, A. Prados, and R. A. Rica-Alarcon,
+\href{https://arxiv.org/abs/2602.14707}{arXiv:2602.14707 (2026)}.
+\bibitem{chen} S. Chen, Universal Airy critical law for large-dimensional sieves, extremal finite tables, and exponential-sum cutoffs, Sec.~5,
+\href{https://hexagonmath.org/pdf/2612.05870v1}{Hexagon 2612.05870v1 (2026)}, preprint.
+\bibitem{zolo} B. Le Bailly and J.-P. Thiran,
+\href{https://doi.org/10.1137/S0036142999360688}{SIAM J. Numer. Anal. \textbf{38}, 1409 (2000)}.
+\end{thebibliography}
+\end{document}
