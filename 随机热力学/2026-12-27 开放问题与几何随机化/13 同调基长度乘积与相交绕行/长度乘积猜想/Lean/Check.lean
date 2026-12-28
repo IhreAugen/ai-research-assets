@@ -209,6 +209,29 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Coarea.Motion.Geometry.sources_of_probes
 #print axioms BKP.Coarea.Motion.Geometry.all_rows
 
+#print axioms BKP.Tube.length_formula
+#print axioms BKP.Tube.System.rim_square
+#print axioms BKP.Tube.System.ann_match
+#print axioms BKP.Tube.System.put_open
+#print axioms BKP.Tube.System.hat_frontier
+#print axioms BKP.Tube.System.project_cont
+#print axioms BKP.Tube.System.capped_path
+#print axioms BKP.Tube.System.attach_smooth
+#print axioms BKP.Tube.System.disc_contract
+#print axioms BKP.Tube.System.rim_arc
+#print axioms BKP.Tube.System.project_rim_edist
+#print axioms BKP.Coarea.Polar.Upper.total
+#print axioms BKP.Coarea.Polar.Upper.weighted
+#print axioms BKP.Coarea.Polar.Lower.short_arc_closure
+#print axioms BKP.Contact.approximate
+#print axioms BKP.Contact.approximate_loop
+#print axioms BKP.Intersection.surfaceForm_open
+#print axioms BKP.Seam.common_of_open
+#print axioms BKP.Tree.Paired.Caps.Rims.route
+#print axioms BKP.Tree.Paired.Caps.Rims.replace
+#print axioms BKP.Tree.Paired.Caps.Rims.bottom_loop
+#print axioms BKP.Tree.Paired.Caps.Rims.lifts
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

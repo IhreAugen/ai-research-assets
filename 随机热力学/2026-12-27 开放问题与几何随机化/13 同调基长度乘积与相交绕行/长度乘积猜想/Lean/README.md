@@ -21,9 +21,9 @@
 | 引理 6、7，第 10–11 页 | [Singular](BKP/Singular.lean) 定义奇异同调。[Intrinsic](BKP/Intrinsic.lean)、[Local](BKP/Local.lean)、[Represent](BKP/Represent.lean)、[Geodesic](BKP/Geodesic.lean) 和 [Surface](BKP/Surface.lean) 从曲面假设得到闭路代表、极小化、模二最短基的存在。[Pair](BKP/Pair.lean) 给出两点距离等于短弧长 | 闭测地线按恒速局部极小闭路定义，含参数接缝。[IntersectionOrient](BKP/IntersectionOrient.lean) 已给出周期延拓的光滑性和浸入条件，显式联络方程仍需另译 |
 | 引理 8、9，第 12–14 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式。[Segments](BKP/Segments.lean) 用有限细分把短图做成嵌入图并保留同调像与长度上界 | [SurfaceThick](BKP/SurfaceThick.lean) 中 `surface_core` 与 `surface_short_graph` 只要求正秩和单位同调长度条件。如何在封帽曲面上得到后一条件见下文 |
 | 引理 10、11，第 14–15 页 | [Segments](BKP/Segments.lean) 细分距离极小段，允许共线重叠，给出开集内同调相等的简单多边形分解。[Rounding](BKP/Rounding.lean) 的 `surface_simple_loops` 在同一开集里给出光滑单圈，核验周期接缝、正则速度、嵌入与总长度误差 | [Calibration](BKP/Calibration.lean) 的 `diagonal_smooth` 已从光滑黎曼度量给出所需的对角正则性 |
-| 引理 12–14、命题 15，第 15–18 页 | [Seams](BKP/Seams.lean) 在实际曲面上选出最大独立短缝组。[CappedCore](BKP/CappedCore.lean) 从共同内点的交数与闭路提升推出封帽面没有非零同调短圈，给出提升基、总长度和非奇异交数矩阵。[Constants](BKP/Constants.lean) 核对帽面积预算 | 已有不相交管带、[开补集连通性](BKP/ActualSeam.lean)和给定共同内点交数与满射时的[秩公式](BKP/SeamRank.lean)。还需构造封帽面及比较度量，给出闭路提升和共同内点上的交数相容 |
+| 引理 12–14、命题 15，第 15–18 页 | [Seams](BKP/Seams.lean) 在实际曲面上选出最大独立短缝组。[CappedCore](BKP/CappedCore.lean) 从共同内点的交数与闭路提升推出封帽面没有非零同调短圈，给出提升基、总长度和非奇异交数矩阵。[Constants](BKP/Constants.lean) 核对帽面积预算 | 已有不相交管带、[开补集连通性](BKP/ActualSeam.lean)和给定共同内点交数与满射时的[秩公式](BKP/SeamRank.lean)。[光滑封帽面](BKP/TubeAtlas.lean) 和[开嵌入下的交数相容](BKP/CapCommon.lean)已构造。还需比较度量和领圈推移 |
 | 引理 16、17，第 19–20 页 | [TreeBoundary](BKP/TreeBoundary.lean) 用三角片内边消去和极点小圈的局部同伦识别整组边界同调类。[TreeProjection](BKP/TreeProjection.lean) 给出投影长度上界，允许投影有重叠 | [CoareaBoundaryZero](BKP/CoareaBoundaryZero.lean) 和 [CoareaBoundaryTree](BKP/CoareaBoundaryTree.lean) 已经用逐块切除法消去源区域的剖分条件。还需提供极点外连续的实际投影、局部伸缩常数与围住每个极点的参考圆 |
-| 引理 18，第 21–22 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | 半球与赤道距离、可选有限接触的近似路径、领圈同时内推、避缝和正常穿缝的局部交数 |
+| 引理 18，第 21–22 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | 在共同度量中验证半球与赤道的长度比较，给出同时内推和单次穿缝的局部交数 |
 | 引理 19、式 (20)，第 22–24 页 | [TreeSelection](BKP/TreeSelection.lean) 的 `normalized_from_local` 构造实际四块基，选出分支并缩短。[Assembly](BKP/Assembly.lean) 完成乘积和具体容差 | [SeamBlocks](BKP/SeamBlocks.lean) 在共同内点的交数相容、闭路提升条件下给出厚核及原缝的交数和费用。仍需提供实际的帽、投影和穿越路径 |
 | 引理 20–22，第 24–28 页 | [Lattice](BKP/Lattice.lean)、[LatticeGraph](BKP/LatticeGraph.lean) 与 [CoreIntegral](BKP/CoreIntegral.lean) 从图的面与局部交数条件得到整数厚核，证明层状全幺模、行列式三反例、整格组合和选行结论 | 还需构造补域和逐面零边界，核实局部穿越交数与整同调自由性，在曲面上产生分离圈的有符号坐标，给出真正的整数交数形式 |
 | 引理 23、推论 2，第 28–29 页 | [Pair](BKP/Pair.lean) 的 `pair_of_short_basis` 从短基推出单交结论。[PairMetric](BKP/PairMetric.lean) 的 `surface_pair_of_claim` 接到原主命题并给出切向量线性无关及局部方向。[IntersectionFlat](BKP/IntersectionFlat.lean) 和 [IntersectionPair](BKP/IntersectionPair.lean) 从局部直线图计算穿越奇偶性，并在一组有检测圈的代表上构造非退化模二双线性形式。[IntersectionExchange](BKP/IntersectionExchange.lean) 通过局部跳变与交换论证去掉了原先的移动条件 | [IntersectionContours](BKP/IntersectionContours.lean) 已给出真实曲面上的交形式，无需 `GeometricResolution`。还需要模二主界和秩为 $2g$。局部符号与整数交数仍需衔接 |
@@ -66,14 +66,23 @@ $$
 
 故每个 $\delta>0$ 下，$\sqrt{W+\delta}$ 对第二个变量的梯度范数至多为一。沿足够短的竞争路径积分，并让 $\delta$ 下降到零，得到 $\sqrt W\le d$。取端点在更小的球中，就能保证所有接近下确界的短路径都留在坐标图内。反向不等式由构造出的恒速路径直接给出。[Calibration](BKP/Calibration.lean) 以此证明 $W=d^2$，全程无需先假设极小曲线族光滑。
 
+### 一条路径怎样从帽子回到原曲面
+
+[TubeCapped](BKP/TubeCapped.lean) 以开补集和每个边界分支的一张闭圆盘为底集。外壳用弧长坐标接回原曲面的领圈。[TubeClosed](BKP/TubeClosed.lean) 证明紧致、Hausdorff 与道路连通性。[TubeAtlas](BKP/TubeAtlas.lean) 给出光滑结构。单侧缝的法向绕一圈反号，所以一个边界分支要走两圈，周长已在 [TubeRate](BKP/TubeRate.lean) 中翻倍。
+
+1. [IntersectionContacts](BKP/IntersectionContacts.lean) 在赤道拉直的坐标盘内放一个离轴折点。两条线段至多给出两次接触。避开所有赤道的部分可以保持原状。新旧一链模边界相等，端点不动。
+2. [CapContract](BKP/CapContract.lean) 把整个闭帽连续收缩到一点。[CapArc](BKP/CapArc.lean) 在实轴上选取周期参数的最短增量，算出短弧回投后的长度。[CoareaPolarShortArc](BKP/CoareaPolarShortArc.lean) 证明若度量逐向量支配半球度量，留在闭帽的连续路径长度至少是两端间的赤道短弧长。
+3. [CapRoutes](BKP/CapRoutes.lean) 逐个接触时刻切开，合成一条实际路径。若两端均在闭底面上，它与原路径在封帽面上模边界相等。若从极点出发，首次抵达赤道后补到指定点，增加至多半周长。后一段只需控制长度。
+4. [CapLift](BKP/CapLift.lean) 的 `Rims.lifts` 将这些步骤与领圈推移组合。对同调非零的闭路，先循环换基点到闭底面，再作近似。系数可以是任意交换环。还需在同一个光滑比较度量下落实各项估计，构造领圈推移并验证其长度界。
+
 ### 有短缝时，怎样排除封帽面上的短圈
 
 令 $U$ 为从原曲面 $M$ 删去最大短缝组后留下的开集，$i:U\to M$ 是包含映射。[Induced](BKP/Induced.lean) 直接在奇异链上给出诱导同态。对 $U$ 内任何长度小于一的闭路，先在 $U$ 内分解成光滑单圈。每一个分量都与缝组不交，所以由最大性，其在 $M$ 中的类在缝的张成空间里。这是 `short_in_complement`。
 
-[CappedCore](BKP/CappedCore.lean) 以 $j:U\to Y$ 表示把共同内点看成封帽面上的点。还需证明以下两个几何事实。
+[CappedCore](BKP/CappedCore.lean) 以 $j:U\to Y$ 表示把共同内点看成封帽面上的点。证明分成两项。
 
 1. `Lifts` 表示 $Y$ 上每条有限长非零同调闭路都能从 $U$ 内的闭路得到相同的类，后者按原度量只多任意小的长度。
-2. `Common` 表示内点中的两个类在 $M,Y$ 上交数相同，缝与内点类交数为零，且 $Y$ 上交数非退化。
+2. `Common` 表示内点中的两个类在 $M,Y$ 上交数相同，缝与内点类交数为零，且 $Y$ 上交数非退化。[CapCommon](BKP/CapCommon.lean) 已从开嵌入推出这一项。
 
 第一项推出 $j_*$ 满射。若 $Y$ 有短的非零类，就能从 $U$ 中长度仍小于一的圈提升。它在 $M$ 里是缝的线性组合，因而在 $Y$ 里与 $j_*$ 的整个像正交。第二项迫使它为零。这样得到 `Common.unit`。再由引理 9 得到短基，平分总容差后逐条提升，得到 `Common.core`。秩为零时直接取空族。提升基的交数矩阵等于 $Y$ 上原基的交数矩阵，故仍非奇异。
 
@@ -93,7 +102,7 @@ $$
 
 [TubeWidth](BKP/TubeWidth.lean) 的 `band_exists` 给出实际嵌入圆的法向管带。[TubeFamily](BKP/TubeFamily.lean) 给出全族共用的正宽度。[TubeSides](BKP/TubeSides.lean) 在双侧取两条走一周的边界，在单侧取一条走两周的边界。[SeamSign](BKP/SeamSign.lean) 及 [ActualSeam](BKP/ActualSeam.lean) 将两类返回符号与自交数零或一对应。在可定向情形 `oriented_count` 给出单侧集合为空。
 
-由共同内点的交数相容和封帽映射满射，$G$ 映到 $H_1(Y)$ 的核为 $G\cap P$，恰好是 $k$ 条双侧缝的张成空间。因此 $q=b-(k+l)-k$。[SeamRank](BKP/SeamRank.lean) 的 `Common.rank` 给出这个恒等式。要在实际 $Y$ 上使用它，仍要建立上文两项几何条件。
+由共同内点的交数相容和封帽映射满射，$G$ 映到 $H_1(Y)$ 的核为 $G\cap P$，恰好是 $k$ 条双侧缝的张成空间。因此 $q=b-(k+l)-k$。[SeamRank](BKP/SeamRank.lean) 的 `Common.rank` 给出这个恒等式。要在实际 $Y$ 上使用它，仍须从闭路提升得到满射。
 
 ### 另一条从定量坐标图出发的特例
 

@@ -530,12 +530,21 @@ Only $0<t<\delta/2$ changes. Since $t\theta(2t/\delta)$ is nondecreasing, $(\lam
 \end{proof}
 
 \begin{lemma}\label{lem:trans}
-Let $E$ be a finite union of disjoint smooth two-sided embedded circles on a smooth closed Riemannian surface. A rectifiable path whose endpoints are off $E$ can be replaced, relative to its endpoints, by a homotopic piecewise smooth path transverse to $E$, with arbitrarily small length increase. The same holds for a loop, with the basepoint allowed to move. In either case there are only finitely many crossings.
+Let $E$ be a finite union of disjoint smooth embedded circles on a smooth closed Riemannian surface. Given a rectifiable path $p$ and $\delta>0$, there is a path $p'$ homotopic to $p$ relative to its endpoints, of length at most $\ell(p)+\delta$, for which $(p')^{-1}(E)$ is finite. Endpoints may lie on $E$, and a loop can keep its basepoint.
 \end{lemma}
 \begin{proof}
-First replace short pieces by geodesic segments in convex normal balls as in Lemma~\ref{lem:simple}. Take disjoint signed collars with coordinates $(s,r)$ about the circles of $E$, avoiding any fixed endpoints. In a smaller collar translate the normal coordinate by $u$, and extend by the identity outside the larger collar using $(s,r)\mapsto(s,r+u\chi(r))$, with $\chi$ smooth, supported inside and one in the smaller collar. For $|u|$ small this is isotopic to the identity and tends to it in $C^1$. Every preimage of the equator is then in the smaller collar and satisfies $r=-u$.
+Choose $r>1$ with $(r^2-1)\ell(p)<\delta/2$. Around each point of $E$ use an open convex coordinate disk in which $E$ is the horizontal axis. Use the norm $|\cdot|_0$ of the metric at the center. Shrink the disk so that
+\[
+    r^{-1}|v|_0\le |v|_x\le r|v|_0
+\]
+throughout it. Together with the complement of $E$ these disks cover the surface. Subdivide the parameter interval into finitely many pieces subordinate to this cover, and assign positive errors $\delta_i$ of sum less than $\delta/2$.
 
-Choose $u$ arbitrarily small so that $-u$ is a regular value of the normal coordinates along the interiors of the polygon pieces wherever these coordinates are defined. Sard's theorem for maps to the line allows this. Exclude also the finitely many levels corresponding to vertices of the polygon. The resulting intersection set in the compact parameter interval or circle is closed and discrete, hence finite. The length increase is arbitrarily small by the $C^1$ control.
+Leave a piece in the complement unchanged. For a piece $p_i$ in one of the disks let $a,b$ be its coordinate endpoints. Choose $w$ off the axis so close to $a$ that
+\[
+    r\big(|w-a|_0+|b-w|_0\big)
+      \le r|b-a|_0+\delta_i\le r^2\ell(p_i)+\delta_i .
+\]
+Indeed the broken line length is continuous in $w$, and the old path has length at least $r^{-1}|b-a|_0$ within the disk. Replace the piece by the two straight coordinate segments through $w$. Their total length satisfies this bound. Each segment meets the axis at most once, even if $a=b$ lies on the axis. In this last case the small excursion off the axis is essential. Convexity gives a homotopy fixing both endpoints. Concatenating and summing proves the claim.
 \end{proof}
 
 \subsection{Cutting and capping}
@@ -605,7 +614,7 @@ For a rectifiable loop $p$ in $Y$ of nonzero class over $\F$ or $\Z$ and any $\t
 The length on the left is for the original metric of $N$.
 \end{lemma}
 \begin{proof}
-All the equators in $Y$ are two-sided, since each bounds an embedded cap disk, including the equator over a one-sided seam of $S$. Apply Lemma~\ref{lem:trans} to the equators in the smooth metric $g$ with allowance $\tau/2$. The perturbed loop cannot lie in a cap, since a cap is a disk. Start the loop at an interior point of $N$. There are now finitely many cap excursions, each with endpoints on the same equator. Replace every one by a shorter equatorial arc. The replacement is homotopic relative to the endpoints inside the disk. The retained pieces of the loop in $N$ have length in the original metric at most their $g$-length by \eqref{eq:cometric}, and the preceding distance comparison controls the replaced pieces. This gives one loop in $N$ of length at most $\ell_g(p)+\tau/2$.
+First start $p$ at a point of $N$, possibly on the boundary. Such a point exists since otherwise the connected image of the loop would lie in a single open cap and its class would vanish. Moving the starting point simply interchanges two summands of the corresponding one-cycle. Apply Lemma~\ref{lem:trans} to the union of the equators in $(Y,g)$ with allowance $\tau/2$, keeping this starting point. Cut the parameter interval at all contacts, including tangencies. The interior of each resulting interval maps either into $\Int N$ or into one open cap. In the second case both endpoints are on the same equator. Replace this piece by a shortest equatorial arc, allowing a constant arc for equal endpoints. The two paths agree modulo boundaries since their difference is a cycle in a closed disk. The retained pieces in $N$ have length in the original metric at most their $g$-length by \eqref{eq:cometric}, and the preceding distance comparison controls the replaced pieces. This gives one loop in $N$ of length at most $\ell_g(p)+\tau/2$.
 
 To move the entire loop off the boundary, use a map $P_u:N\to\Int N$ equal to the identity outside disjoint collars and given by
 \[
@@ -748,7 +757,7 @@ The tree contains no cycle, so $P$ uses $s\ge1$ chords. It uses each of them onl
 This includes a cycle with one chord. Internal tree vertices have no prescribed images on the surface. We realize a whole tree portion by one connector.
 
 \partstep{From poles to equators}
-The tree distance bound and Lemma~\ref{lem:trans} give a path in $Y$ from $u_j$ to $v_j$ transverse to the equators, of $g$-length at most $d_T(u_j,v_j)+\eps/(3s)$. The caps are different. Cut at all equator crossings. Discard the initial piece from $u_j$ to the first exit from its cap, and the final piece from the last entry into the cap of $v_j$ to $v_j$. Between these cuts keep the pieces in $N$ and replace each intervening cap piece by a shortest equatorial arc. This includes any later visit to the starting cap or earlier visit to the terminal cap.
+The tree distance bound and Lemma~\ref{lem:trans} give a path in $Y$ from $u_j$ to $v_j$ with only finitely many equator contacts and $g$-length at most $d_T(u_j,v_j)+\eps/(3s)$. The caps are different. Cut at every such contact. Discard the initial piece from $u_j$ to the first exit from its cap, and the final piece from the last entry into the cap of $v_j$ to $v_j$. Between these cuts keep the pieces in $N$ and replace each intervening cap piece by a shortest equatorial arc. This includes any later visit to the starting cap or earlier visit to the terminal cap.
 
 The comparison preceding Lemma~\ref{lem:lift} bounds the resulting length in $N$ by the original $g$-length. No homotopy at a pole is being claimed here. We only need a connector of controlled length between the prescribed boundary components.
 
