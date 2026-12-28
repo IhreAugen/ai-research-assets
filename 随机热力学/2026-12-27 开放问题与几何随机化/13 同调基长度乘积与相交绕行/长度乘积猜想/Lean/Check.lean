@@ -50,6 +50,25 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Pair.product_basis_halves
 #print axioms BKP.Pair.pair_of_short_basis
 
+#print axioms BKP.surfaceArea_pos
+#print axioms BKP.MetricScale.surfaceArea_scale
+#print axioms BKP.MetricScale.riemannianEDist_up
+#print axioms BKP.MetricScale.short_basis_iff
+#print axioms BKP.surfaceClaim_iff_normalized
+#print axioms BKP.twice_dist_loop
+#print axioms BKP.Ball.SectionData.both
+#print axioms BKP.Ball.SectionData.lower
+#print axioms BKP.Ball.area_lower
+#print axioms BKP.Ball.core_from_slices
+#print axioms BKP.Tree.Paired.read_from_caps
+#print axioms BKP.Tree.Paired.pairing_from_caps
+#print axioms BKP.Tree.Paired.Boundary.Filled.boundary_zero
+#print axioms BKP.Tree.Paired.Boundary.Sources.component_bound
+#print axioms BKP.Tree.Paired.Boundary.normalized_from_local
+
+#print axioms BKP.Pair.surface_chart_comparison
+#print axioms BKP.Pair.surface_pair_of_claim
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

@@ -21,3 +21,12 @@ public import BKP.Represent
 public import BKP.Surface
 public import BKP.TreeGraph
 public import BKP.Pair
+public import BKP.AreaPositive
+public import BKP.Ball
+public import BKP.TreeGluing
+public import BKP.TreeCaps
+public import BKP.TreeRelative
+public import BKP.TreeBoundary
+public import BKP.TreeProjection
+public import BKP.TreeSelection
+public import BKP.PairMetric
