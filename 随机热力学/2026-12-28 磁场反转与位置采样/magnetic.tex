@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364B}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{quiet}{HTML}{506779}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfauthor={},pdftitle={Distinguishing magnetic deflection from dissipative rotation in position movies}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{quiet} Magnetic reversal and finite sampling}
+\fancyhead[R]{\small\sffamily\color{quiet} Research draft \enspace$\cdot$\enspace 28 December 2026}
+\fancyfoot[C]{\small\sffamily\color{quiet}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{2pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.94}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.04}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\,#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\,#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Distinguishing magnetic deflection from dissipative rotation in position movies\par}
+\end{center}
+
+\begin{abstract}
+A charged tracer driven counterclockwise can trace clockwise polygons
+in a camera. We quantify this sign reversal when the frame interval and
+inertial time vanish in a fixed ratio. With a force probe, a position
+correlation corrected by a step response cancels equilibrium magnetism
+exactly at any lag and gives a lower bound on dissipation. In a family
+of nonlinear radial traps it recovers the full cost in the joint limit.
+In a harmonic trap, five instantaneous frames at each of two opposite
+fields permit passive calibration beyond phase wrapping. We derive
+matching sample thresholds for calibration and for deciding the sign
+of the drive. A known rectangular exposure preserves both. With unknown
+exposure shape, the dissipation remains identifiable from exact
+positive-lag covariances even if an entire mode disappears. A pair of two-pulse
+exposures increases the sample cost even with perfect localization.
+A second sampling interval can restore the original precision.
+\end{abstract}
+
+\section{Which rotation costs work?}
+
+The area anomaly of physical Brownian motion \cite{friz} and
+nondiffusive magnetic fluxes \cite{flux,anomalous} make a directed
+position record an ambiguous witness of heat. The harmonically confined
+particle under both a torque and a field has been solved, including
+its correlations \cite{lee}. Here we ask what can be inferred from a
+camera with a prescribed frame interval and spatial resolution.
+The first protocol needs a force perturbation but tolerates a
+nonuniform field. The second uses unperturbed, independent short
+movies at both field orientations in a specified trap family.
+Discrete underdamped inference and tracking with localization noise
+are related problems \cite{uli,cov}. We focus on the information in a
+fixed number of frames on the shrinking inertial time scale.
+
+Use units with friction and Boltzmann's constant equal to one, so the
+mass parameter $m$ is the inertial time. In two dimensions let
+$J(x_1,x_2)=(-x_2,x_1)$. A positive drive is counterclockwise. We use
+\begin{equation}
+ \dd X=V\dd t,\qquad
+ m\dd V=[F(X)-V+b(X)JV]\dd t+\sqrt{2T}\,\dd W,\qquad T>0 .
+ \label{eq:model}
+\end{equation}
+Physical reversal changes $V$ and the imposed field $b$ to their
+negatives, keeping $X$ even and the position force fixed. The field
+does no mechanical work. We measure dissipation by mean heat to the
+single bath divided by $T$, in steady state. Counting the magnetic force
+as an irreversible friction at fixed field gives a different quantity.
+Assume well-posed dynamics with smooth positive stationary density $p$,
+natural boundaries, finite indicated moments, and sufficient decay for
+integration by parts. We write $\langle\cdot\rangle$ for stationary
+averages at the specified field, which can change on reversal.
+
+Define the velocity field on phase space
+\begin{equation}
+ u(x,v)=v+(T/m)\nabla_v\log p(x,v),\qquad
+ \sigma=\langle F\cdot V\rangle/T=\langle |u|^2\rangle/T.
+ \label{eq:cost}
+\end{equation}
+Indeed, stationary kinetic energy balance gives
+$\langle F\cdot V\rangle=\langle |V|^2\rangle-2T/m$.
+The drift $(V,(F+bJV)/m)$ is divergence free, so stationary Shannon
+entropy balance gives $(T/m)\langle|\nabla_v\log p|^2\rangle=2$.
+Expanding the square proves \eqref{eq:cost}. In particular,
+$\E[u\mid X]=\E[V\mid X]$. No white-noise overdamped current has
+been substituted for this velocity.
+
+\section{A position measurement with an applied force}
+
+For position observables $f,g$ let $\chi_h(f,g)$ be the derivative of
+$\E[f(X_h)]$ when a force $+\epsilon\nabla g$ is applied throughout
+$[0,h]$, starting from the unperturbed stationary density. We use the
+derivative at zero. Assume linear response exists, for instance for
+smooth bounded gradients with the stated moment controls. Put
+\begin{equation}
+ D_h(f,g)=\frac{\langle f(X_h)[g(X_0)-g(X_h)]\rangle+
+                  T\chi_h(f,g)}{h}.
+ \label{eq:D}
+\end{equation}
+This is a step version of a fluctuation--response violation. General
+nonequilibrium response identities and bounds have an extensive
+literature \cite{bmw,fri,vu}. The constructions below exploit position
+test functions, the physical reversal of a magnetic field and a joint
+sampling limit.
+
+\begin{theorem}[Finite-lag test]\label{th:response}
+At every $m,h>0$,
+\begin{equation}
+ D_h(f,g)=-\frac1h\int_0^h
+   \langle f(X_t)\nabla g(X_0)\cdot u(X_0,V_0)\rangle\,\dd t .
+ \label{eq:exact}
+\end{equation}
+For a column of position features $f$, take $g=x_j$ and collect the
+columns into $D_h$. With $G=\langle f f^\tr\rangle$ invertible,
+\begin{equation}
+  \sigma\ \ge\ T^{-1}\operatorname{tr}(D_h^\tr G^{-1}D_h).
+ \label{eq:bound}
+\end{equation}
+At equilibrium in a conservative trap the defect vanishes identically,
+even for spatially varying $b$. For $h=\lambda m$ with fixed $\lambda>0$,
+Lipschitz $f$, uniformly bounded $\sigma$ and bounded $\nabla g$,
+\begin{equation}
+ D_h(f,g)=-\langle f(X)\nabla g(X)\cdot V\rangle+O(\sqrt m).
+ \label{eq:weak}
+\end{equation}
+The right side uses the stationary law at mass $m$.
+\end{theorem}
+\begin{proof}
+The generator perturbation is $\nabla g\cdot\nabla_v/m$. Differentiate
+the semigroup and integrate by parts in $v$ against $p$. This gives
+$T\chi_h=\int_0^h\langle f(X_t)\nabla g(X_0)\cdot(V_0-u_0)\rangle\dd t$.
+The correlation term in \eqref{eq:D} equals the negative integral
+of the $V_0$ part by the chain rule and stationarity. This proves
+\eqref{eq:exact}. For each $t$, least-squares projection of $u_0$ on
+the components of $f(X_t)$ has squared norm no greater than
+$\langle |u|^2\rangle$. Jensen's inequality under the time average
+gives \eqref{eq:bound}. A Gibbs density is stationary for any static
+$b(x)$ and has $u=0$. Finally
+$\|X_t-X_0\|_2\le t\sqrt{2T/m+T\sigma}$.
+In \eqref{eq:exact} replace $f(X_t)$ by $f(X_0)$ using Cauchy--Schwarz,
+then condition on $X_0$. This yields \eqref{eq:weak}.
+\end{proof}
+
+Taking a smooth window $\phi$ and the two features
+$f_i(x)=\phi(x)x_i$ gives a local area measurement. Half the difference
+$(D_{21}-D_{12})$ uses the signed triangle
+$\phi(X_h)(X_0\wedge X_h)/(2h)$, where $x\wedge y=x_1y_2-x_2y_1$,
+plus the same antisymmetric combination of responses. Its joint limit
+equals $\langle\phi(X)X\wedge V\rangle/2$ up to $O(\sqrt m)$.
+Localizing the response as well as the correlation is necessary.
+Other feature choices probe arbitrary weak components of the position
+current. A zero value in one window cannot exclude dissipation elsewhere.
+
+\subsection{Resolving the magnetic offset}
+For a matrix $A$ write $\mathcal I A=(A_{21}-A_{12})/2$.
+Identify $\alpha I+\beta J$ with $\alpha+i\beta$. Define
+\begin{equation}
+ \mathcal H_\lambda(b)=\frac1\lambda\int_0^\lambda
+       (\lambda-r)\ee^{-(1-ib)r}\dd r
+ =\frac{1}{1-ib}+\frac{\ee^{-(1-ib)\lambda}-1}{\lambda(1-ib)^2}.
+ \label{eq:H}
+\end{equation}
+When multiplying real matrices, $\mathcal H$ denotes the corresponding
+real matrix. Suppose in addition that $b$ is Lipschitz,
+$\|F(X)\|_2$ and $\|\sqrt m V\|_4$ stay bounded, and $f$ has bounded
+first and second derivatives. For constant probe forces the response
+matrix satisfies
+\begin{equation}
+ \chi_h(f,x)/h=\langle \nabla f(X)\,\mathcal H_\lambda(b(X))\rangle
+    +O(\sqrt m),\qquad h=\lambda m .
+ \label{eq:chi}
+\end{equation}
+Here $(\nabla f)_{ij}=\partial_j f_i$. To prove this, set
+$Y_r=\sqrt m V_{mr}$, $Z_r=X_{mr}$ and $\widetilde W_r=W_{mr}/\sqrt m$.
+On $0\le r\le\lambda$, $\|Z_r-Z_0\|_4=O(\sqrt m)$. Freeze the
+velocity equation at $Z_0$, dropping the $\sqrt m F$ term, to get
+\[
+ \dd Y^0_r=-(I-b(Z_0)J)Y^0_r\dd r+\sqrt{2T}\dd\widetilde W_r,
+ \qquad Y^0_0=Y_0 .
+\]
+Variation of constants with the frozen matrix gives
+$\|Y_r-Y^0_r\|_2=O(\sqrt m)$, since the other drift error is bounded
+by $\operatorname{Lip}(b)\|Z_r-Z_0\|_4\|Y_r\|_4$. Thus
+$f(X_h)=f(X_0)+\sqrt m\,\nabla f(X_0)\int_0^\lambda Y^0_r\dd r+
+O_{L^2}(m)$. The force score is $W_h^\tr/\sqrt{2T}$ by the constant
+Brownian drift shift. Contracting the expansion with this score gives
+\eqref{eq:chi} by It\^o isometry. In particular,
+\begin{equation}
+ \frac{\langle X_0\wedge X_h\rangle}{2h}
+ =\frac{\langle X\wedge V\rangle}{2}
+  -T\langle\operatorname{Im}\mathcal H_\lambda(b(X))\rangle+O(\sqrt m).
+ \label{eq:area}
+\end{equation}
+The offset starts as $b\lambda^2/6$ in $\operatorname{Im}\mathcal H$
+and tends to $b/(1+b^2)$ as $\lambda$ increases. These are limits
+of the crossover function after taking the joint limit. A sign reversal
+in the polygon does not imply a reversal of work. Even the field-odd
+part of the raw area can contain a drive contribution when the stationary
+density changes with field.
+
+\section{A nonlinear family with a saturating measurement}
+
+Let $r=|x|$, $F=-\nabla U(r)+\omega Jx$ and $b=b(r)$.
+Write $L_b(r)=\int_0^r s b(s)\dd s$. Provided the density is
+normalizable and the dynamics are nonexplosive, a stationary density is
+\begin{equation}
+ p(x,v)\propto\exp\!\left[-\frac1T
+  \left(\frac m2|v-\omega Jx|^2+U(r)+\omega L_b(r)
+        -\frac{m\omega^2r^2}{2}\right)\right].
+ \label{eq:radial}
+\end{equation}
+Indeed put $w=v-\omega Jx$ and $U_*=U+\omega L_b-m\omega^2r^2/2$.
+Then $\dot x=w+\omega Jx$ and the deterministic part of $m\dot w$ is
+$-\nabla U_*-w+(b-m\omega)Jw$. The radial potential is constant along
+$Jx$, the magnetic rotation preserves $|w|$, and the remaining friction
+and noise preserve the Maxwellian. Thus $u=\omega Jx$ and
+$\sigma=\omega^2\langle r^2\rangle/T$. This example allows a radial
+field gradient and anharmonic confinement.
+
+Put $C(t)=\langle X_t X_0^\tr\rangle$ and
+$\bar C_h=h^{-1}\int_0^h C(t)\dd t$. For $f(x)=x$, Eq.~\eqref{eq:exact}
+gives
+\begin{equation}
+ D_h=\{C(h)-C(0)+T\chi_h\}/h=\omega\bar C_h J,\qquad
+ \omega=\frac{2\mathcal I D_h}{\operatorname{tr}\bar C_h}.
+ \label{eq:rot}
+\end{equation}
+The ratio is exact when its denominator is nonzero. It requires the
+lag integral, obtainable by randomizing the lag uniformly in $[0,h]$.
+A two-frame experiment at one lag may replace $\bar C_h$ by $C(0)$
+in the joint limit, assuming uniformly bounded second position moments
+and a nonsingular limiting covariance. Then \eqref{eq:bound} tends to
+the full cost. For a calibrated temperature, centered independent
+position errors do not bias the cross-lag antisymmetric area or the
+mean step response. The covariance at zero lag needs its own noise
+correction. Nonlinear windows require additional care.
+
+Reversing the field without changing $U,\omega,T$ gives a further
+check on the two stationary spatial densities $\rho_\pm$,
+\begin{equation}
+ \partial_r\log(\rho_+/\rho_-)=-2\omega r b(r)/T .
+ \label{eq:static}
+\end{equation}
+The same derivative holds for radial histograms away from the origin.
+It measures a product. With $\omega$ from \eqref{eq:rot}, this yields
+$b(r)$ wherever $\omega r\ne0$. Equation~\eqref{eq:static} alone
+cannot calibrate both factors.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.96\linewidth]{sampling.pdf}
+\caption{Exact Gaussian propagation. (a,b) $T=1.3$, $k=3$, $m=10^{-6}$,
+$b=\pm1$. The raw area changes sign for the positive field. The
+corrected area divided by the one-axis variance approaches $\omega$
+for both fields. (c) At $\lambda=1$ the field $1+2\pi$ is confused
+with $1$ by the limiting phase. Amplitude resolves it as $m$ decreases.
+(d) Relative entropy of the two matched-variance models in
+Sec.~\ref{sec:resolution}. Fixed localization noise destroys information
+in a short movie. Noise proportional to $\sqrt m$ retains finite information.}
+\label{fig:movie}
+\end{figure}
+
+\section{A passive protocol with five frames}
+
+We now specialize to $U=kr^2/2$, uniform signed field $b$ and
+$k+b\omega-m\omega^2>0$. For both signs assume
+$k-|b\omega|-m\omega^2$ stays bounded away from zero. The rotating
+variables in \eqref{eq:radial} give a positive quadratic Lyapunov
+function with derivative $-|w|^2$ for the deterministic dynamics.
+Its only invariant subset in $w=0$ is the origin. Thus the drift is
+stable and the Gaussian steady state is unique. In particular,
+\begin{equation}
+ s_b=\langle X_1^2\rangle=\frac{T}{k+b\omega-m\omega^2},\qquad
+ C(0)=s_b I,\quad \langle V X^\tr\rangle=\omega s_b J .
+ \label{eq:s}
+\end{equation}
+Here $X_1$ in the variance denotes the first coordinate. The
+equilibrium magnetic offset can be removed passively by taking the
+even part of the \emph{unnormalized} area. If $A_b$ denotes the raw
+area per time in \eqref{eq:area}, then
+\begin{equation}
+ \frac{A_b+A_{-b}}{s_b+s_{-b}}=\omega+O(m)
+ \label{eq:even}
+\end{equation}
+for fixed $\lambda$. To see the improved remainder, in the fast
+variable $r=t/m$ the complex correlation $c(r)$ representing $C(mr)$
+solves $c''+(1-ib)c'+m(k-i\omega)c=0$ with $c(0)=s_b$,
+$c'(0)=i m\omega s_b$. Variation of constants gives uniformly on
+bounded $r$-intervals
+\begin{equation}
+ c(r)=s_b+i m\omega s_b r-mT r\mathcal H_r(b)+O(m^2).
+ \label{eq:c}
+\end{equation}
+Indeed $(1-ib)i\omega+k-i\omega=k+b\omega$, so the order-$m$
+forcing of the residual is $-mT+O(m^2)$. The expansion holds also
+after parameter differentiation on compact stable sets. The even area
+therefore detects a fixed nonzero drive without field calibration.
+
+\subsection{Unwrapping the magnetic rotation}
+
+Observe $Y_i=X_{ih}+\epsilon_i$ for $i=0,\ldots,4$, with independent
+centered errors independent of the trajectory. In this section $Y$
+denotes recorded position. Encode the matrix
+$\E[(Y_{q+1}-Y_q)(Y_1-Y_0)^\tr]/h$ by its isotropic and antisymmetric
+components as a complex number $z_q$ for $q=2,3$. There is no
+shared measurement error. By stationarity and \eqref{eq:c},
+\begin{equation}
+ z_q=\frac{2c(q\lambda)-c((q-1)\lambda)-c((q+1)\lambda)}{h}
+ =\frac{T}{\lambda}\frac{(1-R)^2R^{q-1}}{(1-ib)^2}+O(m),
+ \qquad R=\ee^{-\lambda(1-ib)} .
+ \label{eq:increments}
+\end{equation}
+The linear term in $c$ cancels. Write $z_q^0$ for the limiting values.
+Then the following inverse is single valued,
+\begin{equation}
+ R=\frac{z_3^0}{z_2^0},\qquad
+ \lambda=-\log|R|,\qquad a=\sqrt{\frac{R(1-R)^2}{z_2^0}},
+ \qquad b=-\frac{\operatorname{Im}a}{\operatorname{Re}a},
+ \qquad T=\frac{\lambda}{(\operatorname{Re}a)^2}.
+ \label{eq:unwrap}
+\end{equation}
+The root with positive real part is
+$\sqrt{\lambda/T}(1-ib)$, even if $b\lambda$ winds many times.
+For finite positive $\lambda$, $R$ is nonzero with modulus below one,
+so neither division is singular at a fixed finite field. There is no
+uniform stability as $\lambda\to\infty$ or $|b|\to\infty$.
+
+Only one orientation is needed for \eqref{eq:unwrap}. When $b\ne0$,
+the two static variances then give the drive and stiffness via
+\begin{equation}
+ \omega=\frac{T}{2b}\big(s_b^{-1}-s_{-b}^{-1}\big),\qquad
+ k=\frac T2\big(s_b^{-1}+s_{-b}^{-1}\big)+m\omega^2 .
+ \label{eq:staticinv}
+\end{equation}
+An off-diagonal frame covariance, for example
+$\E[Y_1\cdot Y_0]/2$, estimates $s_b$ up to $O(m)$ even with unknown
+independent noise. Here subscripts on $Y$ denote frames. In dimensional
+units the inverse recovers $m_{\rm phys}/\gamma$,
+$qB/\gamma$, $k_{\rm B}T_{\rm phys}/\gamma$, and force coefficients
+divided by friction $\gamma$. It does not separate a common rescaling
+of mass, force, bath energy and friction.
+
+\subsection{Removing finite-mass bias}
+Use the four real components of $z_2,z_3$ at $+b$ and the two real
+lag-one covariances at $\pm b$. Denote this six-vector by
+$M_h(\lambda,b,T,k,\omega)$ with $m=h/\lambda$. The apparent
+division by $h$ in the first four components is removable by
+\eqref{eq:c}. On a compact stable parameter set separated from
+$b=0$, $M_h$ converges in $C^1$ to $M_0$ at rate $O(h)$.
+Equations \eqref{eq:unwrap} and \eqref{eq:staticinv} at $m=0$ give a
+smooth left inverse of $M_0$ near the image. In particular the smallest
+singular value of its derivative as a forward map is bounded below.
+Uniform continuity of the derivative and Taylor expansion give a common
+local lower Lipschitz bound for $M_h$ for sufficiently small $h$.
+Pairs further apart have separated limiting images by compactness and
+injectivity. Together these give a global lower Lipschitz bound on
+the compact set for all sufficiently small $h$. A rectangular enclosure
+is unnecessary, since the maps extend to an open stable neighborhood.
+
+Consequently minimizing the Euclidean residual of the exact six
+moments on this compact set removes the deterministic $O(m)$ bias.
+The parameter error is at most twice the moment error divided by the
+lower Lipschitz constant, by comparison with the true parameter.
+For stable evaluation propagate $(c-s_b)/m$ instead of subtracting two
+order-one positions numerically. Initializing a local least-squares
+solver with the explicit inverse gave maximum absolute component error
+$1.32\times10^{-7}$ over 36 noiseless moment vectors, versus
+$0.0715$ before refinement. These values compare a real four-state
+matrix exponential with a separate scaled complex propagator. The
+compact-set result does not guarantee convergence of a local solver
+from an arbitrary starting point.
+
+\section{How much spatial resolution is necessary?}\label{sec:resolution}
+
+Take $N$ independent stationary five-frame records per field, with
+independent Gaussian errors of covariance $\ell^2 I$ per frame. There
+is no exposure averaging. Treat $h=\lambda m$ as known and let $m$ tend
+to zero on compact stable parameter sets with $T,\lambda$ bounded
+away from zero. All comparisons below use dimensionless variables.
+The constants may depend on the compact sets. Put
+\[
+     S=1+\ell^2,\qquad V_*=m+\ell^2.
+\]
+The two rates below are for passive experiments with a fixed number
+of frames per record. They make no claim for a long correlated movie,
+an active response experiment or a different error spectrum.
+
+\begin{theorem}[Two resolution thresholds]\label{th:resolution}
+For joint calibration on compact sets with $|b|$ bounded away from zero,
+\eqref{eq:unwrap}--\eqref{eq:staticinv} have error
+$O_{\Pp}(m+V_*/(m\sqrt N))$ in the consistency regime.
+The requirement
+\begin{equation}
+ N m^2/V_*^2\longrightarrow\infty
+ \label{eq:joint}
+\end{equation}
+is necessary for uniform consistency on sets containing the
+matched-variance pair below, even when the camera variance is known.
+
+For deciding between two fixed nonzero opposite drives $\omega=\pm w$
+with the same $k,T,\lambda$ and known field orientations $\pm b$,
+where $b\ge0$ may approach zero, the necessary and sufficient condition
+for vanishing error is
+\begin{equation}
+ N\left(\frac{b^2}{S^2}+\frac{m^2}{S V_*}\right)
+ \longrightarrow\infty .
+ \label{eq:sign}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Each displacement has component variance $O(V_*)$ by
+\eqref{eq:c}. Gaussian fourth moments give error
+$O_{\Pp}(V_*/(m\sqrt N))$ in the increment statistics and
+$O_{\Pp}(S/\sqrt N)$ in the static covariances. The smooth inverse
+on the compact limiting image, with a bounded fallback off its
+neighborhood, proves sufficiency in \eqref{eq:joint}. For sign
+testing the variance difference $s_{-b}-s_b$ is of order $b$ with the sign of
+$\omega$ for $b>0$. Its sampling error is $O_{\Pp}(S/\sqrt N)$.
+The sum of the two oriented areas \emph{before} dividing by $h$
+has a signal of order $m$ by \eqref{eq:even}. Its error is
+$O_{\Pp}(\sqrt{S V_*/N})$ by writing $Y_0\wedge Y_1$ as
+$Y_0\wedge(Y_1-Y_0)$. Use the larger of the two signal-to-noise
+scales in \eqref{eq:sign}.
+
+For necessity transform a record into its first position and four
+successive differences, scaling these by $S^{-1/2}$ and $V_*^{-1/2}$,
+respectively. The transformed covariance matrices have eigenvalues
+bounded above and away from zero uniformly in small $m$ and $\ell$.
+Indeed the noiseless covariance is comparable in quadratic form to
+$\operatorname{diag}(I_2,mI_8)$. After scaling the differences by
+$m^{-1/2}$ the cross-block tends to zero by \eqref{eq:c}. The
+difference block converges to the covariance of successive integrals
+over length $\lambda$ of a stationary velocity Ornstein--Uhlenbeck
+process with drift $-I+bJ$ and noise $\sqrt{2T}$. This follows either
+by \eqref{eq:c} or by freezing the fast equation with
+$\sqrt m V_0$ converging to an independent Maxwellian.
+The last nonzero interval in any linear combination receives a
+nondegenerate contribution from its own Brownian increments. Compactness
+gives a uniform positive lower eigenvalue. The camera covariance
+before scaling is comparable to $\ell^2 I_{10}$ because the
+position-to-differences transform is fixed and invertible. Adding proves
+the assertion.
+
+On such a spectral interval the relative entropy between centered
+Gaussian laws is bounded above by a constant times the squared
+Frobenius distance of their scaled covariances, by Taylor's theorem
+for $r-1-\log r$. Take $b_1\ne b_2>0$ and $\omega_i=p_*/b_i$ for a
+common nonzero product. Set $k_i=k_*+m\omega_i^2$, $k_*>|p_*|$.
+Both spatial variances agree exactly under each field sign.
+All remaining unscaled covariance differences are $O(m)$ by
+\eqref{eq:c}. Thus one pair of records has relative entropy at most
+$C m^2/V_*^2$. The two drive magnitudes and the dissipation rates
+stay separated. This example allows the unknown stiffness to vary by
+$O(m)$, as is appropriate for a uniform lower bound. Even fixing
+$k_i=k_*$ gives the same order upper bound on information.
+
+For the sign alternatives, the initial position block differs by
+$O(b)$, the position--difference block by $O(m)$, and the
+difference--difference block by $O(m^2)$. The last claim follows
+because double differences cancel the constant and the linear part
+of the lag covariance. For a negative lag use the transpose, so
+the pre-encoded linear term is odd and remains linear across zero.
+The remaining first-order term in \eqref{eq:c} is independent of
+$\omega$. The entropy per pair is therefore at most
+\[
+ C\left(b^2/S^2+m^2/(S V_*)+m^4/V_*^2\right).
+\]
+The last term is dominated by the middle one for $m\le1$.
+Relative entropies add over independent records. A bounded total
+relative entropy along a subsequence rules out vanishing testing
+error. Indeed, binary data processing applied to a consistent test
+would force the relative entropy to diverge. This proves necessity
+in both cases.
+\end{proof}
+
+At zero field a noiseless camera needs $Nm\to\infty$ to decide the
+sign. At a fixed nonzero field and bounded noise, $N\to\infty$ suffices
+for this test. For calibration at fixed nonzero localization error,
+$Nm^2\to\infty$ is required. Equivalently the noise scale for the
+joint experiment is $\ell=o(N^{1/4}\sqrt m)$ together with
+$N\to\infty$. Thermal spread over the relaxation time has the same
+$m^{1/2}$ dependence for fixed $T$.
+
+\section{Finite exposure and an uncalibrated camera}\label{sec:blur}
+
+A frame can average the position rather than record it at one instant
+\cite{cov}. In this section use
+\[
+ Y_j=\int_{[0,\lambda]}X_{m(j\lambda+r)}\,\dd\eta(r)+\epsilon_j .
+\]
+Here $\eta$ is a probability measure repeated at each frame and
+independent of the field orientation. The camera errors $\epsilon_j$
+are centered, mutually independent and independent of the process,
+with common covariance $\ell^2 I$. Two pulses in the same frame
+mean an average of two positions plus one localization error.
+Write $D$ for the difference of two independent draws from $\eta$,
+$g=1-ib$, $R=\exp(-\lambda g)$ and
+\begin{gather*}
+ U_\eta(g)=\E\exp(-gD),\qquad H=\bar g/g,\qquad P=T/(1+b^2),\\
+ A=H U_\eta(g),\qquad B=\E |D|+\Re(H\E\exp(-g|D|)).
+\end{gather*}
+Both $A$ and $B$ refer to a single field. Write $c_j^\eta$ for the
+complex lag covariance of the frame averages without localization
+error. Its expansion for a fixed number of frames is
+\begin{align}
+ c_j^\eta&=s_b+m\big[(i\omega s_b-P(1+ib))j\lambda
+                       +P(H-A R^j)\big]+O(m^2),\qquad j\ge1,
+                       \label{eq:blurred}\\
+ c_0^\eta&=s_b+mP(\Re H-B)+O(m^2).\label{eq:zerolag}
+\end{align}
+Indeed for $j\ge1$ the true lag $j\lambda+D$ is nonnegative,
+so one averages \eqref{eq:c} on that side. At zero, use conjugation
+at negative lags. The bounds are uniform in the shutter since
+its support is bounded. In particular the odd field offset still
+cancels in the sum of areas at opposite fields. For the sign test
+use the sum of areas and the difference of the real lag-one
+covariances in place of the two static variances. The latter
+difference has an $O(mb)$ correction by differentiability in the field
+and exact equality at $b=0$.
+
+\paragraph{Displacement measurements.}
+Use the same complex covariances $z_q$ of frame increments as before,
+now including $z_1$ for an adjacent pair and $z_0$ for an increment
+with itself. Define $F=z_2/(R(1-R)^2)$ and
+$G=z_1+(2-R)z_2/(1-R)^2$. On the positive field record
+\begin{align}
+ z_q&=P A(1-R)^2R^{q-1}/\lambda+O(m),\qquad q=2,3,
+       \nonumber\\
+ F&=P A/\lambda+O(m),\qquad
+ G=P(B+i\Im H)/\lambda-\ell^2/h+O(m),\label{eq:adj}\\
+ z_0/2+\Re(G-RF)&=P+O(m). \nonumber
+\end{align}
+Indeed $z_0/2=(c_0^\eta-\Re c_1^\eta+\ell^2)/h$ and
+$z_1=(2c_1^\eta-c_2^\eta-c_0^\eta-\ell^2)/h$ for independent
+isotropic errors. The imaginary residual in $G$ comes from the
+one-sided intercept in \eqref{eq:blurred}. Extrapolating that formula
+through lag zero would lose it. The unknown localization variance
+cancels in the last line. Thus $z_3/z_2$ gives $R$ to leading order
+when $A\ne0$, and the remaining limits give $P,A,\Im H$. The same
+relations hold for the negative field with conjugated field factors.
+
+\subsection{Physical parameters from four nonzero lags}
+
+\begin{theorem}[Unknown exposure]\label{th:unknown}
+Use both field signs in the stable harmonic family. On a compact
+parameter set with $\lambda,T>0$ and a strict stability margin
+at $m=0$, suppose $|U_\eta(1-ib)|$ is bounded below by a positive
+constant. For all sufficiently small $h$, the four population
+covariances at lags $1,2,3,4$ at each sign identify
+$m,b,k,\omega$ and the dissipation rate exactly, even when the shutter shape is unknown.
+This includes $b=0$. They determine $T$ to $O(m^2)$. For an unknown rectangular shutter
+of width $m x$, $0\le x\le\lambda$, they determine $T$ and $x$
+exactly as well. No noise variance is required.
+\end{theorem}
+\begin{proof}
+Let $\epsilon=\pm1$ index the field and put $g_\epsilon=1-i\epsilon b$,
+$K=k-i\omega$. Denote the slow and fast roots of
+\[
+ m p^2+g_\epsilon p+K=0
+\]
+by $p_\epsilon$ and $q_\epsilon$, in physical time. Uniformly,
+$p_\epsilon=-K/g_\epsilon+O(m)$ and
+$q_\epsilon=-g_\epsilon/m-p_\epsilon$. Stability gives negative
+real parts. At each sign the positive lag sequence is exactly
+\begin{equation}
+ c_j^\eta=s_{\epsilon b}\left[
+   a_\epsilon U_\eta(-mp_\epsilon) r_\epsilon^j+
+ (1-a_\epsilon) U_\eta(-mq_\epsilon) t_\epsilon^j\right],
+ \quad
+ a_\epsilon=\frac{i\omega-q_\epsilon}{p_\epsilon-q_\epsilon},
+ \quad r_\epsilon=\ee^{hp_\epsilon},\quad t_\epsilon=\ee^{hq_\epsilon}.
+ \label{eq:modal}
+\end{equation}
+This follows by solving the two-root equation for $c$ and averaging
+the positive lags. Both coefficients are nonzero. The slow multiplier
+tends to one. The unaveraged fast amplitude is
+$-m T/g_\epsilon^2+O(m^2)$ by the root expansions, and the shutter
+multiplier stays nonzero. The poles are distinct and their moduli
+separate, since $|t_\epsilon|\to\ee^{-\lambda}$.
+
+Use the two-exponential Prony recurrence \cite{prony}
+$c_{j+2}=(r+t)c_{j+1}-rt\,c_j$ at $j=1,2$. Its determinant in
+absolute value equals $|c_1c_3-c_2^2|$, the magnitude of the
+product of the two amplitudes times $rt(r-t)^2$, which is nonzero.
+Choose $r$ by the larger modulus. We obtain
+\[
+ \lambda=-\log|rt|,\quad m=h/\lambda,\qquad
+ p_\epsilon=h^{-1}\log r_\epsilon,\qquad
+ b=-i\,\frac{(p_+-p_-)[1+m(p_++p_-)]}{p_++p_-}.
+\]
+Only the slow principal logarithms are used. The last formula
+subtracts the two quadratic equations. The limiting denominator
+is $-2K/(1+b^2)\ne0$. Then $K=-mp_+^2-g_+p_+$.
+Thus unknown windings of the fast phase cause no ambiguity.
+Dividing the fitted slow coefficient by $a_\epsilon$ gives
+$s_{\epsilon b}(1+O(m^2))$, since $\E D=0$.
+This recovers the stated temperature accuracy. In fact
+$\sigma_{\epsilon b}=2\omega^2/(k+\epsilon b\omega-m\omega^2)$
+is already exact without $T$.
+
+For a rectangular shutter,
+\[
+ U_x(g)=\left(\frac{\sinh(gx/2)}{gx/2}\right)^2,\qquad U_0=1 .
+\]
+There are no zeros for $\Re g>0$ and real $x$. The ratio of the
+two fitted coefficients after removing $a_\epsilon,1-a_\epsilon$
+gives $U_x(-mq_\epsilon)/U_x(-mp_\epsilon)$. When at least one
+slow root is nonreal, its slow coefficient alone suffices for the width.
+Its phase after dividing by $a_\epsilon$ is that of $U_x(-mp_\epsilon)$.
+If the slow root is not real, the imaginary part of its logarithm
+has derivative with respect to $x^2$ of sign
+$\Im(p_\epsilon^2)$ for small $m$. Indeed the power series for
+$\log U_x(-mp)$ starts with $m^2p^2x^2/12$, and the imaginary
+part of the differentiated remainder is
+$O(m^4|\Im(p^2)|)$ by real coefficients and bounded $p,x$.
+The logarithm is taken near one. Negative real part of the root
+makes $\Im(p^2)\ne0$ in this case. If both slow roots are real,
+then $b=\omega=0$ by the recovered parameters. Both $-mq$ and
+$-mp$ are positive with the former larger. Their multiplier ratio
+is strictly increasing with $x$ for $x>0$ since $y\coth y$ is
+strictly increasing there. This proves exact width and temperature
+recovery, without a stability assertion for the width.
+\end{proof}
+
+\subsection{When exposure erases an entire mode}\label{sec:blind}
+
+\begin{theorem}[What survives arbitrary exposure]\label{th:blind}
+Retain the compact stability assumptions of Theorem~\ref{th:unknown}
+but allow any probability law on the frame, including one that kills
+a fast coefficient exactly. The same positive lags at both field
+signs determine $\omega$ and both dissipation rates exactly, for
+sufficiently small $h$. They identify $m,b,k$ exactly if $\omega\ne0$.
+In all cases the remaining uncertainty in $m,b,k,T$ is at most
+$O(h^2)$. At equilibrium, even noiseless records of arbitrary length
+can leave an order-$h^2$ uncertainty in $m,b,k$.
+\end{theorem}
+
+\begin{proof}
+The slow amplitude never vanishes. At each sign a zero Prony
+determinant now means a single visible mode, with $r=c_2/c_1$.
+Thus the slow roots $p_\pm$ are always available. A single visible
+fast pole gives $m$ as before. Otherwise put
+\[
+ D_p=p_+-p_-,\qquad S_p=p_++p_-,\qquad
+ B_0=-iD_p/S_p,\qquad b=B_0-im D_p .
+\]
+Since $b$ is real, $m=\Im B_0/\Re D_p$ when $\Re D_p\ne0$.
+If $\Re D_p=0$, then $D_p$ is purely imaginary and $B_0$ is real.
+Here $D_p\ne0$. Otherwise the root equations give $b=0$ and the
+fast multiplier is near the strictly positive real
+$U_\eta(1)\ge1$, uniformly. Consequently $S_p$ is real and
+$p_-=\bar p_+$. Conjugating the equations shows $\omega=0$.
+Conversely at equilibrium the roots are conjugate.
+
+Write $p=p_+=\alpha+i\beta$ in this last case. For a trial mass
+$M=O(h)$ take $b(M)=B_0-iM D_p$, $g(M)=1-ib(M)$. The slow amplitude
+has phase
+\[
+ \arg a(M)+O(h^2),\qquad
+ a(M)=\frac{g(M)+Mp}{g(M)+2Mp},\qquad
+ \left.\frac{\dd}{\dd M}\arg a(M)\right|_{0}
+ =-\Im\frac{p}{g(0)}=-\frac{2\alpha^2\beta}{|p|^2}.
+\]
+Here $g(0)=\bar p/\alpha$ and the phase error uses $\E D=0$.
+On the missing-mode set the field stays away from zero, since
+$U_\eta(1-ib)$ tends uniformly to a value at least one as $b\to0$
+and $-mq$ differs from $1-ib$ by $O(m)$. The stability margin and
+the limiting root then bound the displayed derivative away from
+zero in modulus. The bound persists uniformly for $M=O(h)$.
+Thus masses compatible with the same fitted amplitude differ by
+$O(h^2)$. Substitution gives the same bound for $b,k$ and, by the
+slow amplitude magnitude, $T$.
+
+\paragraph{An exact equilibrium ambiguity.}
+For small $u>0$ set
+\[
+ p=-1-i,\quad q=-(1-i)/u,\quad m=\frac{u}{1+u},\quad
+ b=\frac{1-u}{1+u},\quad k=\frac{2}{1+u},\quad \omega=0 .
+\]
+These are the two physical roots for the positive field,
+with $a=(1-iu)^{-1}$. Use a shutter on physical times $\pi u X$,
+where $X=Z+W$ is a sum of independent random variables.
+Take $Z$ Bernoulli with success probability $z=1/(1+\ee^\pi)$,
+and $W$ with masses $1-r-t,r,t$ at $0,2,4$. This describes a
+deterministic weighted exposure, using the law of $X$. Then
+$\E\exp(-\pi u q Z)=0$, so the fast multiplier vanishes. With
+$D_X=X-X'$ for an independent copy $X'$, the positive lags and
+zero lag, divided by the static variance $V=T/k$, are respectively
+$A\exp(jhp)$ and $M_0$ with
+\begin{align*}
+ A&=a\,\E\exp(\pi u p D_X),\\
+ M_0&=\Re\left[a\,\E\exp(\pi u p |D_X|)
+       +(1-a)\E\exp(-\pi(1-i)|D_X|)\right] .
+\end{align*}
+All exponents in the second expectation have imaginary part an
+integer multiple of $\pi$. Hence it is real. Expanding gives
+\[
+ \arg A=u+2\pi^2 u^2\operatorname{Var}X+O(u^3),\qquad
+ M_0/|A|=1-\pi u\,\E|D_X|+O(u^2).
+\]
+Use the same interval $h=6\pi u$ for two models with $u$ and
+$u'=u+\delta u^2$ for a small fixed $\delta\ne0$. Both exposures
+fit in the frame. Fix $(r,t)=(1/20,1/25)$ in the first model.
+Match the two displayed quantities by varying $(r',t')$ in the
+second model. The differences divided by $u^2$ and $u$, respectively,
+extend analytically to $u=0$. At $\delta=u=0$ the equations have
+the common weights as a solution, with invertible weight derivative.
+Indeed, writing $d=1-r-t$ and $c=2z(1-z)$,
+\begin{align*}
+ \operatorname{Var}X &= z(1-z)+4r+16t-(2r+4t)^2,\\
+ \E|D_X|&=c(d^2+r^2+t^2)+4dr+8dt+4rt .
+\end{align*}
+The determinant of their Jacobian in $r,t$ at those weights is
+$783(3c-4)/125\ne0$. The implicit function theorem gives positive
+weights matching both equations for small $u,\delta$.
+Choose $V'=V|A|/|A'|$. All observed covariances now agree at
+every integer lag, with conjugation for the reversed field.
+The stationary records are Gaussian and thus identical in law.
+The differences in $m,b,k$ have order $u^2$, as claimed.
+\end{proof}
+
+This theorem is about exact population moments. It can require
+detecting an arbitrarily small fast amplitude or dividing by a tiny
+$\Re D_p$. Indeed even out of equilibrium both fast components
+can be killed for appropriate frame lengths. If $\Im q_\epsilon\ne0$,
+a two-pulse law at times $0,\pi/|\Im q_\epsilon|$ with later weight
+$1/(1+\exp(-\pi\Re q_\epsilon/|\Im q_\epsilon|))$ annuls that
+multiplier. Convolving the laws for the two signs annuls both,
+provided the sum of the two delays fits inside the frame.
+We next give a statistical construction without these divisions.
+
+\paragraph{A stable estimator without knowing the shutter.}
+For Gaussian localization noise and independent five-frame records
+a consistent physical calibration on the class of Theorem~\ref{th:unknown}
+is guaranteed by
+\begin{equation}
+ N m^2/(S V_*)\longrightarrow\infty .
+ \label{eq:uncal}
+\end{equation}
+To see this without dividing a noisy determinant of order $m$,
+estimate $R$ by the ratio in \eqref{eq:adj}, and estimate the complex
+slow slope
+\begin{equation}
+ L_\epsilon=i\omega s_{\epsilon b}-T/g_\epsilon,\qquad
+ \widehat L_\epsilon=
+ \frac{\widehat c_2^\eta-\widehat c_1^\eta}{h}
+   -\frac{\widehat z_2}{1-\widehat R}.
+ \label{eq:slope}
+\end{equation}
+Use the data at the corresponding sign for every quantity.
+Indeed $(c_2^\eta-c_1^\eta)/h=L_\epsilon+z_2/(1-R)+O(m)$.
+Estimate the difference by averaging $(Y_2-Y_1)Y_0^\tr$.
+Its error before division by $h$ is $O_{\Pp}(\sqrt{S V_*/N})$.
+The increment errors are $O_{\Pp}(V_*/(m\sqrt N))$ as before.
+The real lag-one covariance gives $s_{\epsilon b}$.
+Thus $L_\epsilon/s_{\epsilon b}=-K/g_\epsilon+O(m)$ recovers
+the limiting slow root, and the preceding two-root formulas give
+calibration error
+$O_{\Pp}(m+\sqrt{S V_*}/(m\sqrt N))$ for $\lambda,b,k,\omega,T$.
+Use real parts for real parameters and a bounded fallback off a
+fixed neighborhood of the compact image. The shutter itself is
+not estimated by this construction.
+
+\paragraph{Even a missing fast pole need not prevent consistency.}
+For the preceding statistical bound one may drop the lower bound
+on $|U_\eta|$ altogether. For example with two pulses at $0,x$
+one can set $b x=\pi$ and $2p(1-p)=1/(1+\cosh x)$ to obtain
+$U_\eta(g)=0$. Then the raw ratio of increment moments need
+not estimate $R$. Work instead with the limiting moment pair
+$(d,e)=(z_2^0,z_3^0)$ at each sign. On the set
+$\{(d,Rd): |R|\le r_*<1\}$ the function
+\[
+ \Phi(d,Rd)=d/(1-R),\qquad \Phi(0,0)=0
+\]
+is Lipschitz. Indeed $|d|\,|R-R'|\le |Rd-R'd'|+r_*|d-d'|$.
+Project the estimated pair onto this closed set by a nearest point
+and substitute $\Phi$ for the last term in \eqref{eq:slope}.
+The projection has error at most twice that of the original pair.
+The same argument works for $d$ times any bounded Lipschitz function
+of $R$ there, in particular the correction $(2-R)d/(1-R)^2$
+in $G$. Take $r_*=\exp(-\lambda_{\min})$.
+
+The slow slopes and static covariances therefore give $b,k,\omega$
+at the stated precision without knowing $\lambda$. In the slow
+root formulas put $m=0$ at this stage. This gives $T$ from
+$s_{\epsilon b}(k+\epsilon b\omega)$, hence $P$. When $|b|$
+is separated from zero, use
+$\lambda=P\,\Im H/\Im G$ at the limit. For $|b|$ small the fast
+multiplier is bounded away from zero uniformly over all shutters,
+since $\Re U_\eta(g)=\E[\cosh D\cos(bD)]\ge1/2$ if
+$|b|\lambda_{\max}\le\pi/3$. There use $z_3/z_2$ as before.
+Choose the switch within the overlap of these two regimes using
+the estimated $b$. This proves the same uniform asymptotic error
+bound for all probability measures on a frame. Statistical consistency
+is compatible with the order-$h^2$ ambiguity in Theorem~\ref{th:blind}.
+
+\subsection{Known rectangular shutter and a two-rate remedy}
+
+\begin{theorem}[Recovering the displacement precision]\label{th:rect}
+With a known rectangular exposure fraction $x/\lambda\in[0,1]$
+both thresholds of Theorem~\ref{th:resolution} remain valid.
+More generally the joint calibration threshold remains valid
+with unknown shutter shapes if records at two frame intervals
+$h$ and $\xi h$ are available, the ratio $\xi>0$ is irrational,
+and the fast multipliers are bounded away from zero at both
+intervals. Use $N$ independent records per field and interval.
+The compact-set and nonzero-field hypotheses for joint calibration
+are as in that theorem.
+\end{theorem}
+\begin{proof}
+At the limiting moments, $R$ gives $\lambda$ and $b$ modulo
+$2\pi/\lambda$. Equation~\eqref{eq:adj} gives $P$ and
+$\Im H=2b/(1+b^2)$, leaving only the reciprocal ambiguity
+$b,1/b$ of the same sign. For a rectangular shutter of known
+fraction, $x$ is now known. When $x=0$, $A=H$ separates the two
+possibilities. For $x>0$, compare
+\[
+ |A_b|=\frac{2(\cosh x-\cos(bx))}{(1+b^2)x^2}.
+\]
+If $0<a=|b|<1$, then $|A_b|>|A_{1/b}|$. Indeed
+\begin{align*}
+ (1-a^2)(\cosh x-\cos(ax))&>(1-a^4)x^2/2,\\
+ a^2(\cos(ax)-\cos(x/a))&\le(1-a^4)x^2/2 .
+\end{align*}
+The first follows by bounding $\cosh x$ below and $\cos(ax)$ above
+through fourth order. For the second use the difference of cosines
+and $|\sin y|\le|y|$. This proves injectivity. With two frame
+intervals, use $R$ and $\exp(-\xi\lambda g)$ instead. An ambiguity
+would require a nonzero integer multiple of $\xi$ to be an integer.
+For a known bound on $|b|\lambda$, a rational ratio with large
+enough reduced denominator works too. Once $b$ is identified,
+$P$ gives $T$ and the two limiting static variances yield the
+remaining parameters by \eqref{eq:staticinv}.
+
+Locally $R$ has a smooth logarithm on the correct phase branch.
+Different branches are separated uniformly in these measurements
+on the stated compact sets. Indeed distinct branches are separated
+in field by at least $2\pi/\lambda_{\max}$ at equal $\lambda$,
+so an ambiguity in the limit contradicts injectivity. For the
+two-rate argument the branch selection uses just the two phases
+and the modulus of $R$. For a rectangular shutter, its multiplier
+has a positive minimum modulus on the compact set, including
+fractions zero and one. Thus the joint error is again
+$O_{\Pp}(m+V_*/(m\sqrt N))$ by Gaussian fourth moments for increments,
+even with unknown localization variance. The sign test follows
+directly from \eqref{eq:blurred} as explained above, using neither
+a calibrated shutter nor the nonvanishing condition.
+
+For the lower bounds use the same pairs as in
+Theorem~\ref{th:resolution} with the same shutter in each model.
+The transformed covariance bounds there are unchanged. In the fast
+velocity limit the successive displacement weights are translates
+of the convolution of an interval indicator with the shutter measure.
+They are linearly independent. The last nonzero weight has a right
+tail where all earlier ones vanish. On a short enough such tail the
+Brownian contribution is nondegenerate by continuity of the velocity
+propagator at zero and nonnegativity of the weight. More explicitly,
+the component of the propagated coefficient along the last nonzero
+vector is strictly positive for noise times just before the upper
+support endpoint. This proves positive definiteness. For rectangles,
+continuity and compactness give the uniform spectral bounds. For
+two rates one can fix a single admissible shutter at each rate for
+the lower bound. The order-$m$ constant and linear differences still
+cancel in double differences for opposite drives, by
+\eqref{eq:blurred}--\eqref{eq:zerolag}. The matched-variance models
+differ by $O(m)$ in all entries, including the exposed variances.
+A second independent rate only changes the constant in the relative
+entropy bound. This proves the theorem.
+\end{proof}
+
+\subsection{The cost of not knowing the exposure shape}\label{sec:pulse}
+
+\begin{theorem}[A single-rate obstruction]\label{th:pulse}
+On compact classes containing the two unknown two-pulse shutters
+and models below, \eqref{eq:uncal} is necessary for uniform
+consistent physical calibration, even with known localization
+variance. Both fields are separated from zero and both fast
+multipliers are nonzero. At $\ell=0$ the requirement is $Nm\to\infty$,
+whereas a known rectangular shutter requires only $N\to\infty$.
+\end{theorem}
+\begin{proof}
+Set $\lambda=8\pi/3$, $b_1=1/2$, $b_2=2$, $P=1$, and use
+\begin{equation}
+ T_i=1+b_i^2,\qquad
+ \omega_i=T_i/(4b_i),\qquad k_i=T_i+m\omega_i^2 .
+ \label{eq:pairpulse}
+\end{equation}
+The two fields give the same $R$ and the same $\Im H=4/5$.
+At each orientation the two static variances agree,
+$s_{\epsilon b_i}=1/(1+\epsilon/4)$. The temperatures,
+stiffnesses and rates of dissipation stay separated. Here the
+torques coincide. The separation in dissipation follows from
+$\sigma_{\epsilon b_i}=2\omega_i^2/[T_i(1+\epsilon/4)]$.
+
+Expose at times $0$ and $x$ in the fast variable with weights
+$p$ and $1-p$ and put $s=2p(1-p)$. Then the two shutter quantities are
+\[
+ A_b(x,s)=H[1+s(\cosh(gx)-1)],\qquad
+ B_b(x,s)=s x+\Re(H[1+s(\ee^{-gx}-1)]) .
+\]
+There exist $0<s,t<1/2$, $0<y<\lambda$ with
+\begin{equation}
+ A_{1/2}(6,s)=A_2(y,t),\qquad B_{1/2}(6,s)=B_2(y,t).
+ \label{eq:pulsematch}
+\end{equation}
+We give reproducible certificate details below. These are three
+real equalities. The common $A$ is nonzero, already from
+$6/2=3$ and the nonzero imaginary part of $\cosh(6-3i)$.
+Changing the field sign conjugates both complex expressions and
+preserves the equalities.
+
+For each sign the order-$m$ difference of the two frame
+covariance sequences in \eqref{eq:blurred}--\eqref{eq:zerolag}
+is now a real constant plus an imaginary linear function of
+the signed lag, \emph{including zero}. Thus all double differences
+cancel at that order. In the coordinates of the resolution theorem
+the position, cross and increment blocks differ by respectively
+$O(m/S)$, $O(m/\sqrt{S V_*})$, $O(m^2/V_*)$ after scaling.
+The spectral bounds follow from the same displacement argument,
+now for two fixed shutters. The relative entropy per pair of
+records is at most $C m^2/(S V_*)$. This proves the necessity claim.
+In particular the extra statistical cost arises even without any
+camera error. The lower bound allows the unknown exposure shape to
+differ between candidate models, keeping it fixed across field
+reversals in each model. It makes no claim of such a loss for an
+unknown width in the rectangular family alone.
+
+\paragraph{Rational certificate for \eqref{eq:pulsematch}.}
+Let $f$ be the left minus right sides in the order real part,
+imaginary part, last equation. In the variables $(s,y,t)$ use the
+closed maximum-norm box of radius $10^{-16}$ about
+\[
+ \begin{pmatrix}
+ 0.182996442731276136807913686582\\
+ 5.275655666906996666842042945244\\
+ 0.372042723235951428430714638705
+ \end{pmatrix}=c .
+\]
+The rational matrix
+\[
+ L=\begin{pmatrix}
+ -.00087814451517&-.00975432553931&-.15161889109422\\
+ .01210681687703&-.00702293112633&-.01210681687703\\
+ -.00156665741119&-.00851294712303&-.30846894528544
+ \end{pmatrix}
+\]
+gives $\|L f(c)\|_\infty<10^{-17}$ and
+$\sup\|I-L f'\|_\infty<1/10$ on this box, using the
+maximum row sum for matrices. To reproduce the inequalities,
+evaluate the displayed formulas and their derivatives by rational
+interval arithmetic, rounding outward on a $10^{-48}$ grid.
+For each exponential center its complex argument at the box
+midpoint, use the degree 144 Taylor polynomial of the exponential
+at zero by Horner evaluation, and add an error in both components
+bounded by
+\[
+ \frac{10}{9}\frac{12^{145}}{145!}+3^{12}\delta .
+\]
+All arguments have modulus below 12. Here $\delta$ is the sum of
+the two coordinate radii of the argument. The first term bounds
+the remaining geometric tail and the second uses the derivative
+on the disk. The function \texttt{pulse\_certificate} in the
+accompanying script uses only integer and rational operations for
+these enclosures. The map $v\mapsto v-L f(v)$ takes the box
+strictly inside itself and contracts. Since the derivative bound
+also implies invertibility of $L$, its fixed point solves
+\eqref{eq:pulsematch}.
+\end{proof}
+
+\paragraph{Unknown width together with unknown camera variance.}
+In fact even two rectangular shutters can incur the larger sample
+cost if the variance is also unknown. Keep \eqref{eq:pairpulse}
+and $\lambda$ as above. For fast width $x$ put
+\[
+ A_b(x)=2H\frac{\cosh(gx)-1}{(gx)^2},\qquad
+ B_b(x)=\frac{x}{3}+\Re\left(2H\frac{\ee^{-gx}-1+gx}{(gx)^2}\right).
+\]
+These follow by integrating against the triangular difference law.
+There are widths $x,y\in(0,\lambda)$ for which
+\[
+ A_{1/2}(x)=A_2(y),\qquad
+ 0.6726<\Delta=B_2(y)-B_{1/2}(x)<0.6727.
+\]
+For an independently reproducible check apply the preceding
+contraction test to the real and imaginary parts of the difference
+of the two $A$'s, in that order. Use the same radius and precision,
+with
+\[
+ c=\begin{pmatrix}1.750736703180406688163288516920\\
+                   5.018964499966855011916137599155\end{pmatrix},
+ \quad L=\begin{pmatrix}
+  3.37042748848914&4.85081963081222\\
+  .19740681977625&.98230864986195
+ \end{pmatrix}.
+\]
+To enclose the derivatives set $d=2H^2/[(1+b^2)x^2]$ and use
+$A_b'=dg\sinh(gx)-2A_b/x$. Both contraction inequalities hold.
+Direct interval evaluation on the same box bounds $\Delta$ as above.
+
+Use camera variances $\ell_1^2=v$ and $\ell_2^2=v+m\Delta$,
+each common to both fields in its own model. This makes
+$B_i-\ell_i^2/m$ the same, exactly the quantity required in
+\eqref{eq:adj} since $P=1$. Thus the double differences of the
+\emph{observed} covariances agree to order $m$. With common
+scaling $S=1+v$, $V_*=m+v$ the two spectral bounds persist since
+$m+\ell_i^2$ are comparable. The same relative entropy argument
+proves necessity of \eqref{eq:uncal} on classes containing these
+models. In particular, for $v=m$ this requires $Nm\to\infty$.
+The construction permits different noise levels among the candidates.
+It does not apply to two noiseless rectangular exposures. A second
+interval as in Theorem~\ref{th:rect} restores the calibration threshold
+even with these two nuisance parameters.
+
+\subsection{A force experiment using exposure averages}\label{sec:activeblur}
+
+The active protocol can also accommodate averaging. Return to the
+general dynamics \eqref{eq:model}. Assume the shutter law is known
+and a step can start at a randomized time within a frame. Use
+$\eta$ now in physical time on $[0,h]$, write $Y_0,Y_1$ for the
+two frames, and use independent centered localization errors
+independent of the probe. Apply a constant force from an independent
+time $S_0\sim\eta$ in frame zero to the end of frame one. Let
+$\chi^{\rm av}$ be the derivative of the second frame mean with
+respect to this force. Measure the cross-correlation without the
+probe. Define
+\[
+ a_h=\frac{\mathcal I(\langle Y_1Y_0^\tr\rangle+T\chi^{\rm av})}{h},
+ \quad M=\langle |Y_0|^2\rangle,\qquad
+ d_2=\tfrac12\E(S_0-S_1)^2,\quad S_1\sim\eta
+\]
+where $S_1$ is independent of $S_0$.
+
+\begin{proposition}[A bound without a deblurred static variance]
+At any $m,h>0$,
+\begin{equation}
+ 4a_h^2\ \le\ T\sigma\big[M+d_2(2T/m+T\sigma)\big].
+ \label{eq:bluractive}
+\end{equation}
+The positive-axis inverse of the right hand side is a lower bound
+on $\sigma$ requiring no localization variance. For the rotating
+radial family of Section~3, in the joint limit with bounded
+dissipation, bounded second position moments bounded away from
+zero, and localization variance tending to zero, this bound
+approaches the actual cost.
+\end{proposition}
+\begin{proof}
+Put $\tau=h+S_1-S_0$. The cross-correlation averages $C(\tau)$
+and the probe response averages $\chi_\tau$ by stationarity up to
+the random start and linearity of the measured frame. Since $C(0)$
+is symmetric and $\E\tau=h$, $a_h$ is the average of
+$\mathcal I D_\tau$ with probability weight $\tau/h$ on the lag law,
+assigning no mass to zero. By \eqref{eq:exact} and Cauchy--Schwarz,
+$2|a_h|\le(\langle |X|^2\rangle T\sigma)^{1/2}$.
+For independent exposures within the first frame,
+\[
+ \langle |X|^2\rangle-M
+ \le \tfrac12\E|X_{S_1}-X_{S_0}|^2
+ \le d_2\langle |V|^2\rangle .
+\]
+The energy identity proves \eqref{eq:bluractive}. For fixed
+$\lambda$ the last correction is $O(m)$, and
+\eqref{eq:weak} holds uniformly up to $2h$, so
+$a_h=\omega\langle |X|^2\rangle/2+O(\sqrt m)$ in the stated family.
+The measured second moment converges to the instantaneous one
+in difference. This gives saturation.
+\end{proof}
+
+\section{Reproducible predictions and limitations}
+
+The calculation in Fig.~\ref{fig:movie} uses the exact exponential of
+the full four-dimensional drift, augmented by two constant force
+columns. With $\omega=0.8$, $k=3$, $b=1$, $T=1.3$ and $m=10^{-6}$,
+the raw areas at $\lambda=1,4$ are $0.144486$ and $-0.211870$.
+The response-corrected values are $0.273684$ and $0.273683$.
+The equilibrium antisymmetric remainder is below $5\times10^{-15}$
+on the displayed grid. Independent integration of the lag covariance
+checks \eqref{eq:rot} at 54 parameter choices. The largest matrix
+discrepancy is below $4\times10^{-10}$ in the recorded run.
+
+For the paired example in panels (c,d) we take $b_1=1$,
+$b_2=1+2\pi$, $\lambda=1$, $p_*=0.8$, $k_*=3$ and $T=1.3$.
+At $m=10^{-7}$ the one-pair relative entropy in the indicated order is
+$1.34\times10^{-9}$ at $\ell=0.1$ and $3.69$ at $\ell=\sqrt m$.
+The plotted estimates use population covariances.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{shutter.pdf}
+\caption{The unknown exposure pair in \eqref{eq:pulsematch}.
+(a) Time and weight of each pulse. (b) Relative entropy between
+models, summing the two field orientations, for one five-frame
+record per field at the indicated interval. The second interval uses
+the same physical times within each exposure as the first. The
+additional information at small mass is positive but very small.}
+\label{fig:pulse}
+\end{figure}
+
+For Fig.~\ref{fig:pulse} we compute the two Gaussian laws at the box
+center with 70 decimal digits of working precision. With perfect
+localization at $m=10^{-17}$, the relative entropies per pair at
+$h=8\pi m/3$ and $\sqrt{2}h$ are $7.95\times10^{-16}$ and
+$5.21\times10^{-9}$. These values illustrate the scales. The
+existence proof of the matched pair uses the separate rational box.
+For the rectangular pair at this mass with $v=m$, a common noise
+variance gives relative entropy $0.03991$. Shifting the second
+variance by $m\Delta$ reduces it to $7.51\times10^{-16}$.
+
+For 60 rectangular experiments, a real matrix exponential integrated
+by Gaussian quadrature agrees with \eqref{eq:modal} to within
+$4\times10^{-16}$ in absolute covariance. Prony inversion used
+high-precision population moments. It is sensitive to errors, especially
+for a width inferred from the phase of a slow coefficient.
+
+The 24 force checks use $\lambda=4$, $k=3$, $T=1.3$, $b=\pm1$,
+$\omega=0,0.8$, $m=10^{-3},10^{-5},10^{-8}$, and instantaneous
+or full rectangular exposure without camera noise. The equilibrium
+residual in $a_h$ is below $3\times10^{-16}$. The lower bound from
+\eqref{eq:bluractive} is within $4\times10^{-8}$ of the true rate at
+the smallest mass. These are errors on the reported grid.
+
+A detector at large $\lambda$ may require impractically many samples
+even when the inverse exists. Temporally correlated localization error,
+unknown departures from the force family and the cost of preparing
+independent stationary records are outside the calibration theorem.
+In particular the five-frame construction supplies a sufficient design.
+It does not establish that five is the fewest possible number of frames.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{friz} P. Friz, P. Gassiat and T. Lyons,
+\emph{Physical Brownian motion in magnetic field as rough path}.
+\arxiv{1302.2531}.
+\bibitem{flux} I. Abdoli, H. D. Vuijk, J.-U. Sommer, J. M. Brader and
+A. Sharma, \emph{Nondiffusive fluxes in a Brownian system with Lorentz
+force}, Phys. Rev. E \textbf{101}, 012120 (2020).
+\doi{10.1103/PhysRevE.101.012120}.
+\bibitem{anomalous} H. D. Vuijk, J. M. Brader and A. Sharma,
+\emph{Anomalous fluxes in overdamped Brownian dynamics with Lorentz
+force}. \arxiv{1812.01298}.
+\bibitem{lee} S. Lee and C. Kwon, \emph{Nonequilibrium driven by an
+external torque in the presence of a magnetic field}, Phys. Rev. E
+\textbf{99}, 052142 (2019). \doi{10.1103/PhysRevE.99.052142}.
+\bibitem{bmw} M. Baiesi, C. Maes and B. Wynants,
+\emph{Fluctuations and response of nonequilibrium states},
+Phys. Rev. Lett. \textbf{103}, 010602 (2009).
+\doi{10.1103/PhysRevLett.103.010602}.
+\bibitem{fri} A. Dechant and S. Sasa,
+\emph{Fluctuation-response inequality out of equilibrium}.
+\arxiv{1804.08250}.
+\bibitem{vu} T. Van Vu, V. T. Vo, R. Bao and K. Saito,
+\emph{Exact fluctuation-response relations for underdamped Langevin
+dynamics}. \arxiv{2608.20013}.
+\bibitem{uli} D. B. Br\"uckner, P. Ronceray and C. P. Broedersz,
+\emph{Inferring the dynamics of underdamped stochastic systems},
+Phys. Rev. Lett. \textbf{125}, 058103 (2020).
+\doi{10.1103/PhysRevLett.125.058103}. See also the comment
+\arxiv{2604.06037}.
+\bibitem{prony} D. Potts and M. Tasche, \emph{Parameter estimation
+for exponential sums by approximate Prony method}, Signal Process.
+\textbf{90}, 1631--1642 (2010). \doi{10.1016/j.sigpro.2009.11.012}.
+\bibitem{cov} C. L. Vestergaard, P. C. Blainey and H. Flyvbjerg,
+\emph{Optimal estimation of diffusion coefficients from single-particle
+trajectories}, Phys. Rev. E \textbf{89}, 022726 (2014).
+\doi{10.1103/PhysRevE.89.022726}.
+\end{thebibliography}
+\end{document}
