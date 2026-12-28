@@ -29,6 +29,27 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Lattice.basis_product_of_blocks
 #print axioms BKP.Tree.tree_from_surface_data
 
+#print axioms BKP.finite_area
+#print axioms BKP.local_null_ball
+#print axioms BKP.local_null_length
+#print axioms BKP.surface_minimizer
+#print axioms BKP.geodesic_minimizer
+#print axioms BKP.hasShortBasis_of_block_loops
+#print axioms BKP.loop_of_class_int
+#print axioms BKP.loop_of_class_modTwo
+#print axioms BKP.finite_H1
+#print axioms BKP.shortest_nonzero_modTwo
+#print axioms BKP.surface_H1_finite
+#print axioms BKP.surface_shortest_sum
+#print axioms BKP.surface_shortest_product
+#print axioms BKP.short_basis_iff_loops
+#print axioms BKP.Tree.Paired.ordered_circuit
+#print axioms BKP.Tree.Paired.paid_cycles
+
+#print axioms BKP.Pair.sum_basis_halves
+#print axioms BKP.Pair.product_basis_halves
+#print axioms BKP.Pair.pair_of_short_basis
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
