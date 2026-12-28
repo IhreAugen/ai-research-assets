@@ -12,6 +12,12 @@
 
 | 原稿 | 源码和已证结论 | 仍从上游输入的内容 |
 | --- | --- | --- |
+| §1 | [Target.lean](BKP/Target.lean) 声明原曲面上的命题，证明 `claim_implies_bkp` | `SurfaceClaim` 本身待证。使用按直径平方定义的 Hausdorff 测度，归一化系数为 $\pi/4$ |
+| §1，§4 | [Singular.lean](BKP/Singular.lean) 用奇异边和三角形构造 $H_1$，证明同伦不变、反向和拼接公式。[Intrinsic.lean](BKP/Intrinsic.lean) 证明路径长度可逼近黎曼距离 | 与曲面相交配对、切开封帽的关系 |
+| §2 | [Graph.lean](BKP/Graph.lean) 的 `weighted_cycle_basis` 处理任意有限多重图，含自环、重边与零权。[GraphPath.lean](BKP/GraphPath.lean) 把有向圈实现为连续路径，控制长度并给出模二基 | 应用时须给出图、边长费用和几何实现 |
+| §3 | [Tree.lean](BKP/Tree.lean) 的 `tree_from_surface_data` 从距离近似、共面积和正则值数据构造分区树，证明距离与周长预算 | 光滑近似、单函数共面积、临界值零测、移动弧的局部积分表示 |
+| §4 式 (6) 到 (5) | [Net.lean](BKP/Net.lean) 的短路替换、[Packing.lean](BKP/Packing.lean) 的打包及 [Skeleton.lean](BKP/Skeleton.lean) 的 `core_from_balls` 共给出一组实际闭路代表的同调基 | 在每个非零同调类的闭路长度至少为一的条件下，先给一组可求长的基，且在它的像上半径 $1/8$ 的球面积至少为 $1/32$ |
+| §5–6 | [Lattice.lean](BKP/Lattice.lean) 的层状集合全幺模性、四块基、行列式为三的反例。[LatticeGraph.lean](BKP/LatticeGraph.lean) 验证弦坐标、选行、配对与长度重排 | 几何曲线、交数矩阵及各曲线长度与图计价相符 |
 | §1，§5 | [Constants.lean](BKP/Constants.lean) 中的 `log_conversion`、`harmonic_le_L` | 正秩、端点个数与秩的关系 |
 | §4 式 (8)，§5 式 (9)、(11) | 同文件的 `cap_area`、`cap_weight`、`graph_budget` | 封帽面积、投影积分及树的估计 |
 | §5 式 (13)、(14) | [Assembly.lean](BKP/Assembly.lean) 中的 `connector_tolerance`、`pay_connectors`、`preserve_product`、`pair_sum_bound` | 实际连接弧和边界分支与图上的对应，以及图消去界 |
@@ -29,6 +35,6 @@ lake build
 lake env lean Check.lean
 ```
 
-[Check.lean](Check.lean) 逐条打印已证结果使用的基础公理。当前核验的定理只用到 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound` 的子集。没有在项目中增设曲面几何公理。检查公理只能说明证明所依赖的逻辑前提，不能替代检查定理陈述与原稿是否相同。
+[Check.lean](Check.lean) 列出主要定理的公理，随后遍历已导入的每个 BKP 模块，遇到额外公理就返回错误。编译器生成的辅助声明也会计数。当前核验的定理只用到 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound` 的子集。没有在项目中增设曲面几何公理。检查公理只能说明证明所依赖的逻辑前提，不能替代检查定理陈述与原稿是否相同。
 
 参考 [Lean 安装指南](https://lean-lang.org/install/manual/) 与 [Mathlib 项目说明](https://leanprover-community.github.io/install/project.html)。

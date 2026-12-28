@@ -1,6 +1,6 @@
 # 闭曲面上同调基的长度乘积
 
-[九页英文证明](bkp.pdf) · [LaTeX 源文件](bkp.tex) · [Lean 逐段核验](Lean/README.md) · [离散检验](audit_exact.py) · [随机热力学来源](../README.md)
+[九页英文证明](bkp.pdf) · [LaTeX 源文件](bkp.tex) · [Lean 逐段核验](Lean/README.md) · [外部模型审阅](交叉核验/Carbon-审稿.md) · [核查回应](交叉核验/核查回应.md) · [离散检验](audit_exact.py) · [随机热力学来源](../README.md)
 
 **研究状态**　这里给出一份完整的纸面候选证明，等待独立数学审阅。Lean 工作正在进行，尚未验证整篇证明。读者可以从第 3 节的带权周长引理和第 5 节的交数公式开始核查。
 
