@@ -134,7 +134,7 @@ variable [CompactSpace M] [IsManifold J ∞ M]
   [IsContMDiffRiemannianBundle J ∞ Plane (fun y : Y => TangentSpace J y)]
   [IsRiemannianManifold J Y]
 
-/-- 命题 15，含秩零情形。尚须从切开和封帽本身构造 Common 及 Lifts。 -/
+/-- 命题 15，含秩零情形。Common 及 Lifts 的实际构造见 CapCommon 和 CapApplied。 -/
 theorem Common.core (H : Common A j B D) (hA : MaxSystem A)
     (hl : Lifts j F₂) {τ : ℝ} (ht : 0 < τ) :
     Nonempty (Lifted A j F₂ (modTwoRank Y)

@@ -70,7 +70,7 @@ Every closed orientable Riemannian surface of genus $g\ge1$ and area $A$ admits 
 \[
   \ell(\gamma)\ell(\eta)\le 64^2 L_{2g}^2\,\frac{A}{2g}.
 \]
-In particular this gives the order of Conjecture 3.9 of \cite{BKP}.
+The curves can be oriented to have algebraic intersection $+1$. In the notation of Conjecture 3.9 of \cite{BKP}, their product is at most $(131\log(2g))^2 A/g$.
 \end{corollary}
 
 \subsection{How the lengths will be paid for}
@@ -98,7 +98,7 @@ The last sum bounds products of lengths. If $a_i,b_i$ are the lengths in one pai
 
 A surface is smooth and carries a smooth Riemannian metric unless a continuous comparison metric is explicitly specified. A closed surface is compact without boundary. A loop is a continuous map of the parameter circle. Length counts multiplicity. We use singular homology and write $[\gamma]$ for the class of a loop. A parametrized loop with a self-intersection is allowed to represent a basis element. The simplicity in Corollary~\ref{cor:pair} requires a separate argument.
 
-For a closed surface, the mod-two intersection form is nonsingular by Poincar\'e duality. We compute it by counting transverse intersections modulo two. On oriented closed surfaces we also use the integral intersection form with signed crossings. It is unimodular and alternating. In particular $H_1(S;\Z)$ is free of rank $2g$ in the orientable case. For surfaces with boundary we use cycles moved into the interior. Their intersection form may be degenerate. Whenever a nonsingular form is needed below, it is the form of a specified \emph{closed} surface. For basic results on singular homology, Poincar\'e duality and orientations, see \cite[Chapters 2 and 3]{Hatcher}.
+For a closed surface, the mod-two intersection form is nonsingular by Poincar\'e duality. We compute it by counting transverse intersections modulo two. On oriented closed surfaces we also use the integral intersection form with signed crossings. It is unimodular and alternating. For an orientable surface, $H_1(S;\Z)$ is free of rank $b=\dim_{\F}H_1(S;\F)$, which equals $2g$ for genus $g$. Appendix~\ref{app:free} gives the freeness and rank argument used in the formalization. For surfaces with boundary we use cycles moved into the interior. Their intersection form may be degenerate. Whenever a nonsingular form is needed below, it is the form of a specified \emph{closed} surface. For basic results on singular homology, Poincar\'e duality and orientations, see \cite[Chapters 2 and 3]{Hatcher}.
 
 We use the existence of strongly convex normal balls, positive injectivity radius on a compact Riemannian manifold, uniqueness for the geodesic equation and the minimizing part of Hopf--Rinow \cite{LeeR}. Smooth partitions of unity and Sard's theorem are used in Section~\ref{sec:tree} \cite{LeeS}. We give the scalar coarea calculation there, including the handling of unbounded weights. The standing closed and connected convention agrees with \cite[Section 1]{BKP}.
 
@@ -863,23 +863,26 @@ Now assume $S$ is orientable. Then every seam is two-sided, $l=0$ and $q=b-2k$. 
 Let $Q$ be a finite graph as in Lemma~\ref{lem:segments}, embedded with minimizing geodesic edges in a smooth connected closed orientable surface $Y$. Suppose that $H_1(Q;\F)\to H_1(Y;\F)$ is onto. There exists a subgraph $Q'$ of $Q$ of no greater total length for which $H_1(Q';\Z)\to H_1(Y;\Z)$ is an isomorphism.
 \end{lemma}
 \begin{proof}
-We identify graph homology with the kernel of the incidence map by cellular homology. There are no two-cells, and the comparison with singular homology sends a directed circuit to its traversal. We give the deletion argument in detail. A related construction appears in \cite[Lemma 4.2]{BDMM}. The graph need not be connected and its complementary regions need not be disks. Fix a triangulation of the surface in which a subdivision of $Q$ is a subcomplex. Such a triangulation can be obtained by taking small vertex disks and edge strips, then triangulating the remaining compact surfaces with boundary relative to the prescribed subdivision. At a geodesic vertex the incident rays in normal coordinates supply the radial picture in the small disk. Keep this triangulation throughout.
+We use graph homology in the form of the kernel of the incidence map, with each directed circuit mapped to its traversal. For a related choice of subgraph see \cite[Lemma 4.2]{BDMM}. Here we construct a transverse test circle for each surviving edge by prescribing a section of a real line bundle on the graph. Neither the graph nor its complement is assumed to be connected.
 
-\partstep{Merging two complementary regions}
-If there is more than one complementary region, a path between points in different regions can be taken to avoid the vertices and to cross open edges transversely. One can also use a path of adjacent triangles in the fixed triangulation. At some crossing the two sides of an edge $e$ therefore belong to different regions $U,V$. The two side regions are constant along the entire open edge, as can be seen in an edge strip.
+\partstep{Eliminating linear relations}
+Work first over $\F$. Write $\mathcal C=C_1(Y;\F)/\partial C_2(Y;\F)$ as in Appendix~\ref{app:cut}. Send each directed edge to its parametrized path in $\mathcal C$. If a nonzero combination $z$ of these paths maps to zero, then $z$ is a graph cycle. Indeed its boundary is zero in the free space of singular zero-chains, and distinct vertices have distinct images. Pick any edge $e$ with $z_e=1$. Replacing a cycle $w$ by $w+w_ez$ removes $e$ without changing the class in $Y$. Delete the open edge and iterate. The graph $Q'$ at termination has independent edge images in $\mathcal C$ and still maps onto $\Hone(Y;\F)$. In particular the mod-two cycle map is an isomorphism and $Q'$ has cycle rank $q$. Discard isolated vertices, which affect neither the first homology nor the total edge length.
 
-Sum modulo two all triangles whose interiors lie in $U$. Its boundary is supported on the current graph. Across an edge outside the graph both triangles are in $U$ or neither is. The same cancellation occurs at an edge of the graph having $U$ on both sides. Along $e$ there is exactly one incident triangle of $U$ at each subdivided edge. Hence this boundary gives a graph cycle $z_U$ with coefficient one on $e$ and with zero class in $Y$. The degree-two subdivision equations identify this chain with a cycle in the undivided graph.
+\partstep{Prescribing one crossing}
+Fix an edge $e$ of $Q'$ and a point $x$ in its interior. Independence lets us extend the $e$-coordinate to a linear functional on $\mathcal C$. On small disks choose primitives $v_i$ of this functional. This means that on any path in disk $i$ its value is the difference of the endpoint values of $v_i$. All these values, including the function $u$ below, lie in $\F$. We use its sign character $a\mapsto(-1)^a$. The functions $v_i$ need not be continuous. The differences $v_i-v_j$ are locally constant on overlaps, so the signs $(-1)^{v_i-v_j}$ define a smooth real line bundle.
 
-For any graph cycle using $e$, add $z_U$ to clear the coefficient on $e$ without changing the image in $H_1(Y;\F)$. This proves that removal of the interior of $e$ preserves surjectivity. The two regions now communicate through its former interior, and no other regions merge since the endpoints remain in the graph. There were only finitely many regions to start with, each containing an open triangle. Repeat until the complement is connected, and call the resulting graph $Q'$.
+Along each oriented edge, define $u$ by evaluating the functional on the initial subarc up to the point in question. On $e$ alone, add one after passing $x$. This gives zero at both endpoints of every edge. In particular the definitions agree at every vertex. On the graph away from $x$ prescribe the sign $(-1)^{v_i-u}$ in frame $i$. It is locally constant, even at vertices, because the two increments agree along each incident arc. At $x$ the prescribed sign changes once. All prescriptions agree under the bundle transitions.
 
-\partstep{Duals from the complement}
-Choose a spanning forest of $Q'$. For each of its $r$ off-forest edges $e_i$ let $C_i$ be the associated oriented fundamental cycle, using $e_i$ once in its reference direction. Take a tiny transverse segment at an interior point of $e_i$ meeting the graph there only. Its endpoints lie in the connected open surface $Y\setminus Q'$, so a path in that complement joins them. Closing the segment by that path gives a loop $\delta_i$ meeting only $e_i$ and crossing it exactly once. After choosing signs,
+In a disk about $x$ meeting only the indicated arc take a smooth coordinate $f$ vanishing at $x$ with positive derivative along $e$. For example, let $x=p_e(s)$ in a constant-speed parametrization on $[0,1]$. With $a<s$ sufficiently close to $s$, take
 \[
-                [C_j]\cdot[\delta_i]=\delta_{ij}\quad\text{in }\Z.
+ f(y)=d_Y(y,p_e(a))^2-d_Y(x,p_e(a))^2 .
 \]
-The closing path may be made piecewise smooth inside the open complement. There is no length constraint on these test loops.
+Squared distance is smooth here. Since the edge minimizes, the derivative of $f\circ p_e$ at $s$ is $2\ell(e)^2(s-a)>0$. Switch all prescribed signs together if necessary so that they match $f$ in this frame. Multiply $f$ by a nonnegative smooth cutoff equal to one near $x$ and supported in this disk. Extend by zero. Cover the compact part of the graph outside that neighborhood by finitely many smaller disks avoiding $x$ on each of which the prescribed sign is constant in its frame. Add nonnegative cutoffs compactly supported in these disks, multiplied by the prescribed signs and positive in absolute value on a cover of this remainder. Their finitely many supports miss a common neighborhood of $x$. In any common frame the nonzero contributions have the same sign on the graph. Thus the section has precisely the prescribed zero there and still equals $f$ near $x$.
 
-Consider $H_1(Q';\Z)\to H_1(Y;\Z)$ followed by evaluation against all the $[\delta_i]$. In the fundamental cycle basis this composition is the identity on $\Z^r$. Thus the map is split injective. The same calculation over $\F$ gives injectivity, and we retained surjectivity, so $r=q$. Since $H_1(Y;\Z)$ is free of rank $q$, the complementary summand to the image is free of rank zero. It vanishes. This proves integral surjectivity as well.
+Make the section regular off the graph by the finite Sard perturbation of Appendix~\ref{app:surface}. First choose finitely many local bumps whose nonzero sets cover the whole surface. Then multiply them by a smooth function vanishing precisely on the union of the graph and a small closed disk about $x$ inside the neighborhood where the section equals $f$ and $df$ is nonzero. Such a function exists for any closed subset of a smooth manifold, by a convergent sum of nonnegative smooth bumps in its complement. The perturbations use squares, so both values and first derivatives on the protected set are preserved, including at the boundary of the disk. The zero component through $x$ is now a smooth embedded circle $\delta_e$ meeting $Q'$ once, transversely. Orient it so that traversal of $e$ has intersection $+1$ with $\delta_e$.
+
+\partstep{Integral generation}
+For each integral graph cycle $w$ we have $[w]\cdot[\delta_e]=w_e$ by local signed intersection. There is no length constraint on these test circles. Apply Lemma~\ref{lem:graph} to $Q'$ to get $q$ integral basis cycles and their marked edges. The matrix of their intersections with the corresponding test circles is triangular with diagonal entries $\pm1$. In any basis of the free group $\Hone(Y;\Z)$ of rank $q$, let $P,D$ have the graph cycles and the corresponding test circles as columns, respectively. If $K$ represents intersection in this basis, the triangular matrix is $P^{\mathsf T}KD$. Taking determinants shows that all three integer determinants are units. Thus the graph cycles form an integral basis, and their own intersection matrix $J=P^{\mathsf T}KP$ is unimodular as well. This argument also covers $q=0$ with empty matrices.
 \end{proof}
 
 \partstep{The core length is unchanged}
@@ -905,7 +908,7 @@ Use the following three cases.
 \begin{enumerate}
 \item For a chord the list consists of its seam, of length $\lambda_i=c_e$.
 \item For a tree edge with $c_e\ge1$, list the seams having exactly one pole below the edge. Equation~\eqref{eq:dual} gives the mod-two sum. Every length is less than one and hence at most $c_e$. Only the length of a single selected item will be charged, so there is no need to bound the sum of lengths of this list.
-\item For a tree edge with $c_e<1$, list the projections of the individual circles of $\partial U_e$. Their total length is at most $c_e$. Each circle $C$ on $Y$ has $\ell_g(C)\le|\partial U_e|_w<1$ since $w\ge1$. By Proposition~\ref{prop:core} its mod-two class in $Y$ vanishes. It must separate. Otherwise a short transverse segment through a smooth point of $C$ could be closed up in the connected complement of $C$, giving an intersection of one modulo two. Corners do not interfere with this argument because the transverse segment can be taken in the interior of one of its smooth arcs.
+\item For a tree edge with $c_e<1$, list the projections of the individual circles of $\partial U_e$. Their total length is at most $c_e$. Each circle $C$ on $Y$ has $\ell_g(C)\le|\partial U_e|_w<1$ since $w\ge1$. By Proposition~\ref{prop:core} its mod-two class in $Y$ vanishes. It must separate. Otherwise a short transverse segment through a smooth point of $C$ could be closed up in the connected complement of $C$, giving an intersection of one modulo two. Take the transverse segment at an interior point of a smooth arc. The finitely many corners of $C$ can be rounded in disjoint disks away from the closed test loop, without changing the class of $C$ or its unique crossing.
 \end{enumerate}
 
 In the third case $C$ has a two-sided collar. Indeed its smooth arcs have strips, its finitely many transverse corners can be straightened topologically in disks, and orientability makes the normal sides consistent. Every component of $Y\setminus C$ meets one of the two connected half-collars, by following a path to its first contact with $C$. Thus there are exactly two components. Each has closure obtained by adding all of $C$, and the complement of either open component is the connected closure of the other.
@@ -1002,13 +1005,16 @@ There are no fixed points. A nonzero intersection forces the two curves to meet,
  =\left(\prod_i\ell_i\right)^{2/b}
  \le 64^2 L_b^2\,\frac{A}{b}.
 \]
-Putting $b=2g$ proves the claim. The two selected curves can be oriented so that their integral intersection number is $+1$.
+Putting $b=2g$ proves the first bound. For the natural-logarithm bound use $64 L_b \le 185\log b$ and $185^2/2<131^2$. The unique transverse meeting contributes one sign to the integral intersection number. Interchanging the two curves if necessary gives $+1$.
 \end{proof}
 
 \subsection*{Scope of the argument}
 The intersecting pair was obtained from a mod-two minimizing basis. No assertion about that basis being integral was used. The integral theorem uses the separate selection in Section~\ref{sec:integral}. The comparison with the printed conjectures concerns $b\ge2$ and $g\ge1$. The factor $\log_2(2b)$ also covers the projective plane. The proof concerns closed smooth surfaces, and no claim of optimality of the numerical constant is made.
 
-This is an AI-assisted research manuscript for independent mathematical verification. The argument above is a paper proof. Associated Lean files check individual statements with their stated hypotheses. They do not yet give an end-to-end formal proof of Theorem~\ref{thm:main}.
+\subsection*{Relation to the formal proof}
+The accompanying Lean 4 proof of Theorem~\ref{thm:main} ends at \texttt{BKP.surface\_full}. The natural-logarithm product estimate is \texttt{BKP.bkp\_product}. The nonzero signed intersection and the length bound in Conjecture 3.9 are combined in \texttt{BKP.bkp\_signed\_pair}. We use the homological convention $2g=b$ on orientable surfaces. The surface classification theorem identifying $g$ with the number of handles is not needed by the formal proof.
+
+Both versions use a single periodic curve as a competitor for each class. In the formal proof a closed geodesic is a nonconstant finite-length loop which minimizes locally at constant speed, including across the parameter seam. Area is normalized Hausdorff measure for the intrinsic distance. Orientability means the existence of a continuous nowhere-zero two-form. The formal proof supplies intermediate geometry that the text can draw from standard theorems. Appendices~\ref{app:cut}--\ref{app:free} explain the corresponding chain arguments. This AI-assisted manuscript is offered for independent review.
 
 \appendix
 \section{A chain-level check of the cutting argument}\label{app:cut}
@@ -1107,6 +1113,64 @@ Starting with the given open region, intersect the current region with $\{\phi<t
 Split the old and new boundary circles at the crossings. Any common arc cancels in mod-two homology. This is valid even with different parametrizations, by subdivision and homotopy with endpoints fixed. Common whole circles cancel as well. Every remaining arc lies in the support of the current cutoff. Their sum is a cycle, since it is the difference of the two boundary sums with common parts removed. Its projection lies in the chosen coordinate disk, hence has zero class. Each cut therefore preserves the total projected class. After the last cut the region is empty, proving the assertion.
 
 Finally let $\rho$ have finitely many excluded points off the boundary. Around each excluded point inside the region remove a small disk, with pairwise disjoint closures contained in the region. Apply the preceding result to the remainder. The original boundary sum is exactly the sum of the projected small circles. Their individual classes are independent of the disks, as is seen by removing a still smaller common disk and applying the result to the two intervening regions. For the radial projection a single latitude therefore determines each local class.
+
+\section{Integral homology without a triangulation}\label{app:free}
+
+Here we give the freeness argument underlying Lemma~\ref{lem:embed}. It is useful to separate two issues. A compact smooth surface, even a nonorientable one, has no torsion in $H_1(S;\Z)$ other than elements killed by two. On an orientable surface the mod-two intersection tests lift to integer tests. Together these statements rule out torsion altogether.
+
+\subsection{An elementary relation module}
+
+Take a free abelian group with generators indexed by $E$ and a finite family of relations $r_v$. Suppose that each generator occurs in at most two relations, with coefficients in $\{-1,1\}$ whenever present. In the quotient $Q$, every torsion element is killed by two.
+
+Indeed, write $nu=\sum_v a_v r_v$ for $n>0$ before passing to the quotient. Define
+\[
+ d_n(a)=\lfloor a/n\rfloor-\lfloor -a/n\rfloor.
+\]
+This function is odd and $d_n(a+nk)=d_n(a)+2k$. If $a+b=nk$, it follows that $d_n(a)+d_n(b)=2k$. Apply this identity at each generator, absorbing signs into $a,b$ and using zero for a missing coefficient. We get $2u=\sum_v d_n(a_v)r_v$. This calculation allows two coefficients with the same sign.
+
+\subsection{The relations from a closed cover}
+
+Choose finitely many coordinate disks $O_i$ and smooth nonnegative cutoffs $f_i$ supported in them, whose plateaus of value one cover $S$. Repetition of disks is allowed. For each $i$ choose $0<t_i<1$ so that $L_i=\{f_i=t_i\}$ is regular, transverse to the previous levels and avoids their pairwise intersections. Sard's theorem permits this since each earlier pair has only finitely many intersections. Put
+\[
+ K_i=\{f_i\ge t_i\}\cap\bigcap_{j<i}\{f_j\le t_j\}.
+\]
+These closed sets cover $S$ and $K_i\subset O_i$. If $i<j$, then $Z_{ij}=K_i\cap K_j\subset L_i$. No point belongs to four blocks. A point belonging to three, with indices $a<b<c$, lies in $L_a\cap L_b$. Thus the set $T$ of such points is finite.
+
+For every pair $i<j$, each connected component of $Z_{ij}$ contains at most two points of $T$. To see this, near a triple point use $f_a-t_a,f_b-t_b$ as coordinates. The three closed regions locally consist of a half-plane and the two remaining quadrants, since all the other relevant inequalities are strict. The triple point is therefore approached along the supporting level circle by points missing from $Z_{ij}$. Cut that circle at a missing point. A compact connected component of $Z_{ij}$ meeting $T$ is now a closed interval or a point. Only endpoints can belong to $T$. In particular we can assign locally constant labels $\lambda_{ij}$ on $Z_{ij}$ so that each label contains at most two points of $T$. For example, subdivide the level circle at all crossings with the other levels. On the open arcs the remaining inequalities have constant truth values. This yields finitely many components, which may be labeled separately.
+
+Write $B=C_1(S;\Z)/\partial C_2(S;\Z)$. For $y\in O_i$ let $g_i(y)\in B$ be the class of a path from a fixed point of $O_i$ to $y$ inside $O_i$. The disk is contractible, so this is independent of the path, and $g_i-g_j$ is locally constant on $O_i\cap O_j$. At $x\in Z_{ij}$ with $i<j$ introduce a generator
+\[
+ e_{ij}(x)=(i,j,\lambda_{ij}(x),g_i(x)-g_j(x)).
+\]
+Use one generator per distinct tuple. At a triple point $x$ with indices $i<j<k$ impose
+\[
+ e_{ij}(x)+e_{jk}(x)-e_{ik}(x)=0.
+\]
+By the label property each generator occurs in at most two relations. The preceding calculation applies to the quotient $Q$. Reading the last entry of a generator gives a homomorphism $\pi:Q\to B$. Denote the class of $e_{ij}(x)$ by $\Delta_{ij}(x)$, use its negative in the opposite order, and put $\Delta_{ii}=0$. The relation reads $\Delta_{ij}+\Delta_{jk}=\Delta_{ik}$ whenever all three indices are present.
+
+\subsection{Recovering cycles}
+
+For every $y$ choose $a(y)$ with $y\in K_{a(y)}$. Around each $x$ take a neighborhood $W_x$ meeting only blocks that contain $x$, contained in the corresponding disks, and small enough that each surviving $\Delta_{ij}$ has its value at $x$ wherever defined in $W_x$. Require also that each corresponding $g_i-g_j$ have its value at $x$ throughout $W_x$. Finiteness, closedness and local constancy give these neighborhoods.
+
+Define $v_x(y)=\Delta_{a(x),a(y)}(x)$ on $W_x$. If $y\in W_x$ and $z\in W_x$ is sufficiently near $y$, the relation gives
+\[
+ v_x(z)-v_x(y)=\Delta_{a(y),a(z)}(x)=\Delta_{a(y),a(z)}(y).
+\]
+For the last equality choose $z\in W_y$. Hence local potentials differ by local constants on overlaps. Sum their increments along a subdivision of any singular edge into pieces lying in these neighborhoods. The sum is independent of the choices, by common refinement. Subdivide the domain of a singular triangle into small triangles mapping into the neighborhoods. Interior edges cancel and on each small triangle the sum is zero. Thus the increments define a homomorphism $J:B\to Q$.
+
+Put $h(y)=g_{a(y)}(y)$. On $W_x$ we have $\pi v_x(y)=g_{a(x)}(y)-h(y)$. Telescoping along an edge $p$ gives
+\[
+ \pi J([p])=[p]-h(p(1))+h(p(0)).
+\]
+On cycles the endpoint terms cancel. Thus $H_1(S;\Z)$ embeds in $Q$, which proves the assertion about torsion. No assumption about the intersections of a singular path with the level curves entered the argument.
+
+\subsection{Lifting the tests}
+
+Suppose now that $S$ is orientable. Write $\rho:H_1(S;\Z)\to H_1(S;\F)$ for reduction. It is onto because the mod-two group is generated by loops. Its kernel is $2H_1(S;\Z)$. In fact, if a cycle reduces to the boundary of a mod-two two-chain, lift that chain to integers and subtract its boundary. The remaining chain has even coefficients. Its half is a cycle because the group of zero-chains has no torsion.
+
+Each smooth embedded circle has a two-sided collar. In a signed transverse coordinate take the integer potential $-1$ on the positive side and zero elsewhere in the collar. Use the zero potential on the complement of the circle. Their difference is locally constant on the overlap. The increment construction just given yields a homomorphism to $\Z$ reducing to the mod-two test against the circle. These mod-two tests separate classes by Appendix~\ref{app:surface}. A torsion class $z$ vanishes under all the integer homomorphisms. Hence $\rho z=0$ and $z=2w$ for a torsion class $w$. The first part gives $2w=0$, as desired.
+
+Finally $H_1(S;\Z)$ is finitely generated. A finite sufficiently fine net suffices, by joining nearby net points and replacing each loop by a walk whose small comparison loops lie in disks. A finitely generated torsion-free abelian group is free. Reduction with the kernel computed above carries any integral basis to a mod-two basis, proving the rank assertion.
 
 \begin{thebibliography}{99}
 \bibitem{BKP}

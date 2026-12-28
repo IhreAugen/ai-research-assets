@@ -8,8 +8,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap
 # 定理 1 两个系数环的全部量词
 
 可定向性由一个处处非零的连续最高次交替形式给出。定向情形要求同一批
-闭测地线兼为整数基和模二基。本文件证明换系数和目标拆分，不声称已经
-构造出满足度量上界的整数基。
+闭测地线兼为整数基和模二基。本文件证明换系数和目标拆分，
+SurfaceFull.lean 给出带度量上界的证明。
 -/
 
 @[expose] public noncomputable section
@@ -51,7 +51,7 @@ theorem HasCommonBasis.modTwo {b : ℕ} {C : ℝ} (h : HasCommonBasis X b C) :
   obtain ⟨γ,_,B,hl⟩ := h
   exact ⟨γ,B,hl⟩
 
-/-- 定理 1 的可定向整数部分，尚为待证目标。 -/
+/-- 定理 1 的可定向整数部分，证明见 BKP.surface_integer。 -/
 def IntegralSurfaceClaim : Prop :=
   ∀ (M : Type) [MetricSpace M] [CompactSpace M] [ConnectedSpace M]
     [ChartedSpace Plane M] [IsManifold 𝓘(ℝ, Plane) ∞ M]

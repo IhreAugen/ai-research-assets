@@ -259,6 +259,45 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.surface_pair
 #print axioms BKP.bkp_pair
 
+#print axioms BKP.Intersection.surface_torsion_twice
+#print axioms BKP.Intersection.surface_torsion_free
+#print axioms BKP.Intersection.surface_free
+#print axioms BKP.Intersection.surface_integral_rank
+#print axioms BKP.Intersection.surface_integral_basis
+#print axioms BKP.Intersection.Potential.Signed.smooth_loop_at
+#print axioms BKP.Intersection.SignedVolume.skew
+#print axioms BKP.Intersection.SignedVolume.form_reduce
+#print axioms BKP.Intersection.SignedVolume.nondegenerate
+#print axioms BKP.Tube.System.Comparison.signed_common
+#print axioms BKP.Tube.System.Comparison.reads_integer
+#print axioms BKP.Tree.Paired.SignedPassage.projected_unit
+#print axioms BKP.CoreIntegral.Drawing.prune
+#print axioms BKP.CoreIntegral.Drawing.signed_coordinate
+#print axioms BKP.Intersection.integral_short_core
+#print axioms BKP.EdgeDual.gauge_exists
+#print axioms BKP.EdgeDual.Gauge.prescribe
+#print axioms BKP.EdgeDual.transverse_off
+#print axioms BKP.EdgeDual.marked_zero
+#print axioms BKP.EdgeDual.one_edge
+#print axioms BKP.EdgeDual.small_graph
+#print axioms BKP.EdgeDual.lifted
+#print axioms BKP.EdgeDual.on_caps
+#print axioms BKP.Coarea.Motion.Geometry.select_laminar
+#print axioms BKP.Coarea.Oriented.Good.total_zero
+#print axioms BKP.Tube.System.Comparison.integral_rows
+#print axioms BKP.Tube.System.Comparison.normalized_given_lift
+#print axioms BKP.Tube.System.Comparison.integral_given_components
+#print axioms BKP.EdgeDual.components
+#print axioms BKP.restore_integral
+#print axioms BKP.normalized_integer
+#print axioms BKP.surface_integer
+#print axioms BKP.surface_full
+#print axioms BKP.rank_one_obstruction
+#print axioms BKP.product_integral
+#print axioms BKP.oriented_rank_even
+#print axioms BKP.twice_genus
+#print axioms BKP.bkp_signed_pair
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

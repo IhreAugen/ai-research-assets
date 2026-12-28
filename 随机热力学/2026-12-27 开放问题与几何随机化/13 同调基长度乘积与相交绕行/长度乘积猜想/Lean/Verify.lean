@@ -1,4 +1,4 @@
-import BKP.SurfacePair
+import BKP.SurfaceBounds
 
 /-!
 # 外部读者用的最小核对文件
@@ -45,3 +45,27 @@ example (ho : SurfaceOrientable X) {g : ℕ} (hg : 0 < g)
 #print axioms BKP.surface_mod_two
 #print axioms BKP.bkp_product
 #print axioms BKP.bkp_pair
+
+/- 对可定向曲面，先选闭测地线，再分别检验两种基，最后对同一批闭路计长。 -/
+example (ho : SurfaceOrientable X) {b : ℕ}
+    (rank : Module.finrank (ZMod 2) (H1 (ZMod 2) X) = b) (hb : 0 < b) :
+    ∃ γ : Fin b → ClosedGeodesic X,
+      (∃ B : Module.Basis (Fin b) ℤ (H1 ℤ X), ∀ i, B i = loopClass ℤ (γ i).path) ∧
+      (∃ B : Module.Basis (Fin b) (ZMod 2) (H1 (ZMod 2) X),
+        ∀ i, B i = loopClass (ZMod 2) (γ i).path) ∧
+      (∏ i, (γ i).path.length.toReal) ≤ (64 * L b)^b *
+        (surfaceArea X / b)^((b:ℝ)/2) :=
+  product_integral ho rank hb
+
+example (V : Intersection.SignedVolume X) {g : ℕ} (hg : 0 < g)
+    (hr : modTwoRank X = 2*g) :
+    ∃ (c d : ClosedGeodesic X) (x : X), Pair.Simple c ∧ Pair.Simple d ∧
+      range c.path ∩ range d.path = {x} ∧
+      V.form (loopClass ℤ c.path) (loopClass ℤ d.path) ≠ 0 ∧
+      c.len * d.len ≤ (131 * Real.log (2*(g : ℝ)))^2 * (surfaceArea X / g) :=
+  bkp_signed_pair V hg (by unfold surfaceGenus; omega)
+
+#print axioms BKP.surface_integer
+#print axioms BKP.surface_full
+#print axioms BKP.product_integral
+#print axioms BKP.bkp_signed_pair

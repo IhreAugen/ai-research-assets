@@ -2,7 +2,7 @@
 
 [英文展开稿](bkp-expanded.pdf) · [LaTeX 源文件](bkp-expanded.tex) · [按引理查 Lean](Lean/README.md) · [审阅往返](交叉核验/核查回应.md) · [离散检验](audit_exact.py) · [随机热力学来源](../README.md)
 
-**当前结论**　[模二长度乘积](Lean/BKP/SurfaceProduct.lean)与[单交点对](Lean/BKP/SurfacePair.lean)已从原曲面的条件在 Lean 中证明。可定向曲面上的整数基加强版有纸面候选证明，形式化尚未完成。要核对结论的含义，先看 [Verify.lean](Lean/Verify.lean) 和[定义对照](Lean/模二证明核对.md)。本稿仍待独立数学审阅。
+**当前结论**　[定理 1](Lean/BKP/SurfaceFull.lean) 及其[乘积形式](Lean/BKP/SurfaceProduct.lean)已在 Lean 中证明。可定向曲面上，同一批闭测地线同时代表整数基和模二基。[单交点对](Lean/BKP/SurfacePair.lean)另有[非零有向交数](Lean/BKP/SurfaceBounds.lean)与自然对数界。请先核对 [Verify.lean](Lean/Verify.lean)、[定义对照](Lean/模二证明核对.md)和[依赖审计](Lean/Audit.lean)。原文的秩一端点须修正。本稿待独立数学审阅。
 
 ## 建议从这三处审阅
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | 分区经过许多尺度，为什么只损失一个调和数 | [引理 4、5，第 4–10 页](bkp-expanded.pdf#page=4) | 同一批距离近似函数在所有尺度共用，按秩平均后，每个点对每个标号只落入一个二进区间。边界内移后费用仍可控 |
 | 在同调类中缩短，为什么一定得到单条闭测地线 | [引理 6，第 10–11 页](bkp-expanded.pdf#page=10) | 竞争族限定为单圆周映射。紧性给出一致极限，小四边形保证同调类不变，跨越参数接缝的短弧仍然局部极小 |
-| 整数版怎样排除指数大于一的子格 | [引理 20–22，第 24–28 页](bkp-expanded.pdf#page=24) | 模二满秩只能排除偶数指数。厚核用补集中的横截圈，薄部用分离圆的层状集合把相关行列式的绝对值压到一 |
+| 整数版怎样排除指数大于一的子格 | [引理 20–22，第 24–28 页](bkp-expanded.pdf#page=24) | 模二满秩只能排除偶数指数。厚核对保留边逐条构造恰交一次的测试圈，薄部用分离圆的层状集合把相关行列式的绝对值压到一 |
 
 [九页初稿](bkp.pdf)及[初稿源码](bkp.tex)保留供核对早期审阅意见。请以展开稿为准，尤其注意初稿第 284 行的极小化对象和第 290 行的图细分论证。
 
@@ -22,6 +22,8 @@ $$
 \left(\prod_{j=1}^b \ell(\gamma_j)\right)^{1/b}
 \le 64\log_2(2b)\sqrt{A/b}.
 $$
+
+若曲面可定向，以上同一族还可要求给出 $H_1(S;\mathbb Z)$ 的整基。这里对整个整数同调群成基，不只要求行列式为奇数。
 
 当 $b\ge2$ 时可用 $185\ln b$ 代替前面的 $64\log_2(2b)$，对应 [Balacheff、Karam、Parlier 的猜想 1.6 与 3.2](https://arxiv.org/pdf/1810.08058#page=4)。按原文用 $\log b$ 且允许 $b=1$ 会在实射影平面上失败，右边为零。这里使用 $\log(2b)$ 覆盖该端点。
 
@@ -48,9 +50,11 @@ $$
 
 ## 切开后为什么还连通
 
-[附录 A，第 29–30 页](bkp-expanded.pdf#page=29) 与 [Lean 证明](Lean/BKP/ActualSeam.lean)直接在原曲面上计算。把避缝的一链都读作零，沿每条缝只剩下一个可能的跳变量。独立性迫使这些跳变量都能由闭链实现。于是开补集两点之间的路径可以减去一个闭链，剩下的边界就能在开补集内实现。这证明补集道路连通。再封帽时，双侧缝各损失一个额外方向，得到 $q=b-2k-l$。在实际构造的封帽面上，[CapCommon](Lean/BKP/CapCommon.lean) 给出交数相容，[CapApplied](Lean/BKP/CapApplied.lean) 用实际闭路提升得出满射，再调用[秩公式](Lean/BKP/SeamRank.lean)。
+[附录 A，第 30–31 页](bkp-expanded.pdf#page=30) 与 [Lean 证明](Lean/BKP/ActualSeam.lean)直接在原曲面上计算。把避缝的一链都读作零，沿每条缝只剩下一个可能的跳变量。独立性迫使这些跳变量都能由闭链实现。于是开补集两点之间的路径可以减去一个闭链，剩下的边界就能在开补集内实现。这证明补集道路连通。再封帽时，双侧缝各损失一个额外方向，得到 $q=b-2k-l$。在实际构造的封帽面上，[CapCommon](Lean/BKP/CapCommon.lean) 给出交数相容，[CapApplied](Lean/BKP/CapApplied.lean) 用实际闭路提升得出满射，再调用[秩公式](Lean/BKP/SeamRank.lean)。
 
-[附录 B，第 31–32 页](bkp-expanded.pdf#page=31) 用实线丛截面的零圆证明模二交形式非退化，并给出投影后边界求和的局部证明。两项都是原稿中使用的标准曲面事实。这里把所需的证明单独展开，以便核对形式化版本。
+[附录 B，第 31–33 页](bkp-expanded.pdf#page=31) 用实线丛截面的零圆证明模二交形式非退化，并给出投影后边界求和的局部证明。两项都是原稿中使用的标准曲面事实。这里把所需的证明单独展开，以便核对形式化版本。
+
+[附录 C，第 33–35 页](bkp-expanded.pdf#page=33) 给出形式化中的整同调无挠证明。另有[双侧管带的有向交数](Lean/有向交数.md)与[分离圈投影的整数坐标](Lean/层状投影.md)。
 
 ## 可重复的检查
 

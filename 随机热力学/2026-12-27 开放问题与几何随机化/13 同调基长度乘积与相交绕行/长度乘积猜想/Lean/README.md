@@ -1,6 +1,6 @@
 # 用 Lean 核对长度乘积证明
 
-**[模二主定理](BKP/SurfaceBasis.lean)和[单交点对](BKP/SurfacePair.lean)已经证明。** 可定向曲面上整数基的加强结论还在形式化。先看[如何把主定理读回通常的几何语言](模二证明核对.md)。直接核对原文不等式可打开 [Verify.lean](Verify.lean)，它只导入包含这两个结论的模块。
+**[定理 1](BKP/SurfaceFull.lean) 已经证明。** 对任意闭连通光滑黎曼曲面有模二长度乘积界。在可定向情形可取同一组闭测地线同时给出整数基和模二基。另有[恰交一次的简单闭测地线](BKP/SurfacePair.lean)和[非零有向交数](BKP/SurfaceBounds.lean)。请先看[怎样把定义读回几何语言](模二证明核对.md)和 [Verify.lean](Verify.lean)。后者只导入主结果所在的模块，重新写出待核对的结论。
 
 ## 第一次读 Lean
 
@@ -14,7 +14,7 @@
 
 | 位置 | Lean 中的步骤 | 条件和衔接 |
 | --- | --- | --- |
-| 定理 1，第 1 页 | [Target](BKP/Target.lean) 定义目标。[SurfaceBasis](BKP/SurfaceBasis.lean) 证明 `surface_mod_two` 和 `bkp_mod_two`。[SurfaceProduct](BKP/SurfaceProduct.lean) 直接给出乘积不等式 | [FullTarget](BKP/FullTarget.lean) 定义整数加强版，证明整基能换为模二基。其 `IntegralSurfaceClaim` 尚待证 |
+| 定理 1，第 1 页 | [Target](BKP/Target.lean) 和 [FullTarget](BKP/FullTarget.lean) 给出命题。[SurfaceBasis](BKP/SurfaceBasis.lean) 和 [SurfaceProduct](BKP/SurfaceProduct.lean) 证明模二部分 | [SurfaceFull](BKP/SurfaceFull.lean) 证明 `surface_integer` 和 `surface_full`。[SurfaceBounds](BKP/SurfaceBounds.lean) 证明同一族满足整数基、模二基和乘积界 |
 | 归一化，第 16、24 页 | [Area](BKP/Area.lean) 和 [AreaPositive](BKP/AreaPositive.lean) 从光滑度量推出面积有限、非空开集面积正。通过缩放张量、距离、路径、面积和测地线，`surfaceClaim_iff_normalized` 把原目标等价化到面积为 $b$ | 以直径平方为规范的二维 Hausdorff 测度乘 $\pi/4$ 定义面积。[CoareaFreezing](BKP/CoareaFreezing.lean) 和 [CoareaSmooth](BKP/CoareaSmooth.lean) 已从光滑曲面的黎曼度量推出相应的局部比较 |
 | 引理 3，第 3–4 页 | [Graph](BKP/Graph.lean) 从任意有限多重图给出带费用估计和有向整数圈基。[GraphPath](BKP/GraphPath.lean) 实现路径拼接及模二基 | 应用时须构造实际的图和费用 |
 | 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算。[Coarea](BKP/Coarea.lean) 和 [CoareaUses](BKP/CoareaUses.lean) 导出全局带权共面积公式并接入分区树。[SardTree](BKP/SardTree.lean) 和 [SmoothCoarea](BKP/SmoothCoarea.lean) 从曲面条件给出面积与梯度表达、临界值零测、全尺度两两横截、避极点和无三重交。[CoareaApprox](BKP/CoareaApprox.lean) 已给出光滑距离近似。[SmoothGeometry](BKP/SmoothGeometry.lean) 中 `Coarea.tree_of_weight` 已从原来的权条件推出带权分区估计 | [CoareaMotionGeometry](BKP/CoareaMotionGeometry.lean) 的 `weighted_tree` 又给出各片的半平面或象限模型、边界的有限分段光滑结构和简单可求长圈分解。[附录 B](../bkp-expanded.pdf#page=31) 和下列引理 17 说明怎样直接从带角边界得到所需同调关系 |
@@ -25,14 +25,15 @@
 | 引理 16、17，第 19–20 页 | [TreeBoundary](BKP/TreeBoundary.lean) 用三角片内边消去和极点小圈的局部同伦识别整组边界同调类。[TreeProjection](BKP/TreeProjection.lean) 给出投影长度上界，允许投影有重叠 | [CoareaBoundaryZero](BKP/CoareaBoundaryZero.lean) 和 [CoareaBoundaryTree](BKP/CoareaBoundaryTree.lean) 已经用逐块切除法消去源区域的剖分条件。[CoareaPolarTree](BKP/CoareaPolarTree.lean) 将实际投影、带权长度控制和绕极点参考圆接入同一棵树 |
 | 引理 18，第 21–22 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | [CapConnect](BKP/CapConnect.lean) 将两个不同的极点连回各自锚点。[CapCrossings](BKP/CapCrossings.lean) 在未粘合底面上内推并逐条计算短弧穿缝的读数 |
 | 引理 19、式 (20)，第 22–24 页 | [CapRead](BKP/CapRead.lean) 与 [CapSelect](BKP/CapSelect.lean) 从穿缝读数构造四块基，选出实际分支并缩短。[Assembly](BKP/Assembly.lean) 给出乘积和容差 | [SurfaceBasis](BKP/SurfaceBasis.lean) 在有双侧缝时使用 `normalized_from_reads`，无双侧缝时使用 `normalized_without_pairs`。旧的 [TreeSelection](BKP/TreeSelection.lean) 另给出带额外推移条件的版本 |
-| 引理 20–22，第 24–28 页 | [Lattice](BKP/Lattice.lean)、[LatticeGraph](BKP/LatticeGraph.lean) 与 [CoreIntegral](BKP/CoreIntegral.lean) 从图的面与局部交数条件得到整数厚核，证明层状全幺模、行列式三反例、整格组合和选行结论 | 还需构造补域和逐面零边界，核实局部穿越交数与整同调自由性，在曲面上产生分离圈的有符号坐标，给出真正的整数交数形式 |
+| 引理 20–22，第 24–28 页 | [EdgeDual](BKP/EdgeDual.lean) 从图上指定符号构造单交的零圆。[EdgeLift](BKP/EdgeLift.lean) 给出整基。[CoareaPolarCombined](BKP/CoareaPolarCombined.lean) 将层状极点集合给出的整系数读数接到实际选圈与预算 | [附录 C](../bkp-expanded.pdf#page=33) 及[整同调无挠](整同调无挠.md)处理背景格。[有向交数](有向交数.md)与[层状投影](层状投影.md)说明整符号和行列式 |
 | 引理 23、推论 2，第 28–29 页 | [Pair](BKP/Pair.lean) 的 `pair_of_short_basis` 从短基推出单交结论。[PairMetric](BKP/PairMetric.lean) 的 `surface_pair_of_claim` 接到原主命题并给出切向量线性无关及局部方向。[IntersectionFlat](BKP/IntersectionFlat.lean) 和 [IntersectionPair](BKP/IntersectionPair.lean) 从局部直线图计算穿越奇偶性，并在一组有检测圈的代表上构造非退化模二双线性形式。[IntersectionExchange](BKP/IntersectionExchange.lean) 通过局部跳变与交换论证去掉了原先的移动条件 | [IntersectionContours](BKP/IntersectionContours.lean) 已给出真实曲面上的交形式，无需 `GeometricResolution`。[SurfacePair](BKP/SurfacePair.lean) 使用实际的 `orientedPairing` 与 `diagonal_C2`，仅用 $b=2g$ 记亏格，得到简单闭测地线的唯一横截交点、模二交数一和局部符号。无需全局整数交形式 |
 
-### 先看这三个声明
+### 先看这四个声明
 
 1. [bkp_product](BKP/SurfaceProduct.lean) 逐字写出 $b\ge 2$ 的乘积界。把光标放到 `B` 的类型上可查看奇异同调模的基。
 2. [normalized_mod_two](BKP/SurfaceBasis.lean) 只有选短缝、构造管带和在同一封帽面上组装三步。沿 `assemble_surface` 阅读会看到正文四块对象的来源。
 3. [bkp_pair](BKP/SurfacePair.lean) 给出自然对数版本的单交点对。打开 [HasOrientedPair](BKP/PairMetric.lean) 可以看到唯一交点和两条单位切向量线性无关的条件。
+4. [surface_full](BKP/SurfaceFull.lean) 将两个系数版本合并。由 [FullTarget](BKP/FullTarget.lean) 的 `common_basis_iff` 核对同一批路径的换系数。另见 [product_integral](BKP/SurfaceBounds.lean)。
 
 [展开稿](../bkp-expanded.pdf)给每条穿缝圈的容差是 $16bL_b^2/(1+\sum_i c_i)$。厚核总提升误差取 $bL_b$。连同误差总计不超过 $63bL_b$，因此所需的 $64bL_b$ 仍有余量。
 
@@ -130,22 +131,28 @@ $$
 
 ### 引理 20 中两种基的核对
 
-[CoreIntegral.lean](BKP/CoreIntegral.lean) 和正文都先删去把不同补域隔开的边，用面边界保持模二满射。补集连通以后，每条保留边有横截一次的闭路。正文在生成森林之外的边上测试基本圈，得到单位矩阵。Lean 在引理 3 的标记边上测试同一个图的短圈基，得到对角元为 $1$ 或 $-1$ 的三角矩阵。左乘整数逆矩阵即得相同的左逆。两种基相差一个整可逆变换，最后实际计长度的都是引理 3 的短圈。尚须把可微曲面上的补域、面边界和横截交数构造出来。
+在 [CoreIntegral](BKP/CoreIntegral.lean) 的 `Drawing.prune` 中，若保留边在模二一链模去三角边界后仍有关系，就删去关系中的一条边。用同一关系改写经过这条边的圈，满射得以保留。此时尚未得到整数同构。
+
+用 [EdgeGauge](BKP/EdgeGauge.lean) 的局部势和 [EdgeFrame](BKP/EdgeFrame.lean) 的截面把一条保留边的内点标出来。[EdgeTransverse](BKP/EdgeTransverse.lean) 只在图外扰动，[IntersectionSmoothContours](BKP/IntersectionSmoothContours.lean) 取穿过该点的零圆。这样横截一次的测试给出整数坐标。引理 3 的短圈和标记边给出的交矩阵是对角元为正负一的三角阵。取行列式即可同时证明整数成基和交形式幺模。这里不必预先提供面分解或补集连通的证明。
+
+[CoareaPolarBlocks](BKP/CoareaPolarBlocks.lean) 先对厚核、缝和穿缝圈组成的三块计算行列式，随后再用整可逆矩阵替换中间一块。正文提前替换，两次操作的行列式绝对值相同。
 
 ## 复算
 
-本项目固定 Lean 和 Mathlib v4.37.1。首次从仓库下载时，在此文件夹运行以下命令。已有依赖时只需最后两行。
+本项目固定 Lean 和 Mathlib v4.37.1。初次检出后从本目录运行。第二个检查器若未随平台发行，可先运行普通重放。
 
 ```text
 lake exe cache get
 lake build
 lake env lean Verify.lean
 lake env lean Check.lean
-lake env leanchecker --fresh BKP.SurfacePair
+lake env lean Audit.lean
+lake env leanchecker --fresh BKP.SurfaceBounds
+lake env leanchecker-paranoid --fresh BKP.SurfaceBounds
 ```
 
 [Check.lean](Check.lean) 列出主要定理的公理，随后遍历已导入的每个 BKP 模块，遇到额外公理就返回错误。编译器生成的辅助声明也会计数。当前核验的定理只用到 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound` 的子集。没有在项目中增设曲面几何公理。检查公理只能说明证明所依赖的逻辑前提，不能替代检查定理陈述与原稿是否相同。
 
-最后一条命令从空的内核环境重放 `BKP.SurfacePair` 及其依赖，包含模二主定理。它仍使用同一版 Lean 的内核。要检查源文件是否齐全，可以把仓库检出到新目录，重新运行前四条命令。
+[Audit.lean](Audit.lean) 另行核对实体文件、模块、定理的证明体、占位项、重名声明和到主定理的依赖。它拒绝项目公理。编译器为递归和归纳类型产生的两个执行辅助声明在这里单列，并检查项目的其余声明均不引用它们。最后两条命令从空环境重放指定模块及其导入，使用同一发行版的 Lean 内核。
 
 参考 [Lean 安装指南](https://lean-lang.org/install/manual/) 与 [Mathlib 项目说明](https://leanprover-community.github.io/install/project.html)。
