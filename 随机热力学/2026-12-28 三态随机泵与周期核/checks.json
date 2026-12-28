@@ -1,0 +1,19 @@
+{
+  "method": "deterministic reference quadrature and independent forward equation",
+  "mp_digits_reference": 55,
+  "mp_digits_budget": 60,
+  "n_pairs": 46,
+  "ode_runs": 138,
+  "orders": 24,
+  "checked_constants": true,
+  "highest_max_abs_error": 1.0325074129013956e-14,
+  "strictly_positive_fits": 5,
+  "loop_area": "1/512",
+  "absolute_bracket_determinant": 8,
+  "mp_digits_closure": 55,
+  "count_preserving_fits": 6,
+  "closure_kernel_error": 1.432358891225902e-36,
+  "closure_count_error": 1.401920881796558e-56,
+  "certified_star_range": "0 < J <= 0.0001, closed gates allowed, B >= A_star",
+  "equal_balance_limit": 0.6488113667398943
+}
