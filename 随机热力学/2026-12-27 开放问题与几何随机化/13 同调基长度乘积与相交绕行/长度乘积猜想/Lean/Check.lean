@@ -232,6 +232,33 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Tree.Paired.Caps.Rims.bottom_loop
 #print axioms BKP.Tree.Paired.Caps.Rims.lifts
 
+#print axioms BKP.Tube.System.comparison_exists
+#print axioms BKP.Tube.System.Comparison.hemisphere
+#print axioms BKP.Tube.System.Comparison.bottom_length
+#print axioms BKP.Tube.System.Comparison.paired_tree
+#print axioms BKP.Tube.System.Comparison.area_core
+#print axioms BKP.Tube.System.normalArc_read
+#print axioms BKP.Tube.variation_uniform
+#print axioms BKP.Tube.System.inward_same
+#print axioms BKP.Tube.System.inward_bound
+#print axioms BKP.Tree.Paired.Caps.Rims.connections
+#print axioms BKP.Tree.Paired.read_from_corridors
+#print axioms BKP.Tree.Paired.Boundary.normalized_without_pairs
+#print axioms BKP.Tree.Paired.Boundary.normalized_from_reads
+#print axioms BKP.Tube.System.Comparison.lift_all
+#print axioms BKP.Tube.System.Comparison.reduced_rank
+#print axioms BKP.Tube.System.Comparison.lifted_basis
+#print axioms BKP.Tube.System.Comparison.reads_modTwo
+#print axioms BKP.Tube.System.Comparison.assemble_surface
+#print axioms BKP.normalized_mod_two
+#print axioms BKP.surface_mod_two
+#print axioms BKP.bkp_mod_two
+#print axioms BKP.product_mod_two
+#print axioms BKP.bkp_product
+
+#print axioms BKP.surface_pair
+#print axioms BKP.bkp_pair
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
