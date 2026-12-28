@@ -1,0 +1,482 @@
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newtheorem{prop}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\newcommand{\cut}{\operatorname{cut}}
+\setlength{\emergencystretch}{1.4em}
+\hypersetup{pdftitle={Proofs and tests for barrier design on a fixed transition graph},pdfauthor={}}
+\begin{document}
+\title{Proofs and tests for barrier design on a fixed transition graph}
+\date{Companion to the research draft, December 2026}
+\begin{abstract}
+We give three tests for cooling two fixed preparations on the same graph. They concern a nonvanishing margin at widely separated times, elimination of a simple slow mode, and unbounded separation of decay exponents. We prove the uniform error estimate behind the first test, treat equality cases in the other two, and give exact data for a four-state experiment. All statements concern time-independent reversible dynamics on a finite graph.
+\end{abstract}
+\maketitle
+
+\section{Conventions and questions}
+\label{sec:setup}
+
+Let $G=(V,E)$ be a simple connected undirected graph on $n\ge3$ vertices with $m$ edges. The bath distribution $\pi$ is strictly positive. Put $D=\operatorname{diag}\pi$ and let $L$ be the conductance Laplacian,
+\begin{equation}
+ (Lu)_i=\sum_{j\sim i}c_{ij}(u_i-u_j),\qquad c_{ij}=c_{ji}>0,\qquad
+ A=D^{-1}L,\qquad P_t=\exp(-tA).
+\end{equation}
+The rates from $i$ to $j$ are $c_{ij}/\pi_i$ on edges and zero off the graph. Observables are columns. A signed mass column $x$ evolves as $P_t^{\mathsf T}x=DP_tD^{-1}x$.
+The inner product on observables is $\langle u,v\rangle_\pi=u^{\mathsf T}Dv$.
+The time reversal of a stationary trajectory reverses the jump order and the holding intervals, without changing state labels or the bath. Detailed balance makes this reversal a symmetry. The quenched ensemble generally starts out of equilibrium. All conductances stay strictly positive on $E$ in every experiment, including those along limiting sequences.
+
+Write $p_b(i)=\ee^{-bE_i}/Z_b$. The thermal hypotheses are distinct finite energies and
+$0\le b_h<b_w<b_f<\infty$, with $\pi=p_{b_f}$, $h=p_{b_h}-\pi$, $w=p_{b_w}-\pi$.
+Energies, bath and initial distributions are held fixed. Independent barriers mean independent positive $c_e$.
+In an Arrhenius description with a common prefactor $\nu$, $c_e=(\nu/Z_{b_f})\ee^{-b_f B_e}$.
+A common reduction of all $c_e$ enforces any finite set of lower bounds on the barrier heights. It rescales both observation times in the same way. An upper bound on barrier contrast would restrict the constructions below.
+
+For arbitrary zero-sum masses let $x(S)=\sum_{i\in S}x_i$ and
+\begin{equation}
+ D_x(t)=\frac12\|P_t^{\mathsf T}x\|_1=\max_{0\le f\le1}x^{\mathsf T}P_t f.
+\end{equation}
+Under the thermal hypotheses $D_h(0)>D_w(0)>0$. Indeed, $\{w>0\}$ is a nontrivial upper energy set and its probability is strictly decreasing in $b$ by the covariance formula. Evaluating $h$ on this same set proves the claim. For nonzero $x$, $D_x$ is continuous, strictly decreasing and tends to zero. Strict decrease follows from strict positivity of $P_s$ for every $s>0$ and cancellation between the positive and negative masses. Define $T_x(q)=\inf\{t\ge0:D_x(t)\le q\}$ for $q>0$.
+
+We use the nonnegative eigenvalues $0=\lambda_1<\lambda_2\le\cdots\le\lambda_n$ of $A$.
+The first active exponent $\rho(x)$ of a nonzero centered mass is the smallest $\lambda_k$ for which $x^{\mathsf T}v\ne0$ for some eigenfunction $v$ in that eigenspace. In finite dimension,
+\begin{equation}
+  D_x(t)=\ee^{-\rho(x)t}(a_x+o(1)),\qquad a_x>0,\qquad
+  \lim_{q\downarrow0}\frac{T_w(q)}{T_h(q)}=\frac{\rho(h)}{\rho(w)}.
+  \label{eq:times}
+\end{equation}
+The conductances in this limit are fixed. Taking a supremum over conductances at a \emph{fixed} resolution is a different operation, examined first.
+
+\section{How long can a visible lead last?}
+\label{sec:margin}
+
+For a partition $\Pp$ into nonempty connected parts, put
+\begin{equation}
+ d_x(\Pp)=\tfrac12\sum_{C\in\Pp}|x(C)|,\quad
+ g_*=\max_{\Pp}\{d_w(\Pp)-d_h(\Pp)\},\quad
+ g(R)=\sup_{c>0,\,t>0}\{D_w(Rt)-D_h(t)\}.
+\end{equation}
+The one-part partition gives $g_*\ge0$. We allow disconnected unions of parts when evaluating total variation. This makes the maximization different from that over individual bonds (cuts into two connected pieces).
+
+\begin{thm}[Uniform bound at two times]\label{thm:margin}
+For arbitrary centered $h,w$ and $R\ge1$,
+\begin{equation}
+ 0\le g(R)-g_*\le \frac{(n-1)\osc(D^{-1}h)}{4\ee R},
+ \qquad \osc(u)=\max_i u_i-\min_i u_i .
+ \label{eq:bound}
+\end{equation}
+No bound on the contrast or on the time-scale separation is assumed. For every fixed pair $(c,t)$, the upper bound holds with the maximum replaced by an average over connected partitions defined below.
+\end{thm}
+
+\begin{proof}
+Fix a connected partition. Give all internal edges conductance $M$ and all external edges conductance $\eta$. At either time $s=t,Rt$ the isolated blocks relax to $\pi$ conditioned on the block as $M\to\infty$. The discrepancy due to the cross edges is at most $s\eta m\osc(D^{-1}x)$ in total variation, by integrating the difference of the two evolutions. On a single edge $ij$ the additional generator contributes equal and opposite masses of size $\eta |u_i-u_j|$ with $u$ the density of the signed mass. The range of $u$ contracts under the Markov evolution and subsequent propagation contracts total variation. Thus one can take $M$ large and $\eta$ small at fixed $R$ and $t$ to approach both block values. This proves the lower estimate.
+
+For the upper estimate write $s=Rt$, choose $0\le f\le1$ maximizing the warm signal at $s$, and set $u=P_s f$. For a uniform threshold $a\in(0,1)$ let $\Pp_a$ consist of the connected components on either side of $\{u>a\}$, using only edges with both ends on the same side. Then
+\begin{equation}
+ D_w(s)=w^{\mathsf T}u=\int_0^1 w(\{u>a\})\,\dd a\le\int_0^1 d_w(\Pp_a)\,\dd a .
+ \label{eq:layer}
+\end{equation}
+At the earlier time, each block's total mass can change only through edges crossing the threshold. Writing $H=D^{-1}h$ and integrating the flux of $P_\tau H$ gives
+\begin{equation}
+ D_h(t)\ \ge\ d_h(\Pp_a)-t\osc(H)\sum_{ij\in E} c_{ij}
+ \big|{\bf1}_{u_i>a}-{\bf1}_{u_j>a}\big| .
+ \label{eq:hot}
+\end{equation}
+After integration in $a$, the error is $t\osc(H)\sum_{ij\in E} c_{ij}|u_i-u_j|$.
+Order the vertices by decreasing $u$, breaking ties arbitrarily. Across every proper prefix $S$ all currents have one sign. Their sum is
+\begin{equation}
+ \sum_{i\in S,j\notin S} c_{ij}(u_i-u_j)
+  =\langle{\bf1}_S-\pi(S),A P_s(f-\langle f,\one\rangle_\pi)\rangle_\pi
+  \le\frac{1}{4\ee s}.
+\end{equation}
+Here $c_{ij}=0$ on missing edges. The centered test functions have norm at most $1/2$, and $\|A P_s\|_{2,\pi}\le1/(\ee s)$ by spectral calculus. Each nonzero edge current occurs at least once among the $n-1$ prefixes. Summing proves~\eqref{eq:bound}. This argument controls the sum of absolute currents, rather than its square, which is why the error is of order $1/R$.
+\end{proof}
+
+\begin{prop}[Resolution with a safety margin]\label{prop:q}
+Fix $q>0$. Some $\gamma>0$ allows $D_h(t)\le q-\gamma$ and $D_w(Rt)\ge q+\gamma$ at arbitrarily large $R$ with common conductances for the two preparations if and only if some connected partition satisfies
+\begin{equation}
+ d_h(\Pp)<q<d_w(\Pp).
+ \label{eq:q}
+\end{equation}
+The conductances and the earlier time may depend on $R$. If the margin is removed, the weak inequalities $d_h(\Pp)\le q\le d_w(\Pp)$ are necessary. Thus away from the finite set of block distances, \eqref{eq:q} is also equivalent to an unbounded $T_w(q)/T_h(q)$ for $0<q<D_w(0)$.
+\end{prop}
+
+\begin{proof}
+The lower construction above proves sufficiency. For necessity retain the partition of threshold $a$ from~\eqref{eq:layer}. With $\delta=(n-1)\osc(H)/(4\ee R)$, the nonnegative error in~\eqref{eq:hot} has average at most $\delta$. Outside a set of measure at most $\sqrt{\delta}$ it is at most $\sqrt{\delta}$. Since $d_w(\Pp_a)\le D_w(0)$, some good partition has
+\begin{equation}
+ d_h(\Pp_a)\le D_h(t)+\sqrt{\delta},
+ \qquad d_w(\Pp_a)\ge D_w(Rt)-D_w(0)\sqrt{\delta}
+\end{equation}
+whenever $\sqrt{\delta}<1$. The second inequality follows by bounding the integral over the bad set and bounding the remaining integral by the maximum on the good set. Take a subsequence with the same partition. If the time ratio diverges take $t=T_h(q)$ and $Rt=T_w(q)$. At an endpoint where a block distance equals the resolution, this proof gives only a necessary condition without a safety margin.
+\end{proof}
+
+\paragraph{A finite-size observation.}
+A partition tree is not required by \eqref{eq:bound}. On a path the maximum is computable in $O(n^2)$ arithmetic operations. With the prefix masses $W_i=w([1,i])$, $H_i=h([1,i])$, $W_0=H_0=0$, use
+\begin{equation}
+ F_0=0,\quad F_i=\max_{j<i}\{F_j+\tfrac12(|W_i-W_j|-|H_i-H_j|)\},\qquad g_*=F_n .
+\end{equation}
+This follows by removing the last interval of a maximizing partition. Even on a path a single cut can miss the optimum. An explicit check appears in Sec.~\ref{sec:examples}.
+
+\section{Exact elimination of a slow mode}
+\label{sec:cancellation}
+
+Here and in the remaining spectral sections use the thermal hypotheses. Call a design exact if $\lambda_2$ is simple and its eigenfunction $v$ satisfies $h^{\mathsf T}v=0$ and $w^{\mathsf T}v\ne0$. This is a strong Mpemba design for the two prescribed initial temperatures. It implies $\rho(h)>\rho(w)$.
+
+\begin{lem}[Thermal geometry]\label{lem:thermal}
+The two mass columns $h,w$ are linearly independent. At most one $h_i$ vanishes. For $h_i=0$ one has $w_i>0$. For any two distinct vertices with $h_i h_j>0$, $w_i/h_i\ne w_j/h_j$.
+\end{lem}
+\begin{proof}
+Write $z_i=p_{b_h}(i)/\pi_i$ and $\alpha=(b_f-b_w)/(b_f-b_h)\in(0,1)$. Then $w_i/\pi_i=Cz_i^\alpha-1$ with $C=(\sum_i\pi_i z_i^\alpha)^{-1}>1$ by strict concavity. The $z_i$ are distinct. A strictly concave curve cannot coincide with a line at three points. Also $(Cz^\alpha-1)/(z-1)$ has strictly negative derivative on either side of 1. Indeed its derivative has numerator $1-C[z^\alpha+\alpha z^{\alpha-1}(1-z)]\le1-C<0$ by the tangent inequality.
+\end{proof}
+
+\begin{thm}[Fixed support]\label{thm:fixed}
+Every connected graph other than a path admits an exact design. On a path it exists precisely when the proper prefix sums of $h$, in path order, take both strict signs. The test is invariant under reversal. All allowed rates are positive.
+\end{thm}
+
+\begin{proof}[Proof for paths]
+For differences $d_i=v_{i+1}-v_i$ the equation $Av=\lambda v$ becomes
+\begin{equation}
+ \lambda d_i=c_i(\pi_i^{-1}+\pi_{i+1}^{-1})d_i
+ -c_{i-1}d_{i-1}/\pi_i-c_{i+1}d_{i+1}/\pi_{i+1},
+ \label{eq:diff}
+\end{equation}
+with the boundary terms omitted. Differences identify observables modulo constants with $\R^{n-1}$, so the spectrum here is exactly the positive spectrum of $A$. Subtract the tridiagonal matrix from a sufficiently large multiple of the identity and apply Perron--Frobenius. The first positive mode is simple, with all increments strictly positive up to a global sign. Conversely, take arbitrary $d_i>0$, sum the increments and center $v$ in $\pi$. Then
+\begin{equation}
+ c_i=-\frac{\sum_{j\le i}\pi_jv_j}{d_i}>0
+ \label{eq:path}
+\end{equation}
+gives $\lambda_2=1$. The numerator before negation is strictly negative by monotonicity and centering. Now $h^{\mathsf T}v=-\sum H_i d_i$. A positive vector orthogonal to $H$ exists exactly under the two-sign test. This positive section of the hyperplane is relatively open, and $W$ is not proportional to $H$ by Lemma~\ref{lem:thermal}. We can keep $W\cdot d\ne0$. This proof also supplies a tuning direction changing the sign of the hot overlap through zero.
+\end{proof}
+
+\paragraph{Useful reductions.}
+A construction with a simple eigenvalue and a transversal zero of the overlap on a spanning subgraph extends to the full graph. Add small positive conductances on the missing edges. In a compact parameter interval about the crossing the eigenvalue stays simple, the warm overlap stays nonzero and the hot overlap still changes sign. The intermediate value theorem suffices.
+We may also contract disjoint connected subgraphs, placing conductance $M$ on a spanning tree inside each. As $M\to\infty$ the bounded eigenvalues and isolated eigenspaces converge to those of the graph on the parts with masses $\pi(C)$ and summed conductances. To see this, conjugate by $D^{1/2}$ to a symmetric matrix, split into the block constants and their orthogonal complement, and eliminate the complement by a Schur complement. Its diagonal block is bounded below by $M$ times a fixed positive constant, up to a bounded perturbation. The correction to the bounded matrix is $O(1/M)$, uniform for external conductances in a compact interval. The overlaps use $h(C),w(C)$. This argument justifies lifting a transverse three-block construction without ever setting an allowed rate to zero in the finished graph.
+
+\begin{proof}[Proof for a branching graph]
+A vertex of degree at least three yields a spanning tree with at least three leaves, by extending three incident edges. If two leaves $x,y$ have the same nonzero sign of $h$, contract the remaining connected tree to a point. The resulting path has prefix masses $h_x,-h_y$ of opposite signs and a nonproportional warm pair by Lemma~\ref{lem:thermal}. Apply the reductions just proved.
+
+Otherwise the tree has a leaf $z$ with $h_z=0$ and two other leaves of opposite sign. Root the remaining tree at the neighbor of $z$. Give the root value $b>0$ and every edge pointing away from it a positive increment $d_e$. Set $v_z$ by centering, so $v_z<0$. For an outward edge $e$ with descendant set $U_e$, put
+\begin{equation}
+ c_e=\frac{\sum_{i\in U_e}\pi_i v_i}{d_e},\qquad
+ c_{z,\mathrm{root}}=\frac{-\pi_z v_z}{b-v_z}.
+\end{equation}
+These are positive and summing over descendants proves $Lv=Dv$. This eigenvalue is the simple first positive one. In fact, with $Q=\operatorname{diag}(v)$, the quadratic form of $Q(L-D)Q$ is
+$\sum_{ij} c_{ij}v_iv_j(y_i-y_j)^2$ over unordered edges. On a tree the edge differences are independent modulo constants. Just one coefficient is negative, none is zero. Congruence proves the claim.
+Now $h^{\mathsf T}v=\sum_{e} h(U_e)d_e$ on the remaining tree. Two leaf increments carry opposite signs, so one can achieve a transverse zero with all increments positive. Increasing $b$ leaves it unchanged and changes the warm overlap with nonzero slope $-w_z/\pi_z$. Add back all edges as above.
+\end{proof}
+
+
+We complete the cycle case after proving a cut construction. The proof below will also distinguish exact cancellation from arbitrarily large separation of the actual decay rates.
+
+\section{Which graphs allow an unbounded exponent ratio?}
+\label{sec:bonds}
+
+A \emph{bond} $A_0|B_0$ is a partition into two nonempty connected sides. To avoid confusion with the operator $A$, we write $X|Y$ for it. Call the bond balanced when $h(X)=0$ (hence $h(Y)=0$). For each edge $ab$ crossing from $a\in X$ to $b\in Y$, form the following list of signed numbers.
+\begin{enumerate}
+\item In $Y$, take every nonempty connected $U$ with $Y\setminus U$ connected and containing $b$. Include $h(U)$.
+\item In $X$, take every nonempty connected $U$ with $X\setminus U$ connected and containing $a$. Include $-h(U)$.
+\end{enumerate}
+A singleton side contributes no entries. Pool the lists over all crossing edges of this same bond. We require \emph{both strict signs} in the pooled list. Exchanging the two sides reverses all signs. The test uses only the given graph and the hot mass difference.
+
+\begin{thm}[Separation of the active exponents]\label{thm:gap}
+Under the thermal hypotheses the following are equivalent.
+\begin{enumerate}
+\item Some balanced bond passes the two-sign test above.
+\item There are exact designs with arbitrarily large $\lambda_3/\lambda_2$.
+\item $\sup_{c>0}\rho(h)/\rho(w)=\infty$.
+\end{enumerate}
+In item 3 we allow eigenspace degeneracies and simultaneous suppression of several slow modes in either preparation. If no bond passes, Section~\ref{sec:bound} gives a finite bound depending only on the graph, $\pi$ and $h$.
+\end{thm}
+
+\subsection{Currents inside a balanced bond}
+\label{sec:flow}
+Let $v$ satisfy $Lv=Dy$ with $y<0$ on $X$, $y>0$ on $Y$ and $\max_X v<\min_Y v$. The normalized cross currents are
+\begin{equation}
+ J=\sum_{i\in Y}\pi_i y_i,\qquad
+ t_{ab}=c_{ab}(v_b-v_a)/J,\qquad
+ \mu_i=\pi_i|y_i|/J .
+\end{equation}
+All $t_{ab}$ are positive and sum to one. Each restriction of $\mu$ sums to one. Write $L_S$ for the internal conductance Laplacian on a side $S$.
+On each side, solve $L_S\phi^S=h|_S$, modulo constants. Balance ensures solvability. By symmetry and restriction of $Lv=Dy$,
+\begin{equation}
+ \frac{h^{\mathsf T}v}{J}
+ =\sum_{ab}t_{ab}\left[
+ \sum_{i\in Y}\mu_i(\phi^Y_i-\phi^Y_b)
+ -\sum_{i\in X}\mu_i(\phi^X_i-\phi^X_a)\right].
+ \label{eq:flow}
+\end{equation}
+
+\begin{lem}[Access to a sign]\label{lem:sign}
+If all entries for the bond are nonnegative, \eqref{eq:flow} is strictly positive. Reversing signs gives a strictly negative value. Conversely, any strict sign in the list can be attained by the right side for fixed strictly positive $\mu$ of unit mass on each side, by choosing positive internal conductances and positive shares $t$.
+\end{lem}
+\begin{proof}
+In one side rooted at $b$, suppose all the permitted $h(U)$ are nonnegative. Then $\phi_b$ is a minimum of $\phi$ there. Otherwise take a connected component $U'$ of $\{\phi<\phi_b\}$. Its boundary edges carry strictly negative total current out of $U'$. Fill in every component of the complement except the one containing $b$. The enlarged set $U$ is connected, has connected complement and its remaining boundary edges still point strictly uphill in potential. Thus $h(U)<0$, a contradiction. For the other side use $-\phi$ at root $a$. At least one potential is nonconstant because $h\ne0$, and all $\mu_i$ are positive. This proves strictness.
+
+For the converse choose a witnessing cut $U$ at one root. Inside this side use spanning trees on $U$ and on its complement, joined by one edge of conductance $\eta$. Use unit conductances on the trees. The drop from the complementary endpoint to the endpoint in $U$ is $h(U)/\eta$. All other drops stay bounded as $\eta\downarrow0$, by summing $h$ over the corresponding subtrees. Give the other side a fixed spanning tree. The term of the chosen root in \eqref{eq:flow} has the requested sign for sufficiently small $\eta$, since $\mu(U)>0$. Restore other internal edges with sufficiently small positive conductances and concentrate the crossing shares near the witnessing edge. Continuity at fixed $\eta>0$ preserves the strict sign.
+\end{proof}
+
+\subsection{Producing exact designs}
+\label{sec:tune}
+Suppose a balanced bond passes. Choose internal conductances and positive crossing weights $t$ as in Lemma~\ref{lem:sign}, for each of the two signs, with $\mu_i=\pi_i/\pi(S)$ within each side. Interpolate between these two choices along a compact path in the positive orthant. Put $c_{ab}=\eps t_{ab}$ on crossing edges. As $\eps\downarrow0$, $\lambda_2\to0$ and $\lambda_3$ stays bounded away from zero, uniformly on this path, by continuity and compactness. The unit slow eigenfunction is simple and converges, up to sign, to the centered unit step negative on $X$ and positive on $Y$. With $y=\lambda_2 v$, the actual $\mu$ and current shares in~\eqref{eq:flow} approach the chosen ones. At the two ends the hot overlap therefore has opposite signs for all sufficiently small $\eps$. It vanishes somewhere along the path. When $w(X)\ne0$ the warm overlap is uniformly bounded away from zero. If $w(X)=0$ the following argument ensures nonvanishing too, without a genericity assumption on the temperatures.
+
+\begin{lem}[Avoiding a second zero]\label{lem:avoid}
+In the region of simple $\lambda_2$ and a unit slow eigenfunction that is negative on $X$ and positive on $Y$, two points joined in this region with opposite hot overlaps can be joined in an arbitrarily small open neighborhood of that path so as to meet $h^{\mathsf T}v=0$, $w^{\mathsf T}v\ne0$. Here $X|Y$ is balanced, and $X,Y$ are each connected.
+\end{lem}
+\begin{proof}
+Call an edge active if $v_i\ne v_j$. Where the active edges connect the graph, the eigenfunction map is locally onto an open subset of the centered unit sphere. Indeed, the first variation $\dot L v=\sum_{ij}\dot c_{ij}(v_i-v_j)(e_i-e_j)$ spans all ordinary zero-sum columns. Project the differentiated eigenvalue equation onto the $\pi$-orthogonal complement of $\one,v$ after multiplying by $D^{-1}$. There $A-\lambda_2 I$ is invertible. The differential of the eigenfunction thus has full tangent rank. On the hot-zero section, $w^{\mathsf T}v$ cannot vanish on a relatively open patch, by Lemma~\ref{lem:thermal}. This also covers $n=3$, where the section consists of two points and neither is a warm zero.
+
+It remains to avoid parameters where the active graph is disconnected. Fix its components $C_1,\ldots,C_k$, $k\ge2$. Each satisfies $\sum_{i\in C_\ell}\pi_i v_i=0$ by summing the eigenvalue equation, hence meets both sides. Every edge between components has equal endpoint values. On the space given by these $k$ mean constraints, at least two further independent linear equations are imposed by these equalities. For $k\ge3$, take a tree of $k-1$ component connections inside $X$. Its equalities are independent, since values on $X$ are arbitrary before these equations and the means can be adjusted on $Y$. For $k=2$ take one connecting edge in each of $X,Y$. Dependence modulo the two means would require their four endpoints to exhaust both components, with the same ratio of the $X$ to $Y$ masses in each pair. Indeed, a nonzero combination must be a nonzero multiple of the mass row on each component. This would give two pairs $(x_i,y_i)$ with the same $\pi_{x_i}/\pi_{y_i}=r$. Then $p_{b_h}(X)/p_{b_h}(Y)=r^{b_h/b_f}$, which differs from $r$ since $r\ne1$. This contradicts balance.
+
+For completeness, the exceptional set is contained in a finite union of countably parametrized smooth images of dimension at most $m-2$. With a fixed active graph the normalized $v$ has at most $n-k-3$ free coordinates by the preceding count. For fixed $v,\lambda_2$, the equations for $c$ have rank $n-k$ by the incidence matrix of the active graph. Solve for conductances on an active spanning forest and leave the other $m-n+k$ free. Including the eigenvalue gives the dimension bound. Empty normalized sections contribute nothing. Such images cannot obstruct a path in an open connected region. To see this, cover a compact path by a chain of overlapping open balls; from a fixed point off the exceptional set the cone through it over each image has measure zero by the same dimension count with one extra parameter. Pick intermediate points in the overlaps and, if needed, one more point in each ball avoiding the cones from both ends. The resulting segments miss the exceptional set. Endpoints can first be moved slightly, keeping their strict signs. We obtain a hot zero at a full-rank point and can move on its hot-zero section as in the first paragraph.
+\end{proof}
+
+Taking the neighborhood small enough for each $\eps$ preserves any fixed lower target on $\lambda_3/\lambda_2$ once the original path exceeds it. This proves $1\Rightarrow2$. The implication $2\Rightarrow3$ follows from $\rho(h)\ge\lambda_3$ and $\rho(w)=\lambda_2$. If $w(X)=0$, the nonzero overlap in this argument can tend to zero. There is no claim of uniform visibility of the slow component.
+
+
+\subsection{A finite converse for all active modes}
+\label{sec:bound}
+The key point is to test orthogonality to a whole slow subspace with a smoothed step, even if its individual eigenfunctions do not resemble a two-block step.
+
+\begin{proof}[Proof of $3\Rightarrow1$ with an explicit bound]
+Rescale conductances to $\lambda_2=1$. Let $p=\min_i\pi_i$, $K=2n$, $B=mK/p$, $H_1=\|h\|_1$, and define
+\begin{equation}
+ b=\min_{S:\,h(S)\ne0}|h(S)|,\quad
+ a=p^{3/2}/16,\quad
+ s=\min\{ap/(16B^2),\,b/(4BH_1)\},\quad
+ F=\frac{1}{s}\log\frac{1}{\sqrt p\,\min\{ap/[8(B+a)],\, b/(4H_1)\}} .
+ \label{eq:F}
+\end{equation}
+All are fixed by the data. We show that $\rho(h)>F$ implies the required bond. Thus if the bond does not exist then $\rho(h)/\rho(w)\le F$. No sharpness of $F$ is intended.
+
+The subgraph of edges with $c_{ij}>K$ is disconnected. Otherwise along a spanning tree the squared oscillation of a unit centered first eigenfunction would be at most $(n-1)/K$ by Cauchy--Schwarz and its unit Dirichlet energy, whereas its variance is one. Contract these components, take a spanning tree of the connected quotient, and cut any one tree edge. This gives a bond $X|Y$ all of whose crossing conductances are at most $K$. Write $u={\bf1}_Y-\pi(Y)$, so $\|Au\|_\infty\le B$ and $Au$ is nonpositive on $X$ and nonnegative on $Y$. In particular
+\begin{equation}
+ \|P_su-u\|_\infty\le sB.
+\end{equation}
+On $Y$, $(P_sAu)_i\ge -sB^2$. Indeed the initial negative part has size at most $B$ and occurs only across the cut, while $(P_s{\bf1}_X)_i\le sB$. The symmetric upper bound holds on $X$.
+
+Let $Q$ project in $L^2(\pi)$ onto the positive modes below $\rho(h)$, and write $A^+$ for the inverse on centered columns and zero on constants. Put
+\begin{equation}
+ z=QP_su,\qquad v=z+aA^+z,\qquad y=Av.
+\end{equation}
+Both $z$ and $v$ have zero hot overlap. With $d=\ee^{-s\rho(h)}/\sqrt p$ the discarded tails of $P_su$ and $P_s Au$ have sup norm at most $d$ and $Bd$, respectively, by spectral calculus and $\|u\|_{2,\pi}\le1$. Hence
+\begin{equation}
+ |h(Y)|\le H_1(sB+d)<b,\qquad
+ \|v-u\|_\infty\le sB+d+a/\sqrt p<p/2 .
+\end{equation}
+Here $\|A^+\|_{2,\pi}=1$. Thus the bond is balanced and $v$ is negative on $X$ and positive on $Y$. Also $y$ is strictly positive on $Y$ because
+\begin{equation}
+ y_i\ge a\pi(X)-sB^2-asB-(B+a)d .
+ \label{eq:ystep}
+\end{equation}
+The three errors sum to at most $ap/4$ by~\eqref{eq:F}. The same bound with reversed signs holds on $X$. Applying Lemma~\ref{lem:sign} to $Lv=Dy$ and $h^{\mathsf T}v=0$ forces both signs. This argument uses no information about which part of the low spectrum is active for $w$.
+\end{proof}
+
+\subsection{Cycles and the exceptional alternating order}
+\label{sec:cycle}
+\begin{proof}[Completion of Theorem~\ref{thm:fixed}]
+The only remaining connected simple graphs are cycles. Write the cyclic cumulative sums $S_0=0,S_1,\ldots,S_{n-1}$ of $h$, with $S_n=S_0$. If at least three distinct values occur, cut the cycle at a position attaining a value strictly between the minimum and maximum. The resulting path has proper prefix sums of both signs. Restore the cut edge as in the path reduction.
+
+If only two values occur, the nonzero masses alternate between equal and opposite values in the cyclic order, possibly with one zero inserted. If there is a zero, take that singleton for $X$. The complement is a path with opposite nonzero endpoint masses. Both endpoints are crossing roots. Each endpoint is accessible as a singleton $U$ from the other root, so the bond passes. If no zero occurs, take any neighboring pair for $X$. The pair is balanced and each of its two vertices can play the role of the root. The two singleton contributions in $X$ have opposite signs. In either case Theorem~\ref{thm:gap}, proved independently of the cycle argument, supplies the exact design. One cumulative value is impossible.
+\end{proof}
+
+\paragraph{Path specialization.}
+If all proper prefix masses $H_i$ are nonzero, the exponent ratio is bounded even when the exact design exists. A balanced bond on a path must be a cut at a zero prefix. The pooled list there consists of $-H_i$ for the other edges, in a common orientation. Hence a path has unbounded exponent ratio precisely when the prefix masses include a zero and both strict signs. The same statement can be read directly from~\eqref{eq:path} by increasing the increment across a balanced cut.
+
+
+\section{Consequences and exact experiments}
+\label{sec:examples}
+
+\subsection{Ordering all contractive distances}
+The role of the active exponents is not limited to total variation. When $\rho(h)>\rho(w)$, let $H'=P_t^{\mathsf T}h$ and $W'=P_t^{\mathsf T}w$. For all sufficiently late finite $t$,
+$\|D^{-1}H'\|_\infty<\|W'\|_1/2$. Write $z_i=\operatorname{sign}(W'_i)$ and $b_i=(z_i-\sum_j\pi_jz_j)/\|W'\|_1$. Then the column stochastic matrix
+\begin{equation}
+ K=\pi\one^{\mathsf T}+H'b^{\mathsf T}
+\end{equation}
+is strictly positive and satisfies $K\pi=\pi$, $K(\pi+W')=\pi+H'$. Thus the hot output is below the warm one in thermomajorization order. Every distance obeying contraction under equilibrium-preserving stochastic maps ranks it no farther away. This explicit comparison is consistent with the order criterion of Vu and Hayakawa~\cite{vu}. It does not assert that a physical additional waiting time implements $K$.
+
+\subsection{Exact four-state comparison}
+Set $E_i=-\log r_i$, $(b_h,b_w,b_f)=(1,2,3)$ and let $r$ in path order be
+\begin{equation}
+  A_0=(4,13,11,12),\qquad B_0=(4,13,12,11).
+\end{equation}
+A common shift of energies makes them nonnegative if desired. The three partition functions equal $40,450,5320$. On $A_0$ the hot differences are $(117,-117,33,-33)/1330$ and the warm differences are $(5632,-8957,4477,-1152)/239400$. The data for $B_0$ exchange the final two entries. Thus in either case $h(\{1,2\})=0$ and $w(\{1,2\})=-1/72$. The eight connected partitions have the following signed differences.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Cuts after vertices & $d_w-d_h$ on $A_0$ & $d_w-d_h$ on $B_0$\\
+\midrule
+none & $0$ & $0$\\
+1 & $-29/450$ & $-29/450$\\
+2 & $1/72$ & $1/72$\\
+3 & $-1/50$ & $-11/1800$\\
+1,2 & $-91/1800$ & $-91/1800$\\
+1,3 & $-29/450$ & $-127/1800$\\
+2,3 & $-11/1800$ & $-11/1800$\\
+1,2,3 & $-127/1800$ & $-127/1800$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The prefix vector for $A_0$ is $(117,0,33)/1330$. No tuning cancels its slowest hot component. For $B_0$ the last sign changes. For every $\delta>0$ take increments $(11\delta,1,39\delta)$ in~\eqref{eq:path}. The hot projection vanishes exactly and the warm one is
+\begin{equation}
+ \frac{1}{72}+\frac{847}{1800}\delta .
+\end{equation}
+The first eigenvalue above zero equals one. Deleting the middle link decreases the quadratic form, so
+\begin{equation}
+ \lambda_3\ge\min\{c_1(1/\pi_1+1/\pi_2),c_3(1/\pi_3+1/\pi_4)\}
+\end{equation}
+by the min--max principle. This tends to infinity as $\delta$ decreases to zero. At $\delta=10^{-6}$ the lower bound equals $10401318865/539136>19000$. All entries used to verify both equations are rational.
+
+\subsection{A uniform interval of designs at finite resolution}
+Take $R\ge1$ and work on either path. Use arbitrary independent conductances
+\begin{equation}
+ 1\le c_1,c_3\le2,\qquad 1/(2000R)\le c_2\le1/(1000R).
+ \label{eq:box}
+\end{equation}
+The claim is $D_h(1)<0.000038$ and $D_w(R)>0.01184$. In particular $T_w(1/200)/T_h(1/200)>R$. For the warm preparation use~\eqref{eq:hot} with the middle cut at time $R$ and $\osc(D^{-1}w)=133/65$. This gives the lower bound $1/72-133/65000=866/73125$.
+
+For the hot preparation first delete the middle link. Put $\ell_1=1/\pi_1+1/\pi_2$, $\ell_3=1/\pi_3+1/\pi_4$. The block totals vanish. Each pair's mass differences relax exactly at exponent $c_i\ell_i$. Compare with the full chain by Duhamel's formula, placing the deleted-chain evolution before the perturbation and the full contraction afterwards. Integrating the boundary signal to infinity gives
+\begin{equation}
+ D_h(1)\le |h_1|\ee^{-\ell_1}+|h_3|\ee^{-\ell_3}
+ + c_2\left(\frac{|h_2|}{\pi_2\ell_1}+\frac{|h_3|}{\pi_3\ell_3}\right).
+ \label{eq:boxhot}
+\end{equation}
+Inserting the upper reciprocal Taylor estimate $\ee^{-x}\le1/\sum_{j=0}^{32}x^j/j!$ for $x\ge0$ and rounding upward to $10^{-12}$ gives at most $0.000037482299$ on either path even at $R=1$. A cruder estimate using only the full initial density range for the hot preparation would fail at this resolution. The bound concerns population probabilities. No statistical confidence statement about a finite number of observations is implicit.
+
+\subsection{Changing the graph}
+For the five-state path $(2,13,12,5,14)$ at the same three inverse temperatures, the best single cut has $d_w-d_h=14/6187$. The partition $(2,13)\mid(12)\mid(5,14)$ gives $102492/21041987$, strictly larger. Exhausting all 16 choices of cuts verifies optimality. This example explains the use of general connected partitions in Theorem~\ref{thm:margin}.
+
+For distinct energies the two-value exceptional cycle in Sec.~\ref{sec:cycle} can only be a triangle. In fact $x\mapsto x^{b_h/b_f}/\sum_j\pi_j^{b_h/b_f}-x$ is strictly decreasing on the interval where it is negative. The negative values $h_i$ are therefore distinct. At most one negative entry can occur in an alternating equal-magnitude list. The triangle $(3,7,8)$ gives $h=(20/147,0,-20/147)$ in that order. Deleting any edge leaves a path without both prefix signs. On the triangle use $c_{ij}=\pi_i\pi_j$ except for the $3$--$8$ link, multiplied by $1+k$ with $k>0$. The slow observable $\mathbf 1_{r=7}-\pi_{r=7}$ has eigenvalue one, zero hot overlap and warm overlap $7/549$. The third eigenvalue is $1+11k/18$. This also gives an elementary instance of the two entrances in the proof for cycles.
+
+\subsection{An arbitrarily large exponent ratio invisible at every fixed positive resolution}
+The reverse of the phenomenon on path $A_0$ occurs on the five-state path $(1,6,7,3,4)$, again with inverse temperatures $1,2,3$. In the given order the prefix vectors are
+\begin{equation}
+ H=(10,0,-42,-20)/217,\qquad W=(60,0,-686,-368)/8029 .
+\end{equation}
+The cut after vertex two is balanced for \emph{both} preparations. In~\eqref{eq:path} take $d=(31\eps,1,5\eps,5\eps)$. Then $h^{\mathsf T}v=0$, $w^{\mathsf T}v=110\eps/259$, and $\lambda_2=1$. The two sides have internal conductances of order $1/\eps$. Deleting the middle edge gives the rigorous, albeit loose, estimate
+\begin{equation}
+ \lambda_3\ge\min\left\{\frac{c_1}{\pi_1+\pi_2},\,
+ \frac{1}{(\pi_3+\pi_4+\pi_5)(1/c_3+1/c_4)}\right\}.
+\end{equation}
+This follows by bounding the unnormalized variance on each side by its mass times the squared range and then using weighted Cauchy--Schwarz along its path. Hence the exponent ratio diverges. In all 16 connected partitions either $d_h>d_w$ or $d_h=d_w=0$, as can be checked by taking successive differences of the displayed prefix vectors at the chosen cuts. Proposition~\ref{prop:q} rules out an unbounded time ratio at \emph{any} fixed $0<q<D_w(0)$, even with no safety margin. The two tables whose names begin with \texttt{double\_balance} contain the partition enumeration and nine rational designs. The calculation exhibits explicitly the small but nonzero warm overlap in Lemma~\ref{lem:avoid}.
+
+\paragraph{Scope.}
+The experiments here use a fixed, finite graph and stationary barrier choices. No graph-size-uniform bound is claimed in~\eqref{eq:F}. The ratio in~\eqref{eq:times} compares the asymptotic tails of two preparations on one and the same generator. The resolution in~\eqref{eq:box} is held fixed while the middle rate changes. Increasing the ratio in this construction makes the warm preparation wait longer. It does not guarantee an absolute improvement over a different, unconstrained reference process.
+
+
+\section{Sensitivity to energy calibration}
+\label{sec:calibration}
+
+The large bound in~\eqref{eq:F} deals with balanced bonds too. In their absence the dependence on the smallest imbalance can be made much more transparent. Let $b_G=\min_{X|Y}|h(Y)|$ over bonds, $p=\min_i\pi_i$. If $b_G>0$, then
+\begin{equation}
+ \frac{\rho(h)}{\rho(w)}\le
+ \frac{2mn}{p\,b_G}\,\|D^{-1}h\|_{2,\pi}.
+ \label{eq:imbalance}
+\end{equation}
+Indeed set $\lambda_2=1$ and use the bond constructed in Sec.~\ref{sec:bound}. Spectral calculus gives
+\begin{equation}
+ b_G\le |h(Y)|=|\langle A^+D^{-1}h,A{\bf1}_Y\rangle_\pi|
+ \le \|D^{-1}h\|_{2,\pi} B/\rho(h).
+\end{equation}
+Since $\rho(w)\ge1$, the assertion follows. For fixed energies and bath, the balanced hot temperatures are exceptional. For each proper part, $p_b(Y)-\pi(Y)$ has an analytic numerator which is a nontrivial linear combination of distinct exponentials. It has finitely many zeros on the compact interval $[0,b_f]$. There are only finitely many parts.
+
+\begin{thm}[A one-sided calibration law]\label{thm:cal}
+Keep the bath and preparation temperatures of the four-state experiment. In path $A_0$, replace $13$ by $13+\eta$ and let
+$S(\eta)=\sup_{c>0}\rho(h)/\rho(w)$ for these new energies. Then
+\begin{equation}
+ S(\eta)=1\quad(-\eta_0<\eta\le0),\qquad
+ \lim_{\eta\downarrow0}\eta S(\eta)=\frac{424536}{224939}=1.887338345\ldots
+ \label{eq:sensitivity}
+\end{equation}
+for some $\eta_0>0$. On both sides the limiting visible margin tends to $1/72$.
+\end{thm}
+
+\begin{proof}
+Use indices $1,2,3,4$ along the path, masses $X=\pi_1+\pi_2$, $Y=1-X$, and proper prefixes $H_i,W_i$. Put $M=-H_2$. Direct differentiation gives
+\begin{equation}
+ M=\frac{4301}{106400}\eta+O(\eta^2).
+\end{equation}
+The other hot prefixes remain strictly positive. For nonpositive small $\eta$ the hot mode cannot cancel, and $\rho(h)/\rho(w)\le1$. One can achieve equality by choosing an increasing first eigenfunction with nonzero warm overlap. The finite maximum over connected partitions is continuous, proving the assertion for the visible margin.
+
+For positive small $\eta$, any ratio greater than one requires $h^{\mathsf T}v=0$ for the simple first mode. Normalize $\lambda_2=1$ by changing time units and the middle increment of $v$ to one by scaling $v$. The outer increments satisfy
+\begin{equation}
+ H_1 d_1+H_3 d_3=M,\qquad 0<d_i\le s_i=M/H_i\quad(i=1,3).
+ \label{eq:inc}
+\end{equation}
+The warm projection is nonzero for every such $v$ for sufficiently small $\eta$, since $W_2\to-1/72$. In these time units the two isolated pair rates are $P_i=c_i(1/\pi_i+1/\pi_{i+1})$. Using~\eqref{eq:path},
+\begin{align}
+ d_1P_1&=a_1+\frac{X}{\pi_2}[(1-\pi_1)d_1+\pi_4 d_3],\quad a_1=XY/\pi_2,\\
+ d_3P_3&=a_3+\frac{Y}{\pi_3}[\pi_1 d_1+(1-\pi_4)d_3],\qquad a_3=XY/\pi_3,\\
+ c_2&=XY+\pi_1 Y d_1+\pi_4 X d_3 .
+ \label{eq:middle}
+\end{align}
+Let $U_1,U_3,C$ be the right sides with $d_i=s_i$ respectively. If the hot displacement sees $\lambda_3$, deleting and restoring the middle link, a positive rank-one perturbation, yields
+\begin{equation}
+ \rho(h)=\lambda_3\le\min(P_1,P_3)+C(1/\pi_2+1/\pi_3)
+ \le\frac{H_1 U_1+H_3 U_3}{M}+C(1/\pi_2+1/\pi_3).
+ \label{eq:seen3}
+\end{equation}
+The last estimate uses the average with weights $H_i d_i/M$. This case has leading upper bound $(H_1a_1+H_3a_3)/M$ up to a bounded error.
+
+The other possibility is a hot displacement supported on the last eigenvalue alone. Revert to physical units with that eigenvalue one and set $z_i=h_i/\pi_i$. Summing $Lz=h$ across each cut forces
+\begin{equation}
+ \widehat c_i=H_i/(z_i-z_{i+1}),\qquad i=1,2,3.
+ \label{eq:pure}
+\end{equation}
+These are positive for the stated ordering and $\eta>0$ small. Conversely this choice makes $z$ an eigenfunction of eigenvalue one. For these conductances a step test and a variance decomposition give
+\begin{equation}
+ \frac{XY}{\widehat c_2}\le\lambda_2^{-1}\le
+ XY\left[\frac1{\widehat c_2}+\frac{(\pi_1/X)^2}{\widehat c_1}
+                +\frac{(\pi_4/Y)^2}{\widehat c_3}\right]
+ +\max\left\{\frac{\pi_1\pi_2}{X\widehat c_1},\frac{\pi_3\pi_4}{Y\widehat c_3}\right\}.
+ \label{eq:poincare}
+\end{equation}
+Indeed the difference of the two conditional means is the middle increment plus the outer increments weighted by $\pi_1/X,\pi_4/Y$. Cauchy--Schwarz bounds its square by the Dirichlet form times the bracket. The conditional variances give the last term. Thus $\lambda_2<1$ when $\eta$ is sufficiently small. In particular \eqref{eq:pure} is a feasible lower construction with nonzero warm overlap by \eqref{eq:inc}. Since the outer conductances stay bounded away from zero, the upper and lower estimates differ by $O(1)$. Moreover
+\begin{equation}
+ \frac{XY}{\widehat c_2}=\frac{XY(z_3-z_2)}{M}
+ =\frac{H_1a_1+H_3a_3}{M}+O(1).
+\end{equation}
+Both spectral cases therefore have a common leading upper bound, realized to this order by \eqref{eq:pure}. At $\eta=0$, $H_1a_1+H_3a_3=156009/2044900$. Dividing by $M'(0)$ gives~\eqref{eq:sensitivity}.
+\end{proof}
+
+For $\eta=\pm10^{-k}$, $1\le k\le11$, \texttt{detuning.csv} includes the rational block totals. On the positive side it also contains the lower bound in~\eqref{eq:poincare} and the larger of one and the upper bounds in~\eqref{eq:seen3} and~\eqref{eq:poincare}. At each such point the script checks $\lambda_2<1$ for the lower construction and $W_1s_1+W_3s_3<-W_2$ with $W_1,W_3>0$. This also distinguishes the two signs of detuning without using a nearly vanishing floating-point projection.
+
+
+\section{Reconstruction and checks}
+\label{sec:checks}
+
+\texttt{certify.py} uses integer fractions throughout the prescriptions, all partitions for the three paths, and the interval bounds. Fields giving decimal displays are not used in any rational comparison. It also enumerates every ordering of $(4,13,11,12)$, counting the two orientations separately. Ten admit exact cancellation, eight have $g_*>0$, and four have both properties. For each ordering that admits cancellation, an increasing vector and positive conductances are obtained by adjusting increments to make the hot projection vanish; the script multiplies out $Lv=Dv$ and checks the warm signal. The triangle calculation includes both eigenfunctions and all three conductances.
+
+\texttt{verify.py} first reruns this arithmetic, then checks the prescriptions using a symmetric generalized eigensolver and compares two time evolutions at 64 box corners. The maximum $L^1$ discrepancy against a dense matrix exponential is under $1.5\times10^{-11}$ in the reference run. The large separation of scales makes a numerical zero of an overlap unreliable. None of the exact zeros use a numerical tolerance.
+
+For each list $(3,7,8)$, $(4,13,11,12)$, $(2,3,4,5)$, $(2,13,12,5,14)$ and $(1,3,5,7,9)$ we enumerate every connected simple graph on these labeled vertices. In \texttt{graphs.csv} and \texttt{semigroups.csv}, successive bits of the graph integer, from the least significant, correspond to the pairs $i<j$ in lexicographic order of \emph{positions} in the list. The graph code fixes the ordering of the conductances too. A subset recurrence maximizes $2g_*$ by choosing a connected subset containing the least remaining vertex, and recursing on its complement. Direct deletion of edge sets cross-checks 400 of the 1536 cases. We compute signs of rooted cuts exactly. The counts of passing graphs apply the theorems; they are not an independent proof of them.
+
+With NumPy's default generator seeded at 20261228, each labeled graph gets one random choice of conductances, times and ratio, uniform in their base-ten logarithms over $[-3,1]$, $[-2,1]$ and $[0,5]$ respectively. The code checks the upper estimate in Theorem~\ref{thm:margin}. The smallest slack was about $1.97\times10^{-4}$. These are floating-point checks, without global optimization. The figures read their inputs directly from the CSV tables. The data include the full set of values used in both plots.
+
+\paragraph{Related results.}
+The slow projection criterion and the distinction between ordinary and strong anomalous relaxation are developed in Refs.~\cite{lu,klich}. The unrestricted construction in Ref.~\cite{vu} starts from a complete support. The metastable interpretation in Ref.~\cite{meta} gives a physical mechanism for a block imbalance. The rate criteria and the perturbation protocol in Refs.~\cite{cond,spsd} treat related design questions. Reference~\cite{lin} concerns inverse Fiedler vectors on graphs, in particular trees and cycles. We give the proofs here directly for the prescribed mass matrix $D$ and the two fixed preparations. Neither free support nor a two-block metastable ansatz is needed in Theorem~\ref{thm:margin}.
+
+\begin{thebibliography}{9}
+\bibitem{lu} Z. Lu and O. Raz, \href{https://doi.org/10.1073/pnas.1701264114}{Proc. Natl. Acad. Sci. USA \textbf{114}, 5083 (2017)}.
+\bibitem{klich} I. Klich, O. Raz, O. Hirschberg, and M. Vucelja, \href{https://doi.org/10.1103/PhysRevX.9.021060}{Phys. Rev. X \textbf{9}, 021060 (2019)}.
+\bibitem{vu} T. V. Vu and H. Hayakawa, \href{https://doi.org/10.1103/PhysRevLett.134.107101}{Phys. Rev. Lett. \textbf{134}, 107101 (2025)}, especially Result 5 and the supplemental construction.
+\bibitem{meta} R. Ch\'etrite, A. Kumar, and J. Bechhoefer, \href{https://doi.org/10.3389/fphy.2021.654271}{Front. Phys. \textbf{9}, 654271 (2021)}.
+\bibitem{cond} I. Avitan, R. Factor, and D. Gelbwaser-Klimovsky, \href{https://arxiv.org/abs/2603.04567}{arXiv:2603.04567}.
+\bibitem{spsd} D. Gelbwaser-Klimovsky, \href{https://arxiv.org/abs/2609.09988}{arXiv:2609.09988}.
+\bibitem{lin} J. C.-H. Lin and M. N. Shirazi, \href{https://arxiv.org/abs/2410.09736}{arXiv:2410.09736}.
+\end{thebibliography}
+\end{document}

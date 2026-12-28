@@ -1,0 +1,163 @@
+% Research draft for internal review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How long can the hotter sample stay ahead?},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\boldsymbol 1}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{How long can the hotter sample stay ahead?}
+\date{Research draft, December 2026}
+\begin{abstract}
+A hot sample can enter a fixed neighborhood of equilibrium long before a warm one even when both relax with the same late-time exponent. We ask what can be achieved by changing kinetic barriers on a prescribed graph, keeping all energies and temperatures fixed. In total variation, the largest lead that survives an arbitrarily large ratio of observation times is exactly the largest difference of the initial distances after grouping states into connected parts. The finite-ratio error is bounded uniformly over all positive rates. A different test determines whether the hot sample can avoid the slowest mode. Every connected graph other than a path permits this, while a path requires a sign change of the cumulative hot excess. A further cut criterion characterizes unbounded ratios of the actual decay exponents. In a four-state example the optimal exponent ratio diverges on just one side of a calibration point, although the visible lead is continuous through it.
+\end{abstract}
+\maketitle
+
+Put two samples in the same cold bath. Call one of them equilibrated when its distribution is within a prescribed tolerance of the bath distribution. Can the hotter sample pass this test in one second while the other still fails it an hour later? One way to produce a lead is to arrange that the hot preparation has no component along the slowest relaxation mode~\cite{lu,klich}. The long-time decays then have different exponents. But an apparatus with finite resolution may be insensitive to an entire tail of the relaxation.
+
+Consider four states labeled $4,13,11,12$, with energies $E_i=-\log r_i$ for label $r_i$. The hot, warm and final inverse temperatures are $1,2,3$. Thus their weights are proportional to $r_i,r_i^2,r_i^3$. The combined probability of the first two states is
+\begin{equation}
+ p_h(\{4,13\})=\pi(\{4,13\})=\frac{17}{40},\quad
+ p_w(\{4,13\})=\frac{17}{40}-\frac{1}{72}.
+ \label{eq:pair}
+\end{equation}
+Let each pair equilibrate rapidly, with just a trickle between the pairs. After this first stage the hot sample is nearly equilibrated. The warm sample still has a probability deficit $1/72$. This picture works for either path in Fig.~\ref{fig:paths}. Yet no choice of positive rates on path A removes the slowest mode from the hot preparation. On B a change of barriers can remove it exactly.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{two_paths.pdf}
+ \caption{Two ways to connect the same four levels. (a) Numbers above links are the cumulative hot excess to their left, multiplied by 1330. A zero middle sum permits an arbitrarily long lead at fixed resolution. Only B has both signs, required to cancel the slowest mode. (b) On A the hot and warm populations cross the tolerance $q=1/200$ at times near $0.23$ and $5.0\times10^4$. The hot trace retains a small, long-lived component. Conductances in path order are $(1,5\times10^{-6},1)$. Shading marks the interval from $q$ to $1/72$.}
+ \label{fig:paths}
+\end{figure*}
+
+These questions are different even with three prescribed temperatures. For freely chosen transitions a reversible generator can be constructed to give the thermomajorization Mpemba effect~\cite{vu}. Local equilibration in a metastable double well explains why an initial excess of population in one well matters~\cite{meta}. Recent rate criteria and constructions study which systems exhibit anomalous relaxation and how to tune them~\cite{cond,spsd}. Here forbidden transitions must remain forbidden. We ask both how long a specified lead can last and how far apart the asymptotic decay rates can be. We optimize over all static barriers, including graphs with no assumed separation of time scales.
+
+\emph{Model.---}Let $G$ be a connected undirected graph with $n\ge3$ states, distinct energies and prescribed Gibbs laws $p_h,p_w,\pi$ at inverse temperatures $0\le b_h<b_w<b_f<\infty$. Each allowed edge has an independent positive conductance $c_{ij}=c_{ji}$. The rate from $i$ to $j$ is $c_{ij}/\pi_i$. Changing the activation barrier changes both rates by the same factor, without changing the final distribution. Write $D=\operatorname{diag}\pi$ and
+\begin{equation}
+ (Lu)_i=\sum_j c_{ij}(u_i-u_j),\quad
+ A=D^{-1}L,\quad P_t=\exp(-tA).
+ \label{eq:generator}
+\end{equation}
+All variables are even under time reversal. The equilibrium path law is reversible. No feedback or time dependence of the barriers is allowed. Set $h=p_h-\pi$, $w=p_w-\pi$. The total variation distance for initial excess $x$ is
+$D_x(t)=\tfrac12\|P_t^{\mathsf T}x\|_1$.
+Initially $D_h(0)>D_w(0)$, since the probability of the upper energy set $\{w_i>0\}$ grows strictly with temperature.
+
+\emph{Lead at finite resolution.---}Allow the warm sample a factor $R\ge1$ more time and define
+\begin{equation}
+ g(R)=\sup_{c,t>0}\{D_w(Rt)-D_h(t)\}.
+\end{equation}
+The same rates act on both preparations. For a partition $\Pp$ into connected pieces let $x(C)=\sum_{i\in C}x_i$ and put
+\begin{equation}
+ d_x(\Pp)=\tfrac12\sum_{C\in\Pp}|x(C)|,\qquad
+ g_*=\max_{\Pp}\{d_w(\Pp)-d_h(\Pp)\}.
+ \label{eq:partition}
+\end{equation}
+Our first result is
+\begin{equation}
+ \boxed{\quad 0\le g(R)-g_*
+ \le\frac{(n-1)\osc(D^{-1}h)}{4\ee R}.\quad}
+ \label{eq:lead}
+\end{equation}
+Here $\osc$ is the range of a vector. The lower estimate follows by making transitions within each part fast enough for equilibration by $t$ and between parts slow enough for negligible leakage by $Rt$. The maximum is finite and combinatorial. In particular a positive limiting lead can be detected from the graph and three equilibrium histograms alone.
+
+The upper estimate rules out a better strategy using a hierarchy of intermediate rates. Set $s=Rt$, select $0\le f\le1$ attaining $D_w(s)=w^{\mathsf T}P_s f$ and write $u=P_s f$. For a threshold $a$ between zero and one, take the connected components on the two sides of $\{u>a\}$ as parts of $\Pp_a$. Integrating over a uniform $a$ gives
+\begin{align}
+ D_w(s)&\le\int_0^1d_w(\Pp_a)\,\dd a,\\
+ D_h(t)&\ge\int_0^1d_h(\Pp_a)\,\dd a
+ -t\,\osc(D^{-1}h)\sum_{ij\in E} c_{ij}|u_i-u_j| .
+ \label{eq:currents}
+\end{align}
+Indeed the earlier hot mass of a part changes only by flux through its boundary. The range of its density relative to $\pi$ cannot increase. An edge crosses the random threshold with probability $|u_i-u_j|$.
+
+Order vertices by decreasing $u$. Across any prefix $S$, all currents point the same way. Their sum is $\langle{\bf1}_S,A P_s f\rangle_\pi$. Center both test functions in the equilibrium inner product. Their norms are at most $1/2$ and $\|A P_s\|\le1/(\ee s)$ by reversibility. Summing over the $n-1$ prefixes counts every nonzero edge current at least once. This proves Eq.~\eqref{eq:lead} without a bound on any rate.
+
+There is also a test for a \emph{given} resolution $q$. For arbitrarily large $R$, one can keep $D_h(t)$ below $q$ and $D_w(Rt)$ above $q$ by a common positive margin independent of $R$ exactly when
+\begin{equation}
+ \exists\,\Pp\qquad d_h(\Pp)<q<d_w(\Pp).
+ \label{eq:q}
+\end{equation}
+The proof chooses a threshold with small hot leakage and large warm imbalance in Eq.~\eqref{eq:currents}. Without a positive safety margin, weak inequalities are necessary and strict ones sufficient. The distinction matters only at finitely many block distances. The companion proofs detail the endpoint qualification and an $O(n^2)$ algorithm on paths.
+
+For either graph in Fig.~\ref{fig:paths}, enumerating the eight partitions gives $g_*=1/72$. A concrete design tolerates independent twofold uncertainty on every link,
+\begin{equation}
+ 1\le c_1,c_3\le2,\qquad
+ (2000R)^{-1}\le c_2\le(1000R)^{-1}.
+ \label{eq:interval}
+\end{equation}
+Throughout these intervals $D_h(1)<0.000038$ and $D_w(R)>0.01184$. To obtain the hot bound one integrates the decaying boundary signal of the two isolated pairs before restoring the weak link. The warm bound follows by limiting the integrated current across that link. No extrapolation of the curves is used. The large ratio comes from making the warm sample wait. It does not imply faster cooling in absolute units compared with an unrestricted device.
+
+\emph{First active mode.---}Let $0=\lambda_1<\lambda_2\le\lambda_3\le\cdots$ denote the spectrum of $A$. For initial excess $x$ let $\rho(x)$ be the smallest eigenvalue with a nonzero projection of $D^{-1}x$ onto its eigenspace in $L^2(\pi)$. At fixed rates the first passage of the \emph{distribution} to resolution $q$ occurs at $T_x(q)$. Then
+\begin{equation}
+ \lim_{q\downarrow0}\frac{T_w(q)}{T_h(q)}
+ =\frac{\rho(h)}{\rho(w)} .
+ \label{eq:active}
+\end{equation}
+Indeed $D_x(t)$ is a positive constant times $\ee^{-t\rho(x)}$ to leading order. Whenever $\rho(h)>\rho(w)$ the hot output at late times is even obtainable from the warm one by a stochastic map fixing $\pi$, hence is closer in thermomajorization order~\cite{vu}. A direct map is given in the companion proofs.
+
+Call a barrier choice exact when $\lambda_2$ is simple and its eigenfunction $v$ obeys
+\begin{equation}
+ h^{\mathsf T}v=0,\qquad w^{\mathsf T}v\ne0.
+ \label{eq:exact}
+\end{equation}
+We obtain a graph classification for the prescribed preparations. \emph{All connected graphs other than paths admit an exact choice. On a path it exists if and only if the proper prefix excesses $H_i=\sum_{j\le i}h_j$ take both strict signs.}
+
+To see why, orient a path and let $d_i=v_{i+1}-v_i$. The generator on differences is tridiagonal with strictly negative off-diagonal entries in the convention of Eq.~\eqref{eq:generator}. Perron--Frobenius gives a simple first mode with $d_i>0$ after orienting $v$. Conversely, integrate any positive increments and center $v$ in $\pi$. Then
+\begin{equation}
+ c_i=-\sum_{j\le i}\pi_j v_j/d_i>0
+ \label{eq:construct}
+\end{equation}
+realizes that first mode with $\lambda_2=1$. The hot overlap equals $-\sum_i H_i d_i$. Positive increments can cancel this sum precisely under the sign test. One can avoid cancelling the warm sum because $w$ and $h$ are linearly independent. In fact $p_w(i)/\pi_i=C[p_h(i)/\pi_i]^\alpha$ with $0<\alpha<1$ and $C>1$. Strict concavity gives independence at three or more distinct energies.
+
+The branching case exploits a choice of spanning tree with three leaves. Two leaves with nonzero excess of the same sign can be placed at the ends of an effective three-state path, with the remaining connected vertices equilibrating quickly. The two leaf ratios $w_i/h_i$ differ by the same strict concavity. This gives a transverse zero of the hot overlap that persists after retuning at finite rates and restoring all other edges. The exceptional case of a leaf with zero excess is treated by prescribing all tree increments. On a cycle, cut at an intermediate value of the cyclic cumulative sums. The remaining path passes the test unless the sums have just two values. In the latter case the two entrances into a balanced part can themselves be used to tune the cancellation. The full proof, including this exception, uses a weighted version of the inverse eigenvector problem related to Ref.~\cite{lin}.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{contrasts.pdf}
+ \caption{The exponents and the visible margin probe different features of the graph. (a) On B the mode increments $(11\delta,1,39\delta)$ remove the hot projection at every $\delta>0$. Solid and dashed curves use a generalized eigenproblem. Open circles are exact lower bounds on $\lambda_3$ obtained by deleting the middle link. (b) All partitions with a positive lead for the path $(2,13,12,5,14)$ at the same inverse temperatures. Bars within each label indicate the cuts. A three-part experiment more than doubles the largest lead available from two parts.}
+ \label{fig:contrasts}
+\end{figure*}
+
+\emph{Unbounded separation.---}Can the ratio in Eq.~\eqref{eq:active} become arbitrarily large? A path must have a zero prefix and both strict signs. The zero permits separation of two internally equilibrated groups. The other two signs permit exact cancellation with the weak link still present. For instance, B admits the increments shown in Fig.~\ref{fig:contrasts}(a). Their warm overlap is $1/72+847\delta/1800$. For $\delta=10^{-6}$ the certified exponent ratio exceeds $19000$. No path lacking both signs can exhibit even a ratio above one.
+
+There is an exact extension to any graph. Cut it into connected sides $X,Y$ with $h(X)=h(Y)=0$. For each crossing edge from $a\in X$ to $b\in Y$, collect the following numbers. In $Y$ detach any connected piece $U$ leaving a connected remainder containing $b$, and record $h(U)$. In $X$ do the same with $a$ and record $-h(U)$. Pool the numbers for this cut. Then
+\begin{equation}
+ \sup_{c>0}\rho(h)/\rho(w)=\infty
+ \label{eq:unbounded}
+\end{equation}
+if and only if at least one such cut yields both strict signs. Whenever possible, the divergence can be realized already with a simple slow mode, Eq.~\eqref{eq:exact}, and $\lambda_3/\lambda_2$ arbitrarily large.
+
+The mechanism is a current balance. Let the two sides communicate weakly. The first eigenfunction approaches a step, so only the variations inside each side contribute to its hot overlap. Those variations respond to where probability enters. Make a particular interior link weak relative to its side but fast compared with interside transfer. Its drop dominates the overlap, with sign fixed by the excess of the piece behind it. Opposite signs allow cancellation by continuity. The companion proofs address a simultaneous warm zero and prove necessity even if several slow eigenspaces are absent from the hot signal. For the latter direction one tests the entire slow subspace with a smoothed step across a low-conductance cut.
+
+The predicted signatures include a singular sensitivity to small energy offsets. In path A replace $13$ by $13+\eta$ in the Boltzmann weights. Write $S(\eta)$ for the optimal exponent ratio. For $\eta$ near zero,
+\begin{equation}
+ \begin{aligned}
+ S(\eta)&=1&&(\eta\le0),\\
+ S(\eta)&=\frac{424536}{224939\,\eta}+O(1)&&(\eta>0).
+ \end{aligned}
+ \label{eq:law}
+\end{equation}
+In contrast $g_*$ tends to $1/72$ from both sides. To derive Eq.~\eqref{eq:law}, note that $H_2=-4301\eta/106400+O(\eta^2)$. With middle increment one, cancellation requires $H_1d_1+H_3d_3=-H_2$. When $\eta>0$ the two outer increments must shrink. The coefficient in Eq.~\eqref{eq:law} follows by bounding the slower of the two internal pair rates and separately treating a hot preparation confined to the fastest mode. The latter has an explicit realization with $c_i=H_i/(h_i/\pi_i-h_{i+1}/\pi_{i+1})$ and attains the leading term. The bounds use no floating-point decision about a vanishing projection.
+
+\emph{What a cooling experiment resolves.---}On the 24 labeled orders of the four levels, ten admit cancellation and eight have a positive limiting lead. Only four have both. A long lead at fixed resolution can persist throughout an open interval of barriers even when the asymptotic exponents must coincide for any successful design. Conversely a precise cancellation can be lost in finite-resolution observations. The distinction can be tested by changing the resolution with the device fixed, then changing the barriers with the resolution fixed. A bound on the available barrier contrast, or an absolute deadline on both samples, would require a different optimization.
+
+The path $(1,6,7,3,4)$ gives the reverse of the phenomenon in Fig.~\ref{fig:paths}(b). Both preparations have exactly the equilibrium mass on the first pair. The increments $(31\eps,1,5\eps,5\eps)$ give zero hot overlap, warm overlap $110\eps/259$ and $\lambda_3/\lambda_2$ diverging as $1/\eps$. Yet every connected partition has either $d_h>d_w$ or both distances zero. Thus at \emph{every} fixed resolution $0<q<D_w(0)$ the time ratio is bounded even when one optimizes over all rates. Increasingly good spectral separation hides the very signal required to observe it.
+
+\emph{Supporting material.---}The accompanying proofs contain the cut theorem, finite-resolution estimates, sensitivity law, exact examples and reconstruction instructions. Scripts and tables give rational bounds separately from numerical tests on 1536 labeled graphs and energy assignments.
+
+\begin{thebibliography}{9}
+\bibitem{lu} Z. Lu and O. Raz, \href{https://doi.org/10.1073/pnas.1701264114}{Proc. Natl. Acad. Sci. USA \textbf{114}, 5083 (2017)}.
+\bibitem{klich} I. Klich, O. Raz, O. Hirschberg, and M. Vucelja, \href{https://doi.org/10.1103/PhysRevX.9.021060}{Phys. Rev. X \textbf{9}, 021060 (2019)}.
+\bibitem{vu} T. V. Vu and H. Hayakawa, \href{https://doi.org/10.1103/PhysRevLett.134.107101}{Phys. Rev. Lett. \textbf{134}, 107101 (2025)}, especially Result 5 and the supplemental construction.
+\bibitem{meta} R. Ch\'etrite, A. Kumar, and J. Bechhoefer, \href{https://doi.org/10.3389/fphy.2021.654271}{Front. Phys. \textbf{9}, 654271 (2021)}.
+\bibitem{cond} I. Avitan, R. Factor, and D. Gelbwaser-Klimovsky, \href{https://arxiv.org/abs/2603.04567}{arXiv:2603.04567}.
+\bibitem{spsd} D. Gelbwaser-Klimovsky, \href{https://arxiv.org/abs/2609.09988}{arXiv:2609.09988}.
+\bibitem{lin} J. C.-H. Lin and M. N. Shirazi, \href{https://arxiv.org/abs/2410.09736}{arXiv:2410.09736}.
+\end{thebibliography}
+\end{document}

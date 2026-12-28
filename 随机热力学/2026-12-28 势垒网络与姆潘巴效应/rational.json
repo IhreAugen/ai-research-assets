@@ -1,0 +1,19 @@
+{
+  "paths": 24,
+  "path_groups": {
+    "cancel=0,gap_positive=0": 10,
+    "cancel=0,gap_positive=1": 4,
+    "cancel=1,gap_positive=0": 6,
+    "cancel=1,gap_positive=1": 4
+  },
+  "detuned": 22,
+  "doubly_balanced": 9,
+  "arithmetic": "rational except display decimals",
+  "rate_boxes": 24,
+  "tolerance": "1/200",
+  "limit": "1/72",
+  "lowest_warm_bound": "866/73125",
+  "highest_hot_bound": "37482299/1000000000000",
+  "prescriptions": 9,
+  "last_spectral_bound": "10401318865/539136"
+}

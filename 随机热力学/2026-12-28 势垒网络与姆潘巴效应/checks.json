@@ -1,0 +1,39 @@
+{
+  "exact": {
+    "paths": 24,
+    "path_groups": {
+      "cancel=0,gap_positive=0": 10,
+      "cancel=0,gap_positive=1": 4,
+      "cancel=1,gap_positive=0": 6,
+      "cancel=1,gap_positive=1": 4
+    },
+    "detuned": 22,
+    "doubly_balanced": 9,
+    "arithmetic": "rational except display decimals",
+    "rate_boxes": 24,
+    "tolerance": "1/200",
+    "limit": "1/72",
+    "lowest_warm_bound": "866/73125",
+    "highest_hot_bound": "37482299/1000000000000",
+    "prescriptions": 9,
+    "last_spectral_bound": "10401318865/539136"
+  },
+  "path": {
+    "corner_count": 64,
+    "max_l1_residual": 1.4623516969829858e-11,
+    "max_abs_projected_hot": 5.204170427930421e-17,
+    "max_abs_rate2_error": 1.894040480010517e-13
+  },
+  "samples": {
+    "graph_cases": 1536,
+    "second_partition_check": 400,
+    "balanced": 616,
+    "unbounded": 562,
+    "no_cancellation": 72,
+    "seed": 20261228,
+    "minimum_bound_slack": 0.0001966748025188591
+  },
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+}
