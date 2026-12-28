@@ -1,0 +1,8 @@
+{
+  "distinct_colored_rooted_trees": 12156,
+  "parameter_pairs": 3,
+  "tree_cases": 36468,
+  "path_drifts": 45,
+  "laplace_cases": 4092,
+  "arithmetic": "fractions.Fraction"
+}

@@ -1,0 +1,424 @@
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{amsthm,booktabs,graphicx,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\TV}{\mathrm{TV}}
+\setlength{\emergencystretch}{1.5em}
+\hypersetup{pdftitle={Constant-mean rectification, passage times and heat noise},pdfauthor={}}
+\begin{document}
+\title{Constant-mean rectification, passage times and heat noise}
+\date{Proofs and independent checks, December 2026}
+\begin{abstract}
+These notes derive the results of \emph{A heat rectifier that switches at constant mean current}. They distinguish a flat swap trace from a preparation-independent mean, derive a finite activity test, and prove a Gaussian arrival law for a spatially nonuniform chain. Separate extremal results cover bounded attempts, finite state budgets and identical contacts. All heats are in gap units. We specify which conclusions use a limit in system size.
+\end{abstract}
+\maketitle
+
+\section{A side tree as a finite heat store}
+We use a row generator $G$ acting on column functions. Probability laws act from the left. The finite graph has two parallel channels between $A$ (energy zero) and $B$ (energy one), with fixed attempts $\ell,r>0$. A rooted tree at $A$ has $n$ further vertices. All edges connect opposite energies. The number of states is $N=n+2$. Each tree edge has one contact and one positive attempt, held fixed between orientations. We assume no exchange of work on a jump. The externally imposed swap exchanges temperatures at time zero and leaves the state unchanged. It differs from a stochastic reversal of trajectories. No dead time, bath relaxation or switch work is included.
+
+Write $0<b<a<1$ for the cold and hot Boltzmann factors, $q=b/a$, $\delta=a-b$, $\A=\log(a/b)$, $c=(a+b)/2$, $s=\ell+r$. A jump along channel $\alpha$ increments the measured heat by $z_{ij}^{\alpha}=\sigma_\alpha(E_j-E_i)/2$, where $\sigma_L=1$ and $\sigma_R=-1$. Thus $Q_t=(Q_L-Q_R)/2$, with $Q_L+Q_R=E(X_t)-E(X_0)$. The drift $j_i=\sum_{j,\alpha} k_{ij}^{\alpha}z_{ij}^{\alpha}$ and exit rate $\lambda_i=\sum_{j,\alpha} k_{ij}^{\alpha}$ refer to forward dynamics unless stated otherwise. All identities concern expectations over jump paths or trajectory statistics. Multiplying $Q$ by the physical gap restores heat units.
+
+\subsection{Stationary reduction and the two normalizers}
+The blocking orientation (minus) has hot right contact. The conducting orientation (plus) has hot left contact. These names stipulate a direction of study. For arbitrary trees the ratio may be below one. Removing each tree edge defines a cut. Summing the steady continuity equation over one side enforces edge balance. At $B$ the two rates are summed before enforcing balance. Consequently the state chain is reversible. With root weight one, let $w_i^\pm$ be the product of outward-to-inward rate ratios on the tree path to $i$. Define
+\begin{equation}
+ c_+=\frac{\ell a+rb}{s},\quad c_-=\frac{\ell b+ra}{s},\qquad
+ P=\sum_{i\ne B}w_i^+,\quad M=\sum_{i\ne B}w_i^-,
+ \quad Z_+=P+c_+,\quad Z_-=M+c_- .
+\end{equation}
+In particular $w_A^\pm=1$, $w_B^\pm=c_\pm$, $\pi_i^\pm=w_i^\pm/Z_\pm$. Each side attempt cancels in this calculation. With the heat sign convention fixed in the laboratory,
+\begin{equation}
+ J_+=\frac{\ell r\delta}{s Z_+},\qquad
+ J_-=-\frac{\ell r\delta}{s Z_-},\qquad R=J_+/|J_-|=Z_-/Z_+ .
+ \label{eq:norm}
+\end{equation}
+For example the forward left current is $\ell(a-c_+)/Z_+$. The core cycle carries the entire steady heat flow. Aggregating the channels before counting heat would erase it.
+
+\subsection{Heat from two stationary histograms}
+Set $\psi_i=\log(w_i^+/w_i^-)$ for tree vertices and $\psi_B=0$. For an outward tree jump the difference in log ratios is $2\A z_{ij}$. The reverse jump changes the sign. Both core channels leave $\psi$ invariant. Hence, path by path,
+\begin{equation}
+ 2\A Q^{\rm side}_t=\psi(X_t)-\psi(X_0).
+\end{equation}
+For $X_0\sim\pi^-$ take expectations and let $t\to\infty$. Constants cancel between endpoint laws. We find
+\begin{equation}
+ 2\A\lim_{t\to\infty}\E Q^{\rm side}_t
+ =D(\pi^+\Vert\pi^-)+D(\pi^-\Vert\pi^+)
+   -(\pi_B^+-\pi_B^-)\log(c_+/c_-) .
+ \label{eq:entropy}
+\end{equation}
+The expectation on the left converges. The random endpoint need not converge along a realization. The relative entropies are dimensionless. They enter here through the special two-temperature change of weights. This identity should not be read as a general formula for the dissipated heat of a driven steady state. The distinction between stationary and relaxation contributions has a broader history~\cite{faces}. For fixed size this boundary heat leaves scaled long-time current cumulants unchanged~\cite{gauge}.
+
+There is also an elementary bound with no prescribed contact pattern. For either law write $H_\pm=-\sum_i\pi_i^\pm\log\pi_i^\pm$. The products $w_i^+ w_i^-$ lie in $[b^2,1]$, since they equal $(ab)^{E_i}$ on the tree and $c_+c_-$ at $B$. Using $\log w^\pm=\log Z_\pm+\log\pi^\pm$ gives
+\begin{equation}
+ \A\lim_{t\to\infty}\E Q^{\rm side}_t
+ =\log R+2\log Z_+ -H_+-H_-
+ \frac12\sum_i(\pi_i^- +\pi_i^+)\log(w_i^+w_i^-)
+ -\frac12(\pi_B^+-\pi_B^-)\log(c_+/c_-).
+ \label{eq:entropy2}
+\end{equation}
+In fact $Z_+$ is bounded whenever $s$ is bounded above and $J_+$ stays away from zero. Thus the side heat equals $(\log R)/\A+O(1+\log N)$ at fixed contrast. For polynomial $N$ in $\log R$ the correction is at most logarithmic in $\log R$. On the alternating path each law has bounded entropy.
+
+\section{All preparations and a single swap}
+\begin{thm}[Local characterization]\label{th:flat}
+Normalize $s=1$. For a specified rooted tree there is exactly one positive choice of contacts and attempts that gives $\E_i Q_t=Jt$ for every initial state $i$ and time $t$. It assigns the edge at odd child depth to $R$ and that at even child depth to $L$. Put $w_i=w_i^+$, $W_i=\sum_{j\ {\rm below}\ i}w_j$ including $i$ and excluding $B$, and $S=W_A$. Then
+\begin{equation}
+ w_{2k}=q^k,\quad w_{2k+1}=bq^k,\quad
+ u=\frac{\delta}{2S+a+b},\quad J=u/2,\quad
+ \ell=(1-u)/2,\quad r=(1+u)/2,\quad
+ k_{i\to{\rm parent}}=uW_i/w_i.
+ \label{eq:design}
+\end{equation}
+Weights with a depth subscript refer to each individual vertex. Divide the last rate by $a$ for even child depth to recover the attempt. At odd depth it already is the attempt.
+\end{thm}
+\begin{proof}
+Differentiation at time zero gives $j_i=J$ for every $i$. Conversely this equality implies the target by integration. Steady operation forces $J>0$ by Eq.~\eqref{eq:norm}. Multiply $2j_j=2J$ by $w_j$ and sum over the subtree of any nonroot $i$. Interior terms cancel edge by edge. The remaining term is the weight at $i$ times the inward rate times its doubled heat increment. Positivity forces this increment to be $+1$. This fixes the contact and the rate. The weight products now give the two depth formulas. At $B$ one needs $r-\ell=2J$. At $A$, one needs $\ell a-rb-2J(S-1)=2J$. Solving yields Eq.~\eqref{eq:design}. All rates are positive because $S\ge1$ and $0<u<1$. Subtracting the equations on the child subtrees from their parent equation gives the desired drift at every interior vertex.
+\end{proof}
+
+In arbitrary units replace $u$ as a rate by $U=su=2J=r-\ell$ and keep $u=U/s$ dimensionless. Then $U=r\delta/(S+a)$. The side rates scale by $s$. For any independent perturbations maintaining the graph, the mean rate over every time interval differs from $J$ by at most $\max_i |j_i-J|$. For instance, relative rate errors at most $\epsilon$ give the bound $\epsilon\max_i\lambda_i/2$. This concerns the mean under the perturbed forward law, even if its initial distribution also changes.
+
+\subsection{The mean time to the cycle}
+Let $d$ be depth and put $d_B=0$. Before hitting $A$, when started in a side state, every jump changes $Q$ by $-\Delta d/2$ and $Gd=-U$. Write $T=\inf\{t\ge0:X_t=A\}$. Stopping at $T\wedge t$ gives $\E_i(T\wedge t)\le d_i/U$. Monotone and bounded convergence give
+\begin{equation}
+ \E_iT=d_i/U,\quad Q_T=d_i/2\ \text{almost surely for a side start},\qquad
+ \E_{\pi^-}T=\E_-d/U+\pi_B^-/s.
+ \label{eq:hit}
+\end{equation}
+A start at $B$ waits an exponential time of mean $1/s$ and can already use a core edge. Its mass tends to zero in the large-ratio results.
+
+\subsection{A test for one initial law and a three-state obstruction}
+For the single swap with $p_0=\pi^-$, the necessary and sufficient test is
+\begin{equation}
+ (\pi^--\pi^+)G^k j=0\quad(0\le k<N).
+ \label{eq:krylov}
+\end{equation}
+Indeed take the Taylor coefficients of $(\pi^--\pi^+)\exp(tG)j$. The characteristic equation suffices beyond degree $N-1$. A flat response to this one preparation can miss an entire mode.
+
+Take one high leaf attached to $A$ by an $R$ edge of attempt $g$. In the order $A,B,\text{leaf}$ set $a=3/5$, $b=3/20$, $\ell=1-r$. Let
+\begin{equation}
+ p(r)=797r^3-1491r^2+1043r-245,\qquad
+ p(r)=0,\quad 47/100<r<48/100,\qquad
+ g=\frac{(7r-5)(20r-7)}{9r-35}.
+\end{equation}
+The endpoint signs are opposite. The derivative has positive leading coefficient and discriminant $-1082928$. The root is unique and $g>0$. With $C=(1-r)a+rb$, $D=(1-r)b+ra$, the stationary weights are $(1,C,b)$ and $(1,D,a)$. Their normalized difference $\pi^--\pi^+$ is proportional to
+\begin{equation}
+ v=(-2r,(a+b+2)r-a-b-1,1+(a+b)(1-r)).
+\end{equation}
+Here $G_{AB}=C$, $G_{BA}=1$, $G_{A,\text{leaf}}=gb$, $G_{\text{leaf},A}=g$. The doubled heat drift is $h=((1-r)a-rb-gb,2r-1,g)^T$. Direct multiplication gives $vh=0$. For $y=vG$, $v_B y_{\text{leaf}}-v_{\text{leaf}}y_B=p(r)/40$. Since $v$ and $y$ both sum to zero, $v$ is a left eigenvector at the specified root. Equation~\eqref{eq:krylov} follows. But $h_B<0<h_{\text{leaf}}$. These identities can be checked after multiplication by $9r-35$ at five distinct rational values, since each resulting polynomial has degree at most four. The script also encloses the physical root by rational bisection.
+
+\section{The finite activity test}
+\begin{thm}[A necessary change in the variance rate]\label{th:act}
+For the design in Theorem~\ref{th:flat}, $s=1$, the integrated variance over every deterministic interval is
+\begin{equation}
+ \Var(Q_t-Q_w)=\tfrac14\int_w^t \E\lambda(X_z)\,\dd z\quad (0\le w<t).
+\end{equation}
+If $n>0$, the initial variance rate with $X_0\sim\pi^-$ is strictly below the forward stationary variance rate.
+\end{thm}
+\begin{proof}
+Compensating the channel counts gives a martingale $Q_t-ut/2$ with predictable quadratic variation $\int_0^t\lambda(X_z)\dd z/4$. Its increments have the stated variance. Use $c_\pm=c\mp u\delta/2$. Both stationary weights on the tree are positive and $w_i^-/w_i^+=q^{-d_i}$. In the forward stationary state the core traffic is $2\pi_B^+$. The tree traffic is $2u\sum_{i\ne A,B}W_i/Z_+$. Each vertex enters that sum once for each edge between it and the root. Thus
+\begin{equation}
+ \lambda_{\rm fin}=2\pi_B^++2u\E_+d,\qquad
+ \lambda_{\rm ini}=\frac{2c+u(2c/\delta)(M-P)}{Z_-}.
+\end{equation}
+For the second expression the core contributes $c_++c_-=2c$ before normalization. Edge $i$ of child depth $d_i$ contributes $uW_i(q^{-d_i}+q^{1-d_i})$. Reversing the order of summation gives the factor
+$\sum_{k=1}^{d}(q^{-k}+q^{1-k})=(2c/\delta)(q^{-d}-1)$ at each vertex of depth $d$. This proves the formula. Use $u(P+c)=\delta/2$, $Z_-=Z_++M-P+u\delta$ to expand the difference as
+\begin{align}
+ Z_+Z_-(\lambda_{\rm fin}-\lambda_{\rm ini})
+ &=C_0(M-P-\delta)+\delta b(1+u)^2+2u Z_+Z_-\E_+d,\\
+ C_0&=c(1+u^2)-\delta u=\tfrac12[a(1-u)^2+b(1+u)^2].
+\end{align}
+Every term is nonnegative and the second is strictly positive. Each first-layer vertex contributes $\delta$ to $M-P$, and there is at least one. The argument concerns the two endpoints. It uses no monotonicity conjecture about the intermediate activity.
+\end{proof}
+
+\section{The path with a preparation-independent mean}
+The path has $2m$ vertices beyond $A$. Here $s=1$. Write $P=S_m=(1+b)(1-q^m)/(1-q)+q^m$, $S_\infty=(1+b)/(1-q)$ and $u_m=\delta/(2S_m+a+b)$. Reflection sends forward tree weights to $q^m$ times the reverse ones, so $M=q^{-m}P$. In particular $R=q^{-m}S_\infty/(S_\infty+c_+^{(\infty)})(1+O(q^m))$, where $c_+^{(\infty)}=c-u_\infty\delta/2$. Initial distance to the tip has a geometric tail, counting the exceptional $B$ start as distance $2m$. For fixed $a,b$, all edge attempts on the path and both core strengths are bounded above and below uniformly in $m$.
+
+\subsection{Exit rates, two plateaus and the scale of the transition}
+For a side vertex $i$ at depth $d_i$, the inward rate is $u_m W_i/w_i$ and the outward rate is the inward rate minus $u_m$ (zero at the tip). At even depth $2k$, $1\le k\le m$, the ratio $W_i/w_i=S_{m-k}$. At odd depth $2k+1$ the ratio is $(1+1/a)(1-q^{m-k})/(1-q)$. The exit rates therefore differ from
+\begin{equation}
+ L=u_\infty(2S_\infty-1)=u_\infty\frac{a+b+2ab}{\delta},\quad
+ H=u_\infty\frac{2+a+b}{\delta}
+ \label{eq:LH}
+\end{equation}
+by at most $C q^{(2m-d_i)/2}$ for a constant independent of $m$. Assign $L$ to even and $H$ to odd sites. During travel, the limiting parity chain jumps from even to odd at rate $L$ and back at $H$. The average exit rate is $\bar\lambda=2LH/(L+H)=4V_0$. In stationary operation the corresponding limit is $4V_1$. Indeed
+\begin{align}
+ \sum_{i=1}^{2m}d_i w_i&\longrightarrow
+ \frac{2q(1+b)}{(1-q)^2}+\frac{b}{1-q}=\frac{ab(2+a+b)}{(a-b)^2},\\
+ V_1&=\frac{c_+^{(\infty)}+u_\infty ab(2+a+b)/\delta^2}{2(S_\infty+c_+^{(\infty)})}
+ =\frac{\delta(4ab+a+3b)}{4(1+a)(2ab+a-b^2)} .
+\end{align}
+These limits hold at fixed $a,b$. Substitution gives
+\begin{equation}
+ V_1-V_0=\frac{b\delta\left[a^2-b^2+2b^2(3a-b)+8ab+4a\right]}
+ {4(1+b)(2ab+a-b^2)(a^2+2ab+2a-b^2)}>0.
+ \label{eq:gap}
+\end{equation}
+This is a comparison with the travel plateau. The value at $t=0$ involves the reflecting tip and was treated separately in Theorem~\ref{th:act}.
+
+\subsection{Uniform estimates for paths}
+We record two estimates used several times. They also apply to a uniform side attempt $h>0$ independent of length and to the radial chains of Sec.~\ref{sec:branch}. Time constants can depend on $a,b,h$ or on a fixed branching factor.
+\begin{lem}\label{le:hardy}
+Suppose the reversible weights on $A,1,\dots,2m$ are comparable to $\rho^i$ at site $i$, $0<\rho<1$, with constants independent of $m$. Inward rates are uniformly bounded below. One additional leaf $B$ at $A$ with comparable weight to $A$ and inward rate bounded below is allowed. Then the reflecting chain has a spectral gap bounded below uniformly. The same is true of the bottom Dirichlet eigenvalue when killed at $A$. For the reflecting chain started at $A$, the expected absolute error of any bounded state readout from its stationary \emph{mean}, in the sense $|\E_A f(X_t)-\pi f|$, is at most $C\|f\|_\infty\exp(-g t)$.
+\end{lem}
+\begin{proof}
+Write $\Delta_j=f(j)-f(j-1)$. For $i>0$,
+\[
+ \rho^{i/2}(f(i)-f(0))=\sum_{j=1}^i\rho^{(i-j)/2}\rho^{j/2}\Delta_j .
+\]
+Taking the sequence $\ell^2$ norm and summing the geometric shift norms bounds the weighted squared deviation by $(1-\sqrt\rho)^{-2}\sum_{j\ge1}\rho^j\Delta_j^2$. Add the leaf separately. The result is bounded by a constant times the Dirichlet form. For reflection use that variance minimizes over centering constants. For killing set $f(0)=0$. The last assertion follows by $L^2(\pi)$ decay since $\pi_A$ stays bounded below.
+\end{proof}
+\begin{lem}\label{le:occ}
+For a path as above, under any side start the expected residence time at any fixed site $j\ge1$ before reaching $A$ is bounded by a constant independent of $j,m$ and the start.
+\end{lem}
+\begin{proof}
+Write $C_i=w_i k_{i\to i-1}$. Solving the killed Poisson equation with source $\one_j$ gives the residence time from $i$ as $w_j\sum_{k=1}^{\min(i,j)}1/C_k$. To verify, take one difference and then the weighted divergence. The free boundary has no flux beyond the tip. The result is bounded by a multiple of $\rho^j\sum_{k=1}^j\rho^{-k}$.
+\end{proof}
+
+
+\subsection{The transition window}
+\begin{thm}\label{th:profile}
+Let $X_0\sim\pi^-$ or start at the tip. For fixed $x\in\mathbb R$ put
+$t_m=2m/u_m+x\sqrt{8mV_0/u_\infty^3}$. Then
+\begin{align}
+ \Prob(T\le t_m)&\to\Phi(x),&
+ \E j_{\rm core}(X_{t_m})/J_+&\to\Phi(x),&
+ \tfrac14\E\lambda(X_{t_m})&\to V_0+(V_1-V_0)\Phi(x).
+\end{align}
+Here $j_{\rm core}$ counts only the two labeled $A,B$ channels. At times $\alpha(2m/u_m)$ with fixed $0<\alpha<1$ or $\alpha>1$, the same conclusions hold with $\Phi$ replaced by zero or one, respectively.
+\end{thm}
+\begin{proof}
+The $B$ start has probability $O(q^m)$ and can be omitted for convergence in distribution and bounded readouts. For a side or root start,
+\[
+ Y_t=d(X_{T\wedge t})-d(X_0)+u_m(T\wedge t)
+\]
+is a martingale with unit jumps and bracket $\int_0^{T\wedge t}\lambda(X_y)\dd y$. Bounded rates and Eq.~\eqref{eq:hit} give $\E Y_T^2=O(m)$, by stopping and $L^2$ convergence. Since $2m-d(X_0)=O_{\Prob}(1)$, we have $T/m\to 2/u_\infty$ in probability.
+
+For the bracket, let $G_0$ be the two-state parity generator with rates $L,H$. The equation $G_0 f=\lambda_0-\bar\lambda$ has a bounded solution on the two parities, where $\lambda_0=(L,H)^T$. Composing $f$ with parity, the true generator before $T$ gives $G f=\lambda-\bar\lambda+e_i$ with $|e_i|\le C q^{(2m-i)/2}$. Lemma~\ref{le:occ} bounds the expected integrated absolute error by a constant. Dynkin's formula for $f$ up to $T$ has a bounded endpoint and a martingale of second moment $O(m)$. Thus
+\begin{equation}
+ m^{-1}\int_0^{T\wedge mz}\lambda(X_y)\dd y\longrightarrow
+ 4V_0\min(z,2/u_\infty)
+\end{equation}
+in probability, uniformly for bounded $z\ge0$ by monotonicity and the continuous limit. Before any fixed $z<2/u_\infty$ the usual martingale central limit theorem~\cite{whitt} applies to $Y_{mz}/\sqrt m$ with jumps bounded by $1/\sqrt m$. To extend to $T$, the second moment of the omitted increment divided by $m$ is at most $C\E[(T/m-z)_+]$. This tends to $C(2/u_\infty-z)$ as an upper bound since $T/m$ is bounded in $L^2$. Let $z$ approach $2/u_\infty$. It follows that $Y_T/\sqrt m$ converges to a normal law of variance $8V_0/u_\infty$. Since $Y_T=u_m T-d(X_0)$, this proves the first claim.
+
+For a fixed time $D>0$, the probability of arrival in $[t_m-D,t_m+D]$ tends to zero by the first claim. On earlier arrivals use the strong Markov property at $T$ and Lemma~\ref{le:hardy} with $\rho=\sqrt q$. Every bounded state readout then contributes its stationary expectation multiplied by $\Prob(T\le t_m-D)$ up to $O(\exp(-gD))$. The core contributes zero before hitting. This proves the second claim after taking $D\to\infty$, because $J_+$ stays positive.
+
+It remains to establish parity mixing on the part still traveling without assuming independence from survival. At time $t_m-D$ the probability of survival within any fixed $k$ steps of $A$ tends to zero. From these sites there is a uniform positive chance to hit $A$ in the next fixed unit of time by successive inward jumps. Such arrivals have vanishing probability. Survival near the tip also has vanishing probability. In the stopped drift representation, $T>t_m-D$ and $d(X_{t_m-D})\ge2m-k$ require $Y_{t_m-D}\ge u_m(t_m-D)-k$. The right side has order $m$ while the second moment is $O(m)$. For fixed $D$, first take an interior starting buffer of radius $k$. A Poisson variable with bounded intensity over $D$ dominates the number of jumps. Outside the event of more than $k/2$ jumps, one can couple parity to the limiting two-state chain with error at most $C D q^{k/4}$. Send $m\to\infty$, then $k\to\infty$, then $D\to\infty$. The surviving portion contributes $\bar\lambda[1-\Phi(x)]$ to the activity. The proof for fixed $\alpha$ uses the same bounds and the law of large numbers for $T$.
+\end{proof}
+The result is pointwise in the scaled time. Integrating over a bounded scaled interval yields interval-averaged profiles by dominated convergence. For fixed windows entirely inside a plateau the variance rate converges to the plateau value. Neither claim substitutes an instantaneous derivative for a finite-window sample variance.
+
+\section{A speed limit without a prescribed mean trace}\label{sec:speed}
+Let $a,b$ be fixed. Give every tree edge a positive attempt at most one. No positive lower bound is imposed. Core rates can be arbitrary, unless a separate cap is stated. Take the initial law $\pi^-$. Put $K=\log R/\A$, and let $F_k$ denote the CDF of the time from depth $2k$ to $A$ on a reflecting alternating path with unit side attempts.
+\begin{thm}[A finite deadline]\label{th:deadline}
+For every integer $k\ge1$ and every $t\ge0$,
+\begin{equation}
+ \Prob(T\le t)\le F_k(t)+\min(1,N\ee^{k\A}/R)[1-F_k(t)] .
+ \label{eq:deadline}
+\end{equation}
+This bound does not require an upper limit on degree.
+\end{thm}
+\begin{proof}
+At depth $2j$ the reverse weight is at most $(a/b)^j$, and at depth $2j+1$ at most $a(a/b)^j$, by maximizing each edge factor separately. Also $c_-\le1$. Since $Z_-=R Z_+\ge R$, states at depth less than $2k$, including both core states, have total reverse mass at most $N\ee^{k\A}/R$.
+
+From any deeper start first reach its ancestor at depth $2k$. Discard the time up to that visit. Erase subsequent excursions outside the unique path from there to $A$. The trace uses the original rates on retained edges. Indeed every excursion returns to its departure site, and thinning the exponential departure clock in retained time gives the sum of retained rates. This deletion can only accelerate a hitting time.
+
+On the retained path let $D$ be minus the killed generator restricted to sites $1,\ldots,2k$. It is self-adjoint and positive definite in the weighted inner product with the forward weights. The endpoint hitting transform equals
+\begin{equation}
+ \E_{2k}\ee^{-sT}=\frac{\det D}{\det(D+sI)}
+ =\prod_j\frac{\lambda_j}{\lambda_j+s}.
+ \label{eq:fill}
+\end{equation}
+Cramer's rule gives the product of all inward rates in the numerator by expanding the endpoint minor. Evaluation at zero identifies it with $\det D$. This is the classical birth--death passage law~\cite{fill}. Increasing an edge attempt multiplies its Dirichlet term and leaves the weights unchanged, including for the edge to the absorbing root. The min--max principle increases every ordered eigenvalue weakly. Coupling the independent exponentials using common unit exponentials proves stochastic acceleration. The argument uses an endpoint start. Laplace ordering alone would not imply this conclusion.
+
+Finally at unit attempts, assigning the right bath to odd child depths and the left bath to even depths maximizes inward rates and minimizes outward ones simultaneously. Couple nearest-neighbor chains in order, using shared jumps at coincidence and independent jumps when distinct. The faster chain stays closer to the root. This proves the conditional comparison for every deep state, hence Eq.~\eqref{eq:deadline}.
+\end{proof}
+
+\subsection{Passage constants from two adjacent levels}
+Let $v=\delta/(2+a+b)$, $\mu=1/v$, $V=((a+b)\mu^2-2)/\delta$. Write $T_k^*$ for the passage with CDF $F_k$. The mean follows from the same Green function as in Lemma~\ref{le:occ}. The expected crossing time from $i$ to $i-1$ equals $W_i/(w_i k_{i\to i-1})$. Summing these terms on a path with unit attempts gives
+\begin{equation}
+ \E T_k^*=k\mu-\frac{2b(1+a)}{\delta^2}(1-q^k).
+ \label{eq:mean}
+\end{equation}
+For a check independent of this calculation consider the infinite continuation away from the root. The first passage one cell inward from a low site has Laplace transform $g(s)$. A first jump followed by the next jump reaches the previous cell, the same cell or the next cell. Strong Markov renewal gives
+\begin{equation}
+ [s^2+(2+a+b)s+a+b]g=a+b g^2 .
+ \label{eq:g}
+\end{equation}
+At $s=0$ the smaller root is one. The two-step embedded walk has inward drift, so hitting is almost sure. The smaller root is analytic at zero, giving a finite exponential moment by the moment expansion. Equivalently the embedded walk has an exponentially decaying hitting tail by a Chernoff bound, and the holding times have a common exponential moment near zero. Set $z=\log g(-\theta)$. Expanding $a\exp(-z)+b\exp(z)=a+b-(2+a+b)\theta+\theta^2$ gives $z'(0)=\mu$, $z''(0)=V$.
+
+
+The finite passage is a sum of independent successive cell passages by the strong Markov property. A cell whose starting distance from the tip is $j$ cells has passage time stochastically dominated by the infinite one, by suppressing outward excursions at that tip. Couple until first reaching the tip or the target. The probability of reaching the tip first is $O(q^j)$ by the biased embedded walk, including the bound one for $j=0$. Cauchy--Schwarz and finite fourth moments show that the first two moments differ by $O(q^{j/2})$. Summing the errors gives
+\begin{equation}
+ \Var T_k^*=kV+O(1),\qquad
+ \sup_x\left|F_k(k\mu+x\sqrt{kV})-\Phi(x)\right|=O(k^{-1/2}).
+\end{equation}
+For the last conclusion apply the Berry--Esseen estimate to the independent centered times with uniformly bounded absolute third moments. Shifting the centering and scaling to the stated ones changes the uniform error by $O(k^{-1/2})$.
+
+\subsection{Sharp leading constants and a second-order bound}
+Take $K\to\infty$. If $\log N=o(K)$, choose
+$k=\lfloor K-(\log N+2\log K)/\A\rfloor$. Then $k/K\to1$ and the shallow probability is at most $K^{-2}$. Integrating the survival comparison and using Eq.~\eqref{eq:mean} gives $\liminf\E T/K\ge1/v$. If $\log N=o(\sqrt K)$ then $k=K-o(\sqrt K)$ and
+\begin{equation}
+ \limsup\Prob(T\le K/v+x\sqrt{KV})\le\Phi(x).
+\end{equation}
+The unit-attempt alternating path with both core strengths one has $K=m+O(1)$. Its reverse preparation misses only $O_{\Prob}(1)$ cells at the tip, except for the exponentially small core start. By the strong Markov property its time from a side start can be coupled to the tip time by adding an initial segment. This has bounded mean averaged over initial positions, by the geometric tail and the bounded mean per inward edge. Thus it attains both bounds.
+
+For the preparation-independent design, cap each attempt separately at one. Use $U=2J=r\delta/(S+a)$. The shallow estimate yields $\E_-d\ge 2K-o(K)$ on the same size scale. The tree then contains paths of diverging depth, forcing $\liminf S\ge S_\infty$. By Eq.~\eqref{eq:hit},
+\begin{equation}
+ \liminf\frac{\E_-T}{K}\ge\frac{2(S_\infty+a)}{\delta}
+ =\frac{2a(1+a)}{\delta^2}.
+\end{equation}
+Equality is approached by the path with $r=1$, $U_m=\delta/(S_m+a)$, $\ell=1-U_m$. For an odd site the attempt is at most
+\[
+ U_m(1+1/a)(1-q^m)/(1-q)\le1 ,
+\]
+since the left side equals $(1+a)(1-q^m)/(S_m+a)$ and $S_m\ge 1$. At an even site the ratio of subtree to site weight is at most $S_m$, so the attempt is at most $U_m S_m/a<1$. All rates are positive, the limiting forward current is positive, and $K=m+O(1)$. The excess coefficient over the unrestricted optimum is
+\begin{equation}
+ \frac{2a(1+a)-(a-b)(2+a+b)}{(a-b)^2}
+ =\frac{a^2+2b+b^2}{(a-b)^2}>0.
+\end{equation}
+These comparisons concern the preparation-independent constraint. Equation~\eqref{eq:krylov} alone may permit additional solutions.
+
+\subsection{Why count states?}\label{sec:branch}
+Use unit side attempts and a fixed integer $d\ge1$. Give every nontip low site $d$ high children, and every high site one low child. Take $m$ cells and both core strengths one. Distance is a birth--death chain with outward low rate $db$ and inward low rate $a$ under forward bias. A high site exits at unit rate in each direction. Under reverse bias replace $(a,db)$ by $(b,da)$. If $db<a$, the forward normalizer tends to $c+(1+db)/(1-db/a)$ and
+\begin{equation}
+ \log R=m\log(da/b)+O(1),\qquad
+ \lim\frac{\E_-T}{\log R}=\frac{2+a+db}{(a-db)\log(da/b)}.
+\end{equation}
+This follows by replacing $b$ by $db$ in the forward passage formula and noting the geometric reverse distance from the tip. At $a=0.75$, $b=0.01$ the coefficient drops from $0.86387$ for $d=1$ to $0.75729$ for $d=2$. Both have bounded degree. The latter uses $2+2\sum_{k=1}^m d^k$ states. Thus the unrestricted speed theorem cannot simply omit its size hypothesis. This calculation does not assert that the precise size threshold used there is necessary.
+
+\section{Finite optimization of the stationary ratio}
+For completeness fix $n\ge1$, $\ell,r$ and allow all labeled tree contacts and all tree shapes. The optimum of $R$ has a one-dimensional finite search. This result imposes no requirement on the transient mean. Use
+\begin{equation}
+ p_{2k}=q^k,\quad p_{2k+1}=bq^k,\qquad
+ m_{2k}=q^{-k},\quad m_{2k+1}=a q^{-k}.
+\end{equation}
+Here the subscript means depth. Write $S_d^p=\sum_{j=0}^{d-1}p_j$ and define $S_d^m$ similarly.
+\begin{prop}\label{prop:front}
+The maximum is
+\begin{equation}
+ \max_{1\le d\le n}
+ \frac{c_-+S_d^m+(n-d+1)m_d}{c_++S_d^p+(n-d+1)p_d}.
+ \label{eq:broom}
+\end{equation}
+One path of $d-1$ edges with $n-d+1$ terminal children at its end realizes each candidate. The leading growth is $\max\log R=n\A/2+O(1)$ at fixed temperatures and fixed positive contacts.
+\end{prop}
+\begin{proof}
+Orienting odd steps to the right and even ones to the left strictly increases the reverse weight and decreases the forward weight of every affected descendant of a wrongly oriented edge. Thus both objectives favor the displayed weights. Let $\rho$ be the best ratio and set $f_j=m_j-\rho p_j$. Maximize $Z_--\rho Z_+$, whose maximum is zero. Fix a longest path of length $D$. Every extra vertex contributes at most $\max(f_D,f_{D-1})$ since $f_{j+2}>f_j$. If $f_D$ is at least $f_{D-1}$, put all extra vertices at depth $D$. If $D\ge2$ and $f_{D-1}>f_D$, replace even the last vertex on that path along with the extras by leaves at depth $D-1$. This would strictly improve the objective. For $D=1$ all leaves are already at depth one. This proves the formula. In nondecreasing order the $i$th extra vertex has depth at most $i$. Thus $Z_-\le 1+c_-+\sum_{i=1}^n\exp(i\A/2)$ and $Z_+\ge1$. A path achieves the matching order.
+\end{proof}
+The optimizing shape need not be a path. At $a=3/5$, $b=3/20$, $\ell=r$, $n=5$, an optimizer has depth four with two terminal leaves, giving $R=646/31$. Increasing the number of states by one can change the optimal terminal multiplicity. The formula permits arbitrary degree and prescribes exactly $n$ side states.
+
+\section{Identical contacts and a uniform side attempt}
+Here each core strength is one. Every side attempt has the common value $0<h\le1$ and the alternating contact pattern. The same relation between depth and side heat holds. The core heat drift is $j_0\one_A$, $j_0=\delta/2$. Write $Z=S_\infty+c$, $Z_m=S_m+c$, $v=\delta/(2+a+b)$. The eventual heat current is $J_m=j_0/Z_m$, independent of $h$. A single constant
+\begin{equation}
+ h_*=\frac{1+c}{Z},\qquad 0<h_*<1,\qquad h_* v=j_0/Z
+\end{equation}
+will bound the discrepancy over every interval length. Unlike Eq.~\eqref{eq:design}, it needs no variation of side attempts with position.
+\begin{figure}[ht]
+ \centering\includegraphics[width=.94\linewidth]{meters.pdf}
+ \caption{The uniform design. Each core strength equals one, $a=3/5$, $b=3/20$, $m=96$, $h=h_*=165/229$. Left, an initial pulse precedes near cancellation of the two changing contributions. Right, the variance rate between plateaus changes by $44.06\%$ in the large-length limit. Dots are sample variances per unit time from one ensemble of 12000 paths, with two estimated standard errors vertically and observation windows horizontally. The variance of an increment here may differ from a difference of two cumulative variances.}
+ \label{fig:uniform}
+\end{figure}
+
+\subsection{A bound uniform in both time and size}
+Let $f=v/2$ at every high tree vertex, $f(B)=hv/2$, and $f=0$ at low sites. Denote the tip by $D=2m$. Direct substitution in the drift gives
+\begin{equation}
+ j=Gf+hv+(j_0-hvZ)\one_A+\eta\one_D,\qquad
+ \eta=hb(1+v)/2.
+ \label{eq:correct}
+\end{equation}
+For instance a bulk low state has two jumps with rates $ha,hb$, signed heats $1/2,-1/2$ and common potential change $v/2$. At the tip the second jump is absent. The last two terms account for the boundary conditions. At $h_*$ the root term vanishes and $J_m=h_*v+\eta\pi_D^+$. Integrating gives
+\begin{equation}
+ \E_i Q_t-J_m t=\E_i[f(X_t)-f(i)]+\eta\int_0^t(\Prob_i(X_y=D)-\pi_D^+)\dd y.
+\end{equation}
+Let $H(i)=\E_i\int_0^T\one_D(X_y)\dd y$ for side starts, and $H(A)=H(B)=0$. The Green function in Lemma~\ref{le:occ} gives $H(D)=2(1-q^m)/(h\delta)$, but $H$ alone corresponds to killing at the root. To center the integrand solve $-G F=\one_D-\pi_D^+$. For $i\ne A$, $F(i)-F(A)=H(i)-\pi_D^+\E_i T$. Along the ordered reflecting chain $B,A,1,\dots,D$ the centered solution is increasing. In fact each forward difference equals $\pi_D^+$ times the stationary mass to the left divided by the stationary conductance of the edge. Since $F(A)-F(B)=\pi_D^+/2$, this gives
+\begin{equation}
+ \sup_{t\ge0,i}|\E_iQ_t-J_m t|
+ \le \frac v2+\eta\left(\frac12+\frac{2}{h\delta}\right)\quad (h=h_*).
+ \label{eq:cumbound}
+\end{equation}
+The absolute error is in heat units. At other fixed $h$, the same path spends a time proportional to $m$ with mean bulk current $hv$, so the integrated discrepancy grows linearly on prearrival windows.
+
+\subsection{Two variances for the uniform design}
+Now set $h=h_*$. For a jump from $i$ to $k$ let $\tilde z=z-(f(k)-f(i))$. Its compensator drift is $hv+\eta\one_D$. Define the local bracket rate $B_i=\sum_{k,\alpha}k_{ik}^\alpha\tilde z^2$. In the bulk the low and high values are
+\begin{equation}
+ B_l=\tfrac h4[a(1-v)^2+b(1+v)^2],\qquad
+ B_h=\tfrac h2(1+v^2).
+\end{equation}
+The parity fractions there are $1/(1+c)$ and $c/(1+c)$. The stationary bracket requires the extra low-to-high side jump at the root. With $P(y)=[(a+b)(1+y^2)-\delta y]/2$, summing the two core states and all side edges gives the two rates
+\begin{align}
+ W_0&=(B_l+cB_h)/(1+c),\\
+ W_1&=\left[P(hv)+hb(1+v)^2/4+(q B_l+b B_h)/(1-q)\right]/Z .
+ \label{eq:uniformV}
+\end{align}
+The root term $hb(1+v)^2/4$ comes from the edge $A\to 1$. It cannot be discarded on the ground that the tree carries zero stationary current. Rearranging yields
+\begin{equation}
+ Z(W_1-W_0)=
+ c(1-h)(1-hv^2)+\tfrac14 hb(1+v)^2
+ +\frac{(Z-1-c)(a-c)(B_h-B_l)}{(1+a)(1+c)}>0 .
+\end{equation}
+Indeed $B_h-B_l=h[(2-a-b)(1+v^2)+2\delta v]/4>0$.
+
+
+For clarity we justify these variance limits, including the order of taking limits. Let $M_t$ be the compensated sum of $\tilde z$. In an interval of length $\tau$ the centered heat differs from the martingale increment by a bounded change of $f$ and the centered tip occupation times $\eta$. The solution $F$ in Eq.~\eqref{eq:cumbound} has uniformly bounded oscillation. For a block starting at any deterministic time,
+\begin{equation}
+ \E\int_{\rm block}\one_D\dd t\le C+\tau\pi_D^+,\qquad
+ \E\left(\int_{\rm block}\one_D\dd t\right)^2\le2(C+\tau\pi_D^+)^2.
+\end{equation}
+The first bound follows by Dynkin's formula, the second by ordering the two times and conditioning on the earlier one. Thus for blocks of length proportional to $m$, tip occupation and boundary potential have uniformly bounded second moments. Cauchy--Schwarz bounds their contribution to variance divided by $\tau$ by $O(m^{-1/2})$. The martingale variance per unit time equals the mean block average of $B_i$.
+
+For blocks contained in $[\alpha m/(hv),\beta m/(hv)]$ with fixed $0<\alpha<\beta<1$, arrival before the right endpoint has vanishing probability by the passage law. The tip and root corrections contribute $o(m)$ to the expected bracket. Parity occupation has the limiting bulk fractions by solving the two-state Poisson equation up to $T$, as in Theorem~\ref{th:profile}. This proves $W_0$ for intervals of length proportional to $m$ in that region. For $1<\alpha<\beta$ use Lemma~\ref{le:hardy} after arrival to obtain $W_1$. For the distinct stationary order of limits $\lim_{m\to\infty}\lim_{\tau\to\infty}\Var_{\pi^+}Q_\tau/\tau$, the stationary variance per unit time of centered tip occupation is at most $2\pi_D^+/g$ by the same spectral gap and integration of its covariance. This proves $W_1$ in that order as well. We use no assumption of independent increments in the uniform model.
+
+\section{Reproducible checks and their interpretation}
+\subsection{Exact arithmetic}
+The scripts use the same energy and time conventions as the formulas. The file \texttt{certify.py} uses only the Python standard library. It builds rooted trees with two possible colors on each edge as unordered multisets of branches. For $n=1,\dots,7$ their counts are recorded in \texttt{exact\_trees.csv}. Direct enumeration of 36468 tree and parameter combinations agrees with Eq.~\eqref{eq:broom} at all 21 sizes and temperature settings. For the common-attempt model it constructs the channel generator independently, solves for both stationary laws, integrates the difference by a Poisson equation and checks the heat identity and drift correction at 45 parameter choices. It compares the killed determinant ratio to a product of one-edge return transforms in 4092 instances. A comparison of Laplace transforms in these tests is a consistency check. The stochastic order uses the proof in Sec.~\ref{sec:speed} through Eq.~\eqref{eq:fill}.
+
+For the constant-mean constraint, \texttt{flat.py} tests increasing vertex labelings with at most five side vertices and both contact choices on each edge. This enumeration has repetitions of isomorphic trees. Of 4282 assignments, 153 permit all positive rates. For each it checks both stationary laws, every drift equation, the mean passage equation and the exact activity difference. The path calculation extends to $m=96$ with rational weights. A further 561 rational temperature pairs test Eq.~\eqref{eq:gap}. The three-state obstruction has its own polynomial identity check. To run these checks without the numerical libraries, run \texttt{certify.py} directly for the first group. The second group uses rational operations inside the numerical driver.
+
+\subsection{Master equation, kinetic simulation and numerical stability}
+For a column law $p$, define $L=G^T$, and off-diagonal matrices $D_j$ with entries $(D_j)_{ki}=\sum_\alpha k_{ik}^{\alpha}(z_{ik}^\alpha)^j$. For a measurement block, the unnormalized state-resolved first and second moments solve
+\begin{equation}
+ \frac{\dd}{\dd t}
+ \begin{pmatrix} p\\p_1\\p_2\end{pmatrix}
+ =\begin{pmatrix}L&0&0\\D_1&L&0\\D_2&2D_1&L\end{pmatrix}
+ \begin{pmatrix} p\\p_1\\p_2\end{pmatrix}.
+\end{equation}
+One first propagates to the start of the block, then initializes $p_1=p_2=0$. Variance is $\one^T p_2-(\one^T p_1)^2$. Channel labels must remain separate until after $D_2$ is formed. The jump simulation samples exponential waiting times from the current total exit rate and samples the actual channel using rate fractions. It preserves pending holding times across observation boundaries. Records in a row use independent paths. Rows for the same device reuse the ensemble, so no claim of independence across rows is needed.
+
+\begin{table}[ht]
+\caption{Interval statistics divided by interval length. The same gap units are used throughout. The two devices have different time units as specified in the text. Each simulated row uses 12000 traces. Parentheses give one estimated standard error in the last digits.}
+\centering
+\begin{tabular}{llrrrr}
+\toprule
+Design & Time window & Mean, generator & Mean, traces & Variance, generator & Variance, traces\\
+\midrule
+Constant mean & $330$--$630$ & 0.058952 & 0.05872(16) & 0.09104 & 0.0916(12)\\
+Constant mean & $2600$--$2900$ & 0.058952 & 0.05895(19) & 0.13088 & 0.1301(17)\\
+Uniform & $160$--$320$ & 0.117904 & 0.11813(31) & 0.18252 & 0.1823(24)\\
+Uniform & $1280$--$1440$ & 0.117904 & 0.11760(37) & 0.26287 & 0.2666(34)\\
+\bottomrule
+\end{tabular}
+\end{table}
+We report estimated standard errors from the sample standard deviations of the heat and its squared centered values, divided by $\sqrt{12000}$ and the block length. They are diagnostics, not rigorous confidence intervals. The driver also tests the trajectory heat identity on 320 random trees with unequal core strengths and cross-checks passage probabilities on 280 trees with disordered rates. These finite samples do not prove the extremal results.
+
+For long killed chains a single exponential action over a large initial time can lose substantial relative accuracy. At $m=1024$ and $x=-3.5$ an initial numerical trial gave a CDF near $1.75\,10^{-3}$. We replaced it with nonnegative uniformization at Poisson rate 2 and a separate calculation using successive exponential actions. If $p_k$ is the probability of absorption at step $k$ of $I+G/2$, the CDF is $\sum_{k\ge1}p_k\Prob\{\operatorname{Pois}(2t)\ge k\}$. The omitted Poisson tail is below $10^{-26}$ in the grids. This bounds truncation only. Both methods give approximately $9.93729\,10^{-5}$ at that point. Their maximum absolute difference over six lengths and 141 time points per length is below $2\,10^{-12}$ in the reported environment. The normal approximation error on the same grid reaches $0.01116$ for $m=1024$. An asymptotic approximation error and a numerical cross-check have distinct meanings.
+
+\subsection{Scope}
+Theorems~\ref{th:flat} and \ref{th:act} require one heat channel per side edge, two opposite energy levels and the specific temperature dependence of the upward rates. The proof uses zero steady side flux edge by edge. Additional cycles can exchange heat even at steady state. The arrival theorem uses fixed temperatures as the length grows. Degenerating temperature contrast requires a separate scaling analysis. The state budget controls the logarithmic speed comparison, and the first entrance into $A$ is distinct from the first completed productive cycle. The heat record does not include a cost for the external change of temperature or readout. The numerical examples specify dimensionless attempts and do not certify the feasibility of a microscopic material.
+
+\begin{thebibliography}{9}
+\bibitem{faces} M. Esposito and C. Van den Broeck, \href{https://doi.org/10.1103/PhysRevE.82.011143}{Phys. Rev. E \textbf{82}, 011143 (2010)}.
+\bibitem{gauge} A. Wachtel, J. Vollmer, and B. Altaner, \href{https://doi.org/10.1103/PhysRevE.92.042132}{Phys. Rev. E \textbf{92}, 042132 (2015)}.
+\bibitem{whitt} W. Whitt, \href{https://doi.org/10.1214/07-PS122}{Probability Surveys \textbf{4}, 268 (2007)}, \href{https://arxiv.org/abs/0712.1929}{arXiv:0712.1929}.
+\bibitem{fill} J. A. Fill, \href{https://arxiv.org/abs/0707.4042}{arXiv:0707.4042}, Theorem 1.1 and historical discussion.
+\end{thebibliography}
+\end{document}

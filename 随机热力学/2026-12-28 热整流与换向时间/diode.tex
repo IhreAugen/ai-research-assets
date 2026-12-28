@@ -1,0 +1,190 @@
+% AI-assisted research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A heat rectifier that switches at constant mean current},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\title{A heat rectifier that switches at constant mean current}
+\date{Research draft, December 2026}
+\begin{abstract}
+A jump process coupled to two baths can deliver its eventual mean heat current from the instant the temperatures are exchanged, even if the only conducting cycle takes arbitrarily long to start. We classify all such designs on a two-level core with a tree of additional states when the mean must be independent of preparation. For every nonempty decoration the initial variance rate after reversal is strictly below its final value. On an alternating path the forward current stays finite, the reverse current falls exponentially and the delay grows linearly in path length. The variance rate of the same heat record rises across a Gaussian time window that measures the fraction of arrivals at the cycle. A separate speed bound gives the earliest possible access to the cycle under a local rate limit and a state budget.
+\end{abstract}
+\maketitle
+
+Reverse the temperature difference across a thermal diode. How long does it take to start conducting? One answer is the time until the mean heat current reaches its new steady value. Another is the time until the system can use the cycle carrying that steady current. In Fig.~\ref{fig:meters} the first answer is zero. At time 600 the second event has barely occurred in any sample. Both answers refer to the same device and the same reversal.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{flat_meter.pdf}
+ \caption{Temperature reversal in a 194-state device, $a=0.6$, $b=0.15$, $m=96$. (a) Stacked contributions to the mean rate of heat transfer. The system starts in the blocking steady state. Motion along a path supplies the current while the core is inaccessible. The sum is exactly constant. (b) The variance rate rises by about $44\%$ between plateaus. The vertical line is the mean travel time from the tip. Points show sample variances of heat increments divided by interval length over 12000 jump traces. Horizontal bars mark the two intervals, vertical bars give two estimated standard errors. The curve is the instantaneous prediction.}
+ \label{fig:meters}
+\end{figure*}
+
+The comparison of heat rectifiers often focuses on the trade-off between forward current and rectification~\cite{pareto,res}. Blocking by population trapping can be very effective~\cite{dark}. We ask what a reversal reveals about the motion out of the trap. For a fixed finite device the heat carried on a side tree is a boundary term. It drops out of long-time current cumulants~\cite{gauge}. Its range, however, can grow with the number of states. A transfer of population across the tree can then supply the entire measured current over a macroscopic time.
+
+\emph{Which heat?---}There are two energy levels, 0 and 1, including degeneracies. Each transition crosses the gap through one bath. The downward rate is a fixed attempt rate and the upward rate is that rate times the Boltzmann factor. The factors are $a$ for the hot bath and $b$ for the cold bath, $0<b<a<1$. In forward bias the left contact is hot. Reversal swaps temperatures with all energies, edges and attempt rates fixed. We measure
+\begin{equation}
+ Q_t=(Q_L(t)-Q_R(t))/2 ,
+ \label{eq:heat}
+\end{equation}
+where both heats are positive into the system, in gap units. A jump contributes $+1/2$ or $-1/2$. Either bath separately differs, up to sign, by half the change in stored energy. This distinction matters for exact constancy.
+
+The conducting core consists of a low state $A$ and a high state $B$ with parallel left and right channels, of strengths $\ell$ and $r$. Choose time units with $\ell+r=1$. A tree rooted at $A$ supplies the other states [Fig.~\ref{fig:graph}(a)]. After the channel labels are dropped the state process is reversible. The two channels separately sustain opposite particle currents. Every tree edge carries zero stationary current.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{contacts.pdf}
+ \caption{(a) Forward contacts. Each inward step along the side path contributes $+1/2$ to $Q$. Only the parallel edges form a cycle. (b) Steady currents of the constant-mean designs at $a=0.6$, $b=0.15$. Each length uses the same attempt rates in both orientations. Their values across lengths follow Eq.~\eqref{eq:recipe}. Both baths have strictly positive temperature.}
+ \label{fig:graph}
+\end{figure*}
+
+\emph{Prescribing the entire mean.---}Require $\E Q_t=Jt$ under forward dynamics for every initial state and every $t$. This is equivalent to requiring the local heat drift to be $J$ at every vertex. The condition fixes the bath on each tree edge and fixes all rates. Number the layers by distance $d$ from $A$. The edge entering an odd layer goes to the right bath, one entering an even layer to the left bath. Thus every inward jump contributes $+1/2$.
+
+Put $q=b/a$. With $w_A=1$ the forward weights at depths $2k$ and $2k+1$ are $q^k$ and $bq^k$. Let $W_i$ be the sum of weights in the subtree below and including $i$, and $S=W_A$ (excluding $B$). Write $k_i$ for the rate from a tree vertex $i\ne A$ to its parent. Then
+\begin{equation}
+ \begin{aligned}
+ u&=\frac{a-b}{2S+a+b}, \qquad J=\frac u2,\\
+ \ell&=\frac{1-u}{2},\quad r=\frac{1+u}{2},\quad
+ k_i=u\,\frac{W_i}{w_i}.
+ \end{aligned}
+ \label{eq:recipe}
+\end{equation}
+To see why, sum the local drift equations multiplied by the forward weights over a subtree. Interior jumps cancel by detailed balance. The cut edge must export positive heat in the inward direction, with $w_i k_i=2JW_i$. At $B$ the doubled drift is $r-\ell$. At $A$ it is $\ell a-rb-u(S-1)$. These equations also prove sufficiency. An experimental ceiling on attempt rates can be checked edge by edge.
+
+The requirement on preparation is essential. Even on three states, the reverse stationary distribution can have a relaxation component orthogonal to the heat drift. In that case the entire swap trace is flat although different initial states have different instantaneous currents. The accompanying proofs give a cubic equation for such a device.
+
+\emph{Delay at fixed heat rate.---}Before the first visit $T$ to $A$, depth has drift $-u$ at every tree vertex. Hence
+\begin{equation}
+ \E_i T=d_i/u,\qquad \E_i Q_T=d_i/2.
+ \label{eq:delay}
+\end{equation}
+For a side path of $2m$ steps,
+\begin{equation}
+ S_m=(1+b)\frac{1-q^m}{1-q}+q^m,\qquad
+ R_m=\frac{q^{-m}S_m+\ell b+ra}{S_m+\ell a+rb}.
+ \label{eq:ratio}
+\end{equation}
+Here $R_m$ is the ratio of absolute steady currents. Indeed both currents have numerator $\ell r(a-b)$ in magnitude. Reversing the baths reflects the path weights and multiplies them by $q^{-m}$. The current tends to a positive limit $u_\infty/2$, where $u_\infty$ follows from Eq.~\eqref{eq:recipe} with $S_\infty=(1+b)/(1-q)$. Meanwhile $\log R_m=m\A+O(1)$, $\A=\log(a/b)$. All attempt rates stay between positive constants independent of $m$. The blocking distribution starts within a geometrically bounded distance of the tip, apart from exponentially little mass at $B$.
+
+This heat has a stationary signature. Let $\pi^\pm$ be the two steady laws and $D$ the relative entropy. For equal core strengths and arbitrary tree contacts the mean integrated side heat after a full relaxation is
+\begin{equation}
+ \E Q^{\rm side}_\infty=
+ \frac{D(\pi^-\Vert\pi^+)+D(\pi^+\Vert\pi^-)}{2\A}.
+ \label{eq:area}
+\end{equation}
+Here the left side means the limit of expectations. The log ratio of the two weights changes by $2\A$ times the signed heat increment on a tree edge and stays constant across the core. Unequal strengths add a correction from the change in occupancy of $B$. For the path, direct telescoping gives $m+O(1)$ heat units from the side. This contribution has zero steady rate in either orientation.
+
+\emph{A clock in the fluctuations.---}For the design in Eq.~\eqref{eq:recipe}, $Q_t-Jt$ is a martingale with jump sizes $\pm1/2$. If $\lambda_i$ is the total exit rate, then
+\begin{equation}
+ \frac{\dd}{\dd t}\Var Q_t=\frac14\E\lambda_{X_t}.
+ \label{eq:activity}
+\end{equation}
+Integrating the right side gives the variance of an increment over any prescribed window. For every tree with at least one side vertex, the initial variance rate under the blocking preparation is strictly below its final value. This finite-size test requires no limit in time beyond comparing the two endpoints.
+
+To prove it, let $P=S$, let $M$ be its reverse counterpart and write $Z_\pm$ for the corresponding normalizers including $B$. Set $\delta=a-b$, $c=(a+b)/2$, and assign zero depth to both core states. The initial and final mean activities satisfy
+\begin{align}
+ Z_- \lambda_{\rm ini}&=2c+\frac{2cu}{\delta}(M-P),\\
+ \lambda_{\rm fin}&=2\pi^+_B+2u\E_+ d .
+\end{align}
+For the first line, multiply each forward side conductance by the sum of reverse-to-forward weight ratios at the ends of its edge. These ratios equal $\exp(\A d)$, so that summing over the ancestors of any vertex gives a geometric series. For the second line, the forward traffic on each side edge equals twice its inward flux. On subtraction, $Z_+Z_-(\lambda_{\rm fin}-\lambda_{\rm ini})$ reduces to
+\begin{multline}
+ \frac{a(1-u)^2+b(1+u)^2}{2}(M-P-\delta)\\
+ +\delta b(1+u)^2+2u Z_+Z_-\E_+ d.
+ \label{eq:positive}
+\end{multline}
+The first layer alone gives $M-P\ge\delta$. Hence the two endpoints differ, although intermediate values need not follow from this test. For example a single pair of side vertices at $a=3/5$, $b=3/20$ gives $J=9/142$. Its initial and final variance rates are $3/44$ and $609/4960$.
+
+\emph{Reading out the arrival distribution.---}In the interior of a long path put $u=u_\infty$ and write the limiting low and high exit rates as
+\begin{equation}
+ L=\frac{u(a+b+2ab)}{a-b},\qquad
+ H=\frac{u(2+a+b)}{a-b}.
+\end{equation}
+The two parities alternate. Their time fractions during travel are $H/(L+H)$ and $L/(L+H)$. The resulting variance rate $V_0$ and its steady counterpart $V_1$ are
+\begin{equation}
+ V_0=\frac{LH}{2(L+H)},\quad
+ V_1=\frac{(a-b)(4ab+a+3b)}{4(1+a)(2ab+a-b^2)} .
+ \label{eq:noise}
+\end{equation}
+The steady expression follows by summing the depth weights in $\lambda_{\rm fin}$. The difference $V_1-V_0$ has the sign of
+\[
+ (a^2-b^2)+2b^2(3a-b)+8ab+4a,
+\]
+which is strictly positive. A second moment sees a change that no measurement of the first moment of Eq.~\eqref{eq:heat} can resolve.
+
+In fact the noise gives the fraction of arrivals. Under the reverse stationary preparation take
+\begin{equation}
+ t_m(x)=\frac{2m}{u_m}+x\sqrt{\frac{8mV_0}{u_\infty^3}} .
+\end{equation}
+For each fixed real $x$, with $\Phi$ the standard normal cumulative distribution,
+\begin{equation}
+ \begin{aligned}
+ \Prob(T\le t_m(x))&\longrightarrow\Phi(x),\\
+ \left.\frac{\dd}{\dd t}\Var Q_t\right|_{t_m(x)}
+ &\longrightarrow V_0+(V_1-V_0)\Phi(x).
+ \end{aligned}
+ \label{eq:profile}
+\end{equation}
+The fraction of mean current supplied by the core tends to $\Phi(x)$ as well. While in transit, the depth plus $u_m t$ is a martingale. Its variance per unit time approaches $4V_0$. At first passage this gives the variance scale in Eq.~\eqref{eq:profile}. Early arrivals relax near the root on a bounded time scale. Survivors have time to mix their parity while the fraction arriving over any fixed interval vanishes. These arguments also show why the initial adjustment of the noise near time zero lies outside this profile.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{profiles.pdf}
+ \caption{Other designs with the same energy gap. (a) Give both core channels unit strength and all side links attempt rate $h$, using these units for time. For $m=96$ their steady currents coincide. The initial spike at $h_*=165/229$ carries bounded extra heat even as $m$ increases. (b) From the tip of a path with unit attempts, the arrival CDF approaches a normal profile. The maximum absolute deviation on the displayed grid falls from 0.0626 to 0.0112. Both panels use the temperatures of Fig.~\ref{fig:meters}.}
+ \label{fig:profiles}
+\end{figure*}
+
+\emph{How fast could a different design start?---}Allow arbitrary trees and contact assignments with each side attempt rate at most one in the chosen time unit. The core strengths may now have any positive sum. Write $N$ for the total number of states, $R$ for rectification in the specified direction and $K=\log R/\A$. Without imposing a flat mean, define
+\begin{equation}
+ v=\frac{a-b}{2+a+b},\qquad
+ V=\frac{(a+b)/v^2-2}{a-b}.
+\end{equation}
+For $K\to\infty$ and $\log N=o(\sqrt K)$, the first arrival from the blocking distribution satisfies
+\begin{equation}
+ \limsup\Prob\{T\le K/v+x\sqrt{VK}\}\le \Phi(x).
+ \label{eq:speed}
+\end{equation}
+The alternating path with all attempts on the side equal to one attains equality at every $x$, retaining positive forward current. Equation~\eqref{eq:speed} concerns access to the conducting cycle. A calorimeter can respond much sooner.
+
+To prove the bound, cut at depth $2k$. The total initial mass at smaller depths including the core is at most $N\exp(k\A)/R$. Erasing excursions off a starting path can only hasten arrival. For travel between endpoints, speeding up a reversible edge pair increases the ordered eigenvalues of the killed operator. The passage time is a sum of exponentials with these rates~\cite{fill}. Orienting each bath to favor inward motion then gives the unit-attempt alternating path. Its mean and variance from the tip are $k/v+O(1)$ and $kV+O(1)$, with a Gaussian limit. Choosing $k$ just below $K$ proves the result. The companion proofs give finite bounds and an example where exponentially many branches beat this coefficient. The argument is related to hitting-time methods for abrupt equilibration~\cite{ding}, with the required distance set here by a steady heat ratio.
+
+\emph{The price of an exactly constant mean.---}Now cap every attempt at one, including each core channel separately. Allow the overall time scale of Eq.~\eqref{eq:recipe} to vary. For $\log N=o(K)$, the optimal leading coefficients of the mean arrival time are
+\begin{equation}
+ \begin{aligned}
+ \inf\liminf\frac{\E T}{K}
+ &=\frac{2+a+b}{a-b} &&\text{(unrestricted)},\\
+ &=\frac{2a(1+a)}{(a-b)^2} &&\text{(constant mean)} .
+ \end{aligned}
+ \label{eq:price}
+\end{equation}
+Each infimum runs over device sequences with $R\to\infty$ and the stated size condition. The constant mean is required for every preparation. In the example of Fig.~\ref{fig:meters}, the second coefficient is $9.48$ versus $6.11$ for the first. Both optima keep the forward current positive. The first follows by integrating the path comparison. For the second, the drift at $B$ now gives $2J=r-\ell$. Balancing the drift at $A$ gives
+\begin{equation}
+ 2J=\frac{r(a-b)}{S+a}\le\frac{a-b}{S+a}.
+\end{equation}
+The reverse mean depth is at least $2K-o(K)$ by the shallow mass bound. Hence some path becomes arbitrarily long and $\liminf S\ge S_\infty$. Combining this fact with Eq.~\eqref{eq:delay} in the new units gives the second lower bound. The very same alternating design, rescaled to $r=1$, attains it. All its side attempts are smaller than one. Thus making the mean independent of preparation changes the leading delay, with a particularly large penalty at small temperature contrast.
+
+\emph{Robustness and measurement.---}Exact flatness requires rate tuning. If every local heat drift is within $\epsilon$ of $J$, every window mean stays within $\epsilon$ as well. Even identical core contacts and identical side attempt rates can give a cumulative mean within a bounded distance of steady transfer for all times and lengths [Fig.~\ref{fig:profiles}(a)]. Write $j_0=(a-b)/2$ and $Z=(a+b)/2+S_\infty$ in the unit-contact model. Its eventual current tends to $j_0/Z$ while the travel current is $hv$. They match at
+\begin{equation}
+ h_*=\frac{1+(a+b)/2}{Z}.
+\end{equation}
+The proofs give a uniform bound on the integrated error, including the initial spike, and a strict noise increase for that simpler device. At $a=0.6$, $b=0.15$ the two designs give increases of $43.75\%$ and $44.06\%$, respectively, between travel and steady plateaus.
+
+A test uses repeated preparations at the blocking bias. Record both bath heats during each forward run and compare increments over two equal intervals well before and after the predicted arrival window. In Fig.~\ref{fig:meters} the two predicted means per unit time are both $0.058952$. The measured sample means in simulation are $0.058715$ and $0.058953$. Their variance rates are $0.09160$ and $0.13009$, close to the finite-window predictions $0.09104$ and $0.13088$. A constant mean alone leaves open which part of the device is supplying the heat. The sign test in Eq.~\eqref{eq:positive} uses only the same two bath records. Estimating the arrival profile additionally requires the path model. We consider a single swap, excluding the cost of preparing the baths and moving them between contacts.
+
+\begin{thebibliography}{9}
+\bibitem{pareto} S. Khandelwal, M. Perarnau-Llobet, S. Seah, N. Brunner, and G. Haack, \href{https://doi.org/10.1103/PhysRevResearch.5.013129}{Phys. Rev. Research \textbf{5}, 013129 (2023)}.
+\bibitem{res} B. Bhandari, P. A. Erdman, R. Fazio, E. Paladino, and F. Taddei, \href{https://doi.org/10.1103/PhysRevB.103.155434}{Phys. Rev. B \textbf{103}, 155434 (2021)}.
+\bibitem{dark} K. Poulsen and N. T. Zinner, \href{https://doi.org/10.1103/PhysRevE.106.034116}{Phys. Rev. E \textbf{106}, 034116 (2022)}.
+\bibitem{gauge} A. Wachtel, J. Vollmer, and B. Altaner, \href{https://doi.org/10.1103/PhysRevE.92.042132}{Phys. Rev. E \textbf{92}, 042132 (2015)}.
+\bibitem{fill} J. A. Fill, \href{https://arxiv.org/abs/0707.4042}{arXiv:0707.4042}, Theorem 1.1.
+\bibitem{ding} J. Ding, E. Lubetzky, and Y. Peres, \href{https://arxiv.org/abs/0801.2625}{arXiv:0801.2625}.
+\end{thebibliography}
+\end{document}
