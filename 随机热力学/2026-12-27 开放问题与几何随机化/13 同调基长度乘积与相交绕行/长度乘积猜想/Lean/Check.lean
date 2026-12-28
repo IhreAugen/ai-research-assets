@@ -124,6 +124,35 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Coarea.smooth_in_position
 #print axioms BKP.Coarea.local_of_smooth
 
+#print axioms BKP.Coarea.Smoothing.smooth_above
+#print axioms BKP.Coarea.Smoothing.ball_distance
+#print axioms BKP.Coarea.Smoothing.tree_distances
+#print axioms BKP.Coarea.Motion.Walls.motion
+#print axioms BKP.Coarea.Motion.region_arcs
+#print axioms BKP.Coarea.Motion.region_perimeter
+#print axioms BKP.Intersection.GraphResolution.of_regions
+#print axioms BKP.Intersection.GraphResolution.geodesic_polygonal
+#print axioms BKP.Intersection.flatPolygons_of_diagonal
+#print axioms BKP.Intersection.geodesic_flat
+#print axioms BKP.Intersection.pairing_of_diagonal
+#print axioms BKP.Rounding.SmoothSimple.embedding
+#print axioms BKP.Rounding.SmoothSimple.contMDiff
+#print axioms BKP.Rounding.SmoothSimple.velocity_ne_zero
+#print axioms BKP.Rounding.surface_simple_loops
+#print axioms BKP.Pair.DiagonalC2.run_mdiff
+#print axioms BKP.Ball.trace_differentiable
+#print axioms BKP.Line.Charts.two_arcs
+#print axioms BKP.Line.Charts.circles
+#print axioms BKP.Coarea.finite_arcs
+#print axioms BKP.Ball.regular_levels
+#print axioms BKP.Ball.core_of_diagonal
+#print axioms BKP.Ball.area_of_diagonal
+#print axioms BKP.Ball.embedded_of_diagonal
+#print axioms BKP.short_basis_thick
+#print axioms BKP.Coarea.tree_of_weight
+#print axioms BKP.Velocity.super_smooth
+#print axioms BKP.Endpoint.Tensor.solve
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

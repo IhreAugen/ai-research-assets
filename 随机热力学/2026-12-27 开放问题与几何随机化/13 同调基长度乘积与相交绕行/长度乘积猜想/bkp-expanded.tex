@@ -318,7 +318,7 @@ Before making the boundaries disjoint, use the refined child cells $V_e$ for the
  \le 8\sum_R R\,\E B_R
  \le 24H_m W .
 \]
-One can equally use the measurable upper bound $8\sum_R RB_R$ for the choice of realization. Since $0<W<\infty$, Markov's inequality leaves positive probability for this upper bound to be at most $25H_mW$. Choose an outcome there satisfying the full-measure regularity requirements. The order, scales, functions, tree, and cells are now fixed.
+Use the measurable upper bound $8\sum_R RB_R$ to choose the realization. There exists an outcome in the full-measure regular set for which this bound is at most $24H_mW$. Otherwise its excess over $24H_mW$ would be strictly positive almost everywhere, contradicting the expectation estimate. The order, scales, functions, tree and cells are now fixed.
 
 \partstep{Moving the boundaries}
 Refinement can create a common boundary arc for many descendants of one node. We remove this overlap while preserving every decision at a point of $F$. For each vertex $v$ other than the root, write its original history as a finite system
@@ -338,17 +338,21 @@ We show for each of the finitely many vertices that
 \begin{equation}\label{eq:limitbd}
              |\partial U_v(\delta)|_w\longrightarrow|\partial V_v|_w .
 \end{equation}
-Fix the vertex and one constraint $\phi$. If $\{\phi=0\}$ is empty, compactness makes every sufficiently small nearby level empty. Otherwise let $C=\{\phi=0\}$. In a compact neighborhood disjoint from $F$ the differential $d\phi$ stays nonzero. The flow of $\nabla\phi/|\nabla\phi|^2$ carries $C$ at time $a$ to $\{\phi=a\}$. Denote the map by $\Psi_a$. For small $|a|$ its image is the entire level. Indeed the flow gives an open tube about $C$ and $|\phi|$ is bounded away from zero on the compact complement of the tube. Flowing back within the tube gives the inverse. The arc Jacobian $J_a$ tends uniformly to one as $a\to0$.
+Put $a=h_v\delta$ and order the finitely many constraints arbitrarily. For each $\phi$ let $D_\phi(a)$ be the part of $\partial U_v(\delta)$ on which $\phi$ is the first constraint equal to $a$. Every boundary point satisfies all weak inequalities, and at least one must be an equality. Thus the Borel sets $D_\phi(a)$ are disjoint and exhaust the boundary, even if a nearby level were to contain a coincident arc.
 
-For all constraints in this vertex, regularity, pairwise transversality and absence of triple intersections persist for all sufficiently small margins. A sequence of failures would have a convergent subsequence of points in $Y$ giving the same failure at margin zero. This also shows that the moved cell has the same local description as an embedded surface with corners. Its boundary is obtained from the individual active constraints, with overlaps at finitely many points only. For $a=h_v\delta$ the contribution of $\phi$ is
+Fix $\phi$. If $C=\{\phi=0\}$ is empty, compactness makes every sufficiently small nearby level empty. Otherwise $C$ is compact and regular and misses $F$. Cover it by finitely many submersion charts $\psi_\alpha:(-\eta_\alpha,\eta_\alpha)\times I_\alpha\to Y\setminus F$ with bounded open intervals $I_\alpha$ and $\phi(\psi_\alpha(a,z))=a$. Choose a partition of unity for these images together with $Y\setminus C$. The last function vanishes on a neighborhood of $C$, since its closed support misses $C$. By compactness the remaining functions $\chi_\alpha$ therefore sum to one on every sufficiently small level of $\phi$. With $g^\alpha$ the metric in this chart, the contribution from $\phi$ is exactly
 \[
-  \int_C w(\Psi_a x)J_a(x)
-       \prod_{\psi\in\Phi_v\setminus\{\phi\}}
-            \one_{\{\psi(\Psi_a x)>a\}}\,\dd s(x).
+ \sum_\alpha \int_{I_\alpha}
+   (\chi_\alpha w)(\psi_\alpha(a,z))\,\sqrt{g^\alpha_{zz}(a,z)}
+       \,\one_{D_\phi(a)}(\psi_\alpha(a,z))\,\dd z .
 \]
-This expression counts open arcs. Omitting the corner points does not change it. Except at the finitely many intersections of $C$ with the other original levels, every indicator tends to its value at zero. Both $w$ and the arc Jacobian are uniformly bounded in the chosen tube. Dominated convergence on the finite-length $C$, followed by the finite sum over constraints, proves \eqref{eq:limitbd}.
+Each coefficient before the indicator is bounded independently of $a$. Indeed the inverse image of $\operatorname{supp}\chi_\alpha$ in the rectangle is compact, so neither the chart boundary nor a pole is approached.
 
-Since the tree is finite, we may now choose one positive $\delta$ for which the total increase after multiplying by all the edge lengths is at most $H_mW$. Set $U_e=U_v(\delta)$ for the child $v$ of edge $e$. The distance estimate is unchanged. The cost is at most $(25+1)H_mW$, as required.
+For fixed $\alpha$, exclude the finitely many $z$ for which another constraint vanishes at $\psi_\alpha(0,z)$. If another constraint is negative there, the moved point stays outside the closure for small $|a|$. If all others are positive, they stay strictly above $a$ there. The first chart coordinate can be varied on both sides of $a$, so the point is then on the boundary with $\phi$ as its unique active constraint. In either case the indicator converges to its value at zero. Continuity of $w$ off $F$ is essential to this argument. Changing a weight on countably many parallel regular levels leaves its area integral unchanged but can alter their weighted lengths. Dominated convergence and the two finite sums prove \eqref{eq:limitbd}.
+
+For the topology of the moved cells we also need regularity, pairwise transversality and absence of triple intersections at the new levels. These persist for sufficiently small margins. Otherwise a sequence of failures has a subsequence converging in $Y$ to a failure at margin zero. A point satisfying the weak inequalities has at most two active constraints. With one, a submersion chart gives a half-plane. With two, the constraints themselves give quadrant coordinates. Both local descriptions show that the weak locus is the closure of the strict locus and that its interior is the strict locus. They also give a compact surface with corners. Its boundary is a compact one-manifold with finitely many corners, hence a finite union of disjoint piecewise smooth circles.
+
+Since the tree is finite, we may now choose one positive $\delta$ for which the total increase after multiplying by all the edge lengths is at most $2H_mW$. Set $U_e=U_v(\delta)$ for the child $v$ of edge $e$. The distance estimate is unchanged. The cost is at most $(24+2)H_mW$, as required.
 \end{proof}
 
 \section{The capped surface and its short basis}\label{sec:core}
@@ -420,7 +424,17 @@ Fix $0<\eps<R/2$ and $\eta>0$. Lemma~\ref{lem:approx} gives a smooth $f$ with
 \[
               |f-d_Y(x,\cdot)|<\eps,\qquad |\nabla f|\le1+\eta .
 \]
-Discard critical values of $f$ and of its restriction to $\gamma$. By Sard's theorem the discarded set is null. For any remaining $t\in(\eps,R-\eps)$, $\Sigma_t=f^{-1}(t)$ is a finite disjoint union of smooth circles transverse to $\gamma$. We have
+Discard critical values of $f$ and of its restriction to $\gamma$. By Sard's theorem the discarded set is null. For a remaining $t\in(\eps,R-\eps)$ the compact level $\Sigma_t=f^{-1}(t)$ meets $\gamma$ transversely.
+
+\partstep{Why the level consists of finitely many circles}
+A submersion chart gives a closed embedded interval through each point of the level, with relative interior containing that point. Choose finitely many of these interiors covering the level and mark all their endpoints. The intervals have finite length by smoothness on compact parameter intervals, so the whole level has finite one-dimensional measure.
+
+Fix $z\in\Sigma_t$ and consider simple arcs in the level starting at $z$. Choose one whose set of visited marks is maximal under inclusion. This is possible because there are finitely many marks. Let its other endpoint be $y$. In local real coordinates an injective continuous map of an interval is strictly monotone. Consequently the arc covers a neighborhood of each of its interior points. It cannot contain a neighborhood of $y$, since its continuous inverse parameter would then attain its maximum at an interior point of a real interval.
+
+Use a covering interval with $y$ in its interior. Mark $z$ and $y$ as well, and take the adjacent marks on either side of $y$ in this interval. Each of the two open intervening intervals is either contained in the arc or disjoint from it. Indeed, its intersection with the arc is closed by compactness and open by the preceding local observation, as it avoids $z$ and $y$. At least one side is disjoint. Following it to its next mark must bring us back to $z$. An endpoint in the arc's interior is impossible by openness, and a new endpoint would contradict maximality. We have thus formed a simple circle. Its image is open in the level, by the same interval argument at every point including the seam, and closed by compactness. It is the entire component of $z$. These open components have a finite subcover, hence there are only finitely many of them.
+
+\partstep{Crossings along a half-arc}
+We have
 \[
     f(x)<t,\qquad f(y)>L/2-\eps\ge 1/2-\eps>t .
 \]
@@ -506,7 +520,13 @@ Let $U$ be an open subset of a smooth closed Riemannian surface, and let $p$ be 
 \begin{proof}
 Write $X$ for the ambient closed surface. Cover the compact image by strongly convex normal balls contained in $U$, each of radius less than $\operatorname{inj}(X)/2$. Such balls exist since $X$ is compact and smooth. Subdivide the parameter circle so each subarc lies in one of the balls. Join the two endpoints by the minimizing segment in that ball. Its length is at most the sum of the radial distances to the center, hence strictly less than $\operatorname{inj}(X)$. It therefore realizes distance in $X$ itself, as required by Lemma~\ref{lem:segments}. The replacement is homotopic relative to the endpoints there and has no greater length. The polygon is a closed walk in the finite embedded graph of Lemma~\ref{lem:segments}. Reduce its edge multiplicities modulo two. The retained edges have even degree at every vertex. Remove simple circuits successively until none remain. Each retained edge is used once, so the sum of circuit lengths is bounded by the original length.
 
-Each simple circuit is a piecewise geodesic embedded circle. At a vertex use normal coordinates in a disk meeting that circuit only in two radial intervals. Their two outward directions are distinct. For opposite directions the arc is already smooth. Otherwise, after a linear rotation the two intervals together are the graph of a continuous piecewise linear function of one coordinate. Smooth the corner by convolving with a symmetric mollifier supported on a much smaller interval. The function is unchanged on both linear ends and the slope stays bounded by the two original slope bounds. This preserves embeddedness near the vertex, tends to zero in length cost as the smoothing interval shrinks and changes the circuit by a homotopy inside $U$. Take the sum of all these errors below $\tau$. Circuits are rounded one at a time, since only a single circuit will be used to enlarge a cut system.
+Each circuit is an embedded piecewise geodesic circle. Choose a normal disk in $U$ about a vertex, meeting that circuit only along its two radial branches. In the original piecewise affine time parameter, these branches have the form $tu$ for $t\le0$ and $tv$ for $t\ge0$, with both velocities nonzero. The outward rays $-u$ and $v$ are distinct by embeddedness. The linear functional given by inner product with $u/|u|+v/|v|$ is therefore positive on both velocities. Reversing local time if necessary, we have a functional $\lambda$ with $0<\lambda(u)\le\lambda(v)$.
+
+Take a smooth nondecreasing $\theta$ equal to zero on $(-\infty,0]$ and to one on $[1,\infty)$. For small $\delta>0$ replace the corner by
+\[
+           c_\delta(t)=tu+t\theta(2t/\delta)(v-u).
+\]
+Only $0<t<\delta/2$ changes. Since $t\theta(2t/\delta)$ is nondecreasing, $(\lambda c_\delta)'\ge\lambda(u)>0$. Thus the new arc is embedded and regular. The derivative of $t\theta(2t/\delta)$ is bounded by $1+\sup|\theta'|$ uniformly in $\delta$, so the altered part has length $O(\delta)$ also in the surface metric. It stays in the chosen disk, misses the rest of this circuit, and is homotopic there to the old arc relative to its endpoints. The formula fixes the vertex, so it applies in a periodic parameter even at the basepoint. Use disjoint small disks on each circuit and take the sum of all errors below $\tau$. Different circuits can be rounded independently.
 \end{proof}
 
 \begin{lemma}\label{lem:trans}
