@@ -1,0 +1,11 @@
+{
+  "square_families": 36,
+  "sturm_cases": 144,
+  "interior": 36,
+  "boundary": 18,
+  "rank_cases": 900,
+  "saturated_tests": 20,
+  "gain_comparisons": 324,
+  "recovered_gain": "2/533269",
+  "arithmetic": "fractions.Fraction"
+}

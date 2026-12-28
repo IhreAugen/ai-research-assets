@@ -1,0 +1,170 @@
+% AI-assisted research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={When an old measurement stops doing work},pdfauthor={},pdfsubject={Research draft for internal review}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\one}{\boldsymbol 1}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{When an old measurement stops doing work}
+\date{Research draft, December 2026}
+\begin{abstract}
+A particle can remember an earlier position even when that measurement adds exactly zero work to an optimal feedback protocol. For a trap that must return to its origin, we count the independent directions of a Gaussian record that a finite sequence of holds can use. An isolated loss requires an odd number of holds matched to the number of independent old signals. It occurs at most once as the delay varies. A single extra hold removes it. When the record also sets the timing of a change, any finite list of candidate times incurs a loss of order at least the inverse square of the list length, an attainable order. In a two-rate example a choice between just two times extracts more work than arbitrary continuous driving based on the latest position alone.
+\end{abstract}
+\maketitle
+
+Can a better clock replace a measurement? Consider two records of the same trapped particle. They agree on its present position but predict different relaxations. An experimenter who can move the trap once, wait and put it back measures a difference between the ends of a time window. The two predictions can agree on that difference while remaining distinct throughout the window. An experimenter who can move the trap one more time has access to the interior.
+
+The use of history in information machines has been studied with noisy Brownian measurements and two-state feedback \cite{Bauer,BBS}. Delayed position measurements have enabled extraction of work associated with hidden degrees of freedom in a viscoelastic fluid \cite{Muruga}. Other work treats optimized transport, including jumps and memory \cite{SS,Altuve,Loos,Reinalter}, or schedules costly measurements during control \cite{Panizon}. Here the record is complete before the first shift. We ask which of its predictive components a given number of shifts can use, and what becomes possible if the same record can set the clock.
+
+\emph{Experiment.}---In bath energy units take independent overdamped modes
+\begin{align}
+ {\cal H}&=\tfrac12\sum_i (x_i-\sqrt{p_i}u)^2, \qquad X=\sum_i\sqrt{p_i}x_i,\\
+ \dd x_i&=-\lambda_i(x_i-\sqrt{p_i}u)\dd t+\sqrt{2\lambda_i}\,\dd B_i .
+\end{align}
+The distinct rates are positive, the positive $p_i$ sum to one, and the $B_i$ are independent Wiener processes. In a rotated basis the controller translates only the trap of coordinate $X$. Start in equilibrium at $u=0$, with
+\begin{equation}\label{eq:C}
+ C(t)=\E[X(0)X(t)]=\sum_{i=1}^m p_i\ee^{-\lambda_i |t|}.
+\end{equation}
+Observe $Y_j=X(-s_j)+\epsilon_j$ for $0=s_0<s_1<\dots<s_k$. Errors are independent centered Gaussians independent of the process. Denote the variance of the latest error by $\nu$. Wait $d\ge0$, hold levels on $n$ successive intervals with endpoints $0=t_0<\dots<t_n=T$ relative to this start, then return the center to zero. No further readings are taken. All degrees of freedom are even under time reversal. We count the gross mechanical work of trap shifts, including the return. Operating the sensor and erasing its record incur no charges in this comparison.
+
+\emph{How a record pays.}---Let $D_j=X(d+t_{j-1})-X(d+t_j)$ along the uncontrolled process. Define $P=\Cov(Y)$, $H=\Cov(D)$ and $K=\Cov(Y,D)$. Conditional on the record, levels $a$ extract on average
+\begin{equation}\label{eq:work}
+ a^\top K^\top P^{-1}Y-\tfrac12 a^\top H a .
+\end{equation}
+Indeed a jump $\Delta u$ extracts $X\Delta u-\Delta(u^2)/2$. The endpoint terms telescope. A preceding shift of age $t$ adds $[1-C(t)]\Delta u$ to the free mean. Summing over jumps gives the unconditioned covariance $H$ as the quadratic cost. Thus $a=H^{-1}K^\top P^{-1}Y$ is optimal even among nonlinear decisions.
+
+Regress the old readings on the latest one, obtaining $Z_i=Y_i-C(s_i)Y_0/(1+\nu)$, $1\le i\le k$. Write $S=\Cov(Z)$ and $B=\Cov(Z,D)$. The extra expected work relative to using only $Y_0$ is
+\begin{equation}\label{eq:gain}
+ \Delta W=\tfrac12\|S^{-1/2}BH^{-1/2}\|_{\rm F}^2 .
+\end{equation}
+Only the observations are residualized. Keeping $r$ linear channels of the old record retains at most half the sum of the largest $r$ squared singular values, achieved by projection in whitened coordinates \cite{Hotelling}. Thus $\rank B$ counts the old channels needed for full work. This count survives any positive cap on the levels. A lost force direction has a strictly positive cost on a neighborhood of the zero record where the cap is inactive \cite{Notes}.
+
+\begin{figure*}[t]
+\includegraphics[width=.97\textwidth]{memory.pdf}
+\caption{\label{fig:memory}The two ends of a protocol can erase a work signal. (a) Old covariance after a clean latest measurement for rates $(1,2)$, equal weights and $s=T=\log2$. The red points are the ends of a hold at delay $\log(3/2)$. (b) Gain from the old reading for one hold and with a second level starting at relative time $\log(4/3)$. The diamond is strictly above zero. (c) With equal weights, adding rate 5 and then 11 makes the exceptional delay depend on the measurement age. Lines in (c) connect computed points.}
+\end{figure*}
+
+\emph{A one-hold null test.}---With one older reading of age $s$ and a clean latest observation, define
+\begin{equation}
+ g(t)=C(s+t)-C(s)C(t),\quad t\ge0 .
+\end{equation}
+For two or more rates, $g(t)>0$ for $t>0$ by positive covariance of two decreasing functions of the rate. Yet $B=g(d)-g(d+T)$ for a single hold. At two rates $a<b$, the signal is proportional to $\exp(-at)-\exp(-bt)$, so its two endpoint values agree at
+\begin{equation}\label{eq:d}
+ d_*=\frac{1}{b-a}\log\frac{1-\ee^{-bT}}{1-\ee^{-aT}} .
+\end{equation}
+This delay is independent of the age, weights and finite old noise. Even a long list of earlier positions adds zero work there. In Fig.~\ref{fig:memory} the one-hold work is $2/45$. Inserting a single change replaces the zero residual by $(-1,1)/576$ and gives extra work $2/533269$ over the protocol using the latest reading on the same two intervals.
+
+\emph{Counting usable directions.}---Put $r=\min(k,m-\one_{\nu=0})$. For all delays the rank is $\min(r,n)$ with the following sole exception. If $n=r$ is odd and $m>n$, a loss of one direction occurs at a unique positive delay for sufficiently small $\nu$. Precisely, set
+\begin{align}
+ J_j(\lambda)&=\ee^{-\lambda t_{j-1}}-\ee^{-\lambda t_j},\\
+ R_{ij}&=\sum_\alpha p_\alpha \ee^{-(s_i+d)\lambda_\alpha}J_j(\lambda_\alpha),
+ \qquad 0\le i\le n,\\
+ A(d,\nu)&=\det[(1+\nu,C(s_1),\ldots,C(s_n))^\top,R].
+\end{align}
+Use the first $n$ old rows and call the submatrix excluding row zero $R_o$. The threshold is $\nu_c=-A(0,0)/\det R_o(0)>0$. At $\nu=\nu_c$ only zero delay loses a direction. Above it every delay has full available rank. The statement uses the actual $r$ at that noise level. A noisy latest reading can change $r$ itself.
+
+At an interior zero the delay decreases when any control node moves later. It increases when any old measurement is taken earlier, except for a clean latest reading with $m=n+1$, in which case all ages give the same zero. This offers a way to test the two-rate hypothesis with one hold. With clean observations, disjoint brackets of the zero at two ages exclude a two-rate model. More generally the last squared singular value vanishes quadratically near a simple rank loss. With three useful old readings and three holds, two directions remain at the loss. These statements also hold for positive compactly supported rate distributions bounded away from zero, putting $m=\infty$ for infinite support.
+
+\emph{Why the crossing is unique.}---Here is the sign argument for a positive root. A sum of $q$ exponentials has at most $q-1$ real zeros. More sharply, the Laplace transform of a signed measure has at most as many real zeros as its ordered sign changes, counting multiplicities. Multiplying by an exponential at a sign transition and differentiating removes a change, giving the bound by Rolle's theorem \cite{Notes}. Raw minors of $R$ are positive. Expansion over ordered rates pairs two exponential determinants of identical sign, since $J_j$ integrates $\lambda\exp(-\lambda t)$ on the $j$th ordered interval.
+
+At a zero, $Rz=(1+\nu,C(s_1),\ldots,C(s_n))^\top$. The function $h(\lambda)=\exp(-d\lambda)\sum_jz_jJ_j(\lambda)$ satisfies $h(0)=h(\infty)=0$. The residual $h-1$ annihilates the $n+1$ observation exponentials, with mass $\nu$ added at infinity. This requires $n+1$ sign changes, or vanishing at all modes when there are exactly $n+1$ and $\nu=0$. There can be at most $n+1$ roots. Both ends are negative, so $n$ is odd. The coefficients $a_j$ of $h$ at the nodes $d+t_j$ alternate, starting positive.
+
+Take a left null vector $w$ of $R$, with $\psi(\lambda)=\sum_iw_i\exp(-s_i\lambda)$ oriented positive at zero. Then $G(x)=\sum_\alpha p_\alpha\psi(\lambda_\alpha)\exp(-x\lambda_\alpha)$ has equal values on all $n+1$ control nodes. The $n$ intervening zeros of $G'$ require $n$ sign changes of $\psi$, exhausting its possible roots. Thus $w_0=\psi(\infty)<0$ and $G'$ alternates on the nodes, starting positive. Subtract $Rz$ from the first column before differentiating the determinant to find
+\begin{equation}
+ \partial_d A=-\frac{\det R_o}{w_0}\sum_{j=0}^n a_jG'(d+t_j)>0 .
+\end{equation}
+All crossings are upward. The initial sign follows by replacing point exponentials by successive differences. At large delay the slowest rates dominate and give a positive sign. Reference~\cite{Notes} gives the endpoint, rectangular and continuous-spectrum arguments. If the final shift is free instead of returning the trap to its origin, the rank is always $\min(r,n+1)$.
+
+\begin{figure*}[t]
+\includegraphics[width=.975\textwidth]{clocks.pdf}
+\caption{\label{fig:clock}Timing a single intermediate change, with rates $(1,100)$ and slow weight $4/5$. (a) Mean work with the time fixed in advance. The best time moves from about $1.053$ to $0.03483$ when the old record is used. The gold line is an explicit early-or-late policy. The upper dashed line allows arbitrary driving with the latest reading alone. (b) A time specifies a vector of coefficients of two standard normal measurements. The record selects its largest absolute projection. The shaded polygon encloses both signs of the sampled points.}
+\end{figure*}
+
+\emph{A clock driven by memory.}---Allow one intermediate change at a time determined by the record. Let $D=X(d)-X(d+T)$ and $D_t=X(d)-X(d+t)$ in free relaxation. Remove the regression on the whole contrast, $Q_t=D_t-\Cov(D_t,D)D/\Var(D)$. With the record in independent standard coordinates $U$, the extra conditional work above one hold is
+\begin{equation}\label{eq:curve}
+ (v(t)^\top U)^2,\qquad
+ v(t)=\frac{\Cov(U,Q_t)}{\sqrt{2\Var(Q_t)}} .
+\end{equation}
+This follows by diagonalizing the cost in Eq.~\eqref{eq:work} in the two orthogonal contrasts. For a single measurement all directions coincide. The time of maximum work is independent of that measurement.
+
+For at least two rates and two readings, the situation changes sharply. Let $W_*$ allow free choice of $t$ from the record, and $W_N$ allow the best list of $N$ times chosen before observing the record, then the best choice from that list. For constants depending on the experiment,
+\begin{equation}
+ 0<c N^{-2}\le W_*-W_N\le C_1 N^{-2}.
+\end{equation}
+The upper bound follows by Taylor expansion at the best time. The squared score extends smoothly to both endpoints. For the lower bound, the normalized curve has $v'(t)\ne0$ at every interior time \cite{Notes}. On a set of record directions with positive area the best score is bounded away from zero. A candidate time within $\eta$ of this score must have directional derivative of order at most $\sqrt\eta$. Hence the record direction lies in a thin band nearly orthogonal to $v'(t)$, of area at most a constant times $\sqrt\eta$. For sufficiently small $\eta$ of order $N^{-2}$, the union of $N$ bands misses a fixed fraction of the directions.
+
+\emph{A strict comparison.}---Take two rates $(1,100)$, weights $(4/5,1/5)$, duration $T=2$, old age $s=(\log100)/99$ and $d$ from Eq.~\eqref{eq:d}. Both readings are clean. With one hold the old reading is useless. With two holds and a fixed time, optimizing that time separately for each record type increases the work by $8.52\%$ when the older reading is available. The work curves have quite different maxima [Fig.~\ref{fig:clock}(a)].
+
+Take $U_0=Y_0$ and $U_1=[Y_1-C(s)Y_0]/\sqrt{1-C(s)^2}$. Use an early change at $7/200$ if $|U_1|>|U_0|$, otherwise a late one at $21/20$. Set both levels using the full record. In the early region the second moments of $U_1$ and $U_0$ weighted by the event are $1/2+1/\pi$ and $1/2-1/\pi$, respectively, and the cross term integrates to zero. This elementary rule already outperforms a controller with the latest reading and completely unrestricted timing and number of shifts.
+
+\begin{table}[b]
+\caption{\label{tab:work}Work in bath energy units for Fig.~\ref{fig:clock}. All entries are outward bounds rounded to seven decimals. The magnitude rule is a feasible value. Other rows are optima within the indicated classes.}
+\begin{ruledtabular}
+\begin{tabular}{llrr}
+Record & Control & Lower & Upper\\
+\hline
+Either & One hold & .2089899& .2089900\\
+Latest & Two, fixed time & .2403718& .2403719\\
+Both & Two, fixed time & .2608399& .2608400\\
+Latest & Continuous & .2709862& .2709863\\
+Both & Magnitude rule & .2716773& .2716774\\
+Both & Two, adaptive time & .2748920& .2748922\\
+Both & Continuous & .3427847& .3427848\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For the optimum with free choice of one intermediate time, take the symmetric convex hull of the curve in Eq.~\eqref{eq:curve}. The extra work is the mean squared support function at $U$. For two readings this gives a planar construction [Fig.~\ref{fig:clock}(b)]. With a polygon of vertices $p_i$ and exterior angles $\alpha_i$, integrating over the sectors of record directions gives
+\begin{equation}
+ \frac{\sum_i|p_i|^2\alpha_i+\sum_i\det(p_i,p_{i+1})}{2\pi}.
+\end{equation}
+We enclose the entire curve by interval bounds on its chords and the two short endpoint layers. The resulting interval for total work is $[0.274892089735,0.274892144025]$. No finite grid of times alone gives this upper bound.
+
+\emph{Continuous benchmark.}---Let $\xi$ denote the signed shift measure of a bounded variation protocol, including boundary jumps, and let $b(t)$ be the free mean predicted from the available record. For $\int\dd\xi=0$ the conditional work is
+\begin{equation}
+ \int b\,\dd\xi-\tfrac12\iint C(t-s)\,\xi(\dd t)\xi(\dd s).
+\end{equation}
+The quadratic kernel is strictly positive. The optimum solves $C*\xi=b+\mathrm{const}$ on the interval. For $m$ rates, use two endpoint atoms and an interior density combining a constant with exponentials of both signs for every positive root of
+\begin{equation}
+ \sum_i\frac{p_i\lambda_i}{\lambda_i^2-\beta^2}=0 .
+\end{equation}
+One such root lies in each gap. Convolving this density leaves only a constant and the $2m$ boundary exponentials. Matching their coefficients and imposing zero mass gives a nonsingular linear system of order $2m+1$. This constructs the full optimum without extrapolation from a discrete grid.
+
+On a uniform mesh of spacing $h$, the work lost relative to this optimum is
+\begin{equation}
+ \frac{h^2}{12}\sum_i p_i\lambda_i
+       \int_0^T\|u_*'(t)\|^2\dd t+o(h^2),
+\end{equation}
+where $u_*$ is the vector of optimal levels multiplying independent standard coordinates, with derivatives taken in the interior. The coefficient follows from bin averaging and compactness of the smooth part of the cost \cite{Notes}. Mesh size here controls the number of changes actually made, a different resource from the number of possible times for one change.
+
+\emph{Outlook.}---The advantage in Table~\ref{tab:work} survives a comparison against the entire latest-only control class. Its scale makes precision important. In $524288$ simulated runs the standard error for the magnitude rule is about $0.00090$, larger than its advantage of $0.00069$. The strict comparison relies on outward arithmetic, while trajectories check how the shifts do work. A direct experimental test can start with the larger timing shift of Fig.~\ref{fig:clock}. Correlated readout errors, inertial oscillations and measurements taken during control require different arguments.
+
+\begin{thebibliography}{10}
+\bibitem{Bauer} M. Bauer, D. Abreu, and U. Seifert,
+\href{https://doi.org/10.1088/1751-8113/45/16/162001}{J. Phys. A \textbf{45}, 162001 (2012)}.
+\bibitem{BBS} M. Bauer, A. C. Barato, and U. Seifert,
+\href{https://doi.org/10.1088/1742-5468/2014/09/P09010}{J. Stat. Mech. (2014) P09010}.
+\bibitem{Muruga} L. Muruga, F. Ginot, S. A. M. Loos, and C. Bechinger,
+\href{https://doi.org/10.1038/s41567-026-03442-w}{Nat. Phys. (2026)}.
+\bibitem{SS} T. Schmiedl and U. Seifert,
+\href{https://doi.org/10.1103/PhysRevLett.98.108301}{Phys. Rev. Lett. \textbf{98}, 108301 (2007)}.
+\bibitem{Altuve} O. Paredes-Altuve, E. Medina, and P. J. Colmenares,
+\href{https://doi.org/10.1103/PhysRevE.94.062111}{Phys. Rev. E \textbf{94}, 062111 (2016)}.
+\bibitem{Loos} S. A. M. Loos, S. Monter, F. Ginot, and C. Bechinger,
+\href{https://doi.org/10.1103/PhysRevX.14.021032}{Phys. Rev. X \textbf{14}, 021032 (2024)}.
+\bibitem{Reinalter} L. F. Reinalter, S. Scheurer, and C. Bechinger,
+\href{https://arxiv.org/abs/2612.36865}{arXiv:2612.36865 (2026)}.
+\bibitem{Panizon} E. Panizon, \href{https://doi.org/10.1103/85qf-nwj5}{Phys. Rev. E \textbf{114}, 034144 (2026)}.
+\bibitem{Hotelling} H. Hotelling, \href{https://doi.org/10.1093/biomet/28.3-4.321}{Biometrika \textbf{28}, 321 (1936)}.
+\bibitem{Notes} See the accompanying \emph{Work from dated measurements, proofs and independent checks}, with the numerical data and reproducible certificates.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,462 @@
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{amsthm,booktabs,xcolor,graphicx}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Work from dated measurements, proofs and checks},pdfauthor={}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\cN}{\mathcal N}
+\setlength{\emergencystretch}{1.75em}
+\begin{document}
+\title{Work from dated measurements, proofs and independent checks}
+\date{Research draft, December 2026}
+\begin{abstract}
+A dated record predicts a free relaxation. The net work of moving a harmonic trap out and back depends on differences along that relaxation. We count the independent directions of the record accessible to a fixed sequence of holds, prove uniqueness of the exceptional delay, and determine how the delay moves. When the controller can also choose the time of an intermediate change, we prove strict gains and a sharp order of approximation by a finite set of times. A finite linear system gives a continuous-control benchmark. The last sections describe exact, interval and statistical checks of a comparison across these control classes.
+\end{abstract}
+\maketitle
+
+\section{Equilibrium model and work convention}
+Set the bath energy $k_{\rm B}T_{\rm bath}$ to one. The duration of control is $T>0$. Let $\lambda_i>0$ be distinct rates in increasing order and let $p_i>0$ sum to one. With independent standard Wiener processes, use
+\begin{equation}
+ {\cal H}(x,u)=\tfrac12\sum_{i=1}^m(x_i-\sqrt{p_i}u)^2,\qquad
+ \dd x_i=-\lambda_i(x_i-\sqrt{p_i}u)\,\dd t+\sqrt{2\lambda_i}\,\dd B_i,\qquad X=\sum_i\sqrt{p_i}x_i .
+\end{equation}
+At fixed $u$ these are reversible, overdamped, even coordinates. An orthogonal rotation puts $X$ first and leaves the stiffness matrix equal to the identity. Only the center of the first coordinate moves. In this representation the mobility can be nondiagonal. With $u=0$ in equilibrium, $X$ is centered Gaussian with
+\begin{equation}
+ C(t)=\int\ee^{-\lambda |t|}\,\rho(\dd\lambda),\qquad \rho=\sum_i p_i\delta_{\lambda_i}.
+\end{equation}
+The fixed-grid and timing results below also apply to a positive probability measure $\rho$ on a compact subset of $(0,\infty)$, with $m=\infty$ for infinite support. For that extension the model is specified directly by the stationary Gaussian signal and the mean response below. Positive finite mixtures converge to these covariances and responses on bounded time intervals. The continuous optimal protocol constructed later assumes finite $m$.
+
+Measure $Y_i=X(-s_i)+\epsilon_i$, where $0=s_0<s_1<\dots<s_k$. The independent centered Gaussian errors are independent of the signal, with variances $\nu\ge0$ at $i=0$ and $0\le\nu_i<\infty$ otherwise. Wait $d\ge0$ before acting. All later decisions are functions of this record, possibly with independent randomization. There are no further observations. An instantaneous shift takes place after the measurement when $d=0$. At the end the center is returned to zero. Free relaxation can follow. The time reverse of a prescribed branch reverses its center history and the even coordinates. Nothing in the argument assigns equilibrium probabilities to a reversed feedback decision.
+
+Write $\xi=\dd u$ on $[0,T]$ including both boundary jumps, so $\int\xi=0$. At a jump $u_-\to u_+$ the extracted work is $X(u_+-u_-)-(u_+^2-u_-^2)/2$. The continuous portion contributes $(X-u)\,\dd u$. For a fixed record let $b(t)$ denote the predicted \emph{uncontrolled} mean of $X(d+t)$. A shift at $v$ adds $[1-C(t-v)]\,\xi(\dd v)$ to that mean for $v<t$. The quadratic endpoint terms telescope, and symmetrizing the response yields
+\begin{equation}\label{eq:work}
+ \W(\xi\mid Y)=\int b(t)\,\xi(\dd t)
+       -\tfrac12\iint C(t-v)\,\xi(\dd t)\xi(\dd v).
+\end{equation}
+Indeed the constant kernel integrates to zero and $1-C(0)=0$. This also holds for finite signed measures by dominated integration. We count gross extracted mechanical work. Measurement costs, clock costs and memory erasure are outside this convention.
+
+\clearpage
+\section{Fixed times and linear memory}
+At relative times $0=t_0<\dots<t_n=T$ hold $u=a_j$ on $[t_{j-1},t_j)$ and reset at $T$. Introduce the free contrasts $D_j=X(d+t_{j-1})-X(d+t_j)$, $P=\Cov(Y)$, $K=\Cov(Y,D)$ and $H=\Cov(D)$. A jump sum in Eq.~\eqref{eq:work} is the same as
+\begin{equation}
+ a^\top K^\top P^{-1}Y-\tfrac12 a^\top H a .
+\end{equation}
+Each sampled covariance is positive definite. For a single rate the one-step independent innovation has variance $1-\exp(-2\lambda\Delta t)>0$ and mixtures preserve positivity. Differencing the future samples has full row rank. Thus the optimum over \emph{all} measurable choices of levels is unique almost surely and equals
+\begin{equation}
+ a_*=H^{-1}K^\top P^{-1}Y,\qquad W_{\rm all}=\tfrac12\tr(P^{-1}KH^{-1}K^\top).
+\end{equation}
+Write $Y_o=(Y_1,\ldots,Y_k)^\top$, $c_i=C(s_i)$ for $1\le i\le k$, $Z=Y_o-cY_0/(1+\nu)$ and $S=\Cov(Z)$. The independent residual $Z$ is the part of the old record left after the latest reading. Define
+\begin{align}
+ J_j(\lambda)&=\ee^{-\lambda t_{j-1}}-\ee^{-\lambda t_j},
+ &B_{ij}=\Cov(Z_i,D_j)&=\int\left(\ee^{-s_i\lambda}-\frac{c_i}{1+\nu}\right)\ee^{-d\lambda}J_j(\lambda)\,\rho(\dd\lambda), \\
+ L&=S^{-1/2}BH^{-1/2},&
+ W_{\rm all}-W_0&=\tfrac12\|L\|_{\rm F}^2 .
+\end{align}
+Here $W_0$ uses only $Y_0$. $H$ is the unconditioned quadratic cost. The singular values are canonical correlations of $Z$ and the free contrasts, with only the old record residualized. Residualizing the contrasts as well would give a different work formula.
+
+\begin{prop}[How many measurements matter]\label{prop:memory}
+If one can retain $Y_0$ and $r$ linear scalars of the old record, the maximum excess work is half the sum of the largest $r$ squared singular values of $L$, padding with zeros. In particular $\rank B$ is the least number of such scalars preserving the optimum. This last count still holds under any common level constraint containing a ball about zero, provided the constraint is closed and convex.
+\end{prop}
+\begin{proof}
+Whitening $Z$ turns compression into orthogonal projection onto a subspace $U$ of dimension at most $r$. The gain becomes $\tr(\Pi_U LL^\top)/2$. In an eigenbasis of $LL^\top$ the diagonal of $\Pi_U$ lies in $[0,1]$ and sums to $\dim U$, proving the maximum. Independent randomization cannot improve a conditional maximum.
+
+For the constraint, let $F(h)=\max_a\{a^\top h-a^\top Ha/2\}$ over the allowed set. This convex function equals $h^\top H^{-1}h/2$ near zero. Discarding part of $Z$ replaces $h$ by its conditional mean. If the discarded part has nonzero image under the linear force map, it contributes an independent nondegenerate Gaussian on a nonzero subspace. There is positive probability that the retained mean lies near zero. On that event the discarded Gaussian visits a segment of strict curvature in the ball, so the supporting-plane inequality is strict in expectation. Conversely, preserving the force preserves every conditional optimization. The same proof applies to a level box with any positive cap. It concerns the number of \emph{linear} channels, with arbitrary decoding, and says nothing about the precision or bit cost of storing a scalar.
+\end{proof}
+
+\paragraph{Why the reset matters.}
+If the final center is free, arbitrary jumps at all $n+1$ times are allowed. The quadratic kernel in Eq.~\eqref{eq:work} is unchanged, because the endpoint energy term exactly cancels the constant part of the response. Now the span of the $J_j$ is replaced by the $n+1$ point exponentials. The rank becomes $\min(k,n+1,m-\one_{\nu=0})$ for all delays, as shown below. A final free shift need not model a reusable cycle.
+
+\clearpage
+\section{A rank theorem for the reset experiment}
+Put $r=\min\{k,m-\one_{\nu=0}\}$, with no subtraction needed for infinite support. If $r=0$ the old record never helps. The following includes the case of many readings on few modes.
+
+\begin{thm}[The exceptional delay]\label{thm:rank}
+Normally $\rank B=\min(r,n)$. A loss is possible only if $n=r$ is odd and $m>n$. In that case take the first $n$ old ages and set $s_0=0$. Define the $(n+1)\times n$ raw matrix $R$, the first column $b_\nu$, and an augmented determinant by
+\begin{equation}\label{eq:aug}
+ R_{ij}=\int\ee^{-(s_i+d)\lambda}J_j(\lambda)\,\rho(\dd\lambda),\qquad
+ b_\nu=(1+\nu,C(s_1),\ldots,C(s_n))^\top,\qquad
+ A(d,\nu)=\det[b_\nu,R].
+\end{equation}
+Write $R_o$ for $R$ without row zero. The threshold is $\nu_c=-A(0,0)/\det R_o(0)>0$. If $\nu<\nu_c$, exactly one $d_*>0$ gives rank $n-1$. At equality the loss occurs only at $d_*=0$. Above threshold there is no loss. Each zero is simple, with $\partial_d A>0$. The variance of an older reading does not move the zero.
+
+For a positive zero, increasing the latest variance or delaying any one of the $t_1,\ldots,t_n$ strictly decreases $d_*$. Increasing an age $s_i$ strictly increases $d_*$ except in the noiseless saturated case $m=n+1$, where the zero is independent of all the ages and all positive weights. Changes preserve the order of the times. Sensitivities at a boundary refer to the continuation of the simple root.
+\end{thm}
+
+\subsection{Two facts about exponentials}
+We give the details of the sign arguments to deal with continuous spectra and endpoint noise. For increasing exponents an exponential sum of $q$ distinct terms has at most $q-1$ real zeros counted with multiplicity, unless identically zero. Divide by one term, differentiate, and use Rolle's theorem inductively. The determinant $[\exp(-x_i y_j)]$ at strictly increasing real lists of length $q$ has sign $(-1)^{q(q-1)/2}$. It cannot vanish and the sign follows by letting the $x_i$ coalesce and evaluating the derivative determinant. The same sign applies with a last $y_j=+\infty$ if $x_1=0$ and $x_2>0$, by expansion in the last column.
+
+We also need the following variation bound. For a nonzero compactly supported signed measure with $h$ ordered sign changes the Laplace transform has at most $h$ real zeros with multiplicity. For $h=0$ this is immediate. At a sign transition choose a separating point $\lambda_*$, multiply the transform by $\exp(\lambda_* x)$ and differentiate. The measure acquires the factor $\lambda_*-\lambda$, removing at least one transition. Rolle's theorem gives the result. Sign changes ignore zeros, and a point separating two open sign intervals may be taken at a common boundary. All applications here have finitely many transitions. This argument also proves the rule for finite sums with the sharper bound of the number of changes of coefficient sign.
+
+If a signed measure annihilates $q$ ordered exponentials including the constant, it must have at least $q$ sign changes, unless zero. This remains true with an extra atom at $+\infty$ which is seen only by the constant. Indeed, $q-1$ positive ages already require $q-1$ finite changes. If the finite transform has exactly $q-1$ changes in its measure, its $q-1$ positive zeros are simple and exhaust the bound. At zero its sign is that of the last finite sign block, by continuation to large negative arguments. Cancellation by the extra atom then adds a change. If the finite part vanishes the constant enforces the same for the atom. Large-argument signs here follow by bounding the mass in a nonzero part of the outer sign block against the exponentially smaller opposite part.
+
+\clearpage
+\subsection{The rectangular cases}
+For any $q\le m$, any ordered $q$ observation rows and $q$ ordered disjoint intervals give a strictly positive raw minor. To see this, write
+\begin{equation}
+ J_j(\lambda)=\lambda\int_{t_{j-1}}^{t_j}\ee^{-u\lambda}\,\dd u .
+\end{equation}
+Expand the determinant under the integral and order the $q$ rates. Its integrand is the product of two exponential determinants of the same sign, integrated over the selected time intervals, times positive factors. Permuting rates accounts for all terms of the expansion. Ties contribute zero. This determinant argument works for a discrete or continuous measure. The point-exponential matrix has the same property without the factors $\lambda$.
+
+For $\nu>0$ add a virtual rate at $+\infty$ of mass $\nu$ when fitting the observation rows. It has unit coefficient in the latest reading, zero in all old readings, and zero in \emph{every} control contrast, including at $d=0$. This is just a device for representing the latest independent noise. In the real rate space consider the rows
+\begin{equation}
+ g_i(\lambda)=\ee^{-s_i\lambda}-C(s_i)/(1+\nu).
+\end{equation}
+Any $q\le r$ such rows are independent on the real support. A nontrivial linear combination has at most $q$ real roots. This settles $q<m$. If $q=m$ and $\nu>0$, vanishing on all real modes forces its constant coefficient to vanish by integration against the augmented measure. That leaves at most $m-1$ roots. With $\nu=0$ the rows have mean zero on the real support. These facts give row dimension precisely $r$. We may reduce to the first $r$ rows in the saturated cases.
+
+If $n\ge m$ the contrast vectors span the full real space by the determinant sign above. If $r<n<m$, a nontrivial row null vector would give a nonzero combination $g$ of $r$ residual rows such that
+\begin{equation}\label{eq:G}
+ G(x)=\int g(\lambda)\ee^{-x\lambda}\,\rho(\dd\lambda)
+\end{equation}
+is constant on the $n+1$ nodes $d+t_j$. Thus $G'$ has at least $n$ distinct zeros. The signed measure $-\lambda g\,\rho$ has at most $r$ changes, a contradiction.
+
+If $n<r$ and a nonzero vector $z$ annihilates all residual rows from the right, put
+\begin{equation}
+ h(\lambda)=\ee^{-d\lambda}\sum_{j=1}^n z_j J_j(\lambda),\qquad f=\frac{\int h\,\dd\rho}{1+\nu}.
+\end{equation}
+Assign $h(+\infty)=0$ for the virtual rate. Then $h-f$ annihilates the $r+1$ observation exponentials on the augmented measure. It has at most $n+1$ sign changes, using the exponential zero bound for $d>0$ or at most $n$ finite zeros and one extra transition for $d=0$. Hence it must vanish on that support. For $\nu>0$ this forces $f=0$, impossible by raw independence. For $\nu=0$, $m\ge r+1>n+1$, also impossible. For free final center take any $q=\min(r,n+1)$ raw point columns and $q$ residual rows. A column dependence would now give $h-f$ with at most $q$ changes, including the possible extra transition when a point time is zero. Vanishing is again impossible by $m\ge q+1$ in the noiseless case, or by the virtual atom and raw independence otherwise. This proves the free-center statement.
+
+\paragraph{What remains.}
+Take $n=r<m$. Subtract row zero times $C(s_i)/(1+\nu)$ from each old row in Eq.~\eqref{eq:aug}. Then $A=(1+\nu)\det B$ on this square selection. At a zero $b_\nu=Rz$ uniquely, and the residual rank is exactly $n-1$ because $R_o$ is invertible. The case $n=r=m$ was already settled by the full real span.
+
+\clearpage
+\subsection{An orientation shared by all singular delays}
+Let $A=0$. With $h$ defined from $z$ as above, $h-1$ annihilates all $n+1$ observation exponentials. For $d>0$ it is negative at rate zero and in the limit of infinite rate, with at most $n+1$ zeros. If the residual measure is nonzero, it has at least $n+1$ sign changes. In the special case in which it vanishes on the support, $\nu=0$ and $m=n+1$ distinct real rates already give $n+1$ roots. Either way these are all the roots, all simple and positive. Thus $n$ is odd. Expand
+\begin{equation}
+ h(\lambda)=\sum_{j=0}^n a_j\ee^{-(d+t_j)\lambda},\qquad
+ a_0=z_1,\quad a_j=z_{j+1}-z_j\ (0<j<n),\quad a_n=-z_n .
+\end{equation}
+By the sharp variation bound the coefficients $(-1,a_0,\ldots,a_n)$ alternate strictly. If $d=0$, the finite function has at most $n$ zeros, ruling out a noiseless zero. For $\nu>0$ there must be $n$ finite changes and a last change to the negative virtual residual. Hence $n$ is odd and $(a_0-1,a_1,\ldots,a_n)$ alternates, starting positive. In both cases $(-1)^j a_j>0$.
+
+Choose the left null vector $w$ of $R$ with $g(\lambda)=\sum_{i=0}^n w_i\exp(-s_i\lambda)$ positive at rate zero. To justify the normalization, $G$ in Eq.~\eqref{eq:G} takes a common value at the $n+1$ control nodes. The $n$ Rolle zeros of $G'$ require $n$ sign changes of $g$ on the real support. This exhausts its roots and gives $w_0=g(+\infty)<0$ for odd $n$. All the Rolle zeros are simple. The sign of $G'$ far to the right is negative, since the first sign block of $g$ is positive. Consequently $(-1)^jG'(d+t_j)>0$ for every $j$. We obtain
+\begin{equation}\label{eq:orient}
+ \partial_d A=-\frac{\det R_o}{w_0}\,w^\top(\partial_dR)z
+   =-\frac{\det R_o}{w_0}\sum_{j=0}^n a_jG'(d+t_j)>0.
+\end{equation}
+Indeed subtract $Rz$ from the first column while keeping $z$ fixed at its root value. That column vanishes and its cofactor vector is $(\det R_o/w_0)w$. This proof covers a zero at the left endpoint as well. Replacing the derivative in Eq.~\eqref{eq:orient} by a single node derivative retains exactly the corresponding positive term. No pair of distinct zeros can both be upward crossings without another zero between them which is not such a crossing.
+
+\subsection{Existence and the noise threshold}
+At $d=0$ and $\nu=0$, expansion over ordered sets of $n+1$ rates gives a product of an observation determinant and the determinant on $(1,J_1,\ldots,J_n)$. Replacing point exponentials at $t_0,\ldots,t_n$ by these columns multiplies the latter by $(-1)^n$. Hence $\operatorname{sgn}A(0,0)=(-1)^n$. For every $d$, $A(d,\nu)=A(d,0)+\nu\det R_o(d)$ with $\det R_o>0$.
+
+For finite $m>n$, expand only the $n$ raw columns over their ordered rates $x_1<\dots<x_n$. At large $d$ the first $n$ rates dominate via $\exp(-d\sum x_i)$. In the remaining observation determinant expand $b_\nu$ as an integral of observation columns plus the possible virtual column. Any nonzero term places a larger rate in the first column. Moving it to the end takes $n$ transpositions. Multiplication by the sign of the contrast determinant gives total sign
+\begin{equation}
+ (-1)^{n+n(n+1)/2+n(n-1)/2}=+1 .
+\end{equation}
+At least one such term is present. Thus $A$ is eventually positive. Together with Eq.~\eqref{eq:orient} this proves exactly the existence and threshold assertions.
+
+\clearpage
+\subsection{Infinite support, sensitivity and resolution}
+For completeness take the coordinatewise lower edge $\alpha$ of the ordered $n$-tuples in the support. Starting at the smallest support point, take successive smallest unused points as long as the last one is isolated on its right. If a point is accumulated from the right, repeat it to the end. Ordered tuples have $x_i\ge\alpha_i$, and every neighborhood of $\alpha$ contains distinct tuples of positive product measure. Divide the observation determinant
+\begin{equation}
+ \det[b_\nu,v(x_1),\ldots,v(x_n)],\qquad v(x)_i=\ee^{-s_ix},
+\end{equation}
+by $\prod_{i<j}(x_j-x_i)$. It extends continuously to ties by successive divided differences, or by Taylor expansion followed by column subtraction. At a tie of multiplicity $j$ the columns are successive derivatives up to order $j-1$ divided by the corresponding factorials, with positive cross-group denominators. For a further distinct real rate the confluent determinant is nonzero, by the exponential zero bound with multiplicities. Its sign follows by continuity. At $\alpha$, every support point absent from the tuple lies to its right, so the normalized integral against the extra real rate has the same strict sign as the finite leading term after multiplication by the contrast sign. A possible virtual contribution has the same sign by expansion at row zero. Hence the integrand has positive sign in a neighborhood of $\alpha$ for distinct tuples. Outside this neighborhood $\sum x_i\ge\sum\alpha_i+\eta$ for some $\eta>0$. A smaller open set of distinct tuples with sum below $\sum\alpha_i+\eta/2$ supplies a strictly positive integral with slower exponential decay. All remaining determinants are bounded. This proves eventual positivity without assuming a spectral gap between successive rates.
+
+At a positive zero put $F(s)=\int(1-h)\exp(-s\lambda)\,\dd\rho$. If the real residual vanishes, then $m=n+1,\nu=0$ and $h=1$ at every mode. The linear system for $z$ on those modes is independent of ages and weights. Conversely, in this case the $n+1$ raw observation exponentials are independent, so the real residual necessarily vanishes.
+Otherwise $F(s_i)=0$ for $i=1,\ldots,n$, $F(0)=-\nu$, and $F(s)$ is positive for sufficiently large positive $s$. For the last claim, $1-h$ starts positive and has at most $n+1$ roots. The required $n+1$ changes on the augmented support exhaust its transitions, including a possible final transition to the positive virtual value. Thus the first nonzero real block is positive. The same reasoning covers the boundary zero with $n$ finite changes. For $\nu=0$ the zero at $0$ and the $n$ positive zeros exhaust the transform bound. For $\nu>0$ the opposite signs at $0$ and at large $s$ force an odd number of positive zeros counted with multiplicity. This number is at most $n+1$, hence exactly $n$. In particular $\operatorname{sgn}F'(s_i)=(-1)^{n-i}$.
+The cofactor of the first column in row $i$ has sign $(-1)^i$ by the raw minor test. Substituting $b_\nu-Rz$ and differentiating in $s_i$ gives $\partial_{s_i} A<0$. The remaining sensitivities now follow from Eq.~\eqref{eq:orient} and $\partial_\nu A=\det R_o$. A noise perturbation in a saturated system can also increase $r$ when $k>n$. In that case the selected square zero continues, but the full matrix immediately has rank $n$.
+
+\paragraph{From a crossing to a work loss.}
+For a square selection $k=n$ the squared smallest singular value of $L$, divided by two, is the cost of dropping one optimally chosen linear channel. At $d_*$ the other $n-1$ singular values $\sigma_j$ are positive. Consequently
+\begin{equation}
+ \lim_{d\to d_*}\frac{\sigma_n(d)^2}{2(d-d_*)^2}
+ =\frac{(\partial_d A)^2}{2(1+\nu)^2\det S\,\det H\,\prod_{j<n}\sigma_j^2}\bigg|_{d_*}.
+\end{equation}
+The empty product is one. If every correlation value has absolute error at most $\eps$ with $\nu$ known, each entry of $[b_\nu,R]$ changes by at most $2\eps$. Telescoping products in each determinant term bounds its error by
+$2\eps(n+1)!(n+1)(1+\nu+2\eps)^n$.
+Opposite signs outside these error bands bracket the unique zero. A small measured determinant within its error band alone cannot identify a zero.
+
+
+\clearpage
+\section{A single hold and a clock chosen from the record}
+With a clean latest reading and one older reading of age $s$ the predicted old signal is proportional to $g(t)=C(s+t)-C(s)C(t)$. A hold sees the difference $g(d)-g(d+T)$. For two rates $a<b$,
+\begin{equation}
+ g(t)=p_1p_2(\ee^{-as}-\ee^{-bs})(\ee^{-at}-\ee^{-bt}),\qquad
+ d_*=\frac{1}{b-a}\log\frac{1-\ee^{-bT}}{1-\ee^{-aT}} .
+\end{equation}
+At $d_*$ all old readings are useless for that hold. A single additional interior level restores one work direction. For three or more rates and a clean latest reading, two distinct old ages cannot both be lost for the same hold. For a single old reading and $m>1$, the threshold of Theorem~\ref{thm:rank} is
+\begin{equation}
+ \nu_c=\frac{C(s)[1-C(T)]}{C(s)-C(s+T)}-1.
+\end{equation}
+For rates $(1,2)$ and equal masses, $T=s=\log 2$ gives $d_*=\log(3/2)$ and $\nu_c=1/14$. With noiseless readings the old variance is $55/64$, the common one-hold work is $2/45$, and inserting a change at $t=\log(4/3)$ gives the residual row $(-1,1)/576$. The gain relative to the latest-only two-hold protocol is exactly $2/533269$. The calculation in \texttt{certify.py} uses rational decay factors and verifies both the full and residual calculations.
+
+\begin{center}\includegraphics[width=.96\linewidth]{memory.pdf}\end{center}
+\noindent\textbf{Reading the example.}
+The red points have equal old signal but the green diamond has larger signal. The central graph magnifies the low-gain region. The old component of the optimal strategy can change sign near the zero, while the work gain is always nonnegative. The right graph uses the same duration with successive equal-weight spectra $(1,2)$, $(1,2,5)$ and $(1,2,5,11)$. Disjoint error-certified root brackets for two ages exclude the two-rate explanation within this model. Instrumental offsets, measurement noise and a distribution of unknown delays can invalidate that inference.
+
+\subsection{One intermediate time}
+Allow a middle time $0<t<T$ to depend on the record, with two levels chosen at the same time as the clock. Use whitened standard normal coordinates $Z_*=P^{-1/2}Y$ of dimension $k+1$. Put $D=X(d)-X(d+T)$, $D_t=X(d)-X(d+t)$ and
+\begin{align}
+ V&=2[1-C(T)],& X_t&=1-C(t),& Y_t^*&=1-C(T-t),\\
+ q(t)&=(X_t+V/2-Y_t^*)/V,& D_*(t)&=2X_t-q(t)^2V,&
+ v(t)&=\frac{\Cov(Z_*,D_t-qD)}{\sqrt{2D_*(t)}} .
+\end{align}
+The variance $D_*$ is strictly positive in the interior. Orthogonalizing the two contrasts shows that the optimal conditional work equals the one-hold score plus $(v(t)^\top Z_*)^2$. For a compact set of allowed times, the smallest maximizing time is a measurable choice by continuity, setting $v(0)=v(T)=0$. Thus for any set of times $M$ the extra work above one hold is the expected squared support function of the closed convex hull of $\{\pm v(t):t\in M\}$ at a standard normal. A single reading only scales this curve by one normal coordinate, so choosing the clock adaptively has no advantage.
+
+\clearpage
+\subsection{Can a finite list of times ever be optimal?}
+We prove a nonvanishing derivative fact for the above curve. The normalization by the work cost is essential. Simply checking selected determinants before normalization does not prove this assertion.
+
+\begin{lem}\label{lem:velocity}
+For at least two rates and at least one old reading, $v'(t)\ne0$ at every interior $t$, with arbitrary finite independent measurement variances and any $d\ge0$.
+\end{lem}
+\begin{proof}
+Use $x=t$, $y=T-t$, $X=X_t$, $Y=Y_t^*$ locally, $U_\lambda=1-\exp(-x\lambda)$, $V_\lambda=1-\exp(-y\lambda)$ and angular brackets for integration in $\rho$. Write
+\begin{equation}
+ M=\langle U_\lambda V_\lambda\rangle=X+Y-V/2,\quad
+ a=\langle\lambda\ee^{-x\lambda}\rangle,\quad b=\langle\lambda\ee^{-y\lambda}\rangle,\quad
+ \begin{pmatrix}2X&-M\\-M&2Y\end{pmatrix}
+ \binom{r}{s}=\binom{a}{b}.
+\end{equation}
+Here $r,s>0$ are local coefficients, unrelated to the rank or ages. Differentiating the numerator and denominator of $v$ gives $r=q'+(1-q)D_*'/(2D_*)$ and $s=q'-qD_*'/(2D_*)$, equivalent to this system. Apart from the positive normalization and invertible whitening, the derivative consists of transforms at $d+s_i$ of
+\begin{equation}
+ \phi(\lambda)=\lambda\ee^{-x\lambda}-r U_\lambda-s\ee^{-x\lambda}V_\lambda,\qquad
+ \langle\phi\rangle=rX-sY.
+\end{equation}
+After division by $\lambda\exp(-x\lambda)$ the function becomes
+\begin{equation}
+ H_*(\lambda)=1-r\int_0^x\ee^{u\lambda}\,\dd u-s\int_0^y\ee^{-u\lambda}\,\dd u .
+\end{equation}
+It is strictly concave. Two positive roots require $rx+sy>1$ and $sy^2>rx^2$. If there are fewer, the derivative cannot vanish. Indeed $\phi$ cannot vanish on the whole support and its transform has at most one zero. We now show that in the two-root case $\langle\phi\rangle>0$.
+
+If $x\ge y$, the two necessary inequalities would give $sy>x/(x+y)\ge1/2$. In fact $sy<1/2$. To see this put $Z=\langle V_\lambda^2\rangle$. The ratio $U_\lambda/V_\lambda$ decreases weakly with $\lambda$ by logarithmic differentiation. Hence $M/X\le Z/Y$ by negative covariance with the increasing $V_\lambda$ under weights $V_\lambda\,\dd\rho/Y$. Pointwise $2y\lambda\ee^{-x\lambda}<(1+\ee^{-x\lambda})V_\lambda$ since $\sinh(y\lambda)>y\lambda$. Thus $2ya+M<2Y$. Also $2(Y-yb)> Z$ by the same inequality at $x=y$. Consequently $M(2ya+M)<4X(Y-yb)$, equivalent to the asserted bound on $sy$.
+
+If $x<y$, again put $Z=\langle V_\lambda^2\rangle$ and write $\tau=x/y$. Concavity in duration implies $U_\lambda\ge\tau V_\lambda$ and hence $M\le\tau Z+X-\tau Y$. Since $2(Y-yb)>Z$, this gives $M+bx<X+\tau Z/2\le X+XZ/(2Y)$. Adding $Xyb/Y$ yields $b(x/X+y/Y)<2-M/X$. If $rX\le sY$, the identity $b=2Ys-Mr$ would imply $rx+sy\le b(x/X+y/Y)/(2-M/X)<1$. This proves the claim.
+
+In the two-root case the measure is therefore nonzero. To have two transform zeros it would need the full sign pattern $-,+,-$ on its support. Its transform would then be negative for large positive arguments and positive at zero. Two distinct nonnegative zeros are impossible by the variation bound with multiplicities. The two readings at $0$ and $-s_1$ suffice.
+\end{proof}
+
+\clearpage
+\begin{thm}[Finite choices of the clock]\label{thm:menu}
+Suppose $m\ge2$, $k\ge1$. Let $W_*$ be the optimal expected work with one freely timed intermediate change, and $W_N$ its supremum over lists of at most $N$ prescribed times, allowing record-dependent choice within each list. For every $N\ge1$,
+\begin{equation}
+ 0<c\,N^{-2}\le W_*-W_N\le C_1 N^{-2}.
+\end{equation}
+The constants can depend on the spectrum, record, delay and duration. If $m=1$ or $k=0$, one fixed time suffices.
+\end{thm}
+\begin{proof}
+For a unit direction $u$ write $f_u(t)=(v(t)^\top u)^2$. The numerators in $v$ vanish linearly or faster at each endpoint, and $D_*$ vanishes simply with inward slope $2\langle\lambda\rangle$. Hence $f_u$ extends analytically across the endpoints, vanishes there, and has a uniformly bounded second derivative on the closed interval. A uniform list of $N$ interior times is within $T/(N+1)$ of every maximizer. Unless the score vanishes identically its maximum is interior, so Taylor's theorem gives the upper bound after multiplying by $\E\|Z_*\|^2=k+1$.
+
+There is a positive-area set of directions on which $\max_t f_u(t)\ge\delta>0$, since the curve is nonzero by Lemma~\ref{lem:velocity}. Any time with regret at most $\eta<\delta/2$ for one of these directions belongs to a fixed compact interior interval where $\|v'\|$ has positive minimum. At such a time $|f_u'|\le C_2\sqrt\eta$ for sufficiently small $\eta$, by testing a step $\sqrt\eta$ toward increasing score and using the second derivative bound. Because $|v^\top u|\ge\sqrt{\delta/2}$, this forces $|v'^\top u|\le C_3\sqrt\eta$. Each prescribed time therefore covers at most $C_4\sqrt\eta$ of the unit sphere, using the bounded density of a spherical coordinate near zero in dimension at least two. Take $\eta=c_0/N^2$ with $c_0>0$ small enough that the union covers at most half of the positive-area set. The independent Gaussian radius gives the lower bound. With a single rate all the $v(t)$ lie on a common line. The same holds for a single reading.
+\end{proof}
+
+\paragraph{The planar formula.}
+With two readings and a finite list, form the symmetric polygon with vertices $p_i$ ordered counterclockwise. The optimizing vertex for a direction $u=(\cos\theta,\sin\theta)$ is $p_i$ between the outward normals of its incident edges. If the exterior angles are $\alpha_i$, the Gaussian expectation above the base score is
+\begin{equation}\label{eq:polygon}
+ \frac{1}{2\pi}\left[\sum_i |p_i|^2\alpha_i + \sum_i\det(p_i,p_{i+1})\right].
+\end{equation}
+Indeed, integrate $(p_i^\top u)^2$ on each normal cone, using $\E\|Z_*\|^2=2$. With $u'=(-\sin\theta,\cos\theta)$ the integrand is $[|p_i|^2-\partial_\theta((p_i^\top u)(p_i^\top u'))]/2$. At the shared normal $p_i^\top u=p_{i+1}^\top u$ and $p_{i+1}-p_i$ points along $u'$, giving the determinant term. The one-line case is the squared length of the furthest point.
+
+\paragraph{Two times.}
+If the difference of the two conditional score matrices has eigenvalues $\alpha<0<\beta$, the gain over always using the second is
+\begin{equation}
+ \frac{2}{\pi}\left[(\alpha+\beta)\theta+\frac{\beta-\alpha}{2}\sin(2\theta)\right],
+ \qquad \theta=\arctan\sqrt{\beta/(-\alpha)}.
+\end{equation}
+This integrates the positive part in the eigenbasis. For a semidefinite difference one time dominates. These formulas do not optimize the list locations themselves.
+
+
+\clearpage
+\section{Continuous protocols as a benchmark}
+Take finite $m$. For a fixed record write $b(t)=\sum_i p_i b_i\exp(-\lambda_i t)$, absorbing the delay into $b_i$. Consider protocols of bounded variation including endpoint jumps. Define the even rational function
+\begin{equation}
+ F(\beta)=\sum_{i=1}^m\frac{p_i\lambda_i}{\lambda_i^2-\beta^2}.
+\end{equation}
+There is one positive root in each gap $(\lambda_i,\lambda_{i+1})$ since the derivative in $\beta^2$ is strictly positive there and the limits have opposite signs. Let $\mathcal B$ consist of zero and both signs of these $m-1$ roots. Use
+\begin{equation}
+ f_\beta(t)=
+ \begin{cases}
+ \exp(-\beta t)&\beta\ge0,\\
+ \exp(\beta(T-t))&\beta<0.
+ \end{cases}
+\end{equation}
+\begin{thm}[Finite solution of a continuous protocol]\label{thm:continuous}
+The optimal control measure has the form
+\begin{equation}
+ \xi_*=A_0\delta_0+A_T\delta_T+\sum_{\beta\in{\cal B}} g_\beta f_\beta(t)\,\dd t .
+\end{equation}
+The following $2m+1$ equations have a unique solution.
+\begin{align}
+ A_0-\sum_\beta \frac{f_\beta(0)}{\lambda_i-\beta}g_\beta&=b_i,
+ & A_T-\sum_\beta \frac{f_\beta(T)}{\lambda_i+\beta}g_\beta&=0\qquad(1\le i\le m),\\
+ A_0+A_T+\sum_\beta g_\beta\int_0^T f_\beta(t)\,\dd t&=0.
+\end{align}
+The optimal score conditional on the record is $\tfrac12\int b\,\dd\xi_*$.
+\end{thm}
+\begin{proof}
+The quadratic kernel is strictly positive on nonzero finite signed measures by Fourier inversion and its positive integrable spectrum $\sum_i2p_i\lambda_i/(\lambda_i^2+\omega^2)$. A sufficient condition for maximality is
+\begin{equation}\label{eq:integral}
+ \int C(t-s)\,\xi_*(\dd s)=b(t)+\text{constant}
+\end{equation}
+since differences have zero total mass. Direct integration gives
+\begin{align}
+ \int_0^T\ee^{-\lambda|t-s|} f_\beta(s)\,\dd s
+  &=\frac{2\lambda}{\lambda^2-\beta^2}f_\beta(t)
+   -\frac{f_\beta(0)}{\lambda-\beta}\ee^{-\lambda t}
+   -\frac{f_\beta(T)}{\lambda+\beta}\ee^{-\lambda(T-t)} .
+\end{align}
+Summing in $i$ cancels every nonconstant interior term. The displayed equations match the boundary terms and impose zero mass, leaving constant $2F(0)g_0$. If all $b_i=0$, testing Eq.~\eqref{eq:integral} against $\xi_*$ gives zero energy, hence the zero measure. The basis functions and the atoms are independent, so the square system is nonsingular. Testing against the optimum gives the stated value.
+\end{proof}
+For a Gaussian record one solves once per independent standard coordinate and adds the scores of these columns. The solution is linear, so nonlinear branch selection cannot improve the unrestricted benchmark. For a single clean reading with $m=1$, $d=0$ the result is $\lambda T/[2(2+\lambda T)]$. The initial and terminal jumps are allowed throughout. No requirement is placed on the terminal particle distribution.
+
+\clearpage
+\subsection{Cost of a discretized control}
+Represent a response by its level $u(t)$ strictly inside $(0,T)$, extending by zero outside the interval. The endpoints can always jump. For each unit standard coordinate let $u_*$ denote its optimal level from Theorem~\ref{thm:continuous}. Collect the coefficients into a vector function, with Euclidean norm. Write $\mu=\sum_i p_i\lambda_i$, let $h$ be the largest bin length of a fixed partition and denote the score loss relative to continuous control by $E_h$.
+\begin{prop}[A finite error bound and its leading term]\label{prop:grid}
+For any partition and the best levels on it,
+\begin{equation}
+ 0\le E_h\le\frac{\mu h^2}{\pi^2}\int_0^T\|u_*'(t)\|^2\,\dd t .
+\end{equation}
+For uniform bins the exact limit is
+\begin{equation}
+ \lim_{h\to0} E_h/h^2=\frac{\mu}{12}\int_0^T\|u_*'(t)\|^2\,\dd t .
+\end{equation}
+\end{prop}
+\begin{proof}
+For a candidate level difference $e=u_*-u$ the loss is half its derivative-measure energy, by Eq.~\eqref{eq:integral}. Two integrations by parts, or the distributional second derivative of the even exponential kernel, give
+\begin{equation}
+ \mathcal E(e)=\mu\|e\|_2^2-\langle e,\mathcal K e\rangle,\qquad
+ \mathcal K(t,s)=\tfrac12\sum_i p_i\lambda_i^2 \ee^{-\lambda_i|t-s|}.
+\end{equation}
+Zero extension includes the endpoint jumps. The integral operator is compact and nonnegative. Its row-integral bound is at most $\sum_i p_i\lambda_i(1-\exp(-\lambda_i T/2))<\mu$. Thus $\mathcal E$ controls the squared $L^2$ norm. The bin averages $\Pi_hu_*$ supply admissible levels, and the mean-zero Poincar\'e inequality on each bin gives the upper bound.
+
+For uniform bins put $e_0=u_*-\Pi_hu_*$. Taylor expansion on each bin gives $\|e_0\|_2^2/h^2\to\int\|u_*'\|^2/12$. Also $e_0/h$ tends weakly to zero, by the vanishing bin means and approximation of any $L^2$ test by its bin averages. Compactness implies $\|\mathcal K e_0\|_2=o(h)$. If $e=e_0+z$ is optimal, the bin-constant $z$ satisfies $\langle z,e_0\rangle=0$. The normal equation on this subspace gives $\mathcal E(z)=\langle z,\mathcal K e_0\rangle$. Coercivity forces $\|z\|_2=o(h)$, proving the limit.
+\end{proof}
+\begin{center}\includegraphics[width=.98\linewidth]{resolution.pdf}\end{center}
+\noindent\textbf{Different ways to spend control resources.}
+Left, the maximizing middle time for the two-rate example below, evaluated on a dense grid. Opposite standard record directions give the same time. Middle, the optimal continuous levels multiplying the two independent standard coordinates, including the return jumps. Right, the best uniform schedule with the indicated number of holds. Dashed curves give the asymptotic term. A schedule with many holds differs physically from a controller selecting one change from many candidate times.
+
+
+\clearpage
+\section{Comparison of work budgets}
+Use the following dimensionless benchmark with both readings clean.
+\begin{equation}\label{eq:example}
+ (\lambda_1,\lambda_2)=(1,100),\quad(p_1,p_2)=(4/5,1/5),\quad T=2,\quad
+ s=\frac{\log 100}{99},\qquad d=\frac{\log[(1-\ee^{-200})/(1-\ee^{-2})]}{99}.
+\end{equation}
+Here $s$ maximizes the old covariance $g$ of a clean two-rate signal as a function of age, and $d$ nulls the one-hold gain. These choices illustrate a mechanism. We do not optimize its size over parameters.
+
+\subsection{Formulas and a feasible two-time rule}
+Write $z=\exp(-d)$, $u=\exp(-s)$, $\chi=C(s)$, $U=1-\chi^2$, $A=p_1 z$, $B=p_2 z^{100}$, $A_1=A(u-\chi)$ and $B_1=B(u^{100}-\chi)$. Define
+\begin{align}
+ J&=A(1-\ee^{-T})+B(1-\ee^{-100T}),&
+ W_{\rm base}&=J^2/(2V),\\
+ f(t)&=A(1-\ee^{-t})+B(1-\ee^{-100t})-q(t)J,&
+ g_1(t)&=A_1(1-\ee^{-t})+B_1(1-\ee^{-100t}).
+\end{align}
+One has $g_1(T)=0$ identically by the expression for $d$. With standard coordinates $Z_0=Y_0$, $Z_1=(Y_1-\chi Y_0)/\sqrt U$ the conditional score on the best two levels becomes
+\begin{equation}
+ W_{\rm base} Z_0^2+(v_0Z_0+v_1Z_1)^2,\qquad
+ (v_0,v_1)=\frac{(f,g_1/\sqrt U)}{\sqrt{2D_*}} .
+\end{equation}
+Take $e=7/200$ when $|Z_1|>|Z_0|$ and $\ell=21/20$ otherwise. After choosing the time, use the full two-reading levels. Let $e_0=W_{\rm base}+v_0(e)^2$, $e_1=v_1(e)^2$, and similarly for $\ell$. The conditional cross term vanishes after averaging over either region by sign symmetry. Integrating over the two sectors gives $\E[Z_1^2\one_{\rm early}]=1/2+1/\pi$ and $\E[Z_0^2\one_{\rm early}]=1/2-1/\pi$. Hence the achieved work is
+\begin{equation}
+ W_{\rm rule}=(e_0+e_1+\ell_0+\ell_1)/2+(e_1-e_0+\ell_0-\ell_1)/\pi.
+\end{equation}
+
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Readings & Admissible controls or specific rule & Lower & Upper\\
+\midrule
+Either & One hold, optimum &0.208989967952&0.208989967953\\
+Latest & Two holds, optimum fixed time &0.240371820660&0.240371820661\\
+Both & Two holds, optimum fixed time &0.260839955756&0.260839955776\\
+Latest & Arbitrary bounded variation, optimum &0.270986251163&0.270986251164\\
+Both & Magnitude rule, achieved &0.271677384339&0.271677384340\\
+Both & Two holds, optimum adaptive time &0.274892089735&0.274892144025\\
+Both & Arbitrary bounded variation, optimum &0.342784766640&0.342784766641\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These are outward bounds in bath energy units. In particular even this two-time magnitude rule beats the latest-only continuous optimum by at least $0.000691133175$. Comparing the two conditional scores instead of the magnitudes gives about $0.27416808$ for the same pair of times. The latter decimal is a numerical evaluation. None of these statements optimizes the choice of measurement age or delay.
+
+\clearpage
+\section{How to audit the intervals}
+The two certificate scripts use integers and rational numbers from the Python standard library. The output convention for a pair of decimal endpoints $[l,h]$ is $[l/10^{12},h/10^{12}]$. A strict separation follows directly by comparing integers. All rounding below is outwards.
+
+\subsection{Elementary operations}
+In \texttt{timing\_bounds.py} the internal unit is $1/Q$ with $Q=2^{132}$. Products use minima and maxima of the four endpoint products, followed by floor or ceiling division. For reciprocals the interval must exclude zero. For positive $n$th roots, compare $k^n$ with the scaled integer endpoint times $Q^{n-1}$ and enclose by consecutive integers. Square roots use integer square root directly. In particular $u^{99}=1/100$ and $z^{99}=(1-\exp(-2))/(1-\exp(-200))$. For $0\le x\le2$ enclose $\exp(-x/16)$ by the degree-26 alternating Taylor polynomial, subtracting one internal unit on its lower side since $8^{27}27!>Q$. Raise to power 16. The fastest mode uses the hundredth power of this enclosure. For the rule, $\pi=16\arctan(1/5)-4\arctan(1/239)$ is bounded by successive partial sums of alternating series.
+
+\subsection{Fixed times over the entire interval}
+The optimum uses either the latest term alone or the sum of the two diagonal terms. Near the endpoints use the shorter of the two contrasts, whose residual after regression on $D$ agrees up to sign with that of $D_t$. Put $w=2^{-17}$ and $0<y=\min(t,T-t)\le w$. The variance of the shorter contrast is at least $2\mu y\exp(-100w)$, while the covariance with $D$ has magnitude at most $2\mu y$ by the Lipschitz bound on $C$. The raw covariances with each reading have magnitude at most $\mu y$. Consequently
+\begin{equation}
+ D_*\ge y[2\mu\ee^{-100w}-4\mu^2w/V],\qquad
+ |f|\le\mu y(1+2J/V),\qquad |g_1|\le2\mu y.
+\end{equation}
+The endpoint score is below $0.209528$. This inequality also bounds the squared norm of the timing vector after subtracting $W_{\rm base}$.
+
+On $[w,2-w]$ the script encloses each objective and its derivative by interval arithmetic. It also encloses the midpoint score plus or minus the largest absolute derivative times the half-width, using the larger half if the midpoint was rounded. It bisects whenever a lower bound for $D_*$ is nonpositive. A box is discarded when its upper bound falls below a feasible score or when its derivative excludes zero. A global maximizer cannot occur only on a subdivision boundary with nonzero derivative, since that boundary is interior to the original interval. Positive lower witnesses beat the two outer layers. Surviving boxes give the following enclosures of \emph{all} possible global maximizers.
+\begin{align}
+ \text{Latest only}\qquad &1.052780702353\le t\le1.052785470689,\\
+ \text{Both readings}\qquad &0.034830781376\le t\le0.034834596045 .
+\end{align}
+There are 225 and 179 visited boxes, respectively. No uniqueness assumption about a stationary time enters the proof.
+
+\subsection{Continuous benchmark}
+For Eq.~\eqref{eq:example} the single positive root has $\beta^2=(10^4p_1+100p_2)/(p_1+100p_2)$. Compute the two responses separately with right-hand side pairs $(A/p_1,B/p_2)$ and $(A_1/p_1,B_1/p_2)$ in Theorem~\ref{thm:continuous}. Divide the second score by $U$. The implementation encloses $\exp(-2\beta)$ with the $32$nd power of $\exp(-\beta/16)$, solves by interval elimination with all pivots separated from zero, and integrates the exponential densities exactly using
+$\int_0^T\exp(-\lambda t)f_\beta(t)\,\dd t=[f_\beta(0)-\exp(-\lambda T)f_\beta(T)]/(\lambda+\beta)$.
+
+
+\clearpage
+\subsection{A certificate for arbitrary choice of the middle time}
+A time grid by itself supplies only a lower bound. To enclose the full optimum, \texttt{menu\_bounds.py} constructs a polygon $P$ of rounded points and encloses its distance from the true symmetric convex hull $K_*$ of the timing curve. Every coordinate is a signed integer divided by $Q$. The maximum computed $\ell^1$ rounding bound per point is $e=338/Q$. Thus every point of $P$ is within $e$ of $K_*$.
+
+For the converse inclusion, start with the hull $P_0$ of ten rounded times and their negatives in coefficient space. The locations are the integer parts of $Qj/10000$ divided by $Q$ for $j$ in the list
+\begin{equation}
+ 245,\ 300,\ 350,\ 400,\ 537,\ 6333,\ 8000,\ 10000,\ 13000,\ 14050.
+\end{equation}
+The exact squared inradius about the origin is the minimum over consecutive vertices $p,q$ of $\det(p,q)^2/|q-p|^2$. It exceeds $0.00934$. The upper bound on $\|v\|^2$ in the endpoint layers is below $0.000538$, so these layers are contained in $P_0$. Inclusion in the rounded polygon is all that is required here.
+
+Bisect on the remaining time interval. When interval bounds for $v$ give a rectangle with all four corners inside $P_0$, the whole arc is inside $P_0$. Otherwise bound the second derivatives. For a component $h/\sqrt{2D_*}$ of $v$, with the constant factor $1/\sqrt U$ absorbed into $h$ where relevant, its second derivative is
+\begin{equation}
+ \frac{1}{\sqrt{2D_*}}\left[h''-h'\frac{D_*'}{D_*}
+ +h\left(\frac34\left(\frac{D_*'}{D_*}\right)^2-\frac12\frac{D_*''}{D_*}\right)\right].
+\end{equation}
+On a box of length $l$, chord interpolation has Euclidean error at most $l^2(\sup|v_0''|+\sup|v_1''|)/8$. When this is at most $\tau=2^{-24}$ include both rounded endpoints in the new polygon and finish the box. Otherwise subdivide. The run visits 3913 boxes, of which 481 finish inside the core and 1476 by the chord test. The deepest split is 16. Thus $K_*$ is contained in the $(e+\tau)$-neighborhood of $P$.
+
+Let $R$ be an upper bound on the radius of the rounded polygon, rounded up using integer square root. Its squared support value in expectation exceeds that of $K_*$ by at most $2(2R+e)e$. In reverse the error is at most $2(2R+e+\tau)(e+\tau)$. This uses the support inequality for a distance bound and the Gaussian second moment, with no angular discretization. For the rounded polygon, the script evaluates Eq.~\eqref{eq:polygon}. All orientation tests are integer determinants. Exterior angles use the arctangent of the cross product over the dot product with quadrant correction. Reciprocal and $\pi/4$ identities reduce arguments to magnitude at most $1/2$. The alternating series through power $89$ has remainder at most $2^{-91}$. As a consistency test the sum of angle enclosures contains $2\pi$.
+
+\begin{center}\includegraphics[width=.87\linewidth]{clocks.pdf}\end{center}
+\noindent The filled region is the rounded polygon. Its 2378 vertices come from 1189 distinct times and their reflected points. The face normals determine a finite set of choices that already witnesses the lower bound. The upper bound applies to every measurable choice, including times absent from the list.
+
+\clearpage
+\section{Reproducibility and falsification}
+\paragraph{Rational families.}
+Set $z=\exp(-d)$. For integral rates, rational masses and rational decays at all node times the determinant of a square $B$ is polynomial in $z$. Its coefficients are obtained by expanding through the modes, adding terms of equal exponent before root counting. The script \texttt{certify.py} divides out all powers of $z$ and $z-1$, computes the negative remainder sequence with positive primitive rescaling, and counts distinct interior zeros by the Sturm variation difference. It stores exact coefficients for clean and raw determinants. For noise $\nu$ the residual determinant is the clean polynomial plus $\nu$ times the raw polynomial, divided by $1+\nu$. The clean and raw cases at $z=1$ give the threshold magnitude, used as a noise scale even when $n$ is even.
+
+There are 36 families with $1\le n\le6$, $m=n+1,n+2,n+3$ and two rate and node patterns. Testing zero, half, one and twice that scale gives 144 polynomials. Exactly 36 cases have a positive-delay root, 18 have a zero-delay root. A separate rectangular sweep with $1\le m\le6$ and $1\le n,k\le5$ checks 900 ranks, including a comparison of profits from the full and residual covariances in 324 cases. Another 20 tests cover the two-mode exceptional delay as the number of old readings increases. All use rational arithmetic. Finite tests can falsify the formulas on these inputs. The sign proof is what establishes the general rank statement.
+
+\paragraph{Numerical stress tests.}
+A uniform rate distribution on $[1,5]$ has $C(t)=(\exp(-t)-\exp(-5t))/(4t)$ for $t>0$. With $s_i=i/4$, $t_j=j/5$ and $n=k=1,3,5$, the positive roots are approximately $0.288679$, $0.353242$ and $0.410753$. The associated slopes of the augmented determinant range from $0.0262$ down to $8.2\times10^{-30}$. The script uses 72 decimal digits, switches the ages and clock nodes separately by symmetric differences, and checks the signs as well as $\sum_{j=0}^n\partial d_*/\partial t_j=-1$ when shifting the entire clock including its origin. The raw determinant scale is a poor surrogate for work.
+
+In the timing example a separate angular sum with 4096 directions and 12001 times gives $0.274892072$. The number lies slightly below the continuous optimum, as expected for finite time resolution. A different trigonometric integral on normal cones evaluates finite lists in \texttt{verify.py}. The linear systems in Theorem~\ref{thm:continuous} are also checked by numerical quadrature of Eq.~\eqref{eq:integral} at 17 points, splitting the integrals at the cusp. Additional examples use one through seven rates and noisy readings. These checks are floating-point diagnostics.
+
+\paragraph{Physical trajectories.}
+Independent Gaussian coordinates are generated at the older measurement, propagated to the latest one and through the waiting time. During a level $a$ lasting $l$, each coordinate is updated as
+\begin{equation}
+ x_i\leftarrow\ee^{-\lambda_i l}x_i+(1-\ee^{-\lambda_i l})\sqrt{p_i}a
+       +\sqrt{1-\ee^{-2\lambda_i l}}\,\eta_i ,
+\end{equation}
+where $\eta_i$ are fresh independent standard normals. The estimator sums the energy drops at the jumps, including the reset. The clock depends only on the initial observations. Both candidate futures are simulated for comparison, with no selection on their realized outcomes. The 524288 trials use seed 20471228 in batches of 4096, with block sums and sums of squares saved. The largest absolute discrepancy among six means is $0.782$ standard errors or less. The standard error for the magnitude rule is about $0.000899$, larger than its certified advantage over the latest-only continuous optimum. The simulations check the work convention and cannot establish that small gap.
+
+\paragraph{Scope.}
+The delay theorem is a statement about a common scalar translation, stationary Gaussian readings, exact times and a positive mixture of relaxations. Oscillatory modes, correlated observation errors and observation during the protocol are outside its hypotheses. Linear storage counts differ from bit budgets. The comparison concerns the work of one run from equilibrium and allows preparatory waiting. It makes no claim about net power or the energetics of implementing a clock.
+
+\end{document}

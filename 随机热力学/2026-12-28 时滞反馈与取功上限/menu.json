@@ -1,0 +1,34 @@
+{
+  "bits": 132,
+  "coordinate_scale": "5444517870735015415413993718908291383296",
+  "tolerance": "2^-24",
+  "edge": "2^-17",
+  "visited": 3913,
+  "core_boxes": 481,
+  "curvature_boxes": 1476,
+  "depth": 16,
+  "points": 1487,
+  "hull_times": 1189,
+  "max_coordinate_l1_scaled": 338,
+  "max_radius": [
+    227705910768,
+    227705910769
+  ],
+  "core_inradius_sq": [
+    9340161187,
+    9340161188
+  ],
+  "edge_radius_sq": [
+    537565842,
+    537565843
+  ],
+  "rounded_value": [
+    274892089735,
+    274892089736
+  ],
+  "global_value": [
+    274892089735,
+    274892144025
+  ],
+  "decimal_scale": 1000000000000
+}
