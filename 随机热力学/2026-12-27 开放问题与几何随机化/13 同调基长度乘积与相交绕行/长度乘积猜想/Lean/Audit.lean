@@ -71,7 +71,12 @@ run_cmd do
        ``BKP.Intersection.surface_free]),
     (``BKP.product_integral, [``BKP.surface_full, ``BKP.CoreIntegral.change_coefficients]),
     (``BKP.bkp_signed_pair, [``BKP.bkp_pair, ``BKP.Intersection.SignedVolume.form_reduce,
-      ``BKP.twice_genus, ``BKP.surface_mod_two])]
+      ``BKP.twice_genus, ``BKP.surface_mod_two]),
+    (``BKP.Statement.product, [``BKP.CanonicalSurface.length_product, ``BKP.surface_full,
+      ``BKP.Simplex.mathlibEquiv_loop, ``BKP.Statement.area_formula,
+      ``BKP.Density.Cells.area, ``BKP.Intersection.geodesic_periodic]),
+    (``BKP.Statement.pair, [``BKP.bkp_unit_pair, ``BKP.SingleSign.unit_of_ne,
+      ``BKP.Simplex.MathlibHomology.intersection_loops, ``BKP.Statement.area_formula])]
   for (root, stages) in checks do
     let some info := data[root]? | throwError "missing {root}"
     unless info.isTheorem do throwError "expected theorem: {root}"

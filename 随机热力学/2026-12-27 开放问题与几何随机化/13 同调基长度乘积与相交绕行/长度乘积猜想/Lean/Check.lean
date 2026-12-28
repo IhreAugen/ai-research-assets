@@ -298,6 +298,40 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.twice_genus
 #print axioms BKP.bkp_signed_pair
 
+#print axioms BKP.CanonicalSurface.finite_distance
+#print axioms BKP.CanonicalSurface.topology_eq
+#print axioms BKP.CanonicalSurface.metric_is
+#print axioms BKP.CanonicalSurface.area_check
+#print axioms BKP.CanonicalSurface.length_product
+#print axioms BKP.CanonicalSurface.path_product
+#print axioms BKP.CanonicalSurface.log_product
+#print axioms BKP.Density.surfaceArea_eq_gram
+#print axioms BKP.Density.surfaceArea_eq_gram_of_target
+#print axioms BKP.Density.exists_smooth_formula
+#print axioms BKP.bkp_product_gram
+#print axioms BKP.product_integral_gram
+#print axioms BKP.Simplex.standard
+#print axioms BKP.Simplex.standard_loop
+#print axioms BKP.Simplex.standard_natural
+#print axioms BKP.Simplex.mathlibEquiv_loop
+#print axioms BKP.Simplex.mathlibNatIso
+#print axioms BKP.Simplex.mathlibNatIso_loop
+#print axioms BKP.Simplex.MathlibHomology.betti_eq
+#print axioms BKP.Simplex.MathlibHomology.product_mod_two
+#print axioms BKP.Simplex.MathlibHomology.bkp_product
+#print axioms BKP.Simplex.MathlibHomology.product_integral
+#print axioms BKP.Simplex.MathlibHomology.bkp_signed_pair
+#print axioms BKP.SingleSign.unit_of_ne
+#print axioms BKP.bkp_unit_pair
+#print axioms BKP.CanonicalSurface.unit_pair
+#print axioms BKP.Statement.area_formula
+#print axioms BKP.Statement.product
+#print axioms BKP.Statement.pair
+#print axioms BKP.ExampleTorus.oriented
+#print axioms BKP.ExampleTorus.rank_eq_two
+#print axioms BKP.ExampleTorus.rank_integer
+#print axioms BKP.ExampleTorus.area_one
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

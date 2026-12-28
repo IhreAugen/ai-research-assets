@@ -1,6 +1,13 @@
 # 用 Lean 核对长度乘积证明
 
-**[定理 1](BKP/SurfaceFull.lean) 已经证明。** 对任意闭连通光滑黎曼曲面有模二长度乘积界。在可定向情形可取同一组闭测地线同时给出整数基和模二基。另有[恰交一次的简单闭测地线](BKP/SurfacePair.lean)和[非零有向交数](BKP/SurfaceBounds.lean)。请先看[怎样把定义读回几何语言](模二证明核对.md)和 [Verify.lean](Verify.lean)。后者只导入主结果所在的模块，重新写出待核对的结论。
+**[定理 1](BKP/SurfaceFull.lean) 已经证明。** 对任意闭连通光滑黎曼曲面有模二长度乘积界。在可定向情形可取同一组闭测地线同时给出整数基和模二基。另有[恰交一次的简单闭测地线](BKP/SurfacePair.lean)和[非零有向交数](BKP/SurfaceBounds.lean)。请先看[怎样把定义读回几何语言](模二证明核对.md)和 [Verify.lean](Verify.lean)。后者只导入[统一陈述](BKP/Statement.lean)，重新写出待核对的结论。
+
+## 先从原曲面读到数学库
+
+- [Statement.product](BKP/Statement.lean) 从拓扑曲面、光滑图册和黎曼张量出发，明确同一批闭路的正且有限的长度、光滑周期延拓、跨接缝局部极小性、两种基和两种长度界。
+- [Statement.pair](BKP/Statement.lean) 把唯一交点、线性无关的两根单位切向量、整数交数 $+1$ 和两个长度界放在同一对曲线上。给出的定向任意，必要时交换两条曲线的次序。
+- [CanonicalSurface](BKP/CanonicalSurface.lean) 从张量定义路径距离并证明拓扑不变。[Density](BKP/Density.lean) 和 [DensityUnity](BKP/DensityUnity.lean) 分别给出坐标积分的分块与单位分解公式。[SimplexFunctor](BKP/SimplexFunctor.lean) 把一维路径模型自然地同构到 Mathlib 的奇异同调函子，另证每条闭路的类在比较中保持。
+- [Examples.lean](Examples.lean) 无前提地把两个统一陈述应用于平坦环面。以两个绕数求出模二与整数秩都为二，按基本方块积分得面积一。
 
 ## 第一次读 Lean
 
@@ -145,10 +152,11 @@ $$
 lake exe cache get
 lake build
 lake env lean Verify.lean
+lake env lean Examples.lean
 lake env lean Check.lean
 lake env lean Audit.lean
-lake env leanchecker --fresh BKP.SurfaceBounds
-lake env leanchecker-paranoid --fresh BKP.SurfaceBounds
+lake env leanchecker --fresh BKP.Statement
+lake env leanchecker-paranoid --fresh BKP
 ```
 
 [Check.lean](Check.lean) 列出主要定理的公理，随后遍历已导入的每个 BKP 模块，遇到额外公理就返回错误。编译器生成的辅助声明也会计数。当前核验的定理只用到 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound` 的子集。没有在项目中增设曲面几何公理。检查公理只能说明证明所依赖的逻辑前提，不能替代检查定理陈述与原稿是否相同。
