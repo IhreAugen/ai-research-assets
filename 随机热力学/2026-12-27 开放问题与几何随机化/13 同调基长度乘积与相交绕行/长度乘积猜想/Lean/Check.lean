@@ -176,6 +176,39 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Seam.Common.core
 #print axioms BKP.Seam.Lifted.nonsingular
 
+#print axioms BKP.Germ.path_local
+#print axioms BKP.Germ.zero_on_cycles
+#print axioms BKP.Germ.Atlas.jump_constant
+#print axioms BKP.Germ.Atlas.rank_bound
+#print axioms BKP.Germ.codim_bound
+#print axioms BKP.Germ.connected_of_full
+#print axioms BKP.Tube.band_exists
+#print axioms BKP.Tube.system_exists
+#print axioms BKP.Tube.System.collar_unique
+#print axioms BKP.Tube.System.collar_onto
+#print axioms BKP.Tube.Band.parity
+#print axioms BKP.Intersection.surfaceForm_nondegenerate
+#print axioms BKP.Intersection.surfaceForm_symmetric
+#print axioms BKP.Intersection.surfaceForm_seam
+#print axioms BKP.Intersection.surfaceForm_alternating
+#print axioms BKP.Intersection.exists_contours
+#print axioms BKP.Seam.Admissible.codim
+#print axioms BKP.Seam.avoids_surface
+#print axioms BKP.Seam.Admissible.orthogonal_surface
+#print axioms BKP.Seam.Admissible.codim_exact
+#print axioms BKP.Seam.Admissible.complement
+#print axioms BKP.Seam.self_intersection
+#print axioms BKP.Seam.even_iff
+#print axioms BKP.Seam.odd_iff
+#print axioms BKP.Seam.oriented_count
+#print axioms BKP.Seam.Common.rank
+#print axioms BKP.Seam.Common.lifted
+#print axioms BKP.Seam.Lifted.facts
+#print axioms BKP.Coarea.Contour.total_zero
+#print axioms BKP.Coarea.Contour.total_local
+#print axioms BKP.Coarea.Motion.Geometry.sources_of_probes
+#print axioms BKP.Coarea.Motion.Geometry.all_rows
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
