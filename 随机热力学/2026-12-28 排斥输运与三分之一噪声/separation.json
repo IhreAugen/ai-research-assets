@@ -1,0 +1,13 @@
+{
+  "denominator": 100000000000,
+  "width": 8,
+  "star_R_min": 77348672312,
+  "star_R_max": 77348672314,
+  "tail_gradient_max": 787949396,
+  "tail_energy_max": 12668463244,
+  "inner_fourth_max": 577258997,
+  "inner_pair_max": 760554742,
+  "exterior_max": 83706419,
+  "star_excess_max": 1421520157,
+  "single_excess_min": 1653288784
+}

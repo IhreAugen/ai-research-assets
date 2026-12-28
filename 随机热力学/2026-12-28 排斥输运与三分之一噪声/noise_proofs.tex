@@ -1,0 +1,644 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Proofs and numerical checks for one-third noise in exclusion networks}
+\date{Supplementary research draft for internal review, December 2026}
+\begin{abstract}
+We give a positive decomposition, a comparison principle on excluded pairs, the equality cases, a site-count bound and an exact perturbation at unchanged conductance. For boxes with pinned contacts we prove concentration of the unit flow and convergence of a two-particle variational problem. This yields the leading logarithmic correction in the square. An independent rational enclosure separates two limiting Fano factors of the cube. All limits in size follow the stationary long-time limit.
+\end{abstract}
+\maketitle
+
+\section{Variance and the two-particle problem}\label{sec:var}
+
+\subsection{Convention and model}
+
+Let $V$ be a nonempty finite set of bulk sites. The other vertices are pins of type $A$ or $B$. Each type is nonempty. Edge attempts have positive symmetric rates $c_{ij}$, with zero denoting an absent edge. Parallel rates add. We retain no edges between pins. Edges between pins of the same type would have zero voltage drop and can be discarded. Opposite pins never share an edge. After identifying pins of the same type the graph is connected. We sum over unoriented edges once.
+
+At bulk sites $\eta_i\in\{0,1\}$, and an independent Poisson clock on each bulk edge exchanges its two occupations. A pin edge of rate $c$ refreshes its bulk endpoint with an independent Bernoulli draw of mean $a$ on side $A$ or $b$ on side $B$. Thus a vacant site receives a particle at rate $ca$ and an occupied site loses one at rate $c(1-a)$ at an $A$ contact. For $(a,b)=(1,0)$ a pin always imposes its indicated occupation. Throughout, pins carry no dynamic variables.
+
+Each connected component of the graph induced by $V$ touches a pin. A component admitting injection and removal communicates with the empty configuration and from there with all configurations, by routing vacancies or particles along paths. One with injection only or removal only has a unique absorbing configuration. This gives a unique invariant measure even at full bias. Occupations are even under time reversal. Reversal changes the sign of each counted transfer. No likelihood ratio between forward and reversed paths is required. Full bias permits one-way reservoir transitions and need not have finite entropy production.
+
+Write $h=1$ on $A$, $h=0$ on $B$, and
+\begin{align}
+ \sum_j c_{ij}(h_i-h_j)&=0,\quad i\in V,\nonumber\\
+ d_e=|h_i-h_j|,\quad C_k&=\sum_e c_e d_e^k,\quad G=C_2.
+ \label{eq:h}
+\end{align}
+Uniqueness follows from the Dirichlet energy. The mean density at stationarity is $\rho_i=b+(a-b)h_i$, since its steady equation is linear with these boundary values. The mean flux under unit bias is the conductance $G>0$. More generally, summation by parts gives, for every function $\phi$ on the voltage interval,
+\begin{equation}
+ \sum_{e=ij}c_e(h_i-h_j)[\phi(h_i)-\phi(h_j)]
+ =G[\phi(1)-\phi(0)] .\label{eq:ibp}
+\end{equation}
+The maximum principle gives $0\le h\le1$. An active interior edge, i.e., one with $d_e>0$, lies in a component with both types of contacts and has $0<d_e<1$.
+
+\subsection{Counting convention}
+
+Let $Q_t$ count the net number entering through all $A$ contacts by time $t$, with positive sign for injection. Give each edge an arbitrary orientation $i\to j$ and denote its signed net transfers by $q_{ij}(t)$. The weighted count
+\begin{align}
+ J_t&=\sum_{e=ij}(h_i-h_j)q_{ij}(t)\nonumber\\
+ &=Q_t-\sum_{i\in V}h_i[\eta_i(t)-\eta_i(0)]\label{eq:flow}
+\end{align}
+differs by a bounded term for every fixed graph. With occupations on pins here interpreted as their means, the conditional drift of $J_t$ is
+\[
+ \sum_{e=ij} c_e(h_i-h_j)(\eta_i-\eta_j)=G(a-b),
+\]
+independent of configuration. The compensated process is a martingale. Its mean quadratic variation is linear in time by stationarity. Cauchy--Schwarz bounds the covariance with the endpoint term by $O(\sqrt t)$, so $J_t$ and $Q_t$ have the same limiting variance rate. The harmonic-current reduction is established in related generality in Refs.~\cite{BDL,ABDS,BD}.
+
+Write $I=\E Q_t/t$, $V_Q=\lim_{t\to\infty}\Var(Q_t)/t$, and $F=V_Q/G$ at full bias. The jump bracket gives exactly
+\begin{equation}
+ V_Q=\sum_{e=ij}c_e d_e^2
+ [\rho_i+\rho_j-2\rho_i\rho_j-2\Cov(\eta_i,\eta_j)] .
+ \label{eq:bracket}
+\end{equation}
+The covariance on a pin edge is zero. The sum has no extra factor of two, because a bulk edge with unequal occupations moves a particle at total rate $c_e$.
+
+\subsection{Covariance equation}
+
+For $\cP=\{\{i,j\}\subset V:i\ne j\}$, write vectors with index $ij=ji$. Give a vector $u$ value zero as soon as one argument is a pin. The positive operator for two walkers killed at their first contact is
+\begin{align}
+ (Ku)_{ij}={}&\sum_{k\ne j} c_{ik}(u_{ij}-u_{kj})\nonumber\\
+ &+\sum_{k\ne i} c_{jk}(u_{ij}-u_{ik}).\label{eq:pair}
+\end{align}
+We suppress both moves onto the other particle. Its quadratic form $\cE(u)=u^\T Ku$ sums the squared differences times rates once per allowed unordered transition, plus one $c u_{ij}^2$ per killing channel. From each pair, take the particle with shortest distance to a pin along that path. The path avoids the other particle, so every class can be killed. Hence $K$ is positive definite and $H=K^{-1}=\int_0^\infty\ee^{-tK}\dd t$ is entrywise nonnegative. If $\cP$ is empty all pair sums are zero.
+
+A product $\eta_i\eta_j$ is invariant under the exchange of its two indices. Its drift is the sum of the two one-coordinate drifts with those exchanges deleted. Substituting $\E(\eta_i\eta_j)=\rho_i\rho_j+\Cov(\eta_i,\eta_j)$, the independent product has zero drift before deletion. The two deleted terms on the product have sum $c_{ij}(\rho_i-\rho_j)^2$. Consequently, with $s$ the vector on all distinct bulk pairs,
+\begin{align}
+ s_{ij}&=c_{ij}(h_i-h_j)^2,\nonumber\\
+ -\Cov(\eta_i,\eta_j)&=(a-b)^2(Hs)_{ij}.\label{eq:cov}
+\end{align}
+In particular $0\le (Hs)_{ij}\le1/4$ by the covariance inequality for Bernoulli variables at full bias.
+
+\subsection{The finite identity}
+
+Let $P(x)=x^2-2x^3/3$. The elementary rule
+\begin{equation}
+ x+y-2xy=\frac{P(x)-P(y)}{x-y}+\frac23(x-y)^2
+ \label{eq:quad}
+\end{equation}
+uses the continuous quotient at equality. Apply Eqs.~\eqref{eq:ibp} and \eqref{eq:quad} to the density profile, with the case $a=b$ obtained by continuity. One obtains
+\begin{align}
+ I&=G(a-b),\nonumber\\
+ V_Q/G&=a(1-a)+b(1-b)+(a-b)^2 F,\label{eq:general}
+\end{align}
+\begin{equation}
+ \boxed{\displaystyle F=\frac13+\frac{2C_4}{3G}+
+ \frac{2s^\T Hs}{G}.}\label{eq:exact}
+\end{equation}
+This is a decomposition of an existing current formula, see Eq.~\eqref{eq:bracket}. The first correction is a quadrature error on individual edges. The second measures avoidance between two particles and is the maximum
+\begin{equation}
+ s^\T Hs=\max_{u}\{2s^\T u-\cE(u)\}.\label{eq:var}
+\end{equation}
+For a fixed finite graph $C_4>0$, so $F>1/3$. The second correction vanishes exactly when all interior voltage drops are zero. At $a=b$ the measured variance rate is $2G a(1-a)$ and there is no division by a vanishing mean in Eq.~\eqref{eq:general}.
+
+\section{What follows from the voltage alone}
+
+\subsection{Comparison and the two sources of slack}
+
+Set $W_{ij}=w(h_i,h_j)$ with $w(x,y)=\min(x,y)-xy$. On the pair space define
+\[
+ p_{ij}=c_{ij}d_{ij}(1-d_{ij}),\qquad
+ r_{ij}=\frac{d_{ij}}{1-d_{ij}}
+\]
+on active edges, setting both to zero on other pairs. Thus $s=pr$ pointwise. Define
+\begin{equation}
+ D=\sum_{\substack{e=ij\ {\rm in}\ V\\ d_e>0}}
+ c_e d_e^3\,\frac{W_{ij}}{1-d_e}
+ =\sum_{\alpha\in\cP}s_\alpha r_\alpha W_\alpha .
+\end{equation}
+
+\begin{theorem}\label{th:comp}
+The vector $U=KW-p$ is nonnegative, and
+\begin{align}
+ D-s^\T Hs
+ & =\sum_\alpha s_\alpha r_\alpha (HU)_\alpha\nonumber\\
+ &\quad+\sum_{\alpha<\beta}
+ H_{\alpha\beta} p_\alpha p_\beta(r_\alpha-r_\beta)^2.
+ \label{eq:slack}
+\end{align}
+Thus the voltage profile alone gives
+\begin{align}
+ \frac{2C_4}{3G}\ \le\ F-\frac13
+ &\le\frac{2C_4}{3G}+\frac{2D}G\nonumber\\
+ &\le\frac{C_3}{2G}+\frac{C_4}{6G}
+ \le \frac{\sqrt{C_4/G}}{2}+\frac{C_4}{6G}.
+ \label{eq:main}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Extend $W$ also to coincident arguments. It vanishes on contact. In each coordinate it is concave with a change of slope at the other voltage. For independent walkers, including jumps to coincident sites, Jensen's inequality and harmonicity make the negative generator applied to $W$ nonnegative. The contribution of the two moves suppressed in Eq.~\eqref{eq:pair} would be
+\[
+ c_{ij}\,[2w(x,y)-w(x,x)-w(y,y)]=-p_{ij}.
+\]
+This proves $U\ge0$. Substituting $W=Hp+HU$ into $D$ and symmetrizing the double sum gives Eq.~\eqref{eq:slack}. For $x\le y$ we have $w=x(1-y)\le(1-|x-y|)^2/4$. This implies $2D\le(C_3-C_4)/2$. Finally $C_3^2\le C_2 C_4$.
+\end{proof}
+
+\begin{corollary}\label{cor:crit}
+Along any sequence of such finite networks the following are equivalent:
+\begin{enumerate}
+\item $F\to1/3$,
+\item $C_4/G\to0$,
+\item for each $\epsilon>0$, the fraction $\sum_{d_e\ge\epsilon}c_e d_e^2/G$ tends to zero.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The probability weights $c_e d_e^2/G$ describe the dissipation of the auxiliary unit-voltage resistor problem. The second moment of $d_e$ under these weights is $C_4/G$. The variables are bounded by one. Apply Eq.~\eqref{eq:main}.
+\end{proof}
+
+The maximum drop need not vanish. Take a unit-rate path with $n$ bulk sites in parallel with a one-site route of two rates $n^{-2}$. The latter has drops $1/2$ and conductance $1/(2n^2)$, a vanishing fraction of the total. On the path the drops are $1/(n+1)$. Conversely, arbitrarily many parallel copies of a single route leave $F$ unchanged.
+
+\subsection{Equality classification}
+
+\begin{proposition}\label{pr:equality}
+Equality $s^\T Hs=D$ holds precisely under the following componentwise condition. Each component of the bulk graph either has constant voltage or is a simple path whose only contacts are the high end with $A$ and the low end with $B$, and whose consecutive interior voltage drops are equal. Contact drops can differ from one another and from the interior drops. Parallel rates are understood to be combined.
+\end{proposition}
+
+\begin{proof}
+Two distinct particles within a connected component communicate on all its unordered pairs. Indeed, transpositions along edges generate all permutations on a connected graph, and redundant exchanges of like occupations can be omitted. Before killing, each finite prescribed sequence has positive probability. Thus $H$ is strictly positive on that block. Pairs in different components have no source and cannot reach a source.
+
+Consider a component with a nonconstant profile. There is an active edge. Equality in Eq.~\eqref{eq:slack} forces $U=0$ throughout its pair block and all active drops equal. If a voltage is repeated, its level set contains a vertex incident to a nonzero drop, by connectivity. Harmonicity there gives jumps to both sides of that voltage. A walker at another vertex of the same level makes Jensen's inequality strict in the first coordinate, a contradiction. Thus all the bulk voltages of the component are distinct.
+
+In their sorted order no move may cross a third bulk voltage strictly. Indeed, putting the second walker at that third site forces a strict Jensen deficit for the jumping coordinate by harmonicity. This also rules out a contact at a nonextreme vertex or at the wrong end. Connectivity now forces the indicated path. Conversely every allowed move of the independent walk on such a path stays in one linear piece of $w$ or lands on its endpoint. Then $U=0$ and the common $r$ on all active edges gives equality. A constant component contributes zero on both sides.
+\end{proof}
+
+For $n$ sites on a unit path, $G=1/(n+1)$ and each edge drop is $G$. Summing $W$ on the consecutive bulk pairs gives $n(n-1)/(6(n+1))$. Hence
+\begin{equation}
+ F=\frac13+\frac1{3(n+1)}.\label{eq:chain}
+\end{equation}
+This checks the convention against the chain result \cite{DDR}. In particular the exponent $1/2$ on $C_4/G$ in a uniform upper estimate cannot be increased.
+
+\subsection{A lower estimate at fixed site count}
+
+The number $n=|V|$ matters even if no coordinate or mesh is specified. The same function $W$ gives
+\begin{align}
+ s^\T W&=G/6-C_3/2+C_4/3,\nonumber\\
+ W^\T K W&\le G\sum_{i\in V} h_i(1-h_i)\le nG/4.
+ \label{eq:trial}
+\end{align}
+For the first identity use $2w=x+y-2xy-|x-y|$ in Eq.~\eqref{eq:quad}. For the energy, hold the second vertex $i$ fixed, and allow the other walker also to jump onto or from $i$. Adding those terms only increases the form. Summing these one-coordinate energies over $i$ counts each legal unordered transition once. If $g(x)=w(x,h_i)$ and $\Phi(x)=\int_0^x g'(t)^2\dd t$, then
+\[
+ (g(x)-g(y))^2\le (x-y)[\Phi(x)-\Phi(y)].
+\]
+Apply Eq.~\eqref{eq:ibp} and $\Phi(1)=h_i(1-h_i)$. Optimizing Eq.~\eqref{eq:var} on multiples of $W$ (using the last upper estimate for energy) gives
+\begin{equation}
+ F-\frac13\ge\frac{2C_4}{3G}
+ +\frac8n\left(\frac16-\frac{C_3}{2G}+\frac{C_4}{3G}\right)^2.
+ \label{eq:count}
+\end{equation}
+In particular $\liminf_{n\to\infty} n(F-1/3)\ge2/9$. On any subsequence where the rescaled excess stays bounded, $C_4/G\to0$ and $C_3/G\to0$. The unit path gives asymptotic coefficient $1/3$. The best site-count coefficient is left open here.
+
+\section{Changing the correlations without changing the flow}
+
+\subsection{Attachments and extra edges}
+
+\begin{proposition}\label{pr:pendant}
+Attach any nonempty connected finite network without pins to one bulk vertex $v$ through positive rates. Then $G$ and every $C_k$ are unchanged and $F$ cannot increase. The decrease is strict exactly when the old bulk component of $v$ has nonconstant voltage.
+\end{proposition}
+
+\begin{proof}
+Extend $h$ with the constant $h_v$. Every new source entry vanishes. Every term of the old energy persists and all additional terms in Eq.~\eqref{eq:var} are nonnegative costs. At equality the maximizing vector must restrict to $Hs$ on old pairs and every additional energy term must vanish.
+
+Suppose there is an active interior edge in the component of $v$. Then $(Hs)_{vj}>0$ for every other bulk vertex $j$ in that component. Move the walker at $v$ into the attachment, hold that walker fixed, and let the other walker reach a pin. Every transition including killing is extra, so the values along the path would agree with zero, a contradiction. In a constant component no pair involving the attachment can reach a source. Extending the old maximizer by zero then gives equality.
+\end{proof}
+
+Adding an edge between old sites with equal voltage also preserves $h$ and adds a nonnegative cost. If its rate is $g$, the extra cost is $g$ times $\sum_{k\ne i,j}(u_{ik}-u_{jk})^2$. Thus equality at $g>0$ is equivalent to vanishing of these differences at the old maximizer. For such an edge, or for a connected attachment whose rates are scaled together, the pair contribution is nonincreasing and convex in the scale by Eq.~\eqref{eq:var}. For the attachment in the strict case it is strictly decreasing for all positive scales. Equality at two positive scales would force the optimizing vector at the larger scale to have zero extra cost, and variation in the old coordinates then gives the same contradiction as above.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.88\textwidth]{pendant.pdf}
+ \caption{\label{fig:leaf}Unit-rate chain with a single branch. Squares mark pins, circles the sites that can fluctuate. Rates label edges and the numbers below the sites give stationary means. The branch can exchange particles but carries zero mean current. The curve is Eq.~\eqref{eq:leaf} and the symbols are full-state generator calculations at rational rates. The left endpoint omits the leaf.}
+\end{figure*}
+
+For the example in Fig.~\ref{fig:leaf}, order pairs by the two old sites, first site with leaf, second site with leaf. At $g>0$ the system reads
+\begin{align}
+ K&=\begin{pmatrix}2+g&0&-g\\0&2&-1\\-g&-1&2+g\end{pmatrix},&
+ s&=(1/9,0,0)^\T .\nonumber
+\end{align}
+Elimination gives
+\begin{equation}
+ G=1/3,\qquad F(g)=\frac{9g+8}{3(7g+6)}.\label{eq:leaf}
+\end{equation}
+Thus $F(0)=4/9$, $F(1)=17/39$ and $F(\infty)=3/7$. The individual-edge lower estimate is $11/27$ throughout.
+
+\subsection{Approaching the lower estimate}
+
+At every old bulk site $i$, add $m-1$ leaves of rate $\nu$. The site and its leaves form a group of size $m$. Keep all the original edges and pins unchanged. For fixed $m\ge2$ the pair energy is $\cE_0+\nu\cE_1$, separating old and new edge clocks on the enlarged pair space. For $\nu\ge1$ it dominates the positive definite form at $\nu=1$. The maximizers stay bounded, and $\cE_1(u_\nu)=O(1/\nu)$. Taking a converging subsequence and testing vectors with $\cE_1=0$ shows that the limiting maximum is exactly the maximum restricted to that kernel.
+
+On this kernel the value $u_{ij}$ for two distinct groups is independent of the chosen sites, by connectivity of the fast exchanges. The linear source term then agrees with the old one. Every old permitted transition between distinct groups, including killing, costs $m$ times the original energy, because the stationary spectator can be at any of the $m$ sites of its group. Transitions involving a pair in the same group add nonnegative energy. Hence
+\begin{equation}
+ \lim_{\nu\to\infty}s_{\rm new}^\T H_{\rm new}s_{\rm new}
+ \le\max_u(2s^\T u-m\cE(u))=\frac{s^\T Hs}{m}.
+\end{equation}
+No uniform bound on the new site count or on rates is imposed. Letting $m$ grow proves sharpness of the first inequality in Eq.~\eqref{eq:main} at fixed original voltage and flow. On a path with $n$ sites use $m/n\to\infty$ and take $\nu$ large enough for each finite graph. The ratio $(F-1/3)/(C_4/G)$ tends to $2/3$ while $C_4/G\to0$.
+
+\section{A local limit at lattice contacts}
+\label{sec:box}
+
+\subsection{Statement and notation}
+
+Take the box $\Lambda_L=\{0,\ldots,L-1\}^d$, $d\ge2$, with unit rates on nearest-neighbor edges and no edges crossing the exterior. Pin two distinct corners whose positions in the rescaled box are fixed. Alternatively take opposite corners and pin each corner and all $d$ of its neighbors to the same type, a star. Assume $L\ge4$. The latter prescription is used for the four-site contacts of the cube. Edges internal to either pin set may remain as zero terms in electrical sums. Write $R_L=1/G_L$, $v_L=R_L h$ up to an additive constant and $f_L(e)=v_L(i)-v_L(j)$ for the oriented unit-current flow. On interior neighboring pairs put $\beta_L=f_L^2$ and elsewhere zero. Equation~\eqref{eq:exact} reads
+\begin{equation}
+ R_L^3(F_L-1/3)=\frac23\sum_e |f_L(e)|^4+
+ 2\beta_L^\T K_L^{-1}\beta_L .\label{eq:rescale}
+\end{equation}
+
+The limit uses two copies of the orthant $\Lambda_\infty=\Z_{\ge0}^d$, each with the local pin pattern $P$ at its origin. The outward unit flow $f_P$ is the local limit at a source, reflected and sign reversed at the sink. Its definition by Fourier inversion is given below. Let $\beta_P$ be its squared flow on interior edges. For unordered distinct nonpin pairs define
+\begin{equation}
+ B_P=\sup_{u\ {\rm finitely\ supported}}
+  \{2\inner{\beta_P}{u}-\cE_P(u)\},\label{eq:infinite}
+\end{equation}
+where $\cE_P$ has exactly the same killing and exclusion convention as the finite form.
+
+\begin{theorem}\label{th:point}
+For either contact pattern, with the same type of pattern at the two ends,
+\begin{align}
+ R_L^3(F_L-1/3)&\longrightarrow
+ \mathcal A_d(P)=2\left[\frac23\sum_{e\subset\Lambda_\infty}|f_P(e)|^4+2B_P\right],
+ \label{eq:limit}\\[-1mm]
+ &\hspace{6mm}0<\mathcal A_d(P)<\infty.\nonumber
+\end{align}
+For $d=2$, $R_L=(4/\pi)\log L+O(1)$, so the leading correction is $\mathcal A_2(P)(\pi/4)^3/(\log L)^3$. In $d\ge3$ the resistance tends to a strictly positive finite $R_\infty(P)$, and the limiting excess is $\mathcal A_d(P)/R_\infty(P)^3$. The coefficient does not depend on the choice of the two distinct corners in the single-pin case.
+\end{theorem}
+
+\subsection{Fourier representation of the unit flow}
+
+With single pins, $v_L$ solves a reflecting Poisson equation with a unit source and a unit sink. In the star case each of the $d$ neighbors emits $1/d$ by coordinate symmetry and the corner emits zero. The opposite star absorbs the same currents. This also follows by starting from the single pin, where the $d$ outgoing edges carry $1/d$ each. Set the corner potential equal to its neighbors and repeat at the other corner. All remaining unit currents agree exactly, with
+\begin{equation}
+ R_L({\rm star})=R_L({\rm single})-2/d.\label{eq:star}
+\end{equation}
+
+Reflect each coordinate through $-1/2$ and $L-1/2$. This gives the simple lattice Laplacian on a periodic box of side $2L$, with an image for each of the $2^d$ choices of reflections. Put $k=\pi n/L$, $-L\le n_j<L$, $\lambda(k)=4\sum_j\sin^2(k_j/2)$. The Fourier coefficient of the image sources with the first corner at zero is a fixed trigonometric polynomial $A(k)$, with $A(0)=2^d$. For a single pin it is $\prod_j(1+\ee^{\ii k_j})$ with the transform using $\ee^{-\ii k\cdot x}$. For stars average the analogous image sums for the $d$ neighbors. At a corner translated by $L$ in the nonempty coordinate set $J_0$, the same image sum is multiplied by
+\[
+ \chi(n)=(-1)^{\sum_{j\in J_0}n_j}.
+\]
+For $x\to x+e_j$, the flow is the inverse discrete Fourier transform of
+\begin{equation}
+ m_j(k)[1-\chi(n)],\qquad
+ m_j(k)=\frac{(1-\ee^{\ii k_j})A(k)}{\lambda(k)}
+ \quad(k\ne0),\label{eq:mult}
+\end{equation}
+with value zero at $k=0$. A single source in the orthant uses the inverse integral of $m_j(k)$ against $\ee^{\ii k\cdot x}\dd^dk/(2\pi)^d$ on the frequency torus. This defines $f_P$ even in two dimensions where the potential itself needs a reference.
+
+\begin{lemma}\label{lem:local}
+Locally at each end the flows converge to the signed orthant flows. They are uniformly bounded in counting $\ell^{8/3}$ and tight there around the two ends. In $d\ge3$ this holds also in $\ell^2$.
+\end{lemma}
+
+\begin{proof}
+A multiplier in Eq.~\eqref{eq:mult} is bounded in modulus by $C/|k|$. Let $p=8/5$, or $p=2$ for $d\ge3$. With normalized counting measure on frequencies, a shell count gives
+\[
+ (2L)^{-d}\sum_{0<|k|\le\delta}|k|^{-p}\le C\delta^{d-p}.
+\]
+Cut off a small neighborhood of zero, then approximate the continuous periodic function uniformly by a trigonometric polynomial. This gives arbitrarily small $L^p$ error uniformly in $L$ for each multiplier and for its continuous counterpart. The inverse Fourier transform maps normalized $L^p$ to counting $\ell^{p/(p-1)}$ with norm at most one, by interpolating the triangle inequality and Parseval. The factor $1-\chi$ gives two translates. The transform of the fixed polynomial is supported in a fixed neighborhood of each of the two image centers, without aliasing for large $L$. Its coefficients there are independent of $L$. Restrict to physical edges and let the error tend to zero. This proves both claims.
+\end{proof}
+
+For $d\ge3$ the lemma and $\sum f_L^2=R_L$ give $R_\infty=2\sum f_P^2$. Positivity follows from unit outflow split over finitely many edges. For $d=2$ reflection and Parseval give
+\begin{equation}
+ R_L=\frac{1}{2^d(2L)^d}\sum_{k\ne0}
+ \frac{|A(k)|^2\,2[1-\chi(n)]}{\lambda(k)} .
+\end{equation}
+Physical edges are replicated $2^d$ times, and seams between identical values cost zero. Near zero replace $|A(k)|^2/\lambda(k)$ by $2^{2d}/|k|^2$ at total normalized cost $O(1)$, since the difference is at most $C/|k|$. The sum of $|n|^{-2}$ on the two-dimensional frequency square, excluding zero, is $2\pi\log L+O(1)$ by comparison with the integral on unit cells. The sum with $\chi$ is bounded by pairing consecutive terms in a flipped coordinate. Off the origin the differences are $O(|n|^{-3})$ and unpaired boundary terms are bounded. Substituting $k=\pi n/L$ gives the stated $4/\pi$.
+
+We also need a bound for any two points $x,y$ in the reflecting box. Use their image charges in place of $A(1-\chi)$, bounded in modulus by $2^{d+1}$. The same energy sum gives the resistance diameter estimate
+\begin{equation}
+ D_L^{\rm res}\le C
+ \begin{cases}1+\log L,&d=2,\\1,&d\ge3.\end{cases}
+ \label{eq:diam}
+\end{equation}
+Thus the squared potential difference of any two sites is at most $D_L^{\rm res}$ times the potential's edge energy. This follows by testing against a unit flow and applying Cauchy--Schwarz.
+
+\subsection{Uniform control of two walkers}
+
+Denote counting norms by $\ell^q$, $D_0=2d$ and $q=2D_0/(D_0-2)$. We have $2<q\le4$. A function $u$ on the unordered pair space has a symmetric extension $\tilde u$ to $\Lambda_L^2$. First use zero if either point is pinned. For a bulk site $x$ set
+\[
+ \tilde u(x,x)=\frac1{\deg(x)}\sum_{y\sim x}\tilde u(x,y),
+\]
+including pin neighbors with value zero. Put $\bar u=L^{-2d}\sum \tilde u$.
+
+\begin{lemma}\label{lem:sob}
+With constants depending only on $d$,
+\begin{align}
+ \norm{\tilde u-\bar u}_{\ell^q}&\le C\cE_L(u)^{1/2},\nonumber\\
+ |\bar u|&\le C L^{-d/2}\sqrt{D_L^{\rm res}}\ \cE_L(u)^{1/2}.
+ \label{eq:sob}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First compare nearest-neighbor product energy with $\cE_L$. Away from the diagonal, oriented copies count the pair energy twice. For an edge touching $(x,x)$, Jensen reduces its cost to differences between $\tilde u(x,y)$ and $\tilde u(x,z)$ for neighbors $y,z$ of $x$, using symmetry. In dimension $d\ge2$ the two neighbors connect in the box with $x$ removed by a path of at most four steps. For distinct axes use the remaining sides of their elementary square. For opposite neighbors translate the intervening segment one step in any perpendicular direction available in the box. These paths also work at the boundary. If a pin occurs, a step to it costs a killing term and two successive pin values cost zero. Each product edge is used a bounded number of times by locality and bounded degree. At a pinned diagonal every adjacent value is zero. Thus the full product energy is at most $C\cE_L(u)$.
+
+For completeness the discrete Sobolev--Poincar\'e constant is uniform in $L$. Interpolate multilinearly on each unit cell of $[0,L-1]^{D_0}$. On a unit cell the $L^q$ norm of the interpolated values is equivalent to their corner $\ell^q$ norm by finite-dimensional norm equivalence. The integrated squared gradient is bounded by a constant times the squared edge differences by the same argument modulo constants. Summation counts each vertex or edge at most $2^{D_0}$ times. The usual Sobolev--Poincar\'e inequality on the unit cube for the interpolant minus its mean rescales with factor $(L-1)^{1+D_0/q-D_0/2}=1$. Replacing its mean by the discrete mean costs at most a factor of two by H\"older. This gives the first estimate.
+
+For the second, keep $y$ fixed. The slice $x\mapsto\tilde u(x,y)$ is zero at a designated corner, so its absolute mean is at most the square root of $D_L^{\rm res}$ times its edge energy under the same square root. Average over $y$, using Cauchy--Schwarz and the product energy comparison.
+\end{proof}
+
+The $\ell^4$ norm of $\tilde u-\bar u$ is bounded by its $\ell^q$ norm. For any set $T_0$ of unordered pairs we obtain
+\begin{align}
+ |\inner{\beta_L\one_{T_0}}{u}|
+ &\le C\left(\norm{\beta_L\one_{T_0}}_{\ell^{4/3}}+\epsilon_L\right)
+       \cE_L(u)^{1/2},\label{eq:dual}\\
+ \epsilon_L&=R_L L^{-d/2}\sqrt{D_L^{\rm res}}\longrightarrow0.\nonumber
+\end{align}
+We used $\sum\beta_L\le R_L$. This explicit removal of the mean is important, since an inequality on a reflecting product box that suppresses the constant mode without estimating it would not suffice.
+
+\subsection{Proof of Theorem~\ref{th:point}}
+
+Lemma~\ref{lem:local} implies convergence of the fourth powers to their two local sums and uniform tightness of $\beta_L$ in $\ell^{4/3}$ around the two ends. More precisely, both sites of a retained pair must be within a fixed distance of the same corner. The source is supported on nearest neighbors. Transplant two finitely supported competitors in Eq.~\eqref{eq:infinite} into disjoint pair neighborhoods and extend by zero. For large $L$ their energies add with exactly the orthant rates. Local convergence gives a lower limit of at least $2B_P$ for $\beta_L^\T K_L^{-1}\beta_L$.
+
+For the upper limit let $u_L=K_L^{-1}\beta_L$. Since $\cE_L(u_L)=\inner{\beta_L}{u_L}$, Eq.~\eqref{eq:dual} gives uniformly bounded energy. It follows also that $B_P$ is finite. Take a subsequence attaining the upper limit. By Eq.~\eqref{eq:sob}, $\bar u_L\to0$ and each value is bounded. Passing to a diagonal subsequence gives limits $u^+,u^-$ at the two ends. Fatou's lemma gives finite counting $\ell^q$ norms for both, by applying it to the centered functions, and
+\begin{equation}
+ \liminf_L\cE_L(u_L)\ge\cE_P(u^+)+\cE_P(u^-).
+\end{equation}
+This inequality uses disjoint finite neighborhoods followed by monotone exhaustion. No assumption on the energy of pairs straddling the two contacts is required. By Eq.~\eqref{eq:dual} the omitted source terms tend to zero uniformly as the neighborhoods grow. Thus the linear terms converge to the sum of the two local linear terms.
+
+It remains to allow each $u^\pm$ in Eq.~\eqref{eq:infinite}. Multiply by a cutoff equal to one within radius $r$, zero beyond $2r$ and with edge differences $O(1/r)$, in the maximum of the two site distances to the origin. The energy of the error is bounded by a constant times the energy tail plus
+\[
+ Cr^{-2}|\mathcal S_r|^{1-2/q}
+       \norm{u^\pm}_{\ell^q(\mathcal S_r)}^2=o(1),
+\]
+where the enlarged annulus $\mathcal S_r$ contains $O(r^{D_0})$ pairs and $D_0(1-2/q)=2$. Killing terms in the tail are already included. The linear term converges by H\"older since $\beta_P\in\ell^{4/3}$ and $u^\pm\in\ell^4$. Taking the upper limit of $2\inner{\beta_L}{u_L}-\cE_L(u_L)$ now gives at most $2B_P$. This proves Eq.~\eqref{eq:limit}. A nonzero flow exits each finite contact through a bounded number of edges, ensuring a strictly positive coefficient. \hfill$\square$
+
+\section{Finite exchange at fluctuating corners}
+\label{sec:exchange}
+
+For comparison with the weak-contact convention of Ref.~\cite{BD}, let the two corners of the square now be ordinary fluctuating sites, connected to external pins through resistances $A_L,B_L>0$. Write $R_0$ for the resistance between the two corners with no contact resistances and $R=R_0+A_L+B_L$. The unit lattice flows $f_L$ are unchanged and both external edges carry unit current. We use $F_L$ for the full-bias Fano factor with these new rates.
+
+\begin{proposition}\label{pr:weak}
+For arbitrary positive contact resistances,
+\begin{align}
+ F_L-\frac13 &=\frac{2(A_L^3+B_L^3)}{3R^3}+E_L,\nonumber\\
+ 0<E_L&\le\frac1{2R^2}\sum_{\rm lattice}|f_L|^3+
+ \frac1{6R^3}\sum_{\rm lattice}|f_L|^4.
+ \label{eq:weak}
+\end{align}
+In particular $E_L=O(R^{-2})$ uniformly. The criterion for $F_L\to1/3$ is $\max(A_L,B_L)=o(\log L)$. If
+\begin{equation}
+ R_0\sqrt{1+\log L+\min(A_L,B_L)}=o(L),
+ \label{eq:softmean}
+\end{equation}
+then $E_L=O(R^{-3})$. When in addition $1/A_L,1/B_L$ tend to $\kappa_+,\kappa_-\in[0,\infty]$ respectively,
+\begin{equation}
+ R^3 E_L\longrightarrow \frac43\sum_e |f_P(e)|^4+
+ 2\big[B(\kappa_+)+B(\kappa_-)\big].
+ \label{eq:softlimit}
+\end{equation}
+Here $P$ denotes a single corner. For $0\le\kappa<\infty$, $B(\kappa)$ denotes Eq.~\eqref{eq:infinite} on the full orthant including the corner, with source on all lattice edges and killing energy $\kappa\sum_{y\ne0}u_{0y}^2$. Set $B(\infty)=B_P$.
+\end{proposition}
+
+\begin{proof}
+On a contact of resistance $A_L$ the drop is $A_L/R$ and the rate $1/A_L$. That edge contributes $A_L^3/R^4$ to $C_4$ and has no pair source. The corresponding calculation holds for the other contact. Apply the estimate $2D\le(C_3-C_4)/2$ only to the lattice edges and keep the contact terms exact. This gives Eq.~\eqref{eq:weak}. The third and fourth power sums are bounded by Lemma~\ref{lem:local}. Since $R_0\sim(4/\pi)\log L$, both contact fractions vanish together precisely under the stated criterion.
+
+In Eq.~\eqref{eq:rescale} the lattice part $R^3E_L$ has the lattice fourth power sum and the pair energy with the modified killing. The extension comparison needs no pin inside the lattice. To bound a slice mean, choose the corner with smaller contact resistance $a_0=\min(A_L,B_L)$. For $y$ distinct from this corner, its squared slice value at that corner is bounded by $a_0$ times the slice killing energy there. For $y$ equal to the corner, the diagonal average is controlled by those same values with the two arguments interchanged. In sum,
+\[
+ \sum_y|\tilde u({\rm corner},y)|^2
+ \le 2a_0\cE_L(u).
+\]
+Bounding differences from that anchor as in Lemma~\ref{lem:sob} replaces $D_L^{\rm res}$ in the mean estimate by a constant times $1+\log L+a_0$. The source now sums to $R_0$ and the small parameter in Eq.~\eqref{eq:dual} tends to zero by Eq.~\eqref{eq:softmean}. This proves boundedness of $R^3 E_L$.
+
+Along converging rates the same compactness and cutoff argument gives Eq.~\eqref{eq:softlimit}. For a finite limiting rate the killing term converges on each finite set, including rate zero. At diverging rate bounded energy forces the limiting field to vanish on pairs containing that corner. Transplant tests with precisely those entries set to zero. Moves into the corner then cost exactly the pinned killing energy, and the sources on those zero entries make no contribution. This gives the prescribed $B(\infty)$.
+\end{proof}
+
+When $A_L=B_L=R_0$, Eq.~\eqref{eq:weak} gives the limiting value $1/3+4/81=31/81$. For $A_L=R_0$, $B_L=2R_0$ it gives $1/3+3/32=41/96$. When one resistance dominates the other and $R_0$, the limit is one. The contact cubes are consistent with the one-dimensional weak-contact expression discussed in Ref.~\cite{BD}. Here the error follows from a finite lattice comparison and a two-walker limit in the square.
+
+\section{Separating two cube limits by rational enclosures}
+\label{sec:cert}
+
+For $d=3$ the two limits just proved can be separated without evaluating the two-particle Green function numerically.
+
+\begin{theorem}\label{th:separate}
+In the cube with one pinned vertex per opposite corner or with the four-vertex star at each such corner,
+\begin{align}
+ 0&<F_\infty({\rm star})-1/3 < 0.015,\nonumber\\
+ F_\infty({\rm single})-1/3 &> 0.016 .
+ \label{eq:separate}
+\end{align}
+\end{theorem}
+
+We give a computer-assisted proof. All finite enclosures below can be generated with the Python standard library by \texttt{corners.py}. There are no empirical error estimates in this argument.
+
+\subsection{Reduction to one contact}
+
+Let $P_x$ be the unit point-source potential in the reflecting positive orthant, normalized to vanish at infinity. In three dimensions the Fourier kernel $A(k)/\lambda(k)$ for a single pin is integrable. Its inverse tends to zero at infinity, by the same polynomial approximation used in Lemma~\ref{lem:local}. Local convergence of the zero-mean dipole potentials follows by the same proof with $p=1$. The finite dipole potential has opposite values at opposite corners. Permutation symmetry gives $P_0-P_{e_1}=1/3$. Write
+\[
+ R=R_\infty({\rm star})=2P_{e_1},\qquad
+ R_\infty({\rm single})=R+2/3 .
+\]
+On noncorner vertices near the positive star the limiting voltage is $h_x=1/2+P_x/R$. All edge flows except those at the original corner are the same for both cases. Near the sink replace $h$ by $1-h$, preserving $W$.
+
+The six original single-pin edges of flow magnitude $1/3$ alone give
+\begin{equation}
+ F_\infty({\rm single})-1/3\ \ge\ \frac{4}{81(R+2/3)^3}.
+ \label{eq:single}
+\end{equation}
+For the star use the upper estimate with $D$ in Eq.~\eqref{eq:main}. In dimensions $d\ge3$, $\ell^2$ tightness allows us to pass it to the limit. Indeed the pair term is bounded edgewise by half the cubic power of the drop divided by $G$. The unit flows on a single edge have magnitude at most one, by cutting at an intermediate voltage. For the retained edges below the drops are strictly less than one. Equivalently one can bound the tails directly by the last two edge powers in Eq.~\eqref{eq:main}.
+
+Orient orthant edges in the positive coordinate directions, with base $x$, and put $f=|P_x-P_{x+e_j}|$. Let $\mathcal I$ be edges with $0<\norm{x}_\infty<M=8$. Thus a bond going out of this set of base sites at level $M-1$ is retained. Let $\delta$ be an upper bound for every $f$ on the shell $\norm{x}_\infty=M$. Then $f\le\delta$ on all remaining edges outside this shell as well. To see this, reflect the potential in the three coordinate faces, as a function on $\Z^3$. The difference in a fixed coordinate is harmonic away from the finitely many image sources and their unit shifts, and vanishes at infinity. Every nonzero difference reflects to a physical edge, with magnitude preserved. A path from an exterior edge to the sources must cross the indicated shell or an edge of zero difference on a reflection seam. The discrete maximum principle applied to both signs proves the claim.
+
+Write $E=2\sum_{\mathcal I}f^2$. On the retained edges set $W=w(h_x,h_{x+e_j})$. Combining the voltage upper estimate on these edges with the coarser estimate on the exterior gives
+\begin{align}
+ F_\infty({\rm star})-1/3
+ &\le A+B+C,\label{eq:ABC}\\
+ A&=\frac4{3R^3}\sum_{\mathcal I} f^4,\nonumber\\
+ B&=\frac4{R^2}\sum_{\mathcal I}\frac{f^3W}{1-f/R},\nonumber\\
+ C&=\frac{R-E}{R^2}\left(\frac\delta2+\frac{\delta^2}{6R}\right).\nonumber
+\end{align}
+The factor of two for both ends is included. At a pair of stars the six corner edges carry no flow. All quantities in these inequalities require only $P_x$ for $0\le x_j\le9$.
+
+\subsection{A rational integral enclosure}
+
+The one-dimensional reflected heat kernel from the origin is
+\begin{align}
+ k_m(t)&=\ee^{-2t}[I_m(2t)+I_{m+1}(2t)],\nonumber\\
+ P_x&=\int_0^\infty\prod_{j=1}^3 k_{x_j}(t)\dd t.\label{eq:heat}
+\end{align}
+Here $I_m$ is the modified Bessel function. This follows by expanding $\exp[t(\ee^{\ii k}+\ee^{-\ii k})]$ in Fourier coefficients and reflecting the point source. Integration of the heat multiplier gives $1/\lambda$ and is justified by integrability in dimension three. In particular $0\le k_m(t)\le1$.
+
+\emph{Finite time.}---Put $T=128$, $N=22$, $b_0=5$. Divide $[0,1]$ and every $[2^i,2^{i+1}]$, $i=0,\ldots,6$, into $b_0$ equal pieces. On each piece integrate the polynomial interpolating at $N$ equally spaced nodes including the endpoints. The exact weights come from matching monomials through degree $N-1$. For the three-factor integrand the absolute $N$th derivative at $t$ is bounded by
+\[
+ 8\max_{0\le z\le12} z^N\ee^{-tz},
+\]
+by the lattice Fourier representation, since there are eight images. On $[0,1]$ use $8\cdot12^N$ and on a dyadic segment starting at $a_0>0$ use $8N!a_0^{-N}$. Bounding the product of distances to interpolation nodes by the piece length to power $N$ gives total error at most
+\begin{equation}
+ 8\left(\frac{(12/b_0)^N}{N!}+\frac{T-1}{b_0^N}\right)
+ <2.1\times10^{-12}.\label{eq:quaderr}
+\end{equation}
+
+For rational nodes $t=p/q$ the code bounds $\ee^{2t}$ and $I_b(2t)$, $b=0,1$, in integer units $10^{-64}$. The successive ratios are $2t/j$ and $t^2/[j(j+b)]$ with starting values $1$ and $t^b$. Round both ends outwards, retaining terms through $j=600$. Every subsequent ratio is below $1/2$, so one more upper last term bounds the remainder. Divide by the exponential enclosure and use
+\[
+ I_{m+1}(2t)= I_{m-1}(2t)-(m/t)I_m(2t)
+\]
+with outward rounding on scaled values. At zero use the exact kernel. Combine adjacent terms and intersect with $[0,1]$. Products and signed quadrature weights are evaluated with interval endpoints.
+
+\emph{Infinite time.}---Writing $u=\sin(k/2)$ gives
+\begin{equation}
+ k_m(t)=\frac2\pi\int_0^1
+ \frac{\ee^{-4tu^2}A_m(u^2)}{\sqrt{1-u^2}}\,\dd u,
+\end{equation}
+where $A_m(z)=T_m(1-2z)+T_{m+1}(1-2z)$ and $T_j$ is the Chebyshev polynomial of the first kind. For $J=10$ define
+\begin{align}
+ C_m(z)&=A_m(z)\sum_{i=0}^{J-1}\binom{2i}{i}z^i/4^i
+        =\sum_r c_{mr}z^r,\nonumber\\
+ \gamma_r&=\frac{(2r)!}{2\cdot16^r r!},\qquad
+ L_0=\max_{0\le m\le9}\sum_r|c_{mr}| .
+\end{align}
+Using $C_m$ and extending the Gaussian integral to infinity gives the approximation
+\begin{equation}
+ \widehat k_m(t)=(\pi t)^{-1/2}\sum_r c_{mr}\gamma_r t^{-r}.
+\end{equation}
+For $0\le u^2\le1/2$ the Taylor remainder times $A_m$ is at most $4u^{2J}$ in absolute value. The integrated error is bounded by $4\gamma_J t^{-J}$ for $t\ge T$. For $u^2\ge1/2$ the true integral contributes at most $2\ee^{-2t}$. The approximate tail costs at most $L_0\ee^{-t}$. Indeed $\deg C_m<2T$, so every $u^{2r}\le\ee^{2tu^2}$ and the remaining Gaussian tail satisfies $(2/\pi)\int_{1/\sqrt{2}}^\infty\ee^{-2tu^2}\dd u\le\ee^{-t}$ for $t\ge T$, by integrating with an extra factor $\sqrt{2}u\ge1$.
+
+Since $t^J\ee^{-t}$ decreases here and $\ee>8/3$,
+\begin{align}
+ |k_m(t)-\widehat k_m(t)|&\le E_0 t^{-J},\nonumber\\
+ E_0&=4\gamma_J+(2+L_0)T^J(3/8)^T.
+\end{align}
+The check $E_0<T^J$ gives $|\widehat k_m|\le2$. Telescoping the three-factor product costs at most $(1+2+4)E_0 t^{-J}$, with integrated error $7E_0/[(J-1)T^{J-1}]$. If $d_r$ are coefficients of the product of the three polynomials $\sum_\ell c_{m\ell}\gamma_\ell (z/T)^\ell$, the integrated approximation is
+\[
+ (T\pi^3)^{-1/2}\sum_r \frac{2d_r}{2r+1}.
+\]
+To enclose $\pi$ we use Machin's formula
+\[
+ \pi=16\arctan(1/5)-4\arctan(1/239).
+\]
+We retain 18 terms of each alternating series and bound the error by the next term. Integer square roots round the common prefactor outwards.
+
+\subsection{Enclosure results}
+
+Round each of the 220 permutation classes of potentials outward in units $10^{-11}$. The largest allowed enclosure width in the test is three units. Check the Poisson equation in intervals at all $9^3$ sites with coordinates from $0$ to $8$. These local checks are redundant with the analytic error bounds and catch indexing or sign errors. For $B$ in Eq.~\eqref{eq:ABC} one can bound $W$ by multiplying the upper endpoint for $1/2+\min(P_x,P_y)/R$ by that for $1/2-\max(P_x,P_y)/R$. Only upper flow bounds enter $A,B$ and $\delta$, and only lower flow bounds enter the subtracted $E$. The resulting rational enclosures, rounded further outwards, are
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Bound\\
+\midrule
+$R$ & $[0.77348672312,0.77348672314]$\\
+$\delta$ & $\le0.007879494$\\
+$R-E$ & $\le0.126684633$\\
+$A$ & $\le0.005772590$\\
+$B$ & $\le0.007605548$\\
+$C$ & $\le0.000837065$\\
+$A+B+C$ & $\le0.014215202$\\
+Right side of Eq.~\eqref{eq:single} & $\ge0.016532887$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Theorem~\ref{th:separate}. The comparison uses two one-sided bounds. It gives neither limiting Fano factor to nine digits.
+
+\section{Independent finite checks}
+\label{sec:checks}
+
+\subsection{Rational count statistics}
+
+The script \texttt{certify.py} solves the one-site harmonic problem and the unordered pair system with exact fractions. It checks the two bounds and the componentwise equality conditions, Eq.~\eqref{eq:count}, and the full slack decomposition on selected small cases. Enumerating all connected labeled simple graphs with two fixed pins, no edge between pins, and up to four sites gives
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$& Graphs & $s=0$ & $s^\T Hs=D$ & Smallest $F$\\
+\midrule
+1 & 1 & 1 & 1 & $1/2$\\
+2 & 14 & 8 & 10 & $4/9$\\
+3 & 314 & 92 & 116 & $5/12$\\
+4 & 12424 & 1672 & 1996 & $2/5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column concerns unit rates only. It does not assert a minimizer over arbitrary weighted networks.
+
+A separate calculation uses all $2^n$ configurations. In the backward generator $L$, multiply each off-diagonal transition rate by $\exp(\lambda q)$ with its signed left transfer $q$, keeping escape terms unchanged. Let $D_1,D_2$ be the first two derivatives of the tilted generator at zero, $\pi$ the invariant row and $\one$ the column of ones. Differentiating the simple stationary eigenvalue gives
+\begin{align}
+ I&=\pi D_1\one,\nonumber\\
+ (L+\one\pi)v&=I\one-D_1\one,\nonumber\\
+ V_Q&=\pi(D_2\one+2D_1v).
+\end{align}
+The rank-one gauge also works if the empty configuration is transient. It enforces $\pi v=0$. We compare this calculation with Eq.~\eqref{eq:general} at bias pairs $(1,0)$, $(2/3,1/7)$, $(1/5,4/5)$ and $(1/3,1/3)$.
+
+There are 1,316 comparisons from all graphs through $n=3$ and 392 from weighted graphs. With seed 120733, for each $n=2,\ldots,7$ we generate 32 rational-rate paths with extra random edges, allowing parallel rates. We use all of these through $n=4$ and two at $n=5$ for the full-state comparisons. For all 192 we check the effect of one random pendant edge of rate $4/5$. The ten full-bias cases of Fig.~\ref{fig:leaf} are extra and excluded from the count of 1,708 comparisons. The code also checks Eq.~\eqref{eq:chain} through $n=12$.
+
+\subsection{Finite boxes}
+
+For Fig.~2 of the main text, \texttt{boxes.py} uses a sparse Dirichlet solve for $h$ and a matrix-free conjugate gradient solve for the covariance. Let $T_{\rm bulk}$ be the one-body Dirichlet matrix. On a symmetric array $Z$ with zero diagonal, form $T_{\rm bulk}Z+(T_{\rm bulk}Z)^\T$, discard the diagonal and subtract $2Z_{ij}$ on each interior neighboring pair to suppress both collisions. This is exactly Eq.~\eqref{eq:pair} on the symmetric subspace. Both orientations are stored, with one retained for the final dot product. No array of dimension $n^2$ by $n^2$ is formed. We used relative tolerance $2\times10^{-11}$ and at most 3000 iterations. On the two $4\times4$ squares the rounded calculation also agrees with rational elimination within $2\times10^{-11}$ for $F,G$ and the voltage upper estimate.
+
+A second calculation diagonalizes the reflecting box by a cosine transform with eigenvalues $\sum_j4\sin^2(\pi k_j/(2L))$, omitting the constant mode. It prescribes unit current instead of voltage, distributing star currents as in Eq.~\eqref{eq:star}. Agreement is checked to $4\times10^{-10}$ in $R$ and $10^{-11}$ in $2C_4/(3G)$. This second solver extends the one-body data to $L=1024$ in the square and $L=96$ in the cube. The largest full pair systems here have $L=32$ and $L=11$, respectively.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Geometry & $L$ & $R_L$ & $F_L$ & $R_L^3(F_L-1/3)$\\
+\midrule
+Square, opposite &32&4.49029&0.336650&0.300283\\
+Square, same side&32&4.26927&0.337194&0.300384\\
+Cube, single&11&1.32272&0.356700&0.054076\\
+Cube, star&11&0.65605&0.343914&0.002988\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an exact $h$ the error in $F$ due to a pair residual $e=K\widehat z-s$ is $2|(Hs)^\T e|/G\le\norm e_1/(2G)$ in the unordered norm, by Eq.~\eqref{eq:cov}. Thus the sum over both stored orientations is divided by $4G$. Across 42 floating-point solves this indicator was below $3.5\times10^{-10}$ and the maximum one-site harmonic residual below $3.3\times10^{-15}$. This is a diagnostic only. It does not account for rounding in the one-body solve, computed residuals or final dot products. No limit proof uses these values.
+
+\subsection{Changing the contact resistances}
+
+In \texttt{exchange.py}, corners belong to the state space of the square and each has one extra reservoir edge. The independent Dirichlet solve now includes both contact rates. We check the series resistance $R_0+A_L+B_L$ and Eq.~\eqref{eq:weak} on 24 samples. For all four $4\times4$ cases we also check $F$ by rational elimination. The table reports the full Fano factor, with unit lattice rates.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$(A_L,B_L)$& $L=4$ & $L=20$ & Limit\\
+\midrule
+$(1,1)$ &0.367088 &0.342672 & $1/3$\\
+$(R_0,R_0)$ &0.387491 &0.383241 & $31/81$\\
+$(R_0,2R_0)$ &0.429515 &0.427327 & $41/96$\\
+$(R_0^2,1)$ &0.448251 &0.621452 & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row illustrates why finite sizes alone do not reliably distinguish the limiting laws. Even when a single contact ultimately controls the resistance, $R_0$ grows logarithmically and the other terms remain appreciable on these squares.
+
+\subsection{Scope}
+
+The order of limits is essential to the use of Eq.~\eqref{eq:flow}. The result concerns a two-terminal net current, a symmetric exclusion rule and fixed lattice contact shapes. The electrical power fractions are auxiliary and are well defined even for a one-way physical reservoir. The theorem makes no assertion about arbitrary partial-current counts, a uniform transient regime, higher cumulants, mesoscopic contacts or coherent quantum transport. The dimension-dependent part addresses the microscopic geometries in Ref.~\cite{ABDS}. Mean-current asymptotics and their sensitivity to contacts are discussed in Ref.~\cite{BD}. The new comparison and local pair limit concern the fluctuation correction.
+
+\begin{thebibliography}{99}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\href{https://arxiv.org/abs/cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{SL}
+E. V. Sukhorukov and D. Loss,
+\href{https://doi.org/10.1103/PhysRevLett.80.4959}{Phys. Rev. Lett. \textbf{80}, 4959 (1998)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\href{https://doi.org/10.1209/0295-5075/103/20001}{EPL \textbf{103}, 20001 (2013)},
+\href{https://arxiv.org/abs/1306.3145}{arXiv:1306.3145}, Figs.~2--4.
+\bibitem{BD}
+T. Bodineau and B. Derrida,
+\href{https://arxiv.org/abs/2605.01900}{arXiv:2605.01900 (2026)}, Secs.~2--3 and Appendix C.
+\bibitem{BDL}
+T. Bodineau, B. Derrida, and J. L. Lebowitz,
+\href{https://doi.org/10.1007/s10955-008-9518-y}{J. Stat. Phys. \textbf{131}, 821 (2008)}, Sec.~3.
+\end{thebibliography}
+\end{document}

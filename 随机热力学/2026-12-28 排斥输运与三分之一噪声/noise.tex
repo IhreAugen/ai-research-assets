@@ -1,0 +1,201 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{When does exclusion noise approach one third?}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+The symmetric exclusion process can carry the same mean current through two networks and produce different noise. We prove a criterion for the full-bias Fano factor to approach one third on arbitrary finite networks. A vanishing fraction of the electrical dissipation must occur at order-one voltage drops. The two-particle correction obeys a sharp voltage bound and decreases when a branch with zero mean current is attached to an active component. For two pinned corners of a square the excess decays as a positive constant times $(\log L)^{-3}$, with the same leading coefficient for adjacent and opposite corners. In three dimensions a rational enclosure separates the limiting noise of one-site and four-site corner contacts. The calculations use stationary microscopic dynamics without a hydrodynamic closure.
+\end{abstract}
+\maketitle
+
+A particle can enter a blind side channel, wait, and return. The side channel transports no particles on average. In a resistor measurement it is invisible. Does it change the fluctuations of a current measured far away? For a chain with two fluctuating sites and unit rates, a single extra site attached at rate $g$ changes the Fano factor to
+\begin{equation}
+ F(g)=\frac{9g+8}{21g+18},\qquad G(g)=\frac13 .
+ \label{eq:leaf}
+\end{equation}
+A more permeable side channel reduces the noise. The exclusion rule makes temporary storage relevant even at zero frequency.
+
+An apparently different question arises in large samples. The ratio of the variance to the mean transferred charge approaches $1/3$ in a long open symmetric exclusion chain at full bias \cite{DDR}. The same fraction is familiar in semiclassical diffusive conductors \cite{SL}. Macroscopic fluctuation theory predicts geometry independence for an appropriate continuum limit with extended contacts \cite{ABDS}. A corner contact fixed to a single lattice site probes a different limit. Finite squares appear to approach one third, but cubes appear to retain a dependence on the microscopic contact. The numerical study of Ref.~\cite{ABDS} left the size dependence of the square uncertain. Recent work on weak contacts \cite{BD} describes the dimension dependence of the mean and the difficulty of evaluating two-point corrections to the variance.
+
+Here we ask which network sequences recover the one-third value, how to recognize them from voltage measurements, and how a contact can retain a signature in the limit. The answer requires two different uses of the electrical network. Its voltage gives a necessary and sufficient criterion for the leading value. A local problem for a pair of walkers gives the first correction for lattice corners.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.9\textwidth]{pendant.pdf}
+ \caption{\label{fig:pendant}A side branch modifies the noise with no change in mean current. (a) The two squares denote reservoirs, the circles fluctuating occupations. Edge labels are exchange rates, and the numbers below the path give the full-bias density. (b) The continuous line gives Eq.~\eqref{eq:leaf}. Circles show independent exact derivatives of the tilted generator on all configurations. At $g=0$ the detached site is omitted.}
+\end{figure*}
+
+\emph{Noise at full bias.}---Each bulk site holds zero or one particle. A clock of rate $c_{ij}=c_{ji}$ exchanges occupations on an interior edge. At a left or right pin the corresponding clock refreshes the adjacent bulk site from a Bernoulli reservoir of density $a$ or $b$. We exclude direct edges between opposite pins. The finite network is connected after identifying pins of the same type. Net entry at the left up to time $t$ is $Q_t$. Occupations are even under reversal and the counted current is odd. All limits in time precede limits in size.
+
+Let $h$ be harmonic for the rates $c$ with boundary values one and zero. For every edge $e=ij$ define
+\begin{align}
+ d_e=|h_i-h_j|,\qquad C_k=\sum_e c_e d_e^k,\qquad G=C_2 .
+\end{align}
+Edges are counted once. The mean rate is $G(a-b)$. At full bias $(a,b)=(1,0)$ set $F=\lim_{t\to\infty}\Var(Q_t)/(Gt)$. For other densities the stationary variance rate is
+\begin{equation}
+ V_Q=G\left[a(1-a)+b(1-b)+(a-b)^2F\right].
+ \label{eq:bias}
+\end{equation}
+One can thus extract $F$ using finite densities with $a\ne b$. Full bias permits one-way injection and removal.
+
+\emph{Criterion.}---Choose an edge at random with probability $c_e d_e^2/G$. This is the fraction of the unit-voltage electrical power dissipated on that edge. It refers to the auxiliary resistor problem. It is well defined without assigning any finite thermodynamic affinity to the pins. Denote the second moment of the sampled drop by $m=C_4/G$. Our first result is
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{2m}{3}\le F-\frac13\le\frac{\sqrt m}{2}+\frac{m}{6}.}
+ \label{eq:bound}
+\end{equation}
+Consequently $F\to1/3$ exactly when, for every $\epsilon>0$, the power fraction carried by edges with $d_e\ge\epsilon$ tends to zero. This is a test on the mean density alone. It allows a large voltage step on an increasingly irrelevant parallel route. For example, a path of $n$ unit-rate sites in parallel with a single site with two rates $n^{-2}$ has a maximum drop $1/2$, yet $m\to0$. Enlarging a graph by making parallel copies of a fixed path leaves its noise unchanged.
+
+\emph{Pair mechanism.}---Write $K$ for the negative generator of two walkers on distinct unordered bulk sites. Each jumps with the original rates, a move onto its partner is suppressed, and the pair is killed as soon as either reaches a pin. Put $s_{ij}=c_{ij}(h_i-h_j)^2$ on bulk pairs, including zero for a missing edge. With $H=K^{-1}$ we obtain the identity
+\begin{equation}
+ F=\frac13+\frac{2C_4}{3G}+\frac{2s^\T Hs}G .
+ \label{eq:exact}
+\end{equation}
+Both corrections are nonnegative. The local fourth power makes the one-third value unattainable on every finite graph of positive conductance.
+
+To derive Eq.~\eqref{eq:exact}, weight each transfer $i\to j$ by $h_i-h_j$. This harmonic current differs from $Q_t$ by a bounded change in stored particles \cite{BDL,ABDS,BD}. Its drift is the constant $G$ at full bias. The martingale bracket therefore gives
+\begin{equation}
+ GF=\sum_e c_e d_e^2
+ [h_i+h_j-2h_ih_j-2\Cov(\eta_i,\eta_j)].
+\end{equation}
+Here $\eta_i$ is the occupation and a pin has zero covariance. In the steady equation for two occupations the two moves onto an occupied partner are deleted. Applied to the product of the means, their combined contribution would have been $s_{ij}$. Thus $-\Cov=Hs$. At general densities the source is multiplied by $(a-b)^2$. Finally for $P(x)=x^2-2x^3/3$ one has
+\[
+ x+y-2xy=\frac{P(x)-P(y)}{x-y}+\frac23(x-y)^2 .
+\]
+The quotient term sums to $G[P(1)-P(0)]=G/3$ by harmonicity. Applying the same rule to $b+(a-b)h$ gives Eq.~\eqref{eq:bias}.
+
+\emph{Controlling two walkers by a single voltage.}---Define $W_{ij}=\min(h_i,h_j)-h_i h_j$ and $p_{ij}=c_{ij} d_{ij}(1-d_{ij})$. The kernel $W$ vanishes at pins and is concave separately in each voltage. The negative generator of independent walkers applied to it is nonnegative. Removing the two possible collision jumps subtracts $-p_{ij}$, and hence $KW\ge p$. Set $r=d/(1-d)$ on active interior edges and zero elsewhere. Then $s=pr$ entrywise. Symmetry and positivity of the Green matrix imply
+\begin{align}
+ s^\T Hs
+ &=\sum_{\alpha,\beta}H_{\alpha\beta}p_\alpha p_\beta r_\alpha r_\beta\nonumber\\
+ &\le\sum_\alpha p_\alpha r_\alpha^2(Hp)_\alpha
+ \le\sum_{\substack{e=ij\ {\rm interior}\\d_e>0}}
+     c_e d_e^3\frac{W_{ij}}{1-d_e}.
+ \label{eq:green}
+\end{align}
+The first inequality averages the two squares. Since $W\le(1-d)^2/4$, twice this last bound is at most $(C_3-C_4)/2$. Inserting it in Eq.~\eqref{eq:exact} and using $C_3^2\le GC_4$ proves Eq.~\eqref{eq:bound}.
+
+Equality between the first and last expressions in Eq.~\eqref{eq:green} has a simple interpretation. Within every connected bulk component with a nonzero interior drop, all interior drops must be equal and the component must be a path contacted only at its ends. Indeed two walkers communicate on every unordered pair in the component. Unequal active drops make averaging strict. A repeated voltage or a jump strictly across a third voltage makes the concavity inequality strict for a suitable pair. The converse holds even for unequal terminal rates. The supplement gives the exact slack. A path with $n$ bulk sites and unit rates gives $F-1/3=1/[3(n+1)]$, so the square-root order in Eq.~\eqref{eq:bound} is necessary.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.94\textwidth]{contacts.pdf}
+ \caption{\label{fig:contacts}Finite microscopic samples. (a) A single site at each of two corners of a reflecting square, across a diagonal or along one side, is pinned at its reservoir density. The dashed line marks $1/3$. (b) The excess multiplied by the cube of the electrical resistance for that sample. The two sequences have the same limit. (c) Opposite corners of a cube, with a single pin or four pins at each end. These sequences have different limits. Symbols come from the two-particle equation. Lines connect computed sizes.}
+\end{figure*}
+
+\emph{Blind branches.}---To approach the lower estimate in Eq.~\eqref{eq:bound}, add a finite branch of arbitrary shape at one vertex, with no further contacts (Fig.~\ref{fig:pendant}). All sites along the branch acquire the voltage of its root, leaving each $C_k$ unchanged. The remaining term in Eq.~\eqref{eq:exact} is a variational problem
+\begin{equation}
+ s^\T Hs=\max_u\{2s^\T u-u^\T K u\}.
+ \label{eq:var}
+\end{equation}
+Every new energy term is a squared difference or a killing cost, and every new source term vanishes. Thus fluctuations cannot increase. In a component with a nonzero interior drop the original maximizing vector is positive on all pairs. Equality would require every extra energy term to vanish. Put a walker at the branch root and send it into the branch. The second walker can now reach a pin while the first waits. Vanishing extra costs would propagate a zero value all the way back to the initial pair. This contradicts positivity. The one-site example in Eq.~\eqref{eq:leaf} follows from the three-pair system and is checked independently with the full counting generator in the supplement.
+
+Attach $m_0-1$ fast leaves to each old bulk site. At infinite exchange rate, sites within each group are equivalent. Every old pair transition has at least $m_0$ copies, since its stationary partner can occupy any site in its group. The restricted variational problem then has at most $1/m_0$ of the old value. Taking first large finite rates and then many leaves makes the lower estimate in Eq.~\eqref{eq:bound} arbitrarily accurate without changing the original mean flow. The construction has a cost in sites. For $n$ bulk sites a trial vector proportional to $W$ gives the additional bound
+\begin{equation}
+ F-\frac13\ge\frac{2m}{3}
+ +\frac8n\left(\frac16-\frac{C_3}{2G}+\frac m3\right)^2 .
+\end{equation}
+
+\emph{Microscopic corner contacts.}---We now consider the four geometries in Fig.~2 of Ref.~\cite{ABDS}. On $\{0,\ldots,L-1\}^d$ use unit lattice rates, reflecting outer faces, and pinned vertices themselves at the reservoir densities. In a square choose opposite corners or endpoints of one side. In a cube take opposite corners and at each end pin either the corner alone or the corner and its three nearest neighbors. With $R_L=1/G_L$ our second result is
+\begin{equation}
+ F_L=\frac13+\frac{\mathcal A_d(P)+o(1)}{R_L^3},\qquad
+ 0<\mathcal A_d(P)<\infty ,
+ \label{eq:asym}
+\end{equation}
+where $P$ denotes the local pattern of pins. Thus for both squares
+\[
+ F_L-\frac13\sim\frac{\mathcal A_2(P)(\pi/4)^3}{(\log L)^3},
+\]
+since $R_L=(4/\pi)\log L+O(1)$. For a cube, $R_L$ tends to a finite positive number. In this case we prove the strict separation
+\begin{align}
+ F_\infty({\rm one\ pin})&>1/3+0.016,\nonumber\\
+ 1/3<F_\infty({\rm four\ pins})&<1/3+0.015 .
+ \label{eq:sep}
+\end{align}
+Figure~\ref{fig:contacts} shows finite data only. In particular, the difference between a slow logarithm and a fitted power law is decided analytically.
+
+\emph{Why the third power?}---Normalize to unit current, writing $f_L=R_L\nabla h$ on edges and $\beta_L=f_L^2$ on neighboring bulk pairs, zero elsewhere. Then
+\begin{equation}
+ R_L^3(F_L-1/3)=\frac23\sum_e f_L^4+
+   2\beta_L^\T K_L^{-1}\beta_L.
+ \label{eq:unit}
+\end{equation}
+The first sum includes the contact edges. A finite nonzero part of the unit current passes through each of the few bonds leaving a corner. That already gives a nonvanishing lower estimate. The main issue is whether correlations of two particles wandering throughout the sample can overwhelm this term or retain information about the separation of the contacts.
+
+The proof localizes both terms in Eq.~\eqref{eq:unit}. Reflecting the box gives a torus of side $2L$. The unit flow is a difference of translates of the inverse Fourier transform of a multiplier bounded by $C/|k|$. Its $8/5$ moment near zero is integrable even in two dimensions, uniformly on the frequency meshes. Approximate the multiplier in this norm by a fixed trigonometric polynomial. Hausdorff--Young then gives a flow with arbitrarily small $\ell^{8/3}$ tail outside two fixed corner neighborhoods. Its local values converge there. This yields the limiting fourth power sum and a tight $\ell^{4/3}$ source for the pair equation.
+
+A source of bounded norm can still excite a soft mode. To control this possibility, extend each unordered pair function $u$ symmetrically to the product box, using zero on pins and a local average on the forbidden diagonal. The cost of extending is bounded uniformly, because one walker can bypass a forbidden site along an elementary square or two. Let $\bar u$ be the extended mean and $\cE_L(u)=u^\T K_Lu$. Sobolev--Poincar\'e on the $2d$-dimensional box and the resistance estimate on one-particle slices give
+\begin{align}
+ \norm{u-\bar u}_{\ell^4}&\le C\sqrt{\cE_L(u)},\nonumber\\
+ |\bar u|&\le C L^{-d/2}\sqrt{(1+\log L)\cE_L(u)} .
+ \label{eq:sob}
+\end{align}
+The slice anchored at a corner is what controls the constant mode. Since $\sum\beta_L\le R_L$, that mode makes a vanishing contribution to the variational source at bounded energy.
+
+Consequently the maximizing pair fields for unit current have uniformly bounded energy. The source pairing converges along local subsequences and the energy can only lose mass away from the ends. Conversely, finite test fields at either corner can be transplanted independently. The supplement proves that cutting off a limiting field costs vanishing energy. Denoting by $f_P$ the outward flow of a unit source in a single reflecting orthant, we get
+\begin{align}
+ \mathcal A_d(P)&=\frac43\sum_e |f_P|^4+4 B_P,\nonumber\\
+ B_P&=\sup_u\left(2\inner{\beta_P}{u}-\cE_P(u)\right),
+\end{align}
+with the supremum over finitely supported pair fields of that orthant. The two ends contribute equally. In particular, neither corner knows whether the other corner lies across the diagonal or along one side of the square.
+
+\emph{Distinguishing cubes.}---Equation~\eqref{eq:green} can separate two limiting ratios without evaluating an infinite pair Green function. With one pin, symmetry sends a third of the unit current down each of three incident bonds. Pinning its neighbors at the same density removes those three drops and leaves every other unit current unchanged. Over both ends the resistance decreases by $2/3$. Write $R$ for the limiting resistance with four pins. The six contact bonds alone give a lower estimate of $4/[81(R+2/3)^3]$ for the one-pin excess.
+
+To upper bound the four-pin excess we use Eq.~\eqref{eq:green} on the bonds starting within eight lattice layers of each end. In the exterior the maximum principle bounds every unit current by its maximum on the intervening shell. Multiplying the resulting bound per unit of electrical energy by the remaining energy controls the whole exterior. A rational calculation with the reflected heat kernel gives $0.77348672312\le R\le0.77348672314$, a one-pin lower estimate above $0.01653$ and a four-pin upper estimate below $0.01422$ for the two excesses. The supplement and the accompanying integer and fraction calculations give all interpolation and tail errors.
+
+\emph{Finite exchange at a corner.}---Suppose two corners of the square can themselves fluctuate, and exchange with the reservoirs at rates $1/A$ and $1/B$ as in Ref.~\cite{BD}. Both resistances may depend on $L$. The pinned resistance $R_0$ now becomes $R=R_0+A+B$. At unit current the internal flows remain unchanged. The two external bonds give an exact contribution $2(A^3+B^3)/(3R^3)$ to the excess. Applying Eq.~\eqref{eq:green} only to interior pairs yields
+\begin{equation}
+ F_L=\frac13+\frac23\left[\left(\frac A R\right)^3+
+ \left(\frac B R\right)^3\right]+O(R^{-2}).
+\end{equation}
+The error is uniform in positive $A,B$ since the unit lattice flows have bounded third moment. The supplement improves it to $O(R^{-3})$ for $A,B=O(\log L)$ and identifies its coefficient for convergent contact rates, allowing zero and infinity. The one-third limit survives exactly when both resistances are $o(\log L)$. Setting $A=B=R_0$ gives $F_L\to31/81$, even though the bulk sample is the same as in Fig.~\ref{fig:contacts}(a).
+
+These results distinguish two measurements. The voltage profile decides whether the one-third law holds in the limit. Resolving residual fluctuations requires knowing where two particles meet. A branch carrying zero mean current can then be detected by varying its exchange rate. Near a microscopic contact the same pair problem determines how the approach to the limit retains a record of the contact geometry.
+
+\begin{thebibliography}{99}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\href{https://arxiv.org/abs/cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{SL}
+E. V. Sukhorukov and D. Loss,
+\href{https://doi.org/10.1103/PhysRevLett.80.4959}{Phys. Rev. Lett. \textbf{80}, 4959 (1998)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\href{https://doi.org/10.1209/0295-5075/103/20001}{EPL \textbf{103}, 20001 (2013)},
+\href{https://arxiv.org/abs/1306.3145}{arXiv:1306.3145}, Figs.~2--4.
+\bibitem{BD}
+T. Bodineau and B. Derrida,
+\href{https://arxiv.org/abs/2605.01900}{arXiv:2605.01900 (2026)}, Secs.~2--3 and Appendix C.
+\bibitem{BDL}
+T. Bodineau, B. Derrida, and J. L. Lebowitz,
+\href{https://doi.org/10.1007/s10955-008-9518-y}{J. Stat. Phys. \textbf{131}, 821 (2008)}, Sec.~3.
+\end{thebibliography}
+\end{document}
