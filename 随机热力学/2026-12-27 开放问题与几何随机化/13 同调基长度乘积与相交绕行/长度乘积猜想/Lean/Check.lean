@@ -153,6 +153,29 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Velocity.super_smooth
 #print axioms BKP.Endpoint.Tensor.solve
 
+#print axioms BKP.Diagonal.diagonal_smooth
+#print axioms BKP.Diagonal.diagonal_C2
+#print axioms BKP.Intersection.FlatLoop.exchange_polygons
+#print axioms BKP.Intersection.surface_nonsingular
+#print axioms BKP.Coarea.Motion.weighted_tree
+#print axioms BKP.Coarea.Motion.Piecewise.circles
+#print axioms BKP.Singular.induced_loop
+#print axioms BKP.Singular.induced_homotopy
+#print axioms BKP.Seam.surface_largest
+#print axioms BKP.Seam.MaxSystem.short_in_complement
+#print axioms BKP.surface_core
+#print axioms BKP.surface_short_graph
+#print axioms BKP.thick_surface
+#print axioms BKP.Seam.short_simple
+#print axioms BKP.thick_of_simple
+#print axioms BKP.thick_of_empty_maximal
+#print axioms BKP.Seam.Common.kill
+#print axioms BKP.Seam.Common.unit
+#print axioms BKP.Seam.Lifts.onto
+#print axioms BKP.Seam.Lifts.family
+#print axioms BKP.Seam.Common.core
+#print axioms BKP.Seam.Lifted.nonsingular
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

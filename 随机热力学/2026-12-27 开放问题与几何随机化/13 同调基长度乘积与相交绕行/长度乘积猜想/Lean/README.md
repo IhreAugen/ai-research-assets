@@ -17,26 +17,26 @@
 | 定理 1，第 1 页 | [Target](BKP/Target.lean) 定义曲面的模二主目标 `SurfaceClaim`，[Constants](BKP/Constants.lean) 与 `claim_implies_bkp` 给出最终对数常数换算 | [FullTarget](BKP/FullTarget.lean) 给出完整目标及整基到模二基的换系数。两部分目标都还待证 |
 | 归一化，第 16、24 页 | [Area](BKP/Area.lean) 和 [AreaPositive](BKP/AreaPositive.lean) 从光滑度量推出面积有限、非空开集面积正。通过缩放张量、距离、路径、面积和测地线，`surfaceClaim_iff_normalized` 把原目标等价化到面积为 $b$ | 以直径平方为规范的二维 Hausdorff 测度乘 $\pi/4$ 定义面积。[CoareaFreezing](BKP/CoareaFreezing.lean) 和 [CoareaSmooth](BKP/CoareaSmooth.lean) 已从光滑曲面的黎曼度量推出相应的局部比较 |
 | 引理 3，第 3–4 页 | [Graph](BKP/Graph.lean) 从任意有限多重图给出带费用估计和有向整数圈基。[GraphPath](BKP/GraphPath.lean) 实现路径拼接及模二基 | 应用时须构造实际的图和费用 |
-| 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算。[Coarea](BKP/Coarea.lean) 和 [CoareaUses](BKP/CoareaUses.lean) 导出全局带权共面积公式并接入分区树。[SardTree](BKP/SardTree.lean) 和 [SmoothCoarea](BKP/SmoothCoarea.lean) 从曲面条件给出面积与梯度表达、临界值零测、全尺度两两横截、避极点和无三重交。[CoareaApprox](BKP/CoareaApprox.lean) 已给出光滑距离近似。[SmoothGeometry](BKP/SmoothGeometry.lean) 中 `Coarea.tree_of_weight` 已从原来的权条件推出带权分区估计 | 还需区域的带角曲面结构、边界参数化与剖分 |
+| 引理 4、5，第 4–10 页 | [Tree](BKP/Tree.lean) 实现共同扰动、Fubini 选取、排列平均、细化、距离控制和周长预算。[Coarea](BKP/Coarea.lean) 和 [CoareaUses](BKP/CoareaUses.lean) 导出全局带权共面积公式并接入分区树。[SardTree](BKP/SardTree.lean) 和 [SmoothCoarea](BKP/SmoothCoarea.lean) 从曲面条件给出面积与梯度表达、临界值零测、全尺度两两横截、避极点和无三重交。[CoareaApprox](BKP/CoareaApprox.lean) 已给出光滑距离近似。[SmoothGeometry](BKP/SmoothGeometry.lean) 中 `Coarea.tree_of_weight` 已从原来的权条件推出带权分区估计 | [CoareaMotionGeometry](BKP/CoareaMotionGeometry.lean) 的 `weighted_tree` 又给出各片的半平面或象限模型、边界的有限分段光滑结构和简单可求长圈分解。还缺实际穿孔区域的剖分 |
 | 引理 6、7，第 10–11 页 | [Singular](BKP/Singular.lean) 定义奇异同调。[Intrinsic](BKP/Intrinsic.lean)、[Local](BKP/Local.lean)、[Represent](BKP/Represent.lean)、[Geodesic](BKP/Geodesic.lean) 和 [Surface](BKP/Surface.lean) 从曲面假设得到闭路代表、极小化、模二最短基的存在。[Pair](BKP/Pair.lean) 给出两点距离等于短弧长 | 闭测地线按恒速局部极小闭路定义，含参数接缝。与光滑测地线方程的等价需另证 |
-| 引理 8、9，第 12–14 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式。[Segments](BKP/Segments.lean) 在对角附近距离平方为 $C^2$ 的条件下，用有限细分把短图做成嵌入图并保留同调像与长度上界 | 单位同调长度条件，距离平方在对角附近为 $C^2$。下文给出 `Ball.core_of_diagonal` 及其同一组几何输入下的嵌入图 `Ball.embedded_of_diagonal` |
-| 引理 10、11，第 14–15 页 | [Segments](BKP/Segments.lean) 细分距离极小段，允许共线重叠，给出开集内同调相等的简单多边形分解。[Rounding](BKP/Rounding.lean) 的 `surface_simple_loops` 在同一开集里给出光滑单圈，核验周期接缝、正则速度、嵌入与总长度误差 | 细分需要距离平方在对角附近为 $C^2$，单侧修补要求它在对角附近光滑 |
-| 引理 12–14、命题 15，第 15–18 页 | [Constants](BKP/Constants.lean) 处理已知帽面积以后的预算。接弧的一部分已在下行实现 | 从曲面构造最大独立短缝组、保证有限横截、切开、封帽、度量平滑、秩关系、消除短圈和带交数的厚核提升，是主要缺口 |
+| 引理 8、9，第 12–14 页 | [Ball](BKP/Ball.lean) 从切片推导 $2R^2$ 再得 `core_from_slices`。[Net](BKP/Net.lean)、[Packing](BKP/Packing.lean) 和 [Skeleton](BKP/Skeleton.lean) 完成短路替换、打包、选边、实际闭路基及总长度估计。[CoareaBall](BKP/CoareaBall.lean) 以简单水平圈的长度等于一维测度接入共面积公式。[Segments](BKP/Segments.lean) 用有限细分把短图做成嵌入图并保留同调像与长度上界 | [SurfaceThick](BKP/SurfaceThick.lean) 中 `surface_core` 与 `surface_short_graph` 只要求正秩和单位同调长度条件。如何在封帽曲面上得到后一条件见下文 |
+| 引理 10、11，第 14–15 页 | [Segments](BKP/Segments.lean) 细分距离极小段，允许共线重叠，给出开集内同调相等的简单多边形分解。[Rounding](BKP/Rounding.lean) 的 `surface_simple_loops` 在同一开集里给出光滑单圈，核验周期接缝、正则速度、嵌入与总长度误差 | [Calibration](BKP/Calibration.lean) 的 `diagonal_smooth` 已从光滑黎曼度量给出所需的对角正则性 |
+| 引理 12–14、命题 15，第 15–18 页 | [Seams](BKP/Seams.lean) 在实际曲面上选出最大独立短缝组。[CappedCore](BKP/CappedCore.lean) 从共同内点的交数与闭路提升推出封帽面没有非零同调短圈，给出提升基、总长度和非奇异交数矩阵。[Constants](BKP/Constants.lean) 核对帽面积预算 | 从曲面构造切开、封帽和平滑后的度量，证明闭路提升、交数相容与秩公式 |
 | 引理 16、17，第 19–20 页 | [TreeBoundary](BKP/TreeBoundary.lean) 用三角片内边消去和极点小圈的局部同伦识别整组边界同调类。[TreeProjection](BKP/TreeProjection.lean) 给出投影长度上界，允许投影有重叠 | 实际穿孔区域的剖分、局部投影伸缩常数、极点小圈的绕数和源边界参数 |
 | 引理 18，第 21–22 页 | [TreeGraph](BKP/TreeGraph.lean) 加弦并给出有序遍历。[TreeGluing](BKP/TreeGluing.lean)、[TreeCaps](BKP/TreeCaps.lean)、[TreeRelative](BKP/TreeRelative.lean) 给出实际穿缝闭路、模二配对、带符号弦系数和费用界 | 半球与赤道距离、可选有限接触的近似路径、领圈同时内推、避缝和正常穿缝的局部交数 |
 | 引理 19、式 (20)，第 22–24 页 | [TreeSelection](BKP/TreeSelection.lean) 的 `normalized_from_local` 构造实际四块基，选出分支并缩短。[Assembly](BKP/Assembly.lean) 完成乘积和具体容差 | 需提供上列几何数据及厚核、单侧缝和双侧缝的交数。该定理有这些输入，不能直接用于任意光滑曲面 |
 | 引理 20–22，第 24–28 页 | [Lattice](BKP/Lattice.lean)、[LatticeGraph](BKP/LatticeGraph.lean) 与 [CoreIntegral](BKP/CoreIntegral.lean) 从图的面与局部交数条件得到整数厚核，证明层状全幺模、行列式三反例、整格组合和选行结论 | 还需构造补域和逐面零边界，核实局部穿越交数与整同调自由性，在曲面上产生分离圈的有符号坐标，给出真正的整数交数形式 |
-| 引理 23、推论 2，第 28–29 页 | [Pair](BKP/Pair.lean) 的 `pair_of_short_basis` 从短基推出单交结论。[PairMetric](BKP/PairMetric.lean) 的 `surface_pair_of_claim` 接到原主命题并给出切向量线性无关及局部方向。[IntersectionFlat](BKP/IntersectionFlat.lean) 和 [IntersectionPair](BKP/IntersectionPair.lean) 从局部直线图计算穿越奇偶性，并在一组可移动、有检测圈的代表上构造非退化模二双线性形式 | 需要模二主界、给出这组代表及其移动、秩为 $2g$，以及对角附近的距离平方有二阶连续导数或测地线方程。局部符号与整数交数仍需衔接 |
+| 引理 23、推论 2，第 28–29 页 | [Pair](BKP/Pair.lean) 的 `pair_of_short_basis` 从短基推出单交结论。[PairMetric](BKP/PairMetric.lean) 的 `surface_pair_of_claim` 接到原主命题并给出切向量线性无关及局部方向。[IntersectionFlat](BKP/IntersectionFlat.lean) 和 [IntersectionPair](BKP/IntersectionPair.lean) 从局部直线图计算穿越奇偶性，并在一组有检测圈的代表上构造非退化模二双线性形式。[IntersectionExchange](BKP/IntersectionExchange.lean) 通过局部跳变与交换论证去掉了原先的移动条件 | 需要模二主界、[IntersectionForm](BKP/IntersectionForm.lean) 中的 `GeometricResolution` 和秩为 $2g$。局部符号与整数交数仍需衔接 |
 
 ### 先看这三个声明
 
 1. `surface_shortest_product` 直接从曲面条件得到一组使总乘积最小的模二基。这个结论不含常数 64。
-2. `Ball.core_from_slices` 需要正秩、单位同调长度条件和可用的正则切片。给出这些输入后，它会自己选取最短基并构造短图。
+2. `thick_surface` 是完整的厚情形。若每条非零模二闭路都足够长，常数可取 33。
 3. `Tree.Paired.Boundary.normalized_from_local` 的输出已含常数 64、同一组闭测地线和模二基。阅读时可先展开 `Projected`、`Sources`、`Caps` 与 `CoreFacts`。关键问题是如何从原始曲面构造同一批满足它们的对象。
 
 [展开稿](../bkp-expanded.pdf)给每条穿缝圈的容差是 $16bL_b^2/(1+\sum_i c_i)$。厚核总提升误差取 $bL_b$。连同误差总计不超过 $63bL_b$，因此所需的 $64bL_b$ 仍有余量。
 
-## 引理 8 的输入现在缩减到了什么
+## 怎样从曲面得到引理 8 和引理 9
 
 [RegularBall.lean](BKP/RegularBall.lean) 的 `core_from_levels` 给出正文引理 9 同一个系数 $32$。设基圈经过球心，它的每条短半弧都实现距离。沿着它走到对径点时，平滑距离近似 $f$ 从低于 $t$ 走到高于 $t$。
 
@@ -46,17 +46,36 @@
 4. [CoareaSmooth](BKP/CoareaSmooth.lean) 从正则点构造上述坐标。[SardPlane](BKP/SardPlane.lean) 直接证明平面到实线的临界值零测。两个临界点的梯度均为零，梯度的严格可微性给出两点间函数差的一致小量估计 $o(|x-y|^2)$。再用二维 Hausdorff 测度控制临界像。[SardSurface](BKP/SardSurface.lean) 在坐标中证明曲面上单函数、函数对和函数三元组的零测断言。
 5. [CoareaApprox](BKP/CoareaApprox.lean) 同时控制距离逼近误差和梯度。[TraceSmooth](BKP/TraceSmooth.lean) 在对角正则性条件下证明沿测地线的导数存在，包含参数接缝。[IntersectionNormal](BKP/IntersectionNormal.lean) 用同一前提把单圈在局部拉成坐标轴。
 6. [LineInterior](BKP/LineInterior.lean) 和 [LineCircle](BKP/LineCircle.lean) 从有限条嵌入弧的内部覆盖出发。固定起点后，在所有简单弧中选一条，令其经过的已标记端点集合极大。终点附近的空方向只能走回起点。[LevelArcs](BKP/LevelArcs.lean) 把这一结论应用于正则水平，用紧区间上的长度控制证明各圈可求长。分解允许空水平。
-7. [SmoothGeometry](BKP/SmoothGeometry.lean) 的 `Ball.area_of_diagonal` 给出沿极小基圈的 $2R^2$ 面积界。`Ball.core_of_diagonal` 与 `Ball.embedded_of_diagonal` 分别给出总长度至多 $(32B+q)L_q$ 的闭路基和总长至多 $(32B+q)/2$ 的嵌入图。这些定理均须假设归一化同调收缩长度至少为一，以及距离平方在对角线附近为 $C^2$。
+7. [SmoothGeometry](BKP/SmoothGeometry.lean) 的 `Ball.area_of_diagonal` 给出沿极小基圈的 $2R^2$ 面积界。`Ball.core_of_diagonal` 与 `Ball.embedded_of_diagonal` 分别给出总长度至多 $(32B+q)L_q$ 的闭路基和总长至多 $(32B+q)/2$ 的嵌入图。[SurfaceThick](BKP/SurfaceThick.lean) 将所需的对角正则性自动代入。这里 $B$ 是当前度量下的面积，$q$ 为正秩，非零模二同调闭路长度至少为一。
 
 ### 按原度量表述的厚情形
 
-设 $b>0$。如果每条非零模二类闭路长度至少为 $\sqrt{A/b}$，仍假定距离平方在对角线附近为 $C^2$，则 `short_basis_thick` 给出闭测地线基，其长度几何平均不超过
+设 $b>0$。如果每条非零模二类闭路长度至少为 $\sqrt{A/b}$，则 [厚曲面定理](BKP/SurfaceThick.lean) `thick_surface` 给出闭测地线基，其长度几何平均不超过
 
 $$
 33\log_2(2b)\sqrt{A/b}.
 $$
 
-缩放前后的测度、同调类与长度都在证明中核对。要去掉对角正则性，先在连续速度空间中解局部端点问题。[Velocity](BKP/Velocity.lean) 和 [Endpoint](BKP/Endpoint.lean) 正在做这件事。当前证明在坐标度量光滑、中心非退化时积分形式的 Euler–Lagrange 方程有随端点光滑变化的局部解。还需把它的能量与曲面距离平方认同。
+缩放前后的测度、同调类与长度都在证明中核对。[ShortSimple](BKP/ShortSimple.lean) 进一步证明，只需对光滑简单闭路检查这个下界。若存在更短的非零连续闭路，先选小于长度差的正容差，在原曲面内作有限光滑单圈分解。至少一个分量同调非零，长度又小于总预算，矛盾。归一化之后若最大短缝组为空，`thick_of_empty_maximal` 直接给出同一结论。
+
+**为什么距离平方在对角附近光滑。** 在局部坐标中先把速度作为未知函数。[Velocity](BKP/Velocity.lean) 和 [Endpoint](BKP/Endpoint.lean) 在连续速度的 Banach 空间中求解积分形式的 Euler–Lagrange 方程，得到随两端点光滑变化的曲线。[Energy](BKP/Energy.lean) 证明恒速和能量的一阶变分。[MetricField](BKP/MetricField.lean) 把这些事实用于坐标中的度量。记这条曲线的能量为 $W(x,y)$，末速度为 $v(1)$。于是
+
+$$
+D_y W(x,y)[u]=2g_y(v(1),u),\qquad g_y(v(1),v(1))=W(x,y).
+$$
+
+故每个 $\delta>0$ 下，$\sqrt{W+\delta}$ 对第二个变量的梯度范数至多为一。沿足够短的竞争路径积分，并让 $\delta$ 下降到零，得到 $\sqrt W\le d$。取端点在更小的球中，就能保证所有接近下确界的短路径都留在坐标图内。反向不等式由构造出的恒速路径直接给出。[Calibration](BKP/Calibration.lean) 以此证明 $W=d^2$，全程无需先假设极小曲线族光滑。
+
+### 有短缝时，怎样排除封帽面上的短圈
+
+令 $U$ 为从原曲面 $M$ 删去最大短缝组后留下的开集，$i:U\to M$ 是包含映射。[Induced](BKP/Induced.lean) 直接在奇异链上给出诱导同态。对 $U$ 内任何长度小于一的闭路，先在 $U$ 内分解成光滑单圈。每一个分量都与缝组不交，所以由最大性，其在 $M$ 中的类在缝的张成空间里。这是 `short_in_complement`。
+
+[CappedCore](BKP/CappedCore.lean) 以 $j:U\to Y$ 表示把共同内点看成封帽面上的点。还需证明以下两个几何事实。
+
+1. `Lifts` 表示 $Y$ 上每条有限长非零同调闭路都能从 $U$ 内的闭路得到相同的类，后者按原度量只多任意小的长度。
+2. `Common` 表示内点中的两个类在 $M,Y$ 上交数相同，缝与内点类交数为零，且 $Y$ 上交数非退化。
+
+第一项推出 $j_*$ 满射。若 $Y$ 有短的非零类，就能从 $U$ 中长度仍小于一的圈提升。它在 $M$ 里是缝的线性组合，因而在 $Y$ 里与 $j_*$ 的整个像正交。第二项迫使它为零。这样得到 `Common.unit`。再由引理 9 得到短基，平分总容差后逐条提升，得到 `Common.core`。秩为零时直接取空族。提升基的交数矩阵等于 $Y$ 上原基的交数矩阵，故仍非奇异。
 
 ### 另一条从定量坐标图出发的特例
 
