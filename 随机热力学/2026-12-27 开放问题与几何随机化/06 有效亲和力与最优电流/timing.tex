@@ -1,0 +1,919 @@
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix]{revtex4-2}
+\usepackage{graphicx,bm}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcommand{\D}{\mathcal D}
+\newcommand{\mean}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\matI}{\mathsf I}
+\newcommand{\cost}{\mathcal F}
+\newcommand{\rate}{\mathcal I}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\svis}{\sigma_{\rm vis}}
+\newcommand{\sseq}{\sigma_{\rm seq}}
+\newcommand{\strace}{\sigma_{\rm tr}}
+\newcommand{\test}[1]{\smallskip\par\noindent\textbf{#1.}\enspace}
+\newcommand{\qend}{\unskip\nobreak\hfill\(\square\)\par}
+\newcommand{\KL}[2]{\D(#1\Vert #2)}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{Sharp limits on the gain from timing a rare current reversal}
+\begin{abstract}
+A current with positive mean can reach a distant negative threshold at a speed different from its typical forward speed. Requiring a reversal at the usual forward speed yields a stronger lower bound on dissipation. We ask how much the second bound can exceed the first when only one edge of a stationary Markov jump process is monitored. For an $n$-state simple network the ratio is at most $n-2$, and this factor is sharp. At fixed effective affinity we obtain the exact supremum by a scalar minimization, including when the two directional fluxes are also specified. A transition occurs at affinity $\log 2$. Below and at this value the gain is bounded independently of network size. Above it the maximal gain grows linearly with size. For a rare reversal typically faster than the forward current, the ratio always stays below two. All smaller gains are attainable, giving an exact test of compatibility with a proposed state count. The proof bounds the difference of opposite travel times by their fluctuations and by the vertices on which two simple routes differ. Even when both current bounds are fixed, the irreversibility of the full timed record can be arbitrarily larger. We identify the minimal state counts for this separation and give a comparison for several visible edges using the irreversibility of their order alone.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Consider a detector that counts forward and backward passages through a molecular motor transition. From a long trace one can estimate the mean current and the chance of ever accumulating a large negative count. Their combination gives a lower bound on the stationary entropy production rate. A second experiment asks how often a negative count accumulates as fast as the typical positive count. Raghu and Neri showed that this extra timing information can improve the first bound and can equivalently be extracted from fluctuations at fixed time \cite{RNfirst}. It is natural to ask how much improvement an unobserved network of a given size can produce.
+
+Timing can matter when a slow route is rarely used for forward operation but indispensable to a rapid reversal. To suppress passage in a prescribed time, a network can distribute a delay over successive internal states. This reduces the chance of a very short passage at a given mean duration. A return route sharing the same internal states may have to pay for the same delay. The relevant count therefore involves differences between routes. Another distinction is between timing one rare count and recording the duration of each passage. We will show that the second experiment can reveal unboundedly more irreversibility even with the first experiment fully specified by its two bounds.
+
+The theory of marginal currents connects single-edge effective affinities to stalling distributions, extreme values and first passage \cite{PE,NP,RNeff}. Event records admit a separate decomposition of irreversibility into the order of visible transitions and their waiting times \cite{Harunari,Meer}. The short-time behavior of waiting densities can identify lengths of hidden paths \cite{Maier}. A recent comparison of the conventional thermodynamic uncertainty relation and the estimator using timed transitions showed that their ordering can reverse far from equilibrium \cite{Jann}. Here we compare two large-deviation estimates for the \emph{same signed count}. Neither uses all the timing information of a transition record.
+
+We derive a sharp envelope at fixed affinity. The proof uses a finite-dimensional relative entropy comparison at a tilted eigenvalue and a bound on directional travel times. The latter involves a common killed generator in the two directions and is stronger for this purpose than a variance bound on either time alone. The extremal family consists of a fast return route, a slow route and a monitored link. All approximating chains can have strictly positive reverse rates. The rate scales are unrestricted.
+
+\section{Observable bounds and sharp envelope}
+\label{sec:main}
+Consider a continuous-time Markov chain on $n$ states. Its row generator $Q$ is irreducible, with stationary law $\pi$. Write $w_{xy}=Q_{xy}$ for $x\ne y$ and $w_x=-Q_{xx}$. Each allowed transition has an allowed reverse. All states are even under time reversal. Each ordered pair carries at most one transition. This rules out a hidden channel parallel to the counted edge.
+
+Let $J_t$ count crossings of $u\to v$ minus crossings of $v\to u$, with increments $c_{xy}$ and mean rate $j=\pi_u w_{uv}-\pi_v w_{vu}>0$. In units $k_B=1$ write
+\begin{align}
+ \sigma&=\sum_{x\ne y}\pi_x w_{xy}
+            \log\frac{\pi_x w_{xy}}{\pi_y w_{yx}},\nonumber\\
+ \lambda(b)&=\lim_{t\to\infty}t^{-1}\log\mean e^{-bJ_t}.
+ \label{eq:scgf}
+\end{align}
+Absent edges are omitted. The scaled cumulant generating function $\lambda$ is the principal eigenvalue of the matrix $Q_b$ with entries $w_{xy}e^{-bc_{xy}}$ off the diagonal and unchanged diagonal. It is analytic and convex, with $\lambda(0)=0,\ \lambda'(0)=-j$. Repetition of a negative cycle gives exponential growth of the principal eigenvalue for large positive $b$ by applying the spectral radius bound to $Q_b+\max_x w_x\,\matI$. Such a cycle exists because the measured link cannot be a bridge. Hence there is a unique positive root $a$ of $\lambda(a)=0$, called the effective affinity.
+
+For the rate function $\rate$ of $J_t/t$ put
+\begin{equation}
+ B=aj,\qquad H=\rate(-j)=\sup_{b\in\mathbb R}\{bj-\lambda(b)\}.
+ \label{eq:BH}
+\end{equation}
+These are the lower bounds in Eqs.~(3) and (18) of Ref.~\cite{RNfirst}, with equation numbers from its arXiv version. The expression $H=I(-j)$ also appears as the higher-order thermodynamic uncertainty bound in Eq.~(3) of Ref.~\cite{Kamijima}. In the large-threshold interpretation, $a$ is the decay exponent of the probability of reaching the negative side first, per unit of threshold. The additional term $(H-B)/j$ is the conditional first-passage rate function at time per unit count $1/j$ on that side. We use only Eq.~\eqref{eq:BH} in the proof.
+
+We have $B\le H\le\sigma$. The first inequality follows by testing $b=a$, the second by applying Jensen's inequality to the exponential moment with the reversed stationary path law as reference. The latter law has mean count $-jt$ and relative entropy $t\sigma$ against the original law. Equality $H=B$ holds precisely when $\lambda'(a)=j$, the weak symmetry of Eqs.~(80)--(82) in Ref.~\cite{RNfirst}. Neither equality of these two estimates nor a fluctuation symmetry alone implies $B=\sigma$.
+
+\subsection{A route count and a scalar function}
+
+Delete the measured edge in both directions. For simple paths $P,T$ from $u$ to $v$ in the remaining graph put
+\begin{equation}
+ L=\max_{P,T}|V(P)\setminus V(T)|.
+ \label{eq:L}
+\end{equation}
+Here $V(P)$ is the set of vertices of $P$. The paths can coincide. Both contain the two endpoints and at least one other vertex, so $0\le L\le n-3$.
+
+For $x\ge0,\ y>0$ define the relative entropy of two rates
+\begin{equation}
+ \KL{x}{y}=x\log(x/y)-x+y,\qquad \KL{0}{y}=y .
+\end{equation}
+For an argument $d>0$, abbreviate
+\begin{align}
+ A&=(e^d-1)^{-1},\quad C=A+1,\quad V=A+C,\nonumber\\
+ 0&\le s\le\min(1,A),\qquad \alpha_s=1-2s/V.
+ \label{eq:AC}
+\end{align}
+The dimensionless gain function is
+\begin{align}
+ \Psi_L(d)=\min_s\big\{&
+    \KL{C-s}{\alpha_s C}+\KL{A-s}{\alpha_s A}\nonumber\\
+   &{}+L\KL{C-s}{A}\big\}.
+ \label{eq:envelope}
+\end{align}
+This is a one-dimensional convex problem. For $L>0$ the minimum is interior and unique. The first two terms measure the cost of changing a pair of opposed fluxes while preserving their difference. The last term pays for accelerating the less frequent direction through internal stages.
+
+\test{Theorem 1}
+For the measured edge of any such network,
+\begin{equation}
+ 1\le\frac{H}{B}\le1+\frac{\Psi_L(a)}{a}\le1+L\le n-2 .
+ \label{eq:top}
+\end{equation}
+At every fixed $n\ge3$ and $a>0$,
+\begin{equation}
+ \sup\frac{H}{j}=a+\Psi_{n-3}(a) ,
+ \label{eq:sup}
+\end{equation}
+where the supremum ranges over the chains and measured edges above. The supremum of $H/B$ at fixed $n$ over all affinities is $n-2$. If the individual forward and backward fluxes are known, Theorem~2 in Sec.~\ref{sec:sharp} gives the sharp bound with those additional constraints.
+
+\begin{figure}[!t]
+ \centering\includegraphics[width=\columnwidth]{envelope.pdf}
+ \caption{Sharp upper limits at fixed effective affinity. The change at $\log 2$ concerns growth with state count. Each finite-size curve is smooth there. The lower panel shows the gain per unit current for several state counts, on either side of the transition and at the transition itself.}
+ \label{fig:envelope}
+\end{figure}
+
+The last inequalities in Eq.~\eqref{eq:top} follow by setting $s=0$ and using $\KL{C}{A}=Cd-1\le d$. For $L=0$ the two bounds coincide. Section~\ref{sec:sharp} shows how to infer the exact minimum compatible state count from these inequalities.
+
+\subsection{A transition at affinity \texorpdfstring{$\log 2$}{log 2}}
+
+For $0<a\le\log 2$ use Eq.~\eqref{eq:AC} at $d=a$. Then $A\ge1$. The choice $s=1$ eliminates the entire term proportional to $L$. Conversely, along minimizers as $L\to\infty$ that term can remain bounded only if $s\to1$. Nonnegativity and continuity thus give
+\begin{align}
+ \Psi_\infty(a)={}&\KL{C-1}{\alpha_1 C}
+                        +\KL{A-1}{\alpha_1 A}.
+ \label{eq:sublimit}
+\end{align}
+The subscript $\infty$ denotes the limit as $L\to\infty$. At $a=\log 2$ the supremum of $H/j$ over all finite networks is $\log 3$. As $a\downarrow0$, Eq.~\eqref{eq:sublimit} gives $\Psi_\infty(a)\sim a^3/4$. Indeed the deviations of the two rates from their references are $\pm1/V$, and $A,C\sim1/a$. This gives an estimate uniform in the number of states.
+
+For $a>\log 2$ one has $A<1$. Now $s\le A$ forces $C-s\ge1>A$. Taking $s=A$ for an upper bound and retaining just the last term of Eq.~\eqref{eq:envelope} for a lower bound gives
+\begin{equation}
+ \lim_{L\to\infty}\frac{\Psi_L(a)}{L}=\KL{1}{A}>0 .
+ \label{eq:suplimit}
+\end{equation}
+Figure~\ref{fig:envelope} illustrates the change. At the transition the finite-size deficit $\Psi_\infty-\Psi_L$ decays as $(\log L)^2/(2L)$. Appendix~\ref{app:critical} gives the three approach rates. In units of the net current, the original flux through the rare direction is $A$ in the extremal limit. If it is at least one, reversing the net current can be achieved by suppressing the other direction. If it is smaller than one, reversing at the original speed requires an increased rate of rare passages.
+
+Finally, at fixed $L$ and $a\to\infty$, the lower bound $L\KL{1}{A}$ and the upper bound $L\KL{C}{A}$ are both $L(a-1)+o(1)$. This proves sharpness of the factor $n-2$ once Eq.~\eqref{eq:sup} is established.
+
+\section{Retaining the endpoints of measured edges}
+\label{sec:trace}
+
+Allow a set of measured edges and any antisymmetric linear combination of their counts. Let $E$ be their endpoints, $I$ the remaining states. A hidden excursion starts upon leaving $p\in E$ by a hidden jump and ends as soon as $E$ is hit again, say at $q$. Its duration counts only time in $I$. A direct hidden jump within $E$ has duration zero in this convention. An excursion can also return to its starting point.
+
+Write $w^h$ for the hidden rates, with zero diagonal. For $\theta$ greater than the spectral abscissa of $Q_{II}$ define
+\begin{align}
+ G(\theta)&=(\theta\matI-Q_{II})^{-1},\nonumber\\
+ U_{pq}(\theta)&=w^h_{pq}+w_{pI}G(\theta)w_{Iq}.
+ \label{eq:U}
+\end{align}
+With $I$ empty only the direct term occurs. We use $U_{pq}$ without argument for $U_{pq}(0)$. These are rates per unit time at $p$. The excursion rate density at $t>0$ is $w_{pI}\exp(Q_{II}t)w_{Iq}$. Conditional on this hidden channel from $p$ to $q$, including the possible direct jump, let $T_{pq}$ be its duration. Put
+\begin{align}
+ f_{pq}(\theta)&=-\log\mean e^{-\theta T_{pq}}
+              =-\log[U_{pq}(\theta)/U_{pq}],\nonumber\\
+ m_{pq}(\theta)&=f_{pq}'(\theta),\qquad
+ v_{pq}(\theta)=-f_{pq}''(\theta).
+ \label{eq:time}
+\end{align}
+Write $\mu_{pq}=m_{pq}(0)$ and consider only present channels. The derivatives give the mean and variance under exponential reweighting of the duration. In particular $f$ is concave, with $f(0)=0$.
+
+The flow of hidden channel $p\to q$ is $F^h_{pq}=\pi_p U_{pq}$. Distinct visible channels have flows $F^v_{pq}=\pi_p w_{pq}$ on the visible edges. Combined, these flows are conserved at every endpoint. Their sum out of $p$ equals $\pi_p w_p$, including self returns. They obey
+\begin{equation}
+ \sum_{p,q\in E}F^h_{pq}\mu_{pq}=\pi(I).
+ \label{eq:clock}
+\end{equation}
+For a direct check, stationarity gives $\pi_I=\pi_E w_{EI}G(0)$, and $G(0)w_{IE}\Id=\Id$. These prove conservation and, on using $-U'(0)=w_{EI}G(0)^2w_{IE}$, Eq.~\eqref{eq:clock}.
+
+\subsection{A comparison with trial flows}
+
+Use a single index $e$ for each directed channel, including hidden excursions, and $p,q$ for its tail and head. Let $F_e$ be the corresponding flow. For visible channels set $f_e=0$, and for hidden channels set $c_e=0$. Take $\theta=\lambda(b)$ and let $h$ be a positive right eigenvector of $Q_b$. The spectral restriction on $\theta$ holds by strict Perron comparison with the proper principal submatrix $Q_{II}$, also when $\theta<0$. Eliminating $h_I$ in the eigenvalue equation gives
+\begin{align}
+ \widehat F_e&=F_e e^{-bc_e-f_e(\theta)}h_q/h_p,\nonumber\\
+ \sum_{e:\,{\rm tail}(e)=p}\widehat F_e&=\pi_p(w_p+\theta).
+ \label{eq:reweight}
+\end{align}
+
+Take any nonnegative conserved flow $\Phi$ on the same channels satisfying $\sum_e\Phi_e c_e=-j$. For any scale $\alpha>0$, expand $\sum_e\KL{\Phi_e}{\alpha\widehat F_e}\ge0$. The contribution of $\log h_q-\log h_p$ vanishes by conservation, giving
+\begin{align}
+ bj-\theta\le{}&\sum_e\KL{\Phi_e}{\alpha F_e}
+             +\sum_{p,q}\Phi^h_{pq} f_{pq}(\theta)\nonumber\\
+         &{}-\theta\pi(I)+(\alpha-1)\theta\pi(E).
+ \label{eq:trial}
+\end{align}
+Changing $\alpha$ permits the trial to alter the total occupation of the endpoints. We use $\alpha\le1$ when $\theta\ge0$ and $\alpha\ge1$ when $\theta<0$. This makes the last term nonpositive. Self returns can then be assigned $\Phi^h_{pp}=\alpha F^h_{pp}$. Their rate cost vanishes, and their contribution after subtracting their share of Eq.~\eqref{eq:clock} is nonpositive since $f_{pp}\le\theta\mu_{pp}$.
+
+\subsection{Single-edge parameters}
+
+For one visible edge denote the visible rates by $p=w_{uv}$ and $q=w_{vu}$. There are two opposed hidden channels crossing between $u$ and $v$. Their fluxes and the visible fluxes satisfy
+\begin{align}
+ A&=\pi_u U_{uv}/j,\quad C=\pi_v U_{vu}/j=A+1,\nonumber\\
+ A_v&=\pi_v q/j,\quad C_v=\pi_u p/j=A_v+1.
+ \label{eq:physicalA}
+\end{align}
+Here $A,C$ are Eq.~\eqref{eq:AC} at argument $d=\log(C/A)$. Similarly let $\xi=\log(C_v/A_v)$. Then
+\begin{equation}
+                    a=d+\xi=\log\frac{pU_{vu}}{qU_{uv}} .
+ \label{eq:asplit}
+\end{equation}
+Indeed, set $D_i(\theta)=w_i+\theta-U_{ii}(\theta)$. The reduced eigenvalue equation is
+\begin{align}
+ D_u(\theta)D_v(\theta)
+ &=[p e^{-b}+U_{uv}(\theta)]\nonumber\\
+ &\quad{}\times [q e^b+U_{vu}(\theta)] .
+ \label{eq:two}
+\end{align}
+At $\theta=0$ its roots in $b$ are $0$ and the value in Eq.~\eqref{eq:asplit}. Both give a positive right eigenvector. Thus $B$ is the entropy production of the two-endpoint trace, distinguishing visible and hidden channels and using the original physical clock. The share coming from the visible link itself is $j\xi$.
+
+Equation~\eqref{eq:two} also gives a test for any improvement. With $\mu_1=\mu_{uv},\ \mu_2=\mu_{vu}$,
+\begin{equation}
+ \lambda'(a)=\frac{j}{1+j(\mu_1-\mu_2)} .
+ \label{eq:speed}
+\end{equation}
+To check it, subtract the right side of Eq.~\eqref{eq:two} from the left and call the difference $F$. The $b$ derivatives at $(0,0)$ and $(a,0)$ are $D=pU_{vu}-qU_{uv}$ and $-D$. The $\theta$ derivatives at the two points differ by $D(\mu_1-\mu_2)$, in the order second minus first. At the first point $F_\theta=D/j$ by $\lambda'(0)=-j$. The principal eigenvalue is simple and the eliminated block invertible. Implicit differentiation proves Eq.~\eqref{eq:speed}. Thus timing improves the estimate precisely when the opposite hidden crossings have different mean durations. Holding times at the two endpoints and hidden self returns cancel from this test.
+
+
+The sign matters. If $\mu_1<\mu_2$, then $\lambda'(a)>j$ and the typical first-passage speed on the negative side is larger than the forward speed. In this case
+\begin{equation}
+                          H/B<2
+\end{equation}
+regardless of state count or affinity. Appendix~\ref{app:fast} gives the exact directional suprema and proves that two is sharp. The much larger factors possible in Theorem~1 require the opposite ordering of the two speeds.
+
+\section{Differences between opposite travel times}
+\label{sec:routes}
+
+For a pair of distinct endpoints $p,q$ connected by a hidden channel, let $L_{pq}$ be the maximum in Eq.~\eqref{eq:L} over simple hidden paths with all internal vertices in $I$. A direct jump has the empty internal set. Subscripts $1,2$ will label the two directions of this pair.
+
+\test{Lemma 1}
+For every admissible $\theta$, with $x_+=\max(x,0)$,
+\begin{equation}
+       [m_1(\theta)-m_2(\theta)]_+^2\le L_{pq}v_1(\theta).
+ \label{eq:diff}
+\end{equation}
+The same holds with the directions exchanged.
+
+The classical phase-type variance inequality compares squared mean duration to variance times the number of transient states \cite{Aldous}. Deadline tests also bound the longest simple path leading to a successful passage even when loops are present \cite{Barritz}. Here two durations share a generator. By comparing them we can count only vertices present on one route and absent on another. A large common delay does not contribute to this count.
+
+\test{Proof}
+At fixed $\theta$ put $D_J=\det(\theta\matI-Q_{JJ})$ for $J\subseteq I$, with $D_\emptyset=1$. Let $G_J$ be the inverse of the corresponding matrix, extended by zeros on the omitted sites. All $D_J$ are positive and $G_J$ are entrywise nonnegative. By the cofactor expansion,
+\begin{equation}
+ U_{pq}(\theta)=\sum_{P:p\to q}
+        \left(\prod_{ij\in P}w_{ij}\right)
+             \frac{D_{I\setminus S(P)}}{D_I}
+ \label{eq:cofactor}
+\end{equation}
+over the simple paths above, with $S(P)$ their internal vertex set. Indeed in the cofactor of the resolvent the permutation connecting its two marked sites gives one open path. Its sign cancels the minus signs of the off-diagonals, and the permutations on the remaining sites sum to the complementary principal minor. The diagonal cofactor gives the case of just one internal vertex. Such expansions are related to the path sums of Ref.~\cite{Giscard}.
+
+With $G=G_I$, define
+\begin{align}
+ M_S&=\tr(G-G_{I\setminus S}),\nonumber\\
+ V_S&=\tr(G^2-G_{I\setminus S}^2).
+ \label{eq:MV}
+\end{align}
+The first and second derivatives of the negative logarithm of a summand in Eq.~\eqref{eq:cofactor} are $M_S$ and $-V_S$. With the summands normalized as path probabilities,
+\begin{equation}
+                 m=\mean M_S,\qquad v=\mean V_S+\var M_S .
+ \label{eq:mixture}
+\end{equation}
+
+Removing one site $i$ from $J$ decreases the padded inverse by the nonnegative rank-one matrix
+\begin{equation}
+ K=G_J-G_{J\setminus\{i\}}
+    =\frac{G_J(:,i)G_J(i,:)}{G_J(i,i)} .
+\end{equation}
+This is the Schur complement identity. The decrease in the trace of the square is at least $\tr(K^2)=(\tr K)^2$ since the cross term is nonnegative. Remove all sites of $T$ and then, one at a time, those of $S\setminus T$. Cauchy--Schwarz gives
+\begin{align}
+ (M_S-M_T)_+^2
+ &\le (M_{S\cup T}-M_T)^2\nonumber\\
+ &\le |S\setminus T|\,(V_{S\cup T}-V_T)\nonumber\\
+ &\le |S\setminus T|\,V_S .
+ \label{eq:subset}
+\end{align}
+For the final step write $\theta\matI-Q_{II}=\gamma\matI-N$ with $N\ge0$ and $\gamma>\rho(N)$ by taking $\gamma$ sufficiently large. In the expansion
+\begin{equation}
+ \tr G_J^2=\sum_{k\ge0}(k+1)\gamma^{-k-2}\tr(N_{JJ}^k)
+\end{equation}
+the difference $V_{S\cup T}-V_T$ counts closed walks hitting $S$ while avoiding $T$. These are among the walks hitting $S$ counted by $V_S$, with identical nonnegative weights. This includes the length-zero terms.
+
+By reciprocal support the two directions use the same family of internal sets. Average Eq.~\eqref{eq:subset} with $S,T$ sampled independently from the respective path laws. Convexity of $x_+^2$ and Eq.~\eqref{eq:mixture} give Eq.~\eqref{eq:diff}.\qend
+
+\subsection{From duration fluctuations to rate costs}
+
+Consider the pair in isolation with its smaller original flow $A$ in direction 1 and larger flow $C$ in direction 2. We use units for which $C-A=1$, and write $L=L_{pq}$. Equal flows need no change and are covered by concavity. Define the time contribution at trial flows $x,y$ by
+\begin{equation}
+ W_\theta(x,y)=x f_1(\theta)+y f_2(\theta)
+                   -\theta(A\mu_1+C\mu_2).
+\end{equation}
+
+\test{Lemma 2}
+For $0\le s\le\min(1,A)$,
+\begin{align}
+ W_\theta(C-s,A-s)&\le L\KL{C-s}{A},&&\theta\ge0,\nonumber\\
+ W_\theta(C+s,A+s)&\le L\KL{C-s}{A},&&\theta<0 .
+ \label{eq:W}
+\end{align}
+
+\test{Proof for nonnegative tilt}
+For $L=0$ the means coincide and both bounds follow by concavity. Suppose $L>0$. The first inequality is immediate from $f_i(\theta)\le\theta\mu_i$ when $\mu_1\le\mu_2$. Otherwise put $\Delta=\mu_1-\mu_2$. Since $m_2(\theta)\le\mu_2$, Eq.~\eqref{eq:diff} gives
+\begin{equation}
+ (m_1-\mu_2)'\le-(m_1-\mu_2)_+^2/L .
+\end{equation}
+Compare with the solution starting at $\Delta$ and integrate. This gives $f_1(\theta)\le\theta\mu_2+L\log(1+\theta\Delta/L)$. Together with $f_2\le\theta\mu_2$ it yields
+\begin{align}
+ W_\theta(C-s,A-s)
+ &\le L(C-s)\log(1+\theta\Delta/L)-A\theta\Delta\nonumber\\
+ &\le L\KL{C-s}{A}.
+\end{align}
+The final step maximizes the preceding expression over $\theta\ge0$. The proof for negative tilt, where both tilted means can increase, is given in Appendix~\ref{app:negative}.\qend
+
+\section{Upper bound for a single visible link}
+\label{sec:upper}
+
+Return to the dimensionless fluxes in Eq.~\eqref{eq:physicalA}. We shall first retain both measured fluxes, and only then eliminate their ratio to give a sharp bound at fixed $a$.
+
+For $0<\alpha\le1$ define
+\begin{align}
+ K_\xi(\alpha)=\min_{t\ge0}\{&
+   \KL{1+t}{\alpha A_v}+\KL{t}{\alpha C_v}\}-\xi,\nonumber\\
+ \cost_{d,L}(\alpha,s)={}&\KL{C-s}{\alpha C}
+                     +\KL{A-s}{\alpha A}\nonumber\\
+                 &{}+L\KL{C-s}{A}.
+ \label{eq:funcs}
+\end{align}
+In the first line $\xi=\log(C_v/A_v)$ and in the second $d=\log(C/A)$. The minimizer in $K_\xi$ satisfies $t(1+t)=\alpha^2 A_v C_v$ so $t\le A_v$. Put
+\begin{equation}
+ \mathcal M_L(d,\xi)=
+ \min_{\alpha,s}\{K_\xi(\alpha)+\cost_{d,L}(\alpha,s)\},
+ \label{eq:M}
+\end{equation}
+where $s$ has the range in Eq.~\eqref{eq:AC}. We claim
+\begin{equation}
+                   H/j-a\le\mathcal M_L(d,\xi).
+ \label{eq:splitbound}
+\end{equation}
+
+For $\theta\ge0$, use in Eq.~\eqref{eq:trial} the hidden trial pair $j(C-s,A-s)$ in order $uv,vu$ and the visible trial pair $j(1+t,t)$ in order $vu,uv$. These reverse the net currents and maintain conservation. Self returns are scaled as described after Eq.~\eqref{eq:trial}. By Lemma~2, the time cost of the hidden pair is at most $jL\KL{C-s}{A}$. In its rate cost, subtracting $jd$ exchanges the references $\alpha A,\alpha C$ with $\alpha C,\alpha A$, since the two dimensionless trial rates differ by one. Subtracting $j\xi$ from the visible term produces $jK_\xi(\alpha)$.
+
+For $\theta<0$, use scale $2-\alpha$ and reflect both trial pairs about their exact reversed values. Thus the hidden pair becomes $j(C+s,A+s)$ and the visible one $j(1+2A_v-t,2A_v-t)$. The net requirements are unchanged. Lemma~2 gives the same time bound. After subtracting $jd$ and $j\xi$, the rate costs can only decrease, by
+\begin{equation}
+ \KL{x+h}{x+k}\le \KL{x-h}{x-k}.
+ \label{eq:reflection}
+\end{equation}
+Here $0\le h\le x$ and $0\le k<x$. The second derivative of $\KL{x+zh}{x+zk}$ in $z$ is $x^2(h-k)^2/[(x+zh)(x+zk)^2]$, decreasing on $(-1,1)$. The value and first derivative vanish at zero. Applying Eq.~\eqref{eq:reflection} to each channel proves the claim for either sign of $\theta$. Maximizing over $b$ gives Eq.~\eqref{eq:splitbound}.
+
+\test{Lemma 3}
+At fixed total affinity $a=d+\xi$ and $L>0$, $\mathcal M_L(d,a-d)$ is strictly increasing on $0<d<a$, and
+\begin{equation}
+              \lim_{d\uparrow a}\mathcal M_L(d,a-d)=\Psi_L(a).
+ \label{eq:mono}
+\end{equation}
+
+Appendix~\ref{app:mono} proves monotonicity. The limit has a useful interpretation. When the ratio of the visible fluxes approaches one, varying the endpoint occupation scale becomes inexpensive at fixed net current. The visible contribution $K_\xi$ tends to zero. Minimizing the remaining two rate costs over $\alpha$ gives $\alpha_s$ of Eq.~\eqref{eq:AC}.
+
+This proves Eq.~\eqref{eq:top} for $L>0$, and gives the sharper bound \eqref{eq:splitbound} if the two individual visible fluxes are known. At $L=0$ take $s=0,\alpha=1,t=A_v$ to obtain $H=B$. For $L>0$ both $\xi$ and $d$ are strictly positive at finite positive rates. Lemma~3 therefore also proves \emph{nonattainment} of the envelope for such networks.
+
+\section{Networks approaching the bounds}
+\label{sec:sharp}
+
+The bound with both visible fluxes specified is itself sharp. In particular the limiting choice $d\uparrow a$ in Lemma~3 can be separated from the limits needed to sharpen the travel-time estimate.
+
+\test{Theorem 2}
+For fixed $n\ge3$, $a>0$ and $0<\xi<a$, the supremum at visible flux ratio $\exp(\xi)$ is
+\begin{equation}
+       \sup H/j=a+\mathcal M_{n-3}(a-\xi,\xi) .
+ \label{eq:fixed}
+\end{equation}
+One may prescribe $j>0$ as well, which fixes both visible fluxes. For $n>3$ the supremum cannot be attained by a finite choice of rates.
+
+To see nonattainment, observe that $\mathcal M_L>0$ for $L>0$. Its nonnegative terms cannot vanish simultaneously. In fact $K_\xi$ vanishes only at $\alpha=1$, the next two costs then require $s=0$, and the last term is positive there. If $H>B$, the maximizing field has $\theta\ne0$ since the only zeroes of $\lambda$ are $0,a$. It is finite by the cycle growth bound. Since the minimizing $\alpha$ is strictly smaller than one, the last term of Eq.~\eqref{eq:trial} is strictly negative for the corresponding trial at either sign of $\theta$. If $L<n-3$, monotonicity in the path count gives the same strict conclusion, with $L=0$ immediate.
+
+\subsection{Construction at fixed flux ratio}
+
+Let $d=a-\xi$, $r=e^d$ and $L=n-3\ge1$. Take the visible edge rates
+\begin{equation}
+ p=(r-1)C_v,\quad q=(r-1)A_v,\quad
+ A_v=(e^\xi-1)^{-1}.
+ \label{eq:visiblepq}
+\end{equation}
+There is a fast hidden route $v\to f\to u$ with rates $r,1$ and a slow route $u\to x_1\to\cdots\to x_L\to v$ with entrance rate $1$ and all remaining $L$ rates $\ep$. First use directed hidden routes to compute a limit. Below we restore reciprocal support at precisely the specified flux ratios. No finite entropy production is assumed for this auxiliary model.
+
+\begin{figure}[!t]
+ \centering\includegraphics[width=\columnwidth]{routes.pdf}
+ \caption{Approach to the sharp bound. Top, the construction with $L=3$ slow states. Arrows on the two hidden paths indicate their preferred directions. Bottom, a lower certificate for $H/B$ from one tilt in strictly bidirectional chains at $a=1$, allowing the visible flux ratio to vary. Horizontal lines give the exact suprema.}
+ \label{fig:routes}
+\end{figure}
+
+Since $p+1=q+r$, the directed chain has $\pi_u=\pi_v$. Also, $\pi_f=r\pi_v$, $\pi_{x_i}=\pi_u/\ep$ and $j=(r-1)\pi_u$. Hence
+\begin{equation}
+             j/\ep\longrightarrow (r-1)/L .
+ \label{eq:jlimit}
+\end{equation}
+Here $U_{uv}(\theta)=(1+\theta/\ep)^{-L}$ and $U_{vu}(\theta)=r/(1+\theta)$ with no self returns.
+
+Use the minimizers $\alpha,s,t$ of Eqs.~\eqref{eq:funcs} and \eqref{eq:M} and write
+\begin{align}
+ x&=(C-s)/A>1,\qquad \eta=x^{L+1}/\alpha,\nonumber\\
+ b_*&=(L+1)\log x+\log(C_v/t).
+ \label{eq:tiltstar}
+\end{align}
+The stationarity conditions for $s,t,\alpha$ give
+\begin{align}
+ C-s&=\alpha A x^{-L}\eta,& A-s&=\alpha C/\eta,\nonumber\\
+ t&=\alpha C_v e^{-b_*}\eta,& 1+t&=\alpha A_v e^{b_*}/\eta,\nonumber\\
+ C-s+t&=\alpha(A+C_v).
+ \label{eq:trialtilt}
+\end{align}
+Indeed the first line follows from Eq.~\eqref{eq:y} in Appendix~\ref{app:mono}, the second from $t(1+t)=\alpha^2 A_v C_v$, and the last from stationarity in the common scale. These conditions arrange for the limiting eigenvector ratio $h_v/h_u$ to be $\eta$.
+
+Put $\theta=\ep z$ in Eq.~\eqref{eq:two}. At the specified tilt,
+\begin{align}
+ &(p+1+\ep z)(q+r+\ep z)\nonumber\\
+ &=[p e^{-b_*}+(1+z)^{-L}]
+                        [q e^{b_*}+r/(1+\ep z)] .
+ \label{eq:char}
+\end{align}
+At $\ep=0$, $z=x-1$ solves this equation. By Eq.~\eqref{eq:trialtilt} the first bracket times $\eta$ is $p+1$ and the second divided by $\eta$ is $q+r$. The root is simple since the right side decreases strictly in $z$ there. Hence a positive root approaches $x-1$. The two endpoint equations give a positive eigenvector at this root and the interior resolvent extends it positively. Thus $\lambda(b_*)/\ep\to x-1$.
+
+Testing just this field in Eq.~\eqref{eq:BH} gives
+\begin{align}
+ \liminf H/j&\ge b_*-L(1-s)\nonumber\\
+             &=a+\mathcal M_L(d,\xi).
+ \label{eq:sharp}
+\end{align}
+For the equality, restore $d,\xi$ to the trial costs as in Sec.~\ref{sec:upper}. The linear parts of the four flux costs cancel by the last line of Eq.~\eqref{eq:trialtilt}. Their logarithms sum with weights to $b_*-L(C-s)\log x$. Adding the time cost $L\KL{C-s}{A}$ gives Eq.~\eqref{eq:sharp}.
+
+For each fixed $\ep>0$, give every hidden link the reverse rate $\delta>0$. Use the perturbed hidden rates to set
+\begin{align}
+             p&=(r-1)U_{uv}C_v,\nonumber\\
+             q&=(1-1/r)U_{vu}A_v .
+ \label{eq:correct}
+\end{align}
+The two $U$ values are independent of $p,q$. Trace conservation now gives $\pi_u/\pi_v=U_{vu}/(rU_{uv})$, so both $d,\xi$ stay exactly fixed. As $\delta\downarrow0$ the visible rates approach Eq.~\eqref{eq:visiblepq}. The stationary current and the principal eigenvalue at $b_*$ are continuous for this fixed chain and $j$ stays positive. Choose $\delta$ successively small enough along a sequence $\ep\downarrow0$ so that the test value divided by $j$ differs from its directed counterpart by $o(1)$. This proves sharpness without a uniform perturbation assumption. A common rate rescaling fixes any prescribed $j$ while preserving $a,\xi,H/j$.
+
+For $n=3$ take uniform stationary probabilities on a triangle. Set the two visible rates to $3jC_v,3j A_v$ and each of the other two rate pairs to $3jC,3j A$ along and against the cycle. Then the specified fluxes and affinities hold and $H=B$. This completes Theorem~2. Taking $\xi\downarrow0$ by Lemma~3 proves Eq.~\eqref{eq:sup} of Theorem~1.
+
+\subsection{Exact compatibility and minimal state count}
+
+The suprema determine all attainable values. For $n\ge4$, given $a$ and $j>0$, the range of $H/j$ is precisely
+\begin{equation}
+             [a,\ a+\Psi_{n-3}(a)).
+ \label{eq:interval}
+\end{equation}
+If the individual fluxes are given as well, replace $\Psi_{n-3}(a)$ by $\mathcal M_{n-3}(a-\xi,\xi)$. For $n=3$ the range consists of the single value $a$.
+
+Indeed, for a target below the upper endpoint choose an approximating chain whose value exceeds the target. Fix its $\xi$. Interpolate its hidden rates continuously to unit rates on the same bidirectional support. Use Eq.~\eqref{eq:correct} throughout, and rescale time to keep $j$ fixed. At the unit-rate end the hidden resolvent is symmetric, so Eq.~\eqref{eq:speed} gives $H=B$. The maximum defining $H$ is continuous along this path. The rates on a fixed counted cycle and its reverse stay bounded below on the compact path, so the spectral growth estimate of Sec.~\ref{sec:main} confines the maximizing fields to a common compact interval. Continuity now follows from continuity of the principal eigenvalue. The intermediate value theorem proves Eq.~\eqref{eq:interval}.
+
+Thus for an exact datum $H/B>1$ one can find the smallest compatible size by taking the first $n$ for which the appropriate upper endpoint is strictly above $H/j$. When only $H/B>1$ is specified, the minimum is $\lfloor H/B\rfloor+3$, by the large-affinity limit. If $H/B=1$ a triangle suffices. This is a statement about these summaries of the data. Additional observables or restrictions on rate scales can exclude the interpolating networks.
+
+\subsection{Numerical illustration at fixed effective affinity}
+
+In the lower panel of Fig.~\ref{fig:routes} we use a single sequence of bidirectional models to illustrate Theorem~1. Use the same two hidden paths with $r=\exp(a)$, $\delta=\ep^4$ and visible rates $q=1/\ep$ and $p=qrU_{uv}/U_{vu}$. These enforce the prescribed $a$ by Eq.~\eqref{eq:asplit}. The test field is the $\xi\downarrow0$ limit of Eq.~\eqref{eq:tiltstar}, namely $(L+1)\log x-\log\alpha_s$, with $x=(C-s)/A$ and $s$ from Eq.~\eqref{eq:envelope} at $d=a$. The plotted certificates use principal eigenvalues of the full finite matrices. The proof above allows the limits to be taken separately and does not rely on this choice of scales.
+
+The threshold $\log 2$ applies to a unit count on one edge. Changing the units of the count rescales its conjugate variable. In the extremal construction the individual visible fluxes nearly balance when $\xi\downarrow0$. As $L$ increases, traversal of the slow route becomes more predictable relative to its mean. If the opposite current cannot be sustained by suppressing the fast route alone, the necessary acceleration acquires a cost proportional to $L$. When the visible ratio is specified, the same threshold applies to $d=a-\xi$ since the extra cost $K_\xi$ is independent of $L$ at fixed $\alpha$.
+
+\section{Several visible edges}
+\label{sec:multi}
+
+We give two consequences for the current vector $\bm J_t$ that counts each measured edge separately. Take $\bm j$ to be its stationary rate, and use the sign convention of Eq.~\eqref{eq:scgf} with $\bm b\cdot\bm J_t$ in place of $bJ_t$. Write
+\begin{equation}
+ H_{\rm all}=\rate(-\bm j)
+     =\sup_{\bm b}\{\bm b\cdot\bm j-\lambda(\bm b)\}.
+\end{equation}
+This quantity dominates $H$ for any one linear combination of the measured counts, by restricting the test vectors. Neither bound below needs linear independence of the counts.
+
+\subsection{A bound from the trace}
+
+Let $\strace$ be the entropy rate obtained from the stationary channel flows of Sec.~\ref{sec:trace}, including both types of channels separately,
+\begin{equation}
+            \strace=\sum_e F_e\log(F_e/F_{\bar e}) ,
+\end{equation}
+where $\bar e$ denotes the opposite orientation of the same channel. For each unordered hidden pair let $A_{pq}\le C_{pq}$ be its two stationary flows, in physical units. Then
+\begin{equation}
+ H_{\rm all}\le\strace+
+       \sum_{\{p,q\}}L_{pq}\KL{C_{pq}}{A_{pq}} .
+ \label{eq:tracebound}
+\end{equation}
+Indeed take the exact reversed trace flows in Eq.~\eqref{eq:trial}, with $\alpha=1$. Each hidden pair with unequal rates of passage obeys Lemma~2 at $s=0$ upon dividing its flows by $C_{pq}-A_{pq}$. Restoring the scale uses homogeneity of $\D$. If the flows are equal, concavity alone bounds its time contribution by zero. The $L_{pq}$ in this formula use only excursions avoiding all other endpoints.
+
+\subsection{A bound using the order of the visible jumps}
+
+The trace includes hidden passages between endpoints, which need not be measured. We now use only the order of visible jumps and their overall frequency. Let $r$ be the number of visible jumps per unit time on average, $\nu_e=\pi_x w_{xy}/r$ their stationary frequencies for $e=(x,y)$, and $K_{ef}$ the conditional probability of seeing $f$ next after $e$. These jumps form a Markov chain \cite{Harunari,Meer}. Put
+\begin{align}
+ P_{ef}&=\nu_e K_{ef},\quad R_{ef}=P_{\bar f\bar e},
+ \quad \nu_e^R=\nu_{\bar e},\nonumber\\
+ \sseq&=r[D_{\rm KL}(R\Vert P)-D_{\rm KL}(\nu^R\Vert\nu)].
+ \label{eq:sequence}
+\end{align}
+Here $D_{\rm KL}$ denotes ordinary probability relative entropy. The sequence entropy rate in Eq.~\eqref{eq:sequence} follows from the relative entropy chain rule applied to words and their reversal, including reversal of each jump. It omits the waiting durations.
+
+For successive edges $e=(x,y), f=(z,w)$ let $L_{ef}^{\rm obs}$ be the maximum in Eq.~\eqref{eq:L} over simple paths from $y$ to $z$ using no visible transition. All vertices are allowed along these paths, and we take zero if $y=z$. Only pairs of positive probability are used. Group each $(e,f)$ with $(\bar f,\bar e)$ into an orbit $o$. Write $A_o\le C_o$ for the two probabilities under $P$, and $L_o=L_{ef}^{\rm obs}$. Omit singleton orbits. Then
+\begin{align}
+ H_{\rm all}&\le \sseq+r\sum_o L_o\KL{C_o}{A_o}
+                         \nonumber\\
+ &\le (2n-3)\sseq .
+ \label{eq:order}
+\end{align}
+A hidden forest has $L_o=0$ for every orbit. The uniform factor in Eq.~\eqref{eq:order} is an upper estimate. We do not claim it is sharp for several edges.
+
+\test{Proof}
+Delete the off-diagonal visible rates from $Q$, retaining its entire diagonal, and call the result $T$. From the resolvent representation
+\begin{equation}
+ K_{ef}(\theta)=[(\theta\matI-T)^{-1}]_{yz}w_{zw},
+ \qquad K_{ef}=K_{ef}(0).
+\end{equation}
+The conditional waiting time has negative log Laplace transform $f_{ef}(\theta)=-\log[K_{ef}(\theta)/K_{ef}]$. The path formula \eqref{eq:cofactor} applies to this inverse entry too, with the simple path set now including both endpoints in every term. Since both directions share these two vertices, Eq.~\eqref{eq:diff} holds with $L_o\le n-2$. If $y=z$ the two transforms coincide. Further, $\sum P_{ef} f_{ef}'(0)=1/r$ by the mean time between events.
+
+For $\theta=\lambda(\bm b)$, strict Perron comparison gives $\theta$ above the spectral abscissa of $T$. Applying the inverse to the eigenvector equation gives a row-stochastic matrix on events,
+\begin{equation}
+ \widehat K_{ef}=K_{ef}\exp[-\bm b\cdot\bm c_f-f_{ef}(\theta)]
+                       h_w/h_y ,
+\end{equation}
+where $\bm c_f$ is the signed unit increment. Compare the reversed kernel $R_{ef}/\nu_e^R$ with $\widehat K$ in relative entropy, averaging with $\nu^R$. The endpoint potentials cancel. Since the reversed current per event is $-\bm j/r$,
+\begin{align}
+ \bm b\cdot\bm j-\theta
+ \le\sseq+r\sum_{ef}\left[R_{ef} f_{ef}(\theta)
+                      -\theta P_{ef}f_{ef}'(0)\right] .
+ \label{eq:seqtilt}
+\end{align}
+Applying Lemma~2 to each orbit as in the trace bound proves the first line of Eq.~\eqref{eq:order}.
+
+For the second line we need
+\begin{equation}
+          \svis=rD_{\rm KL}(\nu^R\Vert\nu)\le\sseq .
+ \label{eq:visible}
+\end{equation}
+Use the field with $\bm b\cdot\bm c_f=\log(\nu_f/\nu_{\bar f})$. Its tilt transposes just the visible stationary fluxes. Consequently the symmetric part of the tilted generator in $L^2(\pi)$ is unchanged and negative semidefinite. Its real principal eigenvalue $\theta$ is nonpositive. The comparison leading to Eq.~\eqref{eq:seqtilt}, before subtracting $\theta$, gives
+$\svis\le\sseq+r\sum R_{ef}f_{ef}(\theta)\le\sseq$.
+Finally $\sum_o\KL{C_o}{A_o}\le D_{\rm KL}(R\Vert P)\le2\sseq/r$ by Eqs.~\eqref{eq:sequence} and \eqref{eq:visible}. This completes the proof.\qend
+
+\subsection{Refinement and equality cases}
+
+The first estimate of Eq.~\eqref{eq:order} can be tightened using only the same data. Sum $P_{ef}$ over events with the same intervening states $y,z$ to get $P^*_{yz}$. The normalized waiting transform depends just on $y,z$, since $w_{zw}$ cancels. The time term in Eq.~\eqref{eq:seqtilt} therefore groups exactly into these pairs. In place of the sum over $o$ one can use the sum over unordered $\{y,z\}$ with $A,C$ the smaller and larger of $P^*_{yz},P^*_{zy}$ and the same route count. This only decreases the bound. Indeed $\D(\max(x,y)\Vert\min(x,y))$ is the maximum of $\D(x\Vert y)$ and $\D(y\Vert x)$, hence convex and homogeneous. The entropy term $\sseq$ stays unchanged.
+
+If the hidden graph is a forest, or more generally if its cycle affinities all vanish, then
+\begin{equation}
+                    H_{\rm all}=\sseq=\sigma .
+ \label{eq:forest}
+\end{equation}
+Here is a direct check. Write $s_{xy}=\log(\pi_x w_{xy}/\pi_y w_{yx})$. There are state potentials $g$ such that $s_{xy}=g_y-g_x$ on hidden links. The full entropy along a trajectory is the sum of visible increments $s_{xy}+g_x-g_y$ up to an endpoint difference. Tilting by these increments gives a matrix similar to the reversed generator, with eigenvalue zero. Their mean rate is $\sigma$, proving $H_{\rm all}=\sigma$ by comparison with reversed paths.
+
+Moreover $T$ is reversible with weights $\pi_x e^{g_x}$, which implies
+\begin{equation}
+          \log(P_{ef}/R_{ef})=s_{xy}+s_{zw}+g_z-g_y .
+\end{equation}
+Indeed its inverse at zero has the same weighted symmetry. Averaging over $P$ and subtracting the single-event contribution in Eq.~\eqref{eq:sequence} gives precisely the mean rate of the above visible increments. We used that reversal is an involution, so $D_{\rm KL}(P\Vert R)=D_{\rm KL}(R\Vert P)$ and likewise for $\nu$.
+
+For one measured edge $\sseq=B$ \cite{Harunari,NP}. Indeed only the two repeats contribute to the log ratio of transition probabilities. Their frequency difference per unit time is $j$. The ratio $K_{++}/K_{--}=pU_{vu}/(qU_{uv})$ follows by inverting the two-by-two Schur complement of $-T$. Thus Eq.~\eqref{eq:sup} specifies exactly how far $H$ can exceed the information in the event order in that case.
+
+With several edges the opposite ordering is also possible, by an arbitrarily large factor. Take a hidden triangle with clockwise rate 2 and reverse rate 1 and join each vertex to an additional central state by a visible edge of rate 1 in both directions. The stationary law is uniform, so all visible currents have zero mean and $H_{\rm all}=0$. Yet $\sseq>0$. Starting after a jump from the center, the next outward-to-center probabilities on the triangle are given by $(\matI-Q_{\triangle})^{-1}$ with $Q_{\triangle}$ its row generator. This matrix is nonsymmetric. Since $\nu=\nu^R$, the pair distributions in Eq.~\eqref{eq:sequence} differ. Perturbing one outward visible rate gives nonzero visible currents with $H_{\rm all}\to0$ and $\sseq$ remaining positive. For example in Eq.~\eqref{eq:trial} reverse all visible flows and add a small compensating flow to the still-positive hidden triangle flows along a spanning tree. The modification is of order the perturbation, all channels are direct, and the rate costs are quadratic. Thus the two estimates do not admit a universal ordering, even for a fixed small number of states.
+
+\section{What a vanishing gain implies}
+\label{sec:examples}
+
+Let $W_{ef}$ be the conditional waiting law between successive visible events $e,f$. Write $W^R_{ef}=W_{\bar f\bar e}$. The estimator that uses the full timed record \cite{Harunari,Meer} is
+\begin{equation}
+ \sigma_{\rm OT}=\sseq+r\sum_{ef}R_{ef}D_{\rm KL}(W^R_{ef}\Vert W_{ef}).
+ \label{eq:timed}
+\end{equation}
+Discarding the unobserved jumps cannot increase the relative entropy rate, so $\sigma_{\rm OT}\le\sigma$ \cite{Harunari,Meer}. We also have $H_{\rm all}\le\sigma_{\rm OT}$. To see this, use the conditional laws tilted by time,
+\begin{equation}
+ d\widehat W_{ef}(t)=\exp[-\theta t+f_{ef}(\theta)]\,dW_{ef}(t).
+\end{equation}
+The difference between $\sigma_{\rm OT}$ and the test value $\bm b\cdot\bm j-\theta$ equals $r$ times the mean relative entropy from the reversed event kernel with its waiting times to $\widehat K_{ef}d\widehat W_{ef}$. This follows by the calculation in Eq.~\eqref{eq:seqtilt} before dropping the kernel relative entropy. The mean reversed time is again $1/r$.
+
+For one edge, if $H=\sigma_{\rm OT}$ then $\theta=0$ at the optimal field. Indeed, the event pair $(e,\bar e)$ has positive probability, equals its reversal and has a nondegenerate waiting law. Its conditional law cannot be unchanged by a nonzero exponential tilt. Thus equality requires $H=B$, and all conditional waiting laws in Eq.~\eqref{eq:timed} must match their reversals. Conversely these matches imply $B=\sigma_{\rm OT}$ and hence $H=\sigma_{\rm OT}$.
+
+\subsection{Equal means and unequal distributions}
+
+For a single edge, equality of the two opposite mean excursion durations is weaker than equality of the entire duration laws. To see the distinction in the observed record, write $K_{++}(\theta)$ and $K_{--}(\theta)$ for the transforms of the two repeats including their probabilities. Elimination of $I$ gives
+\begin{equation}
+ \frac{K_{++}(\theta)}{K_{--}(\theta)}
+                   =\frac{pU_{vu}(\theta)}{qU_{uv}(\theta)} .
+ \label{eq:repeat}
+\end{equation}
+The difference of the conditional mean repeat times, in the order $--$ minus $++$, is $\mu_{uv}-\mu_{vu}$ by a log derivative at zero. Thus Eq.~\eqref{eq:speed} can be tested with a time-stamped record without identifying the hidden states.
+
+A constant ratio in Eq.~\eqref{eq:repeat} is equivalent to equality of the conditional repeat-time laws. It also gives the reflection symmetry $\lambda(b)=\lambda(a-b)$ by Eq.~\eqref{eq:two}, since the two products on its right agree at the reflected fields and a positive eigenvector is recovered at each. Conversely, if this reflection holds, subtracting the two versions of Eq.~\eqref{eq:two} forces the ratio to be constant on a continuum of spectral parameters and hence identically by rationality.
+
+For $n\le4$ both $U$ transforms have a common denominator with numerators of degree at most one, since there are at most two internal vertices and no direct hidden jump. Their normalized derivatives at zero being equal forces the normalized functions to coincide. Consequently $H=B$ implies the full reflection for a single edge in every such network.
+
+Five states suffice to separate the two tests. Use visible rates $p=q=1$ and join $u,v$ by two hidden paths. On $u,x,v$ take every rate to be one. On $u,y,z,v$ take the entrance rates from $u,v$ to be $1,2$, respectively, and every allowed rate out of $y,z$ to be $8/3$. Then
+\begin{align}
+ U_{uv}(\theta)&=\tfrac12 L_1(\theta)+\tfrac13 L_2(\theta),\nonumber\\
+ U_{vu}(\theta)&=\tfrac12 L_1(\theta)+\tfrac23 L_2(\theta),\nonumber\\
+ L_1(\theta)&=(1+\theta/2)^{-1},\nonumber\\
+ L_2(\theta)&=[(1+3\theta/8)(1+\theta/8)]^{-1}.
+ \label{eq:five}
+\end{align}
+Both conditional means are $1/2$, so $H=B$ at $a=\log(7/5)$. The ratio in Eq.~\eqref{eq:repeat} varies with $\theta$. The information in timed transitions \cite{Harunari,Meer} strictly exceeds $B$ by the positive relative entropy between the distinct normalized repeat-time laws, weighted by their frequencies.
+
+A different separation occurs in Fig.~2 of Ref.~\cite{Jann}. The two equal-length hidden tracks form a homogeneous ring with opposite endpoints. A half-turn interchanges them and keeps the hidden rates, giving $U_{uv}(\theta)=U_{vu}(\theta)$ even when the observed link is biased. Thus $H=B$ there, consistent with the vanishing waiting-time term in Eq.~(28) of that work. Its unbounded comparison concerns a current variance estimator. In our sharp example the difference of internal travel times is essential.
+
+\subsection{Unbounded separation from the timed record}
+
+\test{Theorem 3}
+Fix $n,a,\xi,j$ and a compatible value of $H$. If $H>B$, then $\sigma_{\rm OT}/H$ is unbounded. If $H=B$, it is unbounded for $n\ge5$ and equals one for $n\le4$.
+
+The bounded cases were proved above. We first construct an unbounded family for $H=B$, then show how to keep any strictly positive gain fixed.
+
+\test{Zero gain}
+For five states, fix $0<\xi<a$, use $d=a-\xi$, put $R_0=\exp(d)$ and take $p,q$ as in Eq.~\eqref{eq:visiblepq} with $r=R_0$. The hidden routes $u,i,v$ have one intermediate state each. At each $i$ set both exit rates equal to $1/(2\tau_i)$. For $0<\epsilon<1/2$ take
+\begin{align}
+ (\tau_1,\tau_2,\tau_3)&=(1,1/\epsilon,1/\epsilon^2),\nonumber\\
+ w_{ui}&=2a_i,\qquad w_{vi}=2R_0 b_i,\nonumber\\
+ \bm a&=\bm l(\epsilon),\qquad \bm b=\bm l(1-\epsilon),\nonumber\\
+ \bm l(z)&=\left(\frac{1-z}{1+\epsilon},z,
+                   \frac{\epsilon(1-z)}{1+\epsilon}\right).
+ \label{eq:separate}
+\end{align}
+Thus $U_{uv}=1$, $U_{vu}=R_0$, and both conditional mean times are $1/\epsilon$, which gives $H=B$. The two mixtures allocate very different mass to the route of mean time one.
+
+Let $p_-,p_+$ be the probabilities of waiting at most one time unit conditioned on the repeats $--,++$, respectively. There is a uniform lower bound $p_-\ge c>0$ for small $\epsilon$. After a negative event, take the path $u\to1\to v$ followed immediately by the negative event, with each of the three holding times at most $1/3$. Its unconditional probability stays positive in the limit. On the other hand $p_+\le 2\epsilon$. A positive repeat requires a successful hidden passage from $v$ to $u$. Conditional on this repeat, the first such passage uses route $i$ with probability $b_i$. Failed returns to $v$ restart the same trial, and the future after reaching $u$ is independent of the route. Its internal duration is therefore at most one with probability at most $b_1+\epsilon\le2\epsilon$.
+
+The repeat probability $K_{--}=q/[(p+1)(q+R_0)-R_0]$ is fixed. By coarse graining the $--$ waiting law at time one, Eq.~\eqref{eq:timed} gives
+\begin{align}
+ \frac{\sigma_{\rm OT}-B}{j}
+  &\ge A_v K_{--}\left[p_-\log(1/p_+)-\log 2\right].
+ \label{eq:unbounded}
+\end{align}
+The right side diverges. A uniform rate rescaling fixes $j$ without affecting the ratio, with the time cutoff rescaled accordingly.
+
+To realize the same record on more than five states, split one intermediate state into copies. Divide each entrance rate among the copies and keep their exit rates unchanged. This preserves the probability law of the observable.
+
+\begin{figure}[!htbp]
+ \centering\includegraphics[width=\columnwidth]{record.pdf}
+ \caption{Information in a timed record at fixed current statistics. For $a=1$ and $\xi=0.4$, $H/B$ is held at $1.025$ for $n=4,6$ and at $1$ for $n=5$. The ordinate is a lower bound on $\sigma_{\rm OT}/H$ using only two time bins. For $n=4,6$ we set $\gamma=0.15$ and tune $\beta$ in Eq.~\eqref{eq:mixentrance}. For $n=5$ we use Eq.~\eqref{eq:separate}.}
+ \label{fig:record}
+\end{figure}
+
+\test{Any compatible positive gain}
+Set $L=n-3\ge1$. The target gain $g_0=H/j-a$ lies strictly between zero and $\mathcal M_L(d,\xi)$. Use the two routes of Fig.~\ref{fig:routes} and the same $R_0,p,q$ as above. At each slow internal state the rate toward $v$ is $\ep$, that toward $u$ is $\ep\gamma$. At $f$ the respective rates toward $u,v$ are $1,\gamma$. Here $\gamma>0$ will be chosen small and then fixed.
+
+For an entrance from endpoint $i=u,v$, let $s_i$ be the probability of reaching the opposite endpoint through the slow route before returning, conditional on having just entered that route. Let $k_i$ be the analogous probability on the fast route. These probabilities are positive and independent of $\ep$. Given a mixing parameter $\beta\in[\ep,1-\ep]$, set the entrance rates
+\begin{align}
+ w_{u x_1}&=(1-\ep)/s_u,& w_{uf}&=\ep/k_u,\nonumber\\
+ w_{v x_L}&=R_0(1-\beta)/s_v,& w_{vf}&=R_0\beta/k_v .
+ \label{eq:mixentrance}
+\end{align}
+Once again $U_{uv}=1$, $U_{vu}=R_0$, and all constraints except possibly $j,H$ are fixed. The two normalized crossing laws are mixtures of a common slow law and a common fast law with fast weights $\ep,\beta$, respectively. Each separate route has the same conditional crossing law in both directions by the single-path expansion \eqref{eq:cofactor}.
+
+The gain vanishes at $\beta=\ep$. At $\beta=1-\ep$ the test value at $b_*$ from Eq.~\eqref{eq:tiltstar} approaches the sharp limit by first sending $\ep\downarrow0$ and then $\gamma\downarrow0$. To verify this order of limits, use the time variable $\theta=\ep z$. At fixed $\gamma$, the entrance rates to the slow route from $v$ and to the fast route from $u$ tend to zero. After scaling, the slow resolvent involves only $z$ and $\gamma$. As $\gamma\downarrow0$, $s_u,k_v\to1$ and the two remaining entrance rates tend to $1,R_0$. The self-return terms vanish, and $U_{uv}(\ep z),U_{vu}(\ep z)$ tend to $(1+z)^{-L},R_0$. These limits hold with first derivatives in $z$ on compact nonnegative intervals by finite matrix inversion. Thus Eq.~\eqref{eq:two} has the same limiting simple root as Eq.~\eqref{eq:char}. Also $\pi_u=\pi_v$ and Eq.~\eqref{eq:clock} gives
+\begin{equation}
+ \frac{j}{\ep}=\frac{R_0-1}
+ {2\ep+\sum_{i,k\in\{u,v\}}\ep U_{ik}\mu_{ik}}
+ \ \longrightarrow\ \frac{R_0-1}{L}.
+\end{equation}
+This proves the stated test-value limit. Choose a fixed $\gamma$ small enough that the gain at $\beta=1-\ep$ exceeds $g_0$ for all sufficiently small $\ep$. By continuity there is a $\beta_\ep$ giving the exact target.
+
+These $\beta_\ep$ must stay bounded away from zero. To see why, let $S$ be the slow crossing duration in units $1/\ep$, with mean $m$, and put $F(z)=-\log\mean e^{-zS}$. The slow duration dominates the fast one stochastically, already by its first holding time. Thus $\mu_1\ge\mu_2$, so Eq.~\eqref{eq:speed} puts the optimal field at or above $a$, with $\theta\ge0$. Take exact reversed flows at $\alpha=1$ in Eq.~\eqref{eq:trial}. Using $f_1\le F(\theta/\ep)$ and $f_2\le\theta\mu_2$ gives
+\begin{align}
+ g_0 &\le C\sup_{z\ge0}[F(z)-(1-\tau)m z],\nonumber\\
+ \tau&=(A\ep+\beta_\ep)/C .
+ \label{eq:mixcost}
+\end{align}
+Indeed $\ep(A\mu_1+\mu_2)\ge(C-A\ep-\beta_\ep)m$. The supremum in Eq.~\eqref{eq:mixcost} tends to zero with $\tau$. The function $F$ is strictly concave, $F'(0)=m$, and the maximizing $z$ therefore tends to zero. This excludes $\beta_\ep\to0$ along any subsequence.
+
+Now $p_+$ is bounded below by a positive constant, using the immediate route $v\to f\to u$ followed by a positive event. Its entrance rate stays positive and all endpoint rates are bounded above at fixed $\gamma$. In contrast $p_-\le\ep+\ep(1+\gamma)$ by conditioning on the first successful hidden crossing from $u$ and bounding its first slow holding time. The argument of Eq.~\eqref{eq:unbounded} with the repeats exchanged gives divergence, now with fixed positive prefactor $C_vK_{++}$. Rescale all rates to obtain the prescribed $j$ and hence $H$. This proves Theorem~3.\qend
+
+Figure~\ref{fig:record} shows finite examples. For each repeat law we retain only whether the duration is at most one, evaluating both binary relative entropies in Eq.~\eqref{eq:timed}. The conditional probability at cutoff $t$ follows from the killed generator $T$,
+\begin{equation}
+ \Pr(T_{ef}\le t\mid e,f)=
+ 1-\frac{[\exp(Tt)(-T)^{-1}]_{yz}}{[(-T)^{-1}]_{yz}} .
+\end{equation}
+Even this limited timing information gives a growing separation. For instance the four-state example at $\ep=10^{-14}$ has $\sigma_{\rm OT}/H>10.9$ while $H/B=1.025$.
+
+\section{Discussion}
+
+The improvement from $B$ to $H$ measures how costly it is to prescribe the speed of a rare reversal. For a single edge the improvement detects a difference in mean travel times and has a sharp limit determined by affinity and state count. It need not detect every source of time asymmetry. Neither a small improvement nor precise knowledge of the upper envelope controls the thermodynamic cost of an independent, unobserved cycle.
+
+The equalities $H=B$ and $B=\sigma$ play different roles in the classification in Fig.~4 of Ref.~\cite{RNfirst}. Our results concern the former and the maximal departures from it. The latter concerns saturation of the full entropy production, and is a stronger condition. These questions also differ from fitting the least dissipative model compatible with a finite set of observed moments.
+
+The present comparison uses a unit edge count and continuous physical time. It permits arbitrarily large rate separations. A bound on microscopic rates relative to the measured current or additional information about return-time distributions could impose a smaller envelope. For multiple visible edges, determining the best universal factor in Eq.~\eqref{eq:order} remains open here. Estimating large-deviation tails reliably from finite experimental records is a separate problem.
+
+\section*{Data and code availability}
+The accompanying CPU script computes the envelope and figures, checks the tilted-generator and travel-time formulas on finite examples and tests the multi-edge bounds. No experimental data are used.
+
+\appendix
+\section{Negative spectral parameter in Lemma 2}
+\label{app:negative}
+
+Let $x=-\theta\ge0$, $t=A+s$, $R=C/t\ge1$ and $k=(C+s)/t\ge R$. Write $W(x)=W_{-x}(C+s,A+s)$. If $\mu_2\le\mu_1$ then $W'(0)\le0$ and concavity gives $W\le0$. Otherwise put $\Delta=\mu_2-\mu_1>0$ and
+\begin{align}
+ y(x)&=[m_2(-x)-\mu_1]/\Delta\ge1,\nonumber\\
+ z(x)&=[m_1(-x)-\mu_1]/\Delta\ge0.
+\end{align}
+Direct differentiation gives
+\begin{align}
+ W'(x)&=t\Delta(R-y-kz)-2s\mu_1,\nonumber\\
+ y'(x)&=v_2(-x)/\Delta .
+\end{align}
+By concavity it suffices to integrate while $W'(x)>0$. Then $y<R$, $z<1$ and Lemma~1 gives $y'\ge\Delta(y-z)^2/L$. The case $L=0$ was handled in the main text. Since $z'=v_1(-x)/\Delta\ge0$, the quantity
+\begin{equation}
+ P(x)=\frac{R-(k+1)z}{y-z}>1
+\end{equation}
+obeys
+\begin{align}
+ P'&=\frac{[R-(k+1)y]z'-[R-(k+1)z]y'}{(y-z)^2}
+ \nonumber\\
+ &\le-\frac{\Delta}L[R-(k+1)z] .
+\end{align}
+Here $R-(k+1)y<0$. Thus
+\begin{align}
+ -tL\frac{d}{dx}(P-1-\log P)
+ &\ge t\Delta(R-y-kz)\ge W'(x).
+\end{align}
+Use $P(0)=R$, $W(0)=0$ and $P-1-\log P\ge0$. Integrating up to the desired $x$ or the first zero of $W'$ gives
+\begin{equation}
+ W(x)\le tL(R-1-\log R)=L\KL{A+s}{C}.
+ \label{eq:negstrong}
+\end{equation}
+This proof only requires $0\le s\le1$. In particular $A+s\le C$. One has $\KL{A+s}{C}\le\KL{C}{A+s}$ by $\log R\ge 2(R-1)/(R+1)$. The latter cost is bounded by $\KL{C-s}{A}$ because adding an equal nonnegative amount to both rates decreases their relative entropy. This completes Lemma~2.
+
+\section{Eliminating the visible flux ratio}
+\label{app:mono}
+
+Define $V_v=A_v+C_v=\coth(\xi/2)$. From the minimizing $t$ in Eq.~\eqref{eq:funcs},
+\begin{align}
+ K_\xi(1)&=0,\qquad -\partial_\alpha K_\xi(\alpha)=h_\xi(\alpha),\nonumber\\
+ h_\xi(\alpha)&=\sqrt{\alpha^{-2}+4A_v C_v}-V_v.
+ \label{eq:h}
+\end{align}
+It follows that $K_\xi\ge0$ and $K_\xi(\alpha)\to0$ at fixed $\alpha>0$ as $\xi\downarrow0$. Differentiating $K_\xi(\alpha)=\int_\alpha^1 h_\xi(x)\,dx$ in $\xi$ gives
+\begin{align}
+ \partial_\xi h_\xi(x)&=\tfrac12(V_v^2-1)
+       \left[1-\left(1+\frac{x^{-2}-1}{V_v^2}\right)^{-1/2}\right]
+       \nonumber\\
+ &\le (x^{-2}-1)/4,\nonumber\\
+ \partial_\xi K_\xi(\alpha)&\le(1-\alpha)^2/(4\alpha).
+ \label{eq:partialK}
+\end{align}
+
+Take $L>0$. The objective in Eq.~\eqref{eq:M} is jointly strictly convex in $\alpha,s$ by joint convexity of rate relative entropy, strict convexity of the last term in $s$ and strict convexity at fixed $s$ in $\alpha$. As $\alpha\downarrow0$ the cost diverges since $C-s\ge1$. The minimum has $s>0$ because the $s$ derivative at zero is $2\log\alpha-Ld<0$. At $\alpha=1$, the $\alpha$ derivative is then $2s>0$, so the minimum has $\alpha<1$. Write $h=h_\xi(\alpha)$. Stationarity gives
+\begin{equation}
+ V-2s=\alpha(V-h).
+ \label{eq:alpharel}
+\end{equation}
+At $s=A\le1$ the left derivative in $s$ diverges to $+\infty$. At $s=1<A$ that derivative is $-\log[(A-1)/(\alpha^2 C)]>0$ by $\alpha\ge(V-2)/V$ and $(V-2)^2/V^2>(A-1)/(A+1)$. Therefore the minimum is interior. The same conclusions apply when $K$ is replaced by zero. Minimizing over $\alpha$ in that case gives Eq.~\eqref{eq:envelope}. The remaining stationarity condition in either case reads
+\begin{equation}
+ y=\frac{(C-s)(A-s)}{\alpha^2 AC}
+                    =\left(\frac A{C-s}\right)^L .
+ \label{eq:y}
+\end{equation}
+
+Evaluate the derivative of the minimum by taking partial derivatives at its unique interior minimizer. Since $A'=C'=-AC$ with respect to $d$, writing $z=1-\alpha$ we obtain
+\begin{equation}
+ \partial_d\cost_{d,L}=-Vs+2ACz+LC(1-s).
+\end{equation}
+Use $\log x\le x-1$ twice in Eq.~\eqref{eq:y} to get $LC(1-s)\ge-AC\log y\ge AC(1-y)$. By Eqs.~\eqref{eq:alpharel} and \eqref{eq:y},
+\begin{align}
+ 2s&=Vz+\alpha h,\nonumber\\
+ AC(1-y)&=\frac{1-\alpha^2}{4\alpha^2}
+                      +\frac{2Vh-h^2}{4}.
+\end{align}
+Consequently
+\begin{align}
+ \partial_d\cost_{d,L}
+ &\ge \frac{z^2(2\alpha+1)}{4\alpha^2}
+                   +\frac{h(2Vz-h)}4\nonumber\\
+ &>\frac{z^2}{4\alpha}\ge\partial_\xi K_\xi(\alpha).
+ \label{eq:positive}
+\end{align}
+Indeed $0\le h\le\alpha^{-1}-1=z/\alpha\le Vz$ by Eq.~\eqref{eq:h} and $\alpha V\ge V-2s\ge1$. This proves strict increase at fixed $a=d+\xi$. Finally, $K_\xi\ge0$ gives the lower estimate by the minimum with $K=0$, which is continuous in $d>0$. Testing the interior minimizer at $d=a$ and using $K_\xi\to0$ there gives the opposite limit. This proves Lemma~3.
+
+
+For numerical evaluation of the stronger bound in Eq.~\eqref{eq:fixed}, let $\ell=V-2s$, $P=V+V_v$, $W=V_v^2-1$. The optimal scale at fixed $s$ is
+\begin{equation}
+ \alpha=\frac{P\ell+\sqrt{P^2+W(\ell^2-1)}}{P^2-W}.
+ \label{eq:explicit}
+\end{equation}
+Indeed Eq.~\eqref{eq:alpharel} becomes $\alpha P-\ell=\sqrt{1+W\alpha^2}$, which selects this root. It leaves a single scalar minimization over $s$.
+
+\section{Finite-size approach to the threshold}
+\label{app:critical}
+
+Write $G(s)$ for the first two terms in Eq.~\eqref{eq:envelope} with $\alpha_s$ inserted. At the minimizer $s_L$, Eq.~\eqref{eq:y} becomes
+\begin{equation}
+       (C-s_L)^{L+1}(A-s_L)= A^{L+1} C\alpha_{s_L}^2.
+ \label{eq:critstation}
+\end{equation}
+We give the large-$L$ rates at fixed $a$, with $d=a$.
+
+Below $\log 2$, let $c=G'(1)>0$ as follows from the endpoint derivative in Appendix~\ref{app:mono}. Set $z=1-s_L$. The stationarity equation gives $L\log(1+z/A)=G'(1-z)$, so $z=Ac/L+O(L^{-2})$. Expanding the gain then gives
+\begin{equation}
+ \Psi_\infty-\Psi_L=Ac^2/(2L)+O(L^{-2}).
+\end{equation}
+
+At $a=\log 2$, let $\omega>0$ solve $\omega e^\omega=2L/9$. Now $A=1$ and the derivative of the cost with respect to $z=1-s$ is
+\begin{align}
+ \log(9z/2)+(L+1)\log(1+z)-2\log(1+2z).
+ \label{eq:criticalder}
+\end{align}
+At $z=\omega/L$ the derivative is $O(\omega^2/L)$. Its slope is at least $L/2$ near zero for large $L$, so the root is $\omega/L+O(\omega^2/L^2)$. Integrating Eq.~\eqref{eq:criticalder} from zero to the root gives
+\begin{equation}
+ \Psi_\infty-\Psi_L
+     =\frac{\omega^2/2+\omega}{L}
+          +O\!\left(\frac{\omega^3}{L^2}\right).
+ \label{eq:critical}
+\end{equation}
+In particular the deficit is asymptotic to $(\log L)^2/(2L)$.
+
+Above $\log 2$, let $z=A-s_L$ and $\gamma=A^{L+1} C/V^2$. Now Eq.~\eqref{eq:critstation} gives $z(1+z)^{L+1}=\gamma(1+2z)^2$. Hence $z=O(\gamma)$ and then $z=\gamma+O(L\gamma^2)$. The cost derivative with respect to $z$ is $\log(z/\gamma)+(L+1)\log(1+z)-2\log(1+2z)$. Integrating it yields
+\begin{align}
+ \Psi_L&=L\KL{1}{A}+\log(V/C)-\gamma+O(L\gamma^2).
+\end{align}
+
+\section{Sharp bound when the negative threshold is reached faster}
+\label{app:fast}
+
+For $L>0$ define the following functions with the same flux conventions as in Sec.~\ref{sec:upper}. Extend $K_\xi$ in Eq.~\eqref{eq:funcs} to all $\alpha>0$ by the same minimization. Put
+\begin{align}
+ F^-_{d,L}(\alpha,s)&=\KL{C+s}{\alpha C}+\KL{A+s}{\alpha A}
+                 \nonumber\\
+             &\qquad{}+L\KL{A+s}{C},\nonumber\\
+ \mathcal M^-_L(d,\xi)&=\min_{\alpha\ge1,\ 0\le s\le1}
+             \{K_\xi(\alpha)+ F^-_{d,L}(\alpha,s)\},\nonumber\\
+ \Psi^-_L(d)&=\min_{0\le s\le1}F^-_{d,L}(1+2s/V,s).
+ \label{eq:fastcost}
+\end{align}
+
+\test{Directional refinement}
+For the class with $\mu_1<\mu_2$ and $n\ge4$, the exact suprema in Eqs.~\eqref{eq:sup} and \eqref{eq:fixed} hold with $\Psi^-,\mathcal M^-$ in place of $\Psi,\mathcal M$. In this class $H/B<2$, and the supremum over sizes and affinities is $2$.
+
+By Eq.~\eqref{eq:speed}, $\lambda'(a)>j$. The maximizing field lies between zero and $a$, so $\theta<0$. In Eq.~\eqref{eq:trial} use scale $\alpha\ge1$, hidden reversed pair $j(C+s,A+s)$ and visible reversed pair $j(1+t,t)$ in the orders of Sec.~\ref{sec:upper}. Equation~\eqref{eq:negstrong} proves the upper estimate with $\mathcal M^-_L$. Taking $\alpha=1$, $s=1$ bounds the gain by
+\begin{align}
+ \mathcal M^-_L
+ &\le\KL{C+1}{C}+\KL{C}{A}\nonumber\\
+ &= (C+1)\log[(C+1)/C]+Cd-2<d .
+ \label{eq:twofold}
+\end{align}
+Indeed $\log(y/x)<(y-x)(1/x+1/y)/2$ for $0<x<y$ by strict convexity of the reciprocal. Apply it on $[C,C+1]$ and $[A,C]$ to see that the first logarithmic term plus $Ad$ is less than two.
+
+\test{Removing the visible ratio}
+At fixed $a=d+\xi$ the minimum $\mathcal M^-_L$ increases strictly in $d$. Here are the modifications to Appendix~\ref{app:mono}. Write $z=\alpha-1$ and
+\begin{equation}
+ h=\partial_\alpha K_\xi=V_v-\sqrt{\alpha^{-2}+V_v^2-1}.
+\end{equation}
+Then $0\le h\le z/\alpha$. Further,
+\begin{align}
+ 0\le\partial_\xi h
+ &=\frac{V_v^2-1}{2}\left[(1-t_0)^{-1/2}-1\right]\nonumber\\
+ &\le(1-\alpha^{-2})/4,\qquad
+ t_0=(1-\alpha^{-2})/V_v^2 .
+\end{align}
+The inequality follows from $1-V_v^{-2}\le1-t_0$ after rationalizing. Integration gives $\partial_\xi K_\xi\le z^2/(4\alpha)$.
+
+The minimizer is unique by strict convexity. The cost diverges as $\alpha\to\infty$. The $s$ derivative at zero is $-2\log\alpha-Ld<0$. With $s>0$ the $\alpha$ derivative at one is negative, so $\alpha>1$. Stationarity in $\alpha$ gives $V+2s=\alpha(V+h)$. At $s=1$ the left derivative in $s$ is positive since $(C+1)/A>(1+2/V)^2\ge\alpha^2$. Hence both variables are interior. Stationarity in $s$ gives
+\begin{equation}
+ y=\frac{(C+s)(A+s)}{\alpha^2 AC}
+        =\left(\frac C{A+s}\right)^L .
+\end{equation}
+The derivative in $d$ at this solution is
+\begin{align}
+ \partial_d F^-_{d,L}
+ &=Vs-2ACz-LA(1-s)\nonumber\\
+ &\ge Vs-2ACz-AC(y-1),
+\end{align}
+using $LA(1-s)\le AC\log y\le AC(y-1)$. Substituting $2s=Vz+\alpha h$ and
+\begin{equation}
+ AC(y-1)=(1-\alpha^{-2}+2Vh+h^2)/4
+\end{equation}
+gives the same strict estimate as Eq.~\eqref{eq:positive}. Thus $\partial_d F^-_{d,L}>\partial_\xi K_\xi$. As $\xi\downarrow0$, $K_\xi(\alpha)\to0$ and minimization at fixed $s$ yields $\alpha=1+2s/V$. This proves the upper estimate with $\Psi^-_L$.
+
+\begin{figure}[!htbp]
+ \centering\includegraphics[width=\columnwidth]{branch.pdf}
+ \caption{Fast rare reversals. The upper limit at every fixed $n$ turns back toward one as $a$ grows. The uppermost curve gives the supremum allowing unbounded size.}
+ \label{fig:branch}
+\end{figure}
+
+\test{Sharpness}
+Use the visible rates of Eq.~\eqref{eq:visiblepq} and exchange which hidden direction is slow. Now $u\to f\to v$ has rates $1,1$ and $v\to x_1\to\cdots\to x_L\to u$ has entrance rate $r=e^d$ and remaining rates $\ep$. Then $j/\ep\to1/(LC)$. For the minimizing $\alpha,s,t$ put
+\begin{align}
+ x&=(A+s)/C<1,\quad \eta=(C+s)/(\alpha A),\nonumber\\
+ b_*&=\log(\alpha C_v\eta/t).
+\end{align}
+The same three stationarity conditions give
+\begin{align}
+ C+s&=\alpha A\eta,& A+s&=\alpha C x^{-L}/\eta,\nonumber\\
+ t&=\alpha C_v e^{-b_*}\eta,&1+t&=\alpha A_v e^{b_*}/\eta,\nonumber\\
+ C+s+t&=\alpha(A+C_v).
+\end{align}
+With $\theta=\ep z$ the limiting equation is
+\begin{equation}
+ (p+1)(q+r)=[p e^{-b_*}+1][q e^{b_*}+r(1+z)^{-L}].
+\end{equation}
+The root $z=x-1$ is simple and lies above $-1$, so the interior resolvent still gives a positive eigenvector. Testing this field yields
+\begin{equation}
+ \liminf H/j\ge b_*+L(1-s)=a+\mathcal M^-_L(d,\xi).
+\end{equation}
+The equality follows by canceling the linear and logarithmic terms as in Eq.~\eqref{eq:sharp}. Adding reverse rates with Eq.~\eqref{eq:correct} keeps both ratios fixed. The strict ordering $\mu_1<\mu_2$ persists for small enough reverse rates at each small fixed $\ep$. Taking $\xi\downarrow0$ gives the other supremum.
+
+For fixed $a$, $\Psi^-_L(a)$ tends to $F^-_{a,L}(1+2/V,1)$ as $L\to\infty$, since the last term forces $s\to1$ and is zero at $1$. The limiting value is $a+O(1)$ as $a\to\infty$ by $A\sim e^{-a}$ and $C\to1$. Thus the factor two is sharp.\qend
+
+\subsection{Size dependence of the largest fast-reversal ratio}
+
+The order of limits is essential. For fixed $L$, the choice $\alpha=1,s=0$ gives $\Psi^-_L\le L\KL{A}{C}\le L$, so $H/B$ approaches one as $a\to\infty$. The optimum requires a growing affinity. Set $c=3\log3-2\log2$. Then
+\begin{align}
+ \max_{a>0}\left[1+\Psi^-_L(a)/a\right]
+ &=2-\sqrt{2c/L}+o(L^{-1/2}),\nonumber\\
+ a_{\rm max}&\sim\sqrt{2cL}.
+ \label{eq:optimum}
+\end{align}
+Here $a_{\rm max}$ is any maximizer of the envelope, and $L=n-3$. Figure~\ref{fig:branch} shows several finite sizes.
+
+For a proof, let $G_a^-(s)$ denote the first two costs with $\alpha=1+2s/V$. Uniformly for $s$ in compact subsets of $(0,1]$, expansion as $a\to\infty$ gives
+\begin{align}
+ G_a^-(s)&=sa+g(s)+O((1+a)e^{-a}),\nonumber\\
+ g(s)&=(1+s)\log(1+s)+s\log s\nonumber\\
+     &\qquad{}-(1+2s)\log(1+2s).
+\end{align}
+The expansion also holds after one $s$ derivative. In particular $g(1)=-c$.
+
+The maximum in Eq.~\eqref{eq:optimum} exists since the ratio tends to one at both ends, using Eq.~\eqref{eq:sublimit} at zero. It tends to two with $L$ by the preceding sequential limit. Any maximizing sequence must have $a\to\infty$ by Eq.~\eqref{eq:twofold} and the small-$a$ bound. It also has $a/L\to0$. Otherwise, along a subsequence with $a/L\ge b>0$, testing $s=1-t$ for small fixed $t>0$ gives $\limsup\Psi^-_L(a)/a\le1-t+\KL{1-t}{1}/b<1$.
+
+Along any sequence with $a\to\infty$ and $a/L\to0$ the minimizer must tend to one, since a fixed departure costs order $L$ in the last term. Stationarity implies $0=a+O(1)+L\log[1-(1-s)/C]$, giving $1-s\sim a/L$. Expanding $\KL{A+s}{C}$ about $C$ yields
+\begin{equation}
+ 1-\frac{\Psi^-_L(a)}a
+  =\frac ca+\frac a{2L}+o(1/a+a/L).
+\end{equation}
+Comparison with the test $a=\sqrt{2cL}$ forces the leading sum to be asymptotically minimal, proving Eq.~\eqref{eq:optimum}.
+
+\subsection{Keeping the direction in Theorem 3}
+
+Theorem~3 persists at fixed speed ordering. Its construction gives $\mu_1>\mu_2$. For $\mu_1<\mu_2$, any compatible positive gain lies strictly below $\mathcal M^-_L$ by the endpoint term in Eq.~\eqref{eq:trial}, since $\alpha>1$ and $\theta<0$. Use the same mixing construction with the directions of the slow and fast routes interchanged. Give the fast route weight $\beta$ for a successful crossing from $u$ and weight $\ep$ from $v$, retaining $U_{uv}=1,U_{vu}=R_0$. The equal-weight end gives zero gain and the other end approaches the directional supremum by the preceding construction. For the latter limit the scaled resolvents converge on a neighborhood of the limiting root $x-1>-1$ by continuity of finite matrix inversion.
+
+Put $z=-\theta/\ep$. The scaled slow block decay rate $z_0$ bounds $z$ at fixed $\gamma$. With $S,m$ as in Theorem~3 the direction-2 exponential moment is at least $(1-\ep)\mean e^{zS}$. Jensen's inequality and the mean bounds give
+\begin{align}
+ f_2(\theta)&\le-\log(1-\ep)-mz,\nonumber\\
+ \ep(C\mu_2-\mu_1)&\le(A+\beta_\ep)m .
+\end{align}
+Taking reversed flows in Eq.~\eqref{eq:trial} with $f_1\le\theta\mu_1$ gives $g_0\le -A\log(1-\ep)+\beta_\ep m z_0$. This excludes $\beta_\ep\to0$. The two-bin argument then applies with the two repeats exchanged.
+\renewcommand{\bibfont}{\footnotesize}
+\bibliography{references}
+\end{document}

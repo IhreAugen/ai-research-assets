@@ -11,7 +11,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\color{grayblue} Stochastic thermodynamics}
-\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 27 December 2026}
+\fancyhead[R]{\small\sffamily\color{grayblue} Research draft \enspace \textbullet\enspace 28 December 2026}
 \fancyfoot[C]{\small\sffamily\color{grayblue}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
@@ -70,7 +70,7 @@ The attainable cost is the exact minimum if the mean microscopic activity is bou
 
 A silent interval is one in which the observed signal makes no transition. Suppose events occur at mean rate $\mu$. If one waits for time $t$ starting from stationarity, the probability of silence for a Poisson process is $\exp(-\mu t)$. An unusually small probability of silence constrains the dissipation on the microscopic transitions that the detector misses.
 
-Dissipation bounds from partial data include optimization over compatible models, waiting-time statistics and counting observables \cite{Skinner1,Skinner2,Nitzan}. An especially informative test is the binary sensor of Dobrynin and Stroujkova \cite{DS}. The observed trajectory has zero relative entropy against its reversal at every duration. Nevertheless, its microscopic realizations can require strictly positive entropy production. For their Poisson sensor they found two bounds on the minimum, within a factor of two below the kinetic matching frequency. The upper bound is optimal within a sign-symmetric four-rate family. Whether enlarging that family can lower the cost is explicitly left open in Ref.~\cite{DS}, following Eq.~(11).
+Dissipation bounds from partial data include optimization over compatible models, waiting-time statistics and counting observables \cite{Skinner1,Skinner2,Nitzan}. An especially informative test is the binary sensor of Dobrynin and Stroujkova \cite{DS}. The observed trajectory has zero relative entropy against its reversal at every duration. Nevertheless, its microscopic realizations can require strictly positive entropy production. For their Poisson sensor they found two bounds on the minimum, within a factor of two below the kinetic matching frequency. The upper bound is optimal within a sign-symmetric four-rate family. Whether enlarging that family can lower the cost is explicitly left open in Ref.~\cite{DS}, following Eq.~(11). Park \cite{Park} subsequently showed that six states can strictly improve on four in a subfamily of correlated binary records.
 
 We show that the long silent intervals constrain exactly the part of the cost left out of the short-time estimate. Denote the attainable four-rate cost by $U$ and the entropy production infimum over \emph{all} stationary finite-state Markov realizations of that Poisson-sensor record by $\sigma_*$. We prove
 \begin{equation}
@@ -344,7 +344,12 @@ For $n$ independent stationary runs of a preselected duration $t$, let $\widehat
 \]
 The formula also works for nonbinary observations and does not use the sensor model. Overlapping windows of a single run are dependent. The displayed confidence claim does not apply to them or to an uncorrected search over multiple durations. Likewise, replacing $G''(0)$ by a fitted curvature requires independent control of the fitting error.
 
-The cost of silence is an inference about hidden transitions within a specified class of Markov realizations. The original sensor, its minimum-cost four-rate substitute and other microscopic models can give exactly the same observed trajectory. The time-reversal divergence of that trajectory remains zero. Determining whether arbitrary extra states with increased activity can improve upon $U$ is still open. Equations \eqref{eq:LU} and \eqref{eq:gap} quantify how much this remaining freedom could buy.
+The cost of silence is an inference about hidden transitions within a specified class of Markov realizations. The time-reversal divergence of the record remains zero. Even for the noisy Poisson sensor, $U$ need not be optimal. At $f=2\gamma$ and $\eta=3/5$, in units of one visible flip per unit time, the six-state construction in the accompanying \texttt{six\_state.py} gives
+\[
+ \sigma_6=\frac{404}{1845}\log\frac{10285}{4831}
+ <\frac{9}{41}\log\frac{17}{8}=U.
+\]
+The script checks the full record law and the integer comparison $10285^{404}8^{405}<4831^{404}17^{405}$. The exact infimum over all finite realizations at general parameter values remains open. Equations \eqref{eq:LU} and \eqref{eq:gap} bound the maximum possible saving.
 
 \secintro{Reproducibility}
 The accompanying \texttt{sensor.py} implements the exact rational certificate, checks the two parts of the entropy bound on finite networks with varied topologies and verifies the kinetic reduction by matrix exponentials. It compares multiple interval densities under reversal and under the replacement \eqref{eq:opt}, and also evaluates the near-matching and low-frequency asymptotics at high precision. Run \texttt{python sensor.py --all} to generate the plots and tables.
@@ -376,6 +381,12 @@ A. V. Dobrynin and A. Stroujkova,
 When Time-Reversible Sensor Records Require Hidden Dissipation,
 \arxiv{2611.24898v1} (2026).
 The comparison with their bounds refers to Eqs.~(7), (11), (15), and (16).
+
+\bibitem{Park}
+C. H. Park,
+When one more hidden state cannot lower dissipation in a binary signal,
+Zenodo preprint (2026).
+\doi{10.5281/zenodo.25221744}.
 
 \bibitem{BFG}
 L. Bertini, A. Faggionato, and D. Gabrielli,

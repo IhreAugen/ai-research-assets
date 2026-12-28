@@ -194,3 +194,14 @@ B_n\eps \le 16\sqrt{\frac{5M}{2\xi}}\,N^{-1/4}\left(1+O\left(\frac{1}{\log N}\ri
 二、逐项核查与可补充细节
 1. 跳链两次边界化简（sc:lift，eq:edge–eq:dtn）：系数全部精确。首项规范变换 𝑔=𝑒𝑖𝑦𝑥𝑓 得 eq:dtn 系数 𝐽𝑒2coth⁡𝑡𝑒 与 −𝐽𝑒csch⁡𝑡𝑒，与 eq:edge 对角差 ±𝐽𝑒/2；次项 (𝐷+4𝑈)/2（𝑓′′=4𝑓）得对角 𝐽𝑒2coth⁡(2𝑡𝑒)、非对角 −𝐽𝑒2csch⁡(2𝑡𝑒) 及平衡边 𝐹𝑒2∣𝑓𝑖−𝑓𝑗∣2，与 eq:C 对角亦差 ±𝐽𝑒/2。可补细节：单条有向边上 𝐽𝑒2∫(∣𝑔′∣2+∣𝑔∣2)d𝑥 与 𝐷(𝑒)−𝑖𝑦𝐴(𝑒)+(1+𝑦2)𝑈(𝑒) 还相差虚边界项 𝑖𝑦𝐽𝑒2(∣𝑓𝑗∣2−∣𝑓𝑖∣2)，同样依赖全图 Kirchhoff 流守恒消去，宜显式点明。
 2. 非交换算符比较与 Cauchy 积分（sc:compare，eq:split–eq:lowe）：无需 [𝐻,𝑉]=0。由不可压/流守恒分部积分得 eq:CS（𝐻2≤4𝑉）；eq:even 经 𝑁−1/2 共轭配对成立；eq:key 利用 [𝐻,𝑁𝐻]=0 与 [𝑉,𝑁]=0〔回复在推导中截断〕
+
+=== 21 Carbon 固定耗散的全区间构造复核 ===
+
+已只读复核 supplement_sharp.tex。复述原文标签 sh:factor 处关键等式：双切条件左端等于 (p-q)^2/[8pq(p+q)] * {pq[3(p^2+3pq+q^2)+2]-1}。经逐式独立复算，全稿未发现重大数学错误。
+一、零截止固定 sigma 与 P 时 tau 全区间的实现（sh:range）
+1. 环面扩散精确实现闭区间 [tau_min, P]（P=2/sigma 时为单点 2/sigma）。sh:mix 以 p(z,y)=[p_z(z)+p_y(y)]/2 作时间变换，漂移模方与 p 相消使 D,A,U 独立于 p；零体积均值空间上 D,A,U 在纯纵向、纯横向与混合模间分块对角，源项在混合模上投影为零，故 sh:split 的 1/4 分解严格成立。纵模 exp(inz) 满足 |A|^2=4DU，Cauchy 积分为 2/(c_zn^2/2+4E) 达斜率 1，选方差大于 2EDelta_z 的 Poisson 核调节 c_z>0 可覆盖任意 Delta_z>0（Delta_z=0 取常密度与任意 c_z>0 保一致椭圆性）；横向由 sh:pois 对任意 R>=0 取 rho=sqrt(R/(R+2))<1 及奇函数商光滑正电导达斜率 gamma=2*sqrt(3)-3。
+2. 六态链在 P>2/sigma 时精确实现半开区间 (tau_min, P]（下端点及 P=2/sigma 因 sh:zerocond 顶点原子测度与边内连续测度互斥而不可达）。同步旋转对称性使预解式严格落入二维常值子空间，sh:g 的 J/2、sh:tilt 的 J 与折叠积分 sh:fold（含 f_epsilon(0)=1）在全六态空间精确无损并合为 sh:gamma。取固定 q<[1+(Psigma/2-1)(1+1/(4v_))]^(-1) 可在 0<epsilon<=epsilon_<1 全程保 0<q<=p<1 及 d1,d2,J>0；上端点 2a(epsilon_)/sigma=P 满足 epsilon_*<1 保双向正跳率，且 1/d_bar 与 Gamma_c(epsilon)<1 均严格递增，故 tau(epsilon) 在精确固定 sigma,P 下双射覆盖 (tau_min, P]。
+二、正截止矩极值与实现（sh:answer）
+1. 舍弃反对称项无损充要条件 A(I+cT)^(-1)1=0（c>1）由共轭与预解式解析性严格保证；两点谱下因 A1=0 化为 A*psi=0。
+2. m>=m_=(1+sqrt(3))/3 时，phi 在 [2/3,1] 严格凸且切线斜率不小于 phi(m_)/m_，切线在 (0,1] 除去 m 外严格下支（仅 m=m_ 触及 0，被有界算子 T 排除），故 mk>1 时不可达且由 t1->0 逼近。
+3. m<m_* 且 mk>1 时，变换 dQ=dN/(kt) 固定二次矩；sh:factor 精确成立，切线曲线从 (0,m_) 严格减至 (1/2,1/2)，矩曲线在 [0,(1-m)/(k-1)]（小于 1/k<m）从 m 严格增至 1，必唯一交于 0<t1<1/2<t2<m_。sh:third 中 F''' 仅在 1/2 变号，由 Rolle 定理知 F''-Q2'' 仅在 (t1,t2) 内有两零点，故 F>=Q2 在 [0,1] 全局成立且仅触于 t1,t2。环面构造（h<alpha+beta 保 p>0，G 半周期变号一次且积分为零保 c>0 光滑）与六态旋转 sh:rotate（S_12=(c1-c2)sin(theta)cos(theta)<0 保 J>0，k_epsilon 精确锁定 sigma,P_lambda）均严密无漏洞。

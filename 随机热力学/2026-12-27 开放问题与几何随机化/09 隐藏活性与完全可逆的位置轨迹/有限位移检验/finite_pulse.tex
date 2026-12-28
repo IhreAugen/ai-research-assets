@@ -1,0 +1,80 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=21mm,bottom=21mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,fancyhdr,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\definecolor{ink}{HTML}{15364B}
+\definecolor{deep}{HTML}{006E78}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep} Stochastic thermodynamics \quad / \quad Active particles}
+\fancyhead[R]{\small\sffamily\color{ink} Research note \quad 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathrm{A}}
+\newcommand{\Eq}{\mathrm{E}}
+\newcommand{\lead}[1]{\par\smallskip\textbf{\color{deep}#1}\enspace}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A particle in one well can look exactly like\\[3pt] an equilibrium particle in two wells}
+\end{center}
+\textbf{A finite displacement separates the two experiments.}
+A stationary position movie has exactly the same law in the two traps in Fig.~1. The particle in the single well consumes energy. To tell them apart, displace the particle near the center without changing its internal state. After a fixed delay the single well attenuates the mean displacement and the double well amplifies it. The result holds across a finite preparation window.
+
+\lead{The two machines.}
+Use the matched case $\alpha=\kappa$ of the companion manuscript \emph{When an active particle leaves a fully reversible position record}. Position, time and curvature are $y=\nu(x-x_0)/D$, $u=\nu^2 t/D$ and $z=\kappa D/\nu^2$. The thermal noise in both models is $\sqrt{2}\,\dd W_u$. The active drift is $f(y)+S_u$, with $f=-z\sinh y$ and $S=\pm1$ flipping at rate $z/2$, independently of the noise. The equilibrium drift is $g(y)=f(y)+\tanh(y/2)$. In units of bath temperature the potentials are
+\begin{equation}
+ V_\A=z(\cosh y-1),\qquad
+ V_\Eq=V_\A-2\log\cosh(y/2).
+\end{equation}
+For $0<z<1/2$ the equilibrium minima are at $\pm\operatorname{arcosh}(1/z-1)$ and the barrier is $2z-1-\log(2z)$. The active trap is strictly convex. Its dimensionless dissipation rate for time-even forces is $K_0(z)/(K_0(z)+K_1(z))$, with $K_j$ the modified Bessel functions. The equilibrium rate vanishes.
+
+\begin{center}
+\includegraphics[width=.975\linewidth]{pulse.pdf}
+\captionof{figure}{The shaded strip selects the position \emph{before} the pulse. In (b) each curve comes from a separate backward equation, with the stationary distribution restricted to the strip. The marked responses are numerical predictions. The inequalities in Eq.~(3) are analytic.}
+\end{center}
+
+\lead{What to measure.}
+Condition on the position $y$ immediately before the experiment. Write $m_i(y,h,u)$ for the mean position at time $u$ after translation by $h$ in model $i$. Only the position is moved. For either pulse direction set
+\begin{equation}
+ R_i(y,h,u)=\frac{m_i(y,h,u)-m_i(y,0,u)}{h}.
+\end{equation}
+With $z=1/4$, $u=1/4$, $|y|\le 1/4$ and $0<|h|\le 1/4$, we obtain
+\begin{equation}
+ \boxed{\,0<R_\A<0.940<1<1.026<R_\Eq\,}.
+\end{equation}
+At $h=1/4$ the numerical bin averages are $0.929894$ and $1.045315$. Both are positive. The contrast is attenuation versus amplification.
+
+\newpage
+{\Large\bfseries\color{ink} Why the pulse breaks the equivalence}
+
+\lead{A hidden label that remembers the initial position.}
+Set $p(y)=(1+e^{-y})^{-1}$, $p_+=p$, $p_-=1-p$ and $\Lambda v=\sum_s p_s v_s$. Denote the backward generators by $L_\A,L_\Eq$. Componentwise,
+\[
+ 2p_s'+gp_s=(f+s)p_s,\qquad
+ p_s''+gp_s'=\tfrac z2(1-2p_s).
+\]
+Thus $\Lambda L_\A=L_\Eq\Lambda$. The same relation holds for the semigroups by uniqueness on bounded intervals with killing followed by exhaustion. The drifts are confining and $\Lambda$ preserves constants. Initializing a label at $y$ with weights $p_s(y)$ and repeatedly inserting functions of position now gives every equilibrium position distribution, since $\Lambda$ commutes with these insertions. In stationarity the density for label $s$ is proportional to $p_s e^{-V_\Eq}$.
+
+Let $b_s(v,u)$ be the mean position in the active process started at $(v,s)$. The displaced equilibrium process can be represented by drawing the label at $y+h$. The actual active pulse leaves the weights at $y$. Consequently
+\begin{equation}
+ R_\Eq-R_\A=\frac{p(y+h)-p(y)}{h}
+                  [b_+(y+h,u)-b_-(y+h,u)]>0.
+\end{equation}
+For strict positivity, use common Brownian noise and redraw both labels from the same fair coin at the events of a Poisson clock of rate $z$. Before the first event the upper trajectory has the larger drive. Afterwards the two positions evolve under the same force field and remain ordered. This proves the strict gap at every $u>0$ and every nonzero displacement.
+
+\lead{Finite time and finite width.}
+Coupling shifted and unshifted active paths at the same label gives $0<R_\A\le e^{-zu}$ by $f'\le-z$. In equilibrium the derivative in the initial position $v$ is the expected value of $\exp(\int_0^u g'(Y_s)\,\dd s)$. Localize the smooth flow and use $g'\le 1/2-z$ to interchange derivative and expectation. Setting $c=\cosh y$ gives
+\[
+ g'(y)=F(c)=\frac1{1+c}-zc,\qquad
+ L_\Eq c=2c-1-z(c^2-1)\le2c-1 .
+\]
+The latter estimate follows also with stopping and Fatou's lemma. For $|v|\le r$ the time average of $\E_v c(Y_s)$ is at most $M=\tfrac12+(\cosh r-\tfrac12)(e^{2u}-1)/(2u)$. Jensen's inequality for the exponential and the decreasing convex $F$ gives the lower bound $\exp[u F(M)]$ for the derivative. Average over the segment from $y$ to $y+h$ and take $r=1/2$. The bounds are $e^{-1/16}$ and $\exp[F(M)/4]$. The script checks Eq.~(3) by rational Taylor bounds.
+
+\lead{Sampling cost.}
+In independent stationary trials selected by the initial strip, choose a fair independent sign $\epsilon$ and apply $h=\epsilon/4$. Then $4\epsilon Y_u$ averages the two responses. Its second moment is at most $18$. Indeed the initial mean square after translation is at most $1/8$, and $L_\A y^2\le 2+2|y|-y^2/2\le4$, while $L_\Eq y^2\le 2+y^2/2$. Integrating to $u=1/4$ gives at most $9/8$ in both cases. With threshold $0.983$, Cantelli's inequality bounds either error by $18/(18+n\,0.043^2)$, below $5\%$ at $n=200000$ accepted trials. This conservative bound presumes ideal translations and independent preparations. Only about $7.38\%$ of stationary starts enter the strip.
+
+{\small\color{ink}\textbf{Scope.} AI-assisted research note for the matched model. The calibration and kick protocol are essential. The accompanying \texttt{pulse.py} and \texttt{pulse.csv} provide calculations and mesh checks.}
+\end{document}

@@ -1,0 +1,225 @@
+% Compile with tectonic finite_affinity.tex or pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,fancyhdr}
+\definecolor{ink}{HTML}{123B54}
+\definecolor{accent}{HTML}{16675F}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,pdfauthor={},
+ pdftitle={Sharp Finite-Time Affinity at Fixed Entropy Rate and Variance}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} Time reversal at fixed entropy statistics}
+\fancyhead[R]{\small\color{ink} Additional analysis}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mD}{\mathsf D}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\hid}{\mathcal H}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ov}{\mathcal O}
+\newcommand{\pp}{\mathcal P}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\numberwithin{equation}{section}
+\raggedbottom
+\newcommand{\HH}{\mathsf H}
+\newcommand{\BB}{\mathsf B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\palm}{\mathbb P^\circ}
+\newcommand{\epalm}{\mathbb E^\circ}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Ber}{h_{\rm b}}
+\begin{document}
+\begin{center}
+{\small\bfseries\color{accent} ADDITIONAL RESEARCH NOTE\quad / \quad VARIABLE GEOMETRY}\\[7pt]
+{\LARGE\bfseries\color{ink} Sharp Finite-Time Affinity at Fixed\\[3pt] Entropy Rate and Variance}\\[7pt]
+{\small 28 December 2026}
+\end{center}
+
+This note treats a separate optimization problem motivated by the research draft \emph{Intermittent Entropy Production and the Information in the Arrow of Time}. Its conclusions concern finite parameters and the supremum over geometries. The fixed-manifold limit in that draft describes a different regime. The two settings use a common operator identity.
+
+\section{Model and the two observed rates}
+
+Take a smooth connected closed Riemannian manifold of dimension $d\ge2$, with volume $\mu$ normalized to one. Integrals, inner products and unmarked norms use this volume. Fix a smooth nonzero divergence-free vector field $u$ (zeros are allowed) and a smooth positive density $r$ with $\int r=1$. The two stationary time-reversal hypotheses have generators
+\begin{equation}
+ L_\pm=(\Delta/2\pm u\cdot\nabla)/r,\qquad
+ \sg=2\int|u|^2,\qquad q=2|u|^2/\sg .
+ \label{e:gen}
+\end{equation}
+Here $\Delta$ is nonpositive. The initial distribution has density $r$ and all coordinates are even under reversal. With $S_T$ the log likelihood of the forward record against its reverse, the entropy rate and long-time variance rate are
+\begin{equation}
+ \E_+S_T=\sg T,\qquad
+ V_r=\lim_{T\to\infty}\operatorname{Var}_+(S_T)/T
+ =2\sg+\sg^2\int|\nabla g|^2,\quad
+ g=(-\Delta/2-u\cdot\nabla)^{-1}(r-q).
+ \label{e:V}
+\end{equation}
+The inverse is centered under volume. Indeed Girsanov gives $S_T=2\int_0^T u^\flat\circ\dd X_t$. The centered entropy is the sum of a bounded endpoint term $\sg[g(X_T)-g(X_0)]$ and a martingale with field $(2u-\sg\nabla g)/\sqrt r$. Its squared norm integrated at stationarity gives \eqref{e:V}, since $\int u\cdot\nabla g=0$.
+
+The Hellinger affinity $H_T=\E_+\e^{-S_T/2}$ dominates the overlap $B_T=\E_+\min(1,\e^{-S_T})$. Tilting by $-1/2$ cancels the antisymmetric part. In original time this corresponds to Brownian motion $Y$ with generator $\Delta/2$ and the inverse clock $U_T$ determined by $\int_0^{U_T}r(Y_s)\dd s=T$. Thus $H_T$ is the expectation of $\exp[-(\sg/4)\int_0^{U_T}q(Y_s)\dd s]$ under this driftless motion started at density $r$. With $D=-\Delta/2+|u|^2/2$ we obtain
+\begin{equation}
+ H_T=\ip{1}{\e^{-T r^{-1}D}1}_{L^2(r\mu)}
+     =\E\exp(-T/D'),\qquad
+ \kappa=\int_0^\infty H_T\,\dd T=\ip r{D^{-1}r} .
+ \label{e:cm}
+\end{equation}
+Here $D'$ is the reciprocal eigenvalue sampled under the spectral probability at $1$. The operator $r^{-1}D$ is self-adjoint in $L^2(r\mu)$ and strictly positive by connectedness and $\sg>0$. Differentiating the representation at zero gives $\E(1/D')=\sg/4$. The scalar map $x\mapsto\e^{-T/x}$ has least concave majorant equal to itself on $[T,\infty)$ and $x/(\mathrm e T)$ on $[0,T]$. Thus $H_T\le\e^{-T/\kappa}$ for $T\le\kappa$ and $H_T\le\kappa/(\mathrm e T)$ otherwise.
+
+\section{A finite-parameter affinity bound at prescribed entropy variance}\label{s:frozen}
+
+Keep $\sigma$ and the fixed-profile long-time variance $V=V_r$ of \eqref{e:V}. Write $A=-\Delta/2$, $B=u\cdot\nabla$, $f=r-q$, $D=A+|u|^2/2$ and
+\[
+ W=\frac{V-2\sg}{2\sg^2}=\ip{f}{(A-B)^{-1}f},\quad
+ Q=\kappa-\frac4{\sg}=\ip{f}{D^{-1}f},\quad
+ \chi=\frac{\nn{u}_\infty^2}{\lambda_1(-\Delta)} .
+\]
+Here $\kappa=\int_0^\infty H_T\dd T$ and $\lambda_1(-\Delta)$ is the first positive eigenvalue. The identity for $Q$ follows by expanding $r=f+q$, since $D^{-1}q=4/\sg$ and $\int f=0$. The inner products in this section use normalized volume.
+
+\begin{prop}[Two sharp comparison factors]\label{p:factors}
+At every profile,
+\begin{equation}
+ \frac{W}{1+\chi}\le Q\le\frac{1+4\chi}{1+\chi}\,W,\qquad
+ \frac4{\sg}\le\kappa\le\frac{2V}{\sg^2}.
+ \label{e:factors}
+\end{equation}
+The first two factors are attained for nonconstant profiles on flat tori. Equality in the last upper bound requires $r=q$.
+\end{prop}
+
+\begin{proof}
+For $g=(A-B)^{-1}f$ centered under volume we have $W=\ip{g}{Ag}$. By Poincar\'e,
+$\ip{g}{Dg}\le(1+\chi)W$. The bound $W^2=\ip{f}g^2\le Q\ip{g}{Dg}$ proves the lower comparison. For the upper one take $h=D^{-1}f$. Since $\int |u|^2 h=0$,
+\[
+ \tfrac12\int |u|^2 h^2\le \tfrac12\int |u|^2(h-\textstyle\int h)^2
+ \le\chi\ip h{Ah}.
+\]
+Skew symmetry gives
+\[
+ \ip fh=\ip{A^{1/2}g}{A^{1/2}h+A^{-1/2}Bh},
+ \qquad \ip{A^{1/2}h}{A^{-1/2}Bh}=0 .
+\]
+All inverses of $A$ here act on the centered part. By integration by parts $|\ip{Bh}z|\le\nn{uh}_2\nn{\nabla z}_2$, so
+\[
+ Q^2\le W\left(\ip h{Ah}+\nn{A^{-1/2}Bh}_2^2\right)
+ \le W\left(\ip h{Ah}+2\int |u|^2h^2\right)
+ \le WQ\,\frac{1+4\chi}{1+\chi}.
+\]
+The last factor is strictly below four for finite $\chi$. This proves \eqref{e:factors}. Take a flat square torus, a constant drift, and $r$ equal to one plus a small first Fourier cosine. If the wave vector is perpendicular to the drift, $B$ vanishes on the mode, giving the lower factor exactly. If it is parallel, the squared $A^{-1/2}B$ norm saturates its bound and the upper factor is exact, as seen directly by inverting the sine--cosine block.
+\end{proof}
+
+\begin{thm}[Sharp pointwise affinity over geometries]\label{t:frozen}
+Fix $\sg>0$, $V\ge 2\sg$ and $T>0$. Let
+\[
+ M=V/(2\sg),\quad a=\sg T/4,\qquad
+ g_a(x)=x\e^{-a/x}\ (x>0),\quad g_a(0)=0 .
+\]
+The supremum of $H_T$ over the smooth models \eqref{e:gen} of any fixed dimension $d\ge2$, varying the closed manifold and keeping $\sg,V$ exactly fixed, is the following number.
+For $M=1$ it is $\e^{-a}$. For $M>1$ and $a\le M$ it is $\e^{-a/M}$. For $M>1$ and $a>M$ it is
+\begin{equation}
+ \frac{h-1}{h-l}g_a(l)+\frac{1-l}{h-l}g_a(h),\qquad
+ h=\frac{M-l}{1-l},
+ \label{e:pointsharp}
+\end{equation}
+where $0<l<1$ is the unique solution of
+\begin{equation}
+ g_a'(l)+g_a'(h)=2\frac{g_a(h)-g_a(l)}{h-l}.
+ \label{e:pointroot}
+\end{equation}
+The bound also holds for $B_T$ by $B_T\le H_T$. No sharpness for $B_T$ at fixed finite $\sg,V$ is asserted.
+\end{thm}
+
+\begin{proof}
+The lifetime representation of \eqref{e:cm} gives $H_T=\E\exp(-T/D')$ with $\E D'=\kappa$. Differentiation at zero also gives $\E(1/D')=\sg/4$ since the constant function is in the generator domain. Set $X=\sg D'/4$. The probability law $P$ of $X$ satisfies
+\[
+ \E_P(1/X)=1,\qquad \E_P X\le M .
+\]
+Change the measure to $R(\dd x)=x^{-1}P(\dd x)$. Thus $\E_R X=1$, $\E_R X^2\le M$ and $H_T=\E_R g_a(X)$. For upper bounds allow all probability laws $R$ on $[0,\infty)$ with these two moment conditions, including an atom at zero. For $M=1$ the only law is $\delta_1$.
+
+If $a\le M$, apply the concave-majorant argument of \eqref{e:cm} under the size-biased law $xR(\dd x)$, which is a probability of mean at most $M$. The bound $\e^{-a/M}$ is attained in the relaxed problem by a mass $1/M$ at $M$ and the remainder at zero.
+
+For $a>M>1$ consider the two-point competitors in \eqref{e:pointsharp}, as $l$ ranges on $[0,1)$. They have the stated mean and second moment $M$. Put $F(l)$ equal to \eqref{e:pointsharp}. Then $F(0)=\e^{-a/M}>\e^{-a}=\lim_{l\uparrow1}F(l)$ and
+\[
+ F'(l)=\frac{h-1}{h-l}
+ \left[g_a'(l)+g_a'(h)-2\frac{g_a(h)-g_a(l)}{h-l}\right].
+\]
+At zero the bracket is $\e^{-a/M}(a/M-1)>0$. Hence there is an interior stationary point. For any such point a quadratic polynomial $P_2$ agrees in value and slope with $g_a$ at both $l,h$ by \eqref{e:pointroot}. Its quadratic coefficient is positive because $g_a''(x)=a^2 x^{-3}\e^{-a/x}>0$. Moreover
+\[
+ g_a'''(x)=a^2 x^{-5}(a-3x)\e^{-a/x}
+\]
+has only one zero on $(0,\infty)$ and that zero is simple. The difference $P_2-g_a$ has two double roots. It cannot have any other root on $[0,\infty)$ or a root of higher multiplicity, since repeated Rolle's theorem would force at least two positive zeros of the third derivative counted with multiplicity. The difference is positive for large $x$, hence everywhere except at the two contact points. This quadratic majorant proves the upper bound for all feasible $R$ by its positive quadratic coefficient. Equality requires exactly the two contacts and the prescribed moments, giving uniqueness of the root.
+
+\paragraph{Realization by smooth stationary diffusions.}
+Take a flat torus whose first circumference is $L$, with other circumferences fixed, and constant drift of norm $\sqrt{\sg/2}$ parallel to the first coordinate. Set $r(x)=R_0(x_1/L)$ for a smooth positive function on the unit circle of mean one. Then $q=1$, and in Fourier coefficients
+\begin{equation}
+ W_L=\sum_{n\ne0}
+ \frac{|\widehat R_0(n)|^2}{\sg+(2\pi n/L)^2/2},
+ \qquad 1+\sg W_L\longrightarrow\int_0^1 R_0(y)^2\dd y .
+ \label{e:freeze}
+\end{equation}
+This follows by taking the real part of the inverse of $-\calL_1$ mode by mode. At fixed $T$ the rescaled phase $x_1/L$ moves by $o_{\Prob}(1)$ uniformly up to original time $T/\min R_0$. In the driftless law this freezes $U_T$ at $T/R_0(x_1/L)$ up to an error vanishing in probability. Thus the preceding Brownian representation gives
+\[
+ H_T\longrightarrow\int_0^1 g_a(R_0(y))\dd y.
+\]
+Both limits are uniform for functions $1+\theta(R_0-1)$, $0\le\theta\le1$, at fixed $R_0$, by the common lower bound and modulus of continuity.
+
+To keep the variance exact, approximate the optimal two-point law under uniform $y$ by smooth strictly positive profiles $R_j$ with mean one and $\int R_j^2>M$ approaching $M$. For instance first use two-point laws with second moment $M+1/j$ and lower value tending to the optimum from above, then smooth the periodic step functions by convolution so little that the excess second moment stays positive. For each $j$ let $L_j$ be large enough that $1+\sg W_{L_j}>M$ and both approximation errors are below $1/j$. Replace $R_j$ by $1+\theta_j(R_j-1)$ with
+\[
+ \theta_j=\sqrt{(M-1)/(\sg W_{L_j})}\to1 .
+\]
+The Fourier energy scales by $\theta_j^2$, so the variance is now exactly $V$ while the affinity tends to its relaxed optimum. The case $M=1$ uses $r=1$. This proves sharpness over geometries.
+\end{proof}
+
+The fixed-manifold construction with concentrating clock densities in the accompanying draft and the variable-geometry result have different feasible time scales. Along the first route $\kappa\sim V/(2\sg^2)$ while the universal upper limit is $2V/\sg^2$. The factor four is possible because slowly varying profiles parallel to the drift approach the upper comparison factor in \eqref{e:factors}. In particular one cannot substitute the sharp constant for variable geometry into the fixed-manifold small-$c$ limit as an equality.
+
+\section{Deterministic checks}
+
+The accompanying \texttt{finite\_bounds.py} tests the scalar solution against 175 sets of two-point competitors and checks the supporting quadratic against a grid of positive values when $a>M$. It then constructs smooth torus profiles. For target $M=2$, $\sg=4$ and $j=1,2,4$, set $\eta=1/(4j)$, move the lower level from its optimal value $l$ to $l_j=l+(1-l)\eta/20$, and choose the upper level $h_j$ to give a two-point law of mean one and second moment $2+\eta$. The upper level occupies a centered interval of fractional width $b=(1-l_j)/(h_j-l_j)$ on the unit period.
+
+Periodic Gaussian smoothing of standard deviation $s=\eta/[5(h_j-l_j)^2]$ gives coefficients for $n\ne0$ equal to
+\[
+ (h_j-l_j)\frac{\sin(\pi n b)}{\pi n}\exp(-2\pi^2s^2n^2).
+\]
+We take circumference $L=100/s$, evaluate \eqref{e:freeze} through $n=\lceil1.6/s\rceil$, and correct the amplitude to obtain $V=16$ at each profile. The discarded squared Gaussian multipliers are bounded by $\exp[-4\pi^2(1.6)^2]$, so the variance calibration is far more accurate than required by the comparison below. The affinity is obtained from the matrix exponential of the centered second-difference discretization of
+\[
+ (2 L^2 r)^{-1}\partial_y^2-\sg/(4r),
+\]
+averaged against the stationary weights. Doubling the mesh from $\lceil3/s\rceil$ cells changed the values by less than $7\cdot10^{-10}$ in the twelve cases. These numerical sensitivity checks do not certify the error.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$a$ & $j=1$ & $j=2$ & $j=4$ & Supremum \\
+\midrule
+1 & 0.585063 & 0.595685 & 0.601087 & 0.606531 \\
+2 & 0.364493 & 0.366512 & 0.367293 & 0.367879 \\
+4 & 0.157136 & 0.157918 & 0.158222 & 0.158449 \\
+6 & 0.088907 & 0.089385 & 0.089576 & 0.089723 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete finite-parameter series is in \texttt{finite\_bounds.csv}. At $a=4$ the bound using only the mean lifetime would give $M/(\mathrm e a)\simeq0.183940$. Fixing the entropy rate also fixes the inverse moment of the lifetime, which reduces the maximum to $0.158449$.
+
+\section{Scope}
+
+This note is a mathematical supplement to the companion draft. The stationary diffusion decomposition and likelihood setting are standard, see \href{https://doi.org/10.1088/1751-8121/acdf98}{L. Da Costa and G. A. Pavliotis, J. Phys. A \textbf{56}, 365001 (2023)} and \href{https://doi.org/10.1103/PhysRevLett.119.140604}{S. Pigolotti et al., Phys. Rev. Lett. \textbf{119}, 140604 (2017)}. The skew-adjoint decomposition in the variance estimate is related to the Poisson-equation approach of \href{https://doi.org/10.1007/s10955-016-1491-2}{A. B. Duncan, T. Leli\`evre and G. A. Pavliotis (2016)}. The two-moment extremization uses a quadratic majorant as in the general moment methodology of \href{https://doi.org/10.1137/S1052623401399903}{D. Bertsimas and I. Popescu (2005)}. The specific comparison between integrated affinity and variance and the realization of that moment problem are given here as derivations. No assertion of exclusive priority is made.
+\end{document}

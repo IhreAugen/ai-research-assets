@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue]{hyperref}
+\newcommand{\KL}[2]{D(#1\Vert #2)}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\Mj}{\mathcal M}
+\newcommand{\Exp}{\mathbb E}
+\title{Directional sharpness at fixed visible fluxes\\
+\large Independent derivation for the single-edge manuscript}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+This note builds on the manuscript's conserved-flow comparison, its
+route variance inequality, and its positive-tilt calculation. It
+gives a shorter proof of the negative-tilt estimate and strengthens
+the result in two ways. The bound remains sharp when the two
+individual measured fluxes are specified. Also the direction of the
+timing mismatch separates two different sharp envelopes. For the
+faster reverse passage, the ratio is always less than two.
+
+\section{Observable data and claims}
+
+Use the manuscript's assumptions for a stationary finite simple
+Markov jump process with one visible edge $u\rightleftarrows v$,
+positive mean count $j$ in direction $u\to v$, and reciprocal
+support. Write $a>0$ for the nonzero root of the scaled cumulant
+generator $\lambda(b)$ of $-J_t$, $B=aj$, and
+$H=\sup_b[bj-\lambda(b)]$. Divide all fluxes by $j$. The two
+hidden crossing fluxes in order $uv,vu$ are $(A,C)$, the visible
+pair in that order is $(C_v,A_v)$, and
+\[
+ C=A+1,\quad C_v=A_v+1,\quad d=\log(C/A),\quad e=\log(C_v/A_v),\quad a=d+e.
+\]
+Set $V=C+A,\;V_v=C_v+A_v$. We assume both log ratios are positive.
+ Specifying $a,j$ and the two measured fluxes fixes
+$d,e$. Let $L$ be the largest one-sided difference of the internal
+vertex sets of two simple hidden $u$--$v$ routes. Assume $L>0$,
+since $L=0$ already gives $H=B$.
+
+Let $\mu_1,\mu_2$ be the conditional mean durations of hidden $uv,vu$
+crossings, excluding endpoint holding times. The relevant sign is
+$\eta=\sgn(\mu_1-\mu_2)$. The manuscript's derivative formula
+$\lambda'(a)=j/[1+j(\mu_1-\mu_2)]$ shows that the maximizing tilt
+has $\sgn\lambda(b_*)=\eta$ and that $H=B$ for zero sign.
+The sign is observable. Indeed, write $+$ for a visible $u\to v$
+jump and $-$ for its reverse. The Laplace transforms of the
+unnormalized next-jump densities for $--$ and $++$ have ratio
+$q U_{uv}(\theta)/[p U_{vu}(\theta)]$, where $p,q$ are the
+visible rates. This follows from the off-diagonal entries of the
+two-endpoint inverse for the process killed upon a visible jump.
+Logarithmic differentiation at zero gives
+\[
+  \mu_1-\mu_2=\Exp[T\mid --]-\Exp[T\mid ++].
+\]
+
+Put $\KL{x}{y}=x\log(x/y)-x+y$ and extend the definition at zero
+in the first argument. Define for $\alpha>0$
+\[
+ K_e(\alpha)=\min_{t\ge0}
+ \big[\KL{1+t}{\alpha A_v}+\KL{t}{\alpha C_v}\big]-e,\qquad
+ t(1+t)=\alpha^2A_v C_v .
+\]
+Use the following sign-dependent choices.
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+ $\eta$ & range of $\alpha$ & range of $s$ & $u_\eta$ & $\ell_\eta$ & slow direction\\ \hline
+ $+1$ & $0<\alpha\le1$ & $0\le s\le\min(1,A)$ & $A$ & $C-s$ & $uv$\\
+ $-1$ & $1\le\alpha$ & $0\le s\le1$ & $C$ & $A+s$ & $vu$
+\end{tabular}
+\end{center}
+Then the sharp excess at fixed $L,d,e$ and prescribed nonzero sign is
+\begin{align}
+ \sup (H/j-a)=\Mj^\eta_L(d,e)
+ =\min_{\alpha,s}\big\{&
+ K_e(\alpha)+\KL{C-\eta s}{\alpha C}
+    +\KL{A-\eta s}{\alpha A}
+    +L\KL{\ell_\eta}{u_\eta}\big\}.                  \label{M}
+\end{align}
+The positive case is the manuscript's refined bound. The negative
+case has a different last term. Both suprema are approached with
+$L+3$ states. A global time rescaling then fixes any desired $j>0$
+and hence both visible fluxes.
+
+\section{A sharper negative-tilt argument}
+
+Retain the notation of the negative-tilt proof in the manuscript.
+The only needed change is to keep the monotonicity of both
+reweighted means. For $0\le s\le1$, put $t_0=A+s$, $R=C/t_0$ and
+$k=(C+s)/t_0\ge R\ge1$. At $x=-\theta\ge0$, define
+\[
+ W(x)=(C+s)f_1(-x)+(A+s)f_2(-x)+x(A\mu_1+C\mu_2).
+\]
+If $\mu_2\le\mu_1$, concavity gives $W\le0$. Otherwise
+$\Delta=\mu_2-\mu_1>0$, and set
+\[
+ y=\frac{m_2(-x)-\mu_1}{\Delta}\ge1,\qquad
+ z=\frac{m_1(-x)-\mu_1}{\Delta}\ge0 .
+\]
+Both functions are nondecreasing. Since
+$W'=t_0\Delta(R-y-kz)-2s\mu_1$, integrate only while $W'>0$.
+Throughout this interval $z<1\le y$, and the route variance lemma
+gives $y'\ge\Delta(y-z)^2/L>0$. Therefore $z$ can be regarded
+as a nondecreasing function of $y$, and at any endpoint $Y$
+of this increasing portion,
+\begin{equation}
+ W/(t_0L)\le\int_1^Y F(y,z(y))\,dy,\qquad
+ F(y,z)=\frac{R-y-kz}{(y-z)^2}.                       \label{int}
+\end{equation}
+
+There exists a \emph{constant} $z_*\in[0,1)$ dominating this entire
+integrand, $F(y,z(y))\le F(y,z_*)$. To see this, the sign of the
+$z$ derivative is the sign of $2R-(k+2)y-kz$. The point of maximum
+over $0\le z<1$ is $g(y)=\max(0,[2R-(k+2)y]/k)$, a nonincreasing
+function. At an intersection of $g$ and $z$ take $z_*$ to be
+their common value. Before the intersection $z(y)\le z_*\le g(y)$,
+and afterwards the inequalities reverse. If $z$ stays below $g$
+throughout take $z_*=z(Y)$, and if it stays above take $z_*=z(1)$.
+This proves domination. In particular $Y\le R-kz_*$.
+
+Extend the integral to $R-kz_*$ and substitute
+$w=(y-z_*)/(1-z_*)$. With
+$R_*=[R-(k+1)z_*]/(1-z_*)\in[1,R]$ one gets
+\[
+ \int_1^Y F(y,z(y))\,dy
+ \le\int_1^{R_*}\frac{R_*-w}{w^2}\,dw
+ =R_*-1-\log R_*\le R-1-\log R .
+\]
+Taking limits at a stopping point of $W$ and using concavity beyond
+it proves the strengthened estimate
+\begin{equation}
+ W\le L\KL{A+s}{C}.                                    \label{neg}
+\end{equation}
+This also gives the previous reflected upper bound on its original
+range $s\le\min(1,A)$, since
+$\KL{A+s}{C}\le \KL{C}{A+s}\le\KL{C-s}{A}$.
+
+Applying the conserved-flow comparison with $\alpha\ge1$, the
+hidden trial pair $(C+s,A+s)$ and the visible trial pair $(t,1+t)$
+gives the upper bound in \eqref{M} for negative sign. The endpoint
+occupation and self-return corrections have the desired sign.
+No reflection is needed. Taking $\alpha=1,s=1$ immediately yields
+\begin{equation}
+ H/j-a\le\KL{C+1}{C}+\KL{A+1}{A}<d<a,\qquad H/B<2.  \label{twice}
+\end{equation}
+Indeed, subtracting $d$ from the middle expression gives
+$\int_0^1[u/(A+2-u)-u/(A+u)]\,du<0$.
+
+
+\section{Sharpness with both visible fluxes held fixed}
+
+For either sign the minimizer in \eqref{M} is unique and interior.
+The positive case follows from the manuscript. For the negative
+case use joint convexity of rate relative entropy and strict
+convexity of the last term in $s$ and of $K_e$ in $\alpha$.
+The cost diverges as $\alpha\to\infty$, since $s\le1$.
+At $s=0$ the $s$ derivative is $-2\log\alpha-Ld<0$. At
+$\alpha=1$ the $\alpha$ derivative is then $-2s<0$.
+The $\alpha$ stationarity equation yields $\alpha\le (V+2s)/V$
+because $K'_e(\alpha)\ge0$ for $\alpha\ge1$. At $s=1$ the left
+derivative is $\log[(C+1)/(A\alpha^2)]>0$, by
+$(V+2)^2/V^2<(A+2)/A$. This excludes all boundaries.
+
+Write $x=\ell_\eta/u_\eta$ at this minimizer. It lies above one
+for positive sign and in $(0,1)$ for negative sign. Differentiation
+in $\alpha,s$ gives
+\begin{align}
+ \alpha(V+V_v)&=V-2\eta s+1+2t,\nonumber\\
+ (C-\eta s)(A-\eta s)x^L&=\alpha^2AC .                 \label{stat}
+\end{align}
+
+Let $R=\exp(d)$, $E=\exp(e)$, $r=RE$, $M=E(R-1)/(E-1)$.
+Use the manuscript's two hidden paths and set the visible
+rates $p=q=M$. The $uv$ route has entrance rate $1$, the $vu$
+route has entrance rate $r$. The selected slow direction has
+$L$ internal vertices, each with forward rate $\ve$. The fast
+direction has one internal vertex of forward rate $1$. Start with
+directed hidden routes. The unweighted hidden crossing rates are
+$1,r$, and the endpoint occupation ratio is
+$(M+r)/(M+1)=E$. This fixes $d,e$ exactly for every $\ve$.
+Residence on the $L$ slow sites gives
+\begin{equation}
+  j/\ve\longrightarrow 1/(L u_\eta).                \label{mean}
+\end{equation}
+
+The following choices explicitly identify the test tilt $b$ and
+the limiting endpoint eigenvector ratio $\chi=h_v/h_u$.
+\begin{equation}
+  \chi=\frac{(C-\eta s)x^{L{\bf1}_{\{\eta=+1\}}}}{\alpha A},
+  \qquad e^b=\frac{\chi(1+t)}{\alpha A_v}.
+\end{equation}
+Set $f=(A,C,C_v,A_v)$ and
+$\phi=(C-\eta s,A-\eta s,t,1+t)$ in the order hidden $uv,vu$,
+visible $uv,vu$. Equation~\eqref{stat} and $t(1+t)=\alpha^2 A_vC_v$
+give for each channel $i$
+\begin{equation}
+ \phi_i=\alpha f_i e^{-b c_i}\frac{h_{\rm head}}{h_{\rm tail}}\,
+        x^{-L{\bf1}_{\{i\ {\rm slow}\}}}.
+ \label{exact}
+\end{equation}
+Here $c_i$ is the visible increment, zero on both hidden channels.
+The row sums of $\phi$ equal those of $\alpha f$ by the first line
+of \eqref{stat} and conservation. Thus \eqref{exact} is precisely
+the limiting two-endpoint eigenvalue equation at $\theta=\ve(x-1)$.
+In determinant form,
+\[
+ (M+1)(M+r)=(Me^{-b}+x^{-L{\bf1}_{\{\eta=+1\}}})
+                (Me^b+r x^{-L{\bf1}_{\{\eta=-1\}}}).
+\]
+Holding $b$ fixed, the right side decreases strictly in $x>0$ with
+nonzero derivative. At finite $\ve$ the left factors acquire
+$\ve(x-1)$ and the fast hidden rate is divided by $1+\ve(x-1)$.
+The root consequently persists with
+$\lambda(b)/\ve\to x-1$. The positive endpoint eigenvector
+extends positively along each route, since $x>0$ keeps the root
+strictly above the slow killed eigenvalue $-\ve$ for small $\ve$.
+This also handles the negative spectral parameter.
+
+To check the limiting objective, sum the rate costs in
+\eqref{exact}. Linear terms cancel by the row sums and endpoint
+potentials cancel by conservation. Hence
+\[
+ \sum_i\KL{\phi_i}{\alpha f_i}=b-L\ell_\eta\log x .
+\]
+The same sum is $a+\Mj^\eta_L-L\KL{\ell_\eta}{u_\eta}$ by
+\eqref{M}. It follows from \eqref{mean} that
+\[
+ \liminf_{\ve\downarrow0} H/j
+ \ \ge\ b-Lu_\eta(x-1)=a+\Mj^\eta_L(d,e).
+\]
+The two mean durations are $L/\ve$ and $1$, in the chosen order,
+so the sign is as prescribed.
+
+For each fixed $\ve>0$ restore positive reverse rates $\delta$
+along the hidden routes and recompute $U_{uv},U_{vu}$. Choose
+\begin{equation}
+ p=\frac{E(R-1)}{E-1}\,U_{uv},\qquad
+ q=\frac{R-1}{R(E-1)}\,U_{vu}.                          \label{adjust}
+\end{equation}
+Then $\pi_u/\pi_v=U_{vu}/(R U_{uv})$ by the endpoint balance
+equation. The two log ratios are exactly $d,e$.
+As $\delta\downarrow0$, $p,q\to M$. Simplicity of the principal
+eigenvalue, stationarity, and continuity of the duration means
+allow a diagonal choice of positive $\delta$ preserving both the
+desired sign and the limit. Rescaling the clock fixes $j$.
+This proves sharpness of \eqref{M}. To realize a larger state count
+with unchanged $L$, add pendant states with entry rates tending
+to zero and bounded positive return rates chosen sufficiently large
+that their killed eigenvalues lie below the selected spectral root.
+These extra self returns leave $U_{uv},U_{vu}$ unchanged.
+
+\subsection*{The full allowed intervals}
+
+For either nonzero sign, every value in the open interval
+\begin{equation}
+               a<H/j<a+\Mj^\eta_L(d,e)
+ \label{range}
+\end{equation}
+is realized at the prescribed fluxes. The left endpoint requires zero
+sign. The right endpoint is impossible at finite rates since the
+minimizing $\alpha$ is interior and the maximizing spectral parameter
+$\theta$ is nonzero. The omitted term
+$(\alpha-1)\theta\,\pi(\{u,v\})$ in the conserved-flow comparison
+is then strictly negative.
+
+For the converse take any reciprocal chain in the approximating family
+whose ratio exceeds the target. On each of its two disjoint routes
+the duration law conditional on an endpoint crossing is independent
+of direction. Indeed the single simple path in that route contributes
+the same complementary determinant ratio in both directions, so the
+rate products cancel upon normalization. Multiply all rates out of
+the internal vertices of one route by a common factor. The splitting
+probabilities and both $U_{uv}(0),U_{vu}(0)$ remain unchanged since the
+embedded jump chain is unchanged. The route's conditional times are
+divided by this factor. Change it continuously until the two routes
+have equal conditional means. The two directional mixtures have fixed
+weights, so $\mu_1-\mu_2$ keeps its sign all the way up to zero.
+A global rescaling again restores $j$. At the final point $H=B$.
+Continuity of $H/j$ follows from the simple Perron root and uniqueness
+of the maximizing field, which stays locally bounded by the cycle
+growth estimate. The intermediate value theorem proves \eqref{range}.
+This argument also works with pendant states attached to the endpoints.
+
+\section{Eliminating the visible ratio for negative sign}
+
+The manuscript proves that $\Mj^+_L(d,a-d)$ increases strictly in $d$.
+The same holds for $\Mj^-_L$. At its interior minimizer set
+$z=\alpha-1>0$ and
+$h=K'_e(\alpha)=V_v-\sqrt{\alpha^{-2}+4A_v C_v}$.
+Then $0<h\le1-\alpha^{-1}=z/\alpha$. Write
+$y=(C+s)(A+s)/(\alpha^2AC)=x^{-L}$, with $x=(A+s)/C<1$.
+The stationary equations give
+\begin{align}
+ 2s&=Vz+\alpha h,\qquad
+ AC(1-y)=\frac{1-\alpha^2}{4\alpha^2}-\frac{2Vh+h^2}{4}.
+\end{align}
+The explicit partial derivative in $d$ of the minimized expression
+at fixed $e$ is $Vs-2ACz-LA(1-s)$.
+Since $-\log x\ge1-x$, one has
+$-LA(1-s)\ge-AC\log y\ge AC(1-y)$. Therefore
+\begin{equation}
+ \partial_d\Mj^-_L
+ \ge\frac{z^2(2\alpha+1)}{4\alpha^2}
+      +\frac{h(2Vz-h)}4
+ >\frac{z^2}{4\alpha}.
+\end{equation}
+For $w\ge1$ set $v=(1-w^{-2})/V_v^2$. Differentiating
+$K'_e(w)$ and using $(1-v)^{-1/2}-1\le v/[2(1-v)]$ gives
+\[
+  \partial_e K'_e(w)
+  =\tfrac12(V_v^2-1)[(1-v)^{-1/2}-1]
+  \le(1-w^{-2})/4.
+\]
+Integrating from $1$ to $\alpha$ gives
+$\partial_e K_e(\alpha)\le z^2/(4\alpha)$.
+The envelope theorem proves strict increase at fixed $a$.
+As $e\downarrow0$ one has $K_e(\alpha)\to0$ for fixed $\alpha$.
+As in the manuscript, nonnegativity gives the matching lower
+limit. Thus at fixed $a$ the sharp negative-sign envelope is
+\begin{align}
+ \Psi^-_L(a)=\min_{0\le s\le1}
+ \big[ \KL{C+s}{\alpha_s C}
+       +\KL{A+s}{\alpha_s A}
+       +L\KL{A+s}{C}\big],\qquad
+ \alpha_s=1+2s/V,
+\end{align}
+where $A,C,V$ are evaluated at $d=a$. Letting $e$ tend to zero in
+\eqref{range} also gives the full open interval at fixed $a$ alone
+for each sign, with $\Psi_L^\eta(a)$ replacing $\Mj^\eta_L(d,e)$.
+For any $a>0$ the limit as $L\to\infty$ is obtained by $s=1$.
+Indeed its cost is bounded uniformly, forcing minimizing $s$ to
+tend to one. As $a\to\infty$ this limit equals
+$a+\log(4/27)+o(1)$. Hence the constant two in \eqref{twice}
+is optimal over affinity and size for negative sign.
+
+\section{Finite-size scaling for the positive sign}
+
+A direct consequence of the manuscript's formula is a sharp crossover
+in the window $a_L=\log2+\xi/\sqrt L$ for fixed real $\xi$,
+\begin{equation}
+ \lim_{L\to\infty}[a_L+\Psi_L(a_L)]
+       =\log3+2(\max\{\xi,0\})^2 .
+\end{equation}
+In fact $A_L=1-2\xi/\sqrt L+O(L^{-1})$.
+Testing $s=\min(1,A_L)$ gives a bounded cost, forcing $s\to1$
+for the minimizer. The first two terms then converge to their
+values at the critical point. The last term is bounded below
+by zero for $\xi\le0$ and by $L\KL{1}{A_L}\to2\xi^2$ for
+$\xi>0$. Both estimates are exact at the test value of $s$.
+
+\subsection*{What a measured flux ratio changes}
+
+When $e>0$ is specified as well, the location of the transition
+for positive sign shifts to $a=e+\log2$. Indeed the criterion in
+\eqref{M} is whether $A=(\exp(d)-1)^{-1}$ is at least one.
+If so, $s=1$ kills the term proportional to $L$. If $A<1$,
+its smallest possible coefficient is $\KL{1}{A}>0$ at $s=A$.
+The remaining terms are bounded at either test value, for instance
+with $\alpha=1$. Therefore
+\[
+ \lim_{L\to\infty}\frac{\Mj_L^+(d,e)}{L}
+ =\begin{cases}
+ 0,&d\le\log2,\\
+ \KL{1}{A},&d>\log2.
+ \end{cases}
+\]
+The negative-sign branch is bounded uniformly in $L$ for all
+$d,e$ by \eqref{twice}. The distinction can be substantial even
+at the same total affinity, as the following values show.
+
+\begin{center}
+\begin{tabular}{c|cc|cc}
+ & \multicolumn{2}{c|}{$(d,e)=(0.5,1.5)$}
+ & \multicolumn{2}{c}{$(d,e)=(1.5,0.5)$}\\
+ $L$ & $\sup_{+} H/B$ & $\sup_{-} H/B$ & $\sup_{+} H/B$ & $\sup_{-} H/B$\\
+ \hline
+ 1  &1.046853&1.027142&1.352154&1.127036\\
+ 4  &1.069101&1.032192&2.179776&1.175392\\
+ 16 &1.080140&1.033714&5.388786&1.192009\\
+ 64 &1.083768&1.034113&18.222413&1.196519
+\end{tabular}
+\end{center}
+Both columns with positive sign correspond to a slower reverse
+passage. Both negative signs correspond to a faster reverse passage.
+
+\clearpage
+\section{Cross-checks}
+
+The two Python scripts in this directory use NumPy, SciPy, mpmath
+and NetworkX. Numerical tests check the normalization, limiting
+sign and algebra. The proofs above address the supremum over the
+full parameter space.
+
+The program \texttt{verify06.py} checks 574 reciprocal networks of
+three to nine states using the full tilted generator and its left
+and right eigenvectors. It computes $L$ by listing simple routes.
+The two signs of the optimizing spectral parameter both occur.
+It also evaluates the scalar positive envelope with 138 decimal
+digits of working precision. The parameter
+$w=\log[(C-s)/(A-s)]$ avoids a loss of accuracy when $s$ approaches
+$A$. The stationary equation for $w>a$ is
+\[
+ L\log\!\left(\frac{\exp(a)-1}{1-\exp(-w)}\right)
+       =2\log\frac{\cosh(w/2)}{\cosh(a/2)} .
+\]
+The left side decreases and the right side increases. The tests
+include $a$ from $10^{-9}$ to $85$, route counts up to $10^6$,
+and 20 checks of the critical window with $L$ up to $10^{10}$.
+The large values of $L$ here test the scalar expression only.
+
+The program \texttt{strongcheck06.py} verifies the refined bounds
+in \eqref{M}. For fixed $s$ the $\alpha$ stationarity equation can
+be solved explicitly. Let $T=V-2\eta s$ and $Z=V^2+2VV_v+1$.
+Then
+\[
+ \alpha=\frac{T(V+V_v)+\sqrt{(V_v^2-1)T^2+Z}}{Z}.
+\]
+The remaining one-dimensional minimization uses bisection. The
+script tests 72 fully reciprocal constructions with the adjustment
+\eqref{adjust} for the four $(d,e)$ pairs $(0.02,0.1)$,
+$(0.9,1.1)$, $(4,10^{-4})$ and $(6,3)$, both signs,
+$L=1,3,6$, and $\ve=10^{-6},10^{-12},10^{-20}$.
+It checks positivity of the internal resolvent and evaluates the
+Schur determinant using the actual nonzero reverse rates
+$\delta=\ve^5$. At the smallest $\ve$ the largest absolute gap
+between the predicted supremum and the single-field certificate
+is below $5\times10^{-18}$.
+
+For 12 interior targets at $(d,e)=(1.1,0.7)$ the full tilted
+generator gives maximum absolute error below $10^{-7}$ in $H/j$.
+The targets are $20\%,50\%,80\%$ of the way from $a$ to the
+directional supremum for $L=1,3$ and both signs. The scripts save
+their numerical results in \texttt{review06.json} and
+\texttt{strong06.json}.
+
+\end{document}

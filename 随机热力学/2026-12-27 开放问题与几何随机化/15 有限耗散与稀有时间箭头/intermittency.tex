@@ -1,0 +1,461 @@
+% Compile with tectonic intermittency.tex or pdfLaTeX / BibTeX / pdfLaTeX twice.
+% Complete proofs and numerical verification are in intermittency_proofs.tex.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,longbibliography]{revtex4-2}
+\usepackage{graphicx,xcolor}
+\definecolor{ink}{RGB}{17,84,114}
+\usepackage[unicode,colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Intermittent Entropy Production and the Information in the Arrow of Time},pdfauthor={}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\newcommand{\sg}{\sigma}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\Ber}{h_{\rm b}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\tv}{\mathrm{TV}}
+\setlength{\emergencystretch}{1.25em}
+\raggedbottom
+\begin{document}
+\title{Intermittent Entropy Production and the Information in the Arrow of Time}
+\date{28 December 2026, research draft}
+\begin{abstract}
+Can a long stationary trajectory dissipate a diverging mean entropy and still reveal essentially nothing about the direction of time? We construct smooth diffusions at a fixed mean dissipation rate and characterize the time scale on which the answer changes. The entropy and its random clock converge jointly to a compound Poisson process. Before its first jump the observer retains the prior, and afterwards identifies the orientation. At shorter durations a length-biased path calculation identifies the trajectories carrying the dissipation and predicts the advantage of independent stationary starts. A second, weaker signal creates a measurable distinction between decision accuracy and mutual information. In a driven product diffusion the ratio of the optimal decision gain to the information in bits can diverge. Its dependence on the prior has two different scaling laws determined by the thickness of a slow region. We give uniform tilt estimates, a simultaneous long-time large-deviation principle, and direct finite-parameter calculations.
+\end{abstract}
+\maketitle
+
+\noindent\textit{Scope of this draft.}
+This article develops the common fixed-duration foundation for two associated studies of optimal stopping and nonconvex fluctuations. It focuses on the information in a full record and on the first departures from perfect erasure. The shared clock and spectral arguments are collected with the new proofs in the mathematical companion \cite{Proof}.
+
+\section{What a typical trajectory tells an observer}
+
+Consider a stationary film that is equally likely to run forward or backward. An observer knows the dynamics and sees the complete continuous motion. The mean entropy produced by the forward dynamics is an average log likelihood ratio. The observer deciding on a direction can extract at most one bit, no matter how strongly a particular film favors that direction.
+
+Feng and Crooks \cite{Feng} quantified time asymmetry by Jensen--Shannon information and explicitly described large dissipation carried by rare trajectories with little overall time asymmetry. Likelihood-based decisions about time reversal \cite{Roldan} and the stochastic clock of entropy production \cite{Pigolotti} provide two further ingredients. Our question is how this separation emerges within smooth stationary dynamics, how long it lasts, and which features of the answer survive a change of the criterion used by the observer.
+
+There are two physically distinct sources of evidence in our construction. Occasionally the clock advances by a macroscopic amount and the direction becomes essentially certain. On most short films the particle moves little and the posterior changes only slightly. Small posterior shifts enter mutual information quadratically. At equal prior they improve the probability of a correct choice linearly. Changing the geometry of the slow region sets the relative size of these contributions. In the example below the improvement of the optimal decision can be dominated by the weak records even as almost all the information and dissipation comes from rare ones.
+
+\section{A fixed current with a variable clock}
+
+Fix a closed connected Riemannian manifold of dimension $d\ge2$ with normalized volume $\mu$ and a smooth divergence-free field $u\not\equiv0$. The field may vanish. Write unmarked integrals against $\mu$. For a smooth clock density $r>0$ of integral one, consider
+\begin{equation}
+ \calL_b=\Delta/2+b\,u\cdot\nabla,\qquad L_b=\calL_b/r,
+ \quad \nu=r\mu .
+ \label{e:gen}
+\end{equation}
+Here $\Delta$ is nonpositive and $b$ is real. Start the original process $Y$ with generator $\calL_b$ at $\nu$. Define $U_T$ by $\int_0^{U_T}r(Y_s)\dd s=T$. In laboratory time $X_T=Y_{U_T}$ is stationary with generator $L_b$. The stationary probability current relative to volume is $b u$.
+
+The forward and reversed laws $P_\pm$ have $b=\pm1$, respectively \cite{Costa}. Reversal changes the order of the observations, with all state coordinates even. Throughout, $\E$ denotes forward expectation unless marked otherwise. Set
+\begin{equation}
+ \sg=2\int|u|^2,\qquad q=2|u|^2/\sg,\qquad
+ A_T=\int_0^{U_T}q(Y_s)\dd s .
+\end{equation}
+Girsanov's formula and $\operatorname{div}u=0$ give the evidence in units $k_{\rm B}=1$,
+\begin{align}
+ S_T&=\log\frac{\dd P_+}{\dd P_-}
+     =2\int_0^T u^\flat(X_s)\circ\dd X_s,\nonumber\\
+ S_T&=\sg A_T+M_T,\qquad [M]_T=2\sg A_T.
+ \label{e:lik}
+\end{align}
+The second line is under $P_+$, with a continuous martingale $M$. The mean rates are independent of the clock density,
+$\E U_T=\E A_T=T$ and $\E S_T=\sg T$.
+All experiments are regular separately. We allow their ellipticity constants to vary.
+
+The exponential of the path integral is a scalar parallel transport. Tilting its weight by $\exp(\xi S_T)$ replaces the ordinary derivative by $\nabla+2\xi u^\flat$ in the original generator. Expansion, or the exponential martingale, gives
+\begin{equation}
+ \E\e^{\xi S_T}=\E^{1+2\xi}\exp[\sg\xi(1+\xi) A_T],
+ \label{e:change}
+\end{equation}
+where the superscript is the changed value of $b$. This reduction uses a single scalar fiber without a choice of polarization on phase space. Correlations between the martingale and the clock are allowed.
+
+\subsection{Observation criteria}
+
+Define the tilted moment, Hellinger affinity and overlap by
+\begin{align}
+ M_s(T)&=\E\e^{-sS_T},\qquad H_T=M_{1/2}(T),\nonumber\\
+ B_T&=\E\min(1,\e^{-S_T})=1-\nn{P_+-P_-}_{\tv}.
+ \label{e:criteria}
+\end{align}
+Here $s\in[0,1]$ and total variation is the supremum over events. We distinguish $M_s(T)$ from the martingale $M_T$ in Eq.~\eqref{e:lik}. At equal prior the optimal probability of error is $B_T/2$. At forward prior $\pi$ write $R_\pi(T)$ for the minimum error and $I_\pi(T)$ for the mutual information in nats. Put $\alpha=|2\pi-1|$ and
+\begin{equation}
+ G_\alpha(T)=2[\min(\pi,1-\pi)-R_\pi(T)].
+ \label{e:gain}
+\end{equation}
+In particular $G_0=1-B_T$. Under the equal mixture of the two path laws let $V=|\tanh(S_T/2)|$. Then
+\begin{align}
+ G_\alpha(T)&=\E_{\rm m}(V-\alpha)_+,\quad
+ H_T=\E_{\rm m}\sqrt{1-V^2},\nonumber\\
+ I_{1/2}(T)&=\log 2-\E_{\rm m}\Ber((1+V)/2),
+ \label{e:v}
+\end{align}
+where $\Ber$ is the binary entropy with natural logarithms. These formulas follow by conditioning on the posterior. For small $V$, both $1-\sqrt{1-V^2}$ and $\log 2-\Ber((1+V)/2)$ start at $V^2/2$, whereas the equal-prior gain averages $V$ itself.
+
+\section{A single scale in the observed record}
+
+Let $G=(-\Delta)^{-1}$ act on the centered part, with $G1=0$. The energy of the clock defines an inverse time scale
+\begin{align}
+ c^{-1}&=\int(r-1)G(r-1),\quad \phi=cG(r-1),\nonumber\\
+ \K f&=cG(rf)\quad\text{on } L^2(\nu).
+ \label{e:K}
+\end{align}
+Consider sequences with $c\to0$. One can identify this scale experimentally from the fixed-profile long-time entropy variance $V_r=\lim_{T\to\infty}\operatorname{Var}(S_T)/T$. For every such sequence,
+\begin{equation}
+ c V_r\longrightarrow4\sg^2 .
+ \label{e:variance}
+\end{equation}
+Indeed, solving $-\calL_1 g=r-q$ gives $V_r=2\sg+\sg^2\int|\nabla g|^2$. The cross term with $u$ vanishes. Test the equation for $cg$ with $cg$ and $\phi$. The drift drops out to leading order since $\int|\nabla\phi|^2=c$ but $\int\phi^2=o(c)$ by compactness. This yields Eq.~\eqref{e:variance}.
+
+The operator $\K$ is compact and nonnegative as a quadratic form. At the unit vector $1$ its spectral probability $m_r$ is determined by
+$\int F(h)\dd m_r=\langle1,F(\K)1\rangle_\nu$.
+Its mean is one. The two conditions
+\begin{align}
+ m_r&\Rightarrow\delta_1,\label{e:visible}\\
+ h_{\max}&=\nn{\K}\to1\label{e:spectral}
+\end{align}
+control finite scaled observation times and long-time growth rates, respectively. Condition \eqref{e:spectral} implies \eqref{e:visible}. A simple geometric way to ensure both is $\sup\phi\to1$, since
+$1\le h_{\max}\le\sup\phi+O(c)$ by a shifted Green kernel bound.
+
+\subsection{Compound Poisson statistics and all interior tilts}
+
+Condition \eqref{e:visible} is necessary and sufficient for the following joint convergence, in the product Skorokhod $M_1$ topology on finite intervals. We have
+\begin{equation}
+ \left(cU_{t/c},cA_{t/c},cS_{t/c}/\sg\right)
+ \Longrightarrow (Z_t,Z_t,Z_t).
+ \label{e:joint}
+\end{equation}
+Here $Z$ is a compound Poisson process with arrival rate $1/2$ and independent exponential jumps of mean $2$. The mean of $Z_t$ is $t$. Even the leading fluctuations around the random clock have a joint law. In finite-dimensional distributions,
+\begin{equation}
+ (cA_{t/c},\sqrt c\,M_{t/c})\Longrightarrow
+ (Z_t,\sqrt{2\sg}\,W_{Z_t}),
+ \label{e:noise}
+\end{equation}
+where $W$ is a standard Brownian motion independent of $Z$.
+
+The likelihood tilt requires extra care. Weak convergence of $c S_T$ alone would lose the small negative values and the records with evidence of order unity. Under \eqref{e:visible}, define
+$\psi(\lambda)=\lambda/(1+2\lambda)$ and $\lambda_s=\sg s(1-s)/c$. We find
+\begin{equation}
+ \sup_{T\ge0,\,0\le s\le1}
+ |M_s(T)-\e^{-cT\psi(\lambda_s)}|\longrightarrow0 .
+ \label{e:tilt}
+\end{equation}
+This is an absolute estimate, including the transition to the endpoint tilts $s=0,1$ in intervals of order $c$. For fixed $t=cT$ and $s(1-s)\gg c$ the limiting moment equals $\exp(-t/2)$.
+
+The key step is a two-mean resolvent calculation. For $a>0$, bounded real $b$ and $0\le c\lambda\le C$ let
+\begin{align}
+ D&=(\calL_b-c\lambda q)/(cr),\quad
+ f=(a-D)^{-1}1,\nonumber\\
+ R&=(I+2a\K)^{-1},\quad l=\langle1,R1\rangle_\nu .
+\end{align}
+Write $\bar f=\int f$. Testing against $1$ and against $\K R y$ for arbitrary unit test vectors $y$ gives
+\begin{align}
+ f&=\bar f R1+2\K R1+o_{L^2(\nu)}(1),\nonumber\\
+ \bar f&=\frac{l}{al+\lambda}+o(1),\nonumber\\
+ \int rf&=\frac{1-l}a+\frac{l^2}{al+\lambda}+o(1).
+ \label{e:res}
+\end{align}
+Although $\nn\K$ can diverge, $h/(1+2ah)^2$ is bounded. Consequently $\K R y$ has gradient norm $O(\sqrt c)$ and volume norm $o(\sqrt c)$ uniformly. The energy inequality for $f$ then removes the drift and controls the weighted potential term. No positive lower bound on $q$ enters.
+
+Under \eqref{e:visible}, $R1$ tends to $(1+2a)^{-1}1$ and the resolvent becomes scalar on the initial vector, with value $1/[a+\psi(\lambda)]$ up to $o(1)$. Its normalized output is an approximate eigenfunction. Contraction and Duhamel's formula give the semigroup limit on each bounded time interval. Applying successive intervals yields independent increments. For \eqref{e:noise} take $b=1+2i\theta\sqrt c$ and replace $\lambda$ by $\lambda+\sg\theta^2$ in the same argument. Conversely the last equation in \eqref{e:res} for any fixed positive $\lambda$ determines $l$ in the limit. The Poisson-clock value saturates the strict Jensen inequality for $(1+2ah)^{-1}$, forcing \eqref{e:visible}. For unbounded $cT$, the stationary bound
+\[
+ \operatorname{Var}_b A_T
+ \le4T\int(q-r)G(q-r)=4T(c^{-1}+O(1))
+\]
+and Eq.~\eqref{e:change} complete \eqref{e:tilt}. Details are given in Ref.~\cite{Proof}.
+
+These steps use ideas related to Green-operator occupation formulas for Brownian interlacements \cite{Sznitman,MT} and resolvent methods for additive functionals \cite{TZ}. Here laboratory time is the inverse of the accumulated clock and the stationary initial distribution changes with the profile. Both properties enter the two means in Eq.~\eqref{e:res}.
+
+\begin{figure*}[t]
+\includegraphics[width=.99\textwidth]{records.pdf}
+\caption{Information from a continuous record and from independent starts. Symbols come from radial resolvents of the smooth driven product diffusion on $\mathbb S^1\times\mathbb S^5$ at $\eps=0.002$, $\sg=4$. Lines give limiting formulas. (a) Tilted moments on the full crossover scale at $cT=2$. (b) Overlap $B_T$ versus observation time for two fixed slow fractions $p$ and the optimizing fraction $\min(1,2/t)$, shown by triangles for $t>2$. (c) Overlap of a single record of length $nT$ or $n$ independent stationary records with a common unknown orientation, $T=1$ and $n(\delta+cT)\simeq2$. The difference is due to the initial distribution sampled once or repeatedly.}
+\label{fig:records}
+\end{figure*}
+
+\subsection{What the observer sees}
+
+An ideal binary erasure experiment $\mathcal R_p$ reveals the correct orientation with probability $1-p$ and returns an uninformative symbol otherwise. The full trajectory experiment $\mathcal E_T$ satisfies, under \eqref{e:visible},
+\begin{align}
+ B_T,\ H_T &=\e^{-cT/2}+o(1), \nonumber\\
+ I_\pi(T)&=(1-\e^{-cT/2})\Ber(\pi)+o(1)
+ \label{e:erase}
+\end{align}
+uniformly over $T\ge0$ and all priors. More strongly, the statistical distance to $\mathcal R_{\exp(-cT/2)}$ vanishes uniformly in $T$.
+
+We measure the distance $\Delta$ by the smallest total variation simulation error achievable with randomizations independent of the orientation, taking the worse of the two directions and the two hypotheses \cite{Torgersen,Goela}. At every finite parameter,
+\begin{equation}
+ \Delta(\mathcal E_T,\mathcal R_{H_T})=(H_T-B_T)/2.
+ \label{e:delta}
+\end{equation}
+To see this, output the sign of $S_T$ with probability $V$ and erase otherwise. Under either orientation this erases with probability $B_T$ and makes a wrong decision with probability $\E_{\rm m}V(1-V)/2\le (H_T-B_T)/2$. One can add erasures to reach $H_T$. Conversely $\mathcal R_{B_T}$ simulates the trajectory exactly by sampling from the common part of the two laws on erasure and from the respective residual on a revealed sign. Fair guesses on the extra erasures of $\mathcal R_{H_T}$ cost $(H_T-B_T)/2$. The same lower bound follows from equal-prior optimal risks.
+
+Why do the two overlaps coincide in the limit? At bounded $cT$ reweight the forward law by $\e^{-S_T/2}/H_T$. Equation \eqref{e:tilt} applied at $1/2$ and $1/2\pm\eta$, $0<\eta<1/2$, shows that the reweighted expectation of $\cosh(\eta S_T)$ tends to one. Hence $S_T\to0$ on this reweighted ensemble. The ratio $B_T/H_T$ is the expectation of $\e^{-|S_T|/2}$ there, so it also tends to one. At unbounded scaled durations $B_T\le H_T\to0$. Inverting the tilt gives the unscaled forward limit for $cT\to t$,
+\begin{equation}
+ S_T\Longrightarrow
+ \e^{-t/2}\delta_0+(1-\e^{-t/2})\delta_{+\infty}
+ \label{e:unscaled}
+\end{equation}
+on the extended line. For example $T=c^{-1/2}$ gives $S_T\to0$ in probability and $\E S_T\to\infty$. This is a sequence of regular finite experiments whose large log likelihood ratios are not uniformly integrable.
+
+The entire posterior has a corresponding limit at fixed scaled times. If $\Theta\in\{0,1\}$ is the true orientation with prior $\pi$ for $1$, then in finite-dimensional distributions, and in law in $L^1$ on each finite scaled interval,
+\[
+ P(\Theta=1\mid X_{[0,t/c]})\ \Longrightarrow\
+ \begin{cases}\pi,&t<D,\\
+ \Theta,&t\ge D .
+ \end{cases}
+\]
+Here $D$ is exponential of mean two and independent of $\Theta$. Jointly with Eq.~\eqref{e:joint}, $D$ is the first jump time of the limiting clock. A bounded martingale argument supplies the $L^1$ statement \cite{Proof}.
+
+\subsection{How much of the arrow can be hidden?}
+
+At any finite profile $H_T$ is completely monotone. Its generator in Eq.~\eqref{e:change} at $s=1/2$ is self-adjoint, with killing. The spectral representation reads $H_T=\E\exp(-T/D')$ for a random inverse eigenvalue $D'>0$. Its mean satisfies
+\begin{align}
+ \kappa&=\int_0^\infty H_T\dd T=\int r(-\Delta/2+\sg q/4)^{-1}r,\nonumber\\
+ c\kappa&\to2 .
+\end{align}
+The upper bound comes from splitting the source $r=(r-q)+q$ in the quadratic variational formula. A matching trial is $2\phi/c$. Thus the integrated affinity is asymptotically $V_r/(2\sg^2)$ by Eq.~\eqref{e:variance}. Taking the concave majorant in $D'$ yields
+\begin{equation}
+ B_T\le H_T\le
+ \begin{cases}
+ \exp(-T/\kappa),&T\le\kappa,\\
+ \kappa/(\mathrm e T),&T>\kappa .
+ \end{cases}
+ \label{e:envelope}
+\end{equation}
+For any chosen $t>0$ both overlaps attain the limiting upper bound at $T=t/c$. Start from $r_0$ with $\sup\phi_0\to1$, and take $r=1-p+p r_0$, $c=c_0/p^2$. The visible spectral probability converges to $(1-p)\delta_0+p\delta_{1/p}$. The resulting overlaps tend to $p\exp(-pt/2)$ by Eq.~\eqref{e:res}. Its maximizing slow fraction is $p=\min(1,2/t)$ [Fig.~\ref{fig:records}(b)]. For a long prescribed observation, partial trapping keeps a smaller fraction of records uninformative for a longer time.
+
+\section{The long-time limit}
+
+A small amount of stationary weight on a slower mode can change the far tail \cite{Gingrich}. Write $\Lambda_r(\xi)=\lim_{T\to\infty}T^{-1}\log\E\e^{\xi S_T}$. At arbitrary $c\to0$ and $s(1-s)/c\to\infty$ inside $0<s<1$, the principal growth obeys
+\begin{equation}
+ \frac{\Lambda_r(-s)}c=-\frac1{2h_{\max}}+o(1).
+ \label{e:hid}
+\end{equation}
+Thus observing Eq.~\eqref{e:erase} at every finite scaled time need not determine the limiting growth. For instance a second region with vanishing mass can give $h_{\max}\to H>1$ while \eqref{e:visible} holds \cite{Proof}.
+
+Under the stronger spectral condition \eqref{e:spectral}, for any sequence with $\sg\xi(1+\xi)/c\to z$,
+\begin{align}
+ \frac{\Lambda_r(\xi)}{c},\quad
+ \frac{\log\E\e^{\xi S_T}}{cT}
+ &\longrightarrow\Psi(z),\nonumber\\
+ \Psi(z)&=
+ \begin{cases}
+ z/(1-2z),&z<1/2,\\
+ +\infty,&z\ge1/2 .
+ \end{cases}
+ \label{e:growth}
+\end{align}
+The second convergence holds for every simultaneous sequence $cT\to\infty$. Define $\Psi(-\infty)=-1/2$ by continuity. In particular $\log H_T/(cT)$ and $\log B_T/(cT)$ both tend to $-1/2$. The joint large-deviation principle for $U_T/T,A_T/T,S_T/(\sg T)$ has speed $cT$, infinite cost off the diagonal, and diagonal rate
+\begin{equation}
+ J(y)=(\sqrt y-1)^2/2\quad(y\ge0),
+ \qquad J(y)=\infty\quad(y<0).
+ \label{e:J}
+\end{equation}
+Moreover if $I_r^{\rm LD}$ is the fixed-profile rate for $S_T/T$, then $I_r^{\rm LD}(\sg y)/c\to J(y)$ locally uniformly for $y\ge0$. Negative currents have an additional cost $\sg y$ by fluctuation symmetry.
+
+A matching upper and lower calculation avoids exchanging the long-time and profile limits. The energy bound for the tilted semigroup reduces the upper estimate at finite $z<1/2$ to
+\[
+ \sup_{p\ge0}\{zp^2-(1-p)^2/2\}.
+\]
+Here $p$ is the absolute volume mean of a test function $f$ normalized by $\int rf^2=1$. Duality gives $|p-1|\le\sqrt{h_{\max}/c}\,\nn{\nabla f}_2$. For the lower bound take a new stationary density proportional to $r[p+(1-p)\widehat\phi]^2$, with $\widehat\phi$ a smoothed clipping of $\phi$ to $[0,1]$. The new flux is proportional to $p^2(1+2\xi)u$. Its change-of-drift entropy cost attains the same bound, and the initial entropy is $O(1)$, negligible compared with $cT$. A separate positive trial based on the centered top eigenfunction gives Eq.~\eqref{e:hid}. The large-deviation argument uses exponential tilts \cite{Touchette} and martingale bounds for the discrepancy between the three coordinates. See Ref.~\cite{Proof} for the endpoints and all parameter sequences.
+
+\section{Which records carry the mean entropy?}
+
+Equation \eqref{e:erase} controls errors of order one. To determine what an observer can learn when almost every film is uninformative, we now analyze errors that vanish with the profile. Assume a smooth density
+\[
+ r=\delta+(1-\delta)p,\qquad p\ge0,\quad
+ \int p=1,\quad 0<\delta\to0
+\]
+and impose the stronger geometric condition
+\begin{equation}
+ c_p^{-1}=\int pGp\to\infty,\qquad
+ \sup_{\operatorname{supp}p}|c_p Gp-1|\to0 .
+ \label{e:flat}
+\end{equation}
+The slow region is the support of $p$. Condition \eqref{e:flat} holds for smooth shrinking disks in dimension two with bounded rescaled densities and for thin angularly uniform shells in higher dimensions. In the first case the common leading Green potential is logarithmic. In the second, the Newtonian potential of the unit sphere is constant on its support. The maximum principle gives $\sup\phi\to1$.
+
+Take $T\ge T_0>0$ with $cT\to0$ and put
+\begin{align}
+ d_T&=\delta+cT,\qquad a=d_T/T,\nonumber\\
+ \gamma_r&=cT/d_T\to\gamma,\qquad
+ k=\gamma/2,\qquad v=1-\gamma .
+ \label{e:short}
+\end{align}
+The limit $\gamma\in[0,1]$ specifies the balance of entering the fast part during observation and being there at the start. The probability of accumulating more than any fixed amount $h>0$ of original time satisfies
+\begin{equation}
+ P_+(U_T>h)=\delta+cT/2+o(d_T) .
+ \label{e:rare}
+\end{equation}
+In this event the scaled quantities $aU_T,aA_T,aS_T/\sg$ agree in the limit. Their joint finite measure after division of probabilities by $d_T$ is concentrated on the diagonal, with coordinate measure
+\begin{align}
+ \Pi_{k,v}(\dd x)={}&\e^{-kx}[k^2(1-vx)+2kv]
+    \one_{0<x<1/v}\dd x\nonumber\\
+ &+v\e^{-k/v}\delta_{1/v}(\dd x).
+ \label{e:rarePi}
+\end{align}
+At $v=0$ this means $\e^{-x/2}\dd x/4$ on the positive half-line. At $k=0$ the measure is $\delta_1$. The total mass is $k+v$ and the first moment is one. The event in Eq.~\eqref{e:rare} carries asymptotically all the mean entropy.
+
+\subsection{How the rare-event law arises}
+
+Weight a stationary record by $U_T/T$ and insert a marked laboratory time $\ell$ with joint weight
+\[
+ \frac{\dd\ell}{T r(X_\ell)}\,\dd P_+(X).
+\]
+This samples a random unit of original time. The marked position now has distribution $\mu$, and $Q=\ell/T$ is independent and uniform. Given the position and fraction, the past and future are independent diffusions with opposite drifts. From a volume-typical point the original time $\tau$ of the first visit to the slow region satisfies $c\tau\Rightarrow\mathrm{Exp}(1/2)$. This follows by stopping the centered potential $c(-\calL_b)^{-1}(p-1)$ at the first visit. The potential is asymptotic to two on the support, has small volume norm and accumulates a deterministic drift $c$ before the visit.
+
+At the mark, the scaled original duration has limit
+\begin{equation}
+ \min(E_1,Q/v)+\min(E_2,(1-Q)/v)
+ \label{e:mark}
+\end{equation}
+with two independent exponential variables of rate $k$ independent of $Q$. Zero rate means no visit, and $v=0$ removes the endpoint cutoff. The conditional first-visit survival function converges in volume $L^1$, which is essential since both sides start at the same position. Once the region is reached the remaining original duration is negligible on this scale. The variable in Eq.~\eqref{e:mark} has law $x\Pi_{k,v}(\dd x)$. Removing the length bias divides by $x$. The proof in Ref.~\cite{Proof} controls this singular weight with a two-sided first-visit estimate near zero.
+
+This argument gives a relative-scale refinement valid for all $0\le s\le1$. With $\lambda=\sg s(1-s)/a$,
+\begin{align}
+ \frac{1-M_s(T)}{d_T}
+ &=\int_0^\infty(1-\e^{-\lambda x})\Pi_{k,v}(\dd x)+o(1).
+ \label{e:shortTilt}
+\end{align}
+In particular, uniformly in the prior,
+\begin{align}
+ 1-H_T&=\delta+cT/2+o(d_T),\nonumber\\
+ I_\pi(T)&=(\delta+cT/2)\Ber(\pi)+o(d_T).
+ \label{e:shortI}
+\end{align}
+All records with $U_T>h$ become decisive in the limiting measure. Their contribution exhausts the affinity deficit, which controls the quadratic posterior term in the information. For every fixed $\alpha>0$ they also exhaust the decision gain $G_\alpha$ to this order. At $\alpha=0$ the linear dependence in Eq.~\eqref{e:v} changes the answer.
+
+\subsection{Repeated starts at a fixed observation budget}
+
+An observer can choose between one stationary film of length $nT$ and $n$ independent stationary films of length $T$ with a common unknown orientation. Suppose $nd_T\to t>0$. Both designs dissipate mean entropy $\sg nT$ during observation. Their limiting erasure probabilities differ,
+\begin{align}
+ p_{\rm continuous}&=\exp(-kt),\nonumber\\
+ p_{\rm independent}&=\exp[-(k+v)t].
+ \label{e:restarts}
+\end{align}
+Indeed all interior tilted moments of the independent films multiply. Equation \eqref{e:shortTilt} and the reweighting argument for Eq.~\eqref{e:erase} give the second limit, while Eq.~\eqref{e:erase} gives the first. The sum of the $n$ scaled forward entropies $a S_T/\sg$ converges to a compound Poisson variable with L\'evy measure $t\Pi_{k,v}$.
+
+The ratio in Eq.~\eqref{e:restarts} is $\exp(-vt)$, with $vt=\lim n\delta$. Every stationary start gives another chance to enter the fast part immediately [Fig.~\ref{fig:records}(c)]. In the limit $\gamma=0$ the continuous record loses all orientation information while independent starts reveal the sign with probability $1-\e^{-t}$. The comparison assumes access to independent stationary initial conditions. Time and entropy costs of preparing or resetting systems are excluded.
+
+\begin{figure*}[t]
+\includegraphics[width=.99\textwidth]{priors.pdf}
+\caption{The effect of a small posterior shift on optimal decisions. Markers are finite smooth diffusions at $T=1$, $\sg=4$, $\eta=\eps$, with $\delta=[(D-2)C_D\eps^{D-2}]^2$. Curves are derived below. (a) An improving equal-prior gain relative to the Hellinger deficit can arise from records that contribute little information. The ratio tends to one in $D=3$, to a constant greater than one in $D=5$, and diverges in $D=6$. (b) The excess $W_\alpha$ at a shifted prior, collapsed with the displacement scale $u_*$ at $D=6$ and $\eps=0.0003$. (c) For $D=3$ the corresponding excess has a logarithmic dependence on prior bias. Labels give $\eps$ and $N_3$ is defined in Eq.~\eqref{e:layer}.}
+\label{fig:prior}
+\end{figure*}
+
+\section{The decision gain on weak records}
+
+We isolate a second signal using
+\begin{equation}
+ W_\alpha=G_\alpha(T)-(1-\alpha)(1-H_T).
+ \label{e:W}
+\end{equation}
+This compares the gain with that of the erasure experiment having the same Hellinger affinity. At equal prior $W_0=H_T-B_T$. By Eq.~\eqref{e:delta} it equals twice the statistical distance to that erasure experiment.
+
+Take the product of a driven circle and a connected closed transverse manifold $N$ of dimension $D\ge3$, volume $V_N$. The drift is constant along the circle and zero transversely, hence $q=1$. Choose $p$ on $N$ with a uniform angular distribution in normal coordinates and a radial law
+\[
+ \text{radius}=\eps(1+\eta z),\qquad
+ \eta=\eps^\zeta,\qquad \zeta>0 .
+\]
+The variable $z$ has a fixed smooth probability density $F$ supported on $[-1,1]$ and positive in its interior. We write
+\[
+ C_D=\frac{|\mathbb S^{D-1}|}{V_N},\qquad
+ c\sim (D-2)C_D\eps^{D-2},\qquad
+ u_*=T\eta\eps^D .
+\]
+The original Brownian motions on the two factors are independent. Conditional on the transverse motion, $S_T$ is normal with mean $\sg U_T$ and variance $2\sg U_T$ under the forward law. Thus
+\begin{equation}
+ 1-B_T=\E\operatorname{erf}(\sqrt{\sg U_T}/2),\quad
+ H_T=\E\e^{-\sg U_T/4}.
+ \label{e:normal}
+\end{equation}
+Typical small $U_T$ therefore contribute at order $\sqrt{U_T}$ and $U_T$, respectively.
+
+For $T\ge T_0>0$ with $cT\to0$ and $\delta\to0$ one obtains, uniformly in prior bias,
+\begin{align}
+ G_\alpha(T)={}&(1-\alpha)(\delta+cT/2)
+  +\sqrt{u_*}\,K(\alpha/\sqrt{u_*})\nonumber\\
+ &+o(\delta+cT+\sqrt{u_*}),\label{e:two}\\
+ K(\beta)={}&\int_{-1}^1 F(z)\,
+ \E\left(\sqrt{\frac{\sg C_D}{2 F(z)}}|Z_0|-\beta\right)_+\dd z ,
+ \label{e:Kbeta}
+\end{align}
+where $Z_0$ is standard normal. The term involving $K$ is local. If its size is comparable to $\delta+cT$ or larger, the marked particle inside the shell moves a distance $o(\eta\eps)$ over its original duration. Its clock density stays almost constant and $U_T/u_*\to C_D/F(z)$ there. Expanding the posterior and restoring the correct path weights gives Eq.~\eqref{e:Kbeta}. A two-sided hitting estimate bounds the outside contribution to the weak term.
+
+At fixed $T$ and $\delta=o(c)$, the equal-prior local term relative to the rare term is proportional to
+\[
+ \eps^{(\zeta+4-D)/2}.
+\]
+For $D>4+\zeta$ the optimal decision gain divided by the information in bits, $G_0/[I_{1/2}/\log 2]$, diverges. Both observables themselves vanish. At $D=4+\zeta$ the limit ratio is
+$1+2K(0)/[(D-2)C_D\sqrt T]$.
+For $D<4+\zeta$ it is one [Fig.~\ref{fig:prior}(a)]. This transition concerns the relative importance of weak and decisive films. For any fixed nonzero $\alpha$, the leading contribution always comes from the decisive films.
+
+\subsection{A second transition in the range of priors}
+
+Even when $W_0$ is small compared with the rare fraction it admits a geometric law. In the rest of this section let $T$ be fixed and $\delta=o(c)$. If $\zeta<D-2$, the result for all priors strengthens to
+\begin{equation}
+ W_\alpha=\sqrt{u_*}\,K(\alpha/\sqrt{u_*})+o(\sqrt{u_*}).
+ \label{e:local}
+\end{equation}
+In particular
+$K(0)=\sqrt{\sg C_D/\pi}\int_{-1}^1\sqrt{F(z)}\,\dd z$,
+using the mathematical constant $\pi$ here. The width of this effect in prior bias is $\sqrt{u_*}$ [Fig.~\ref{fig:prior}(b)].
+
+When $\zeta\ge D-2$, the shell is thin enough that repeated first visits supply a continuum of effective scales. Put
+\begin{align}
+ N_D&=\frac{T C_D\sqrt{2\sg}}{\pi}
+      \eps^{D-1}\log(1/\eps),\nonumber\\
+ \rho&=\frac{\log(1/\alpha)}{\log(1/\eps)},\qquad \rho=\infty\text{ at }\alpha=0 .
+ \label{e:layer}
+\end{align}
+The uniform result becomes
+\begin{align}
+ W_\alpha/N_D&=F_D(\rho)+o(1),\nonumber\\
+ F_D(\rho)&=[\min(\rho,D-1)-1]_+\nonumber\\
+ &\quad+\tfrac12\one_{\{D=3\}}\min(\rho,1).
+ \label{e:log}
+\end{align}
+Thus $W_0\sim N_D[D-2+\one_{\{D=3\}}/2]$. In three transverse dimensions Fig.~\ref{fig:prior}(c) shows how the coefficient changes with the prior.
+
+The origin of this logarithm can be seen from the marked process. For $L=\eps^{D-1}$ the shell half-width $\eta\eps$ is now at most $L$. Accumulating a fixed laboratory duration needs original local time of order $L$ at the shell. Denote marked expectation by $\E^\circ$. An expansion of the Gaussian posterior with uniform error gives
+\begin{equation}
+ W_\alpha=\frac{T\sqrt{\sg}}{\pi}\int_1^{\alpha^{-2}}
+ \lambda^{-1/2}\E^\circ \e^{-\lambda U_T}\dd\lambda+O(L).
+ \label{e:transform}
+\end{equation}
+The upper cutoff comes from comparing a typical likelihood fluctuation with the prior offset.
+
+Set $\ell=(2\lambda)^{-1/2}$. On scales $L\ll\ell\ll\eps$ the two original pieces from the mark must reach the shell. At distance $\ell z$ from a face, each first-hit transform tends to $\e^{-z}$. After the hit the time needed to accumulate $T$ is $o(\ell^2)$ in probability, by the local-time formula for Brownian motion \cite{RY}. Integrating the product of the two transforms over both faces gives $C_D L\ell$ to leading order. In Eq.~\eqref{e:transform} this gives a logarithmic integral $\dd\ell/\ell$.
+
+For $\eps\ll\ell\ll1$ the far field contributes to this order only in $D=3$. The exterior first-hit transform at radius $r'$ is then asymptotic in the relevant annulus to $(\eps/r')\exp[-(r'-\eps)/\ell]$. Its squared integral gives $C_3 L\ell/2$ because only the exterior contributes at this scale. These two ranges produce the two pieces in Eq.~\eqref{e:log}. The proof in Ref.~\cite{Proof} uses bounds uniform in the cutoff, then integrates pointwise limits on logarithmic scales. No interchange of the microscopic limit and a fixed-parameter Taylor series is required.
+
+The residual signal is unavoidable even with an optimally chosen erasure probability. In both regimes of Eqs.~\eqref{e:local} and \eqref{e:log},
+\begin{equation}
+ \inf_{0\le p\le1}\Delta(\mathcal E_T,\mathcal R_p)
+ \sim (H_T-B_T)/4 .
+ \label{e:optimal}
+\end{equation}
+An optimal $p$ is $(H_T+B_T)/2+o(H_T-B_T)$. Equal-prior decisions force a small overlap. Decisions at a fixed prior offset see essentially the rare fraction. Balancing the two simulation errors gives Eq.~\eqref{e:optimal}.
+
+\section{Finite-parameter checks and limitations}
+
+We computed the record statistics in the smooth model on $\mathbb S^1\times\mathbb S^D$ at $\sg=4$ with $F(z)$ proportional to $\exp[-1/(1-z^2)]$ on $|z|<1$, $\eta=\eps$. The radial resolvent
+\[
+ (-\Delta_N/2+v+s r)g=v
+\]
+yields the transform of the deficit $1-\E\exp(-vU_T)$. Integrating its solution against $\nu$ gives $s$ times the Laplace transform in laboratory time. We used a conservative radial grid, Fourier inversion with Euler summation \cite{Abate} and angular integrals of the conditional normal law. Computing deficits directly avoids subtracting nearly equal probabilities.
+
+For $D=6$, $T=1$ and $\eps=10^{-4}$ with the background of Fig.~\ref{fig:prior}, we find $1-H_T\simeq1.88\times10^{-16}$ and $1-B_T\simeq1.43\times10^{-14}$. Their ratio $(1-B_T)/(1-H_T)$ is $76.09$, whereas $I_{1/2}/[(1-H_T)\log 2]$ is near unity. The calculation is a test of asymptotic coefficients in an exactly specified model. The absolute advantage in this short observation is tiny. Estimating these probabilities by counting rare events would require a very large sample.
+
+At the longer duration $cT=4$ in the $D=5$ family, using $p=1/2$ raises the limiting equal-prior error from $\e^{-2}/2$ to $1/(4\mathrm e)$. This is a change in an order-one observable. In the restart comparison at $\gamma\simeq1/2$ the finite-parameter errors in Fig.~\ref{fig:records}(c) are approximately $0.303$ and $0.111$, with the same mean entropy produced during observation.
+
+The comparison presumes stationary initial conditions, even state coordinates, a known clock and continuous-path likelihoods. Coarse sampling can miss an entire fast excursion. Deliberately quantizing the available evidence is a different observation problem, recently studied for finite jump networks \cite{Lim}. The product calculation also assumes that longitudinal noise is independent of the transverse clock in original time. Equations \eqref{e:joint}--\eqref{e:shortI} have no such independence requirement, subject to the respective spectral and geometric assumptions. The proof document and the accompanying reproducible code \cite{Proof} give the convergence tests, numerical sensitivities and all hypotheses.
+
+\section{Conclusion}
+
+A fixed stationary current can generate statistically very different records when its clock is redistributed. On the time scale set by the entropy variance the experiment reveals the direction at the first macroscopic burst. At shorter times the same current supports two independent ways to change the observation problem. Repeated stationary starts increase the chance to see a decisive excursion. The thickness of the slow region changes which prior biases allow small local displacements to improve a decision. This second effect remains measurable in the mathematical model after the leading information and entropy statistics have been fixed.
+
+\bibliography{intermittency_refs}
+\end{document}
