@@ -19,6 +19,8 @@
 
 ## 对照展开稿查证明
 
+逐段核对表按原稿版本保留相应位置及改写建议。重排后以引理标签为准。三个分表是[图与树](核对-图与树.md)、[封帽与厚部](核对-封帽与厚部.md)和[基的组装](核对-基的组装.md)。另外，[PaperOnce](BKP/PaperOnce.lean) 对逐坐标严格递增代价的极小基证明任意相交两圈恰交一次，给出乘积与总长两种版本。[PaperAppendix](BKP/PaperAppendix.lean) 单独证明一次二分即可消去挠元，并把唯一交点的奇偶性与符号联系起来。
+
 按[展开稿](../bkp-expanded.pdf)的引理编号列出。原九页稿和早期 Lean 注释中的公式编号沿用[短稿](../bkp.pdf)。各局部引理可以带额外条件。看这些条件如何全部从原曲面得到，见 [SurfaceBasis](BKP/SurfaceBasis.lean) 的 `normalized_mod_two` 和 `assemble_surface`。
 
 | 位置 | Lean 中的步骤 | 条件和衔接 |
@@ -163,6 +165,6 @@ lake env leanchecker-paranoid --fresh BKP
 
 [Check.lean](Check.lean) 列出主要定理的公理，随后遍历已导入的每个 BKP 模块，遇到额外公理就返回错误。编译器生成的辅助声明也会计数。当前核验的定理只用到 Lean 的标准公理 `propext`、`Classical.choice`、`Quot.sound` 的子集。没有在项目中增设曲面几何公理。检查公理只能说明证明所依赖的逻辑前提，不能替代检查定理陈述与原稿是否相同。
 
-[Audit.lean](Audit.lean) 另行核对实体文件、模块、定理的证明体、占位项、重名声明和到主定理的依赖。它拒绝项目公理。编译器为递归和归纳类型产生的两个执行辅助声明在这里单列，并检查项目的其余声明均不引用它们。最后两条命令从空环境重放指定模块及其导入，使用同一发行版的 Lean 内核。
+[Audit.lean](Audit.lean) 另行核对实体文件、模块、定理的证明体、占位项、重名声明和到主定理的依赖。它拒绝项目公理。编译器为递归和归纳类型产生的三个执行辅助声明在这里单列，并检查项目的其余声明均不引用它们。另查 `fare` 与 `treeFare` 两个逻辑定义的安全属性。最后两条命令从空环境重放指定模块及其导入，使用同一发行版的 Lean 内核。
 
 参考 [Lean 安装指南](https://lean-lang.org/install/manual/) 与 [Mathlib 项目说明](https://leanprover-community.github.io/install/project.html)。

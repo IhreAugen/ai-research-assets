@@ -34,7 +34,8 @@ run_cmd do
       if ci.isAxiom then throwError "axiom: {a} in {n}"
       if ci.isUnsafe || ci.isPartial then
         -- 编译器产生的执行实现。下文还要排除任何证明对它们的引用。
-        unless #[`BKP.Tree.Paired.fare._unsafe_rec,
+        if ci.isTheorem then throwError "unsafe or partial theorem: {a}"
+        unless #[`BKP.Tree.Paired.fare._unsafe_rec, `BKP.Tree.Paired.treeFare._unsafe_rec,
             `BKP.Tube.System.Capped.ctorIdx._impl].contains a do
           throwError "inspect new implementation stub {a} in {n}"
         generated := generated.insert a
@@ -55,6 +56,10 @@ run_cmd do
           throwError "{a} depends on {ax}"
       data := data.insert a ci
       owner := owner.insert a n
+  -- 自递归的实现另留给代码生成。两个逻辑定义本身必须是普通的、内核已检的定义。
+  for root in [``BKP.Tree.Paired.fare, ``BKP.Tree.Paired.treeFare] do
+    let some (.defnInfo d) := data[root]? | throwError "not a definition: {root}"
+    unless d.safety == .safe do throwError "not a safe definition: {root}"
   for (name, ci) in data do
     if !generated.contains name then
       for x in ci.getUsedConstantsAsSet do

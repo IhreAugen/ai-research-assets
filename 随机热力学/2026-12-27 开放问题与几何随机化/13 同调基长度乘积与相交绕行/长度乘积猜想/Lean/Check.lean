@@ -356,6 +356,51 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Original.pair_bound
 #print axioms BKP.Original.conjecture_3_9
 
+#print axioms BKP.Pair.product_basis_once
+#print axioms BKP.Pair.sum_basis_once
+#print axioms BKP.Paper.no_torsion
+#print axioms BKP.Paper.sign_of_single_meeting
+#print axioms BKP.PaperTree.conversion
+#print axioms BKP.PaperTree.after_lifting
+#print axioms BKP.PaperTree.weighted_tree
+#print axioms BKP.PaperTree.Forest.spanning
+#print axioms BKP.PaperTree.short_cycle
+#print axioms BKP.PaperTree.payment
+#print axioms BKP.PaperTree.refinedCost_eq
+#print axioms BKP.PaperTree.expectation
+#print axioms BKP.PaperTree.shortest_distance
+#print axioms BKP.PaperTree.all_legs
+#print axioms BKP.PaperSurface.attained_mod_two
+#print axioms BKP.PaperSurface.attained_integer
+#print axioms BKP.PaperSurface.shorten_all
+#print axioms BKP.PaperSurface.halves
+#print axioms BKP.PaperSurface.ball
+#print axioms BKP.PaperSurface.surface_graph
+#print axioms BKP.PaperSurface.surface_segments
+#print axioms BKP.PaperSurface.relative_approximation
+#print axioms BKP.PaperSurface.finite_contacts
+#print axioms BKP.PaperSurface.cap_kernel
+#print axioms BKP.PaperSurface.cap_relative
+#print axioms BKP.PaperSurface.cap_boundary_image
+#print axioms BKP.PaperSurface.rim_projection
+#print axioms BKP.PaperSurface.interior_bijective
+#print axioms BKP.PaperSurface.boundary_component
+#print axioms BKP.PaperSurface.boundary_chart
+#print axioms BKP.PaperSurface.lift
+#print axioms BKP.PaperSurface.cut
+#print axioms BKP.PaperSurface.area
+#print axioms BKP.PaperSurface.core
+#print axioms BKP.PaperAssembly.projection
+#print axioms BKP.PaperAssembly.normalized_63
+#print axioms BKP.PaperAssembly.Six.realization
+#print axioms BKP.Tube.System.Comparison.paper_candidates
+#print axioms BKP.Tube.System.Comparison.paper_simple
+#print axioms BKP.Tree.Paired.Boundary.Projected.mark_basis
+#print axioms BKP.Coarea.Motion.Geometry.chosen_bases
+#print axioms BKP.Coarea.Oriented.IntegralRows.seam_basis
+#print axioms BKP.Coarea.Oriented.CorePair.paper_abs
+#print axioms BKP.Tree.Paired.SignedPassage.paper_det
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in
