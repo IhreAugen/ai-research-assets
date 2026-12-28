@@ -1,0 +1,40 @@
+{
+  "half_excess_cut": "383/10000",
+  "bernstein": {
+    "small_contacts": {
+      "degrees": [
+        5,
+        4,
+        4
+      ],
+      "boxes": 8,
+      "count": 1200,
+      "zero": 140,
+      "minimum_positive": "8851/10000000"
+    },
+    "zero_middle": {
+      "degrees": [
+        5,
+        4
+      ],
+      "boxes": 4,
+      "count": 120,
+      "zero": 31,
+      "minimum_positive": "353/1600000"
+    },
+    "zero_contact": {
+      "degrees": [
+        5,
+        4
+      ],
+      "boxes": 4,
+      "count": 120,
+      "zero": 31,
+      "minimum_positive": "2891/6400000"
+    }
+  },
+  "F1": "1/2",
+  "F2": "7/16",
+  "F3": "6 - 5*sqrt(5)/2",
+  "endpoint_drop": "-1/4 + sqrt(5)/4"
+}

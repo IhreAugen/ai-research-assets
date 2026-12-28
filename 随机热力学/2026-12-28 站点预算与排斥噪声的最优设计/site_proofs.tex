@@ -1,0 +1,851 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\hs}{\widehat s}
+\newcommand{\Uv}{\widehat U}
+\newcommand{\scrD}{\mathcal D}
+\newcommand{\Dom}{\mathcal T}
+\newcommand{\Lstar}{\mathcal L}
+\newcommand{\Ustar}{\mathcal U}
+\newcommand{\Mstar}{\mathcal M}
+\newcommand{\such}{\mathrel{:}}
+\begin{document}
+\title{Proofs and certificates for the minimum current noise of an exclusion network}
+\date{Supplementary research draft for internal review, December 2026}
+\begin{abstract}
+We optimize the zero-frequency variance of the current in a boundary-driven symmetric exclusion process. Sections I--IV prove that any optimum at fixed site count and throughput is a path with positive resistances. The proof includes the case of coincident stationary densities, where the pair problem becomes singular in path coordinates. Sections V--VI solve the first five design problems, including a rational isolation of the last two optima. Sections VII--IX prove a dual characterization of the limiting cost, construct trial profiles and verify two independent bounds on the limit. The last section records reproducibility checks. All assertions concern the model specified here.
+\end{abstract}
+\maketitle
+
+\section{Current measurement and the pair energy}
+\label{sec:pair}
+
+\subsection{Dynamics and normalization}
+
+There are $n\ge1$ bulk sites $V$ and two fixed reservoir vertices, called pins. Edges have positive finite exchange rates $c_{ij}=c_{ji}$ and missing edges have rate zero. The graph is connected, with no pin-to-pin edge. Rates of parallel edges add. Each edge has an independent Poisson clock. A ring exchanges the occupations $\eta_i,\eta_j\in\{0,1\}$ at two bulk sites. On an edge between a pin and $i$ a ring replaces $\eta_i$ by an independent Bernoulli sample with the density of that pin. There is no dynamical state at a pin. The two pin densities are $a$ and $b$, with $a>b$. For full bias they are $1$ and $0$.
+
+Each component induced by the bulk touches a pin. A component allowing both additions and removals has an irreducible chain. To reach the empty configuration one can move a nearest particle along a vacant path to an exit and repeat. The time-reversed construction with an entrance can build any target. A component allowing only one sign has a unique absorbing state. We take stationary expectations. Under time reversal occupations are even, and net transfers are odd. At full bias the reverse dynamics under the same controls need not allow a reversed path. The following calculation uses no finite entropy assumption.
+
+Let $h$ have values one and zero on the two pins and be harmonic in $V$,
+\begin{equation}
+ \sum_j c_{ij}(h_i-h_j)=0.
+\end{equation}
+Then $0\le h_i\le1$ and the mean occupation is $\rho_i=b+(a-b)h_i$. These follow by the maximum principle and the steady one-site equations. Define $d_e=|h_i-h_j|$ on each edge $e=ij$ and
+\begin{equation}
+ C_p=\sum_e c_e d_e^p,\qquad G=C_2>0.
+\end{equation}
+Every edge is counted once. Summing by parts gives
+\begin{equation}
+ \sum_{ij} c_{ij}(h_i-h_j)(v_i-v_j)=G(v_+-v_-)
+ \label{eq:sbp}
+\end{equation}
+for any vertex values $v$ with pin values $v_+,v_-$. Taking $v_i=\one\{h_i>t\}$ shows that each cut of voltage $t\in(0,1)$ carries current $G$ with every crossing oriented toward the lower voltage. In particular
+\begin{equation}
+ \sum_e c_e d_e\int_{\min h_e}^{\max h_e} B(x)\,\dd x
+ =G\int_0^1 B(x)\,\dd x
+ \label{eq:cut}
+\end{equation}
+for integrable $B$, where the bounds on the left are the two endpoint voltages. A bulk site with $h_i=0$ or $1$ has neighbors only at the same voltage. The component containing such a site touches only the corresponding pin.
+
+\subsection{The variance identity}
+
+Let $Q_T$ count net entry from the high pin. Its mean rate is $G(a-b)$. Weight each actual transfer $i\to j$ by $h_i-h_j$ and sum to get $Y_T$. Conservation gives
+\begin{equation}
+ Y_T=Q_T-\sum_{i\in V}h_i[\eta_i(T)-\eta_i(0)] .
+\end{equation}
+In each configuration its drift is $G(a-b)$ by Eq.~\eqref{eq:sbp} with $v_i=\eta_i$ and pin values $a,b$. The centered $Y_T$ is a martingale. Its bracket has stationary mean rate
+\begin{equation}
+ V=\sum_e c_e d_e^2
+   [\rho_i+\rho_j-2\rho_i\rho_j-2\Cov(\eta_i,\eta_j)] ,
+ \label{eq:bracket}
+\end{equation}
+using zero covariance with a pin. Bounded storage and Cauchy--Schwarz imply $\lim_{T\to\infty}\Var Q_T/T=V$. All long-time limits are taken for a fixed finite graph. This harmonic counting method is related to Refs.~\cite{BDL,ABDS,BD}.
+
+Use unordered distinct pairs of bulk sites. For an array $u_{ij}=u_{ji}$ set $u_{ij}=0$ if a pin occurs. There are no diagonal entries. The matrix
+\begin{align}
+ (Ku)_{ij}={}&\sum_{k\ne j} c_{ik}(u_{ij}-u_{kj})
+             +\sum_{k\ne i} c_{jk}(u_{ij}-u_{ik})
+ \label{eq:K}
+\end{align}
+is minus the two-particle generator with forbidden collisions, killed when either coordinate hits a pin. We set $c_{ii}=0$. It is positive definite since every pair has a route to killing. For example, move a coordinate of smallest distance to a pin along a shortest path. The inverse is entrywise nonnegative by integration of the killed transition probabilities. Empty pair spaces cause no problem.
+
+The steady equation for $M_{ij}=\E(\eta_i\eta_j)$ uses the same two sums with boundary data equal to the product of means. A clock between $i$ and $j$ exchanges their values without changing the product. For two independent coordinates, the generator applied to $\rho_i\rho_j$ vanishes. Removing the two moves onto the partner removes $c_{ij}(\rho_i-\rho_j)^2$ from this generator. Consequently, with $s_{ij}=c_{ij}d_{ij}^2$ for bulk pairs,
+\begin{equation}
+ -\Cov(\eta_i,\eta_j)=(a-b)^2U_{ij},\qquad KU=s .
+ \label{eq:cov}
+\end{equation}
+The use of two-particle duality and nonpositive covariances for exclusion has established precedents \cite{FRS,AFC}.
+
+For $P(z)=z^2-2z^3/3$ the secant identity
+\begin{equation}
+ x+y-2xy=\frac{P(x)-P(y)}{x-y}+\tfrac23(x-y)^2
+\end{equation}
+extends to $x=y$. Insert it with $x=\rho_i,y=\rho_j$ in Eq.~\eqref{eq:bracket}, then apply Eq.~\eqref{eq:sbp}. The secant part is $G[P(a)-P(b)]/(a-b)$. It follows that
+\begin{align}
+ V/G&=a(1-a)+b(1-b)+(a-b)^2F,\nonumber\\
+ F&=\tfrac13+\frac{2}{G}\left(\frac{C_4}{3}+s^\T U\right).
+ \label{eq:F}
+\end{align}
+In particular $F$ is the variance to mean ratio at full bias. This identity was used for different questions in Ref.~\cite{prev}. A common rate rescaling leaves $F$ invariant. From here on take $G=1$ and use
+\begin{align}
+ A&=(F-1/3)/2=\max_u\Phi(u),\nonumber\\
+ \Phi(u)&=\frac{C_4}{3}+2s^\T u
+ -\sum_{e=ij}c_e\sum_{k\in V\setminus\{i,j\}}(u_{ik}-u_{jk})^2 .
+ \label{eq:Phi}
+\end{align}
+The unique optimizer is $U$. The absence of a factor of two in the energy follows by listing each pair edge with its stationary spectator $k$ once. For pin edges all jumps are killing terms.
+
+\subsection{Two routes with identical voltages}
+
+Number the pins $0,3$ in increasing voltage order. Set $c_{01}=c_{12}=3(1-t)$, $c_{23}=3$, $c_{02}=3t/2$ with $0\le t<1$. An edge of rate zero is omitted. At $h_1=1/3,h_2=2/3$ the currents on bonds $01,12,23,02$ are $1-t,1-t,1,t$. Hence $G=1$. The only bulk pair has $K=6-3t/2$, $s=(1-t)/3$, and the local moment is $C_4=(1+2t)/9$ for the network. Substitution gives
+\begin{equation}
+ F(t)=4/9+t/[3(4-t)] .
+\end{equation}
+At $t=1$ the first site disconnects and the displayed expression specifies only a one-sided limit.
+
+\section{Serializing the current at fixed voltages}
+\label{sec:serial}
+
+Order the bulk by $h$ and give the pins labels $0,n+1$. Write $r_i=h_{i+1}-h_i$, $0\le i\le n$. With all $r_i>0$, the unique serial path with these voltages and $G=1$ has rates $1/r_i$. Call the value of $A$ on this path $A(r)$.
+
+\subsection{An identity for splitting a voltage drop}
+
+For edges $ij$ with $h_i<h_j$ write $d=h_j-h_i$ and
+\begin{equation}
+ L_{ij}=\tfrac13d^3+2d\,u_{ij}
+       -d^{-1}\sum_{k\in V\setminus\{i,j\}}(u_{ik}-u_{jk})^2 .
+\end{equation}
+Its contribution to $\Phi$ is $c_{ij}d L_{ij}$. Insert a site $m$ with $h_i<h_m<h_j$. Let $a=h_m-h_i$, $b=h_j-h_m$ and $d=a+b$. Then
+\begin{align}
+ &L_{ij}-L_{im}-L_{mj}
+ =\frac{d}{ab}\left[\left(Z-\frac{aX+bY}d+ab\right)^2\right.\nonumber\\
+ &\hspace{8mm}\left.{}+
+ \sum_{k\in V\setminus\{i,m,j\}}
+ \left(u_{mk}-\frac{b u_{ik}+a u_{jk}}d\right)^2\right],
+ \label{eq:split}
+\end{align}
+where $X=u_{im}$, $Y=u_{mj}$ and $Z=u_{ij}$. Indeed, an external spectator contributes the difference between two series costs and the single cost for $d$. The other terms sum to
+\begin{align}
+ &abd+2(dZ-aX-bY)\nonumber\\
+ &\quad+\frac{(Z-Y)^2}{a}+\frac{(X-Z)^2}{b}
+ -\frac{(X-Y)^2}{d}.
+\end{align}
+A term with a pin as the spectator vanishes because both of its entries are zero. Completing the square gives Eq.~\eqref{eq:split}. The comparison uses the source and fourth moment alongside the exchange energies. For a related comparison of Dirichlet forms see Ref.~\cite{chen}.
+
+Recursively split each edge through all intervening sites at the same current $c_{ij}d$. This is a comparison of the objective at a common trial array. Each consecutive gap ends up with current one by Eq.~\eqref{eq:cut}. Thus the original $\Phi$ dominates its path counterpart. Evaluating at the path optimizer proves $A\ge A(r)$ when all gaps are positive.
+
+\subsection{Strictness at distinct voltages}
+
+\begin{lemma}\label{lem:strict}
+With all gaps positive, equality requires that every edge be between consecutive vertices.
+\end{lemma}
+
+\begin{proof}
+If any edge skips a site, splitting it successively at the next site produces at least one consecutive triple $i,m,j$ with $m=i+1,j=m+1$. Equality forces all the squares for this triple to vanish at $u=U$ of the path. Use $M_{kl}=h_kh_l-U_{kl}$ on distinct vertices including the pins. This is the full-bias two-point function. Its two-coordinate equation has zero generator on bulk pairs with the collision moves deleted.
+
+For fixed external $k$ the vanishing spectator square says that the dependence $i,m,j\mapsto M_{\cdot k}$ is linear in voltage across the triple. The part of the harmonic equation moving $m$ at $(m,k)$ is therefore zero. The part moving $k$ must vanish too. Hence $M_{m,k}$ is linear in $h_k$ on each of $0\le k\le i$ and $j\le k\le n+1$. The central square gives
+\begin{equation}
+ \frac{M_{mj}-M_{ij}}{a}
+ =\frac{M_{ij}-M_{im}}{b}=\tau ,
+ \label{eq:slopes}
+\end{equation}
+because $Z-(aX+bY)/d+ab=(aM_{im}+bM_{mj})/d-M_{ij}$. At the adjacent pair $(i,m)$ the allowed moves are $i$ to the left and $m$ to the right. Their sum in the harmonic equation makes the slope of the left segment equal to $\tau$. The right segment similarly has slope $\tau$ by the equation at $(m,j)$. When a segment is a pin alone the corresponding endpoint formula below still holds. We have
+\begin{equation}
+ M_{im}=\tau h_i,\qquad M_{mj}=h_m-\tau(1-h_j).
+\end{equation}
+Equation~\eqref{eq:slopes} also gives $M_{mj}-M_{im}=d\tau$, hence $\tau=h_m$. This makes the covariance zero on the two adjacent pairs.
+
+For $n\ge2$ at least one of these pairs is in the bulk. The two-particle path graph before killing is connected since each pair can be moved toward $(1,n)$ without collision. Every adjacent bulk pair carries a strictly positive source. Therefore $U=K^{-1}s>0$ on all bulk pairs, a contradiction. For $n=1$ an edge skipping the site would be a prohibited pin-to-pin edge.
+\end{proof}
+
+\section{A compact optimization over paths}
+\label{sec:flow}
+
+\subsection{A flow with fixed divergence}
+
+For positive gaps, a path has $C_4=\sum r_i^3$, and $s_{ij}=r_i$ at $j=i+1$, zero otherwise. Orient an arc from pair $(i,j)$, $1\le i<j\le n$, west to $(i-1,j)$ and one north to $(i,j+1)$. A target at a pin represents killing. Let $w_{ij}$ and $b_{ij}$ be the two signed currents, with arc resistances $r_{i-1}$ and $r_j$ respectively. Let $B$ be the incidence matrix with positive sign at the source of the arc, negative at its target and no rows for killing. If $R$ is the diagonal arc resistance matrix, then $K=BR^{-1}B^\T$. Hence
+\begin{equation}
+ s^\T U=\min_{BJ=s}J^\T R J.
+ \label{eq:thomson}
+\end{equation}
+Here $J$ collects the two sets of arcs. In fact $J_*=R^{-1}B^\T U$ is feasible and the cross term with every divergence-free current vanishes. The same calculation applies after reversing any subset of orientations.
+
+Use a triangular array $\psi_{kl}$, $0\le k<l\le n$, with fixed boundary values $\psi_{i-1,i}=h_i$ for $1\le i\le n$. Set
+\begin{align}
+ w_{ij}&=\psi_{i-1,j}-\psi_{i-1,j-1},\nonumber\\
+ b_{ij}&=\psi_{i,j}-\psi_{i-1,j}.
+ \label{eq:curl}
+\end{align}
+The sum of the two outgoing terms is $\psi_{i,j}-\psi_{i-1,j-1}$. This equals the sum of incoming terms when $j>i+1$, or $h_{i+1}-h_i=r_i$ when $j=i+1$. All flows of divergence $s$ have this form. The array is recovered from the west currents by summing along each row from its fixed value. The number of free entries is $n(n-1)/2$. This is the dimension of the affine space of feasible currents because $B$ has full row rank and the number of arcs is twice the number of pairs. The statement includes $n=1$ with empty arc space.
+
+Substituting gives
+\begin{align}
+ A(r)&=\min_\psi\cE(r,\psi),\nonumber\\
+ \cE(r,\psi)&=\sum_{k=0}^n\frac{r_k^3}{3}
+       +\sum_{k<l<n} r_k(\psi_{k,l+1}-\psi_{k,l})^2\nonumber\\
+ &\hspace{17mm}+\sum_{k+1<l\le n}r_l(\psi_{k+1,l}-\psi_{k,l})^2 .
+ \label{eq:flow}
+\end{align}
+The first indices in the two sums start at zero. The constraints on $\psi$ are linear in $r$. Clipping the free entries to $[0,1]$ cannot increase any term. Equation~\eqref{eq:flow} therefore defines a continuous function on the closed simplex $\Delta_n=\{r_i\ge0,\sum r_i=1\}$. A minimum exists. Currents on arcs of zero resistance may be nonunique.
+
+\subsection{Ties and the limiting pair potential}
+
+Choose positive $r^{(l)}\to r\in\Delta_n$. On path $r^{(l)}$ the array $U^{(l)}$ is the maximizer in Eq.~\eqref{eq:Phi}. The pair energy dominates the unit-rate path energy since $r_i^{(l)}\le1$. The latter is positive definite and $s^{(l)}$ is bounded. It follows from $(U^{(l)})^\T K^{(l)}U^{(l)}=(s^{(l)})^\T U^{(l)}$ that the optimizers and their energies are bounded, with constants allowed to depend on $n$.
+
+In any limit $U_{ik}=U_{i+1,k}$ for all legal spectators $k$ if $r_i=0$. At a pin such a constraint imposes zero. Let $\mathcal H_r$ be this subspace, and remove from the path maximand the terms for the zero gaps. The remaining expression is denoted by $\Phi_r$. Its quadratic energy on $\mathcal H_r$ still dominates the unit-rate form. Testing each fixed $u\in\mathcal H_r$ gives a lower bound on $\lim A(r^{(l)})$. Dropping the nonpositive energy terms on the vanishing gaps along a convergent subsequence gives the reverse inequality. Thus
+\begin{equation}
+ A(r)=\max_{u\in\mathcal H_r}\Phi_r(u)
+ \label{eq:restricted}
+\end{equation}
+with a unique maximizer $U$, which is nonnegative by passage to the limit. If $J$ is any minimizing flow in Eq.~\eqref{eq:thomson} at $r$, then $R J=B^\T U$. Indeed $BJ=s$, the potential drops on zero arcs vanish, and subtracting the minimum leaves the sum of weighted squared deviations from Ohm's law on positive arcs. In particular, diversions of current on zero arcs are free if all balances are preserved.
+
+Call each equal-voltage block a layer. Adjacent transpositions generate all permutations of a layer. The subspace $\mathcal H_r$ consists exactly of the arrays invariant under these permutations, zero on pairs containing a site tied to a pin. For a layer meeting a pin this also follows by transporting a member of a pair toward the pin without passing its partner. An edge inside a layer has zero energy on these arrays. Two edges with endpoints in the same respective layers make identical contributions per unit current, by permuting spectators as well as endpoints.
+
+Consider now any network with these ordered voltages. No current-carrying edge touches a pin-tied bulk site. Apply Eq.~\eqref{eq:split} on $\mathcal H_r$ through one representative of each intervening distinct layer, choosing the actual pin at either extreme. Each nonzero gap carries total current one. Every term on an edge with zero drop vanishes on $\mathcal H_r$. We obtain $\Phi(u)\ge\Phi_r(u)$ there, hence $A\ge A(r)$ even for repeated voltages.
+
+\subsection{An attaining graph at fixed densities}
+
+Provided at least one bulk layer is strictly between the pins, form a layered graph. Join each pair of successive layers of sizes $l,m$ separated by positive voltage $d$ by all $lm$ edges, each of rate $1/(lmd)$. Count a boundary layer as just the pin and join each extra pin-tied site only to its own pin, at rate one. Kirchhoff's law holds with total current one and the specified $h$. The pair maximizer is invariant under permutations within a layer by uniqueness. Its entries involving the extra sites vanish since those sites have deterministic occupations. Thus it lies in $\mathcal H_r$, and the original energy on that subspace equals the path energy. This realizes $A(r)$ with finite rates.
+
+The exceptional simplex vertices have all sites at pin voltages and one gap equal to one. Equation~\eqref{eq:restricted} gives $A=1/3$ there. These vertices would require a direct pin-to-pin edge to transmit current. They cannot minimize since even one active site at voltage $1/2$ with all others pin-tied gives $A=1/12$. Hence
+\begin{equation}
+ F_n=\frac13+2\min_{r\in\Delta_n}A(r) .
+ \label{eq:global}
+\end{equation}
+Both existence and optimization over all topologies are included in this equality.
+
+\subsection{An elementary finite accuracy bound}
+
+Hold the free entries of a clipped array fixed when changing $r$ to $r'$. All fixed entries change by at most $\delta=\norm{r'-r}_1$. The change in the cubic sum is at most $\delta$. Each resistance weights at most $n-1$ squared differences in Eq.~\eqref{eq:flow}, each at most one. The coefficient changes therefore cost at most $(n-1)\delta$. At most two terms for a given coefficient touch the fixed diagonal, each at only one endpoint. Changing the fixed entries costs at most $4\delta$ after summing the weights. Interchanging the two optimizing arrays proves
+\begin{equation}
+ |A(r')-A(r)|\le(n+4)\norm{r'-r}_1 .
+ \label{eq:lips}
+\end{equation}
+Rounding the $n$ cumulative voltages to the nearest multiples of $1/m$ preserves order and gives $\delta\le n/m$. The minimum of $A$ on that grid differs from the continuum minimum by at most $(n+4)n/m$. Rational elimination in Eq.~\eqref{eq:restricted} evaluates each grid point. This is a finite algorithm for any $n$ and target tolerance. Its cost in dimension is high.
+
+\section{Why every optimal resistance is positive}
+\label{sec:ties}
+
+\subsection{Removing a site held at a pin}
+
+Suppose a minimum has a site at a pin voltage. We may use the layered realization. If there is only one interior layer, say at $x$, the source $s$ vanishes and $C_4=x^3+(1-x)^3\ge1/4$. Then $F\ge1/2$. Since $n\ge2$, the two-site choice $(3/8,1/4,3/8)$ with all remaining sites at pins gives $7/16$, as checked below.
+
+Otherwise there is an active interior edge $ij$ with $s_{ij}>0$. Use one of the pin-tied sites as a leaf attached to $i$ instead, with any positive rate. This leaves the old voltages, current and sources unchanged. Removing the original passive site leaves the old $A$ unchanged. In Eq.~\eqref{eq:Phi}, the extra terms upon attaching the leaf are nonpositive energies. Equality would require the old optimizer on all old pairs and zero extra energy. For a fixed leaf as spectator, the extra energy includes the one-site Dirichlet energy over the entire old graph with the pins held at zero. Thus all pairs involving the leaf would have zero potential. The jump across the new edge with spectator $j$ would then require $U_{ij}=0$, impossible by $s_{ij}>0$ and positivity of the diagonal of $K^{-1}$. The modification is a strict improvement. This argument also gives $F_{n+1}<F_n$ for all $n\ge1$, using the explicit first two values and $F_n\le7/16$ for $n\ge2$.
+
+\subsection{Directional cost including a source change}
+
+It remains to consider a path on the closed simplex with $r_0,r_n>0$. Reorient every pair arc toward the smaller index of the moving coordinate. Write $J_{i,k}$ for current across gap $i$ from $(i+1,k)$ to $(i,k)$, with $k\in V\setminus\{i,i+1\}$. In this orientation
+\begin{align}
+ J_{j-1,k}-J_{j,k}+J_{k-1,j}-J_{k,j}&=s_{jk},
+ \label{eq:div}\\
+ r_i J_{i,k}&=U_{i+1,k}-U_{i,k}
+ \label{eq:ohm}
+\end{align}
+at an optimum, with forbidden arcs omitted in Eq.~\eqref{eq:div}. Signs in the first equation correspond to net outflow. In particular an adjacent pair has no arc moving either coordinate onto the other.
+
+Let $v$ be a direction of zero sum with $r+\eps v$ feasible for small positive $\eps$. Choose any fixed flow $T$ of divergence $\dot s_{j,j+1}=v_j$, zero on other pairs, possible by full row rank. For any optimal $J$ the current $J+\eps T$ is feasible at the perturbed profile. In the first-order cost, Eq.~\eqref{eq:ohm} implies $\sum_{i,k}r_iJ_{i,k}T_{i,k}=U^\T\dot s$. Including the cubic term,
+\begin{align}
+ A(r+\eps v)&\le A(r)+\eps\sum_{i=0}^n v_i g_i+O(\eps^2),\nonumber\\
+ g_i&=r_i^2+2U_{i,i+1}+\sum_{k\in V\setminus\{i,i+1\}}J_{i,k}^2.
+ \label{eq:direction}
+\end{align}
+The pair potential involving a pin is zero. In the interior the inequality gives the derivative, either by differentiating the nonsingular system or by using both signs of $v$. At a tie we need only the upper estimate for one carefully chosen flow.
+
+\subsection{Constructing the test current across a tied block}
+
+Let $B_0=\{p,\ldots,q\}$ be a maximal layer of size $m=q-p+1\ge2$ at an interior voltage. Its positive interface gaps are $a=r_{p-1}$ and $b=r_q$. Write $w$ for the common value of $U$ on pairs inside $B_0$, and $\ell,z$ for its values on a pair from $B_0$ and the preceding or following layer. Use zero if that layer is a pin. Summing Eq.~\eqref{eq:div} over pairs inside $B_0$ cancels all internal arcs. The remaining $m-1$ equal terms on each side give
+\begin{equation}
+ \tau=\frac{w-\ell}{a}=\frac{z-w}{b}.
+ \label{eq:tau}
+\end{equation}
+Thus on either interface the current with any allowed spectator in $B_0$ is $\tau$. Set every current crossing an internal gap with a legal spectator in $B_0$ to $\tau$ as well. This solves all balances within the block, including adjacent pairs since the two missing terms cancel.
+
+We specify the remaining currents crossing internal gaps. Keep the currents fixed by Eq.~\eqref{eq:ohm} on all positive gaps. For each exterior bulk site $k$ put
+\begin{equation}
+ L_k=J_{p-1,k},\qquad R_k=J_{q,k},
+\end{equation}
+with the following two replacements when an entry is absent,
+\begin{equation}
+ L_{p-1}=\tau-a\quad(p>1),\qquad
+ R_{q+1}=\tau+b\quad(q<n).
+ \label{eq:fake}
+\end{equation}
+These are auxiliary entries for the interpolation only. For any exterior layer $C$ of bulk sites, let $\bar L_C,\bar R_C$ be the two averages. Set
+\begin{align}
+ J_{i,k}&=(1-\theta_i)\bar L_C+\theta_i\bar R_C,\qquad k\in C,\nonumber\\
+ \theta_i&=(i-p+1)/m,\qquad p\le i<q.
+ \label{eq:interpolate}
+\end{align}
+
+\begin{lemma}\label{lem:complete}
+The prescribed currents can be completed on other zero gaps to an optimal flow at $r$.
+\end{lemma}
+
+\begin{proof}
+For $j\in B_0$, $k\in C$, formally include in Eq.~\eqref{eq:div} the missing interface entries from Eq.~\eqref{eq:fake} and also $J_{p-1,p}=J_{q,q}=\tau$ when needed. The extended divergence must be zero. Indeed at the pair $\{p-1,p\}$ this adds $(\tau-a)-\tau=-a$ to an actual divergence $a$. At $\{q,q+1\}$ it adds $\tau-(\tau+b)=-b$ to $b$. All other such pairs already have zero source.
+
+When summed over $k\in C$, the second coordinate contributes
+\begin{equation}
+ \sigma_C=J_{\min C-1,j}-J_{\max C,j},
+ \label{eq:sigma}
+\end{equation}
+independent of $j\in B_0$. These two boundary gaps are positive. The convention assigning $\tau$ agrees with Eq.~\eqref{eq:tau} also when $C$ is adjacent to $B_0$. Aggregating over all $j\in B_0$ in any feasible optimal flow now shows
+\begin{equation}
+ |C|(\bar L_C-\bar R_C)+m\sigma_C=0 .
+ \label{eq:balance}
+\end{equation}
+With Eq.~\eqref{eq:interpolate} the first-coordinate divergence summed over $C$ at each fixed $j$ is $|C|(\bar L_C-\bar R_C)/m$, including the first and last $j$. Thus the remaining deviations on $C$ have zero sum at each $j$. They can be routed along the consecutive zero gaps of $C$ with spectator $j$ by partial summation. For $|C|=1$ no correction is necessary.
+
+These modifications act only on pairs with at least one coordinate in $B_0$ and on zero-cost arcs. Other pairs may keep their original currents. After discarding the fictitious entries all actual source balances hold. Positive-resistance currents are unchanged, proving optimality.
+\end{proof}
+
+\subsection{Strict improvement}
+
+For $p\le i<q$ put $\theta=\theta_i$ and open the zero gap $i$ in direction
+\begin{equation}
+ v=e_i-(1-\theta)e_{p-1}-\theta e_q .
+\end{equation}
+Using only the actual currents in Eq.~\eqref{eq:direction}, put $H=2w+(m-2)\tau^2$. Direct summation gives
+\begin{align}
+ g_{p-1}&=H+\sum_{k\notin B_0}L_k^2+\one_{\{p=1\}}(\tau-a)^2,\nonumber\\
+ g_q&=H+\sum_{k\notin B_0}R_k^2+\one_{\{q=n\}}(\tau+b)^2,\nonumber\\
+ g_i&=H+\sum_C |C|\big[(1-\theta)\bar L_C+\theta\bar R_C\big]^2 .
+ \label{eq:threecost}
+\end{align}
+The first two sums are over exterior bulk sites. For example, $a^2+2\ell+(m-1)\tau^2=H+(\tau-a)^2$. This explains why both the local term and the change of source must be retained at the interfaces.
+
+\begin{proposition}\label{prop:tie}
+For this flow $g_i<(1-\theta)g_{p-1}+\theta g_q$.
+\end{proposition}
+
+\begin{proof}
+The non-strict inequality follows from Jensen first within each $C$ and then between the two sides. Equality would force $L_k=R_k$ with both constant on each $C$, and all pin remainders in Eq.~\eqref{eq:threecost} zero. Equation~\eqref{eq:balance} gives $\sigma_C=0$ on every exterior layer. For fixed spectator $j\in B_0$, the interface slopes of $U_{\cdot,j}$ along the exterior layers are thus identical on entering and leaving each layer. The innermost ones equal $\tau$ by Eq.~\eqref{eq:tau}. The argument propagates to both pins. If there is no exterior layer on one side, Eq.~\eqref{eq:tau} already gives that pin slope. The value at the common voltage $h_p$ must consequently satisfy
+\begin{equation}
+ w=\tau h_p=-\tau(1-h_p).
+\end{equation}
+This gives $w=\tau=0$ and $\ell=z=0$. If $p=1$ the left remainder is then $a^2>0$. If $p>1$, $L_{p-1}=-a<0$ but $R_{p-1}=(U_{q+1,p-1}-\ell)/b\ge0$. Both possibilities contradict equality.
+\end{proof}
+
+The first-order decrease in Eq.~\eqref{eq:direction} excludes every interior tie, even with simultaneous ties elsewhere. The compact minimum in Eq.~\eqref{eq:global} therefore has all gaps positive. Lemma~\ref{lem:strict} forces every globally optimal graph to be serial. This settles topology without requiring uniqueness of the positive profile.
+
+\section{Uniform contacts and the first three optima}
+\label{sec:small}
+
+\subsection{First variation at the homogeneous chain}
+
+Write $N=n+1$ and take $r_i=1/N$. In the path equation $KU=s$ the solution
+\begin{equation}
+ U_{ij}=\frac{i(N-j)}{nN^2},\qquad i<j
+\end{equation}
+vanishes on the pins. Away from adjacency each coordinate is linear. At adjacency the two remaining differences times $N$ sum to $1/N$. Substitution gives $F=1/3+1/(3N)$, consistent with the open chain current result \cite{DDR}. Equation~\eqref{eq:direction} now reads
+\begin{align}
+ g_i={}&\frac{1}{N^2}+\frac{2i(n-i)}{nN^2}\nonumber\\
+ &+\frac{1}{n^2N^2}\left(\sum_{k=1}^{i-1}k^2+
+                              \sum_{k=1}^{n-i-1} k^2\right),\\
+ g_i-g_0&=\frac{i(n-i)}{n^2 N}.
+ \label{eq:gradient}
+\end{align}
+Empty sums vanish. As $g_0=g_n$, a transfer of resistance $\eps$ from any interior bond $i$ to either contact strictly lowers $F$ by $2\eps i(n-i)/(n^2 N)+O(\eps^2)$. Smoothness in the positive orthant follows by matrix inversion. At any interior optimum all $g_i$ agree. Their common value is $3A$ by homogeneity of the cubic cost under simultaneous scaling of all resistances and source currents. Here the extension off the simplex is the polynomial minimum of Eq.~\eqref{eq:flow} with scaled boundary data.
+
+\subsection{One and two sites}
+
+One site contributes $A=[x^3+(1-x)^3]/3$ and has the unique optimum $x=1/2$, giving $F_1=1/2$. With two sites put $r=(a,b,c)$ and $u=(a-c)/2$. At $b<1$ the flow from a single pair divides between the two contacts. Thus
+\begin{align}
+ A&=\frac{a^3+b^3+c^3}{3}+\frac{acb^2}{a+c}\nonumber\\
+  &=H_2(b)+\frac{1-2b}{1-b}u^2,\qquad H_2'(b)=b-\tfrac14.
+\end{align}
+For $b\ge1/2$ the best value at fixed $b$ is attained on a face with vanishing contact, hence at least $1/12$. The vertex $b=1$ follows by continuity. For $b<1/2$ the minimum is at $u=0$. The unique profile is $(3,2,3)/8$, yielding $F_2=7/16$.
+
+\subsection{Three sites without assuming reflection symmetry}
+
+Let $r=(a,b,c,d)$ and set $x=\psi_{02}-a$, $y=\psi_{03}-a$, $z=\psi_{13}-a$. Then
+\begin{align}
+ \cE={}&\tfrac13(a^3+b^3+c^3+d^3)+a[x^2+(y-x)^2]\nonumber\\
+ &+b(z-b)^2+c(b-x)^2+d[(z-y)^2+(b+c-z)^2].
+ \label{eq:three}
+\end{align}
+Minimize the positive quadratic form in $x,y,z$ in the interior to get $A=P/D$. Here $P$ is the polynomial obtained by multiplying the minimum by
+\begin{align}
+ D=3[&a^2b+2a^2d+abc+2abd\nonumber\\
+     &+2acd+2ad^2+bcd+cd^2].
+\end{align}
+Equivalently $D$ is three times the determinant of half the Hessian in $(x,y,z)$, and $P$ is three times the determinant of the matrix of Eq.~\eqref{eq:three} on $(x,y,z,1)$. When $D=0$ at most two gaps are positive and the cubic term is at least $1/12$.
+
+Introduce $a=t+u$, $d=t-u$, $b=1/2-t+v$, $c=1/2-t-v$. The value at $u=v=0$ is
+\begin{align}
+ H(t)&=\frac{48t^3-24t^2+2t+1}{12(2t+1)},\nonumber\\
+ H'(t)&=\frac{4t(4t^2+2t-1)}{(2t+1)^2}.
+\end{align}
+It is uniquely minimized at $x_*=(\sqrt5-1)/4$. Write $H_*=H(x_*)$. The following polynomial checks suffice to exclude asymmetric improvements.
+
+First, on $t\le1/5$ and all boundary faces, $A\ge383/10000>H_*$. For completeness we specify the finite rational verification in \texttt{three.py}. Put $S=P-(383/10000)D$. Parameterize the small-contact region by
+\begin{align}
+ (a,d)&=\tfrac25 X(Y,1-Y),\nonumber\\
+ (b,c)&=(1-\tfrac25 X)(Z,1-Z),
+\end{align}
+with $X,Y,Z$ in the unit interval. For $b=0$ use $(a,d)=X(Y,1-Y)$ and $c=1-X$. For $a=0$ use $d=X$, $(b,c)=(1-X)(Y,1-Y)$. The other faces follow by reversal. Bisect each parameter interval and rescale each resulting box to the unit cube. For a polynomial with coefficient $c_k$ in the monomial basis of multidegree $d$, its tensor Bernstein coefficient indexed by $i$ is
+\begin{equation}
+ \sum_{k\le i} c_k\prod_j
+ \frac{\binom{i_j}{k_j}}{\binom{d_j}{k_j}} .
+\end{equation}
+The basis functions are nonnegative and sum to one, as follows by the binomial theorem. All coefficients of $S$ pass the nonnegative test. The small-contact region has multidegree $(5,4,4)$, with 140 zeros among 1200 coefficients. Each type of face has multidegree $(5,4)$, with 31 zeros among 120. This also gives a short exact reproduction of the sign test using the explicit quadratic form.
+
+Second, for $1/5\le t<1/2$, expansion in $u,v$ yields
+\begin{equation}
+ (4t+2)(P-DH(t))=Q_2(u,v)+Q_4(u,v),
+\end{equation}
+where subscripts indicate homogeneous degrees. With $Q_2=A_0u^2+B_0uv+C_0v^2$ one gets
+\begin{align}
+ A_0&=3t(2t+1)(6t-1)>0,\nonumber\\
+ 4A_0C_0-B_0^2
+ &=72t^2(1-2t)(40t^3+12t^2+2t-1)>0 .
+\end{align}
+The last cubic is positive at $1/5$ and increasing. On the ray $\lambda(u,v)$ to any noncentral boundary point, $0\le\lambda\le1$, $D$ is affine in $\lambda^2$ by reversal and degree. If $Q_4(u,v)\ge0$, the value is strictly greater than $H(t)$ for $0<\lambda<1$. If $Q_4(u,v)<0$, the function $P-DH_*$ is strictly concave in $\lambda^2$. It is nonnegative at both ends of the ray. It must therefore be positive at every interior noncentral point. This excludes all asymmetric optima and gives
+\begin{equation}
+ r_*=(x_*,1/2-x_*,1/2-x_*,x_*),\qquad
+ F_3=6-\frac{5\sqrt5}{2}.
+\end{equation}
+
+\section{Isolation at four and five sites}
+\label{sec:finiteproof}
+
+Here and below $\alpha_n=n(F_n-1/3)$. We give a computer-assisted proof of both value and uniqueness for $n=4,5$. All arithmetic that certifies the result is integral or rational. No assertion about convergence to a global optimum is taken from a numerical optimizer.
+
+\subsection{Eliminating the flow}
+
+Put $N_f=n(n-1)/2$ and collect the free values of $\psi$ into $z$ in lexicographic order of $(k,l)$. In Eq.~\eqref{eq:flow} use the boundary values $\psi_{i-1,i}=\sum_{k<i}r_k$. Let $T(r)$ be the symmetric matrix with
+\begin{equation}
+ \cE=(z,1)^\T T(r)(z,1).
+\end{equation}
+For every difference use its coefficient vector $b$ in the augmented coordinates and add $r_i b b^\T$ for the corresponding resistance. Add the cubic term to the last diagonal entry. Denote the free block by $T_f$ and put
+\begin{align}
+ P&=3\det T,\qquad D=3\det T_f,\nonumber\\
+ Z_\beta(r)&=2nP(r)-\beta D(r)\left(\sum_i r_i\right)^3.
+ \label{eq:Z}
+\end{align}
+On positive profiles $T_f$ is positive definite by injectivity in Eq.~\eqref{eq:curl}. By the Schur complement $A=P/D$. Thus on the simplex $Z_\beta=D(2nA-\beta)$. Both $P$ and $D$ have integer coefficients and are homogeneous of degrees $N_f+3,N_f$. These facts follow also by expanding the determinant with entries of degrees one, two and three in the free block, last column off the diagonal and last diagonal respectively.
+
+\subsection{A global exclusion and a local proof}
+
+Let $\hat r$ be a rational center with denominator $10^{26}$ in the interior simplex. The actual vectors are specified below. Take the box
+\begin{equation}
+ \mathcal B=\Delta_n\cap\{\norm{r-\hat r}_\infty\le10^{-4}\}.
+\end{equation}
+It lies strictly inside the positive orthant. Define $v=2nP(\hat r)/D(\hat r)$ and
+\begin{equation}
+ \beta_\pm=10^{-24}\big(\lfloor10^{24}v\rfloor\pm1\big).
+ \label{eq:beta}
+\end{equation}
+We verify $v<\beta_+$ and the following inequalities.
+\begin{enumerate}
+\item $Z_{\beta_+}\ge0$ on all simplex leaves outside or crossing the box. A leaf may instead be certified to lie wholly in $\mathcal B$.
+\item On $\mathcal B$, $\nabla^2 Z_\beta\succeq\mu I$ for both $\beta=\beta_\pm$. Use the first $n$ coordinates with the last coordinate dependent. The constants are $\mu=1/10$ for $n=4$ and $\mu=7/10000$ for $n=5$.
+\item $Z_{\beta_-}(\hat r)>\norm{\nabla Z_{\beta_-}(\hat r)}_2^2/(2\mu)$.
+\end{enumerate}
+Part 1 confines every global minimizer to the box by strict positivity of the optimal gaps. Part 3 and strong convexity, minimizing the quadratic lower Taylor bound, prove $Z_{\beta_-}>0$ there. Consequently $\beta_-<\alpha_n<\beta_+$. By affinity in $\beta$, Part 2 applies to $\beta=\alpha_n$. Two optima would be zeros of a strictly convex, nonnegative $Z_{\alpha_n}$ in a convex set, impossible. The optimum is unique and hence invariant under reversal.
+
+For $\hat r$ and the true optimizer $r_*$, strong monotonicity of the gradient and $\nabla Z_{\alpha_n}(r_*)=0$ give
+\begin{equation}
+ \norm{r_*-\hat r}_\infty\le
+ \frac{\sqrt n}{\mu}
+ \max_{\beta=\beta_\pm}\norm{\nabla Z_\beta(\hat r)}_2 .
+ \label{eq:loc}
+\end{equation}
+The factor $\sqrt n$ accounts for the dependent coordinate. No size of a numerical Newton step is used as an error estimate.
+
+\subsection{Arithmetic details and proof data}
+
+For Part 1, let $d=N_f+3$ and write the monomial coefficients of $Z_{\beta_+}$ after clearing a positive denominator as $c_\gamma$, $|\gamma|=d$. The numbers $c_\gamma\prod_i\gamma_i!$ are the simplex Bernstein coefficients multiplied by $d!$. Their nonnegativity suffices. Otherwise we split a longest edge between vertices $i,j$ at its midpoint, resolving ties by the lexicographically greatest $(i,j)$ with $i<j$. Initial vertices are the coordinate vectors. Numerators are doubled at each step except that the new midpoint takes the sum of its two parent numerators.
+
+For each fixed choice of the other exponents, run along the line $\gamma_i=0,\ldots,\gamma_i+\gamma_j$ in increasing order, keeping the sum of the two exponents fixed. Replacing vertex $i$ by the midpoint gives the coefficients along this line by repeated adjacent averaging, taking the first entry at each step. Replacing $j$ gives the reverse list of last entries. This follows by expanding each new midpoint argument as the average of its two arguments in the symmetric multiaffine form of a degree $d$ polynomial. Equivalently, a coefficient with $k$ copies of the midpoint is the binomial average over distributing those $k$ arguments between the old vertices. The code uses adjacent sums at step $k$ and multiplies by $2^{d-k}$, a common positive rescaling of the two child arrays by $2^d$. If the sign test fails but all vertices are inside the box, convexity of the box suffices. Otherwise both children are checked. Integer coordinates make the box test exact. No leaf is silently discarded by a depth cutoff.
+
+For Part 2 compute derivatives in directions $e_i-e_n$, $i=0,\ldots,n-1$. Bound each Hessian entry separately on the full positive box by evaluating positive monomials at lower endpoints and negative ones at upper endpoints for its lower bound, reversing the choices for its upper bound. If the matrices so obtained are $L,H$, let $d_*=\max_i\sum_j(H-L)_{ij}$. The norm of the error about the midpoint is at most $d_*/2$ by symmetry. The code checks every leading principal minor of
+\begin{equation}
+ L+H-(d_*+2\mu)I
+\end{equation}
+for strict positivity after clearing common denominators. Part 3 is a pointwise rational comparison. To generate the centers we perform two rational linear solves for the stationary equations at the current cost level, round, restore reversal symmetry and enforce unit sum. These steps only generate inputs to the checks above.
+
+The following table lists the first three successive entries of $10^{26}\hat r$. Complete them by reflection, repeating the third entry only for five sites.
+\begin{center}
+\begin{tabular}{ccr}
+\toprule
+$n$ & $i$ & $10^{26}\hat r_i$\\
+\midrule
+4 & 0 & 26649799709552607628413451\\
+  & 1 & 16232885857239144150367084\\
+  & 2 & 14234628866416496442438930\\
+\midrule
+5 & 0 & 23631065854053919921877858\\
+  & 1 & 14328652474216328570255977\\
+  & 2 & 12040281671729751507866165\\
+\bottomrule
+\end{tabular}
+\end{center}
+Equation~\eqref{eq:loc} gives maximum errors at most $894\cdot10^{-26}$ and $3019\cdot10^{-26}$ respectively. The intervals for the two optimum values are specified by
+\begin{align}
+ 10^{24}\beta_\pm^{(4)}&=242477721593184240241973\pm1,\nonumber\\
+ 10^{24}\beta_\pm^{(5)}&=251346773527832916007837\pm1 .
+\end{align}
+The following counts are useful for independent reproduction. The last column counts leaves accepted only by the box test.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $d$ & coefficients & leaves & max.\ depth & in box\\
+\midrule
+4 & 9 & 715 & 1848 & 59 & 49\\
+5 & 13 & 8568 & 11576 & 74 & 111\\
+\bottomrule
+\end{tabular}
+\end{center}
+The global check in \texttt{simplex.py} calls \texttt{local.py} for the box calculation. The file \texttt{finite\_bounds.json} records all exact values and counts. The proof covers the full resistance simplex, with symmetric coordinates used for the trial point only.
+
+\section{Two variational bounds uniform in size}
+\label{sec:limits}
+
+In the rest of the proof $J$ denotes a diagonal integral, distinct from the finite graph currents used above. Let $\Dom=\{(x,y):0<x<y<1\}$. The potential tests $f$ are smooth symmetric functions on the closed unit square, zero on the entire boundary. Write
+\begin{align}
+ J(f)&=\int_0^1 f(t,t)\,\dd t,\nonumber\\
+ D_f(t)&=\int_0^1 f_x(x,t)^2\,\dd x,\nonumber\\
+ \Lstar&=\sup_{f\ne0}\frac{J(f)^2}{\max_t D_f(t)} .
+ \label{eq:L}
+\end{align}
+The stream tests $\psi$ are smooth on the closed triangle with $\psi(t,t)=t$. Put
+\begin{align}
+ g_\psi(t)&=\int_0^t\psi_y(x,t)^2\,\dd x+
+             \int_t^1\psi_x(t,y)^2\,\dd y,\nonumber\\
+ \Ustar&=\inf_{\psi}\left(\int_0^1\sqrt{g_\psi(t)}\,\dd t\right)^2.
+ \label{eq:uppercont}
+\end{align}
+We first prove
+\begin{equation}
+ \Lstar\le\liminf_n\alpha_n/2
+ \le\limsup_n\alpha_n/2\le\Ustar .
+ \label{eq:sand}
+\end{equation}
+The next section proves $\Ustar\le\Lstar$. We also give direct versions of the two outside inequalities for the piecewise linear witnesses used in the computational certificate. No numerical convergence assumption enters the existence proof.
+
+\subsection{A potential test on any graph}
+
+Take the symmetric trial potential $u_{ij}=\lambda f(h_i,h_j)/n$ in Eq.~\eqref{eq:Phi}. We may choose the sign of $f$ for $J(f)\ge0$ and take $\lambda\ge0$. Suppose a nonnegative $B\in L^2(0,1)$ bounds $|f_x(x,y)|$ by $B(x)$ along horizontal segments and, by symmetry, $|f_y(x,y)|$ by $B(y)$ along vertical segments. It suffices that the bounds hold almost everywhere along every such segment, with absolutely continuous sections. Smooth tests allow constant $B$. A continuous piecewise affine test on the meshes below also satisfies these requirements.
+
+For $a\le t\le b$, taking the two sides of the rectangle from $(a,b)$ to $(t,t)$ gives
+\begin{equation}
+ |f(t,t)-f(a,b)|\le\int_a^b B(x)\,\dd x .
+\end{equation}
+Equation~\eqref{eq:cut} implies
+\begin{align}
+ \left|J(f)-\sum_e c_e d_e^2 f(h_i,h_j)\right|
+ &\le\sum_e c_e d_e^2\int_{\min h_e}^{\max h_e} B(x)\,\dd x\nonumber\\
+ &\le \sqrt{C_4}\,\norm{B}_2 .
+ \label{eq:source}
+\end{align}
+Indeed Cauchy--Schwarz in the measure $c_e d_e\,\dd x$ on each voltage interval and their disjoint union gives the second line. The pin edges contribute zero to the sum sampling $f$.
+
+To estimate the energy, include both forbidden spectator terms on a bulk edge, evaluating the test on the diagonal where necessary. This only increases the cost. On each segment Cauchy--Schwarz bounds the squared difference of the two values by $d_e$ times the integral of $f_x^2$. Again using Eq.~\eqref{eq:cut},
+\begin{equation}
+ u^\T K u\le\frac{\lambda^2}{n^2}\sum_{j\in V}D_f(h_j)
+ \le\frac{\lambda^2}{n}\max_t D_f(t).
+\end{equation}
+Combining these estimates,
+\begin{align}
+ nA&\ge n C_4/3+2\lambda J(f)-2\lambda\sqrt{C_4}\norm B_2
+        -\lambda^2\max D_f\nonumber\\
+ &\ge 2\lambda J(f)-\lambda^2(\max D_f+3\norm B_2^2/n).
+\end{align}
+Optimizing $\lambda$ gives
+\begin{equation}
+ \alpha_n\ge\frac{2J(f)^2}{\max D_f+3\norm B_2^2/n}.
+ \label{eq:low}
+\end{equation}
+This proves the lower bound in Eq.~\eqref{eq:sand} on arbitrary sequences of graphs. As a simple check, the continuous piecewise affine-in-each-variable kernel $f(x,y)=\min(x,y)-xy$ gives $J=1/6$, $D_f(t)=t(1-t)$ and hence $\liminf\alpha_n\ge2/9$.
+
+\subsection{A constructive upper bound from a stream}
+
+For a strictly positive smooth probability density $\rho$ on $[0,1]$, let $Q$ be the inverse distribution function. For a fixed smooth $\psi$ put
+\begin{align}
+ h_i&=Q(i/(n+1)),\qquad r_i=h_{i+1}-h_i,\nonumber\\
+ \psi_{kl}&=\psi(h_{k+1},h_l)\quad(0\le k<l\le n).
+ \label{eq:quantile}
+\end{align}
+Then $\psi_{i-1,i}=h_i$. Use Eq.~\eqref{eq:flow} with this trial array. Since $r_i=O(1/n)$, the cubic sum multiplied by $n$ is $O(1/n)$. In the first difference sum the increment along $y$ is $r_l\psi_y(h_{k+1},h_l)+O(n^{-2})$. In the second, the increment along $x$ is $r_{k+1}\psi_x(h_{k+1},h_l)+O(n^{-2})$. Uniformly on each quantile interval $[h_i,h_{i+1}]$ one has $nr_i=1/\rho(t)+O(1/n)$.
+
+For clarity, in the first sum take rectangles $[h_k,h_{k+1}]\times[h_l,h_{l+1}]$ and in the second $[h_{k+1},h_{k+2}]\times[h_l,h_{l+1}]$. They cover the triangle up to strips at the diagonal or outer boundary of total area $O(1/n)$. The sample point is a corner of its rectangle. After multiplication by $n$, the two sums converge to
+\begin{align}
+ \iint_{\Dom}\left(\frac{\psi_y^2}{\rho(y)}
+                    +\frac{\psi_x^2}{\rho(x)}\right)\,\dd x\dd y
+ =\int_0^1\frac{g_\psi(t)}{\rho(t)}\,\dd t .
+ \label{eq:costcont}
+\end{align}
+It follows that $\limsup\alpha_n/2$ is at most this integral. The same assertion holds for a fixed continuous piecewise affine $\psi$ on a finite triangulation and a fixed positive piecewise constant $\rho$ with finitely many strips. Indeed the spacing is bounded above and below by constants times $1/n$. Only $O(n)$ rectangles intersect an interface or a density discontinuity. Their total scaled cost is $O(1/n)$ by the Lipschitz bound. On each remaining rectangle the increments use exact constant slopes. Constants in these estimates may depend on the fixed fields.
+
+For smooth $\psi$, Cauchy--Schwarz gives
+\begin{equation}
+ \inf_{\rho}\int_0^1\frac{g_\psi}{\rho}
+ =\left(\int_0^1\sqrt{g_\psi}\right)^2 ,
+ \label{eq:rho}
+\end{equation}
+with infimum over smooth strictly positive probability densities. The upper direction uses normalized $\sqrt{g_\psi+\delta}$ and then $\delta\downarrow0$. This proves Eq.~\eqref{eq:sand}. As a check, $\psi=y-y^2/2+x^2/2$ gives $g_\psi(t)=t(1-t)$ and $2\Ustar\le\pi^2/32$. The limiting gain over the uniform coefficient $1/3$ already follows.
+
+\section{Equality of the two continuum problems}
+\label{sec:dual}
+
+The proof keeps densities bounded below during each Hilbert space argument. A minimizing distribution of voltages could a priori be singular. Replacing it informally by a smooth density would leave a gap.
+
+\subsection{A measure dominating all tests}
+
+For a probability $\nu$ on $[0,1]$ set
+\begin{equation}
+ \Mstar(\nu)=\sup_f\left(2J(f)-\int D_f(t)\,\dd\nu(t)\right).
+\end{equation}
+The tests are smooth as in Eq.~\eqref{eq:L}. By scaling any fixed test, the condition $\Mstar(\nu)\le c$ for $c\ge0$ is equivalent to $J(f)^2\le c\int D_f\,\dd\nu$ for every $f$, also when the integral vanishes. In particular $\Mstar(\nu)\ge\Lstar$. The quantity $\Lstar$ is finite by Eq.~\eqref{eq:sand} and positive by using a smooth test with positive trace.
+
+\begin{lemma}\label{lem:minimax}
+There exists a probability measure $\nu$ with $\Mstar(\nu)=\Lstar$.
+\end{lemma}
+\begin{proof}
+For every $f$ require that the integral of $2J(f)-D_f$ against $\nu$ be at most $\Lstar$. This is a closed constraint on the weakly compact set of probability measures. If finitely many such constraints for $f_1,\ldots,f_m$ were infeasible, the compact convex set of their integrated vectors in $\R^m$ would be disjoint from $(-\infty,\Lstar]^m$. Strict separation would give nonnegative weights $p_i$ summing to one with
+\begin{equation}
+ \sum_i p_i (2J(f_i)-D_{f_i}(t))>\Lstar\quad\text{for every }t
+\end{equation}
+by testing point masses. But the sum is at most $2J(f)-D_f(t)$ for $f=\sum_i p_i f_i$ by convexity. At a maximizer of $D_f$ the latter is at most $\Lstar$ by the definition and scaling of $f$. This is a contradiction. The finite intersection property proves the assertion.
+\end{proof}
+
+\subsection{Approximating possibly singular measures}
+
+Extend a smooth test $f$ by odd reflection at 0 and 1 in each coordinate and then with period two to get $\tilde f$. The zero boundary values give a locally $H^1$ extension. Take an even nonnegative smooth kernel of unit mass supported in $[-\eps,\eps]$ with $0<\eps<1/4$, and convolve independently in the two variables using that kernel. The result $T_\eps f$ restricted to the square is again a smooth symmetric test with zero boundary.
+
+For fixed $y$, horizontal convolution of $\partial_x\tilde f$ is contractive in $L^2(0,1)$ because the derivative and its convolution are even across the endpoints. Each squared norm on a full period is twice its squared norm on the unit interval, and periodic convolution is an $L^2$ contraction. Apply Jensen to the remaining vertical convolution. Let $R$ fold a real coordinate back to $[0,1]$ by those reflections. With $k_\eps$ the one-dimensional kernel this proves
+\begin{equation}
+ D_{T_\eps f}(t)\le
+ \int k_\eps(v)\,D_f(R(t+v))\,\dd v .
+ \label{eq:smooth}
+\end{equation}
+Signs from the vertical odd reflection disappear on squaring. If $t$ has law $\nu$ and $v$ independently has density $k_\eps$, the law of $R(t+v)$ has a smooth probability density $\rho_\eps$, obtained by adding the ordinary convolutions and their reflected images. This works also for endpoint atoms.
+
+The trace functional is stable under this smoothing. For $|u|,|v|\le\eps$ join $(t,t)$ first to $(t+u,t)$ and then to $(t+u,t+v)$. For the first segment, integrate the absolute horizontal derivative over $(s,t)$ with $s$ between zero and $u$. The map $(s,t)\mapsto(t+s,t)$ has Jacobian of absolute value one. Cauchy--Schwarz gives a bound $\sqrt\eps$ times the $L^2$ norm of the derivative in the enlarged square $[-\eps,1+\eps]^2$. The second segment uses $(s,t)\mapsto(t+u,t+s)$ with the same Jacobian. Reflection bounds the enlarged norm by a fixed multiple of the original one. Averaging and using symmetry gives an absolute $C$ with
+\begin{equation}
+ |J(f)-J(T_\eps f)|\le
+ C\sqrt\eps\left(\int_0^1 D_f(t)\,\dd t\right)^{1/2}.
+ \label{eq:trace}
+\end{equation}
+
+Use the measure of Lemma~\ref{lem:minimax}. For $0<\delta<1$ set $\rho=(1-\delta)\rho_\eps+\delta$. By Eqs.~\eqref{eq:smooth} and \eqref{eq:trace},
+\begin{align}
+ |J(f)|&\le\left(\sqrt{\frac{\Lstar}{1-\delta}}
+             +C\sqrt{\frac{\eps}{\delta}}\right)
+                \left(\int_0^1 D_f\rho\right)^{1/2}.
+\end{align}
+With $\delta=\sqrt\eps$, taking the infimum over smooth positive probability densities proves
+\begin{equation}
+ \inf_{\rho>0}\Mstar(\rho\,\dd t)=\Lstar.
+ \label{eq:density}
+\end{equation}
+
+\subsection{The fixed-density current and its stream function}
+
+Fix such a $\rho$ for now. Let $H$ be the $H^1(\Dom)$ functions with zero traces on $x=0$ and $y=1$, with inner product
+\begin{align}
+ (f,h)_\rho=\iint_\Dom
+     [\rho(y)f_x h_x+\rho(x)f_y h_y]\,\dd x\,\dd y.
+\end{align}
+It controls the full $H^1$ norm by Poincar\'e and the positive minimum of $\rho$. The restriction of a square test has $(f,f)_\rho=\int D_f\rho$ by symmetry. Such restrictions are dense in $H$. Extend evenly across the diagonal, then oddly across the outer sides of the square, and use the product convolution above. The matching traces ensure $H^1$ extension across each reflection, and convolution converges in this norm. The trace integral $J$ is bounded on $H$. For instance along the horizontal segment $0<x<t$ one has $|f(t,t)|^2\le t\int_0^t f_x(x,t)^2\dd x$ for smooth functions, which suffices by density.
+
+Take the Riesz representative $f_*$ of $J$ in $H$ and define
+\begin{equation}
+ v=(\rho(y)\partial_x f_*,\rho(x)\partial_y f_*) .
+\end{equation}
+Then $J(f)=\int_\Dom v\cdot\nabla f$ for every $f\in H$, and
+\begin{align}
+ \Mstar(\rho\,\dd t)&=(f_*,f_*)_\rho\nonumber\\
+ &=\iint_\Dom\left(\frac{v_1^2}{\rho(y)}+
+                    \frac{v_2^2}{\rho(x)}\right)\dd x\,\dd y.
+ \label{eq:riesz}
+\end{align}
+Compactly supported tests imply $\operatorname{div}v=0$ in distributions. Thus $v=(\psi_y,-\psi_x)$ for a stream $\psi\in H^1(\Dom)$.
+
+Here are details of the last assertion and the boundary data. The field $(-v_2,v_1)$ is distributionally curl free. Convolve it on nested homothetic interior triangles exhausting $\Dom$, with radii small enough to stay inside $\Dom$ and tending to zero. On each convex triangle integrate the smooth curl-free field to get a potential, normalized to have mean zero on a fixed ball common to all triangles. Its gradient has $L^2$ norm bounded by $\norm v_2$, where the norm here is the vector $L^2$ norm. The Poincar\'e constants with mean taken on that ball are uniformly bounded by scaling the ordinary mean-zero inequality on the triangles and comparing their means with the ball mean by Cauchy--Schwarz. Weak compactness on each fixed interior triangle and a diagonal subsequence yield a potential with this gradient on $\Dom$ and bounded full $H^1$ norm.
+
+Along the diagonal the outward normal times arc length is $(1,-1)\dd t$. For smooth $f$ supported away from the two other sides, integration by parts for a smooth stream gives
+\begin{equation}
+ \int_\Dom(\psi_y f_x-\psi_x f_y)
+ =-\int_0^1\psi(t,t)\frac{\dd}{\dd t} f(t,t)\,\dd t .
+\end{equation}
+Approximation in $H^1$ and the trace theorem on a triangle give the same formula for our stream. The left side equals $J(f)$, and the trace of $f$ can be any smooth function supported inside $(0,1)$. Therefore $\psi(t,t)$ has distributional derivative one. Subtract a constant so $\psi(t,t)=t$ in trace sense.
+
+Finally subtract $(x+y)/2$ from this stream, extend the result oddly across the diagonal and then evenly across the sides of the square. Its zero diagonal trace and matching outer traces give a locally $H^1$ extension, antisymmetric under interchange of coordinates. Product convolution with identical even kernels preserves antisymmetry. Adding $(x+y)/2$ back gives smooth admissible streams approaching $\psi$ in $H^1(\Dom)$. Their costs in Eq.~\eqref{eq:costcont} converge to Eq.~\eqref{eq:riesz}. Consequently $\Ustar\le\Mstar(\rho\,\dd t)$ for every such density. Using Eq.~\eqref{eq:density} closes Eq.~\eqref{eq:sand} and proves
+\begin{equation}
+ \lim_{n\to\infty} n(F_n-1/3)=\alpha=2\Lstar=2\Ustar .
+\end{equation}
+No existence or uniqueness of a smooth optimizing density is needed.
+
+\section{A rational enclosure of the limiting cost}
+\label{sec:cert}
+
+\subsection{Two piecewise linear tests}
+
+Take an even integer $M$ and set $X_i=2i^2$ for $0\le i\le M/2$ and $X_{M-i}=M^2-X_i$. The potential grid is $x_i=X_i/M^2$. For the stream use $M$ points indexed by $0\le i<M$,
+\begin{equation}
+ Z_i=(X_i+X_{i+1})/2-1,\qquad
+ z_i=Z_i/(M^2-2).
+\end{equation}
+Thus both grids run from zero to one. Use each as a tensor grid, splitting every rectangle from its lower left to its upper right corner. For $\psi$ retain only the triangle $x\le y$. Use continuous linear interpolation on each triangle. The potential field is symmetric under interchange of variables and vanishes on all four sides. The stream has exact diagonal data $\psi(z_i,z_i)=z_i$. These constraints survive interpolation. The fields are chosen independently as far as feasibility is concerned.
+
+For $d_j=x_{j+1}-x_j$ and $f_{ij}=f(x_i,x_j)$ we have
+\begin{align}
+ J(f)&=\tfrac12\sum_j d_j(f_{jj}+f_{j+1,j+1}),\nonumber\\
+ D_j&=\sum_i(f_{i+1,j}-f_{i,j})^2/d_i.
+\end{align}
+A horizontal line at $x_j+\theta d_j$ cuts the bottom and top triangles of each rectangle in lengths $(1-\theta)d_i$ and $\theta d_i$. The corresponding horizontal slopes are the slopes along their bottom and top edges. Thus $D_f$ on this strip equals $(1-\theta)D_j+\theta D_{j+1}$, including its endpoint limits. Equation~\eqref{eq:low} gives $\alpha\ge 2J^2/\max_jD_j$.
+
+For the stream use strips $I_i=[z_i,z_{i+1}]$, $h_i=z_{i+1}-z_i$ in this subsection. Define
+\begin{align}
+ q_i&=h_i\int_{I_i}g_\psi(t)\,\dd t\nonumber\\
+ &=h_i\iint_{\Dom\cap\{y\in I_i\}}\psi_y^2+
+    h_i\iint_{\Dom\cap\{x\in I_i\}}\psi_x^2 .
+ \label{eq:strip}
+\end{align}
+The integrals on the last line are with respect to area. For any $m_i>0$ with $m_i^2\ge q_i$, put $S=\sum_i m_i$ and use the density $m_i/(h_i S)$ on $I_i$. By Eq.~\eqref{eq:costcont} this gives
+\begin{equation}
+ \alpha\le 2S\sum_i q_i/m_i\le2 S^2 .
+ \label{eq:certupper}
+\end{equation}
+This profile also provides the site quantiles of the main text. No estimate of a discretization remainder is required for these trial bounds.
+
+\subsection{Integer operations}
+
+The stored nodal values are integers divided by $10^6 M^2$ for the potential and by $10^6(M^2-2)$ for the stream. For compact storage keep indices $i\le j$ with $i+j$ at most the last grid index $N$ of each array. Reflect $(i,j)$ to $(N-j,N-i)$ with the same value for $f$ or with value $1-\psi_{ij}$ for the stream. Only $f$ is subsequently extended across the diagonal. Each stored row is encoded as fourth differences with zero initial padding. Four successive cumulative sums decode it. The data use UTF-8 JSON with lossless XZ compression. The decoder checks sizes, the boundary data and the fixed reflection line.
+
+For the potential use the exact trapezoidal integral. For the row sums write $V_{ij}=10^6 M^2 f_{ij}$ and $B=10^{22}$. Replace each summand by the upper bound
+\begin{equation}
+ \frac{M^2}{B(10^6 M^2)^2}
+ \left\lceil B\frac{(V_{i+1,j}-V_{i,j})^2}{X_{i+1}-X_i}\right\rceil .
+\end{equation}
+Rounding up the denominator of the quotient preserves a lower bound. For the stream, $g_\psi$ is affine within each open strip since the gradient is constant on each triangle and the widths cut by the section vary affinely. Its one-sided limits can differ across grid lines. Integrating by averaging those two limits within the strip gives the exact rational $q_i$. Given $q_i=u/v$ use
+\begin{equation}
+ m_i=B^{-1}\left(1+
+      \operatorname{isqrt}(\lfloor u B^2/v\rfloor)\right).
+\end{equation}
+This gives a positive upper bound for $\sqrt{q_i}$ even at zero. For an independent integration \texttt{verify.py} evaluates the two integrals in Eq.~\eqref{eq:strip} directly by triangle areas. It also repeats the horizontal cost calculation, rounding the physical contributions upward at $10^{-18}$. The two lower bounds agree after rounding down at ten decimals and the upper bounds agree exactly.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$M$ & rounds & lower bound & upper bound\\
+\midrule
+16&52&.3000621821&.3061323892\\
+32&86&.3028380512&.3043580417\\
+64&92&.3035300625&.3039102087\\
+128&92&.3037025351&.3037975841\\
+256&92&.3037455715&.3037693357\\
+512&92&.3037563202&.3037622615\\
+1024&90&.3037590059&.3037604914\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the last pair of fields is needed to prove
+\begin{equation}
+ 0.3037590059\le\alpha\le0.3037604914 .
+\end{equation}
+We round both endpoints outwards. The program \texttt{enclose.py} checks the stored fields in \texttt{fields.json.xz} and saves the two rational bounds in \texttt{limit.json}. The earlier rows document the search at lower resolutions. They can be regenerated using \texttt{search.py}.
+
+\subsection{How the fields were found}
+
+We describe the floating-point search to make the choice of witnesses reproducible. It is separate from checking them. Use interior indices of the $x$ grid. Let $A_x$ be the Dirichlet stiffness matrix with conductances $1/d_i$, $w_i=(d_{i-1}+d_i)/2$ and $P=\operatorname{diag}(p_i)$ for positive weights summing to one. The trial potential is obtained by solving
+\begin{equation}
+ A_x f P+P f A_x=2\operatorname{diag}(w_i).
+\end{equation}
+This is the stationary equation for maximizing $2J-\sum p_iD_i$ on symmetric nodal values. Diagonalize the symmetric tridiagonal matrix $P^{-1/2}A_xP^{-1/2}$, then divide in its tensor eigenbasis by the sum of the two eigenvalues. Normalize $p_i\propto w_i\sqrt{x_i(1-x_i)}$ initially. After each solve replace $p_i$ by $p_i\sqrt{D_i/J}$ and renormalize. The loop stops at 92 solves or when $\max_i|D_i/J-1|<10^{-9}$. No convergence theorem for this iteration is assumed.
+
+A trial stream on the offset grid is obtained by summing horizontal potential slopes weighted by $p_i$ in the vertical direction. Specifically, if $L=(M^2-2)/M^2$, start at $\psi_{ii}=z_i$ and take
+\begin{equation}
+ \psi_{ij}=z_i+\frac{1}{Ld_i}
+      \sum_{k=i+1}^j p_k (f_{i+1,k}-f_{i,k}),\quad j>i.
+\end{equation}
+Average with its reflected complement. Impose the diagonal and fixed reflection values exactly after rounding. Finite precision affects the trial data and can change the last digits on another platform. The proof starts with the saved integers. In particular a run reaching 92 solves still provides valid tests if their feasibility and costs are checked.
+
+\section{Checks, finite designs and scope}
+\label{sec:checks}
+
+\subsection{Finite comparisons}
+
+The program \texttt{finite.py} solves for the mean and the unordered-pair potential by rational elimination. It enumerates all connected labeled simple graphs on the two pins and $n\le4$ sites with no direct pin edge, all allowed edges of unit rate. There are $1,14,314,12424$ such graphs at the successive sizes. The layered comparator has exactly the same sorted densities and the same $F$ or a lower one in all cases. At distinct voltages the equality counts are $1,2,6,24$, the numbers of orderings along a chain. The independent weighted sample uses 20 graphs at each size $2\le n\le8$, seed 68423. A spanning path is always present, other allowed edges have inclusion probability $0.22$, and every rate is a ratio of independent uniform integers in $[1,7]$ and $[1,5]$. The test checks Eq.~\eqref{eq:split} on selected graphs and Eq.~\eqref{eq:gradient} at uniform rates through ten sites. These checks are separate from the proof for all networks.
+
+For a further test \texttt{ties.py} selects every nonempty subset of the $n-1$ interior gaps to set to zero at each $2\le n\le8$. The remaining gaps are proportional either to one or to their index plus one. It constructs Eq.~\eqref{eq:interpolate} from the layered optimizer, completes the unspecified zero currents by a spanning forest, and verifies every divergence equation as a fraction. All 1538 directions across 494 tested profiles strictly improve the first-order bound. The minimum improvement reported for each size in \texttt{ties.csv} is a slope of $A$, half the corresponding slope for $F$.
+
+\subsection{Counting actual jumps on all configurations}
+
+Consider the row generator $M$ of the $2^n$ occupation states. Multiply each off-diagonal transition rate for a signed injection $q$ at the high pin by $\exp(\lambda q)$, keeping the original diagonal and treating transitions with different jump labels separately. Call the first derivative at zero $D$ and the second derivative applied to the ones vector $k$. The dominant eigenvalue gives the asymptotic counting cumulants by the finite tilted semigroup. At zero the eigenvalue is simple on all examples below. With $e$ the ones vector and $\pi$ the stationary row, differentiating twice gives
+\begin{align}
+ I&=\pi D e,\qquad M f=I e-D e,\nonumber\\
+ V&=\pi[k+2(D f-I f)] .
+\end{align}
+The subtraction makes the variance independent of the arbitrary constant in $f$. The program \texttt{micro.py} clears the rate denominators, uses the inverse of $M+ee^\T$ in the scaled time units and restores both rates to physical units. The tests use seven bypass fractions, the uniform chains through five sites and the two rational centers from Sec.~\ref{sec:finiteproof}. They each use both $(a,b)=(1,0)$ and $(4/5,1/3)$. All 28 pairs of cumulants agree exactly with Eq.~\eqref{eq:F}. In particular the rational values $v$ at the centers agree with the current counted in the microscopic dynamics. This is a test of the measured observable and normalization. The sign and convexity checks in Sec.~\ref{sec:finiteproof} are still needed to show optimality.
+
+\subsection{Feasible profiles at larger sizes}
+
+Two constructions in \texttt{designs.py} give 30 designs for 15 sizes between two and 128 sites. The first uses Eq.~\eqref{eq:direction} in a bound-constrained L-BFGS search with $r_i=x_i/\sum_j x_j$, starting at $x_i=1$ with $10^{-6}\le x_i\le100$. The iteration cap is 300, the relative function tolerance $10^{-15}$ and the gradient tolerance $2\cdot10^{-12}$. An initial four-site run with a 30-step line search stopped abnormally at iteration eight. The reported gradient maximum was $2.69\cdot10^{-10}$. We reran with a 100-step line search, requiring successful termination and maximum absolute gradient below $10^{-7}$. These numerical diagnostics do not certify global optimality. The second design uses the density from Eq.~\eqref{eq:certupper} at every size.
+
+Round cumulative voltages to multiples of $10^{-12}$, solve the pair equations at these spacings, integrate the west currents in Eq.~\eqref{eq:curl} and round the increments on the same grid. Keeping the prescribed diagonal data makes the resulting differences an exactly feasible flow. The stored trial arrays in \texttt{faces.json.xz} are a flat list of integer numerators, in the order of \texttt{attainable.csv} and then lexicographic order of $(k,l)$ with $0\le k<l\le n$. The script \texttt{verify.py} recomputes 33796 individual pair balances and all upper costs as rational numbers using \texttt{resistances.csv}. For $n\le8$ a separate rational solve of both the potential and flow minima at the rounded profile agrees exactly, and the feasible bound on the scaled excess lies within $10^{-16}$ of the value at that profile. For $n\ge6$ none of these design-specific comparisons proves a global optimum.
+
+\subsection{Interpretation}
+
+The two-site example controls conductance and both mean densities. The uniform path perturbation controls conductance and the number of sites. The large-$n$ comparison controls the first nonvanishing correction to $1/3$. Relative to the uniform coefficient $1/3$ the saving is $1-3\alpha$, between $0.0887185$ and $0.0887230$. The relative saving in the entire Fano factor tends to zero. None of these bounds optimizes under a cap on total rate, a finite-time counting protocol, asymmetric hopping, or a fixed entropy budget.
+
+\begin{thebibliography}{99}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\href{https://arxiv.org/abs/cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{DJ}
+M. J. M. de Jong and C. W. J. Beenakker,
+\href{https://arxiv.org/abs/cond-mat/9501004}{Phys. Rev. B \textbf{51}, 16867 (1995)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\href{https://doi.org/10.1209/0295-5075/103/20001}{EPL \textbf{103}, 20001 (2013)},
+\href{https://arxiv.org/abs/1306.3145}{arXiv:1306.3145}.
+\bibitem{BD}
+T. Bodineau and B. Derrida,
+\href{https://arxiv.org/abs/2605.01900}{arXiv:2605.01900 (2026)}, Secs.~2--3.
+\bibitem{FRS}
+S. Floreani, F. Redig, and F. Sau,
+\href{https://arxiv.org/abs/2007.08272}{arXiv:2007.08272}.
+\bibitem{AFC}
+J. Astoquillca, S. Floreani, and A. Gonz\'alez Casanova,
+\href{https://arxiv.org/abs/2307.02481}{arXiv:2307.02481}.
+\bibitem{prev}
+\emph{When does exclusion noise approach one third?},
+\href{https://github.com/ZerooVector/ai-research-assets/pull/9}{companion repository draft}, December 2026.
+\bibitem{BDL}
+T. Bodineau, B. Derrida, and J. L. Lebowitz,
+\href{https://doi.org/10.1007/s10955-008-9518-y}{J. Stat. Phys. \textbf{131}, 821 (2008)}, Sec.~3.
+\bibitem{chen}
+J. P. Chen, \emph{The moving particle lemma for the exclusion process on a weighted graph},
+\href{https://arxiv.org/abs/1606.01577}{arXiv:1606.01577}.
+\end{thebibliography}
+\end{document}

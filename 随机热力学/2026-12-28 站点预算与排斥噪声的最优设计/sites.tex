@@ -1,0 +1,236 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\W}{\mathcal W}
+\newcommand{\B}{\mathcal B}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\hs}{\widehat s}
+\newcommand{\Uv}{\widehat U}
+\newcommand{\scrD}{\mathcal D}
+\newcommand{\Dom}{\mathcal T}
+\newcommand{\Lstar}{\mathcal L}
+\newcommand{\Ustar}{\mathcal U}
+\newcommand{\Mstar}{\mathcal M}
+\newcommand{\such}{\mathrel{:}}
+\begin{document}
+\title{Which exclusion network carries the quietest current?}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+A fixed number of single-occupancy sites can be wired into a chain, shared by parallel channels or used to store particles in side branches. We minimize the long-time current variance at fixed throughput over all finite undirected networks of symmetric exclusion with freely tunable rates. Every minimizer is a single path with distinct mean densities. Moving resistance from any interior bond of a uniform path to a contact improves the precision. We determine the unique resistance profiles for up to five sites, analytically through three and by rational enclosures for four and five. With $n$ sites the minimum full-bias Fano factor is $1/3+\alpha/n+o(n^{-1})$. Dual variational principles give $0.3037590059\le\alpha\le0.3037604914$, an $8.87\%$ reduction of the leading excess over one third relative to a uniform path.
+\end{abstract}
+\maketitle
+
+Two channels carry the same mean number of particles per second. A density measurement at every site also gives the same result. Can the wiring still matter to the precision of the current? Consider the network of Fig.~\ref{fig:split}. Circles denote sites which can hold at most one particle. The right reservoir fills its neighbor and the left reservoir empties either of its neighbors. Poisson clocks implement these updates and exchange the occupations on the internal bond. If a fraction $t$ of the current bypasses site 1, we find
+\begin{equation}
+ F(t)=\frac49+\frac{t}{3(4-t)},\qquad 0\le t<1 ,
+ \label{eq:example}
+\end{equation}
+where $F$ is the long-time ratio of variance to mean for the particle count. Diverting half the current raises $F$ by $1/21$. The mean occupations are always $1/3$ and $2/3$. A single counter at the right reservoir measures the combined current.
+
+The reduction of shot noise to one third of the Poisson value is familiar from symmetric exclusion \cite{DDR} and from semiclassical transport \cite{DJ}. Its persistence across geometries makes it a poor guide to designing a small device. In systems with extended contacts the leading value can lose all dependence on shape \cite{ABDS}. Microscopic contacts can leave appreciable corrections \cite{BD}. On graphs the exclusion rule couples noise to correlations between different sites \cite{FRS,AFC}. A blind branch can even reduce noise while carrying zero mean current \cite{prev}. Should a scarce site be spent on storage, on a second route, or on an additional step along the first?
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.91\textwidth]{bypass.pdf}
+ \caption{\label{fig:split}An experiment at fixed mean occupations and throughput. (a) Squares represent reservoirs, circles fluctuating sites. Numbers above the bonds give the rates, those below the sites give mean occupations. Current flows from right to left. (b) The continuous line is Eq.~\eqref{eq:example}. Blue circles show exact two-site calculations. At $t=1$ one site would disconnect, so only the limit is shown.}
+\end{figure*}
+
+\emph{The design problem.}---There are $n$ fluctuating sites and two pins with occupations zero and one. Each undirected edge $ij$ has a clock of finite rate $c_{ij}>0$ as in Fig.~\ref{fig:split}. We allow all connected graphs without a direct pin-to-pin edge, combine parallel rates, and set missing rates to zero. Neither the sum of the rates nor their ratio is constrained. Let $Q_T$ count net injections from the full pin by time $T$ in stationarity. Occupations are even under time reversal and the signed transfers are odd. A full pin can make a reverse transfer impossible. We impose no finite entropy production constraint.
+
+The mean occupation $h_i$ solves Kirchhoff's equations with conductances $c_{ij}$ and pin voltages $0,1$. With $d_e=|h_i-h_j|$ and each edge counted once, write
+\begin{equation}
+ C_k=\sum_e c_e d_e^k,\quad
+ G=C_2=\frac{\E Q_T}T,\quad
+ F=\lim_{T\to\infty}\frac{\Var Q_T}{GT}.
+ \label{eq:model}
+\end{equation}
+Rescaling all rates fixes $G=1$ without changing $F$. We minimize $F$ at this throughput and denote the minimum by $F_n$. For reservoirs of densities $a>b$ with independent Bernoulli refreshes, the mean rate is $G(a-b)$, and the variance rate is $G[a(1-a)+b(1-b)+(a-b)^2F]$. The same design therefore minimizes variance at fixed densities and mean. Time limits precede size limits throughout.
+
+\begin{theorem}\label{th:path}
+For every $n\ge1$ a minimizer exists. Every minimizer is a path through all $n$ sites, ordered by strictly increasing mean occupation. For $n\ge2$ equal edge rates are suboptimal.
+\end{theorem}
+
+\emph{Comparing wires at fixed voltage.}---The variance has two positive corrections to $1/3$ \cite{prev}. On unordered pairs of distinct sites let $K$ be minus the generator of two walkers. Jumps to the other walker are suppressed and the pair is killed on hitting a pin. Put $s_{ij}=c_{ij}d_{ij}^2$ on bulk pairs. The potential $U=K^{-1}s$ equals minus the stationary occupation covariance. For trial arrays $u$ extended by zero at the pins,
+\begin{equation}
+ A\equiv\frac{F-1/3}{2}
+ =\max_u\left[\frac{C_4}{3}+2s^\T u-u^\T Ku\right].
+ \label{eq:pair}
+\end{equation}
+To see this, weight each transfer by its voltage drop. The sum differs from $Q_T$ by a bounded storage term and has constant drift \cite{BDL,ABDS}. Its variance rate is its mean bracket rate. The equation for two occupations differs from that for independent walkers by the two deleted collision moves, giving $KU=s$. In the bracket the product of the two means yields $1/3+2C_4/3$ by discrete integration by parts. The covariance contributes $2s^\T U$. The Supplemental Material (SM) gives the calculation at both full and partial bias.
+
+Order the sites by voltage, with pins numbered 0 and $n+1$. First take all voltages distinct. For $i<j$ let $d=h_j-h_i$. Each unit of current carried by the edge $ij$ contributes to the maximand in Eq.~\eqref{eq:pair} an amount
+\begin{equation}
+ L_{ij}=\frac{d^3}{3}+2d\,u_{ij}
+ -\frac1d\sum_{k\ne i,j}(u_{ik}-u_{jk})^2 .
+ \label{eq:edge}
+\end{equation}
+The sum runs over bulk spectators. Splitting this current at an existing site $i<m<j$ preserves all occupations. With $a=h_m-h_i$ and $b=h_j-h_m$, expansion gives
+\begin{align}
+ &\frac{ab}{d}(L_{ij}-L_{im}-L_{mj})\nonumber\\
+ &\quad=\left(u_{ij}-\frac{a u_{im}+b u_{mj}}d+ab\right)^2\nonumber\\
+ &\qquad+\sum_{k\ne i,m,j}\left(u_{mk}-\frac{b u_{ik}+a u_{jk}}d\right)^2 .
+ \label{eq:squares}
+\end{align}
+The first square accounts for the three pairs on the split edge. Omitting the collision constraint changes this square. The identity compares a driven variance, complementing comparisons of Dirichlet forms for exclusion \cite{chen}.
+
+Split every bypass, retaining the same trial array. The current through each voltage cut is one. The result is a serial network of resistances
+\begin{equation}
+ r_i=h_{i+1}-h_i,\quad 0\le i\le n,\qquad\sum_i r_i=1 .
+ \label{eq:gaps}
+\end{equation}
+Its maximand is pointwise no larger. There is strict improvement whenever a bypass was present. Indeed, equality at the path maximizer would force all the squares to vanish for a consecutive triple. The two-particle harmonic equation would then make the pair occupation with the middle site linear in the other voltage on both sides with a common slope. This would give zero covariance on an adjacent bulk pair, contradicting $K^{-1}s>0$ (SM, Sec.~II).
+
+\emph{The boundary of the design space.}---Can two or more sites do better at exactly the same density? Simply ignoring ties could miss a minimizer at infinite rate. We use a second form of Eq.~\eqref{eq:pair}. At a pair $(i,j)$ with $i<j$, send signed currents west to $(i-1,j)$ and north to $(i,j+1)$. The divergence must equal $r_i$ if $j=i+1$, zero otherwise. Introduce values $\psi_{kl}$ for $0\le k<l\le n$ with $\psi_{i-1,i}=h_i$. The two outgoing currents are
+\begin{equation}
+ w_{ij}=\psi_{i-1,j}-\psi_{i-1,j-1},\qquad
+ b_{ij}=\psi_{i,j}-\psi_{i-1,j}.
+\end{equation}
+The differences telescope to the prescribed source. Conversely all admissible currents arise this way. Minimizing their dissipation gives the path value
+\begin{align}
+ A(r)&=\min_{\psi}\cE(r,\psi),\nonumber\\
+ \cE(r,\psi)&=\sum_{i=0}^n\frac{r_i^3}{3}
+ +\sum_{1\le i<j\le n}(r_{i-1}w_{ij}^2+r_j b_{ij}^2).
+ \label{eq:flow}
+\end{align}
+The free values can be clipped to $[0,1]$. This polynomial minimum extends continuously to the closed simplex.
+
+A block of zero gaps confines the potential in Eq.~\eqref{eq:pair} to be invariant under permutations in the corresponding layer. On such arrays Eq.~\eqref{eq:squares} applies across distinct layers. Thus the extended path value is a lower bound even with ties. It can be attained at fixed voltages by spreading the total conductance between successive layers uniformly over all pairs across the interface. A site tied to a pin can be attached to that pin alone.
+
+The last step is to show that every such tie wastes precision. A pin-tied site can be put to better use in a side branch or in a two-site chain. For an internal layer of size $m$, open the $k$th zero gap by $\eps$, drawing fractions $1-k/m$ and $k/m$ from the two adjoining positive resistances. On the pair network a feasible redistribution interpolates the layer averages of the currents at these interfaces. Squaring the interpolation costs strictly less to first order than the weighted sum of the two interface costs. The source changes in this comparison. Accounting for it supplies the missing collision terms in the interpolation (SM, Sec.~IV). Hence the minimum lies in the interior. This proves the topology assertion.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.99\textwidth]{profiles.pdf}
+ \caption{\label{fig:profiles}Where to put the resistance. (a) Trial paths have larger voltage steps at both contacts. Edge indices $0,n$ label the contacts. (b) Filled points show certified optima at plotting resolution. Open points are upper bounds from feasible flows. The dashed line gives uniform rates and the dotted line the limiting optimal coefficient. (c) A piecewise constant density of sites per unit voltage from the upper certificate. Its quantiles give a design without reoptimizing at each size.}
+\end{figure*}
+
+\emph{Test at uniform rates.}---Write $N=n+1$. On the uniform path $U_{ij}=i(N-j)/(nN^2)$ for $i<j$. Then $F=1/3+1/(3N)$. Moving resistance $\eps$ from bond $i$, $1\le i<n$, to either contact at fixed total resistance gives
+\begin{equation}
+ F(\eps)-F(0)=-\frac{2i(n-i)}{n^2(n+1)}\eps+O(\eps^2).
+ \label{eq:uniform}
+\end{equation}
+The local cubic sum in Eq.~\eqref{eq:flow} has zero first variation here. The gain comes entirely from the pair term. The strongest response is obtained by taking resistance from the middle. Theorem~\ref{th:path} follows.
+
+\emph{Short channels.}---At one site the optimum is $F_1=1/2$ with equal contact resistances. At two sites, for $r=(a,b,c)$ the single source sends its current through two exits in parallel, giving
+\begin{equation}
+ A(r)=\tfrac13(a^3+b^3+c^3)+\frac{ac}{a+c}\,b^2 .
+\end{equation}
+The optimum is $r=(3,2,3)/8$ and $F_2=7/16$. At three sites the unique optimum has a golden ratio of contact to bulk resistances,
+\begin{align}
+ r&=(x,\tfrac12-x,\tfrac12-x,x),\quad x=\frac{\sqrt5-1}{4},\nonumber\\
+ F_3&=6-\tfrac52\sqrt5 .
+\end{align}
+These results optimize over asymmetric profiles as well.
+
+Define $\alpha_n=n(F_n-1/3)$. For four and five sites the unique optimal profiles are symmetric. Their first three entries, each within $10^{-9}$, are
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$n$ & $r_0$ & $r_1$ & $r_2$ & $\alpha_n$\\
+\midrule
+4 & .266497997 & .162328859 & .142346289 & .242477722\\
+5 & .236310659 & .143286525 & .120402817 & .251346774\\
+\bottomrule
+\end{tabular}
+\end{center}
+To certify them, eliminate the free currents and clear a positive determinant. Bernstein subdivision excludes the exterior of a small box. In the box the polynomial comparison with the optimal value is strictly convex. Reflection symmetry follows from uniqueness. For larger $n$, Fig.~\ref{fig:profiles} shows realizable upper bounds. Symmetry and uniqueness of the optimal profile beyond five sites remain open.
+
+\emph{A sharp large-channel limit.}---Let $f$ be smooth and symmetric on the unit square, zero on its boundary. Let $\psi$ be smooth on the closed triangle $0\le x\le y\le1$ with $\psi(t,t)=t$. Define
+\begin{align}
+ J(f)&=\int_0^1 f(t,t)\,\dd t,\quad
+ D_f(t)=\int_0^1 f_x(x,t)^2\,\dd x,\nonumber\\
+ g_\psi(t)&=\int_0^t\psi_y(x,t)^2\,\dd x+
+               \int_t^1\psi_x(t,y)^2\,\dd y .
+\end{align}
+
+\begin{theorem}\label{th:limit}
+The sequence $\alpha_n$ has a limit $\alpha$, with
+\begin{equation}
+ \frac{\alpha}2=\sup_{f\ne0}\frac{J(f)^2}{\max_t D_f(t)}
+ =\inf_\psi\left(\int_0^1\sqrt{g_\psi(t)}\,\dd t\right)^2 .
+ \label{eq:minimax}
+\end{equation}
+In particular
+\begin{equation}
+ \boxed{0.3037590059\le\alpha\le0.3037604914.}
+ \label{eq:number}
+\end{equation}
+\end{theorem}
+
+The two fields have different jobs. In Eq.~\eqref{eq:pair} put $u_{ij}=\lambda f(h_i,h_j)/n$. Jensen's inequality bounds the Dirichlet cost by $\lambda^2\max D_f/n$. The source samples $f$ close to its diagonal. If $B$ bounds each first derivative, the error in replacing the unscaled source sum by $J$ is at most $B\sqrt{C_4}$. Completing a square against the local term gives a bound valid at every size,
+\begin{equation}
+ \alpha_n\ge\frac{2J(f)^2}{\max D_f+3B^2/n}.
+ \label{eq:finitetrial}
+\end{equation}
+No assumption on a limiting voltage distribution enters this inequality.
+
+For the reverse direction, choose $h_i$ to be the $i/(n+1)$ quantile of a smooth positive probability density $\rho$. In Eq.~\eqref{eq:flow} take $\psi_{kl}=\psi(h_{k+1},h_l)$. The two difference sums are Riemann sums after multiplication by $n$, and the cubic term vanishes. Thus
+\begin{equation}
+ \limsup_n\alpha_n\le 2\int_0^1 g_\psi(t)/\rho(t)\,\dd t .
+ \label{eq:upper}
+\end{equation}
+Optimizing $\rho$ gives the last member of Eq.~\eqref{eq:minimax} with a factor of two. Even $\psi=y-y^2/2+x^2/2$ gives $g_\psi=t(1-t)$ and $\alpha\le\pi^2/32<1/3$. This explicit improvement requires no numerical search.
+
+To see why the bounds meet, first replace the maximum of $D_f$ by an average over a probability measure chosen against all $f$. Separation of convex sets gives the same optimized quotient. Reflection and smoothing then approximate that measure by positive densities without losing the trace functional $J$. For a fixed density the Riesz representative of $J$ gives a divergence-free current on the triangle. Its stream function has diagonal derivative one and supplies exactly the cost in Eq.~\eqref{eq:upper}. The SM proves these steps, including the treatment of singular measures. Minimizing over profiles and passing to the limit therefore commute in the sense of Eq.~\eqref{eq:minimax}.
+
+For Eq.~\eqref{eq:number} the two inequalities can be tested separately with continuous piecewise linear fields. We use graded grids of 1024 and 1023 intervals, respectively. The slice cost $D_f$ is affine between successive grid lines. For the upper bound choose constant density in each strip $I$ with mass proportional to an upward rounding of $(|I|\int_I g_\psi)^{1/2}$. Both checks use integer arithmetic after the trial fields have been stored. The gap measures the quality of the two feasible fields.
+
+To apply the construction to a particular device, keep that strip density fixed and integrate it from the empty pin. Mark the $n$ levels where the integral reaches $i/(n+1)$. Set each exchange rate to the reciprocal spacing between successive levels, including the pins. At $n=16$ this gives $\alpha_{16}\le0.282399$ after rounding the profile, compared with $16/51$ for the uniform chain. Optimizing the rates numerically at that size yields a feasible bound $0.282316$. At $n=128$ the corresponding values are $0.300177$, $128/387$ and $0.300148$, respectively. The two trial paths have different rates. Their current costs were evaluated with rational flows satisfying all pair balances.
+
+\emph{Physical implications.}---At two sites the bypass in Fig.~\ref{fig:split} increases the noise at fixed density. For $n\ge2$ the uniform path can be improved by slowing the contacts relative to the center. At fixed $n$ additional storage takes a site away from the path, and the strict comparison excludes this trade at the optimum. In a long channel the attainable gain is in the first correction to the diffusive value. The interval in Eq.~\eqref{eq:number} bounds that gain by $8.8718\%$ to $8.8724\%$ of the uniform excess. Changing the resource constraint, allowing directed hopping, or comparing finite observation times would each require a separate optimization.
+
+\begin{thebibliography}{99}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\href{https://arxiv.org/abs/cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{DJ}
+M. J. M. de Jong and C. W. J. Beenakker,
+\href{https://arxiv.org/abs/cond-mat/9501004}{Phys. Rev. B \textbf{51}, 16867 (1995)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\href{https://doi.org/10.1209/0295-5075/103/20001}{EPL \textbf{103}, 20001 (2013)},
+\href{https://arxiv.org/abs/1306.3145}{arXiv:1306.3145}.
+\bibitem{BD}
+T. Bodineau and B. Derrida,
+\href{https://arxiv.org/abs/2605.01900}{arXiv:2605.01900 (2026)}, Secs.~2--3.
+\bibitem{FRS}
+S. Floreani, F. Redig, and F. Sau,
+\href{https://arxiv.org/abs/2007.08272}{arXiv:2007.08272}.
+\bibitem{AFC}
+J. Astoquillca, S. Floreani, and A. Gonz\'alez Casanova,
+\href{https://arxiv.org/abs/2307.02481}{arXiv:2307.02481}.
+\bibitem{prev}
+\emph{When does exclusion noise approach one third?},
+\href{https://github.com/ZerooVector/ai-research-assets/pull/9}{companion repository draft}, December 2026.
+\bibitem{BDL}
+T. Bodineau, B. Derrida, and J. L. Lebowitz,
+\href{https://doi.org/10.1007/s10955-008-9518-y}{J. Stat. Phys. \textbf{131}, 821 (2008)}, Sec.~3.
+\bibitem{chen}
+J. P. Chen, \emph{The moving particle lemma for the exclusion process on a weighted graph},
+\href{https://arxiv.org/abs/1606.01577}{arXiv:1606.01577}.
+\end{thebibliography}
+\end{document}
