@@ -401,6 +401,38 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.Coarea.Oriented.CorePair.paper_abs
 #print axioms BKP.Tree.Paired.SignedPassage.paper_det
 
+#print axioms BKP.Genus.independent_iff_connected
+#print axioms BKP.Genus.image_eq
+#print axioms BKP.Genus.rank_iff
+#print axioms BKP.Genus.counts_iff
+#print axioms BKP.Genus.betti_iff
+#print axioms BKP.Genus.integral_iff
+#print axioms BKP.Genus.all_counts
+#print axioms BKP.Genus.greatest
+#print axioms BKP.Intersection.Geometric.form_pairs
+#print axioms BKP.Intersection.Geometric.form_points
+#print axioms BKP.Intersection.Geometric.unique_chart
+#print axioms BKP.Intersection.Geometric.unique_extension
+#print axioms BKP.Intersection.Geometric.count_pos_neg
+#print axioms BKP.Original.counts_iff
+#print axioms BKP.Original.velocity_unit
+#print axioms BKP.Original.determinant_of_units
+#print axioms BKP.Original.positive_meeting
+#print axioms BKP.Original.geometric_pair
+#print axioms BKP.Original.geometric_3_9
+#print axioms BKP.Original.geometric_product
+
+#print axioms BKP.Original.pathELength_run
+#print axioms BKP.Original.pathELength_period
+#print axioms BKP.Original.integral_speed
+#print axioms BKP.Original.periodic_run
+#print axioms BKP.Original.product_by_speed
+#print axioms BKP.Original.pair_by_speed
+
+#print axioms BKP.Original.variation_piece
+#print axioms BKP.Original.variation_run
+#print axioms BKP.Original.variation_eq_speed
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

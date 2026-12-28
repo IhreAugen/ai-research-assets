@@ -86,7 +86,22 @@ run_cmd do
       ``BKP.Original.log_bound, ``BKP.GeodesicODE.geodesic_equation,
       ``BKP.bkp_product, ``BKP.Simplex.mathlibEquiv_loop]),
     (``BKP.Original.conjecture_3_9, [``BKP.bkp_unit_pair,
-      ``BKP.GeodesicODE.zero_acceleration, ``BKP.SingleSign.unit_of_ne])]
+      ``BKP.GeodesicODE.zero_acceleration, ``BKP.SingleSign.unit_of_ne]),
+    (``BKP.Original.geometric_product, [``BKP.surface_full, ``BKP.Statement.area_formula,
+      ``BKP.GeodesicODE.zero_acceleration, ``BKP.Simplex.mathlibEquiv_loop]),
+    (``BKP.Original.geometric_3_9, [``BKP.bkp_unit_pair, ``BKP.Genus.betti_iff,
+      ``BKP.Genus.Saturated.rank, ``BKP.Genus.image_eq,
+      ``BKP.Original.velocity_unit, ``BKP.Original.positive_meeting,
+      ``BKP.Intersection.Geometric.characterization, ``BKP.Intersection.Geometric.unique_sign,
+      ``BKP.GeodesicODE.zero_acceleration]),
+    (``BKP.Original.product_by_speed, [``BKP.Original.geometric_product,
+      ``BKP.Original.pathELength_period, ``BKP.Original.periodic_run,
+      ``BKP.Original.variation_eq_speed, ``BKP.Original.integral_speed,
+      ``BKP.GeodesicODE.zero_acceleration]),
+    (``BKP.Original.pair_by_speed, [``BKP.Original.geometric_pair,
+      ``BKP.Original.positive_meeting, ``BKP.Original.pathELength_run,
+      ``BKP.Original.periodic_run, ``BKP.Original.variation_eq_speed,
+      ``BKP.Intersection.Geometric.characterization])]
   for (root, stages) in checks do
     let some info := data[root]? | throwError "missing {root}"
     unless info.isTheorem do throwError "expected theorem: {root}"

@@ -368,3 +368,13 @@ public import BKP.PaperTreeCosts
 public import BKP.PaperTreeGraph
 public import BKP.PaperTreeRefinement
 public import BKP.PaperTreeRoot
+public import BKP.GenusCut
+public import BKP.GenusRank
+public import BKP.GenusRankBridge
+public import BKP.GenusRankCircle
+public import BKP.GeometricConjecture
+public import BKP.SignedGeometric
+public import BKP.SignedGeometricChart
+public import BKP.SignedGeometricLocal
+public import BKP.SignedGeometricSum
+public import BKP.PeriodLength

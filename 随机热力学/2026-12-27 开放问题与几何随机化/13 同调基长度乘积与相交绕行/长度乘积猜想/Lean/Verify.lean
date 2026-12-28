@@ -1,4 +1,4 @@
-import BKP.Original
+import BKP.PeriodLength
 
 /-!
 # 按原文逐项核对乘积、相交和几何定义
@@ -148,3 +148,66 @@ example : ∃ C : ℝ, 0 < C ∧ Original.IntersectingPair C := Original.conject
 #print axioms BKP.Original.conjecture_3_9
 #print axioms BKP.ExampleProjective.not_log_product
 #print axioms BKP.GeodesicODE.geodesic_equation
+
+/- 用几何定义指定亏格，按通常有向交数解读同一对闭测地线。 -/
+section Geometric
+open BKP.CanonicalSurface BKP.Simplex.MathlibHomology BKP.Intersection.Geometric
+variable (M : Type) [TopologicalSpace M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
+    [ChartedSpace Plane M] [IsManifold 𝓘(ℝ, Plane) ∞ M]
+
+example (ho : Orientable M) (g : ℕ) :
+    Module.finrank (ZMod 2) (H (ZMod 2) M) = 2*g ↔
+    IsGreatest {n : ℕ | ∃ f : Fin n → AddCircle (1:ℝ) → M,
+        (∀ i, Genus.SmoothEmbedding (f i)) ∧
+        Pairwise (fun i j => Disjoint (range (f i)) (range (f j))) ∧
+        IsConnected (⋃ i, range (f i))ᶜ} g :=
+  Genus.betti_iff ho g
+
+variable [RiemannianBundle (fun x : M => TangentSpace 𝓘(ℝ, Plane) x)]
+    [IsContMDiffRiemannianBundle 𝓘(ℝ, Plane) ∞ Plane
+      (fun x : M => TangentSpace 𝓘(ℝ, Plane) x)]
+
+example (ho : Orientable M) {g : ℕ} (hg : 0 < g)
+    (h : IsGreatest (Genus.circleCounts M) g) :
+    letI := metric M
+    letI := metric_is M
+    ∀ V : Intersection.SignedVolume M, ∃ (c d : ClosedGeodesic M) (s t : I),
+      Original.Equation c ∧ Original.Equation d ∧ Pair.Simple c ∧ Pair.Simple d ∧
+      c.path s = d.path t ∧ range c.path ∩ range d.path = {c.path s} ∧
+      Transverse V c.path d.path ∧ 0 < determinant V c.path d.path s t ∧
+      intersection V (loop ℤ c.path) (loop ℤ d.path) = 1 ∧
+      c.path.length.toReal * d.path.length.toReal ≤
+        (131 * Real.log (2*(g:ℝ)))^2 * (area M / g) := by
+  let _ := metric M
+  let _ := metric_is M
+  intro V
+  obtain ⟨_,c,d,s,t,ec,ed,hc,hd,he,hx,ht,hp,hs,hl⟩ :=
+    (Original.geometric_pair M ho g hg h).2 V
+  exact ⟨c,d,s,t,ec,ed,hc,hd,he,hx,ht,hp,hs _ ((Original.counts_iff V _).mpr rfl),hl⟩
+/- 不使用项目的闭测地线类型，显式核对乘积中的每个因子。
+对区间 [0,1] 使用实值积分。这里没有传入距离、面积或速度积分的正性。 -/
+example {b : ℕ} (hr : betti M = b) (hb : 2 ≤ b) :
+    letI := metric M
+    ∃ (x : Fin b → M) (p : ∀ i, Path (x i) (x i)) (u : Fin b → ℝ → M),
+      (∀ i, Original.PeriodicGeodesic (p i) (u i) ∧
+        pathELength 𝓘(ℝ, Plane) (u i) 0 1 = partitionLength M (p i)) ∧
+      (∃ B : Module.Basis (Fin b) (ZMod 2) (H (ZMod 2) M),
+        ∀ i, B i = loop (ZMod 2) (p i)) ∧
+      (Orientable M → ∃ B : Module.Basis (Fin b) ℤ (H ℤ M),
+        ∀ i, B i = loop ℤ (p i)) ∧
+      (∏ i, ∫ t in (0:ℝ)..1, ‖mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, Plane) (u i) t 1‖) ≤
+        (185 * Real.log b)^b * (area M / b)^((b:ℝ)/2) := by
+  let _ := metric M
+  obtain ⟨_,x,p,u,hp,hF,hZ,he,_,_,hl⟩ := Original.product_by_speed M hr (by omega)
+  refine ⟨x,p,u,hp,hF,hZ,?_⟩
+  rw [← he]
+  exact hl hb
+end Geometric
+
+#print axioms BKP.Genus.betti_iff
+#print axioms BKP.Original.usual_intersection
+#print axioms BKP.Original.geometric_3_9
+#print axioms BKP.Original.geometric_product
+
+#print axioms BKP.Original.product_by_speed
+#print axioms BKP.Original.pair_by_speed
