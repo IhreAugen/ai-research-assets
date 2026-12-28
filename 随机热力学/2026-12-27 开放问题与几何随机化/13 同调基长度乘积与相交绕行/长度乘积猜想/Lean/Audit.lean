@@ -76,7 +76,12 @@ run_cmd do
       ``BKP.Simplex.mathlibEquiv_loop, ``BKP.Statement.area_formula,
       ``BKP.Density.Cells.area, ``BKP.Intersection.geodesic_periodic]),
     (``BKP.Statement.pair, [``BKP.bkp_unit_pair, ``BKP.SingleSign.unit_of_ne,
-      ``BKP.Simplex.MathlibHomology.intersection_loops, ``BKP.Statement.area_formula])]
+      ``BKP.Simplex.MathlibHomology.intersection_loops, ``BKP.Statement.area_formula]),
+    (``BKP.Original.exact_range, [``BKP.ExampleProjective.rank_one,
+      ``BKP.Original.log_bound, ``BKP.GeodesicODE.geodesic_equation,
+      ``BKP.bkp_product, ``BKP.Simplex.mathlibEquiv_loop]),
+    (``BKP.Original.conjecture_3_9, [``BKP.bkp_unit_pair,
+      ``BKP.GeodesicODE.zero_acceleration, ``BKP.SingleSign.unit_of_ne])]
   for (root, stages) in checks do
     let some info := data[root]? | throwError "missing {root}"
     unless info.isTheorem do throwError "expected theorem: {root}"

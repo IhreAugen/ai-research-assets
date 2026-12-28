@@ -1,6 +1,8 @@
 # 用 Lean 核对长度乘积证明
 
-**[定理 1](BKP/SurfaceFull.lean) 已经证明。** 对任意闭连通光滑黎曼曲面有模二长度乘积界。在可定向情形可取同一组闭测地线同时给出整数基和模二基。另有[恰交一次的简单闭测地线](BKP/SurfacePair.lean)和[非零有向交数](BKP/SurfaceBounds.lean)。请先看[怎样把定义读回几何语言](模二证明核对.md)和 [Verify.lean](Verify.lean)。后者只导入[统一陈述](BKP/Statement.lean)，重新写出待核对的结论。
+**[定理 1](BKP/SurfaceFull.lean) 已经证明。** 对任意闭连通光滑黎曼曲面有模二长度乘积界。在可定向情形可取同一组闭测地线同时给出整数基和模二基。另有[恰交一次的简单闭测地线](BKP/SurfacePair.lean)和[非零有向交数](BKP/SurfaceBounds.lean)。请先看[怎样把定义读回几何语言](模二证明核对.md)和 [Verify.lean](Verify.lean)。后者只导入[原题陈述](BKP/Original.lean)，重新写出待核对的结论。
+
+[原猜想逐项核对](原猜想逐项核对.md) 并列两版原文，说明为什么保留 $\ln b$ 时恰须排除秩一。另见[实射影平面](BKP/ExampleProjective.lean)和[测地线方程](BKP/Koszul.lean)。
 
 ## 先从原曲面读到数学库
 
@@ -155,7 +157,7 @@ lake env lean Verify.lean
 lake env lean Examples.lean
 lake env lean Check.lean
 lake env lean Audit.lean
-lake env leanchecker --fresh BKP.Statement
+lake env leanchecker --fresh BKP.Original
 lake env leanchecker-paranoid --fresh BKP
 ```
 

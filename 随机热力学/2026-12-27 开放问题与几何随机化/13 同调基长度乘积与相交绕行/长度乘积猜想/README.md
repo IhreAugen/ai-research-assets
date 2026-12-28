@@ -1,8 +1,8 @@
 # 闭曲面上同调基的长度乘积
 
-[英文展开稿](bkp-expanded.pdf) · [LaTeX 源文件](bkp-expanded.tex) · [按引理查 Lean](Lean/README.md) · [审阅往返](交叉核验/核查回应.md) · [离散检验](audit_exact.py) · [随机热力学来源](../README.md)
+[英文展开稿](bkp-expanded.pdf) · [LaTeX 源文件](bkp-expanded.tex) · [原猜想逐项核对](Lean/原猜想逐项核对.md) · [按引理查 Lean](Lean/README.md) · [审阅往返](交叉核验/核查回应.md) · [离散检验](audit_exact.py) · [随机热力学来源](../README.md)
 
-**当前结论**　[定理 1](Lean/BKP/SurfaceFull.lean) 及其[乘积形式](Lean/BKP/SurfaceProduct.lean)已在 Lean 中证明。可定向曲面上，同一批闭测地线同时代表整数基和模二基。[单交点对](Lean/BKP/SurfacePair.lean)另有[非零有向交数](Lean/BKP/SurfaceBounds.lean)与自然对数界。[统一入口](Lean/BKP/Statement.lean) 使用 Mathlib 的奇异同调和从给定张量构造的距离，给出任意有限坐标分块的面积积分。两圈有向交数可取 $+1$。请先核对 [Verify.lean](Lean/Verify.lean)、[定义对照](Lean/模二证明核对.md)、[平坦环面实例](Lean/Examples.lean)和[依赖审计](Lean/Audit.lean)。原文的秩一端点须修正。本稿待独立数学审阅。
+**当前结论**　[定理 1](Lean/BKP/SurfaceFull.lean) 及其[乘积形式](Lean/BKP/SurfaceProduct.lean)已在 Lean 中证明。可定向曲面上，同一批闭测地线同时代表整数基和模二基。[单交点对](Lean/BKP/SurfacePair.lean)另有[非零有向交数](Lean/BKP/SurfaceBounds.lean)与自然对数界。[统一入口](Lean/BKP/Statement.lean) 使用 Mathlib 的奇异同调和从给定张量构造的距离，给出任意有限坐标分块的面积积分。两圈有向交数可取 $+1$。请先核对 [Verify.lean](Lean/Verify.lean)、[定义对照](Lean/模二证明核对.md)、[平坦环面实例](Lean/Examples.lean)和[依赖审计](Lean/Audit.lean)。[原题陈述](Lean/BKP/Original.lean)还核对了 Levi-Civita 测地线方程。保留 $\ln b$ 时，统一估计成立的充要条件是允许的秩中不含一，必要性由[实射影平面](Lean/BKP/ExampleProjective.lean)给出。本稿待独立数学审阅。
 
 ## 建议从这三处审阅
 

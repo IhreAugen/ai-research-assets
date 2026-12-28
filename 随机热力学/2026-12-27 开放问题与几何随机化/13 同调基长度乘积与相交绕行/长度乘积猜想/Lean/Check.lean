@@ -332,6 +332,30 @@ import Lean.Util.CollectAxioms
 #print axioms BKP.ExampleTorus.rank_integer
 #print axioms BKP.ExampleTorus.area_one
 
+#print axioms BKP.ExampleProjective.rank_one
+#print axioms BKP.ExampleProjective.counterexample
+#print axioms BKP.ExampleProjective.not_all_positive_ranks
+#print axioms BKP.ExampleProjective.not_log_product
+#print axioms BKP.ExampleTorus.actual_surface
+#print axioms BKP.ExampleTorus.via_full
+#print axioms BKP.ExampleTorus.via_integral
+#print axioms BKP.ExampleTorus.via_pair
+#print axioms BKP.ExampleTorus.optimal_basis
+#print axioms BKP.ExampleTorus.integer_determinant
+#print axioms BKP.ScalarBracket.mvfderiv_mlieBracket
+#print axioms BKP.VelocityField.extend
+#print axioms BKP.GeodesicODE.bound
+#print axioms BKP.GeodesicODE.calibrated
+#print axioms BKP.GeodesicODE.zero_acceleration
+#print axioms BKP.GeodesicODE.geodesic_equation
+#print axioms BKP.Original.equation
+#print axioms BKP.Original.log_bound
+#print axioms BKP.Original.all_ranks
+#print axioms BKP.Original.exact_range
+#print axioms BKP.Original.printed_false
+#print axioms BKP.Original.pair_bound
+#print axioms BKP.Original.conjecture_3_9
+
 /-! 遍历由 BKP 各模块导出的声明，逐项检查公理。若出现占位证明或额外的几何
 公理，这一步会报错，命令行也会以非零状态退出。 -/
 open Lean Elab Command in

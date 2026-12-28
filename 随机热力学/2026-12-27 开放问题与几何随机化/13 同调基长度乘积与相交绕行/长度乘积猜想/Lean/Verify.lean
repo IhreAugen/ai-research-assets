@@ -1,4 +1,4 @@
-import BKP.Statement
+import BKP.Original
 
 /-!
 # 按原文逐项核对乘积、相交和几何定义
@@ -131,3 +131,20 @@ example (V : Intersection.SignedVolume X) {g : ℕ} (hg : 0 < g) (hr : modTwoRan
 #print axioms BKP.Statement.product
 #print axioms BKP.Statement.pair
 #print axioms BKP.bkp_unit_pair
+
+/- 从原猜想的量词进入，直接取存在常数或其否定。 -/
+example : (∃ C : ℝ, 0 < C ∧
+    Original.LengthProduct (fun b => 2 ≤ b) (fun b => Real.log b) C) :=
+  ⟨185,by norm_num,Original.log_bound⟩
+
+example : ¬ ∃ C : ℝ, 0 < C ∧
+    Original.LengthProduct (fun _ => True) (fun b => Real.log b) C :=
+  Original.printed_false
+
+example : ∃ C : ℝ, 0 < C ∧ Original.IntersectingPair C := Original.conjecture_3_9
+
+#print axioms BKP.Original.all_ranks
+#print axioms BKP.Original.exact_range
+#print axioms BKP.Original.conjecture_3_9
+#print axioms BKP.ExampleProjective.not_log_product
+#print axioms BKP.GeodesicODE.geodesic_equation
