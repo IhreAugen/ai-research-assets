@@ -1,0 +1,63 @@
+{
+  "a_star": "[2.90915637758414578 +/- 5.09e-18]",
+  "bits": 224,
+  "bounds_on_strips": {
+    "clean": "[17938642.8 +/- 0.0448]",
+    "corner": "[7.01912888 +/- 3.08e-9]",
+    "d": "[1.33217546e+10 +/- 36.2]",
+    "s": "[33094577.9 +/- 0.0133]"
+  },
+  "boxes": {
+    "clean": {
+      "leaves": 26,
+      "nodes": 210,
+      "patches": 6
+    },
+    "earlier": {
+      "leaves": 806,
+      "nodes": 69455,
+      "patches": 48
+    },
+    "later": {
+      "leaves": 32,
+      "nodes": 66,
+      "patches": 3
+    },
+    "tie": {
+      "leaves": 0,
+      "nodes": 144,
+      "patches": 1
+    }
+  },
+  "double_poles": [
+    {
+      "a": 2,
+      "fraction": "[0.60366639389768775 +/- 1.89e-19]",
+      "intensity": "[0.17400208282548929 +/- 4.16e-18]",
+      "spectral": 0.6036663938976864
+    },
+    {
+      "a": 2,
+      "fraction": "[0.13296733715613397 +/- 8.86e-19]",
+      "intensity": "[7.9743857030370778 +/- 5.68e-18]",
+      "spectral": 0.13296733715613396
+    }
+  ],
+  "lambda_star": "[4.07743072578384212 +/- 4.08e-18]",
+  "scope": "Regular instantaneous cameras. The onset is global. No uniqueness claim for the best positive gap above onset.",
+  "stress": {
+    "a": 30,
+    "accuracy_bits": 95,
+    "bits": 280,
+    "fraction": "[0.00175237109758618909 +/- 3.82e-22]",
+    "lam": 1296,
+    "spectral": 0.0017523710975861822
+  },
+  "tail_ratio_lower": "250/243",
+  "tie": {
+    "minus_d": "[0.00012654691849 +/- 1.20e-15]",
+    "plus_ss": "[3.6167733723e-5 +/- 4.81e-16]",
+    "scaled_d_error": "[8.088106057e-9 +/- 2.89e-19]",
+    "scaled_ss_error": "[4.978102816e-8 +/- 3.91e-18]"
+  }
+}

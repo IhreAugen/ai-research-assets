@@ -1,0 +1,173 @@
+% AI-assisted research draft. No authorship assigned and no journal submission.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Resolving the entropy anomaly with a position camera},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Fc}{F_{\rm c}}
+\newcommand{\Cs}{C_\star}
+\newcommand{\KL}{\mathcal D}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{Resolving the entropy anomaly with a position camera}
+\date{Research draft, December 2026}
+\begin{abstract}
+A Brownian particle crossing a temperature gradient carries heat even when its limiting position diffusion is reversible. How much of this arrow of time can a camera recover? We determine the small-mass likelihood ratio of the entire noisy position movie at fixed physical duration. A cubic statistic of smoothed velocities attains the limit. Clean frames one momentum relaxation time apart retain $92.39\%$ of the anomalous entropy. At fixed localization error the time step for full recovery must vanish faster than the square of the mass in our units. For regular cameras we locate a discontinuous switch from continuous to spaced acquisition as precision per time decreases. The weak-precision gain reaches $21.22\%$ locally, a sharp bound even for arbitrary periodic allocations of time and precision.
+\end{abstract}
+\maketitle
+
+Watch a bead on a ring heated on one side. Given its positions alone, can we tell which way the movie is playing? In the overdamped description the answer is no, even with an arbitrarily long recording. Yet a light bead with inertia can carry heat from hot to cold, in short sweeps that bias the statistics of its velocity \cite{Celani}. In a cosine temperature profile we find a one-unit movie whose optimal direction error is $8.90\%$ at one image per relaxation time and $32.95\%$ at one image per ten relaxation times. Both frame periods vanish in physical units as the mass goes to zero.
+
+The entropy anomaly and the limit of the underlying kinetic functionals are well studied \cite{Celani,Birrell,Ge}. From a known bath one can even estimate the mean missing entropy using a slow path. That estimate is unchanged on reversing the path. Our target is the statistical distinguishability of the two orientations of the recorded images themselves. This places an upper bound on every test built from them. Inferring underdamped equations from discrete trajectories \cite{ULI}, localizing coarse-grained irreversibility \cite{Degu} and optimizing a tracker to estimate diffusivity \cite{Vestergaard} pose related questions. Noise also affects entropy estimators through memory and time resolution \cite{Gingrich}. Here the likelihood uses the entire record and the camera budget is explicit.
+
+\emph{An inertial clock.} Set Boltzmann's constant and friction to one. Let $q$ be position on a unit flat torus in $d$ dimensions, $T(q)>0$ smooth and nonconstant, $m$ the mass and $v$ the physical velocity times $\sqrt m$. The stationary dynamics in time $s=t/m$ is
+\begin{equation}
+ \dd q_s=\sqrt m\,v_s\dd s,\qquad
+ \dd v_s=-v_s\dd s+\sqrt{2T(q_s)}\,\dd B_s .
+ \label{eq:kinetic}
+\end{equation}
+The reverse hypothesis draws from the reversed path law with $v$ negated. Both hypotheses use the same instantaneous position measurements. Images are separated by $\Delta$ with independent Gaussian error of standard deviation $\sigma$ per coordinate. For now retain the winding information, so differences are unwrapped. The origin is a phase modulo one. Define the dimensionless parameters
+\begin{equation}
+ a=\frac{\Delta}{m},\quad r(q)=\frac{\sigma}{\sqrt{mT(q)}},\quad
+ \lambda(q)=a r(q)^2=\frac{\Delta\sigma^2}{m^2T(q)} .
+ \label{eq:units}
+\end{equation}
+Thus $a$ counts relaxation times between images and $r$ measures error in local inertial lengths.
+
+\emph{What the movie retains.} Let $P,Q$ be the forward and reversed image laws, $S=\log(\dd P/\dd Q)$ and $\KL=\E_P S$. The limiting position path in physical time is the reversible It\^o diffusion $\dd X_t=\sqrt{2T(X_t)}\dd W_t$ with density $\rho\propto1/T$. Define
+\begin{align}
+ j_0(q)&=\frac{d+2}{3}\frac{|\nabla T(q)|^2}{T(q)},\nonumber\\
+ J&=\int_0^H j_0(X_t) F(a,r(X_t))\,\dd t .
+ \label{eq:J}
+\end{align}
+For fixed physical duration tending to $H>0$, let $m\to0$ with finite limiting $a>0$ and $\sigma/\sqrt m$. The arguments of $F$ in \eqref{eq:J} use those limits. Our result is
+\begin{align}
+ S&\ \Longrightarrow\ J/2+\sqrt{J}\,Z\quad(P),\nonumber\\
+ \KL&\longrightarrow \E J/2,\qquad
+ p_{\rm err}\longrightarrow\E\Phi(-\sqrt J/2) .
+ \label{eq:law}
+\end{align}
+Here $Z$ is independent standard Gaussian, $\Phi$ its distribution function, and $p_{\rm err}$ the minimum error with equal priors. The full entropy has mean $H\int\rho j_0/2$ in this limit. The fraction $F$ is universal across dimensions. The temperature profile enters through the weighting, the noise scale and the distribution of time spent along the slow path.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{frames.pdf}
+\caption{Two ways to value a frame. (a) Fraction of the anomalous relative entropy in a regular position movie for three local error levels. Dots mark clean sampling at one and ten relaxation times. (b) At a fixed cost per clean image the unique best regular gap is $3.29035$ relaxation times. Its information per unit time is $48.19\%$ of the ideal rate.}
+\label{fig:frames}
+\end{figure*}
+
+To evaluate $F$, freeze one velocity coordinate in thermal units. It is a stationary unit Gaussian process $u$ with covariance $\exp(-|s-t|)$. Predict it by linear smoothing from all displacement observations
+\begin{equation}
+ Y_i=\int_{ia}^{(i+1)a}u_t\,\dd t+r(\xi_{i+1}-\xi_i)
+\end{equation}
+on the doubly infinite lattice, with independent standard Gaussian $\xi_i$. Let $C(t,s)$ be the covariance of the predicted velocities. Then
+\begin{equation}
+ \boxed{\ F(a,r)=\frac{3}{2a}\int_0^a\dd t\int_\R C(t,s)^3\dd s\ } .
+ \label{eq:F}
+\end{equation}
+A common frame gives \emph{negative} noise covariance to neighboring displacements. Discarding that covariance changes the answer. For a periodic schedule replace $a$ in the averaging interval and prefactor by its period, and use its actual gaps and errors in the regression.
+
+\emph{Why a cube?} In a hot region fast particles carry more energy across a temperature contour than slower particles carry back. After subtracting the contribution predictable from displacement alone, the kinetic current is a third Gaussian chaos. More explicitly let $\pi(q,v)=\rho(q)M_{T(q)}(v)$, where $M_T$ is the centered Maxwellian of variance $T$. Detailed balance of each velocity step at fixed $q$ gives the full log ratio starting from $\pi$ as $\sqrt m\int h\dd s$, where
+\begin{equation}
+ h=-v\cdot\nabla_q\log\pi
+   =-\frac{\nabla T}{2\sqrt T}\cdot u(|u|^2-d-2),
+ \qquad u=v/\sqrt T .
+ \label{eq:heat}
+\end{equation}
+In frozen dynamics $\E[h_t h_s]=3j_0\exp(-3|t-s|)/2$. The local conditional mean given the images replaces $u$ in \eqref{eq:heat} by its prediction $\mu$ and $d+2$ by $(d+2)C(t,t)$. Wick contraction replaces $\exp(-3|t-s|)$ by $C(t,s)^3$. This yields \eqref{eq:F} once it is justified to use local predictions in a movie of diverging fast length.
+
+\emph{From a block to the likelihood.} We sketch how the limit is controlled \cite{Notes}. The actual invariant law $\pi_m$ converges to $\pi$ by the frozen velocity generator and the martingale $q+\sqrt m\,v$. Its relative entropy against velocity reversal vanishes. For the latter fact, run for a fixed fast time $L$ from a known state and disclose that state. The joint density of scaled displacement and final velocity converges to an integrated OU kernel, with uniform two-sided Gaussian bounds \cite{kernel}. The divergence for flipping the last velocity is $O(L^{-1}+\ee^{-2L})$ after averaging in the frozen problem. Data processing and then $L\to\infty$ control the actual stationary boundary. Stationarity applied to $h$, whose frozen eigenvalue is $-3$, gives the full mean entropy.
+
+For an upper bound on movie information, give a second observer exact states at the ends of successive blocks of length $L$. The hidden paths then factor into bridges. If $A=\int_{\rm block} h\,\dd s$ and $U=A-\E[A\mid\text{enhanced data}]$, the entropy lost on that block is
+\[
+ \E\log \E[\exp(-\sqrt m\,U)\mid\text{enhanced data}] .
+\]
+A one-sided Taylor bound on a bounded part of $U$ gives a lower bound of $m/2$ times the frozen residual variance to leading order. This step is local in fast time. It requires convergence of conditional risks, proved by inverting a finite set of Gaussian input directions.
+
+For the other bound use only differences of the interior images and evaluate the conditional cubic above with the temperature frozen at either end of those images, averaging the answers. Sum the block statistics times $\sqrt m$. Their small conditional bias from a common velocity at adjacent boundaries is removed in the proof by a telescoping cubic in that velocity. Reversal of a single block fixes the drift. Orthogonality of the cubic to the linear position noise gives the independent normal in \eqref{eq:law}. Adding the two boundary velocities and the origin and displacement changes a linear projection by bounded rank. The integrated cubic has bounded contraction in any single unit direction, so this changes its variance by only $O(1)$ per block. The bounds agree as $L$ grows. Finally the limiting scalar laws of the statistic have likelihood ratio $\exp(S)$ even after mixing over $J$. Equality in the limiting relative entropy bound, with a clipped exponential tilt, identifies the true movie likelihood \cite{Notes}.
+
+\emph{How fast is fast enough?} Clean recovery at high frame rates follows a cubic law,
+\begin{equation}
+ 1-F(a,0)\sim(\sqrt3/10-9/200)a^3 .
+\end{equation}
+At the opposite end $F(a,0)\sim12/a^2$. A finite positive gap always loses information. One can perturb the velocity by a smooth function inside each gap with zero integral but nonzero integrated cube, invisible to the positions. The clean fraction is $0.923911$ at $a=1$ and $0.098912$ at $a=10$. If the expense is proportional to the number of frames, the relevant objective is $aF$ (Fig.~\ref{fig:frames}). A closed formula obtained by conditioning OU bridges on their integrals permits a global interval proof of the unique peak for clean regular sampling \cite{Notes}.
+
+For $a\to0$ retain $\lambda$ of \eqref{eq:units}. Averaging images within short fast intervals gives a continuous position signal in additive white noise. Differentiation gives generalized velocity noise with spectrum $\lambda\omega^2$. The covariance of the smoothed unit velocity has spectrum
+\begin{equation}
+ S_\lambda(\omega)=\frac{2}{(1+\omega^2)[1+\lambda\omega^2(1+\omega^2)/2]} .
+\end{equation}
+Use $F=\Fc(\lambda)$ in \eqref{eq:J}, where $\Fc$ is $3/2$ times the integral of the cube of the inverse Fourier transform. The threshold for retaining half the local entropy is $\lambda=0.48935$ and that for $90\%$ is $0.01178$. As $\lambda\downarrow0$ the loss is asymptotic to $63\lambda^{3/4}/2^{13/4}$. This equivalent also holds for discrete observations with $a^3\ll r^2$ and $ar^2\to0$. In the transition $r^2\sim k a^3$ the loss is $a^3\mathcal C(k)$ to leading order, with a closed strictly increasing coefficient \cite{Notes}. At large $\lambda$ the fraction is asymptotic to $2/\lambda$ in the dense experiment.
+
+Thus full recovery requires and follows from $\Delta/m\to0$ and $\Delta\sigma^2/m^2\to0$. With fixed nonzero error, merely sampling faster than momentum relaxation can leave \emph{none} of the anomaly visible. If only the phase of each noisy position is known, replace $\sigma^2$ in the dense limit by the inverse location Fisher information of a wrapped Gaussian. This can be much larger when an individual image spans a substantial fraction of the ring. The result follows by a local shift experiment on groups of nearby frames \cite{Notes}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{allocation.pdf}
+\caption{Is the densest camera the best? Hold the inverse localization variance per unit fast time at $1/\lambda$ in local units. (a) Relative gain $F(a,\sqrt{\lambda/a})/\Fc(\lambda)-1$. The first tie is near $(2.90916,4.07743)$. The vertical scale is clipped to show the crossing. (b) For large $\lambda$ a gap of order $\sqrt\lambda$ attains the limiting peak even among unequal periodic allocations.}
+\label{fig:gain}
+\end{figure*}
+
+\emph{A precision budget.} Suppose instead that the camera can spend a given precision per unit time, with precision defined as inverse localization variance. Concentrating it in fewer, clearer images keeps $\lambda$ fixed. We idealize each acquisition as instantaneous and neglect motion blur and readout overhead. For a locally fixed bath write $G(a,\lambda)=F(a,\sqrt{\lambda/a})$. The endpoint $G(0,\lambda)=\Fc(\lambda)$ is a strict local maximum for \emph{every} fixed $\lambda>0$,
+\begin{equation}
+ G(a,\lambda)=\Fc(\lambda)+\frac{a^4}{360}\Fc'(\lambda)+o(a^4).
+ \label{eq:alias}
+\end{equation}
+Folding the position spectrum adds a low-frequency noise background of $a^4/360$, since $2\sum_{j\ne0}(2\pi j)^{-4}=1/360$. The coherent cubic aliases have smaller integrated order in this regime. A uniform version of \eqref{eq:alias}, and the strict comparison $\mathcal C(k)>63 k^{3/4}/2^{13/4}$ for finite $k$, show that dense sampling is also the unique global optimum among regular spacings for sufficiently small $\lambda$ \cite{Notes}.
+
+The global choice changes abruptly (Fig.~\ref{fig:gain}). Among regular cameras the dense design wins uniquely for $\lambda<\lambda_\star=4.07743072578\ldots$. At equality it ties with precisely one positive gap, $a_\star=2.90915637758\ldots$. For every larger $\lambda$ some positive gap wins. For instance $G(3,5)=0.178771$ exceeds $\Fc(5)=0.178372$. We isolated the tie by residues, removed the apparent singularities at coincident poles, and excluded earlier winners by interval interpolation with analytic error bounds \cite{Notes}.
+
+The gain becomes appreciable at weak budgets. For $a/\sqrt\lambda\to b>0$ as $\lambda\to\infty$, let $x=1+2/b^2$. Then
+\begin{equation}
+ \frac{G(a,\lambda)}{\Fc(\lambda)}
+ \longrightarrow \mathcal G(x)=1+\frac{5x-9}{x(3x+1)} .
+ \label{eq:gain}
+\end{equation}
+Over a long gap a unit OU velocity behaves, after integration, like Brownian displacement of variance $2a$. The covariance of the noisy differences divided by $2a$ approaches symbol $1+b^{-2}(1-\cos\theta)$. Inverting it gives a geometric sequence of correlations. The sum of their cubes yields \eqref{eq:gain}. The best value occurs at $x=(9+4\sqrt6)/5$, or $b=0.851319\ldots$. Relative to dense acquisition the local gain tends to $21.22\%$ while both fractions vanish. For a common schedule in a varying bath, set $\Lambda=\Delta\sigma^2/m^2$ and $a=u\sqrt\Lambda$. The limiting ratio averages $\mathcal G(1+2/(u^2 T))$ with weight $\rho j_0 T$. On the cosine ring $u=0.89024$ gives a gain of $20.07\%$.
+
+
+\emph{Could unequal images do better?} Allow any finite repeating sequence of gaps $\ell_i$ and positive precisions $p_i$ in local units. Write $\lambda=\sum_i\ell_i/\sum_i p_i$. We obtain the uniform bound
+\begin{equation}
+ F_{\rm per}\le\frac{2\Cs}{\lambda},\qquad
+ \Cs=60-24\sqrt6 .
+ \label{eq:budget}
+\end{equation}
+In particular $\sup F_{\rm per}/\Fc(\lambda)\to\Cs$ at weak budgets, even allowing the number of settings to change with $\lambda$. Equation \eqref{eq:budget} bounds an absolute fraction. The relative gain of $21.22\%$ refers to the asymptote.
+
+Here is the underlying inequality. For Brownian displacements with the same camera let
+\begin{equation}
+ K=[2\operatorname{diag}(\ell)+
+     \nabla\operatorname{diag}(p^{-1})\nabla^\top]^{-1}
+\end{equation}
+on the infinite chain, with $\nabla$ the forward difference. The projected white velocity covariance between two gaps is $4K_{ij}$. Its integrated cubic gives the dimensionless ratio
+\begin{equation}
+ \frac{48}{\sum_i p_i}\sum_i\sum_{j\in\mathbb Z}\ell_i\ell_j K_{ij}^3
+    \le \Cs ,
+ \label{eq:green}
+\end{equation}
+where $i$ ranges over one period. Equality requires constant $\ell,p$ with $\ell p=2/(x-1)$ at the optimal $x$ above. To prove this, write $K_{ij}=X_i X_j\exp(-|s_i-s_j|)$ using the product rule for correlations of a tridiagonal inverse. Interpolate $1/X_i$ between nodes by $U''=U$. Its derivative has only downward jumps at nodes. With $f=1/U$ the precision sum is $2\int f^2$ per period, while the numerator is proportional to a quadratic form of the jump masses of $f'$ against the kernel $\exp(-3|s-t|)$. A local inequality obtained by completing a square bounds that form, with equality fixing both the auxiliary distances and the heights \cite{Notes}.
+
+The passage from \eqref{eq:green} to \eqref{eq:budget} uses the exponential representation of OU velocity as a positive average of white velocity. Split each frame's precision among independently noisy Brownian readings at shifted times with the same positive weights. Taking the weighted average recovers the kinetic observation in the limit of fine shifts. Revealing the separate readings can only increase projected information. Jensen's inequality on their nonnegative smoothed covariance then gives the Brownian bound. The use of a fixed observation schedule is important here. The comparison does not cover feedback synchronized to a newly estimated velocity.
+
+\emph{An observable test.} For the opening example take $T(q)=1+0.6\cos(2\pi q)$ and $H=1$. The full entropy is $0.4\pi^2$ in the limit. We computed \eqref{eq:law} by a family of diffusion semigroups with killing rate $j_0 F/(8\sin^2\theta)$ averaged over $\theta$, keeping the random variation in $J$. Full recovery gives error $8.06\%$.
+
+For a separate finite-mass test take $H=1/8$ and use only interior positions of successive 32-relaxation-time blocks. At $m=1/256^2$ the cubic statistic misclassified $32.03\%$ of 8192 forward samples for $a=1$ and $40.28\%$ for $a=4$. The corresponding fixed-block limits are $32.26\%$ and $39.49\%$. The test used a symmetric integrator and the local Maxwellian reference start. At $m=1/64^2$ the first error was $35.44\%$, a visible finite-scale discrepancy \cite{Notes}. These are sign tests on simulated images. The optimal movie errors in \eqref{eq:law} concern the small-mass limit. They show precisely how a reversible position diffusion can be the limit of movies that still reveal a kinetic arrow of time.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{Celani} A. Celani, S. Bo, R. Eichhorn, and E. Aurell, \href{https://doi.org/10.1103/PhysRevLett.109.260603}{Phys. Rev. Lett. \textbf{109}, 260603 (2012)}.
+\bibitem{Birrell} J. Birrell, \href{https://doi.org/10.1007/s10955-018-2162-2}{J. Stat. Phys. (2018)}, \href{https://arxiv.org/abs/1709.06981}{arXiv:1709.06981}.
+\bibitem{Ge} H. Ge, C. Jia, and X. Jin, \href{https://doi.org/10.1007/s10955-021-02798-y}{J. Stat. Phys. (2021)}, \href{https://arxiv.org/abs/1811.04529}{arXiv:1811.04529}.
+\bibitem{ULI} D. B. Br\"uckner, P. Ronceray, and C. P. Broedersz, \href{https://doi.org/10.1103/PhysRevLett.125.058103}{Phys. Rev. Lett. \textbf{125}, 058103 (2020)}.
+\bibitem{Degu} J. Deg\"unther, J. van der Meer, and U. Seifert, \href{https://doi.org/10.1103/PhysRevResearch.6.023175}{Phys. Rev. Research \textbf{6}, 023175 (2024)}.
+\bibitem{Vestergaard} C. L. Vestergaard, \href{https://doi.org/10.1103/PhysRevE.94.022401}{Phys. Rev. E \textbf{94}, 022401 (2016)}.
+\bibitem{Gingrich} T. R. Gingrich, O. A. Igoshin, A. B. Kolomeisky, and D. E. Makarov, \href{https://arxiv.org/abs/2606.23619}{arXiv:2606.23619}.
+\bibitem{Notes} See the accompanying \emph{Proofs and reproducibility checks} for the kinetic bridges, Gaussian limit, ring calculation, sharp inequality and interval certificates.
+\bibitem{kernel} P.-E. Chaudru de Raynal, S. Menozzi, A. Pesce, and X. Zhang, \href{https://arxiv.org/abs/2203.11515}{arXiv:2203.11515}, Theorem 1.1.
+\end{thebibliography}
+\end{document}

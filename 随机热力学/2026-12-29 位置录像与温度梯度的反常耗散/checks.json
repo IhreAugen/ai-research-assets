@@ -1,0 +1,62 @@
+{
+  "cos_vs_cos": 9.227629771402235e-11,
+  "cos_vs_richardson": 8.161626929847898e-11,
+  "dense_threshold": {
+    "0.01": 185.60076339838244,
+    "0.1": 12.120955083055629,
+    "0.5": 0.48934692784801315,
+    "0.9": 0.011780805902726772,
+    "0.99": 0.00027244432136639074
+  },
+  "filter_max_discrepancy": 8.881784197001252e-15,
+  "folded_max_discrepancy": 5.002391723074595e-09,
+  "forward_backward_shifted_example": [
+    -0.22900575438108467,
+    0.22900575438108478,
+    -0.22900575438108467
+  ],
+  "max_block_width_times_L": 3.5175953546851915,
+  "noiseless_max_discrepancy": 2.3314683517128287e-15,
+  "pole_max_discrepancy": 1.1934897514720433e-15,
+  "regular_weak_optimum": {
+    "gain": 1.2122461732037257,
+    "spacing": 0.8513194884363855
+  },
+  "ring_weak_candidate": {
+    "gain": 1.2006920109188777,
+    "spacing": 0.8902381481001482
+  },
+  "simulation": {
+    "H": 0.125,
+    "block": 32,
+    "comparison": "forward sign error against the projected limiting statistic",
+    "paths": 40960,
+    "seed": 20261229
+  },
+  "switch": {
+    "a_star": "[2.90915637758414578 +/- 5.09e-18]",
+    "boxes": {
+      "clean": {
+        "leaves": 26,
+        "nodes": 210,
+        "patches": 6
+      },
+      "earlier": {
+        "leaves": 806,
+        "nodes": 69455,
+        "patches": 48
+      },
+      "later": {
+        "leaves": 32,
+        "nodes": 66,
+        "patches": 3
+      },
+      "tie": {
+        "leaves": 0,
+        "nodes": 144,
+        "patches": 1
+      }
+    },
+    "lambda_star": "[4.07743072578384212 +/- 4.08e-18]"
+  }
+}

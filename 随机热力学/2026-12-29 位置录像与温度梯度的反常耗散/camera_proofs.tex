@@ -1,0 +1,1073 @@
+% AI-assisted research draft. Compile in this directory with Tectonic.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Resolving the entropy anomaly with a position camera. Proofs and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\id}{\mathsf I}
+\newcommand{\KL}{\mathcal D}
+\newcommand{\trans}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Fc}{F_{\rm c}}
+\newcommand{\Jw}{I_{\rm loc}}
+\newcommand{\Gi}{\mathcal G}
+\newcommand{\Cs}{C_\star}
+\newcommand{\ind}{\mathbf 1}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\title{Resolving the entropy anomaly with a position camera\\Proofs and reproducibility checks}
+\date{Research draft, December 2026}
+\begin{abstract}
+We give a fixed-physical-time limit for the likelihood ratio of a position movie under reversal of the underlying kinetic trajectory. The proof includes stationary endpoint laws, a lower bound on the information lost in kinetic bridges and a matching statistic of the images. We derive the frequency and bridge formulas, the noise crossover, and a sharp budget inequality for arbitrary periodic timing and allocation of precision. All results concern known bath and camera parameters. The computations in the last section separate interval checks, ordinary numerical tests and finite-mass simulations.
+\end{abstract}
+\maketitle
+
+\section{The experiment and the main statements}\label{s:model}
+
+Take a positive smooth nonconstant temperature $T$ on the unit flat torus $\T^d$. Friction and Boltzmann's constant are one. There is no external force. Write $m=\delta^2$ for the mass, $s=t/m$ for fast time, and $v$ for velocity multiplied by $\delta$. The stationary kinetic process solves
+\begin{equation}
+ \dd q_s=\delta v_s\,\dd s,\qquad
+ \dd v_s=-v_s\,\dd s+\sqrt{2T(q_s)}\,\dd B_s .
+ \label{eq:kinetic}
+\end{equation}
+Position is even and velocity odd. Let $\Theta$ reverse a trajectory and change the sign of velocity. The two hypotheses apply the \emph{same} camera to $P_\delta$ and $\Theta P_\delta$ on an interval of physical length $H_\delta\to H\in(0,\infty)$. Denote the image laws by $P^Y,Q^Y$, the log density ratio by $S^Y$, and relative entropy in nats by $\KL$. For equal gaps and errors, $Q^Y$ is the law of the reversed movie. For an asymmetric schedule the clocks and noise levels are held fixed under both hypotheses. Otherwise a camera could reveal its own orientation. Measurements do not perturb the particle.
+
+A regular camera has $N+1$ images, gap $\Delta=ma$ and $H_\delta=Nma$. Each coordinate of each image has independent centered Gaussian error with standard deviation $\sigma$. There are two conventions.
+\begin{itemize}
+\item The lifted record is a continuous lift of position read at the frames with additive errors, modulo \emph{one common} integer translation. One observes the noisy initial phase and unwrapped differences. This requires a winding counter.
+\item The phase record reduces every noisy image modulo one. No winding counter is required.
+\end{itemize}
+Camera parameters can vary with $\delta$. For the lifted record let $\Jw(\sigma)=1/\sigma^2$. For the phase record let
+\begin{equation}
+ p_\sigma(y)=\sum_{k\in\Z}\frac{\exp[-(y+k)^2/(2\sigma^2)]}{\sqrt{2\pi}\sigma},
+ \qquad \Jw(\sigma)=\int_0^1\frac{(p_\sigma')^2}{p_\sigma}\,\dd y.
+ \label{eq:fisher}
+\end{equation}
+In both cases $\Jw(0)=\infty$. Put $\Lambda=a/(\delta^2\Jw(\sigma))$. Define
+\begin{equation}
+ \rho(q)=\frac{T(q)^{-1}}{\int_{\T^d}T^{-1}},\qquad
+ j_0(q)=\frac{d+2}{3}\frac{|\nabla T(q)|^2}{T(q)},\qquad
+ \dd X_t=\sqrt{2T(X_t)}\,\dd W_t,\quad X_0\sim\rho .
+ \label{eq:slow}
+\end{equation}
+Here $X$ is an It\^o diffusion. It is reversible since $\rho T$ is constant. The anomalous entropy rate $j_0/2$ is known from the small-mass literature \cite{Celani,Birrell,Ge}. Our question concerns the entropy of the observation law.
+
+\subsection{The local fraction}
+
+Use a stationary scalar Ornstein--Uhlenbeck (OU) process $u$ with covariance $R(t)=\exp(-|t|)$. For $a>0$ and $r\ge0$, let $P$ project in the linear Gaussian space onto the closed span of
+\begin{equation}
+ Y_i=\int_{ia}^{(i+1)a}u_s\,\dd s+r(\xi_{i+1}-\xi_i),\quad i\in\Z ,
+ \label{eq:frames}
+\end{equation}
+with independent unit Gaussian errors independent of $u$. Set
+\begin{equation}
+ C(t,s)=\E[(Pu_t)(Pu_s)],\qquad
+ F(a,r)=\frac{3}{2a}\int_0^a\dd t\int_{\R} C(t,s)^3\,\dd s .
+ \label{eq:f}
+\end{equation}
+For a periodic camera replace $ia$ by the frame times, $r\xi_i$ by $r_i\xi_i$, and average over a period of length $A$ in place of $a$. Write the resulting functional as $F_{\rm per}$. The time and precision pattern is extended to both sides. For the dense experiment define
+\begin{align}
+ P_0(\omega)&=\frac2{1+\omega^2},\qquad
+ S_\lambda(\omega)=\frac{P_0(\omega)^2}{P_0(\omega)+\lambda\omega^2},\qquad
+ C_\lambda(t)=\int_{\R}\ee^{i\omega t} S_\lambda(\omega)\,\frac{\dd\omega}{2\pi},
+ \nonumber\\
+ \Fc(\lambda)&=\frac32\int_\R C_\lambda(t)^3\,\dd t,\qquad
+ \Fc(0)=1,\qquad \Fc(\infty)=0 .
+ \label{eq:fc}
+\end{align}
+All cubing in these integrals is pointwise. Applying a scalar efficiency to each measured velocity and then cubing would in general give a different result.
+
+\begin{thm}[Movie experiment]\label{thm:movie}
+Let $j=j_0 f$. Use the indicated limits along any subsequence on which the parameters converge.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Limits of the parameters & $f(q)$\\
+\midrule
+$a\to a_0\in(0,\infty)$, $\sigma/\delta\to s_0<\infty$
+ & $F(a_0,s_0/\sqrt{T(q)})$\\
+$a\to0$, $\Lambda\to L_0\in[0,\infty]$ & $\Fc(L_0/T(q))$\\
+$a\to a_0\in(0,\infty)$, $\sigma/\delta\to\infty$ & $0$\\
+$a\to\infty$, any localization error & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed finite pattern of positive fast gaps and finite scaled errors $\sigma_i/\delta$, repeated periodically, the first row holds with $F_{\rm per}$ and $r_i=(\sigma_i/\delta)/\sqrt T$ in the limit. Put $J=\int_0^H j(X_t)\,\dd t$ and let $Z$ be a standard normal independent of $X$. Then
+\begin{align}
+ \KL(P^Y\Vert Q^Y)&\longrightarrow \tfrac12\E J=\frac{H}2\int\rho j,\qquad
+ S^Y\ \Longrightarrow\ J/2+\sqrt{J}\,Z\quad\text{under }P^Y, \label{eq:main}\\
+ p_{\rm err}^{\rm opt}&\longrightarrow \E\Phi(-\sqrt J/2)
+ \quad\text{for equal priors}. \label{eq:error}
+\end{align}
+The full phase-space entropy tends to $H\int\rho j_0/2$.
+\end{thm}
+A finite positive gap gives $0<F<1$. Complete recovery for the regular camera is equivalent to $a\to0$ and $\Lambda\to0$. For lifted data these conditions are $\Delta=o(m)$ and $\Delta\sigma^2=o(m^2)$. At fixed positive $\sigma$, either convention requires $\Delta=o(m^2)$. The limit at fixed $\Delta$ is zero even for perfectly measured positions. All three statements refer to a fixed physical horizon. No uniform-in-time interchange with an infinite-time entropy rate is assumed.
+
+\begin{thm}[Allocation of precision]\label{thm:design}
+In the local unit-temperature problem write $\lambda=ar^2$ and $G(a,\lambda)=F(a,\sqrt{\lambda/a})$, extended at $a=0$ by $\Fc(\lambda)$.
+\begin{enumerate}
+\item For each $\lambda>0$, $a=0$ is a strict local maximum. It is the unique global maximum for $0<\lambda<\lambda_\star=4.07743072578\ldots$. At equality precisely two gaps maximize the fraction, zero and $a_\star=2.90915637758\ldots$. For every $\lambda>\lambda_\star$ a positive gap strictly improves on the dense design. The switch concerns regular instantaneous sampling at fixed local precision per time.
+\item For every periodic pattern with positive gaps $a_i$ and positive noise levels $r_i$, let $\lambda=\sum a_i/\sum r_i^{-2}$. Then
+\begin{equation}
+ F_{\rm per}\le\min(1,2\Cs/\lambda),\qquad \Cs=60-24\sqrt6 .
+ \label{eq:budget}
+\end{equation}
+As $\lambda\to\infty$, the supremum over all such patterns divided by $\Fc(\lambda)$ tends to $\Cs=1.21224617\ldots$. This allows the number of frames per period to vary. An attaining sequence has equal precision and $a/\sqrt\lambda\to b_\star=\sqrt{2/(x_\star-1)}$, $x_\star=(9+4\sqrt6)/5$. In the limiting Brownian problem with a fixed finite pattern the maximizers have equal gaps and equal precisions, up to rescaling and repetition.
+\item With zero noise and a cost per frame, $aF(a,0)$ has a unique global maximizer at $3.29035471580197810$ to the displayed precision, among regular cameras.
+\end{enumerate}
+\end{thm}
+The precision budget is inverse variance per unit fast time, for instantaneous images. The design theorem acts on the local fractions after taking the small-mass limit. A spatially varying bath and the use of one common camera are addressed in Sec.~\ref{s:bath}.
+
+\section{Kinetic reversal and endpoint entropy}\label{s:rev}
+
+Let $M_q$ be the centered Maxwellian with covariance $T(q)\id$, $\pi=\rho M_q$, and $\pi_\delta$ the true invariant density of \eqref{eq:kinetic}. We use the generator
+\begin{equation}
+ {\cal L}_\delta={\cal L}_0+\delta v\cdot\nabla_q,\qquad
+ {\cal L}_0=T(q)\Delta_v-v\cdot\nabla_v.
+\end{equation}
+There are uniform stationary moments of all orders. Indeed $\exp(c|v|^2)$ has strictly negative drift outside a ball for sufficiently small $c>0$ independent of $\delta$. This Lyapunov bound, compactness in $q$ and the Feller property give an invariant measure. The transition density is positive and continuous by the kinetic kernel bounds quoted below, which give uniqueness and an everywhere positive invariant density. Any stationary weak limit as $\delta\to0$ has velocity conditional law $M_q$, by testing the generator on a core for $\mathcal L_0$. The corrected position satisfies exactly
+\begin{equation}
+ \dd(q_s+\delta v_s)=\delta\sqrt{2T(q_s)}\,\dd B_s .
+ \label{eq:corrected}
+\end{equation}
+Testing periodic functions of this martingale in stationarity gives $\E[T(q)\Delta f(q+\delta v)]=0$. Thus $T$ times the limiting position law is constant, and $\pi_\delta\Rightarrow\pi$. The martingale and $\delta\sup_{s\le H_\delta/m}|v_s|\to0$ in probability give convergence of slow positions to \eqref{eq:slow}. The supremum estimate follows by a union bound over unit fast intervals using moments of order greater than two.
+
+\subsection{A reference identity valid at every mass}
+
+Let $\mathbb P_\pi$ start from $\pi$ and restrict to any finite fast duration $L$. This auxiliary initial law is parity symmetric. With $Z_s=(q_s,v_s)$ put
+\begin{equation}
+ h(q,v)=-v\cdot\nabla_q\log\pi(q,v)
+ =-\frac{v\cdot\nabla\log T}{2}\left(\frac{|v|^2}{T}-d-2\right),\qquad
+ A_L=\int_0^L h(Z_s)\,\dd s .
+ \label{eq:h}
+\end{equation}
+Then
+\begin{equation}
+ \log\frac{\dd\mathbb P_\pi}{\dd\Theta\mathbb P_\pi}=\delta A_L .
+ \label{eq:ref}
+\end{equation}
+One proof alternates exact half transports, a full OU step with the intervening $q$ fixed, and a half transport. Each OU kernel is reversible for $M_q$ and invariant under simultaneous sign changes. Each transport is volume preserving, inverted by parity. The ratio, including the initial density, telescopes to differences of $\log\pi$ over the transports, precisely the integral in \eqref{eq:h} on these drifts. Couple the OU steps by the driving Brownian motion. The linear coefficients in velocity and bounded smooth noise coefficient give mean-square convergence on each fixed interval by the usual Lipschitz estimate and Gronwall's inequality. The transport sums converge jointly with the path, by localization and continuity. To pass the likelihood identity, multiply the test by a continuous cutoff in the accumulated action with compact support and pass the joint limit on both sides. Monotone convergence removes the cutoff. This avoids assuming exponential integrability of a Gaussian cubic. Independent observation noise can be adjoined, reversing its indices with the protocol.
+
+For a frozen bath write $u=v/\sqrt T$. In Wick notation $h=-(\nabla T/2\sqrt T)\cdot\,{:}u|u|^2{:}$, where $\,{:}u_i|u|^2{:}=u_i(|u|^2-d-2)$. Gaussian contraction gives
+\begin{equation}
+ {\cal L}_0 h=-3h,\qquad
+ c(q)=\E_{M_q}h^2=\frac{d+2}{2}\frac{|\nabla T|^2}{T}=\frac32 j_0(q),\qquad
+ \E_0[h_s h_t]=c(q)R(t-s)^3 .
+ \label{eq:wickvar}
+\end{equation}
+Here and below $\E_0$ includes a stationary initial velocity at the specified frozen position unless a starting velocity is given.
+
+\subsection{A continuity lemma for short experiments}\label{s:tv}
+
+The upper bound needs more than weak convergence of finite observations. For deterministic starting $(q,v)$ in compact sets let $Y_s^{\rm loc}=(\widetilde q_s-\widetilde q_0)/\delta=\int_0^s v_u\,\dd u$, using a lift. On a fixed fast interval let $O_\delta$ consist of finitely many linear evaluations or bounded integral averages of $Y^{\rm loc}$ and velocity, with optional independent Gaussian errors. Assume these functionals and the error coefficients converge, and the limiting vector for frozen dynamics is nondegenerate Gaussian conditional on the start. Redundant coordinates are deleted first. This includes moving endpoints and Riemann averages converging on continuous paths. Let $A$ denote the action in \eqref{eq:h}.
+\begin{lem}\label{lem:slice}
+The law of $O_\delta$ converges in total variation, also when weighted by $A$ or $A^2$, to its frozen counterpart. This holds along converging sequences of starting points, lengths in a compact subset of $(0,\infty)$ and the indicated functionals. Consequently $\E\Var(A\mid O_\delta)$ converges. Polynomial tails in the starting velocity may be integrated under $\pi_\delta$.
+\end{lem}
+\begin{proof}
+On the lifted scale write $g(Y)=\sqrt{2T(q+\delta Y)}$. Integration by parts gives
+$\int_0^s g(Y)\,\dd B=g(Y_s)B_s-\int_0^s B_t \nabla g(Y_t)\cdot v_t\,\dd t$.
+This is an integral equation with continuous input, locally smooth state dependence and at most linear growth in velocity for bounded input. Solutions, together with derivatives in any fixed finite collection of Cameron--Martin directions, converge uniformly on compact sets of their coefficients as parameters converge. One may use Brownian rescaling to a common time interval. The same assertion holds for the observation maps and the action. For moments, stochastic integral estimates give $\E\sup_{s\le L}(|Y_s^{\rm loc}|+|v_s|)^k\le C_k(1+|v|^k)$ for every fixed $k$. Derivatives with respect to the initial state have analogous bounds by the variational equations, whose diffusion derivatives are bounded.
+
+Split the Gaussian input into independent coordinates in the directions of the limiting vector and the independent remainder. Conditional on the latter, the limiting map from these coordinates to the vector is invertible affine. On any compact ball the perturbed maps have uniformly converging derivatives and are eventually injective, by comparison to the invertible linear part along line segments. Change variables on the ball. The images of the boundary have zero limiting volume and the interior inverses converge, giving $L^1$ convergence of densities for bounded continuous weights truncated on the ball. Remove truncations by the moment bounds. For the last assertion first clip $A$ at a finite level $M$. The minimum squared prediction risk is then an infimum over functions bounded by $M$ of expressions depending only on the three weighted measures. Convergence is uniform over those functions. Remove the clipping using the $L^2$ contraction of conditional expectation. All estimates permit subsequential compactness on bounded starting sets and polynomial domination outside them.
+\end{proof}
+
+
+\subsection{Why the stationary endpoint can be removed}
+
+Write $\pi_\delta^-(q,v)=\pi_\delta(q,-v)$. A vanishing weak discrepancy between $\pi_\delta$ and $\pi_\delta^-$ alone would be insufficient. In fact
+\begin{equation}
+ \KL(\pi_\delta\Vert\pi_\delta^-)\longrightarrow0.
+ \label{eq:parity}
+\end{equation}
+To prove it, start at $z=(q,v)$, run for fixed fast time $L\ge1$ and compare the laws of $(Y_L^{\rm loc},v_L)$ and $(Y_L^{\rm loc},-v_L)$. Mixing over the same $\pi_\delta$ and mapping the displacement back to the torus can only decrease the average divergence. In $(v,Y^{\rm loc})$ coordinates the drift is $(-v,v)$ and the diffusing block is $\sqrt{2T(q+\delta Y^{\rm loc})}\,\id$. Theorem 1.1(i) of Ref.~\cite{kernel} applies uniformly for $\delta\le1$. The noise is uniformly elliptic in the first block with bounded Lipschitz norm, the drift is globally Lipschitz and the derivative of the transport velocity with respect to the first block is the identity. At this fixed time its two Gaussian bounds imply
+\[
+ |\log p_{\delta,L}(z;y,v')|\le C_L(1+|v|^2+|y|^2+|v'|^2)
+\]
+for the lifted transition density. They also justify positivity and the fixed-$\delta$ logarithmic moment bounds on periodizing the kernel, using any positive stationary mass in a compact velocity set for a lower bound. By Lemma~\ref{lem:slice} the two densities converge in $L^1$ for converging starts. On compact output sets the log is uniformly Lipschitz on the range between the kernel bounds. Tails are negligible by the displayed estimate and higher moments. Thus the average comparison converges to its frozen value.
+
+In the frozen OU problem $Y_L^{\rm loc}$ has covariance $T(2L+O(1))\id$, its covariance with $v_L$ is $O(1)$, and $v_L$ has mean $\ee^{-L}v$. Conditional on displacement, the two output velocities have opposite means and common covariance approaching $T\id$. Their expected divergence is at most $C(\ee^{-2L}|v|^2+1/L)$ for large $L$. First let $\delta\to0$ and then $L\to\infty$ to obtain \eqref{eq:parity}.
+
+For the true stationary full path, \eqref{eq:ref} acquires the endpoint correction
+$\log(\pi_\delta/\pi)(Z_0)-\log(\pi_\delta^-/\pi)(Z_{H_\delta/m})$.
+Stationarity and the generator applied to $h$ give
+\begin{equation}
+ \KL(P_\delta\Vert\Theta P_\delta)=\KL(\pi_\delta\Vert\pi_\delta^-)
+   +\frac{H_\delta}3\E_{\pi_\delta}[v\cdot\nabla_q h]
+ \ \longrightarrow\ \frac H3\int \rho\,c .
+ \label{eq:fullKL}
+\end{equation}
+The last identity uses integration by parts against $\pi$ and $-v\cdot\nabla_q\log\pi=h$. Thus the endpoint contribution includes parity of the stationary density even though the reference Maxwellian is exactly parity symmetric.
+
+\section{Projection on both sides of a kinetic block}\label{s:blocks}
+
+Fix a fast duration $L$ consisting of complete periods, rounded to a whole number of gaps if the mesh varies. For now assume positive limiting gaps and finite scaled errors. Use disjoint blocks, dropping images on block boundaries from the interior statistic. The enhanced observer gets all the images, and at each boundary the exact phase and velocity, plus the true lifted displacement of each block. Endpoint noise can also be disclosed. The enhanced observer may be given the full path on a final incomplete block. For phase data with bounded $\sigma/\delta$, one can always grant the lifted noisy data for this bound.
+
+\subsection{Two Gaussian projections}
+
+Freeze $q$, rescale displacement by $\delta\sqrt T$, and let $\mathcal P_-$ denote the linear space of differences of the \emph{interior} noisy positions. Let $\mathcal P_+$ add both exact velocities, the total exact displacement and noisy interior positions relative to the true start. Use the Gaussian coordinate spaces independently on each axis. For either projection denote the conditional mean of the unit velocity by $\mu(t)$, its scalar covariance by $C_P(t,s)$ and its component variance by $\nu(t)=C_P(t,t)$. Conditional Gaussian integration gives
+\begin{equation}
+ g_P=\E_0[A_L\mid\mathcal P]=
+ -\frac{\nabla T}{2\sqrt T}\cdot\int_0^L\mu(t)\big(|\mu(t)|^2-(d+2)\nu(t)\big)\,\dd t ,
+ \quad \E_0 g_P^2=c V_P,\quad
+ V_P=\int_{[0,L]^2} C_P(t,s)^3\,\dd t\,\dd s .
+ \label{eq:stat}
+\end{equation}
+Indeed the independent unobserved part has covariance $(1-\nu)\id$ at each time, so contraction removes the first Gaussian chaos exactly. Write $V=V_-$, $g=g_-$, and $\gamma=1-\ee^{-3L}$. For the full velocity path $V_{\rm all}=2L/3-2\gamma/9$. Define
+\begin{equation}
+ \alpha=\int_0^L \E_0[\mu_1(t)u_1(0)]^3\,\dd t,\qquad
+ \omega=\int_0^L \E_0[\mu_1(t)u_1(L)]^3\,\dd t .
+ \label{eq:tails}
+\end{equation}
+Here the cube acts on the covariance. Projection on either endpoint gives $\E_0[g\mid v_0]=\alpha h(q,v_0)$ and $\E_0[g\mid v_L]=\omega h(q,v_L)$. For regular blocks $\alpha=\omega$. These formulas include points with zero gradient by continuity.
+
+\begin{lem}[Cost of the boundaries]\label{lem:rank}
+Uniformly in the block length bounded away from zero, $|\alpha|,|\omega|\le2$. The difference $V_+-V_-$ is bounded independently of $L$. Both $3V_\pm/(2L)$ tend to $F_{\rm per}$ as $L\to\infty$.
+\end{lem}
+\begin{proof}
+Represent the scalar Gaussian coordinates by vectors $e_t$ in a real Hilbert space with inner products $R(t-s)$. For every unit vector $b$,
+$\int|\langle b,e_t\rangle|^2\dd t\le2$, by the convolution norm of $R$ and duality, and the integrand is at most one. This proves the endpoint bounds. Let $\mathcal A=\int_0^L e_t^{\otimes3}\dd t$. The squared norm of its contraction in one slot by $b$ is bounded by $2\|R^2\|_1=2$. For nested orthogonal projections $P\le P'$ differing by rank $k$, decompose $(P')^{\otimes3}-P^{\otimes3}$ into the three orthogonal differences obtained by changing one slot at a time. Since $V_P=\|P^{\otimes3}\mathcal A\|^2$, its increase is at most $6k$. The two finite observers differ by at most four scalar directions.
+
+The infinite observer of \eqref{eq:frames} dominates the interior one. Once both velocities, the anchor and the displacement are known, exterior increments use only boundary velocities, boundary errors, and independent Gaussian innovations. This follows from the Markov property of the OU process in both time directions. Thus after adding independent orthogonal residuals the enhanced space dominates the infinite one. The infinite projection kernel has rows in $L^2$ with squared norm at most two by the same convolution bound, and $|C|\le1$. Periodicity and dominated convergence now give $\lim L^{-1}\int_{[0,L]^2} C^3=2F_{\rm per}/3$ by averaging over one period and the shifted copies. This proves the claim.
+\end{proof}
+
+A positive gap gives strict loss. In the white driving noise of each cell choose a unit direction proportional to $\varphi'+\varphi$, with $\varphi$ smooth and compactly supported inside the cell, $\int\varphi=0$ and $\int\varphi^3\ne0$ (two unequal disjoint bumps suffice). The velocity response is proportional to $\varphi$. This direction is invisible to all positions and to all errors. Its tensor cube has nonzero inner product with $\mathcal A$ in each period. The cubes are orthogonal across periods and cost variance proportional to $L$. Conversely, take the sum of Wick cubes of one scalar displacement observation per period. Its inner product with the full integrated Wick cube grows linearly, since the displacement has strictly positive cross-covariance with velocity. Its squared norm is $O(L)$ by the summable displacement correlations. Hence $0<F_{\rm per}<1$.
+
+
+\subsection{An upper bound from unrevealed paths}
+
+The relative entropy chain rule subtracts from \eqref{eq:fullKL} the conditional divergence of the unobserved paths given the enhanced observations. Both bridge families factor over complete blocks because the boundary states are known. Formula \eqref{eq:ref} shows that the conditional likelihood ratio on a block is proportional to $\exp(\delta A_L)$, with the proportionality factor fixed by normalization. All changes of the two initial laws are functions of revealed endpoints. Writing $O$ for the enhanced block data including its start and $U=A_L-\E[A_L\mid O]$, the mean loss per block is exactly
+\begin{equation}
+ \E\log\E[\exp(-\delta U)\mid O].
+ \label{eq:loss}
+\end{equation}
+All expectations here are forward ones. The independent imaging errors can be included in the latent experiment without changing full entropy. In particular there is no inverse likelihood moment assumption in the next estimate.
+
+For fixed $M$, $\exp(-x)-1+x\ge0$ on the real line and is at least $\ee^{-\delta M}x^2/2$ for $|x|\le\delta M$. The conditional expectation in \eqref{eq:loss} is therefore at least $1+\delta^2\ee^{-\delta M}\E[U^2\ind_{|U|\le M}\mid O]/2$. Using $\log(1+x)\ge x-x^2/2$ for $x\ge0$ and uniform fourth moments at fixed $L$, we get
+\[
+ \liminf_{\delta\to0}\delta^{-2}\E\log\E[\exp(-\delta U)\mid O]
+ \ \ge\ \frac12\int\rho\,c(V_{\rm all}-V_+).
+\]
+We first used Lemma~\ref{lem:slice} at fixed start and integrated the result under $\pi_\delta$, then let $M$ grow. Nondegeneracy at the frozen limit follows, for example, by varying smooth velocity bumps in each gap and the final velocity. The stationary Maxwellian in $V_+$ includes the start velocity, which is also disclosed. There are asymptotically $H/(\delta^2 L)$ blocks. Data processing and \eqref{eq:fullKL} give
+\begin{equation}
+ \limsup_{\delta\to0}\KL(P^Y\Vert Q^Y)
+ \le\frac H2\int \rho j_0 \left(\frac{3V_+}{2L}+\frac{\gamma}{3L}\right).
+ \label{eq:upper}
+\end{equation}
+The term $\gamma/(3L)$ matters when using a short block to check the result.
+
+\section{Attainment by a statistic of the images}\label{s:lower}
+
+We give the lower argument in detail because multiplying individual-frame likelihoods, or applying a Gaussian projection to the action on a growing time interval without a remainder bound, need not give a valid movie likelihood.
+
+\subsection{Construction and fast correction}
+
+Compute \eqref{eq:stat} using the interior differences, separately with temperature and gradient frozen at the first and last interior noisy phase. Divide each dimensional difference by $\delta\sqrt{T}$ at the chosen anchor, use the actual gaps and errors for this row of the experiment, and average the two answers. Denote this block function by $g_\delta$. For phase data one may replace each phase difference by a periodic smooth odd function equal to the difference on $[-1/4,1/4]$. At fixed $L$ the probability of leaving this chart is $O(\delta^k)$ for every $k$ by the moment bounds. The statistic reverses sign on reversing the images \emph{and} the order of gaps and errors. All smoothing matrices in the finite frozen experiment are smooth in $q$, with uniform inverse bounds on compact parameter sets of nondegenerate designs.
+
+Write $P_0^L$ for the frozen transition operator at time $L$ and use the finite-row versions of all coefficients in
+\begin{equation}
+ \chi(q,v)=\frac{\alpha(q)}{\gamma}h(q,v),\qquad
+ D_\delta=g_\delta+\chi(Z_L)-\chi(Z_0).
+ \label{eq:corrector}
+\end{equation}
+At the frozen parameter, $(1-P_0^L)\chi=\E_0[g\mid Z_0]$. Thus $\E[D_\delta\mid Z_0]=\delta b_\delta(Z_0)$, where $b_\delta$ and its first state derivatives have polynomial bounds at fixed $L$ uniform for small $\delta$. Indeed $Y_s^{\rm loc}=\int_0^s v_u\,\dd u$ in the scaled equations has no division by $\delta$. Coupling to the frozen path changes that path and the anchor by $O(\delta)$ in each fixed $L^k$, with polynomial dependence on the starting velocity. The derivative estimates follow by differentiating the coupled equations once in the initial state and once in the perturbation at fixed row parameters. Taking a subsequence if necessary, $b_\delta$ converges locally uniformly to $b$. This argument will also allow non-Gaussian image averages in Sec.~\ref{s:phase}. Conditional second moments converge to those of $D_0=g+\chi_L-\chi_0$.
+
+\subsection{Identification of the drift without a stationary expansion}
+
+Let superscript $*$ denote the reflected protocol. For symmetric blocks the superscript may be dropped. For an arbitrary smooth position test $\phi$, apply \eqref{eq:ref} with the reference start $\pi$. Write subscripts $s,e$ for start and end. The exact identity
+\begin{equation}
+ \E_\pi[\phi_s(g_\delta+g_\delta^*)]
+ =\E_\pi[(\phi_s-\phi_e\ee^{-\delta A_L})g_\delta]
+\end{equation}
+follows by changing variables in the term with $g_\delta^*$. On division by $\delta$ the difference $\phi_s-\phi_e$ gives a first Gaussian chaos orthogonal to the third. The action term gives $\int\rho\phi\,cV$. For the exponential remainder use $|\ee^{-x}-1+x|\le x^2(1+\ee^{-x})/2$. The expectation involving $\ee^{-\delta A_L}$ is an ordinary reversed expectation by \eqref{eq:ref}, bounded by the same polynomial moments. This also justifies the following computation for each protocol separately.
+\begin{align}
+ \E_\pi[\phi_s(\chi_e-\chi_s)]
+ &=\E_\pi[\phi_s\chi_s(1-\ee^{-\delta A_L})]
+   +\E_\pi[(\phi_s-\phi_e)\chi_e] . \label{eq:drift}
+\end{align}
+Here $\chi$ is odd in $v$ and $\E_\pi\phi_s\chi_s=0$. Again the displacement term is orthogonal at the limit and $\E_0[\chi_s A_L]=c\alpha/3$. Thus, writing bars for $M_q$ averages and $d_0(z)=\E_0[D_0^2\mid Z_0=z]$,
+\begin{equation}
+ \bar b+\bar b^*=c\,[V+(\alpha+\omega)/3],\qquad
+ \overline{d_0}=\overline{d_0^*}=c\,[V+2\alpha\omega/\gamma].
+ \label{eq:drifts}
+\end{equation}
+The identities are pointwise since $\phi$ is arbitrary. For the second expand the square in \eqref{eq:corrector}, using $\E_0[g h_s]=c\alpha$, $\E_0[g h_e]=c\omega$ and $\E_0[h_s h_e]=c(1-\gamma)$. No conditioning on equilibrium of a moving bath has been imposed.
+
+
+\subsection{Averaging on the slow window}
+
+Here are details of the limit argument used for the arrays of blocks. With $Z_k$ now denoting the state at the $k$th block start, center $D_{\delta,k}$ by its conditional mean. These are martingale differences because no image on a boundary is used twice. The cumulative corrections telescope after multiplication by $\delta$, and are $o_{\pr}(1)$ uniformly over the physical window by the velocity moment bounds. The other martingale increments, for \eqref{eq:corrected}, are $\delta$ times quantities tending in fixed-block moments to $\sqrt{2T}B_L$. The conditional cross moment averaged over $M_q$ vanishes by first versus third chaos orthogonality.
+
+For clarity, for any equicontinuous-on-compacts family $f_\delta$ with uniform polynomial bounds the sums of
+$\delta^2(f_\delta(Z_k)-\bar f_\delta(q_k))$ tend uniformly in probability to zero on bounded physical times. It suffices to check a subsequential locally uniform limit by uniform moment tails. One direct proof uses the truncated Poisson sum
+\[
+ U_M=\sum_{\ell=0}^{M-1}(P_0^L)^\ell(f-\bar f).
+\]
+The residual $(P_0^L)^M(f-\bar f)$ tends to zero uniformly on compact sets as $M\to\infty$ by the explicit OU transition and has uniform polynomial bounds. For fixed $M$ the difference between the true and frozen transitions on $U_M$ tends to zero locally uniformly by coupling. The sum of $(1-P_\delta^L)U_M$ telescopes up to a martingale, whose maximal second moment after weighting by $\delta^2$ is $O(\delta^2)$. Uniform stationary moment bounds control all tails. For rounded lengths the limiting $L$ in $P_0^L$ is unchanged.
+
+Consequently, at fixed block parameters, $\delta\sum_k g_{\delta,k}$ and the corrected position converge jointly. Conditional on $X$, the limiting terminal statistic is normal with mean $\int_0^H\bar b(X_t)\dd t/L$ and variance $\int_0^H\overline{d_0}(X_t)\dd t/L$. To see the joint assertion, Taylor-expand a smooth compactly supported test of the two martingales and the drift at the block starts. Fourth moments give Lindeberg and a vanishing summed third-order remainder. The averaging argument applies also with bounded slow test factors, by approximating them on short physical subintervals. Tightness follows from the martingale maximal inequality on the localized quadratic variations, the convergence of those variations and uniform integrability of the drift sums. More explicitly the second moment of the total absolute drift over any time interval of length $u$ is $O((u+\delta^2)^2)$, and the fourth moment of a martingale increment is $O((u+\delta^2)^2)$ by the martingale fourth moment inequality. Linear interpolation on the time grid gives tightness. The limiting martingale problem has diffusion blocks $2T\id$ and $\overline{d_0}/L$ and zero cross variation. It is unique in law by solving first for $X$ and then using independent Brownian noise for the scalar component (augment on sets of zero variance). This proves the stated conditional law.
+
+Under $Q^Y$ the statistic has the negative law of the one for the reflected experiment run forward. If a terminal incomplete block is dropped, the reflected sum skips an initial residual, immaterial by stationarity. In the periodic case take a whole number of periods in each complete block and reflect the schedule of the retained interval. A slow position record aligned with the statistic is available by interpolating the anchors. The maximal anchor error tends to zero by high moments over $O(\delta^{-2})$ blocks. Reversibility of $X$ gives the same slow path law under the reversed experiment. One can therefore center the joint limiting experiment by subtracting the common midpoint of its two means, a functional of $X$. For regular sampling this midpoint vanishes. For a general pattern the centered means under the two hypotheses are
+\begin{equation}
+ \pm\frac1{2L}\int_0^H c(X_t)[V+(\alpha+\omega)/3](X_t)\,\dd t .
+ \label{eq:mid}
+\end{equation}
+The centering can be implemented along any chosen subsequence by continuous functions of the recorded slow path. Local uniform subsequences suffice since the final limit will be independent of the subsequence. Equivalently apply the map after joint weak convergence. The proof only needs existence of such tests for asymmetric designs.
+
+\subsection{Matching the upper bound and recovering the true likelihood}
+
+By Lemma~\ref{lem:rank}, letting $L$ grow gives the two scalar laws $P_\infty,Q_\infty$ of $\pm J/2+\sqrt J Z$. The estimates $0\le V_\pm\le 2L/3$ and the endpoint bounds justify integration over the slow paths. For every value of $J$ the likelihood ratio at a scalar value $z$ is $\ee^z$, including a possible atom at zero. Mixing preserves the same ratio. Thus the scalar limiting divergence is $\E J/2$. Data processing and lower semicontinuity of relative entropy, first for the block experiment and then as $L$ grows, prove the desired lower bound. The matching upper bound is \eqref{eq:upper}.
+
+For later use, with $L$ fixed in a homogeneous frozen calculation the lower and upper fractions are
+\begin{equation}
+ \frac{3[V+(\alpha+\omega)/3]^2}{2L[V+2\alpha\omega/\gamma]}
+ \quad\text{and}\quad
+ \frac{3V_+}{2L}+\frac{\gamma}{3L}.
+ \label{eq:bracket}
+\end{equation}
+The first follows also by summing frozen block covariances. In units of $c$ the long-run variance of the block sum is $V+2\alpha\omega/\gamma$ and its covariance with the full action per block is $V+(\alpha+\omega)/3$ (extend the OU integrals from the two ends to infinity). Project the full action on this scalar sum. This argument proves the pointwise inequality for the lower bound, with value zero when the variance vanishes. For the upper bound, reveal true states and displacements on a long string of blocks and condition on these enhanced observations. Orthogonal bridge residuals subtract exactly $V_{\rm all}-V_+$ per block. The frozen variances used in the simulations are relative to this short-block statistic.
+
+To recover the actual log likelihood, choose a diagonal sequence of the centered statistics $Z_\delta^Y$ with the two stated weak limits, possible by the iterated limits above. If subsequences were used, make this choice on a further subsequence of any sequence. Let $B_M$ clip to $[-M,M]$ and tilt $Q^Y$ by $\exp B_M(Z_\delta^Y)$, normalized to mass one. The divergence of $P^Y$ from this new probability equals
+\[
+ \KL(P^Y\Vert Q^Y)-\E_{P^Y} B_M(Z_\delta^Y)
+       +\log\E_{Q^Y}\exp B_M(Z_\delta^Y).
+\]
+Its successive limits $\delta\to0$, $M\to\infty$ give zero, since $\dd P_\infty/\dd Q_\infty=\ee^z$ and both limiting laws have finite first moments. Choose $M$ diverging sufficiently slowly. Pinsker's inequality gives convergence of the tilted density relative to $P^Y$ to one in $L^1(P^Y)$, hence its log tends to zero in probability. This identifies $S^Y$ under $P^Y$ and \eqref{eq:error} follows from $\tfrac12\E_{P^Y}\min(1,\exp(-S^Y))$. When the divergence tends to zero the same reasoning uses the constant tilt one.
+
+
+\section{A growing number of noisy positions on a fast block}\label{s:phase}
+
+We now prove the dense row of Theorem~\ref{thm:movie}. A single large vector of independent noisy frames cannot be passed through Lemma~\ref{lem:slice} with its dimension increasing. Work first at fixed $L$ and finite $\Lambda\to L_0$. For the upper bound assume $L_0>0$, since otherwise the full path bound suffices. Choose $D$ equal subintervals and blocks of $Dn+1$ gaps with $n a\to L/D$. The $Dn$ interior frames form $D$ consecutive groups of size $n$. The use of $D$ here denotes a count, unrelated to relative entropy.
+
+\subsection{The limiting Gaussian channel}
+
+With the start disclosed, and in units of $\delta$, the local signal is $Y_s^{\rm loc}$. The enhanced experiment converges for the prediction risk of $A_L$ to the endpoints and the frozen channel
+\begin{equation}
+ \dd O_s=Y_s^{\rm loc}\,\dd s+\sqrt{L_0}\,\dd W_s',\qquad
+ Y_s^{\rm loc}=\sqrt{T(q)}\int_0^s u_t\,\dd t ,
+ \label{eq:white}
+\end{equation}
+where $W'$ is independent. For lifted data this is immediate for the step signal on cells of length $a$, by adding independent Brownian bridges to the scaled increments. Replacing that signal by its $D$ group averages has a mean squared $L^2$ error $O_L(D^{-2})+o(1)$ by integration of velocity, uniformly for compact starts. For Gaussian shifts the mean squared Hellinger cost is bounded by this error divided by a fixed multiple of the noise intensity. Thus for bounded losses the change is $O_L(1/D)+o(1)$ in total variation, jointly with the latent experiment. Clip and unclip $A_L$ as before. After grouping, the averages suffice and the remaining noises are independent, so Lemma~\ref{lem:slice} applies. Send $D$ to infinity along powers of two. This proves the upper-bound risk limit. Missing one endpoint cell of length $a$ has vanishing energy. For the lower bound the observed group averages, in differences without their common mean, are exactly the required interior data. The error of the anchor, their grand average modulo one, is $O(\delta)$ in every fixed moment. At $L_0=0$ the group noises vanish.
+
+Here is the corresponding infinite linear Gaussian space without a known origin. Take position tests of zero integral, equivalently differentiate \eqref{eq:white} as a generalized observation, using compactly supported smooth test functions. In unit-temperature coordinates the velocity observation then has noise spectrum $\lambda\omega^2$, $\lambda=L_0/T(q)$. Completing the square at each frequency gives $S_\lambda$ in \eqref{eq:fc}. This use of all real frequencies follows by density of smooth compactly supported tests in the norm with spectral weight $P_0+\lambda\omega^2$ (first truncate and smooth in frequency, then truncate in time). On a bounded block the lower projections converge with $D$ to all zero-mean tests; when $L_0=0$ these recover the continuous velocity by differentiation. The enhanced space adds just one mean per coordinate, two velocities and the total displacement. Exterior tests require only these extra directions and independent residuals by OU conditional independence. Lemma~\ref{lem:rank} therefore applies, giving $\Fc$ when $L$ subsequently grows. At fixed $D$ the group means of the integrated OU process have nonsingular covariance on the contrast space, by testing against smooth velocity bumps. The drift and variance proof above applies without a mesh-dependent inverse bound.
+
+\subsection{Phase-only upper bound}
+
+When $\sigma\to0$, $\sigma^2\Jw(\sigma)\to1$. Indeed the wrapped score is the conditional expectation of the Gaussian location score given phase, and the principal representative has exponentially small mean-square discrepancy in units of $\sigma$. The upper bound follows from the lift. It remains to treat $\sigma$ bounded below by a positive number, allowing it to diverge. Suppress the subscript on $p=p_\sigma$, put $\mu=\ee^{-2\pi^2\sigma^2}$ and $I=\Jw(\sigma)$. Uniformly in this range,
+\begin{equation}
+ I\asymp\mu^2,\qquad p=1+O(\mu),\qquad
+ \|p^{(k)}\|_\infty+\|(\log p)^{(k)}\|_\infty\le C_k\mu\quad(k\ge1).
+ \label{eq:phasebounds}
+\end{equation}
+Use the Fourier coefficients $\mu^{j^2}$, the positive lower bound on $p$ and compactness away from infinity. In particular $I\sim8\pi^2\mu^2$ as $\sigma\to\infty$.
+
+For independent shifted phase errors the squared $L^2$ distance of square roots of densities is bounded by $\tfrac14\delta^2 I\sum_i|Y_i^{\rm loc}-\widehat Y_i^{\rm loc}|^2$, by differentiation and tensorization. This justifies the same grouping step as in \eqref{eq:white} for $L_0>0$. On compact signal sets quantize each group value to a finite grid and then refine the grid; the same estimate controls this cost, and tails are uniform. On the grid, the log likelihood of a group shift $\delta y$ relative to the unshifted error law is, coordinatewise,
+\begin{equation}
+ \delta y\sum_{i=1}^n(-p'/p)(\epsilon_i)-\tfrac12 n\delta^2 I y^2+o_{\pr}(1),
+ \qquad n\delta^2 I\longrightarrow L/(D L_0).
+ \label{eq:lan}
+\end{equation}
+The normalized score is uniformly bounded. The quadratic term has fluctuations $O(\sqrt n\,\delta^2\mu)=O(\delta)$. For third derivatives at a translated argument the expected value is $O(\mu^2)$ uniformly in translation, because a periodic derivative integrates to zero against the uniform law. The centered sum is $O_{\pr}(\sqrt n\,\mu)$ uniformly in the shift by the one-dimensional Sobolev bound using one further derivative. Hence the Taylor remainder is $O_{\pr}(n\delta^3 I+\sqrt n\,\delta^3\mu)=o_{\pr}(1)$. This detail matters when nearly uniform errors require very large $n$.
+
+The finite vector of likelihoods converges jointly by the triangular array central limit theorem. Its entries are uniformly integrable since they are nonnegative with unit expectations and the Gaussian limits also have unit expectations. For clarity, the passage to prediction risk in the presence of exact endpoint observations goes as follows. For each grid cell take the measure of the endpoints restricted to this cell, with weights $1,A_L,A_L^2$ after clipping. These three measures converge in variation by Lemma~\ref{lem:slice} applied jointly to endpoints and unquantized averages. Their frozen joint vector has full rank by variations in the interiors and ends of subintervals. Replacing them by their limits in the integrated minimum squared loss costs $o(1)$ uniformly over bounded predictors, since each likelihood has expectation one. With measures fixed, take their densities relative to a common finite dominating measure. The pointwise minimum over bounded actions of the weighted quadratic loss is continuous in the likelihood vector and bounded by a constant times its sum times the endpoint density. Uniform integrability therefore gives convergence of the integrated minima. Removing the grid, clipping and grouping proves exactly the risk limit \eqref{eq:white}.
+
+\subsection{Phase-only statistic attaining the bound}
+
+Use the circular mean of all interior frames coordinatewise as an anchor $\widehat q$. More precisely divide the complex average by $\mu$, take its argument in turns and smoothly cut off the statistic where the modulus is below $1/2$, with full weight above $3/4$. Use the product cutoff for all coordinates. Throughout this construction $1/(n\delta^2 I)$ is bounded, possibly tending to zero. After removing the common phase, each normalized group mean is $1+O_{L^k}(\delta)$ for all finite $k$, locally uniformly with polynomial start bounds. For $\sigma$ bounded below use $1/(\mu\sqrt n)=O(\delta)$. For $\sigma\to0$ use that the centered exponential of a Gaussian phase has $L^k$ norm $O(\sigma)$ and $\sigma/\sqrt n=O(\delta)$. The signal shift is $O_{L^k}(\delta)$ in either case. These estimates and their first initial-state derivatives follow by conditioning on the path. Thus the anchor error is $O_{L^k}(\delta)$ in a local chart, and cutoff failures have arbitrarily high polynomial order.
+
+When $\sigma\to0$ use the imaginary part of the normalized group means rotated by $-2\pi\widehat q$, divided by $2\pi\delta$. Center across groups. The result, up to $O_{L^k}(\delta)$, is the centered average of the local signal plus the centered version of the independent group noises
+\begin{equation}
+ \eta_g=\frac{\sum_{i\in g}\sin(2\pi\epsilon_i)}{2\pi\mu n\delta},\qquad
+ \Var\eta_g=\frac{\sinh(4\pi^2\sigma^2)}{4\pi^2 n\delta^2}.
+\end{equation}
+This follows by a first-order Taylor expansion of the phase factor. It also works at $\sigma=0$.
+
+For $\sigma$ bounded below define $s=-p'/(p\sqrt I)$. Use group means of $s(Y_i-\widehat q)/(\delta\sqrt I)$ and center over groups. They have the same approximation with $\eta_g=\sum_{i\in g}s(\epsilon_i)/(n\delta\sqrt I)$ and variance $1/(n\delta^2 I)$. Here $\E s=0$ and $\E s'=\sqrt I$. To check the remainder despite the random anchor, first allow any deterministic anchor shift. Conditional on the path, center the averages of the derivatives and apply the periodic Sobolev bound in the shift to their $k$th moments. Their fluctuations, also for bounded path weights with finite moments, are $O_{L^k}(n^{-1/2})$. The expectations of all positive derivatives of $s$ at any offset are $O(\mu)$ by \eqref{eq:phasebounds}. Taylor expansion around the true phase therefore costs
+$O_{L^k}((\delta^2\mu+\delta/\sqrt n)/(\delta\sqrt I))=O_{L^k}(\delta)$.
+The common first-order anchor term disappears on centering. These estimates hold with a first start derivative by the same argument with one extra score derivative, using the lift relative to the starting phase. On the transition region of the cutoff use the uniform bounds for the averaged score and its derivatives in the anchor shift, after division by $\sqrt I$, which are $O_{L^k}(1+1/(\sqrt{nI}))$. Thus no factor $\mu^{-1}$ is left uncontrolled on the exceptional event.
+
+In both cases the independent $\eta_g$ are symmetric and converge in moments to independent normals of variance $D L_0/L$ by the bounded-moment triangular array central limit theorem, allowing a degenerate limit. Form the finite-row Gaussian regression \eqref{eq:stat} with the \emph{actual} variance of $\eta_g$, divided by $T$, and anchor $\widehat q$. Before perturbation, conditional expectation of its cubic given the starting velocity needs only the first three noise moments. They agree exactly with Gaussian ones. Consequently the row correction \eqref{eq:corrector} still cancels the zeroth-order mean. The $O_{L^k}(\delta)$ estimates including derivatives yield the locally bounded equicontinuous $b_\delta$ required there. The statistic changes sign on reversal because the anchor is unchanged, the groups are reversed and the velocity regression changes sign. Now take $\delta\to0$, then $D\to\infty$, then $L\to\infty$ as in the lifted argument. These two subsequence cases exhaust the possibilities for $\sigma$.
+
+\subsection{Degenerate limits}
+
+A larger Gaussian error is a degradation of a smaller one under either convention. Wrapped information is continuous, strictly decreasing from infinity to zero by the conditional score identity under extra independent wrapped noise (strictness follows from its positive density). Thus if $\Lambda\to\infty$ in the dense row, first decrease the noise to attain any fixed finite positive $\Lambda$, and then increase this target. The same argument for fixed positive limiting gaps uses $F(a,r)\to0$ as $r\to\infty$, proved below. When $a\to\infty$ refine each gap into $\lfloor a/a_0\rfloor$ equal gaps and grant clean lifted positions. The new gap tends to the chosen $a_0>0$. Send $a_0$ to infinity. These bounds give zero divergence as claimed. Together with strictness at positive gaps and the strictly decreasing continuous function $\Fc$, compactness of the extended parameter half-line gives the recovery criterion by subsequences.
+
+
+\section{Evaluating the camera law}\label{s:spectrum}
+
+\subsection{One-cell Fourier representation}
+
+Write $z=\exp(-a)$, $g=1-z$, $\zeta=\ee^{i\theta}$, $w=1-\cos\theta$ and $d=g^2+2zw$. The unobserved cell integrals have variance $2(a-g)$ and lag-$k$ covariance $g^2 z^{k-1}$ for $k\ge1$. Measurement errors add $2r^2$ at lag zero and $-r^2$ at lag one. For $0\le t\le a$ direct summation gives the observation spectrum and the transform of the cross-covariances with $u_t$,
+\begin{align}
+ D(\theta)&=\frac{2Q(w)}{d},\quad
+ Q(w)=a g^2+(2az-1+z^2+r^2 g^2)w+2zr^2w^2, \label{eq:D}\\
+ V(\zeta,t)&=2+\frac{\zeta-1}{1-z\zeta}\ee^{t-a}
+                  +\frac{1-\zeta}{\zeta-z}\ee^{-t}. \label{eq:V}
+\end{align}
+For zero error the numerator is positive at both ends of $0\le w\le2$, since $Q(2)=(1+z)^2(a-2\tanh(a/2))>0$. Therefore inversion is legitimate. The linear filter has Fourier coefficients of $V/D$ with the appropriate shift. The smoothed covariance between $t$ and $na+s$ is
+\begin{equation}
+ C_n(t,s)=\int_{-\pi}^{\pi}\zeta^{-n}V(\zeta,t)V(1/\zeta,s)
+                \frac{\dd\theta}{2\pi D(\theta)} .
+ \label{eq:Cn}
+\end{equation}
+Time or index reversal transposes $C_n$. These rational transforms give exponential decay in $|n|$ locally uniformly on parameter compacts with $a>0$. In \texttt{optics.py} the three time functions are recombined in the stable basis $1,\sinh^2((t-a/2)/2)/\sinh^2(a/4),\sinh(t-a/2)/\sinh(a/2)$. Each of their triple products is integrated once. Summation over lags contracts the resulting third moment tensor against three copies of the Fourier coefficient matrix. The numerical Fourier lattice is a periodization, with no claim of rigorous rounding for this method.
+
+An independent finite sum for $r>0$ is useful. Suppose $Q$ has simple roots $w_i$. Pick the two solutions $\zeta_i$ of $1-(\zeta_i+\zeta_i^{-1})/2=w_i$ inside the unit circle. Define
+\begin{align}
+ \beta_i&=\frac{(g^2+2zw_i)\zeta_i}{Q'(w_i)(1-\zeta_i^2)},&
+ U_i(t)&=V(1/\zeta_i,t),\quad i=1,2,\nonumber\\
+ \zeta_0&=z,\qquad \beta_0=1/z,& U_0(t)&=\ee^{t-a}.
+\end{align}
+Use $\zeta\mapsto1/\zeta$ in \eqref{eq:Cn} for $n\ge0$. The residues give $C_n(t,s)=\sum_{i=0}^2\beta_i\zeta_i^n U_i(t)U_i(a-s)$. In particular, $w'(\zeta)=(1-\zeta^2)/(2\zeta^2)$ and the pole at $z$ contributes $z^{n-1}\ee^{t-a}\ee^{-s}$. The origin has zero residue since $r>0$. Denote normalized time integration on one cell by $\langle\cdot\rangle$. Summing the geometric series for both signs of the lag yields
+\begin{equation}
+ F=\frac{3a}{2}\sum_{i,j,k=0}^2
+  \beta_i\beta_j\beta_k \langle U_i U_j U_k\rangle^2
+  \frac{1+\zeta_i\zeta_j\zeta_k}{1-\zeta_i\zeta_j\zeta_k}.
+ \label{eq:poles}
+\end{equation}
+These are ordinary squares, including for conjugate poles. Continuous extension at a multiple root follows from \eqref{eq:Cn}. The program \texttt{poles.py} uses \eqref{eq:poles} only for separated roots, and checks that the chosen roots have modulus strictly below one.
+
+\subsection{Clean bridge and the cost per frame}\label{s:clean}
+
+There is a real formula when $r=0$. Let
+\[
+ \tau=\frac{1-z}{1+z},\quad W=2(a-2\tau),\quad
+ u(t)=\frac{\ee^{-t}+\ee^{t-a}}{1+z},\quad
+ v(t)=\frac{\ee^{t-a}-\ee^{-t}}{1-z},\quad
+ b(t)=1-u(t),\quad E(t)=u(t)-4\tau b(t)/W .
+\]
+Here $u,v$ denote deterministic functions only. Conditional on the two node velocities, the OU integral has mean $\tau$ times their sum and variance $W$. Conditional also on the integral, the velocity regression coefficients for the two nodes and the integral are $(E-v)/2,(E+v)/2,2b/W$. These follow either by Gaussian conditioning or by integrating the two-point bridge kernel. Conditioning all nodes on all integrals gives a tridiagonal precision with diagonal $d_0=(1+z^2)/(1-z^2)+2\tau^2/W$ and off-diagonal $d_1=-z/(1-z^2)+\tau^2/W$. Inverting the recurrence gives node covariance $D_0\eta^{|n|}$, where
+\[
+ D_0=(d_0^2-4d_1^2)^{-1/2},\qquad \eta=-2d_1/(d_0+1/D_0).
+\]
+Subtract the conditional fluctuations of these nodes from the fully augmented regression. With $f=[(1+\eta)E+(1-\eta)v]/2$ and $l(t)=\ee^{t-a}$,
+\begin{align}
+ C_0&=\tfrac12(1+z)u\otimes u+\tfrac12(1-z)v\otimes v
+       +4b\otimes b/W-\tfrac12 D_0[(1+\eta)E\otimes E+(1-\eta)v\otimes v],
+ \label{eq:C0}\\
+ C_n(t,s)&=z^{n-1}l(t)l(a-s)-D_0\eta^{n-1} f(t) f(a-s),\quad n\ge1 .
+\end{align}
+For distinct cells the OU bridges given the nodes and cell integrals are independent, so the fully augmented kernel there is the unconditioned OU correlation. Let $B_0=\langle\langle C_0(t,s)^3\rangle_t\rangle_s$. The objective per clean image, in units of an inertial time times the full anomaly rate, is
+\begin{equation}
+ \mathcal B(a)=aF(a,0)=\frac{3a^2}2
+ \left[B_0+2\sum_{i=0}^3{3\choose i}
+       \frac{(-D_0)^i\langle l^{3-i}f^i\rangle^2}{1-z^{3-i}\eta^i}\right].
+ \label{eq:objective}
+\end{equation}
+Every integral here is elementary. In the centered basis $w=u-2\tau/a$, $C_0$ has constant term $2(a-1+z)/a^2$, linear term $-(1+z)[w(t)+w(s)]/a$, and coefficients of $w\otimes w,v\otimes v$ respectively
+\[
+ (1+z)/2+4/W-D_0(1+\eta)(2a/W)^2/2,\qquad (1-z-D_0(1-\eta))/2 .
+\]
+The linear coefficient can be checked from $\int_0^a C_0(t,s)\dd s=2-(1+z)u(t)$, because the clean cell integral is observed. This test caught a sign error in an earlier implementation.
+
+Here are details of the global certificate in \texttt{certify.py}. Since $F\le1$, $\mathcal B(a)\le1.5$ below $1.5$. For $a>2$ the observation covariance has lower spectral bound $2(a-2)$ by row sums, while the nonnegative vector of cross-covariances at each time sums to two. Thus $C(t,t)\le 2/(a-2)$. Also $\int C(t,s)^2\,\dd s\le2 C(t,t)$ by the convolution argument of Lemma~\ref{lem:rank}. Consequently
+\begin{equation}
+ \mathcal B(a)\le 12a/(a-2)^2 \le 1.44\quad(a\ge12).
+\end{equation}
+On $[1.5,12]$ bisect with dyadic endpoints. On each leaf use the cubic Taylor polynomial at its midpoint and enclose the fourth Taylor coefficient by ball arithmetic on the entire leaf. Specifically if $h$ ranges over the centered leaf and $c_i$ and $C_4$ are these coefficients, the enclosures for the first and second derivatives are
+\[
+ c_1+2c_2h+3c_3h^2+4C_4h^3,\qquad 2c_2+6c_3 h+12C_4h^2 .
+\]
+The code checks the complete gap-free ordered cover of 106 leaves. Their conclusions occur as one group of positive first derivatives, one of negative second derivatives, and one of negative first derivatives. The derivative changes sign across the middle group exactly once. Sixty-four additional dyadic steps isolate its zero. The output balls at 148 bits include
+\begin{align}
+ a_{\rm frame} &\in 3.29035471580197810\ \pm 1.51\,10^{-18},&
+ \mathcal B(a_{\rm frame})&\in1.5855655783778223\ \pm 2.65\,10^{-17},\nonumber\\
+ F(a_{\rm frame},0)&\in0.4818828714008006\ \pm4.44\,10^{-17},&
+ \mathcal B''(a_{\rm frame})&\in-0.1231197541948\ \pm 4.94\,10^{-14}.
+\end{align}
+The peak beats both exterior bounds. The search concerns regular timing with a cost per image. At fixed physical time and zero noise taking a dense movie recovers all the information.
+
+
+\section{Noise and sampling transitions}\label{s:asymp}
+
+\subsection{Closed form in the dense experiment}
+
+For $\lambda>0$ put $d=\sqrt{2/\lambda}$, $s=\sqrt{1+2d}$, and choose $p,q$ with $p+q=s$, $pq=d$ and positive real parts. Thus $p^2+q^2=1$. Partial fractions of $P_0-S_\lambda$ give
+\[
+ D(t)=R(t)-C_\lambda(t)=\frac{q\ee^{-q|t|}-p\ee^{-p|t|}}{q^2-p^2}
+\]
+with its continuous value at a repeated root. On the positive half-line the integrals of $R^2D,RD^2,D^3$ are respectively
+\[
+ I_1=\frac{2}{s(2s+d+4)},\qquad
+ I_2=\frac{s+2d+1}{s^2(s+1)(2s+4d+1)},\qquad
+ I_3=\frac{2}{3s^2(2s^2+d)} .
+\]
+Expanding $1-9I_1+9I_2-3I_3$ gives
+\begin{equation}
+ \Fc(\lambda)=1-\frac{315s^5+188s^4-518s^3+48s^2+139s-28}
+ {s^2(5s^2-1)(s^2+4s+7)(2s^2+2s-1)} .
+ \label{eq:fcclosed}
+\end{equation}
+The two-frequency convolution integral of three copies of $S_\lambda$ shows strict decrease, with strictly negative derivative on $(0,\infty)$. In particular
+\begin{equation}
+ 1-\Fc(\lambda)\sim d_*\lambda^{3/4}\quad(\lambda\downarrow0),\qquad
+ \Fc(\lambda)\sim2/\lambda\quad(\lambda\to\infty),\qquad d_*=\frac{63}{2^{13/4}}.
+ \label{eq:fcends}
+\end{equation}
+For example, $90\%$ and $50\%$ retention occur at about $0.01178081$ and $0.48934693$.
+
+\subsection{Folding the velocity frequencies}
+
+An alternative formula separates the three frequency constraints involved in a cubic current. For $x\in[-\pi,\pi)$ let
+\begin{equation}
+ \omega_j(x)=\frac{x+2\pi j}{a},\quad
+ P_j=P_0(\omega_j),\quad b_j=P_j/\omega_j,\quad v_j=P_j/\omega_j^2,\quad
+ d_x=\lambda+\sum_{j\in\Z}v_j .
+ \label{eq:fold}
+\end{equation}
+In this subsection $P_0(\omega)$ with a frequency argument denotes the spectrum of \eqref{eq:fc}; $P_j$ with a cell index denotes its folded values. Singular zero-frequency expressions are used only through limits or almost everywhere. For $x,y$ in the base interval let $z$ be the representative of $-x-y$ and $h=(x+y+z)/(2\pi)$. Sum over $j+k+l=-h$ using the indicated arguments $x,y,z$ in that order. With $\int_\Box=\int_{[-\pi,\pi)^2}\dd x\,\dd y/(2\pi)^2$,
+\begin{align}
+ 1&=\frac{3}{2a^2}\int_\Box\sum P_j P_k P_l,\nonumber\\
+ G(a,\lambda)&=\frac{3}{2a^2}\int_\Box
+ \frac{(\sum b_j b_k b_l)^2}{d_xd_yd_z},\qquad
+ \Fc(\lambda)=\frac{3}{2a^2}\int_\Box\sum
+ \frac{b_j^2 b_k^2 b_l^2}{(\lambda+v_j)(\lambda+v_k)(\lambda+v_l)} .
+ \label{eq:folded}
+\end{align}
+To verify the middle formula, the cell-integral transform on an alias is $(\ee^{ix}-1)/(i\omega_j)$. The position difference noise has the same difference factor. Thus $D(x)=|\ee^{ix}-1|^2d_x/a$ and the cross transform has the common factor times $\sum b_j\exp(\pm i\omega_j t)/a$ up to phase. Cubing the covariance and summing over cell shifts imposes $x+y+z=0$ modulo $2\pi$. Averaging over both cell times retains only triples with physical frequencies summing to zero on each side of the square. This proves the expression, also by truncation of the absolutely summable aliases away from the isolated zero. The difference of the first two integrands is nonnegative by Cauchy--Schwarz. More explicitly it is the loss from projecting the tensor with entries $\sqrt{P_jP_kP_l}\,\ind_{j+k+l=-h}$ on the unit product of the observation directions with entries $\sqrt{P_j}/(\omega_j\sqrt{d_x})$ and an extra noise coordinate. There is no analogous pointwise ordering of the last two integrands. The implementation evaluates $\sum v_j=a^2/(2\sin^2(x/2))-a\sinh(a)/(\cosh(a)-\cos x)$ by partial fractions and the periodic resolvent.
+
+\subsection{The clean to noisy crossover}
+
+\begin{prop}\label{prop:fast}
+If $a\to0$ and $\lambda/a^4=r^2/a^3\to k\in[0,\infty)$, then
+\begin{align}
+ 1-G(a,\lambda)&=a^3 {\cal C}(k)+o(a^3), \label{eq:cubic}\\
+ {\cal C}(k)&=\frac92\int_{-\pi}^{\pi}\left[4U_4(y)
+ -\left(\frac{4U_6(y)}{k+2U_4(y)}\right)^2\right]\frac{\dd y}{2\pi},
+ \qquad U_i(y)=\sum_{j\in\Z}(y+2\pi j)^{-i} .\nonumber
+\end{align}
+The integrand has a removable singularity. The coefficient increases strictly and
+\begin{equation}
+ {\cal C}(0)=\frac{\sqrt3}{10}-\frac9{200},\qquad {\cal C}(k)>d_* k^{3/4}\quad(0\le k<\infty).
+ \label{eq:strict}
+\end{equation}
+\end{prop}
+\begin{proof}
+Partition \eqref{eq:folded} by which base frequency has smallest absolute value. On the part where this is $x$ put $x=a u$ and $M=\max(|y|,|z|)$. Both $|y|,|z|$ are at least $M/2$ by the circular triangle inequality. We bound the loss integrand before the factor $3/(2a^2)$ by $C a^4 P_0(u)$ for bounded $\lambda/a^4$. For $M$ bounded below this follows immediately from $\sum P_j(x)\le C P_0(u)$ and $\sum P_k(y),\sum P_l(z)=O(a^2)$. For small $M$ we have $h=0$. Terms of the original tensor with any nonzero alias have at least two, and their total squared norm is bounded by $C a^4 P_0(u)$. Indeed each noncentral sum is $O(a^2)$ and any remaining central term is $O(P_0(u))$. For the central triple alone the relative projection loss is at most
+$C a^4\sum 1/v_0\le C M^2(a^2+M^2)$.
+Multiply by the central squared norm, at most $C P_0(u)a^4/(a^2+M^2)^2$. The triangle inequality on the residual tensors proves the bound.
+
+For fixed $u$ and almost every $y$, $z\to-y$. The slow frequency uses only its central alias in the leading term. The two fast frequencies are opposite aliases. Dividing the loss by $a^4$ leaves $P_0(u)$ times the bracket in \eqref{eq:cubic}, by summing their fourth and sixth reciprocal powers. Dominated convergence, $\int P_0(u)\dd u/(2\pi)=1$, the Jacobian $a$ and the three choices of slow frequency give the result.
+
+For an exact evaluation, put $w=\sin^2(y/2)$. Differentiating $U_2=1/(4w)$ twice at a time gives $U_4=(3-2w)/(48w^2)$ and $U_6=(2w^2-15w+15)/(960w^3)$. Use $t=\cot(y/2)$, $X=\sqrt{(1+24k)/3}$ and $W=3t^4+4t^2+3X^2$. The bracket divided by $1+t^2$ becomes
+\[
+ \frac{(2160k+9)t^2+720k+11}{180W}
+ -\frac{2[(16200k^2+135k+2)t^2+5400k^2+165k+2]}{225W^2}.
+\]
+The integrals of $t^2/W$ and $1/W$ on the half-line with measure $2\dd t/\pi$ are $M=(12+18X)^{-1/2}$ and $M/X$, by scaling followed by $t\leftrightarrow1/t$ in the normalized quartic. Differentiate with respect to $3X^2$ for the squared denominators. Thus
+\begin{align}
+ {\cal C}(k)&=\frac{\sqrt6\,P(X)}{1600X^3(3X+2)^{3/2}},\nonumber\\
+ P(X)&=4725X^6+4725X^5-315X^4-1175X^3-192X^2-36X-16 .
+ \label{eq:Cclosed}
+\end{align}
+Strict increase follows directly from the integral. Substitution gives the clean value. For the strict inequality compare fourth powers. Every coefficient of
+$36P(X)^4-1600^4 X^{12}(3X+2)^6(63^4/8192)[(3X^2-1)/24]^3$
+after $X=57/100+u$ is strictly positive. The 23 exact rational coefficients and their verification are in \texttt{identities.json} and \texttt{algebra.py}. Since $X\ge 1/\sqrt3>57/100$ this proves \eqref{eq:strict}.
+\end{proof}
+
+
+\subsection{The first correction at fixed precision budget}
+
+\begin{prop}\label{prop:alias}
+For $a\to0$, $0<\lambda\le M<\infty$ and $a^4/\lambda\to0$,
+\begin{equation}
+ G(a,\lambda)=\Fc(\lambda)+\frac{a^4}{360}\Fc'(\lambda)
+       +o(a^4\lambda^{-1/4}) .
+ \label{eq:densecorr}
+\end{equation}
+In particular when $a^3\ll r^2$ and $ar^2\to0$, the loss is asymptotic to $d_*(ar^2)^{3/4}$.
+\end{prop}
+\begin{proof}
+Use physical frequencies on $[-\pi/a,\pi/a)$ for the first two variables of \eqref{eq:folded}. The prefactor in the integral is now $3/2$. Write $P=P_0(\omega)$, $v=P/\omega^2$, $d=\lambda+v$ and $S=S_\lambda=P v/d$. On the base interval the extra denominator is
+\[
+ B_a(\omega)=\sum_{j\ne0}v(\omega+2\pi j/a)\le C a^4,\qquad
+ B_a(\omega)/a^4\longrightarrow 1/360 \quad\text{when }a\omega\to0 ,
+\]
+since $\sum_{j\ne0}2/(2\pi j)^4=1/360$. For the central triple with actual frequencies summing to zero the squared amplitude is $\prod S_i\prod(1+B_{a,i}/d_i)^{-1}$. The linear correction integrates to $a^4\Fc'(\lambda)/360$ to the claimed accuracy. Here are the uniformity details. With the convolution bound $P*P\le C P$, the marginal of $\prod S_i/d_1$ is at most $C P^2/d\le C/(1+\lambda\omega^4)$. Its integral is $O(\lambda^{-1/4})$. Restricting any actual frequency to $|\omega|\ge\epsilon/a$ contributes $O_\epsilon(a^3/\lambda)$ by the same convolution bound and $d_i\ge\lambda$. This is $o(\lambda^{-1/4})$. Thus the constant $1/360$ applies by first working on $|a\omega_i|\le\epsilon$ and then decreasing $\epsilon$. The remaining Taylor terms cost a further factor $O(a^4/\lambda)$ relative to the absolute first-order estimate.
+
+It remains to bound all other triples including their coherent cross terms. In the signed square root of the discrete integrand, a noncentral alias in slot $i$ has modulus at most $C a^3/(|j|^3\sqrt{d_i})$. A central frequency outside $[-\pi/(2a),\pi/(2a)]$ obeys the same bound with $|j|$ replaced by one. Every noncentral triple involves at least two such high factors by actual frequency conservation. More explicitly if $h=0$ there must be two nonzero indices; for $|h|=1$ a single nonzero index already has physical magnitude at least $\pi/a$ and forces another magnitude at least $\pi/(2a)$. After absolute summation, the noncentral amplitude is bounded by
+\[
+ C a^6\sum_{\rm cyclic}\frac{\sqrt{S_3}}{\sqrt{d_1d_2}}
+      +C a^9\big/\sqrt{d_1d_2d_3}.
+\]
+Its squared integral is $O(a^{11}/\lambda^2+a^{16}/\lambda^3)$, using $\int S\le2\pi$. This also bounds the incoherent noncentral squares in the continuous formula since the same individual estimates hold. For the cross terms with the central amplitude the first expression costs at most $C a^6\int S/d=O(a^6\lambda^{-3/4})$, by Cauchy--Schwarz in the other two frequencies and $S/d\le P/(\lambda+v)$. Split the latter integral at $\lambda^{-1/4}$ for $\lambda\le1$. The second costs $O(a^9/\lambda^{3/2})$, since $\sqrt P\in L^{3/2}$ and Young's inequality bounds the triple integral. All four errors are $o(a^4\lambda^{-1/4})$. This proves \eqref{eq:densecorr}. Equation \eqref{eq:fcclosed} gives $\Fc'(\lambda)\sim-3d_*\lambda^{-1/4}/4$ at zero.
+\end{proof}
+
+\subsection{Long gaps and the change in optimal regular timing}\label{s:budget}
+
+Set $k=r^2/a$. In \eqref{eq:V} the difference $V-2$ is uniformly bounded by a constant times $\ee^{-t}+\ee^{t-a}$ as $a\to\infty$. Also $D=2a(1+k(1-\cos\theta)+O(1/a))$. The Fourier expression for $\sum_n\langle\langle C_n^3\rangle\rangle$ is a two-angle average of $|\langle V_1V_2V_3\rangle|^2/(D_1D_2D_3)$ with the angles summing to zero modulo $2\pi$. Replacing the numerator by $64$ and each denominator by its leading part has relative cost $O(1/a)$ uniformly in $k\ge0$. The Fourier coefficients of $(1+k(1-\cos\theta))^{-1}$ are $h_j=b^{-1}[(b-1)/(b+1)]^{|j|}$, $b=\sqrt{1+2k}$. Thus
+\begin{equation}
+ a^2 F(a,r)=12\sum_{j\in\Z}h_j^3(1+O(a^{-1}))
+   =\frac{12(b^2+3)}{b^2(3b^2+1)}(1+O(a^{-1})).
+ \label{eq:long}
+\end{equation}
+At bounded positive gaps $F\to0$ as $r\to\infty$ directly by dominated convergence in the two-angle formula. The clean fraction retained at long gaps thus decays as $12/a^2$.
+
+For fixed $a/\sqrt\lambda\to u\in(0,\infty)$ as $\lambda\to\infty$, \eqref{eq:long} gives
+\begin{equation}
+ \frac{G(a,\lambda)}{\Fc(\lambda)}\longrightarrow
+ \Gi(x)=\frac{3(x-1)(x+3)}{x(3x+1)}=1+\frac{5x-9}{x(3x+1)},
+ \qquad x=1+2/u^2.
+ \label{eq:gain}
+\end{equation}
+The derivative has sign $-5x^2+18x+3$. Its unique maximum for $x>1$ is $\Cs$ at $x_\star$ of Theorem~\ref{thm:design}. This proves existence of winning positive gaps for weak budgets. The next section bounds even nonuniform competitors.
+
+For fixed $\lambda>0$, \eqref{eq:densecorr} and strict negativity of $\Fc'$ give strict local optimality of the dense experiment, uniformly on compact $\lambda$ intervals in $(0,\infty)$. If any positive gaps tied or beat dense observation along $\lambda\downarrow0$, those gaps would tend to zero by the clean upper bound, strict loss and continuity at positive gaps. Pass to a subsequence on which $\lambda/a^4$ converges in $[0,\infty]$. A finite limit is excluded by \eqref{eq:strict} and \eqref{eq:fcends}, and an infinite limit by \eqref{eq:densecorr}. Let $\lambda_\star$ be the infimum of positive intensities admitting a strict gain. It is finite and positive. At this parameter no strict gain is possible by continuity. Positive maximizing gaps along a winning sequence approaching $\lambda_\star$ stay away from zero by local optimality and are bounded by the clean long-gap bound. Any limit point is a positive maximizer tied with the dense one. This argument proves coexistence without assuming uniqueness of the first winning branch.
+
+\subsection{A local coexistence certificate}\label{s:local}
+
+Let $E(a,\lambda)=G(a,\lambda)-\Fc(\lambda)$. Take the square of radius $h=2^{-59}$ about the exact decimal center
+\[
+ (a_c,\lambda_c)=(2.90915637758414577665271831403476,\,
+                  4.07743072578384212234119682527320).
+\]
+The complex ball computations \eqref{eq:poles} in \texttt{poles.py} enclose the derivatives throughout this square using degree-two series in the directions $(1,0),(0,1),(1,1)$. The discriminant is negative and the two inner roots stay strictly inside the unit circle. With center values subscripted by $c$ they verify the strict inequalities
+\[
+ \inf(-E_{aa})>\sup |E_{a\lambda}|+|(E_a)_c|/h,
+ \qquad \inf E_\lambda>\sup |E_a|+|E_c|/h .
+\]
+In particular $E_{aa}<-0.00434$ and $E_\lambda>0.000567$ there. The first inequality implies opposite derivative signs on the vertical faces and strict concavity in $a$. The second gives opposite value signs on the horizontal faces and strict increase in $\lambda$. Hence the interior peak crosses zero exactly once inside the square. Appendix~\ref{app:switch} proves this crossing is the global onset. Independently $G(3,5)-\Fc(5)>0.0003992$ and $G(1,1)-\Fc(1)<-0.0004004$ by the same expression.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.88\linewidth]{precision.pdf}
+\caption{Left, the limiting fraction for dense images at a prescribed precision per time. Right, in the weak-budget limit alternate factors $1-\epsilon,1+\epsilon$ in time, precision, or both at the optimal regular scale. Precision at the start of a gap is paired with its length. The curves evaluate the inverse matrix in \eqref{eq:green}. The sharp bound below allows any finite repetition pattern.}
+\label{fig:precision}
+\end{figure}
+
+
+\section{A sharp inequality for arbitrary periodic precision schedules}\label{s:periodic}
+
+This section proves \eqref{eq:budget}. First solve an auxiliary Brownian observation problem on the entire line. The sharp constant will transfer to the kinetic observation by a positive averaging argument. Throughout this section sums over one free index $i$ run over one period, and sums over $j$ in a kernel run over \emph{the infinite chain}. Inverting a single cyclic matrix before cubing would identify different windings.
+
+\subsection{The Brownian chain}
+
+Consider a scalar white velocity of spectral density two and observe positions with independent errors at times $t_i$, using gaps $\ell_i=t_{i+1}-t_i>0$ and precisions $p_i>0$ at the start of each gap. Both sequences have period $n$. Only differences matter. Write $\nabla e_i=e_{i+1}-e_i$ for the forward difference operator in sequence notation. The covariance of observed differences and its inverse are
+\begin{equation}
+ M=2\operatorname{diag}(\ell)+\nabla\operatorname{diag}(p^{-1})\nabla^\top,
+ \qquad G=M^{-1}.
+ \label{eq:green}
+\end{equation}
+Projection of the white velocity, understood by testing against integrable square-integrable functions, is constant on each gap. Its covariance between gaps $i,j$ is $4G_{ij}$. This follows from the cross-covariance two with its own displacement. Because $\ell_i>0$ and all coefficients are periodic, $M$ is bounded and uniformly positive. Its inverse is strictly positive entrywise with exponential decay by the geometric series after dividing out the diagonal. The averaged cube of the projected covariance times $3/2$, divided by $2\sum p_i/\sum\ell_i$, becomes
+\begin{equation}
+ {\cal R}(\ell,p)=\frac{48}{\sum_i p_i}\sum_i\sum_{j\in\Z}
+       \ell_i\ell_j G_{ij}^3 .
+ \label{eq:ratio}
+\end{equation}
+White velocity itself has no finite pointwise cube here. Only its \emph{projected} covariance enters the definition.
+
+\begin{thm}[Periodic Green function inequality]\label{thm:green}
+For every finite period and every positive choice of $\ell_i,p_i$,
+$\mathcal R(\ell,p)\le\Cs=60-24\sqrt6$. Equality holds exactly when the gaps are constant, the precisions are constant, and $\ell p=2/(x_\star-1)$.
+\end{thm}
+
+To relate \eqref{eq:ratio} to kinetic observations, fix the pattern and take gaps $R\ell_i$ and error variances $R/p_i$, $R\to\infty$. Dividing the difference covariance by $R$ gives $M+O(R^{-1})$ in the maximum absolute row-sum norm. Indeed the variance of an OU integral differs from twice its length by at most two and its covariances with all other intervals are nonnegative with sum at most two. The inverse converges in the same norm by a Neumann series. The cross-covariance row of a velocity with the displacements differs from twice the relevant coordinate vector by a quantity bounded in $\ell^1$ by twice the sum of exponentials of its distances to the two ends. Its mean error in each cell is $O(1/R)$. Inserting these rows on both sides of the inverse, and using the row-sum bounds to sum the cubed entries, gives
+\begin{equation}
+ F_{\rm per}=\frac{2\sum p_i}{R^2\sum\ell_i}
+           [\mathcal R(\ell,p)+O(R^{-1})] .
+ \label{eq:fixed}
+\end{equation}
+For the error from the second row one can integrate that row over the phase within each cell before summing. For a fixed cell phase the matrix of all cross rows has uniformly bounded column sums by the positive minimum gap; the averaged column error is $O(R^{-1})$ as well. The estimate is for a fixed pattern. Below we give a bound uniform over patterns without taking this expansion uniformly.
+
+\subsection{Interpolation of the tridiagonal inverse}
+
+Set $X_i=\sqrt{G_{ii}}$ and $r_i=G_{i,i+1}/(X_i X_{i+1})\in(0,1)$ in this subsection. These $r_i$ are correlations. Tridiagonality gives $G_{ik}G_{jj}=G_{ij}G_{jk}$ for $i\le j\le k$, by solving the two half-line recurrences conditional on node $j$, or taking the Schur complement there. Choose nodes $s_i$ with $s_{i+1}-s_i=-\log r_i$. Let $K_\nu$ have kernel $\exp(-\nu |s-t|)$, also writing $K_\nu$ for its values at the nodes. Then
+\[
+ G_{ij}=X_i K_1(s_i,s_j) X_j,\qquad
+ p_{i+1}=2X_i X_{i+1}\sinh(s_{i+1}-s_i).
+\]
+For the second identity use that the inverse of the nodal $K_1$ has off-diagonal $-r_i/(1-r_i^2)$, obtained from the conditional Gaussian increments of a unit OU chain. The row sum of $M$ is $2\ell_i$, so $(K_1^{-1}U)_i=2\ell_i X_i$ for $U_i=1/X_i$.
+
+Interpolate $U$ by $U''=U$ between consecutive nodes. This is equivalently the convolution with $K_1$ of the positive atomic measure with masses $2\ell_i X_i$, by the last identity. Thus $|U'|<U$ between nodes and in both one-sided limits. Put $F_0=1/U$ (a function of the new coordinate, unrelated to the camera fraction), $w=U'/U$ and let $y$ have masses $2\ell_i X_i^3$ at the nodes. Distributionally, and with integrals over one period in $s$,
+\begin{equation}
+ F_0'=-wF_0,\qquad w'=1-w^2-2y/F_0,\qquad
+ 2y=F_0''+F_0-2(F_0')^2/F_0,\qquad 2\int F_0^2=\sum_i p_i.
+ \label{eq:interp}
+\end{equation}
+Indeed the jump of $U'$ is $-4\ell_i X_i$. On a gap of length $d_i$, $\int F_0^2=X_iX_{i+1}\sinh d_i$ by integrating $1/U^2$ with the two hyperbolic sine boundary functions. These identities remain valid for periods one and two using the infinite extension.
+
+The desired inequality is now
+\begin{equation}
+ 6\langle y,K_3 y\rangle\le \Cs\int F_0^2 ,
+ \label{eq:ode}
+\end{equation}
+where one pairing coordinate ranges over a full period and the other over the line. Since $(-\partial_s^2+9)K_3=6\delta_0$ on the line, the left side is
+\[
+ \sup_f\left(12\int f\,\dd y-\int[(f')^2+9f^2]\,\dd s\right),
+\]
+over real periodic $H^1$ functions, attained at $f=K_3 y$ with periodic input. Integrate the $F_0''$ term by parts and set $h=f+3F_0$, $j=h/F_0$. After subtracting the proposed bound the expression is
+\begin{equation}
+ \int [F_0^2 L(w,j)-(h')^2]\,\dd s,\qquad
+ L(w,j)=12(5-w^2)j-9j^2+45w^2-99-\Cs .
+ \label{eq:action}
+\end{equation}
+
+\subsection{A pointwise certificate for \eqref{eq:action}}\label{s:cert}
+
+We construct a continuous, piecewise smooth function $S(w,j)$, nondecreasing in $w$ at fixed $j$, satisfying wherever differentiable
+\begin{equation}
+ {\cal H}(S)=L-2wS+(1-w^2)S_w+w j S_j+S_j^2/4\ \le0 .
+ \label{eq:ham}
+\end{equation}
+Indeed between nodes $j'=h'/F_0+wj$. Add the derivative of $F_0^2 S$ to the integrand of \eqref{eq:action}, complete the square in $h'/F_0$ and apply \eqref{eq:ham}. At each node $w$ jumps down and $j,F_0$ are continuous. Thus the total integral of \eqref{eq:action} is at most the sum of the jumps of $F_0^2 S$, which is nonpositive. All identities can be used directly on the maximizing $f$, smooth between nodes. This proves \eqref{eq:ode} once the certificate has been checked.
+
+Here are explicit functions and finite sign tests. Set
+\begin{equation}
+ b=\frac{4\sqrt6}3-3=\frac1{x_\star},\quad p=\sqrt b,\quad
+ j_c=3+\frac{1+3b}{3+b},\quad z=j_c-j,\quad x=w^2.
+\end{equation}
+These local letters are independent of the frame precisions and the previous Fourier variables. Use odd extension in $w$, so only $0\le w<1$ is needed. On $0\le w<p$ define
+\begin{align}
+ N&=5-b-(3b+1)x,\qquad
+ D=\frac{(b-x)N}{(b+3)(1-x)^2}
+   =j_c-3-\frac{(1-b)^2(1+3x)}{(b+3)(1-x)^2},\nonumber\\
+ s&=\frac{3w[7-3b-(3+b)x]}{N},\quad
+ h_0=\frac{3(3b+1)(b+3)(1-x)^2}{N^2},\quad
+ H_0=-w h_0 D^2,\quad R_0=\frac w2(3-x/b). \label{eq:aux}
+\end{align}
+In these formulas $s$ denotes a coefficient, with primes below meaning $w$ derivatives. Let
+\begin{equation}
+ S=\begin{cases}
+ 0,&z\le0,\\
+ s z^2+H_0 t^2(2-t)^2,\quad t=z/D,&0<z<D,\\
+ s z^2+H_0+R_0(z-D)^2,&z\ge D .
+ \end{cases}
+ \qquad(0\le w<p)
+ \label{eq:inner}
+\end{equation}
+On $p\le w<1$ use
+\begin{equation}
+ S=A\,[z+(w-p)/2]_+^2,\qquad A=1/p+p.
+ \label{eq:outer}
+\end{equation}
+Since $D(p)=0$, $s(p)=1/p$ and $R_0(p)=p$, the two formulas meet continuously. The inner join at $t=1$ also has matching first derivatives. The derivatives remain bounded on compact $j$ sets as $D\to0$ because $H_0=O(D^2)$. Thus the chain rule on open gaps is valid piecewise, including any contact segments with the inner joins. The lines $w=\pm p$ are crossed at most once each per open gap.
+
+For monotonicity, $D,h_0$ decrease, $R_0$ increases and $s'>4h_0$ on the inner interval. In the middle branch write the second term as $-w h_0 z^2(2-t)^2$. The factor $h_0(2-t)^2$ decreases at fixed $z$, so $S_w>0$ for $z>0$. In the upper branch use $H_0'\ge-h_0D^2$ and $z\ge D$ together with monotonicity of $R_0(z-D)^2$. The exterior derivative is nonnegative directly. The derivative comparison for $s$ is one of the finite sign tests below.
+
+
+\subsection{Checking all branches and equality}\label{s:checks}
+
+For $z\le0$ in the inner interval, $L\le L_0=(45-12j_c)(x-b)$, since $L$ decreases in $j$ above $j_c$. Put
+\[
+ Q_0=-24(1-x)^2[5-b-(3+b)x]/N^2,\qquad
+ Q_1=Q_0+(1-x)R_0'+2sR_0+R_0^2 .
+\]
+Direct differentiation using $3b^2+18b-5=0$ gives
+\begin{align}
+ (1-x)D'&=-w j_c+(w+s)D,\qquad K=(1-x)H_0'-2wH_0=Q_0D^2-L_0,\nonumber\\
+ {\cal H}(s z^2+H_0)&= Q_0(z-D)^2,\qquad
+ {\cal H}(s z^2+H_0+R_0(z-D)^2)= Q_1(z-D)^2 .
+ \label{eq:aux2}
+\end{align}
+Here $Q_1<0$ throughout the inner interval. For $0<t=z/D<1$, put $l=t(2-t)$. Subtract the first Hamiltonian in \eqref{eq:aux2} from that for the middle branch. The terms with the first derivative of $l^2$ use $-(1-x)tD'-w j+s z=-(1-t)w j_c$. One obtains
+\begin{equation}
+ \frac{{\cal H}(S)}{(1-t)^2}
+ = Q_0D^2-K(1+l)-4H_0 w j_c\,l/D+4H_0^2 l^2/D^2 .
+\end{equation}
+This is convex in $l\in[0,1]$. At zero it is $L_0<0$ and at one it is
+$E=2L_0-Q_0D^2-4H_0 w j_c/D+4H_0^2/D^2<0$.
+
+For the exterior put $j_*=j_c+(w-p)/2$ and $v=j_*-j$. For $v\le0$,
+$L\le L(w,j_*)=(w-p)k(w)$, where
+\[
+ k=(45-12j_c)(w+p)+(60-12w^2-18j_c)/2-9(w-p)/4 .
+\]
+For $v>0$ formula \eqref{eq:outer} gives
+\begin{equation}
+ {\cal H}(S)=(w-p)k+Bv-(9-A^2)v^2,\qquad
+ B=-12(5-w^2)+18 j_*+A(1-w^2)-2Awj_* .
+\end{equation}
+Here $A<3$, $k<0$ throughout, $B<0$ up to $w=57/100$, and the quadratic has strictly negative discriminant from there up to one.
+
+For reproducibility the following table specifies every nontrivial sign test. For each polynomial $P$ on $[u,v]$ check positivity of all coefficients of $(1+t)^{\deg P}P((u+vt)/(1+t))$. Lower bounds are rounded down, with unrounded ball intervals in \texttt{periodic.json}. The division in the third row is exact after reducing $3b^2+18b-5$ to zero. The inner interval is enlarged slightly for these polynomial tests only.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Polynomial & Variable and interval & Degree & Least coefficient exceeds\\
+\midrule
+$(s'-4h_0)N^2$ & $x\in[0,0.27]$ & 2 & 17\\
+$-4b^2N^2 Q_1$ & $x\in[0,0.27]$ & 5 & 2.38\\
+$-(b+3)^2(1-x)^2N^2 E/(x-b)^2$ & $x\in[0,0.27]$ & 3 & 210\\
+$-k$ & $w\in[p,1]$ & 2 & 1.08\\
+$-B$ & $w\in[p,0.57]$ & 2 & 0.058\\
+$-B^2-4(9-A^2)(w-p)k$ & $w\in[0.57,1]$ & 4 & 0.917\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact identities and the coefficient bounds use rational polynomial operations followed by 154-bit Arb intervals. For example the last row has transformed coefficients approximately $0.91785,12.87641,48.56525,66.81293,28.48739$ in ascending order. This verifies the signs on complete intervals. Testing sampled paths of $w$ would not establish the inequality.
+
+Equality requires $|w|\le p$ and $j=j_c-D(w)$ on every open gap by the strict inequalities just obtained. At each node the jump of $w$ is strictly negative. For the jump of $F_0^2 S$ to vanish we need $z=0$, since $S$ is strictly increasing there for $z>0$. The incoming and outgoing values are then $p,-p$, respectively. The equation $w'=1-w^2$ on every gap gives the same auxiliary distance $2\operatorname{arctanh}p$ and equal endpoint values of $F_0$. The jump and the formula for $p_{i+1}$ in the interpolation now give constant $\ell_i$ and $p_i$. For constants their gain from \eqref{eq:green} is \eqref{eq:gain} at $x=1+2/(\ell p)$, by summing the geometric inverse. Its unique optimum gives precisely the claimed product and attains equality. This completes the proof of Theorem~\ref{thm:green}.
+
+\subsection{Returning to unit OU velocity at any precision}
+
+Represent $u_t$ as convolution of white velocity of spectral density two with the probability density $k(s)=\ee^{-s}\ind_{s\ge0}$. Then each position difference is the same positive average of shifted Brownian displacements. Approximate $k$ by finite atomic probabilities $\sum_\nu b_\nu\delta_{s_\nu}$, so that the corresponding finitely many displacements converge in $L^2$. For example truncate the exponential tail, placing its mass at the cutoff, and refine a uniform partition. Brownian increment translations are $L^2$ continuous.
+
+Give an enhanced observer, for every frame $i$ and shift $\nu$, an independent noisy Brownian position at $t_i-s_\nu$ with precision $p_i b_\nu$, where $p_i=r_i^{-2}$. As throughout, use only differences so an origin is unnecessary. The weighted sums of the readings have independent errors with variances $1/p_i$. Differences of those sums implement the approximating camera. The total precision per period is preserved. Coincident times can be combined by adding precision, as independent residual contrasts carry no signal. Sort the resulting times and use Theorem~\ref{thm:green}.
+
+To make the comparison precise, keep the target velocity $u=k*\text{white velocity}$ \emph{fixed}. For a finite time interval $I$ of whole periods, project its integrated third chaos on a finite subset of the approximating camera. The squared norm can only increase on revealing the infinite enhanced data. The latter projected velocity covariance is $k$ convolved in both variables with the nonnegative piecewise constant kernel $C_B=4G_{ij}$. By Jensen its cube is bounded by the two convolutions of $C_B^3$. Integrate over $I^2$, extend the second integration to the line, and use periodicity for the first. This bounds the normalized variance by $2\Cs\sum p_i/\sum a_i$, independently of the atomic approximation. Pass to the original finite set of observations using continuity of its nonsingular regression matrices. Increase this set to the whole camera and then let $|I|$ grow. Lemma~\ref{lem:rank} or periodic dominated convergence proves \eqref{eq:budget}. This argument never cubes the original white noise. Its use of a positive averaging kernel would not justify arbitrary signed filtering at fixed cost.
+
+Equations \eqref{eq:budget}, \eqref{eq:fcends} and \eqref{eq:gain} imply the claimed sharp asymptotic supremum. At finite $\lambda$ the bound is on the fraction itself. Dividing it by $\Fc(\lambda)$ does not give the constant $\Cs$ at finite noise. The bound on the relative gain stated in Theorem~\ref{thm:design} is asymptotic.
+
+\subsection{A common schedule in a bath with varying temperature}\label{s:bath}
+
+For a regular lifted camera put $\Lambda=a\sigma^2/m$. At fixed $\Lambda$ its fraction of full KL is
+\begin{equation}
+ \frac{\int \rho(q)j_0(q)G(a,\Lambda/T(q))\,\dd q}{\int\rho(q)j_0(q)\,\dd q}.
+ \label{eq:bath}
+\end{equation}
+The arguments for local and global dense optimality at small $\Lambda$ and for coexistence extend to this average. Uniformity follows by compactness of the temperature range and the subsequence arguments above. At $a=u\sqrt{\Lambda}$, $\Lambda\to\infty$, the ratio to dense acquisition tends to
+\begin{equation}
+ \frac{\int\rho j_0 T\ \Gi(1+2/(u^2T))}{\int\rho j_0 T}.
+ \label{eq:weighted}
+\end{equation}
+It strictly exceeds one for $u$ small enough that every argument exceeds $9/5$. The uniform bound $\Cs$ still holds asymptotically for arbitrary periodic schedules with prescribed global precision per time. Equality for the local fractions would generally require different equipment settings at different temperatures. No adaptive design is assumed. On $T=1+0.6\cos(2\pi q)$ the single choice $u\simeq0.89024$ gives about $1.20069$ in \eqref{eq:weighted}. It is a numerical feasible value. We leave the best nonuniform pattern for this spatial average open.
+
+
+\section{Numerical checks and the scope of the experiments}\label{s:numerics}
+
+\subsection{Direction error on a ring}
+
+Take $d=1$, $T=1+0.6\cos(2\pi q)$ and circumference one. Here $\rho=0.8/T$ and $\tfrac12\int\rho j_0=2\pi^2(1-0.8)=3.94784176\ldots$. The optimum sign test is applied to a log likelihood with a random local variance. Replacing that variance by its mean changes the answer. In fact the identity
+\begin{equation}
+ \Phi(-\sqrt J/2)=\frac1\pi\int_0^{\pi/2}
+                     \exp[-J/(8\sin^2\theta)]\,\dd\theta
+ \label{eq:theta}
+\end{equation}
+follows by integrating a bivariate standard normal in polar coordinates. Apply Feynman--Kac inside this integral with generator $T\partial_q^2-j/(8\sin^2\theta)$. The potential and bath are even, so solve on a half-circle with reflecting ends. Use cell centers, symmetrize in the discrete stationary measure proportional to $1/T$, and evaluate the semigroup with its real orthogonal decomposition. The main grid uses 112 cosine modes and 120 Gauss--Legendre angles. A repeat with 88 modes and 96 angles and an independent reflected difference grid with 128 and 256 cells and second-order Richardson extrapolation give discrepancies below $10^{-8}$ over the 42 tabulated cases. The observed discrepancies are in \texttt{checks.json}; they are comparisons, not certified upper bounds on discretization error.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Record & KL per time & $p_{\rm err}^{\rm opt}$ at $H=1/4$ & $p_{\rm err}^{\rm opt}$ at $H=1$\\
+\midrule
+Dense, clean & 3.94784 & 0.24244 & 0.08061\\
+Clean, $a=1$ & 3.64746 & 0.25096 & 0.08902\\
+Clean, $a=10$ & 0.39049 & 0.41292 & 0.32948\\
+Dense, $\Lambda=0.5$ & 1.79062 & 0.31900 & 0.17254\\
+Dense, $\Lambda=10$ & 0.37870 & 0.41438 & 0.33200\\
+$a=4$, $\Lambda=10$ & 0.38436 & 0.41376 & 0.33082\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.89\linewidth]{validation.pdf}
+\caption{Left, bounds \eqref{eq:bracket} for $a=r=1$. They enclose the independent Fourier prediction as the number of gaps grows. Right, simulated forward probabilities of a negative statistic, $H=1/8$ and eight splitting steps per unit fast time. Error bars are 1.96 binomial standard errors. Dashed lines are the full-path or finite-block continuum limits for the corresponding test. Curves for $a=1,4$ use exact positions with no access to the simulated velocities.}
+\label{f:check}
+\end{figure}
+
+\subsection{A finite-mass check of a usable statistic}
+
+The simulation deliberately uses the exactly sampleable auxiliary start $\pi$ and a symmetric splitting. It tests the sign, normalization, finite-$L$ implementation and size of finite-mass effects. It does not test convergence of the true stationary density or establish a finite-mass optimum. Draw $U$ uniform on $(-1/2,1/2)$, take $q_0=\arctan(2\tan(\pi U))/\pi$, then $v_0\sim M_{q_0}$. The change of variables gives density $\rho$. In a fast step of length $s$ advance by $\delta s v/2$, run the exact OU update at this midpoint, then advance by $\delta s v'/2$. The full split-path statistic is
+\[
+ \log\pi(q_0,v_0)-\log\pi(q_{\rm end},v_{\rm end})
+       +\sum\frac{v^2-(v')^2}{2T(q_{\rm mid})}.
+\]
+This expression is exact for the discrete splitting. For the position experiment use \eqref{eq:stat} averaged at the two interior anchors on blocks of length $L=32$ and gaps $a=1$ or $4$. Multiply the block sum by $\delta(V+2\alpha/3)/(V+2\alpha^2/\gamma)$ to give the limiting likelihood normalization for this statistic. The constant has no effect on the sign. The predicted error uses $j_0$ times the first fraction in \eqref{eq:bracket}, since at zero camera noise that fraction is independent of $q$. For the auxiliary start the limit argument for the statistic remains valid: the initial velocity moments are bounded and the initial position already has law $\rho$. The reflection is taken over a whole number of blocks.
+
+The following table reports forward sign errors from 8192 paths per row at $H=1/8$. Endpoints of the block are dropped for the images. Different numerical step sizes use different independent batches. Physical path duration, mass, step and number of frames all matter.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$1/\sqrt m$ & OU steps per fast unit & Full split path & Camera $a=1$ & Camera $a=4$\\
+\midrule
+64 & 8 & 0.31042 & 0.35437 & 0.41125\\
+128 & 4 & 0.30603 & 0.32080 & 0.39087\\
+128 & 8 & 0.31726 & 0.33740 & 0.40259\\
+128 & 16 & 0.30615 & 0.33228 & 0.40564\\
+256 & 8 & 0.30518 & 0.32031 & 0.40283\\
+\midrule
+\multicolumn{2}{l}{Continuum, small mass, fixed block} & 0.31134 & 0.32260 & 0.39489\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the first row for $a=1$ differs from the limiting value by about six binomial standard errors. Convergence of a movie likelihood in the stated limit gives no small uniform error at these finite masses. Both time discretization and freezing the bath over a moving block can matter. The splitting tests at $1/\sqrt m=128$ do not isolate a monotone bias. The batch output retains these discrepancies without adjusting the predicted curve.
+
+\subsection{Audit trail}
+
+Run \texttt{python -B verify.py} without optimization and then \texttt{python -B figure.py} in this directory. Exact instructions and versions are in the Chinese guide. The default random streams use PCG64DXSM seeded by $(20261229,1/\delta,1/s,\text{batch index})$, with 16 batches of 512 paths per setting. The independent check of the batch reader uses a separate stream. The simulation files store sums, squared sums, sign counts and checksums of the final three scores of each path by batch. They are reproducible summaries, with no need for stored Brownian arrays. The exact-identity and interval checks are separate from the seeded simulation.
+
+\begin{itemize}
+\item \texttt{algebra.py} reduces rational identities for \eqref{eq:fcclosed}, \eqref{eq:Cclosed} and \eqref{eq:gain}. The interval computations in \texttt{certify.py}, \texttt{poles.py} and \texttt{periodic.py} use the formulas in the text. Their scope is respectively the clean regular maximum, the local crossing with five test cases, and the polynomial signs for the periodic bound.
+\item The Fourier calculation and clean bridge calculation differ by at most $2.34\,10^{-15}$ on 141 spacings from 0.02 to 100 on the reference run. A discarded expression used $-(1-z)/a$ as the linear coefficient after \eqref{eq:C0}, giving a spurious peak near 3.39476. Comparing independent methods exposed the problem. Outward rounding alone would only have verified the wrong function.
+\item At nine noisy settings, the three-pole formula and the numerical covariance agree within $1.2\,10^{-15}$ on the reference run. Truncating the aliases at 24 on either side in \eqref{eq:folded} with a shifted $144^2$ grid instead gives a maximum discrepancy about $5.1\,10^{-9}$. The whole time filter is checked by solving a 101-gap linear system. Reversal and common integer translation are tested on the same short movie.
+\item In \texttt{periodic.py} the finite section of the inverse is used only for illustration and tests. The inequality uses the full-line inverse. The 144 extra patterns use NumPy's default generator with seed 2812221, log gaps and log precisions uniform on $[-1.5,1.5]$ and periods $1,2,3,4,6,9$. Each reversed pattern also doubles the padding. No random search is used to certify the bound.
+\end{itemize}
+
+\appendix
+\section{Global switch for the regular camera}\label{app:switch}
+
+This appendix proves part 1 of Theorem~\ref{thm:design} using the local square of Sec.~\ref{s:local} and a finite computer-assisted comparison. The two questions are whether a different gap could win earlier, and whether the dense optimum can return. We give the analytic bounds and the finite tests explicitly. The check uses \texttt{switchpoint.py} and \texttt{confluent.py}. All interpolation nodes, coefficients and covering decisions are recomputed. The files \texttt{switch\_cover.csv} and \texttt{switchpoint.json} are outputs.
+
+\subsection{Domain reduction and sign tests}
+
+Use the following letters only in this appendix, independently of the dimension, clock and horizon in the text. Set
+\begin{equation}
+ d=\lambda^{1/4},\qquad s=a/d,\qquad
+ U(d,s)=\frac{\Fc(d^4)-G(sd,d^4)}{d^3s^4},\qquad D=1.42102.
+ \label{eq:U}
+\end{equation}
+The powers removed from the difference are essential. At fixed $d>0$ equation \eqref{eq:densecorr} gives a fourth-order zero in $s$. At fixed $s>0$ equations \eqref{eq:cubic} and \eqref{eq:fcends} give at least a third-order zero in $d$. Analyticity at the axes, established below, removes both factors even at their intersection.
+
+For $d\le D$ and $a\ge8$ the clean per-frame bound gives $G\le1.586/8<\Fc(D^4)$. For $a\le8$ and $s\ge5$, put $v=a/5$. Then $d\le v\le8/5$ and
+\[
+ \Fc(d^4)-G(a,d^4)\ \ge\ \Fc(v^4)-F(5v,0).
+\]
+Only a one-dimensional test of the right side divided by $v^3$ is needed. Denote that test by the clean comparison. On the remaining rectangle take the following rational partitions, reading all terminating decimals exactly,
+\begin{align*}
+ d&:\quad 0,\ 1/64,\ 3/64,\ 9/64,\ 27/64,\ 1,\ 7/5,\ D,\\
+ s&:\quad 0,\ 1/8,\ 3/8,\ 9/8,\ 39/20,\ 43/20,\ 13/4,\ 5 .
+\end{align*}
+Use the $d$ partition up to 1 followed by $8/5$ for the clean comparison. The verified inequalities are
+\begin{enumerate}
+\item The clean comparison is strictly positive. On 48 of the 49 closed rectangles $U>0$.
+\item On the remaining rectangle $[7/5,D]\times[39/20,43/20]$ we have $-U_d>0.00012$ and $U_{ss}>0.000035$.
+\item On $D\le d\le 9$, split at $2,4$, we have $G(2.0472d,d^4)-\Fc(d^4)>0$.
+\end{enumerate}
+The previously isolated square maps into the interior of the remaining rectangle. At the tie, $U=U_s=0$. Strict convexity gives the unique zero at that $d$ and strict decrease in $d$ gives both the earlier exclusion and a winning positive gap up to $D$. In particular the tie is the global threshold and the optimizer jumps. This use of derivatives applies to $U$, which includes the normalizing factors. Equality and stationarity are preserved at a zero of the original difference.
+
+For $d\ge9$ use $a=d^2$, hence $r^2=a$. In the two-angle formula of Sec.~\ref{s:budget}, $|V|\le2$ and the cell average of $|V-2|$ is at most $4/a$ by the nonnegative cross-covariances summing to two and the mean central covariance $2-2(1-z)/a$. Telescoping gives $|\langle V_1 V_2 V_3\rangle|\ge8(1-6/a)$. The clean spectrum is bounded above by its row sum $2a$. Adding the noise gives a denominator at most $2a(2-\cos\theta)$ in each slot. Thus \eqref{eq:long}, using the exact geometric sum at $b^2=3$ and the numerator bound just proved, gives $G\ge(12/5)(1-6/a)^2/a^2$. Also $S_\lambda\le 4/(2+\lambda\omega^2)$ pointwise. The triple spectral integral of this last spectrum gives $\Fc\le2/\lambda$. The ratio is at least $(6/5)(1-6/81)^2=250/243>1$. This finishes the tail. No uniqueness of the winning finite gap above threshold is required.
+
+\subsection{Evaluation through a double pole}
+
+For the real interpolation nodes of the two-dimensional comparison and the later winning curve we use the following version of \eqref{eq:poles}. It also proves analyticity at the axes. Allow intensity $g d^4$, with $g=1$ ordinarily and $g=0$ for the clean comparison at $s=5$. Write
+\begin{align*}
+ a&=sd,\qquad t=\tanh(a/2),\qquad h=t/a,\qquad J=(1-2h)/a^2, \qquad u=s^2,\qquad z_0=dh,\\
+ A&=2g+u^2J,\qquad B=u(h^2+J)+2gd^2h^2,\qquad
+ P=h/\sqrt A,\qquad 2R=\sqrt{B/A+2P},\qquad K=R^2-P .
+\end{align*}
+Use $\zeta=(1-sy)/(1+sy)$ and $w=-2uy^2/(1-uy^2)$. The polynomial of \eqref{eq:D} becomes
+\[
+ Q(w)=\frac{4a^3(Ay^4-By^2+h^2)}{(1+t)^2(1-uy^2)^2}.
+\]
+The roots with positive real part are $R\pm\sqrt K$ with product $P$. To treat the time shapes, denote the deterministic functions $u(t'),v(t')$ of Sec.~\ref{s:clean} by $u_c,v_c$. Set $W=(1-u_c)/t^2$ and $\psi(y)=1+syv_c-uy^2 W$. Since $V(1/\zeta,t')=-2t^2\psi(y)/(uy^2-t^2)$, rescaling the residue shapes to $\psi$ gives weights
+\[
+ \beta_0=(1-t^2)^{-1}\quad (y=z_0),\qquad
+ \beta_i=\frac{2d h^4}{A\,y_i(y_i^2-z_0^2)(y_i^2-y_j^2)}
+ \quad (\{i,j\}=\{1,2\}).
+\]
+For the first weight use $\psi(z_0)=u_c+t v_c$. For the others differentiate the displayed expression for $Q$ at its roots and absorb the square of the shape factor. Using
+$(y_1^2-z_0^2)(y_2^2-z_0^2)=2h^3(1-t^2)/A$ and $y_1y_2=P$ gives
+\[
+ \beta_i=\frac{b_0+b_1 X_i}{2X_i},\qquad X_i=y_i-R,\qquad
+ b=\frac{d\sqrt A\,\beta_0}{2R},\quad
+ b_0=bR(R^2+3K-z_0^2),\quad b_1=-b(3R^2+K-z_0^2).
+\]
+The identities are rational after squaring the defining roots where appropriate. The transformations of the pole and residue are checked independently in \texttt{algebra.py}. For $g=0$ a root can correspond to the origin of the $\zeta$ plane. Use continuity from positive noise in the final combined expression.
+
+For three arguments let $e_1,e_2,e_3$ be their elementary symmetric functions. The geometric multiplier in \eqref{eq:poles} is $(1+u e_2)/(s(e_1+u e_3))$. Write $W_j=\langle W^j\rangle$. The triple cell mean $M$ of the $\psi$'s is
+\begin{align*}
+ M={}&1-u(e_1^2-2e_2)W_1+u^2(e_2^2-2e_1e_3)W_2-u^3 e_3^2 W_3\\
+     &+u e_2(1-2W_1+t^2 W_2)-u^2 e_1e_3(W_1-2W_2+t^2 W_3).
+\end{align*}
+This uses $v_c^2=1-2W+t^2 W^2$ and parity. The first three moments of $u_c$ are $2h,h+(1-t^2)/2,2h(1-2t^2/3)$. For $n=1,2,3$ use $n$ arguments $R+X_i$ and $3-n$ arguments $z_0$. Work in the algebra $X_i^2=K$ independently in each slot. Then
+\begin{equation}
+ G(sd,g d^4)=\frac{\sinh(3a)}{3a}+
+ \frac{3d}{2}\sum_{n=1}^3 {3\choose n}\beta_0^{3-n}
+ [X_1\cdots X_n]\left\{\prod_{i=1}^n(b_0+b_1X_i)\,
+                 M^2\frac{1+u e_2}{e_1+u e_3}\right\}.
+ \label{eq:confluent}
+\end{equation}
+Summing the two evaluations divided by $2X_i$ extracts the linear coefficient in that variable. The first term is the three-index-zero geometric sum. This proves the formula without division by a root separation. For real positive parameters the denominators are nonzero by the strict unit-disc condition on $\zeta$. The expression extends to the coincident roots, including $K=0$. As a numerical check, for $a=2$ the discriminant of $Q$ vanishes at intensities approximately $0.17400208,7.97438570$. Both values of \eqref{eq:confluent} agree with the direct Fourier calculation to within $1.4\,10^{-15}$. The analytic proof uses outward-rounded arithmetic on \eqref{eq:confluent}, not this numerical agreement.
+
+\subsection{Complex bounds next to the axes}
+
+Let $r_d=1/32$ and $r_s=1/4$. For $g=1$ the absolute value of the unnormalized difference in \eqref{eq:U} is bounded by $10^{12}$ on either of the following sets, and by 10 on the indicated product,
+\[
+ |d|\le r_d,\quad s\in[0,5]\ ;\qquad
+ d\in[0,3/2],\quad |s|\le r_s\ ;\qquad
+ |d|\le r_d,\quad |s|\le r_s .
+\]
+For $g=0$ we need only $s=5, |d|\le r_d$, again with bound $10^{12}$. We detail the finite verification, so that these loose bounds do not require locating any branch singularities numerically.
+
+Enclose each disc by a complex square with the same half-width. For a real interval alongside a disc use 64 equal closed subintervals. On these boxes $|x|=|sd/2|<0.27$. Evaluate the first seven even terms of $\cosh x$, $V_0=\sinh(x)/x$ and $(\cosh x-V_0)/x^2$. The remaining absolute sums are each bounded by $2(27/100)^{14}/14!<2^{-60}$ by the ratio test. Then $h=V_0/(2\cosh x)$, $J=(\cosh x-V_0)/(4x^2\cosh x)$. Direct interval checks give $|V_0|>0.98$ and $0.94<|\cosh x|<1.06$. The even shape at cell coordinate $v\in[-1,1]$ is
+\[
+ W=\frac{(\cosh x-\cosh(xv))\cosh x}{x^2 V_0^2}.
+\]
+The first difference divided by $x^2$ has modulus at most $\cosh(0.27)/2$, by its series. Hence $|W_j|\le1$. Use $|\sinh(3a)/(3a)|\le4$. In \eqref{eq:fcclosed} multiply the old $s$ by $d$ to obtain $\sqrt{d^2+2\sqrt2}$ and clear denominators before setting $d=0$.
+
+In \eqref{eq:confluent} take the square roots with argument in the right half-plane. The code verifies positive real parts of their radicands, and excludes zero from the denominators. For clarity, let $Z=z_0$. Pair each denominator $e_1+u e_3$ with the one after reflecting all $X_i$. The products for $n=1$, $n=2$ (equal or opposite signs), and $n=3$ (all equal or mixed) are respectively
+\begin{align*}
+ &P(1+u Z^2)^2+4RZ(1+u Z^2)+4Z^2,\\
+ &Z^2(1-uP)^2+4RZ(1+Pu)+4P+4R^2 u Z^2,\qquad [(1+uP)Z+2R]^2,\\
+ &P[(3-uP)^2+12R^2 u],\qquad P(1+Pu)^2+4R^2(2+Pu).
+\end{align*}
+Each expression (before squaring the bracket for opposite signs) has positive real part on the boxes. In the reduced algebra the reflected product is $p+q e_2(X)$ for $n\ge2$. The two values of $e_2(X)$ are $cK,-K$ with $c=1$ or $3$. Multiply by $p+(c-1)qK-q e_2(X)$ to reduce to their scalar product $(p+cqK)(p-qK)$. Thus even at coincidence all inversions are analytic. For the box bound use a complex square for the reciprocal with half-width the product of the inverse lower moduli of the factors. At the real nodes use the actual inverse. The resulting upper moduli for the difference on the four sets in order are less than $1.34\,10^{10}$, $3.31\,10^7$, $7.02$ and $1.80\,10^7$. This finishes the analyticity and modulus checks. The code tests against the looser bounds above.
+
+By the real asymptotics following \eqref{eq:U}, the Taylor coefficients of orders below three in $d$ or below four in $s$ vanish on their respective axes. At the common corner they vanish identically in the other complex variable by analytic continuation. The clean difference has the same third-order cancellation by \eqref{eq:strict} and \eqref{eq:fcends}. Division inside a disc costs just the inverse radius to the corresponding power by the maximum modulus principle, applied successively on the product.
+
+\subsection{Complex bounds away from an axis}
+
+We need only one complex variable at a time. Take $g=1$, or $g=0$ for the clean test. In \eqref{eq:folded} write $X=x+2\pi j$, and use the analytic expressions
+\[
+ P_j=\frac{2a^2}{a^2+X^2},\qquad
+ v_j=\frac{2a^4}{X^2(a^2+X^2)},\qquad b_j=\frac{a P_j}{X}.
+\]
+For $\theta=|\arg a|<\pi/2$ the moduli of $P_j,b_j$ are bounded by $\sec\theta$ times the corresponding real moduli at $|a|$. The modulus of $v_j$ is at least the real value there. For complex $d$ and real $s$, the arguments of $g d^4$ and all $v_j$ lie in a common sector of opening at most $2\theta$, by factoring out $d^4$. Thus the modulus of the denominator in each slot is at least $\cos\theta$ times the comparison value. For real $d$ and complex $s$ the opening is at most $4\theta$, giving instead $\cos(2\theta)$ for $\theta<\pi/4$.
+
+The squared sum in \eqref{eq:folded} can be bounded with absolute values on every alias. At the comparison parameters Cauchy--Schwarz bounds that absolute version by the integrand for the full fraction, since it uses the same tensor projection with the absolute values of the direction entries. The same majorant works for the independent alias terms in $\Fc$ when $d$ is complex. This proves holomorphy by local domination (the comparison spectra on compact positive scale ranges are bounded by fixed multiples of one another). For complex $d$ impose $\sin^2\theta<3/4$. Each fraction has modulus at most $\sec^9\theta\le512$. For complex $s$ impose $\sin^2\theta<3/8$. The bound on $G$ is $\sec^6\theta\sec^3(2\theta)\le(8/5)^3\,4^3$, with $\Fc$ fixed and at most one. Thus 1024 suffices for each unnormalized difference.
+
+\subsection{Interpolation, derivatives and the verified cover}
+
+On $[c-w,c+w]$ choose the ellipse $c+w(\zeta+\zeta^{-1})/2$, $|\zeta|=r>1$. Put $u=(r+1/r)/2$, $v=(r-1/r)/2$. For $c>wu$ the least real part is $c-wu$ and the maximum squared sine of the argument is $v^2/((c/w)^2-1)$ by tangency from zero. The code checks these inequalities over the rationals. For an interval starting at zero it takes $r=5$ and verifies $c+wu$ lies inside the disc just proved. To bound $U$, divide the difference bounds by the third and fourth powers of the corresponding lower moduli, using the disc radii for an axis as explained above.
+
+Map the real interval to $[-1,1]$ and interpolate at the $n$ zeros of the Chebyshev polynomial $T_n$. If the analytic supremum on the ellipse is $M$, the interpolation error for derivative $k=0,1,2$ on the normalized interval is at most $M E_k(r,n)$ where
+\[
+ E_k(r,n)=\frac{4 n^{2k} r^{-n}}{1-(1+1/n)^{2k}/r}.
+\]
+The denominator is checked positive. Indeed the Laurent expansion in $\zeta$ bounds each Chebyshev coefficient of index $j>0$ by $2M r^{-j}$. Every mode $j\ge n$ aliases at the nodes to zero or to a signed lower mode, by the cosine addition formula. Both derivatives of order $k$ are bounded by $j^{2k}$, by the polynomial Markov inequality applied successively. A geometric tail gives the estimate. The derivative of the interpolation operator on bounded data has norm at most $2n^{2k+1}$ by the finite cosine formula.
+
+Write $n,m$ for the two node counts, $r,t$ for the ellipse parameters and $M,N$ for the bounds in $d,s$. Applying the error identity $1-I_d I_s=(1-I_d)+I_d(1-I_s)$ gives
+\[
+ M E_0(r,n)+2n N E_0(t,m)
+\]
+for values. The second estimate is needed only at the first coordinate's nodes. If only the $s$ axis touches zero, interchange the order. If the first axis starts at zero and the other does not, check a positive lower bound equal to the first interval length divided by four times its squared node count at the smallest node. The double corner uses the product bound. On the tie rectangle the bounds are valid throughout the other interval. For the normalized $d$ derivative and second $s$ derivative use, respectively,
+\[
+ M E_1(r,n)+2n^3 N E_0(t,m),\qquad
+ N E_2(t,m)+2m^5 M E_0(r,n).
+\]
+There $n=m=12$, $r=64$, $t=16$. These bounds are below $8.09\,10^{-9}$ and $4.98\,10^{-8}$. For the first derivative retain the linear coefficient with zero transverse index, bounding the rest by absolute coefficients times the squared $d$ index. For the second derivative retain four times the quadratic coefficient with zero transverse index and bound all other terms of $s$ degree at least two by absolute coefficients times the fourth power of that index. Subtract errors and divide by the relevant interval half-widths to the derivative order. This gives the two strict inequalities above.
+
+For the value tests the program recursively bisects normalized angular intervals in $[0,1]$ and bounds each mode by interval evaluation of $\cos(\pi j x)$. It charges the full modulus of discarded coefficients below $10^{-16}$ to the error. Subdivision stops only on a strictly positive lower bound. All node and transform calculations use 224-bit ball arithmetic. The following counts include the tie patch separately.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Test & Initial patches & Nodes & Positive subpatches\\
+\midrule
+Earlier exclusion outside the tie patch &48&69455&806\\
+Derivatives at the tie patch &1&144&\textemdash\\
+Clean comparison &6&210&26\\
+Winning positive gap after $D$ &3&66&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interpolation result applies to the local regular observation problem. A single camera on a spatially varying bath averages the fractions as in \eqref{eq:bath}. The local threshold cannot simply be applied at the mean temperature. Similarly, the arbitrary-period bound \eqref{eq:budget} has no finite-budget optimality implication beyond its stated absolute upper bound.
+
+\begin{thebibliography}{9}
+\bibitem{Celani} A. Celani, S. Bo, R. Eichhorn, and E. Aurell,
+\href{https://doi.org/10.1103/PhysRevLett.109.260603}{Phys. Rev. Lett. \textbf{109}, 260603 (2012)}.
+\bibitem{Birrell} J. Birrell, \href{https://doi.org/10.1007/s10955-018-2162-2}{Entropy anomaly in Langevin--Kramers dynamics with a temperature gradient, matrix drag, and magnetic field}, J. Stat. Phys. (2018).
+\bibitem{Ge} H. Ge, C. Jia, and X. Jin, \href{https://doi.org/10.1007/s10955-021-02798-y}{Martingale structure for general thermodynamic functionals of diffusion processes under second-order averaging}, J. Stat. Phys. (2021).
+\bibitem{kernel} P.-E. Chaudru de Raynal, S. Menozzi, A. Pesce, and X. Zhang,
+\href{https://arxiv.org/abs/2203.11515}{Heat kernel and gradient estimates for kinetic SDEs with low regularity coefficients}, arXiv:2203.11515, Theorem 1.1(i).
+\end{thebibliography}
+\end{document}
