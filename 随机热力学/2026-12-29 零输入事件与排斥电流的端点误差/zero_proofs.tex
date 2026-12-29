@@ -1,0 +1,675 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vzero}{\lvert 0\rangle}
+\newcommand{\urlref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\zv}{\bm z}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\grad}{\nabla}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\pauli}{\bm\sigma}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\SM}{Supplemental Material}
+\begin{document}
+\title{Uniform estimates for suppressed exclusion currents and recovery of the no-input cost}
+\date{Supplementary research draft for internal review, December 2026}
+\begin{abstract}
+For a finite symmetric exclusion network we bound the error of the diffusive counting law uniformly from the mean to zero input. A local change of amplitudes bounds the spin covariance matrix while preserving the relevant energy to the required order. A real trial vector in a transverse spin basis supplies the reverse inequality. We also quantify the information about the no-input exponent contained in a finite list of exact cumulants. All times tend to infinity before network size changes. The arguments include the boundary contacts and allow degeneracies at zero input.
+\end{abstract}
+\maketitle
+
+\section{Process, cost and comparison}\label{sec:setup}
+\subsection{Which event is counted?}
+
+On a finite set $V$ a site is empty or occupied. A bulk edge $ij$ exchanges its two bits at rate $c_{ij}=c_{ji}>0$. A contact with pin $A$ sets the bit to one and a contact with pin $B$ sets it to zero, at the corresponding edge rates. The clocks are independent and Poisson. We add parallel rates, count each unordered edge once and allow no edge between pins. Retain at least one bulk component touching both pins and discard components touching at most one. The latter give no steady input. The retained dynamics is irreducible. Every configuration can be emptied via paths to the drain, and the reverse graph of transitions can be emptied via paths to the source.
+
+Start from stationarity. Let $Q_t$ count successful fillings at $A$. An attempt at an occupied site does not change $Q_t$. Set
+\begin{align}
+ P(z)&=\lim_{t\to\infty}\frac{1}{Gt}\log\E z^{Q_t},
+ & J&=-P(0), \label{def:P}\\
+ F&=\lim_{t\to\infty}\frac{\Var Q_t}{\E Q_t},
+ &\eps&=F-\tfrac13 .
+\end{align}
+We take $0^0=1$. Thus $J$ is the normalized decay rate of $\Prb(Q_t=0)$. In the column generator multiply only off-diagonal injection entries by $z$. For $z\ge0$ its spectral abscissa is $G P(z)$. Indeed the matrix exponential is nonnegative, and its sum against a strictly positive initial law and the final row of ones is comparable to a matrix norm. Polynomial factors from Jordan blocks have zero exponential rate. This proof also gives continuity from the right at zero by continuity of the spectrum. Specifying a positive initial law at zero matters. For example, an initially empty device must suppress every source attempt until the first injection.
+
+Put $h_A=1$, $h_B=0$, and let $\sum_j c_{ij}(h_i-h_j)=0$ on $V$. For edge $e=ij$ choose either orientation and put
+\begin{align}
+ \delta_e &=h_i-h_j,\quad s_e=c_e\delta_e^2,\quad W_i=\sum_j s_{ij},\\
+ C_m&=\sum_e c_e|\delta_e|^m,\qquad G=C_2 .
+\end{align}
+The mean occupation is $h_i$ by the closed equation on sites. The mean current is $G$, since for any site and pin values $f$,
+\begin{equation}
+ \sum_e c_e\delta_e(f_i-f_j)=G(f_A-f_B).
+ \label{eq:ibp}
+\end{equation}
+This identity follows first with the outgoing flux at $A$ in place of $G$, then with $f=h$. We always have $0<h_i<1$ in the retained bulk and $G>0$.
+
+\subsection{Two positive forms}\label{sec:pair}
+Let $K$ be the negative generator on unordered pairs of distinct sites, killed when either walker jumps to a pin. Suppress a move onto the other walker. Extend pair functions by zero on pairs containing a pin. In counting measure,
+\begin{equation}
+ f^\T K f=\sum_{ij}c_{ij}\sum_{k\ne i,j}(f_{ik}-f_{jk})^2 .
+ \label{eq:K}
+\end{equation}
+The edge sum here and below is unordered. An unblocked route to a pin exists for a walker closest to one. Thus $K$ is positive definite and its inverse, an integral of the killed semigroup, is nonnegative entrywise. An empty pair space contributes zero. Restrict $s$ to bulk pairs and set
+\begin{equation}
+ U=K^{-1}s,\qquad B=s^\T U .
+ \label{eq:U}
+\end{equation}
+Use $U$ also for the symmetric matrix with these entries, zero diagonal and zero pin rows.
+
+We recall the noise identity~\cite{variance,prev} with its normalization,
+\begin{equation}
+ G\eps=\tfrac23 C_4+2B,\qquad \norm{U}_{\rm op}\le\tfrac14 .
+ \label{eq:noise}
+\end{equation}
+For distinct sites $-\Cov(\eta_i,\eta_j)=U_{ij}$. Indeed the equation for $\E[\eta_i\eta_j]$ omits two collision moves. For the product $h_i h_j$ the two omitted moves of the independent generator contribute $s_{ij}$. The difference gives Eq.~\eqref{eq:U}, with zero boundary covariance. The full covariance is $\operatorname{diag}(h_i(1-h_i))-U\ge0$. The largest eigenvalue of a symmetric nonnegative matrix is its operator norm, giving the second bound in Eq.~\eqref{eq:noise}.
+
+Weight each transfer from $i$ to $j$ by $\delta_{ij}$ with the reverse transfer counted negatively. Its accumulated sum is $Q_t$ minus the change in $\sum_i h_i\eta_i$. Its drift is $G$ in every state by harmonicity, so subtracting $Gt$ gives a martingale. The bounded change of inventory has no effect on the long-time variance rate by Cauchy--Schwarz. The mean bracket per time is
+\[
+ \sum_e s_e(h_i+h_j-2h_i h_j+2U_{ij}).
+\]
+Apply Eq.~\eqref{eq:ibp} to $h^2-2h^3/3$ to get Eq.~\eqref{eq:noise}. Each squared weighted jump has intensity at most $s_e$, whence $0<\eps\le2/3$.
+
+A single-site inequality will be useful. For $f$ zero at both pins,
+\begin{equation}
+ \sum_e c_e(f_i-f_j)^2\ge4\sum_{i\in V} W_i f_i^2 .
+ \label{eq:hardy}
+\end{equation}
+The positive bulk function $\chi_i=h_i(1-h_i)$ has Dirichlet Laplacian $K_1\chi=W$. Subtract $\sum_i W_i f_i^2/\chi_i$ from the left. The difference is a sum over bulk edges of $c_e\chi_i\chi_j(f_i/\chi_i-f_j/\chi_j)^2$. Use $\chi_i\le1/4$.
+
+\subsection{Statement}
+
+Take $0\le\theta\le\pi/2$, $q_e=\theta\delta_e$, $z=\cos^2\theta$. The diffusive prediction is $P_*(z)=-\theta^2$~\cite{DDR,ABDS}. Set
+\begin{align}
+ D(z)&=P(z)+\theta^2,\qquad T=\sum_e c_e(q_e^2-\sin^2 q_e),\\
+ l_e&=\sin q_e\cos q_e,\qquad R=\norm{\proj l}_c^2,\quad
+ \norm{v}_c^2=\sum_e c_e v_e^2 .
+ \label{eq:TR}
+\end{align}
+The projection $\proj$ is onto gradients $(f_i-f_j)_e$ of functions zero on the pins, for this weighted norm. One Dirichlet solve computes $R$. Since $\proj q=0$ and $|l-q|\le2|q|^3/3$ on every edge,
+\begin{equation}
+ R\le \tfrac49\theta^6 C_6 .
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+There are absolute $C<\infty$ and $b>0$ for which
+\begin{align}
+ \max\{R,\theta^4 B/20\}&\le GD(z)-T \nonumber\\
+ &\le C\left(R+\theta^4 B+\sum_{|q_e|>b} c_e q_e^6\right).
+ \label{th:rem}
+\end{align}
+On the entire closed interval,
+\begin{equation}
+ \frac17\theta^4\eps\le D(\cos^2\theta)\le C\theta^4\eps .
+ \label{th:unif}
+\end{equation}
+In particular,
+\begin{equation}
+ \frac{\pi^4}{112}\eps\le \frac{\pi^2}{4}-J\le C\eps .
+ \label{eq:zero}
+\end{equation}
+\end{theorem}
+We allow absolute constants to increase from line to line. The preceding bound at zero in Ref.~\cite{prev} was $O(\eps^{1/14})$. Both $R$ and $B$ can be needed. For one site with unequal contacts $B=0$ but $R>0$ at small nonzero angles. For a uniform chain with at least two sites $R=0$ but $B>0$. No assumption about a spectral gap uniform in the network enters Eq.~\eqref{th:rem}.
+
+\section{Counting Hamiltonian and lower estimates}\label{sec:lower}
+\subsection{A representation valid also at zero}
+
+Use the Pauli matrices $X,Y,Z$, writing $\pauli=(X,Y,Z)$ and $\vzero=(1,0)^\T$. A bulk edge in the negative generator contributes $c_e D_e$ with $D_e=I-P_{ij}$, $P_{ij}$ the swap. Pins have pure states $u_A=(\cos\theta,\sin\theta)^\T$ and $u_B=\vzero$. Compression of a swap against a pin gives the one-site projector onto its state. We claim
+\begin{equation}
+ -G P(z)=\min_{\psi}\sum_e c_e\ip{D_e}_\psi .
+ \label{eq:ph}
+\end{equation}
+The minimization uses unit states with the prescribed pin factors. To see this, the two tilted contact matrices, after dividing the generator by its rate and adding the identity, are
+\[
+ \begin{pmatrix}0&0\\ z&1\end{pmatrix},\qquad
+ \begin{pmatrix}1&1\\0&0\end{pmatrix}.
+\]
+Both are rank-one idempotents with product trace $z$. For $0<z<1$ diagonalize the second. The first has diagonal $z,1-z$ and product of off-diagonal entries $z(1-z)$. A diagonal conjugation then gives the stated projectors. A common similarity commutes with every bulk swap. Equality of characteristic polynomials extends to $z=0,1$ by continuity. In particular the contact matrices need not be simultaneously diagonalizable at zero. This argument uses an established rotation for exclusion counting~\cite{LIV,prev}. A nonnegative real ground state exists because the compressed matrix has nonpositive off-diagonal elements. Taking entrywise absolute values cannot raise its energy.
+
+At $z=0$ there is also a direct check. The killed generator has only transitions conserving or decreasing the particle number. In a sector of fixed number its negative diagonal block consists of the bulk swap terms and the two diagonal costs $c_{Ai}(1-\eta_i)$ and $c_{iB}\eta_i$. These are exactly the blocks of Eq.~\eqref{eq:ph}. This calculation distinguishes the reservoir problem from survival at an entirely absorbing boundary~\cite{AMV}.
+
+Write $R_x=\exp(-\ii xY)$ and rotate all spins into frames $R_{\theta h_i}$. Both pin factors in these frames are $\vzero$. In particular $D_e$ refers to an ordinary swap \emph{within} these coordinates when no angle is shown. The matrix on an edge becomes
+\begin{align}
+ H_e(q)&=\cos(2q)D_e+\sin^2 q\,V_e+l_e A_e,\label{eq:rot}\\
+ V_e&=I-Y_iY_j,\qquad A_e=X_iZ_j-Z_iX_j .\nonumber
+\end{align}
+Indeed the transformed swap is $\exp[\ii q(Y_i-Y_j)]P_{ij}$. Expectations and norms on an edge are evaluated before compressing pin spins. In particular $\norm{D_e\phi}^2=2\ip{D_e}_\phi$. The rotated product vacuum has energy $\sum c_e\sin^2 q_e=G\theta^2-T$.
+
+\subsection{Moving the product angles}
+
+Replace $\theta h_i$ in the product trial by $\theta h_i+f_i$, with zero pin increments. The second derivative of $\sin^2 x$ is at most two. Its energy rises by at most $2\ip{l,\grad f}_c+\norm{\grad f}_c^2$. Choosing $\grad f=-\proj l$ gives $GD-T\ge R$.
+
+\subsection{Correlating the trial amplitudes}
+
+In the eigenbasis of $Y$, ordered as $(1,\pm\ii)^\T/\sqrt2$, the vacuum is a uniform positive vector. For $\sigma_i=\pm1$ use the real trial amplitudes
+\begin{equation}
+ v(\sigma)\ \propto\ \exp\left(a\sum_{i<j}U_{ij}\sigma_i\sigma_j\right)
+ \label{eq:ising}
+\end{equation}
+with $0\le a\le\theta^2/4$. The pin factors are unchanged. In this basis $X$ is purely imaginary and $Z$ real, so the $A_e$ term has zero expectation. Put $M_{ij}=\E_{v^2}\sigma_i\sigma_j$. We shall use
+\begin{equation}
+ M_{ij}\ge 1.9a U_{ij}\ (i\ne j),\quad
+ \norm{M}_{\rm op}\le(1-a/2)^{-1}\le\tfrac32 .
+ \label{eq:isingbounds}
+\end{equation}
+
+For completeness expand the squared weights into factors $1+t_{ij}\sigma_i\sigma_j$, with $t_{ij}=\tanh(2aU_{ij})\ge0$, dropping the constant. A sum over signs keeps even degrees in the denominator. In the numerator only $i,j$ have odd degree. Removing a simple path between them leaves an even subgraph. Summing over all paths and allowing all walks gives an upper bound by the corresponding entry of $\sum_{n\ge0}(2aU)^n$ for $i\ne j$. Its diagonal is at least one. This proves the norm estimate by Eq.~\eqref{eq:noise}. To get a lower bound, remove the coupling $ij$ first. Its residual correlation $m$ is nonnegative by the same expansion. Inserting the edge gives $(m+t_{ij})/(1+m t_{ij})\ge t_{ij}$. Now $2aU_{ij}\le\pi^2/32$ and $\tanh x\ge x-x^3/3$ for $x\ge0$, proving Eq.~\eqref{eq:isingbounds}.
+
+For the swap of two signs the difference in $\log v$ is
+\[
+ a(\sigma_i-\sigma_j)\sum_{k\ne i,j}(U_{ik}-U_{jk})\sigma_k .
+\]
+For positive $u,w$ one has $(u-w)^2\le(u^2+w^2)(\log u-\log w)^2/2$ by Cauchy--Schwarz along the exponential interpolation and convexity. Thus
+\begin{align}
+ \ip{D_e}_v&=\tfrac12\sum_\sigma(v(\sigma)-v(P_{ij}\sigma))^2 \nonumber\\
+ &\le 3a^2\sum_{k\ne i,j}(U_{ik}-U_{jk})^2 .
+\end{align}
+This works also at a contact. By Eq.~\eqref{eq:K} the weighted sum is at most $3a^2 B$. Relative to the product vacuum this gives
+\begin{equation}
+ GD-T\ge \tfrac{19}{10}a\sum_e c_e\sin^2 q_e\,U_{ij}-3a^2B.
+ \label{eq:lowertrial}
+\end{equation}
+Set $a=\theta^2/8$ and use $\sin^2 q\ge4q^2/\pi^2$. For this $a$, $\norm M\le(1-\pi^2/64)^{-1}<6/5$, so the same proof bounds the total swap cost by $12a^2B/5$. Since $19/(20\pi^2)-3/80>1/20$, we obtain $GD-T\ge\theta^4B/20$.
+
+For the explicit noise comparison take $a=\theta^2/4$ in Eq.~\eqref{eq:lowertrial}. On $|q|\le\pi/2$,
+\begin{equation}
+ q^4/5\le q^2-\sin^2 q\le q^4/3 .
+\end{equation}
+The alternating series gives the stronger lower bound $q^4/3-2q^6/45$. As $U_{ij}\le1/4$, it follows that
+\begin{align}
+ GD&\ge\theta^4\left[
+ \left(\tfrac15-\tfrac{19\pi^2}{1920}\right)C_4
+ +\tfrac{23}{80} B\right]\nonumber\\
+ &\ge G\theta^4\eps/7 .
+\end{align}
+The estimates use only the pair solve and apply directly to orthogonal pins.
+
+\section{Local control of a many-body state}\label{sec:filter}
+
+The rest of the proof treats an upper bound on $D$. In a state spread over different spin directions, a covariance matrix can have norm of order $|V|$. Directly dividing by a transverse component of the classical spin can instead give a singular factor near a pin. We first arrange bounded covariances, keeping track of the change in energy. All constants denoted by $C$ below are absolute. A subscript indicates permitted dependence.
+
+\subsection{A weak local change of amplitudes}
+
+Let $\psi$ be a nonnegative real ground state in the physical frame, with pins included. Write $\zv=(0,0,1)$, and define the physical unit vectors
+\[
+ \bm u_i=(\sin(2\theta h_i),0,\cos(2\theta h_i)).
+\]
+Choose a small, absolute $\tau>0$. Over independent real three-vectors $\bm b_i$ maximize
+\begin{align}
+ \Phi(\bm b)&=\log\ip{\bigotimes_i\exp(\tau\bm b_i\cdot\pauli_i)}_\psi
+      -\tfrac{\tau}{2}\sum_i|\bm b_i-\bm u_i|^2 . \label{eq:max}
+\end{align}
+The tensor product here denotes one matrix per spin. Coercivity gives a maximum. It has a representative with each $b_i^y=0$, $b_i^x\ge0$. Indeed replacing the transverse pair by $(\sqrt{(b_i^x)^2+(b_i^y)^2},0)$ takes the matrix entries to their absolute values and can only reduce the penalty. We used $\sin(2\theta h_i)\ge0$ and nonnegative physical amplitudes. The selected point is still a maximum over \emph{all three} components. Fix it. Form the unit vector
+\begin{equation}
+ \phi_{\rm ph}\ \propto\
+   \left(\bigotimes_i\exp(\tau\bm b_i\cdot\pauli_i/2)\right)\psi .
+ \label{eq:filter}
+\end{equation}
+It is nonnegative and real. The pin optimization separates. On a pin the log term is at most $\tau|\bm b_i|$, attained when $\bm b_i$ is a positive multiple of $\bm u_i$. The penalty then gives $\bm b_i=2\bm u_i$ and the pin state is unchanged.
+
+We rotate to the frames of Eq.~\eqref{eq:rot}, writing $\phi$ for the rotated $\phi_{\rm ph}$, $\bm b_i$ for the correspondingly rotated coefficients and $\bm m_i=\ip{\pauli_i}_\phi$. The reference vectors $\bm u_i$ are now all $\zv$. Define
+\begin{align}
+ e_{ij}&=\ip{D_e}_\phi,\qquad E=\sum_e c_e e_{ij},\nonumber\\
+ \rho_i^2&=(1-m_i^z)/2,\qquad \iota_i=1-|\bm m_i|^2 .
+ \label{eq:e}
+\end{align}
+On the real vector space of spin coefficients use the real symmetric covariance matrix $\Gamma$ defined by
+\begin{equation}
+ \bm v^\T\Gamma\bm v
+ =\norm{\sum_i\bm v_i\cdot(\pauli_i-\bm m_i)\phi}^2.
+\end{equation}
+
+\begin{lemma}\label{lem:filter}
+For all sufficiently small absolute $\tau$, in the rotated frames,
+\begin{align}
+ \norm{\Gamma}_{\rm op}&\le C/\tau,\qquad |\bm b_i|\le 5, \label{eq:gram}\\
+ |\bm b_i-2\zv|&\le C\rho_i,\qquad
+ |\bm b_i-\bm b_j|\le C\sqrt{e_{ij}}, \label{eq:b}\\
+ \sum_{i\in V} W_i\rho_i^2&\le E/2 . \label{eq:rho}
+\end{align}
+The physical means lie in the closed half disk with $m^y_{\rm ph}=0$ and $m^x_{\rm ph}\ge0$.
+\end{lemma}
+
+\begin{proof}
+The last claim follows from nonnegativity of $\phi_{\rm ph}$. If just one vector in Eq.~\eqref{eq:max} is replaced by the reference vector, the log term can decrease by at most $\tau(|\bm b_i|+1)$ by the two extremal eigenvalues. Hence $(|\bm b_i|-1)^2\le2(|\bm b_i|+1)$, which implies the stated bound.
+
+Put $M=\exp(\tau\bm b\cdot\pauli)$ on one site. In a direction $\bm v$,
+\[
+ M^{-1/2}\partial_{\bm v} M\, M^{-1/2}
+    =\tau (L_{\bm b}\bm v)\cdot\pauli ,
+\]
+where $L_{\bm b}$ equals one parallel to $\bm b$ and $\sinh(\tau|\bm b|)/(\tau|\bm b|)$ on the perpendicular plane. The value at zero is $I$. This follows by diagonalizing $M$ or integrating the derivative of the matrix exponential. On the ball of radius five,
+\[
+ \norm{L_{\bm b}-I}+\norm{\partial_{\bm b} L_{\bm b}}\le C\tau^2 .
+\]
+The derivative denotes the full differential with its operator norm. The stationarity condition in rotated coordinates is
+\begin{equation}
+ \bm b_i=\zv+L_{\bm b_i}\bm m_i . \label{eq:stationary}
+\end{equation}
+Subtract this equation at two sites, or compare with $(2\zv,\zv)$. Absorb $C\tau^2|\Delta\bm b|$. Now $|\bm m_i-\zv|\le2\rho_i$, and for a unit Pauli direction $S$,
+\[
+ |\ip{S_i-S_j}_\phi|
+ =|\Re\ip{(S_i-S_j)D_e}_\phi|\le 2\sqrt{2e_{ij}}.
+\]
+Here $(S_i-S_j)P_{ij}$ is anti-Hermitian. Taking the supremum gives Eq.~\eqref{eq:b}. Also $|\rho_i-\rho_j|\le\norm{D_e\phi}$ by swapping the two projections onto excited spins. Use Eq.~\eqref{eq:hardy} to get Eq.~\eqref{eq:rho}.
+
+For the covariance bound differentiate the log term twice. Its second derivative in a combined direction $\bm v$, with $L=\bigoplus_i L_{\bm b_i}$, is
+\begin{equation}
+ \tau^2 (L\bm v)^\T\Gamma (L\bm v)+\sum_i d_i .
+ \label{eq:hess}
+\end{equation}
+In fact the mixed-site terms are the mixed covariances. On site $i$, $d_i$ is the expectation of
+\[
+ M_i^{-1/2}\partial_{\bm v_i}^2 M_i M_i^{-1/2}
+       -\tau^2 |L_{\bm b_i}\bm v_i|^2 I .
+\]
+The exponential series on the bounded ball gives $|d_i|\le C\tau^2|\bm v_i|^2$. The Hessian of $\Phi$ is nonpositive, so Eq.~\eqref{eq:hess} is at most $\tau\sum_i|\bm v_i|^2$. Since $\norm{L^{-1}}\le1$, Eq.~\eqref{eq:gram} follows. No independence between sites has been assumed.
+\end{proof}
+
+\subsection{From spin correlations to the pair operator}
+
+For a fixed Pauli direction $S$ let $T^S_{ij}=\Cov_\phi(S_i,S_j)$ for distinct sites. This is zero on a pin edge. Use $e=e_{ij}$ when the edge is clear.
+
+\begin{lemma}\label{lem:pair}
+For each common direction and any $0<b\le\pi/4$,
+\begin{align}
+ \sum_e s_e|T^S_{ij}|&\le C_\tau\sqrt{BE}, \label{eq:low}\\
+ I_b:=\sum_{|q_e|\le b} c_e q_e^2(\iota_i+\iota_j)
+ &\le C b^2 E+C_\tau\theta^2\sqrt{BE}. \label{eq:impurity}
+\end{align}
+\end{lemma}
+\begin{proof}
+If $k\ne i,j$, the product $(S_k-\ip{S_k})(S_i-S_j)P_{ij}$ is anti-Hermitian. Consequently
+\[
+ T^S_{ik}-T^S_{jk}=
+ \Re\ip{(S_k-\ip{S_k})(S_i-S_j)D_e}_\phi .
+\]
+The squared sum over $k\ne i,j$ is at most $8\norm\Gamma e$. Indeed the columns $(S_k-\ip{S_k})\phi$ have real Gram norm at most $\norm\Gamma$, and the vector $(S_i-S_j)D_e\phi$ has squared norm at most $8e$. The pair form in Eq.~\eqref{eq:K} on $|T^S|$ is thus at most $8\norm\Gamma E$. Using $K^{-1}$ in Cauchy--Schwarz gives Eq.~\eqref{eq:low}. This is the direct bounded-norm form of the row argument in Ref.~\cite{prev}.
+
+Finally $2e=1-\bm m_i\cdot\bm m_j-\sum_{S=X,Y,Z}T^S_{ij}$ and $2(1-\bm m_i\cdot\bm m_j)\ge\iota_i+\iota_j$. Weight the resulting inequality on small edges and use Eq.~\eqref{eq:low}.
+\end{proof}
+
+\section{A bounded angle and the return to the ground state}\label{sec:angle}
+
+\subsection{The term linear in the angle}
+
+The length $d_i=|\bm m_i|$ is frame independent. Write the physical means as $d_i(\sin\alpha_i,0,\cos\alpha_i)$ with $0\le\alpha_i\le\pi$. If $d_i=0$, choose any such angle. Define
+\begin{equation}
+ \beta_i=\alpha_i-2\theta h_i,\qquad
+ f_i=\min(1,2d_i)\beta_i .
+ \label{eq:f}
+\end{equation}
+The latter is zero on pins. The half disk in Lemma~\ref{lem:filter} is essential, since it allows a common branch even when the pins are opposite.
+
+\begin{lemma}\label{lem:angle}
+If $|q|\le\pi/4$, then
+\begin{align}
+ |\Delta f|&\le C\sqrt e,\label{eq:df}\\
+ |\ip{A_e}_\phi-\Delta f|
+ &\le C\big[e+\sqrt e\,(\sqrt{\iota_i}+\sqrt{\iota_j})\big],
+ \label{eq:A}
+\end{align}
+where $\Delta f=f_i-f_j$.
+\end{lemma}
+\begin{proof}
+On these edges $|\Delta\beta|\le3\pi/2$, so the chord length bounds the angular separation up to a constant. In particular
+\[
+ |d_i-d_j|+\min(d_i,d_j)|\Delta\beta|
+ \le C|\bm m_i-\bm m_j|\le C\sqrt e .
+\]
+Since $|\beta_i|\le\pi$, this gives Eq.~\eqref{eq:df}. The swap sends $A_e$ to $-A_e$ by conjugation, so $|\ip{A_e}|\le2\sqrt{2e}$. This suffices if either length is below $1/2$.
+
+Otherwise rotate both spins by the same real rotation so that spin $i$ points along $\zv$. The operators $D_e$ and $A_e$ are invariant. In these coordinates $\ip{X_i-X_j}=d_j\sin(\Delta\beta)$. The operator $A_e-X_i+X_j$ connects only the singlet and $|11\rangle$, with matrix element of magnitude $2\sqrt2$. The singlet probability is $e/2$ and the probability of $11$ is at most $(1-d_i)/2$. The error is bounded by $C\sqrt{e\,\iota_i}$. Replacing $d_j\sin(\Delta\beta)$ by $\Delta\beta=\Delta f$ costs at most $C(\sqrt e\,\iota_j+e)$, proving Eq.~\eqref{eq:A}.
+\end{proof}
+
+Let $L_b=\sum_{|q|>b} c_e q_e^6$ for $0<b\le\pi/4$. We distinguish this scalar from the maps $L_{\bm b}$ of Sec.~\ref{sec:filter}. On the large edges $\sum c_e\le b^{-6}L_b$. Hence $\norm{\grad f}_c\le C\sqrt E+C_b\sqrt{L_b}$. Using the projection in Eq.~\eqref{eq:TR}, Lemmas~\ref{lem:pair} and \ref{lem:angle} give
+\begin{align}
+ \left|\sum_e c_e l_e\ip{A_e}_\phi\right|
+ &\le C\sqrt{RE}+C_b(R+L_b)\nonumber\\
+ &\quad+C b E+C\sqrt{E I_b}\nonumber\\
+ &\le (C b+\eta)E+
+ C_{\tau,b,\eta}(R+L_b+\theta^4 B)
+ \label{eq:Atotal}
+\end{align}
+for every $\eta>0$. Indeed $\sum c_e l_e\Delta f=\ip{\proj l,\grad f}_c$. On small edges $|l_e|\le |q_e|$ and the error follows by Cauchy--Schwarz. For the last line, $\theta B^{1/4}E^{3/4}\le\eta' E+C_{\eta'}\theta^4 B$ for any $\eta'>0$. The $C$ multiplying $b$ is independent of $\tau$.
+
+Denote the energy of the filtered state by $\mathcal E_\phi=\sum c_e\ip{H_e(q)}_\phi$. The term $\cos(2q)e$ is at least $(1-2b^2)e$ on small edges and bounded below by $-2$ elsewhere. The $Y$ means vanish because $\phi$ is real. Eq.~\eqref{eq:low} controls the weighted $Y$ correlations. Thus
+\begin{align}
+ \mathcal E_\phi&\ge\sum_e c_e\sin^2 q_e+(1-C b-\eta)E\nonumber\\
+ &\qquad-C_{\tau,b,\eta}(R+L_b+\theta^4 B).
+ \label{eq:filtered}
+\end{align}
+This alone would bound the energy of only one trial state. We next compare it to the actual minimum in the required direction.
+
+\subsection{Undoing the change of amplitudes}
+
+Use the rotated coefficients of Lemma~\ref{lem:filter}. On an edge put
+\begin{align}
+ K_e&=\tfrac{\tau}{2}(\bm b_i\cdot\pauli_i+\bm b_j\cdot\pauli_j),\\
+ \mathcal L(M)&=\tfrac12(\ee^{K_e} M\ee^{-K_e}+\ee^{-K_e}M\ee^{K_e})-M .
+\end{align}
+For each Hermitian edge matrix $M$ of bounded norm the norm of $\mathcal L(M)$ and those of its first two derivatives in $\bm b_i,\bm b_j$ are $O(\tau^2)$ on the bounded balls, by the even series in $\tau$. Since the unfiltered state is an eigenvector,
+\begin{equation}
+ -GP(z)=\mathcal E_\phi+\sum_e c_e\ip{\mathcal L(H_e(q))}_\phi .
+ \label{eq:undo}
+\end{equation}
+Indeed conjugating the sum by the full positive filter gives the same eigenvalue on $\phi$. Take the real expectation. The filter preserves the prescribed pin subspace, so compression commutes with this conjugation.
+
+We detail all three errors. Put $\bm b_* = 2\zv$, $\bm x=(\bm b_i+\bm b_j)/2$ and $\bm y=(\bm b_i-\bm b_j)/2$. Lemma~\ref{lem:filter} gives
+\begin{align}
+ |\bm x-\bm b_*|&\le C(\rho_i+\rho_j),\qquad
+ |\bm y|\le C\sqrt e ,\nonumber\\
+ |\bm y|&\le C(\rho_i+\rho_j).
+ \label{eq:xy}
+\end{align}
+For any operator odd under site exchange its expectation is bounded by its norm times $\sqrt{2e}$, by inserting $D_e$. For any operator with zero vacuum expectation, the expectation is bounded by $3\norm M(\rho_i+\rho_j)$ by projecting onto the local vacuum and its complement.
+
+\emph{Swap.} At $\bm y=0$ the common change of basis commutes with the swap, so $\mathcal L(D_e)=0$. Its linear term in $\bm y$ is exchange odd. The expectation of this term costs $C\tau^2|\bm y|\sqrt e$ and the remainder costs $C\tau^2|\bm y|^2$. After summation the loss is at most $C\tau^2 E$.
+
+\emph{Quadratic term.} At $(\bm b_i,\bm b_j)=(\bm b_*,\bm b_*)$ we have
+\[
+ \mathcal L(V_e)=\sinh^2(2\tau)(X_iX_j-Y_iY_j).
+\]
+The vacuum expectation of every first derivative at that point vanishes. To verify this, for $|00\rangle$ the conjugated $Y_iY_j$ expectation factors into two one-site expectations, both zero at the reference point. The identity is invariant. The preceding projection bound and the second-order remainder give
+\[
+ |\ip{\mathcal L(V_e)}|
+ \le C\tau^2(\rho_i^2+\rho_j^2+|T^X_{ij}|+|T^Y_{ij}|).
+\]
+Here $|m_i^x|\le 2\rho_i$. With $\sin^2 q\le\theta^2\delta_e^2$, Eqs.~\eqref{eq:rho} and \eqref{eq:low} bound the summed loss by
+\begin{equation}
+ (C\tau^2+\eta)E+C_{\tau,\eta}\theta^4 B .
+\end{equation}
+
+\emph{Linear term.} At the common reference vector we have $\mathcal L(A_e)=(\cosh(2\tau)-1)A_e$. At $\bm y=0$ and arbitrary $\bm x$ the operator remains exchange odd. Denote the vacuum expectation of the derivative in $\bm y$ at $(\bm x,\bm y)=(\bm b_*,0)$ by $\lambda_\tau(\bm y)$, a fixed linear form of norm at most $C\tau^2$. Then
+\begin{align}
+ \ip{\mathcal L(A_e)}
+  &=(\cosh(2\tau)-1)\ip{A_e}+\lambda_\tau(\bm y)+r_e,\nonumber\\
+ |r_e|&\le C\tau^2\sqrt e\,(\rho_i+\rho_j).
+ \label{eq:linear}
+\end{align}
+In detail, at $\bm y=0$ the change from $\bm b_*$ costs $C\tau^2|\bm x-\bm b_*|\sqrt e$. In the term linear in $\bm y$, changing $\bm x$ to $\bm b_*$ costs $C\tau^2|\bm x-\bm b_*||\bm y|$, and replacing the expectation by the vacuum value costs $C\tau^2|\bm y|(\rho_i+\rho_j)$. The quadratic remainder is $O(\tau^2|\bm y|^2)$. These give Eq.~\eqref{eq:linear} by Eq.~\eqref{eq:xy}. The first term is covered by Eq.~\eqref{eq:Atotal}. The second sums against $c_e l_e$ to at most $C\tau^2\sqrt{R E}$ in absolute value since $\bm b-\bm b_*$ vanishes at pins. The last costs at most $C\tau^2 E$ by Eq.~\eqref{eq:rho} and Cauchy--Schwarz.
+
+\begin{proof}[Completion of Theorem~\ref{thm:main}]
+Combining these estimates in Eq.~\eqref{eq:undo} and adjusting $\eta$ gives
+\begin{align}
+ -GP(z)&\ge\sum_e c_e\sin^2 q_e+
+       (1-C b-C\tau^2-\eta)E\nonumber\\
+ &\qquad-C_{\tau,b,\eta}(R+L_b+\theta^4 B).
+\end{align}
+Take $\tau$, $b$ and $\eta$ small enough that the coefficient of $E$ is positive. The last constant is then fixed. Dropping the term in $E$ proves Eq.~\eqref{th:rem}. Now $T\le\theta^4 C_4/3$, $L_b\le\theta^6 C_6$, $C_6\le C_4$, and Eq.~\eqref{eq:noise} gives Eq.~\eqref{th:unif}. Section~\ref{sec:lower} proved both lower estimates. The proof also covers degeneracies of either optimization.
+\end{proof}
+
+\section{Consequences and examples}\label{sec:examples}
+\subsection{From the minimum current to the mean}
+
+Let $j$ be input per $Gt$ and define for $0\le j\le1$
+\begin{align}
+ I(j)&=\sup_{0\le\theta\le\pi/2}
+ \{2j\log\cos\theta-P(\cos^2\theta)\},\\
+ I_*(j)&=\sup_{0\le\theta\le\pi/2}
+ \{2j\log\cos\theta+\theta^2\}.
+\end{align}
+At zero, take the logarithmic term to vanish identically. Then $I(0)=J$, including for the exact zero event. These are the usual Legendre rates on the suppressed side. The function $P(\ee^\lambda)$ is convex by H\"older, differentiable for finite real $\lambda$ by simplicity, and has derivative one at zero. It tends to a finite limit as $\lambda\to-\infty$. Thus $0<j<1$ is attained at negative field. For clarity, the exponential upper bound follows by Markov's inequality. For the matching lower bound on a neighborhood of $j$ tilt the path law by $\exp(\lambda Q_t)/\E\exp(\lambda Q_t)$ at an attaining field. Differentiability of the limiting log moment makes the probability outside that neighborhood exponentially small under the tilt by using fields $\lambda\pm r$ with small $r>0$. Untilt and shrink the neighborhood. The mean follows likewise at zero field. At $j=0$, the exact event supplies the lower bound.
+
+Let $\theta_*$ be the diffusive optimizer, so $k(\theta_*)=j$ with $k(x)=x\cot x$, $k(0)=1$. On $[0,\pi/2]$,
+\[
+ x^2/3\le1-k(x)\le x^2/2 .
+\]
+Indeed $\sin x-x\cos x=\int_0^x t\sin t\,\dd t$ and $t\sin x/x\le\sin t\le\sin x$. At $\theta_*$ the cost difference is at most $C\eps\theta_*^4$. Every candidate $\theta\ge\theta_*/2$ loses at least $\eps\theta_*^4/112$ by Eq.~\eqref{th:unif}. For smaller $\theta$ the diffusive objective alone loses at least $7\theta_*^4/324$. In the variable $x^2$ its slope $1-j/k(x)$ is at least $\theta_*^2/9$ on $[\theta_*/2,2\theta_*/3]$, and is positive up to the optimizer. Hence
+\begin{equation}
+ \eps\theta_*^4/112\le I_*(j)-I(j)\le C\eps\theta_*^4 .
+ \label{eq:rates}
+\end{equation}
+This is a uniform comparison with $\eps(1-j)^2$. It does not estimate a finite-time prefactor.
+
+\subsection{A soluble family with tunable width}
+
+Take $L\ge2$ links in series between layers $0,\ldots,L$. Layers $0,L$ are pins. Each intervening layer has $w\ge1$ sites. Between consecutive layers use all possible edges and divide total rate one equally among them. Thus $G=1/L$, $h=1-a/L$ on layer $a$ and $R=0$ since all drops have the same magnitude. For distinct sites on layers $a\le b'$,
+\begin{equation}
+ U_{ij}=\frac{a(L-b')-\tfrac L2\one_{a=b'}}{(Lw-1)L^2} .
+ \label{eq:layerpair}
+\end{equation}
+To check the numerator, away from contact between the two walkers it is harmonic in each index. On the same layer the average of the two neighboring values is $a(L-a)-L/2$. On adjacent layers the two outward differences sum to $L-1$. The two inward differences sum to $1$, with relative allowed fraction $1-1/w$. Multiplying their combined value by $1/w$ gives $(Lw-1)/w^2$. These formulas include killing at a pin and omit the unavailable same-layer state for $w=1$. This proves Eq.~\eqref{eq:layerpair}. Summing gives
+\begin{align}
+ C_4/G&=1/L^2,\quad
+ B/G=\frac{(L-1)(L-2)}{6L^2(Lw-1)},\nonumber\\
+ \eps&=\frac{2}{3L^2}+\frac{(L-1)(L-2)}{3L^2(Lw-1)} .
+ \label{eq:layer}
+\end{align}
+In particular the uniform chain has $\eps=1/(3L)$.
+
+For all sufficiently large $L$, uniformly in $w$ and $\theta$, Eq.~\eqref{th:rem} gives
+\begin{equation}
+ D(\cos^2\theta)=\theta^2-L^2\sin^2(\theta/L)
+                 +\Theta(\theta^4 B/G).
+\end{equation}
+The last term lies between two positive absolute multiples of its argument. For $L\to\infty$ and $w/L\to\infty$, at any fixed angle
+\begin{equation}
+ \frac{D(\cos^2\theta)}{\eps}\longrightarrow\theta^4/2 .
+ \label{eq:wide}
+\end{equation}
+In particular the endpoint coefficient is $\pi^4/32$. The same conclusion holds whenever $B+C_6=o(C_4)$, by the Taylor bound for $T$ and Eq.~\eqref{th:rem}. For a chain the pair term dominates the voltage fourth moment, so this argument does not predict the chain coefficient. The finite-size literature treats related corrections in open diffusive systems~\cite{ILV}.
+
+\section{Recovering a no-input cost from cumulants}\label{sec:recover}
+\subsection{A logarithmic kernel and its endpoint mass}
+
+Use exact long-time cumulants $c_r=\partial_\lambda^r P(\ee^\lambda)|_{\lambda=0}$. The mean rate $G$ fixes the normalization. Derivatives commute with the time limit near zero field by the finite matrix spectral gap there and analytic perturbation of a simple eigenvalue. Let $k\ge2$ be an integer. We show that the worst-case absolute error of estimating $J$ from $G,c_1,\ldots,c_{k+1}$ over all finite networks is of order $1/k$. The number of sites is unrestricted. Inverse counting with a fixed bound on generator size has different identifiability properties~\cite{Br,SK}.
+
+Here is a derivation of the representation from Ref.~\cite{prev}. For $z>0$ one may start empty and count drain particles. The starting law does not affect the dominant eigenvalue, and the two counts differ by at most $|V|$. At fixed time $t$ use $M$ rounds of a deterministic edge schedule with each edge visited once per round. Swap with probability $1-\exp(-c_e t/M)$ when visited. For each pin visit use a distinct bit, initially full for $A$ and empty for $B$. Retain the spent bits. This scheme has the desired generator to first order in the step size. The discharge is the sum of the spent drain bits.
+
+The initial polynomial of all bit occupations is a monomial, hence real stable. A polynomial is real stable if it has real coefficients and no zero when all variables have positive imaginary parts. Each independent random swap preserves this property by partial symmetrization~\cite{BBL}. This method of studying exclusion currents has precedents~\cite{VR}. Set the uncounted variables to one and all spent drain variables to $z$. The result has only real nonpositive roots and is one at $z=1$. It is a product of factors $1+p(z-1)$ with $0<p\le1$. This is a statement about one law, with no independence assumption on actual arrival times.
+
+The finite tilted matrix product converges locally uniformly in $z$ for fixed $t$ by expansion of one round. First derivatives converge as well. The measures $(Gt)^{-1}\sum p\,\delta_p$ have bounded mass at fixed $t$ and limiting mass one as $t\to\infty$, by the long-time mean. Take weak subsequential limits, first in $M$ then in $t$. For $z>0$ the continuous integrand gives
+\begin{equation}
+ P(z)=\int_0^1\frac{\log(1+p(z-1))}{p}\,\dd\nu(p) .
+ \label{eq:nu}
+\end{equation}
+At $p=0$ use the continuous value $z-1$. The derivatives at $z=1$ determine all moments, so $\nu$ is unique. In particular
+\begin{equation}
+ \nu_j:=\int p^j\,\dd\nu=-(j+1)[y^{j+1}]P(1-y).
+ \label{eq:moments}
+\end{equation}
+Knowing the specified cumulants is equivalent to knowing $\nu_0,\ldots,\nu_k$. Monotone convergence at $z=0$ yields
+\[
+ J=\int g(p)\,\dd\nu(p),\qquad
+ g(p)=\frac{-\log(1-p)}{p} .
+\]
+In particular there is no atom at one.
+
+A uniform bound on mass near the singularity is necessary. In the rotated frame the square root of $-P(\cos^2\theta)$ is the minimum over unit states with up pins of the direct-sum norm of $(\sqrt{c_e/(2G)} H_e(q_e)\phi)_e$, since $H_e^2=2H_e$ before compression. The derivative in $q$ of the rotated swap has norm at most two. Each such norm as a function of $\theta$ is $\sqrt2$-Lipschitz since $C_2=G$. The minimum is also $\sqrt2$-Lipschitz and is bounded by $\pi/2$ by the vacuum trial. Therefore
+\begin{equation}
+ 0\le P(z)-P(0)\le C\sqrt z,\quad 0\le z\le1 .
+\end{equation}
+By Eq.~\eqref{eq:nu} the integrand of the difference is at least $\log(3/2)$ when $p\ge1-z$ and $0<z\le1/2$. Write $p=(1+\cos t)/2$, $0\le t\le\pi$. The induced measure $\mu$ satisfies
+\begin{equation}
+ \mu([0,u])\le C u,\qquad 0\le u\le\pi .
+ \label{eq:tail}
+\end{equation}
+
+\subsection{An explicit recovery polynomial}
+
+For $m=\lfloor k/2\rfloor$, use the piecewise linear taper $w(x)=\min(1,(2-x)_+)$ for $x\ge0$. Define the degree at most $k$ polynomial
+\begin{align}
+ g_m(p)&=a_0+2\sum_{n=1}^{2m-1}w(n/m)a_n\cos(nt),\\
+ a_n&=4\int_0^1\frac{r^n}{(1+r)^2}\,\dd r .
+ \label{eq:poly}
+\end{align}
+It is a polynomial since $\cos t=2p-1$. The estimate $\widehat J=\int g_m\,\dd\nu$ is obtained by a linear combination of Eq.~\eqref{eq:moments}.
+
+To prove the uniform error bound, use $g(p)=\int_0^1(1-xp)^{-1}\dd x$ and substitute $x=4r/(1+r)^2$. This gives the Poisson kernel $(1-r^2)/(1-2r\cos t+r^2)$ times $4/(1+r)^2$. Thus the $a_n$ are the complex Fourier coefficients on the even periodic extension. In particular $a_0=2$ and $a_n=1/n+O(1/n^2)$ for $n\ge1$, by comparing the weight with its value at one and integrating $r^n(1-r)$. The function
+\[
+ h(t)=-2\log\sin(t/2)
+     =2\log2+2\sum_{n\ge1}\frac{\cos(nt)}n
+\]
+has the same singular part. Its series follows from the real part of $-\log(1-r\ee^{\ii t})$ as $r\uparrow1$. The continuous difference $g-h$ has an absolutely convergent series, so its error under the taper is uniformly $O(1/m)$.
+
+For $h$, if $0<t\le1/m$, the tapered sum is $2\log m+O(1)$ by $1-\cos(nt)\le n^2t^2/2$. Its error is bounded by $C+2\log(1/(mt))$. This integrates to $O(1/m)$ by Eq.~\eqref{eq:tail}, using $\int_0^{1/m}\mu([0,u])\,\dd u/u$ for the logarithmic term. For $t>1/m$ the omitted coefficients $b_n=(1-w(n/m))/n$ for $n\ge1$, extended by zero for $n\le0$, obey
+\[
+ \sum_n|b_n-2b_{n-1}+b_{n-2}|\le C/m^2 .
+\]
+They are zero through $m$, equal to $1/m-1/n$ from $m$ to $2m$, and $1/n$ afterwards. The two junctions cost $O(m^{-2})$ and the smooth parts sum $O(n^{-3})$. Summation by parts twice therefore bounds the error by $C/(mt)^2$. On $2^a/m<t\le 2^{a+1}/m$ its integral is at most $C2^{-a}/m$ by Eq.~\eqref{eq:tail}. Summing proves
+\begin{equation}
+ |\widehat J-J|\le C/k .
+ \label{eq:est}
+\end{equation}
+The estimate is uniform for exact data. Expanding $g_m$ in monomials can amplify errors in measured moments substantially.
+
+\section{Cumulant matches with different decay rates}\label{sec:match}
+
+\subsection{One site and a pair of arrays}
+
+Give a single site input and output rates $a,b>0$. Let $p=4ab/(a+b)^2$ and $G=ab/(a+b)$. Direct diagonalization of the two-state matrix gives the familiar double-barrier expression~\cite{RDD}
+\begin{equation}
+ P_p(z)=\frac{2(\sqrt{1+p(z-1)}-1)}{p},
+ \qquad J_p=\frac{2}{1+\sqrt{1-p}} .
+ \label{eq:single}
+\end{equation}
+This $p$ labels a device. The measure in Eq.~\eqref{eq:nu} need not be concentrated at this label. Parallel arrays with conductance fractions $w_j$ average Eq.~\eqref{eq:single} with these weights. Any $p\in(0,1]$ and $G>0$ are realized by $a=2G/(1+\sqrt{1-p})$, $b=2G(1+\sqrt{1-p})/p$. The coefficient of $(z-1)^{d+1}$ in Eq.~\eqref{eq:single} is a nonzero constant times $p^d$. Thus matching the first $k+1$ cumulants is equivalent to matching the label moments through degree $k$ at common conductance. For such an array,
+\begin{equation}
+ \nu_d=4^{-d}\binom{2d}{d}\sum_j w_j p_j^d.
+ \label{eq:arraymom}
+\end{equation}
+
+Take $N=6k$ and $m=2k$ with $k\ge2$. Use the Fej\'er kernel
+\[
+ \mathcal F_m(t)=
+ \frac{1}{m}\left(\frac{\sin(mt/2)}{\sin(t/2)}\right)^2
+ =\sum_{|r|<m}(1-|r|/m)\ee^{\ii r t}.
+\]
+At $t=0$ the value is $m$. On nodes $j=0,\ldots,N-1$ put
+\begin{equation}
+ t_j=2\pi j/N,\quad p_j=(1+\cos t_j)/2,\quad
+ w_j=2\mathcal F_m(t_j)/N .
+ \label{eq:arrays}
+\end{equation}
+Keep even $j$ for array $+$ and odd $j$ for array $-$. Omit every zero weight, including the node $p=0$. In each array the sum of weights is one by the Fourier expansion. For any polynomial of degree at most $k$ in $p$, multiplication by $\mathcal F_m(t)$ leaves frequencies of magnitude at most $3k-1$. Alternating the signs on the grid selects frequencies congruent to $3k$ modulo $6k$, giving zero difference. The common first label moment is $1-1/(4k)$, so both have excess noise
+\begin{equation}
+ \eps_k=\tfrac16+\frac{1}{8k} .
+ \label{eq:epsk}
+\end{equation}
+
+\subsection{A gap of order inverse degree}
+
+Let $g_0(t)=2/(1+|\sin(t/2)|)$. On $(0,\pi)$ it has second derivative $(1-\sin(t/2)/2)/(1+\sin(t/2))^2$, between $1/8$ and one. Its derivative is $-1$ at $0+$ and zero at $\pi$. Integrating by parts twice gives its positive complex Fourier coefficients for $n\ge1$,
+\[
+ \widehat g_0(n)=\frac{1}{\pi n^2}
+       \int_0^\pi(1-\cos nt)g_0''(t)\,\dd t
+      \ \ge\ \frac{1}{8n^2}.
+\]
+The series converges absolutely. In the alternating grid sum defining $J_+-J_-$, retain just the frequency $3k$ of $\mathcal F_m g_0$. All other selected contributions are nonnegative, so
+\begin{align}
+ J_+-J_-&\ge 2\sum_{|r|<2k}(1-|r|/(2k))\widehat g_0(3k-r)
+ \nonumber\\
+ &\ge 1/(50k).
+ \label{eq:gap}
+\end{align}
+Any estimator gives the same answer on the two arrays. Its maximum absolute error is at least half this gap. Together with Eq.~\eqref{eq:est} this proves the claimed worst-case order.
+
+For this construction one can also compute the limiting constant. The nonzero weights are $2/3$ at zero and $1/(8k^2\sin^2(t_j/2))$ when $3\nmid j$. Cancel the common constant two from both costs, and pair $j$ with $N-j$. With $x_j=\sin(\pi j/(6k))$ this gives
+\begin{equation}
+ k(J_+-J_-)=-\frac1{2k}
+ \sum_{\substack{1\le j<3k\\3\nmid j}}
+             \frac{(-1)^j}{x_j(1+x_j)} .
+\end{equation}
+The scaled summand without the alternating sign decreases to the right and is bounded by $C/j$. The signed mask has bounded partial sums since it has period six and mean zero. The tail beyond $j=M$ is therefore uniformly $O(1/M)$. The limit is
+\begin{equation}
+ -\frac3\pi\sum_{j\ge1,\,3\nmid j}\frac{(-1)^j}{j}
+   =\frac{2\log2}{\pi}.
+ \label{eq:constant}
+\end{equation}
+This constant belongs to the arrays and makes no optimality claim for the prefactor of the minimax error.
+
+\subsection{Small noise and connected interiors}
+
+Give the array conductance $\gamma=L^{-1/2}$ and add a common uniform chain of $L$ links with conductance $1-\gamma$. The latter can be obtained by multiplying all its rates by $L(1-\gamma)$. Set $G=1$. All cumulants through order $k+1$ still agree and
+\begin{align}
+ \eps&=\frac{1-\gamma}{3L}+\gamma\eps_k,\nonumber\\
+ \Delta J&=\gamma(J_+-J_-).
+ \label{eq:mix}
+\end{align}
+Consequently, at each fixed $k$ the two costs differ by a positive multiple of $\eps$ to leading order as $L\to\infty$. A fixed number of exact cumulants cannot determine the first correction uniformly. More quantitatively, for every sufficiently small prescribed excess $e_0>0$ one may choose $1/(3L)\le e_0/2$ and set $\gamma=(e_0-1/(3L))/(\eps_k-1/(3L))$. The same construction gives a lower bound $c e_0/k$ for the diameter at that excess. Eqs.~\eqref{eq:zero} and \eqref{eq:est} give an upper bound $C\min(e_0,1/k)$. These estimates leave open the joint sharp dependence on two varying parameters.
+
+The two arrays can have equal numbers of sites. Split any single positive weight into two with the same label whenever needed. They can also be connected internally while preserving the moment match. For each fixed pair of examples choose spanning trees between bulk components. Add a rate $t$ on each new edge in both graphs. Use $k+1$ independently adjustable conductances at distinct labels of the even array. These exist since among $j=0,2,\ldots, 2\lfloor 3k/2\rfloor$ exactly $1+\lfloor3k/2\rfloor-\lfloor k/2\rfloor=k+1$ have positive weights. They have distinct labels. At $t=0$ the Jacobian of the differences of the first $k+1$ \emph{unnormalized} coefficients at $z=1$ is a Vandermonde matrix times nonzero row factors. This follows by multiplying Eq.~\eqref{eq:single} by the variable conductance. The dominant eigenvalue near $z=1$ is simple there even for parallel devices. Its coefficients are analytic functions of the rates. By the implicit function theorem small $t>0$ admits positive adjusted conductances with all differences zero. The mean remains matched. If an exact common mean is required, rescale both generators by the same factor. The zero-input cost is continuous by Eq.~\eqref{eq:ph} even at a degeneracy. For each example the change in gap and excess can be made arbitrarily small. In particular the unrestricted $1/k$ lower order and the fixed-$k$ small-noise obstruction persist for connected interiors. We do not assert a uniform lower bound on the new rates.
+
+\section{Reproduction and checks}\label{sec:checks}
+\begin{figure*}[t]
+\includegraphics[width=.95\textwidth]{checks.pdf}
+\caption{Two independent checks. (a) The single site has contact rates $2,3$. The bridge is specified in \texttt{exact.py}. The chain and the layered sample have $(L,w)=(4,1),(3,3)$. The curves share a small-angle ratio of $1/2$. (b) For each matched pair of arrays the larger error of the polynomial estimator and the unavoidable half-gap are multiplied by $k$. Lines connect tabulated values.}
+\label{fig:checks}
+\end{figure*}
+
+\emph{Exact matrices.} Run \texttt{exact.py}. On ten small graphs it forms the tilted column matrix and the symmetric sector matrices independently. It checks the block identity at zero, factors characteristic polynomials over the rationals and isolates the lowest roots. For variance it differentiates the stationary eigenvector and compares the answer with Eq.~\eqref{eq:noise} from a separate pair solve. The algebra checks the diagonal and adjacent layer equations, the layer sum, the second derivative of $g_0$ and the discrete Fourier moments at $k=2,\ldots,16$. These checks are exact. The file \texttt{exact.json} includes the inputs, pair solutions and root brackets.
+
+\emph{Spectra.} Run \texttt{spectra.py}. For ten graphs and 32 nonzero angles per graph, it checks Eq.~\eqref{eq:ph} against the tilted matrix at the 310 interior points and against the exact brackets at zero input. The largest interior absolute energy mismatch was below $2.6\times10^{-14}$. It enumerates sectors of 49 layered networks, identifying equal spectra at particle numbers $k'$ and $w(L-1)-k'$ by reflection and particle-hole exchange. In a fixed sector uniform states at each vector of layer counts form an invariant subspace. Averaging a nonnegative ground state over within-layer permutations yields a nonzero ground state there. For adjacent counts $p,r$ the diagonal contribution is $[p(w-r)+r(w-p)]/w^2$. The off-diagonal to $(p-1,r+1)$ is
+\[
+ -\sqrt{p(w-r)(w-p+1)(r+1)}/w^2 .
+\]
+This is the negative geometric mean of the forward and reverse total rates. Pin costs at the two ends are $(w-p_{\rm first})/w$ and $p_{\rm last}/w$. There were 1547 blocks of dimension at most 24310. Dense or sparse diagonalization gave a largest residual norm below $1.8\times10^{-13}$. Tables are \texttt{angles.csv}, \texttt{layers.csv}, and \texttt{sector\_minima.csv}. The residual is a numerical diagnostic, with no spectral isolation claim for these larger blocks.
+
+\emph{Operators.} Run \texttt{filter\_audit.py}. For the ten inputs, four angles and $\tau=0.01,0.03$ it iterates Eq.~\eqref{eq:stationary} from $\bm b_i=2\zv$ and compares a directional derivative, the weak energy, the Gram estimate and the Ising trial with direct matrices. It projects the positive all-ones vector onto the numerical ground space to handle degeneracy. The largest fixed-point residual was below $1.9\times10^{-14}$ and the largest energy identity error below $5.4\times10^{-15}$. Iteration tests the identities at a stationary point. The proof uses a global maximum and does not require numerical optimization. See \texttt{operators.csv}.
+
+\emph{Moment recovery.} Run \texttt{matched.py} to obtain the rates and the dilution formulas, then \texttt{recover.py} to apply Eqs.~\eqref{eq:poly} and \eqref{eq:arraymom}. For each of 15 values of $k$ the latter uses $k+55$ and $k+90$ decimal digits. Both runs agreed after conversion of the reported observables to binary64. For $k=256$ the polynomial in ordinary moments has coefficient $\ell^1$ norm above $10^{190}$. This choice illustrates conditioning and makes no assertion of numerical stability with noisy cumulants. The tables are \texttt{contacts.csv}, \texttt{matched.csv}, \texttt{dilution.csv}, and \texttt{reconstruction.csv}. The long-chain dilution uses the exact difference in Eq.~\eqref{eq:mix}, with no diagonalization of the common chain. Run \texttt{figures.py} last. Figure~\ref{fig:checks} and the main figures read the tables.
+
+\newpage
+\begin{thebibliography}{20}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\urlref{cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\urlref{1306.3145}{EPL \textbf{103}, 20001 (2013)}.
+\bibitem{ILV}
+A. Imparato, V. Lecomte, and F. van Wijland,
+\urlref{0904.1478}{Phys. Rev. E \textbf{80}, 011131 (2009)}, Sec.~III.
+\bibitem{LIV}
+V. Lecomte, A. Imparato, and F. van Wijland,
+\urlref{0911.0564}{Prog. Theor. Phys. Suppl. \textbf{184}, 276 (2010)}, Sec.~6.
+\bibitem{AMV}
+T. Agranov, B. Meerson, and A. Vilenkin,
+\urlref{1507.04460}{Phys. Rev. E \textbf{93}, 012136 (2016)}.
+\bibitem{variance}
+\href{https://github.com/ZerooVector/ai-research-assets/pull/9}{When does exclusion noise approach one third?}, repository research draft, 28 December 2026.
+\bibitem{prev}
+\href{https://github.com/ZerooVector/ai-research-assets/pull/14}{When does one-third noise determine the full current statistics?}, repository research draft, 29 December 2026, supplemental Secs.~II--IV, VI, and VIII.
+\bibitem{RDD}
+P.-E. Roche, B. Derrida, and B. Dou\c{c}ot,
+\urlref{cond-mat/0312659}{Eur. Phys. J. B \textbf{43}, 529 (2005)}.
+\bibitem{Br}
+M. Bruderer, L. D. Contreras-Pulido, M. Thaller, L. Sironi, D. Obreschkow, and M. B. Plenio,
+\urlref{1311.2673}{New J. Phys. \textbf{16}, 033030 (2014)}.
+\bibitem{SK}
+P. Stegmann and J. K\"onig,
+\urlref{1611.02043}{New J. Phys. \textbf{19}, 023018 (2017)}.
+\bibitem{BBL}
+J. Borcea, P. Br\"and\'en, and T. M. Liggett,
+\urlref{0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}, Theorem 4.20.
+\bibitem{VR}
+A. Vandenberg-Rodes,
+\urlref{1002.4148}{Electron. Commun. Probab. \textbf{15}, 240 (2010)}.
+\end{thebibliography}
+\end{document}

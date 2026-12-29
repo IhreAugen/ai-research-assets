@@ -1,0 +1,233 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vzero}{\lvert 0\rangle}
+\newcommand{\urlref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\zv}{\bm z}
+\newcommand{\proj}{\mathcal P}
+\newcommand{\grad}{\nabla}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\pauli}{\bm\sigma}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\SM}{Supplemental Material}
+\begin{document}
+\title{How accurately does current noise predict the probability of no input?}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+A source repeatedly tries to fill a network of exclusion sites. We ask how fast the probability of no successful injection decays. For every finite symmetric network driven from full to empty, the error of the normalized diffusive exponent $\pi^2/4$ is bounded above and below by positive constants times the excess Fano factor over one third. A weak local change of spin amplitudes gives uniform control up to the zero-input event. We identify when voltage drops alone give the leading correction. Two networks can nevertheless agree on any fixed list of consecutive cumulants and differ at that same order. Across all network sizes we prove that the optimal worst-case error from $k$ exact long-time cumulants is of order $1/k$.
+\end{abstract}
+\maketitle
+
+An occupied site blocks an injection even when the source is ready. A long run without a successful injection can therefore reflect either a quiet source or a sustained blockage. For a single site with injection and removal rates $a,b$, the probability of no input decays at rate $\min(a,b)$ from stationarity. At equal rates a polynomial factor accompanies the exponential. If the site starts empty, the rate is instead $a$. The event probes the initial law and an extreme part of the current distribution.
+
+The diffusive counting law for the open symmetric simple exclusion process predicts a decay rate equal to $\pi^2/4$ times the mean current. Its origin lies in the open-chain cumulants and the scaling theory of diffusive samples with macroscopic contacts~\cite{DDR,ABDS}. Finite-size corrections in open systems and the mapping to equilibrium have a substantial literature~\cite{ILV,LIV}. The survival of a gas at an absorbing boundary is a related question with different driving and initial conditions~\cite{AMV}. We ask for an error estimate on an individual network, without prescribing a spatial dimension or a common lower bound on rates.
+
+\emph{Counting a blocked source.}---On a finite undirected graph let a bulk edge $ij$ swap the occupations of its endpoints at rate $c_{ij}$. A contact with the full pin $A$ sets a site to one, and a contact with the empty pin $B$ sets it to zero. All clocks are independent and Poisson. There is no direct pin-to-pin edge. Each retained bulk component touches both pins. In stationarity count successful injections from $A$ in $Q_t$. Write
+\begin{align}
+ G&=\E Q_t/t,\qquad
+ \eps=\lim_{t\to\infty}\frac{\Var Q_t}{\E Q_t}-\frac13,\\
+ J&=-\lim_{t\to\infty}\frac{\log\Prb(Q_t=0)}{Gt}.
+ \label{eq:J}
+\end{align}
+Take the time limit first in every graph. Our central result is
+\begin{equation}
+ \boxed{\displaystyle
+ \frac{\pi^4}{112}\eps\le\frac{\pi^2}{4}-J\le C\eps .}
+ \label{eq:zero}
+\end{equation}
+Here and below $C$ denotes an absolute finite constant that can change from line to line. Thus every family with vanishing excess noise approaches the diffusive exponent from below, at linear order in that excess. We do not optimize the constants. The estimate concerns the exponent of the probability. An $O(\eps)$ error in $J$ can matter exponentially over times much longer than $1/(G\eps)$.
+
+To locate the endpoint within the full statistics put
+\begin{align}
+ P(z)&=\lim_{t\to\infty}(Gt)^{-1}\log\E z^{Q_t},\\
+ D(\cos^2\theta)&=P(\cos^2\theta)+\theta^2,\quad
+ 0\le\theta\le\pi/2 .
+\end{align}
+The convention $0^0=1$ gives $P(0)=-J$. The earlier network estimates~\cite{variance,prev} compared the noise to a two-particle problem and established linear order at every fixed $0<z<1$. At zero the available upper estimate was $O(\eps^{1/14})$. An angle-dependent constant can diverge in that limit. We obtain a single comparison on the closed interval,
+\begin{equation}
+ \tfrac17\eps\theta^4\le D(\cos^2\theta)\le C\eps\theta^4 .
+ \label{eq:all}
+\end{equation}
+The fourth power is fixed by the expansion $D(\cos^2\theta)=\eps\theta^4/2+O(\theta^6)$ at fixed graph.
+
+The same conclusion applies to every suppressed current $0\le j\le1$ in units of $G$. Let $I(j)$ and $I_*(j)$ be the rate functions at speed $Gt$ obtained from $P$ and the diffusive function $P_*(\cos^2\theta)=-\theta^2$. Their difference satisfies
+\begin{equation}
+ I_*(j)-I(j)=\Theta\big(\eps(1-j)^2\big)
+ \label{eq:rate}
+\end{equation}
+with uniform constants. The diffusive optimizing angle solves $\theta_*\cot\theta_*=j$. Substitution gives the upper bound. Angles greater than $\theta_*/2$ lose at least $\eps\theta_*^4/112$ by Eq.~\eqref{eq:all}, and smaller angles already lose order $\theta_*^4$ in the diffusive objective (\SM, Sec.~V).
+
+\emph{What determines the correction?}---Set the voltage to one at $A$, zero at $B$ and harmonic values $h_i$ at the sites. The mean density is $h_i$. Write $\delta_e=h_i-h_j$ for an oriented drop and $C_m=\sum_e c_e|\delta_e|^m$ with each edge counted once. The effective conductance is $G=C_2$. Set $s_e=c_e\delta_e^2$. Let $K$ be the negative generator of two exclusion walkers killed at the first pin contact, on unordered pairs of distinct sites. On these pairs put
+\begin{equation}
+ U=K^{-1}s,\qquad B=s^\T U.
+\end{equation}
+Then $U_{ij}$ is minus the stationary covariance on distinct sites. The variance identity~\cite{variance,prev} reads
+\begin{equation}
+ G\eps=\tfrac23 C_4+2B.
+ \label{eq:noise}
+\end{equation}
+
+A product of local spins gives the following part of the defect, with $q_e=\theta\delta_e$,
+\begin{equation}
+ T=\sum_e c_e(q_e^2-\sin^2 q_e).
+\end{equation}
+The remainder has an independent scale. With the edge norm weighted by $c_e$, project $(\sin q_e\cos q_e)_e$ onto gradients of functions vanishing on both pins. Let $R$ be the squared norm of the projection. A single Dirichlet solve suffices to find it. The sharper estimate is
+\begin{align}
+ \max(R,\theta^4 B/20)&\le GD-T \nonumber\\
+ &\le C\left(R+\theta^4 B+\sum_{|q_e|>b}c_e q_e^6\right)
+ \label{eq:sharp}
+\end{align}
+for some absolute $b>0$. Harmonicity implies $R\le4\theta^6 C_6/9$. Thus if $B+C_6=o(C_4)$ the leading coefficient follows from the voltage term,
+\begin{equation}
+ D(\cos^2\theta)/\eps\longrightarrow\theta^4/2 .
+ \label{eq:limit}
+\end{equation}
+At zero input it is $\pi^4/32$. A single unequal pair of contacts has $B=0$ but generally $R>0$. An equal-rate chain with two or more bulk sites has $R=0$ and $B>0$.
+
+\begin{figure*}[t]
+\includegraphics[width=.95\textwidth]{width.pdf}
+\caption{Changing length and width has different effects. (a) Endpoint defect divided by excess noise for a chain with $L$ links including contacts. Even and odd sequences are drawn separately. (b) At fixed $L$, widening the layers reduces the two-particle term. The ordinate subtracts the voltage contribution before the comparison. Points are sector minima or quantities derived from them. Lines guide the eye.}
+\label{fig:width}
+\end{figure*}
+
+For an explicit interpolation place $w$ sites in each of $L-1$ internal layers. Distribute total rate one equally among all edges between every two consecutive layers, with the two pins as end layers. Then $G=1/L$ and $R=0$. The pair equation gives
+\begin{equation}
+ \frac{C_4}{G}=\frac{1}{L^2},\qquad
+ \frac{B}{G}=\frac{(L-1)(L-2)}{6L^2(Lw-1)} .
+\end{equation}
+The one-channel chain has $\eps=1/(3L)$. When $w/L\to\infty$ and $L\to\infty$, Eq.~\eqref{eq:limit} applies. For $w$ fixed, the pair term instead dominates the voltage contribution. Figure~\ref{fig:width} shows finite examples. Variation with parity in the plot does not establish two limiting coefficients.
+
+\emph{Why the endpoint is controllable.}---The tilted generator is isospectral up to sign to a spin exchange Hamiltonian~\cite{LIV,prev}. Write $D_e=I-P_{ij}$ for the swap cost. Then $-GP(\cos^2\theta)$ is the minimum of $\sum c_e\ip{D_e}$ with the pin spins fixed at $(\cos\theta,\sin\theta)$ and $(1,0)$. At zero input the killed generator can only conserve or reduce the particle number. Its diagonal blocks coincide, up to sign, with the fixed-number blocks of this Hamiltonian. The argument covers degenerate minima.
+
+In frames following the local angles $\theta h_i$ the pins point up. With Pauli matrices $X,Y,Z$, an edge now contributes, before multiplying by $c_e$,
+\begin{align}
+ H_e(q)&=\cos(2q)D_e+\sin^2 q(1-Y_iY_j)\nonumber\\
+ &\quad+\sin q\cos q\,(X_iZ_j-Z_iX_j).
+ \label{eq:H}
+\end{align}
+The all-up state has cost $G\theta^2-T$. Moving the angles by a potential with gradient opposite to the projected field gives a further gain of at least $R$. In the $Y$ basis a trial vector with amplitudes proportional to $\exp(a\sum_{i<j}U_{ij}\sigma_i\sigma_j)$, $\sigma_i=\pm1$, has zero expectation of the last term. The gain from $Y$ correlations is linear in $a$ at small $a$, and the swap cost is at most $3a^2 B$. Taking $a=\theta^2/8$ or $\theta^2/4$ gives the two lower estimates (\SM, Sec.~II).
+
+The upper bound requires a different argument. With opposite pins a ground state can have large collective fluctuations. We describe how to bound them without requiring a uniform gap. Starting from a nonnegative physical ground state $\psi$, choose vectors $\bm b_i$ maximizing
+\begin{equation}
+ \log\ip{\bigotimes_i\ee^{\tau\bm b_i\cdot\pauli_i}}_\psi
+ -\frac{\tau}{2}\sum_i|\bm b_i-\bm u_i|^2
+ \label{eq:filter}
+\end{equation}
+for fixed small $\tau>0$. Here $\bm u_i=(\sin(2\theta h_i),0,\cos(2\theta h_i))$. Apply the positive square root of this product to $\psi$ and normalize. One maximum has $b_i^x\ge0$, $b_i^y=0$ in the physical frame. Every local mean spin of this filtered state therefore lies in a common half disk.
+
+The second variation of Eq.~\eqref{eq:filter} bounds the covariance matrix of all spin directions by $C/\tau$ in operator norm. This remains true in the rotating frames. Let $E$ be the sum of ordinary swap costs in those frames. For a common Pauli direction $S$, the squared gradient cost of the off-diagonal covariance on pair space is at most $C E/\tau$. One inserts $D_e$ into the difference of two covariance rows and uses the operator norm bound. Cauchy--Schwarz with $K^{-1}$ then gives
+\begin{equation}
+ \sum_e s_e|\Cov(S_i,S_j)|\le C_\tau\sqrt{BE}.
+ \label{eq:row}
+\end{equation}
+This also controls the weighted loss of local spin length.
+
+The last term in Eq.~\eqref{eq:H} requires care. For nearly pure neighboring spins its expectation before multiplication by $\sin q\cos q$ agrees to first order with a difference of angles. The half disk permits a common branch. We reduce the weight of the angle near a vanishing spin by multiplying by the smaller of one and twice its length. The gradient contribution costs at most order $\sqrt{RE}$ on small-drop networks. The error is bounded by Eq.~\eqref{eq:row} and a small fraction of $E$. Finally, conjugating the Hamiltonian by the positive filter recovers the exact eigenvalue. The symmetric part of the conjugation differs from the identity at second order in $\tau$. Its potentially extensive terms cancel by exchange symmetry or sum to a gradient. The residual cost can be absorbed into $E$ and the right hand side of Eq.~\eqref{eq:sharp}. Details, including the treatment of large edges, are in Secs.~III and IV of the \SM.
+
+\begin{figure*}[t]
+\includegraphics[width=.95\textwidth]{ambiguity.pdf}
+\caption{The cost of a blocked source is not fixed by finitely many exact cumulants. (a) At each $k$ the even and odd arrays have the same cumulants through order $k+1$. The polynomial estimate takes the same value on both. (b) Adding the same long chain makes the excess noise vanish from left to right. At fixed $k$ the difference of costs stays proportional to the excess. The chain contribution cancels exactly.}
+\label{fig:match}
+\end{figure*}
+
+\emph{How much can cumulants reveal?}---Work on inverse counting uses the size or structure of a generator~\cite{Br,SK}. We allow arbitrary finite networks. Let $c_r=\partial_\lambda^r P(\ee^\lambda)|_{\lambda=0}$. For $k\ge2$ define the smallest worst-case error over all estimators $\widehat J$ by
+\begin{equation}
+ \inf_{\widehat J}\sup_{\rm networks}
+  |\widehat J(G,c_1,\ldots,c_{k+1})-J|
+  =\Theta(1/k).
+ \label{eq:minimax}
+\end{equation}
+We outline both directions.
+
+Symmetric swaps preserve stability of occupation polynomials~\cite{BBL,VR}. By using a fresh bit at each discretized contact one obtains the counting representation~\cite{prev}
+\begin{equation}
+ P(z)=\int_0^1\frac{\log(1+p(z-1))}{p}\,\dd\nu(p)
+\end{equation}
+with a probability measure $\nu$. The input data determine its moments through order $k$. The endpoint kernel $g(p)=-\log(1-p)/p$ diverges at one. The rotating-frame representation makes $\sqrt{-P(\cos^2\theta)}$ uniformly Lipschitz in $\theta$, since an edge contributes a squared norm whose amplitude varies at speed at most $\sqrt2|\delta_e|$ before weighting. This yields $\nu([1-u,1])\le C\sqrt u$. For $2p-1=\cos t$, truncate the Fourier series of $g$ by retaining the first $\lfloor k/2\rfloor$ frequencies and linearly reducing the remaining weights to zero at twice that index. The resulting polynomial has integrated absolute error at most $C/k$ (\SM, Sec.~VI). This uses exact data. The monomial coefficients may be very large.
+
+For a matching obstruction consider parallel arrays of single sites~\cite{RDD}, with conductance fractions $w_j$. For rates $a,b$ define the label $p_j=4ab/(a+b)^2$. A site contributes the normalized counting function
+\begin{equation}
+ P_{p_j}(z)=2(\sqrt{1+p_j(z-1)}-1)/p_j .
+\end{equation}
+Averaging over the array, matching the first $k+1$ cumulants amounts to matching the first $k$ moments of the labels. Let $t_j=2\pi j/(6k)$ for $0\le j<6k$ and set
+\begin{equation}
+ p_j=\frac{1+\cos t_j}{2},\quad
+ w_j=\frac{1}{6k^2}
+       \left(\frac{\sin(kt_j)}{\sin(t_j/2)}\right)^2 .
+\end{equation}
+Take $w_0=2/3$ and omit zero weights. Split the grid into even and odd indices. Each half has unit total weight. Multiplying a polynomial of degree $k$ in $p$ by the squared sine quotient yields no frequency above $3k-1$. The difference of the two sums selects the missing frequency $3k$ and its aliases. Thus all specified data agree. For the endpoint the single-site cost is $2/(1+|\sin(t/2)|)$ and the difference is strictly positive. In fact
+\begin{equation}
+ k(J_+-J_-)\ \longrightarrow\ \frac{2\log 2}{\pi}.
+\end{equation}
+This gives the lower order in Eq.~\eqref{eq:minimax}.
+
+At fixed $k$ add the same long chain of $L$ links to both arrays and let the array conductance fraction be $\gamma=L^{-1/2}$. Their common excess noise is
+\[
+ \eps=(1-\gamma)/(3L)+\gamma(1/6+1/(8k)).
+\]
+The difference of costs is exactly $\gamma(J_+-J_-)$. Hence even the first correction to the diffusive exponent cannot be inferred to $o(\eps)$ accuracy from any fixed number of exact cumulants (Fig.~\ref{fig:match}). Weak internal links can be added and the rates adjusted to keep the equalities exact, by an invertible moment Jacobian (\SM, Sec.~VII).
+
+These are two separate sharp orders. At simultaneously varying small $\eps$ and large $k$ our bounds on the ambiguity range from $c\eps/k$ to $C\min(\eps,1/k)$. Closing that gap and quantifying the effect of measurement errors remain open. The linear endpoint estimate already distinguishes what noise alone determines from the extra information needed to resolve a leading coefficient.
+
+\begin{thebibliography}{20}
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\urlref{cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\urlref{1306.3145}{EPL \textbf{103}, 20001 (2013)}.
+\bibitem{ILV}
+A. Imparato, V. Lecomte, and F. van Wijland,
+\urlref{0904.1478}{Phys. Rev. E \textbf{80}, 011131 (2009)}, Sec.~III.
+\bibitem{LIV}
+V. Lecomte, A. Imparato, and F. van Wijland,
+\urlref{0911.0564}{Prog. Theor. Phys. Suppl. \textbf{184}, 276 (2010)}, Sec.~6.
+\bibitem{AMV}
+T. Agranov, B. Meerson, and A. Vilenkin,
+\urlref{1507.04460}{Phys. Rev. E \textbf{93}, 012136 (2016)}.
+\bibitem{variance}
+\href{https://github.com/ZerooVector/ai-research-assets/pull/9}{When does exclusion noise approach one third?}, repository research draft, 28 December 2026.
+\bibitem{prev}
+\href{https://github.com/ZerooVector/ai-research-assets/pull/14}{When does one-third noise determine the full current statistics?}, repository research draft, 29 December 2026, supplemental Secs.~II--IV, VI, and VIII.
+\bibitem{RDD}
+P.-E. Roche, B. Derrida, and B. Dou\c{c}ot,
+\urlref{cond-mat/0312659}{Eur. Phys. J. B \textbf{43}, 529 (2005)}.
+\bibitem{Br}
+M. Bruderer, L. D. Contreras-Pulido, M. Thaller, L. Sironi, D. Obreschkow, and M. B. Plenio,
+\urlref{1311.2673}{New J. Phys. \textbf{16}, 033030 (2014)}.
+\bibitem{SK}
+P. Stegmann and J. K\"onig,
+\urlref{1611.02043}{New J. Phys. \textbf{19}, 023018 (2017)}.
+\bibitem{BBL}
+J. Borcea, P. Br\"and\'en, and T. M. Liggett,
+\urlref{0707.2340}{J. Am. Math. Soc. \textbf{22}, 521 (2009)}, Theorem 4.20.
+\bibitem{VR}
+A. Vandenberg-Rodes,
+\urlref{1002.4148}{Electron. Commun. Probab. \textbf{15}, 240 (2010)}.
+\end{thebibliography}
+\end{document}
