@@ -1,0 +1,214 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How hard can it be to read the arrow of time at fixed dissipation?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title{How hard can it be to read the arrow of time at fixed dissipation?}
+\date{Research draft for review, December 2026}
+
+\begin{abstract}
+A molecular motor acts as a clock through its directed steps. How often can even the best observer mistake a reversed movie of this motor for the forward one? We fix the precision of its best odd current and the mean entropy produced before an independent exponential stop. We characterize the largest possible error by a sequence of finite rational linear programs with an explicit two-sided error bound. The ceiling is strictly below the one at unrestricted dissipation, uniformly over network size. We find the exponential scale of this gap and prove optimality of a three-state ring for state-independent directed event rates. The construction uses whole trajectory segments as temporary jump labels.
+\end{abstract}
+\maketitle
+
+Imagine two motors whose best signed step counters keep time equally well. One motor spends a small amount of entropy on almost every step. The other moves rarely, with a nearly unmistakable direction. A viewer asked to infer the direction of playback can find these devices very different. In particular, a movie of the second motor may contain no steps at all. What is the largest possible ambiguity if the motors must also dissipate at the same mean rate?
+
+This question couples two optimizations. Current precision concerns a fixed readout used across trajectories \cite{hyper,clocks}. Optimal discrimination uses the likelihood of the entire record \cite{exchange,inv,class}. In the exponential observation experiment of Ref.~\cite{project}, the largest error at fixed precision is approached by increasingly irreversible jumps. The required entropy diverges. The same work determines the lower envelope at fixed entropy and precision, leaving the other end open. Strict inequality for each finite motor still allows a sequence of ever larger networks to reach the old ceiling.
+
+We show that this loophole closes for every finite entropy budget. We give bounds evaluable with scalar functions, identify the exponential scale of the separation, and characterize the sharp two-constraint supremum to arbitrary accuracy. The finite construction covers chains of unbounded size and rates as well as smooth diffusions. Its worst-case size is prohibitive. We separate this computability result from the small programs and numerical enclosures used below.
+
+\emph{Experiment.}---Start a finite Markov chain in its stationary law. The chain runs in continuous time and is irreducible. Each channel has positive rates in both directions. All states are even under time reversal. The classifier sees every labelled jump, its time and the length $T$, chosen independently at rate $\lambda$. Forward and reversed movies have equal priors. We also allow smooth uniformly elliptic stationary diffusions on closed connected manifolds with complete observation. Write $S_t$ for the forward log likelihood ratio, including stationary endpoints. Twice the best error is
+\begin{equation}
+ b=\E\min(1,\ee^{-S_T})
+  =2\Pr(S_T<0)+\Pr(S_T=0).
+ \label{error}
+\end{equation}
+In particular a tie contributes one. A clock $J_t$ may add only odd jump increments, or integrate a smooth one-form in the Stratonovich convention. Its readout cannot use waiting times. With $j=\E J_t/t$ define
+\begin{align}
+ x&=\lambda\inf_{j\ne0}\frac{\E(J_T-jT)^2}{j^2\E T},
+ &s&=\E S_T=\sigma/\lambda,\quad M=xs/2.
+ \label{parameters}
+\end{align}
+We use units $\lambda=1$ below. Thus $x$ removes the variance of the actual duration. At fixed physical parameters $\sigma,P_\lambda$ these data are fixed.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{ceiling_band.pdf}
+ \caption{Largest optimal error at $x=1$. The ceiling lies in the shaded region. The lower curve is attained by a ring. The cap applies to every admissible process. Lines connect computed points. The price of approaching $25\%$ is unbounded.}
+ \label{band}
+\end{figure}
+
+Write $\mathcal B(x,s)=\sup b$ at the specified data. The feasible region is $M\ge1$. At $M=1$ the answer is $1-1/\sqrt{1+2x}$, realized by a constant drift diffusion. For $M>1$ let $z>0$ solve $z/\tanh z=M$ and put $p=\tanh z$. Our first result is
+\begin{align}
+ R&=1-(1+2x+x^2p^2)^{-1/2},\qquad U_0=\frac{x}{1+x},\nonumber\\
+ R&\le\mathcal B(x,s)<U_0.
+ \label{bracket}
+\end{align}
+For example at $(x,s)=(1,4)$ the largest optimal error is in $[24.73591739,24.89642114]\%$ (Fig.~\ref{band}). Throughout, lower values for this supremum refer to a feasible design. A given device can have much smaller error.
+
+\emph{An attainable design.}---Take a three-site ring with rates $(1\pm p)/(2xp^2)$ in the two directions at every site. Averaging any readout over translations preserves its mean and reduces variance, so signed step count is optimal. Its entropy rate is $2z/(xp)=s$. The two Poisson counts stop together at $T$. For their difference the entropy step is $2z$. To integrate the stopped law define
+\begin{equation}
+ F(y)=\E\exp[(-1+\ii y)S_T/2],\quad
+ \dd\gamma=\frac{\dd y}{\pi(1+y^2)}.
+ \label{transform}
+\end{equation}
+The Cauchy characteristic function gives $b=\int F\,\dd\gamma$. On the ring
+\[
+ F(y)=\left[1+\frac{1-\cos(yz)/\cosh z}{xp^2}\right]^{-1}.
+\]
+Expanding in cosines and integrating gives $R$.
+
+More generally suppose the two outgoing rates of each event type are independent of the current site. Let $W_i$ be their sum, $p_i$ their positive relative bias and $t_i=\operatorname{atanh}p_i$. The constant vertex mode solves both experiments. With $\omega_i=xW_ip_i^2$ the weights sum to one, $M=\sum_i\omega_i t_i/p_i$ and the inverse of $F$ is the corresponding average of the ring inverses. Convexity of inversion therefore bounds $b$ above by the weighted average of the ring results. Since $p^2$ is concave in $M$, by inversion of the positive series for $\operatorname{atanh}p/p$, so is $R$. Hence the single ring is optimal in this class. State-dependent rates need a separate analysis.
+
+\emph{A uniform separation.}---For the full problem we use the current comparison from Ref.~\cite{project}. Hermitian tilted dynamics and a rank-one resolvent identity give $0\le F<1$ and
+\begin{equation}
+ k=\frac{F}{1-F}\ \ge\ k_0=\frac4{s(1+y^2)},\qquad
+ \int k\,\dd\gamma\le x .
+ \label{input}
+\end{equation}
+The proofs accompanying this Letter give the derivation for both classes. Integrating $k_0$ gives the thermodynamic floor $2/s$. Equality forces $k=k_0$ and gives the value stated at $M=1$. Concavity of $k/(1+k)$ gives $U_0$.
+
+A short way to see why there must be a gap uses the whole stopped entropy law. Write $X=|S_T|/2$, $d=1-b$, $D_y=1-F(y)$. The two signs at fixed $X$ have odds $\ee^{2X}$ by reversal, so $d=\E\tanh X$ and $\E X\tanh X=s/2$, with
+\[
+ F(y)=\E[\cos(yX)/\cosh X].
+\]
+Under reweighting by $\tanh X/d$, the mean of $X$ becomes $L=s/(2d)\le s(1+x)/2$. Then $D_y/d$ averages the functions $g_t=(\cosh t-\cos yt)/\sinh t$. Their Cauchy means are one and their covariance at $t,u>0$ is $2/(\ee^{2\max(t,u)}-1)$. Two independent draws and Jensen thus give
+\begin{align}
+ 1+x&\ge\int\frac{\dd\gamma}{D_y}
+     =\frac1d+\int\frac{(D_y/d-1)^2}{D_y}\,\dd\gamma\nonumber\\
+ &\ge\frac1d+\frac2{\ee^{4L}-1}.
+ \label{variance}
+\end{align}
+This is uniform in model size. The supplement minimizes the exact covariance integral and combines it with several further tests. For example Cauchy--Schwarz for the optimum clock under the symmetrized law gives $1/(x+2)\le\E\tanh^2 X\le d\tanh(s/(2d))$. As $x\to\infty$ at fixed $M>1$ this and the ring yield $1-\mathcal B=1/(xp)+O_M(x^{-2})$. At $x\downarrow0$, Eq.~\eqref{bracket} gives $\mathcal B=x+O_M(x^2)$.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{gap_decay.pdf}
+ \caption{Gap from $25\%$ at $x=1$. The ring bounds the gap from above. Universal tests bound it from below. The dashed line is the leading ring term. The vertical scale is logarithmic.}
+ \label{decay}
+\end{figure}
+
+\emph{The exponential scale.}---At fixed $x$, increasing $M$ makes the improvement in Eq.~\eqref{variance} very small. A stronger result comes from the way Markov dynamics spreads the frequency response. For the scaled gap
+\begin{equation}
+ G_M=\frac{(1+x)^3\ee^{2M}}{x^2}\,[U_0-\mathcal B(x,2M/x)]
+\end{equation}
+we obtain
+\begin{equation}
+ \frac{186624}{245\ee^{207/32}}
+ \le\liminf G_M\le\limsup G_M\le2 .
+ \label{decay-rate}
+\end{equation}
+The right end follows by expanding $R$ (Fig.~\ref{decay}). Here we explain the exponent on the left. The supplement sharpens the constant.
+
+The extra information in \eqref{input} is a positivity property. Let $P_1$ denote the unit Cauchy density. If a real test $h(y)=O((1+y^2)^{-1})$ has $P_1*h\ge0$ and is a cosine transform on a compact interval, then
+\begin{equation}
+ \int h(y)[k(y)-k_0(y)]\,\dd y\ge0 .
+ \label{test}
+\end{equation}
+To see its origin, remove the constant mode in the current comparison. The excess is a limit of nonnegative constants plus quadratic tests of the inverse pencil $(yI-A)^2+B$ with Hermitian $A,B$ and $B\ge I$. These matrices need not commute. Minimize the half-line integral of $\|f'-\ii A f\|^2+\ip{f}{Bf}$ at fixed $f(0)$. The boundary form is a matrix $D\ge I$ and the minimizing tail obeys $f'=Z f$, $Z=\ii A-D$. The Euler equation factors the pencil as $(\ii yI-Z)^*(\ii yI-Z)$.
+
+Now $R_1=\int_0^\infty\ee^{tZ}\ee^{tZ^*}\dd t\le I/2$. For $0<a<1$ replace $Z$ in the two inverse factors by $Z+aI$ and insert $I-2aR_1$ between them. This gives a positive density. Its convolution with the Cauchy law of scale $a$ recovers the original inverse, by Fourier transform. The density has total mass $2\pi R_1$ independently of $a$. Let $a$ increase to one and pass through the finite compressions to prove \eqref{test}.
+
+For $T_0=M+1$ take
+\[
+ h(y)=\int_0^{T_0}(T_0-u)\ee^u\cos(yu)\,\dd u .
+\]
+The convolution is $(1-\cos(T_0y))/y^2$. Thus $\psi=(1+y^2)h$ satisfies
+\begin{align}
+ \int\psi(k-x)\,\dd\gamma&\ge xT_0/M,\nonumber\\
+ |\psi|&\le\ee^{T_0}+1+T_0 .
+\end{align}
+The concavity remainder gives $(1+x)^2(U_0-b)\ge\int(k-x)^2/(1+k)\,\dd\gamma$. Weighted Cauchy--Schwarz now gives a lower bound proportional to $\ee^{-2M}$. Centering the test and replacing the triangle by the autocorrelation of a tapered interval gives Eq.~\eqref{decay-rate}. Its exact lower constant is about $1.18157$. The two constants need not coincide.
+
+\emph{Computing the ceiling.}---To characterize the supremum at any fixed interior pair we change coordinates to $m=x/(2+x)$. For a chain write $W$ for the two-way stationary traffic of a channel $i\to j$ and $p$ for its relative bias oriented to be nonnegative. Set $a_\pm=(1\pm p)/2$ and $t=\operatorname{atanh}p$. At invariant mass $\mu$ the two resolvents are
+\begin{align}
+ m&=\max_u\left\{\mu(2u-u^2)-2C[u]\right\},\nonumber\\
+ F(y)&=\max_v\left\{\mu(2\Re v-|v|^2)-K_y[v]\right\},\label{variational}\\
+ C[u]&=\sum W(a_+u_i-a_-u_j)^2,\nonumber\\
+ K_y[v]&=\sum W\left|\sqrt{a_+}v_i-\ee^{\ii yt}\sqrt{a_-}v_j\right|^2.\nonumber
+\end{align}
+The optimal real $u$ lies in $[0,1]$ by the maximum principle. The optimal complex $v$ is the conditional tilted movie response, hence $|v|\le1$. The cost $s=\sum2Wpt$ is linear in the traffic. The triple $(m,s,b)$ averages linearly across disjoint stationary components.
+
+We first explain why allowing $m'\le m$ and $s'\le s$ in a finite direct sum gives the exact same supremum. Since $m>1/(1+s)$, a ring with strict slack in both exists. Mix a small amount of this ring into the candidate. An idle component increases both $m'$ and $b'$ toward one while decreasing entropy. A third component with arbitrarily high entropy can replace the missing heat at vanishing weight. Choose the two weights to solve both equations. For any sufficiently large finite heat the weights are positive. Connect the components with weak balanced bridges. These preserve entropy, and the remaining clock equation has nonzero slope at zero bridge rate, so a small adjustment restores both data exactly. A doubled copy removes self events by sending them to the opposite sheet. This also explains how small excesses of the constraints can be repaired.
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=\columnwidth]{random_blocks.pdf}
+ \caption{Changing time scales without discarding the signs. Each coloured internal segment becomes one external event label. External waiting times are independent of the segment durations. Here the classifier sees three marks before the stop.}
+ \label{block}
+\end{figure}
+
+The central step is to bound jump rates without assuming a bound on the original generator. Choose $n\ge2$ and cut the original movie at independent rate $n$. Use each complete segment as the mark of a new event of rate $q=n-1$ (Fig.~\ref{block}). The endpoint starts the next segment. Before a unit-rate stop there are no events with probability $1/n$. Conditional on at least one, the sum of the recorded durations is again exponential of rate one. Likelihoods multiply. Thus
+\begin{equation}
+ b'=1/n+(1-1/n)b,\quad s'=(1-1/n)s.
+\end{equation}
+Use the original optimal current accumulated within each mark as a trial increment. Its mean and stopped second moment both scale by $1-1/n$. Since the normalized second moment is $x+2$, this gives $m'\le m+(1-m)/n$. These identities apply also to segments of diffusions.
+
+Next sample $y=k/n$ for $0\le k<n^2$, with the Cauchy weights of the corresponding bins and their reflections. The response has derivative bounded by one. The tail and bin errors sum to less than $2/n$. Round the conditional responses toward zero on a complex grid of step $n^{-2}$. Group states with the same list of rounded values. Each list becomes a potential site. The fixed list itself is a movie trial function with loss at most $2(1+2q)/n^4$, by stationarity of the quadratic maximum. Restricting the clock test to these groups can only decrease $m$.
+
+Cap each bias at $1-n^{-8}$ while keeping net flow fixed. This adds a small balanced traffic and removes entropy. Split the traffic between adjacent biases on a mesh of step $n^{-12}$ keeping their weighted mean fixed. These operations preserve current balance. There are now finitely many sites and channel types. Both expressions in Eq.~\eqref{variational} are linear in the unknown masses and traffics at fixed tests. Maximize the movie test averaged over the sampled frequencies, subject to all real clock tests on the grid $0,n^{-2},\ldots,1$, an upper entropy budget, stationarity and an exit rate cap $2q$. Approximate the remaining coefficients to $n^{-4}$ by rationals.
+
+Let $L_n$ be the value of this finite rational linear program with the explicit allowances in the supplement. Put $\delta>0$ equal to the smaller slack of the auxiliary ring. For a fixed interior pair one obtains
+\begin{equation}
+ \mathcal B(x,s)=\lim_{n\to\infty} L_n,\qquad
+ |\mathcal B-L_n|=O\!\left(\frac{1+\delta^{-1}}n\right).
+ \label{limit}
+\end{equation}
+All constants are specified in the accompanying two-sided enclosure. For the upper direction every process has a feasible projection. For the lower direction the optimizer describes a finite network. Its true clock and entropy are within the allowed one-sided errors, and its overlap dominates the fixed tests up to rounding. The preceding calibration gives irreducible chains with the prescribed data. In particular, including smooth diffusions leaves the interior supremum unchanged.
+
+\begin{table}[t]
+\caption{Bounds in percent on the largest error at fixed $M=3/2$. Each row compares motors at the same $x,s$. The last column ignores $s$. All caps are rounded upward.}
+\centering
+\begin{tabular}{r r r r r}
+\toprule
+$x$ & $s$ & Ring & Priced cap & $50 U_0$\\
+\midrule
+$1/4$ & $12$ & 9.78802 & 9.90187 & 10.00000\\
+$1$ & $3$ &24.13567 &24.73157 &25.00000\\
+$2$ & $3/2$ &32.26515 &33.05320 &33.33334\\
+$10$ & $3/10$ &44.86232 &45.23850 &45.45455\\
+$100$ & $3/100$ &49.42541 &49.43606 &49.50496\\
+$250$ & $3/250$ &49.76830 &49.77008 &49.80080\\
+\bottomrule
+\end{tabular}
+\label{finite}
+\end{table}
+
+\emph{Can an intermediate error be realized?}---Yes. Take two finite chains at the same $m,s$ on opposite sides of any target strictly between the lower envelope of Ref.~\cite{project} and the ceiling in Eq.~\eqref{limit}. Add three auxiliary rings with data forming a small triangle around $(m,s)$, distributing a small total mass in barycentric proportions. Mix the first two chains to attain the target. The weights control all three coordinates independently. Two directions span the triangle and the remaining direction changes the movie error alone. Hence the weights can compensate exactly for weak balanced bridges turning this sum into one irreducible motor. For example a two-state motor at $x=1,s=4$ can have exactly $24\%$ optimal error. Give two visible channels opposite net flows of equal magnitude and half-affinities in ratio $1:4$. Solving the clock equation for the mass leaves one scalar equation with certified opposite signs at the ends of a short interval. The supplement supplies the rates. Merging these labels makes the observed two-state chain reversible.
+
+The same mixing argument with the calibration step makes the ceiling jointly concave and nondecreasing in $(m,s)$. Thus the sharp value varies continuously in the interior even when the optimizing architecture changes. Neither this continuity nor the finite approximation forces an optimizer to exist.
+
+\emph{Reach and limitations.}---The construction gives a finite stopping criterion for accuracy without assuming a largest admissible motor. It is expensive even at $n=2$. We solved six small restrictions with exact rational primal and dual checks. Their corrected objectives give only lower values for the unrestricted problem. Table~\ref{finite} and the plots use direct scalar bounds with independently replayed interval endpoints. At fixed $M$ the priced cap resolves most of the available improvement for very short movies. At intermediate $x$ the remaining width can be appreciable. In a separate search none of 3000 nonuniform networks improved on its matched ring. Whether every state-dependent motor obeys the ring ceiling remains an open structural question.
+
+\begin{thebibliography}{9}
+\bibitem{project} Project item 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, main text, proofs and supplement on sharpness (2026).
+\bibitem{hyper} D. M. Busiello and C. E. Fiore, \href{https://arxiv.org/abs/2205.00294}{Hyperaccurate bounds in discrete-state Markovian systems} (2022).
+\bibitem{clocks} K. Prech \emph{et al.}, \href{https://arxiv.org/abs/2406.19450}{Optimal time estimation and the clock uncertainty relation for stochastic processes} (2025).
+\bibitem{exchange} A. M. Timpanaro, G. Guarnieri, J. Goold, and G. T. Landi, \href{https://arxiv.org/abs/1904.07574}{Thermodynamic uncertainty relations from exchange fluctuation theorems} (2019).
+\bibitem{inv} D. S. P. Salazar, \href{https://arxiv.org/abs/2211.05878}{Thermodynamic uncertainty relation from involutions} (2022).
+\bibitem{class} Y. Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers} (2026).
+\end{thebibliography}
+\end{document}

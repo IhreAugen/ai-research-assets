@@ -1,0 +1,30 @@
+{
+  "identities": {
+    "rank one": "0",
+    "conditional blocks": "0",
+    "block clock": "0",
+    "Jensen remainder": "0",
+    "reciprocal expansion": "0",
+    "bias clipping": "0",
+    "split increases clock form": "0",
+    "ring Poisson kernel": "0",
+    "cosine covariance for t>=u": "0",
+    "V in negative exponentials": "0",
+    "Fejer energy": "0",
+    "finite taper second moment": "0",
+    "limiting exponential profile": "0",
+    "taper coefficient": "0",
+    "profile J": "0",
+    "profile power": "0",
+    "profile convolution": "0",
+    "profile variance": "0",
+    "factor entry 0": "0",
+    "factor entry 1": "0",
+    "factor entry 2": "0",
+    "factor entry 3": "0"
+  },
+  "count": 22,
+  "profile_J": "143/128",
+  "profile_V": "245/186624",
+  "prefactor": "1.18156870421237360623539"
+}

@@ -1,0 +1,29 @@
+{
+  "rows": 242,
+  "Arb_bits": 472,
+  "tamper_rejections": [
+    "M",
+    "x",
+    "z_right",
+    "w_left",
+    "a_left",
+    "u_right",
+    "ring_hi",
+    "cap_lo",
+    "gain_hi",
+    "error_percent_lo",
+    "error_percent_hi",
+    "active"
+  ],
+  "active_caps": {
+    "C": 69,
+    "J": 24,
+    "V": 0,
+    "G": 0,
+    "P": 18,
+    "F": 0,
+    "N": 0,
+    "H": 1,
+    "T": 130
+  }
+}

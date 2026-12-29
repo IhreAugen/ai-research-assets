@@ -1,0 +1,755 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A finite dissipation ceiling for random length movies Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\begin{document}
+\title{How hard can it be to read the arrow of time at a fixed dissipation?\\[2pt]
+\large Proofs, construction and numerical checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We define the sharp upper envelope for an exponential movie length and two exact thermodynamic data. We give a quantitative separation from the bound with unpriced entropy, closed bounds usable at finite parameters, and two-sided approximations by finite rational linear programs. They cover arbitrary finite labelled chains and the union of those chains with smooth compact elliptic diffusions. The programs prove computability. The numerical examples use the analytic bounds and explicitly smaller problems. We distinguish the optimal independent-increment construction from the unknown unrestricted optimizer.
+\end{abstract}
+\maketitle
+
+\section{What is fixed}
+
+We use the conventions of project item 21 \cite{project}. Time starts in the invariant law $\mu$. All variables are even under reversal. We observe a complete trajectory, including each jump channel and the duration $T$, with equal prior odds for forward and backward playback. The independent stopping time has rate $\lambda>0$. Its value can be used for classification. A clock must instead be a time-odd additive current with fixed increments, using no waiting times. The entropy $S_t$ is the log ratio of forward and reversed path probabilities, with stationary endpoints and natural logarithms. Write
+\begin{align}
+ B(t)&=\E\min(1,\ee^{-S_t}),\quad b=\E B(T),\quad
+ P_\lambda=\inf_{j\ne0}\frac{\E(J_T-jT)^2}{j^2\E T},\quad j=\E J_t/t,\\
+ x&=\lambda P_\lambda,\quad s=\sigma/\lambda,\quad \sigma=\E S_t/t,\quad
+ m=\frac{x}{2+x},\qquad M=\frac{xs}{2}.
+ \label{defs}
+\end{align}
+The error probability is $b/2$. Paths tied at $S_t=0$ contribute one to $B(t)$. Measure time in units $1/\lambda$ from now on. Then $\lambda=1$, $\E J_T^2/j^2=x+2$ at optimality, and $\E S_T=s$. Indeed $\E J_T T=2j$ by stationarity. We take $s,x$ positive and finite.
+
+Admissible chains have a finite state space, are irreducible, and have strictly positive rates in both directions of every present channel between different states. The clock adds opposite real numbers on opposite traversals. Admissible diffusions on a smooth closed connected manifold have a smooth positive invariant volume, smooth uniformly elliptic covariance $a$, generator $\frac12\mathrm{div}_\mu(a\,\dd)+u\cdot\dd$ with $\mathrm{div}_\mu u=0$, and smooth real Stratonovich current one-forms. There is no common bound on the number of states, dimension, rates or ellipticity constants. Denote by
+\begin{equation}
+ \mathcal B(x,s)=\sup\{b:\text{an admissible model has the specified }x,s\}
+ \label{sup}
+\end{equation}
+the joint-class ceiling. We will also specify when restricting to finite chains leaves it unchanged.
+
+\subsection{The two quadratic experiments}
+
+We collect the needed reductions so that the dependence on the prior results \cite{project} is explicit. Use the notation
+\[
+ \mathsf M[v]=\mu(|v|^2),\qquad Z[v]=\mathsf M[v]-|\mu(v)|^2,\qquad
+ G(Q)=\sup_v\{2\Re\mu(v)-Q[v]\}.
+\]
+For an oriented marked jump channel $i\to j$, write $f^\pm$ for the stationary flows, $W=f^++f^-$ for traffic and $p=(f^+-f^-)/W\in[0,1)$ after choosing the orientation. Put $t=\operatorname{atanh}p$ and $a_\pm=(1\pm p)/2$. The divergence of the net flows $Wp$ vanishes. Sum the following contributions over channels:
+\begin{align}
+ C[h]&=\sum W(a_+ h_i-a_- h_j)^2,\qquad s=\sum 2W p t,\\
+ K_y[v]&=\sum W L_y(v_i,v_j;p),\\
+ L_y(v,w;p)&=a_+|v|^2+a_-|w|^2-\operatorname{sech}t\,\Re(\ee^{\ii yt}\bar v w).
+ \label{edge}
+\end{align}
+Real $h$ suffice for $C$. For complex tests use the squared modulus. For the diffusion write
+\[
+ D[v]=\tfrac12\mu(|\dd v|_a^2),\quad U[v]=\tfrac12\mu(|u|_{a^{-1}}^2 |v|^2),\quad
+ A(g,v)=\mu(\bar g\,u\cdot\dd v).
+\]
+Here $2C=D+4U$, $K_y=D+(1+y^2)U-\ii y A$, and $s=4U[\one]$. In either case, with $\dd\gamma(y)=\dd y/[\pi(1+y^2)]$,
+\begin{align}
+ x&=G(C+Z/2),\qquad m=G(\mathsf M+2C),\label{clock}\\
+ F(y)&=\E\ee^{(-1+\ii y)S_T/2}=G(\mathsf M+K_y),\qquad
+ b=\int_\R F(y)\,\dd\gamma(y).
+ \label{fourier}
+\end{align}
+For a derivation of the clock identity, normalize $j=1$. Let $R$ be the map from increments to instantaneous drift and $\|\cdot\|_c$ the quadratic variation norm per unit time (weights $W$ or covariance $a$). Solve $(1-\mathcal L)\chi=R d-1$ with $\mu(\chi)=0$ for generator $\mathcal L$, and set $d'=d+\dd\chi$. The product rules for $(J_t-t)^2$ and $(J_t-t)\chi(X_t)$, integrated against $\ee^{-t}$, give
+\[
+ \E(J_T-T)^2=\|d'\|_c^2+2\mathsf M[\chi],\qquad R d'=1+\chi .
+\]
+In detail the cross term $\E[(J_T-T)(1-\mathcal L)\chi(X_T)]$ equals $\mu(\chi R d)+\ip{d}{\dd\chi}_c$ and $-2\mu(\chi\mathcal L\chi)=\|\dd\chi\|_c^2$. Conversely all centered $\chi$ and $d'$ under the constraint give currents. Least squares duality gives $G(C+Z/2)$ with $C[h]=\|R^*h\|_c^2$. Integration by parts removes the divergence-free cross term for diffusions. Adding the rank-one form $|\mu(h)|^2$ to $2C+Z$ gives $m$ in \eqref{clock}. For a reversible isolated component use $m=1$.
+
+For \eqref{fourier}, the tilted transition operators are Hermitian contractions by reversal and Cauchy--Schwarz. Their generators are $-K_y$ in the mass inner product, in form notation. The jump calculation gives \eqref{edge}. In a diffusion use $S_t=2\int a^{-1}u\circ \dd X$ and the product rule. The independent exponential stop gives the resolvent. Thus $0\le F\le1$ and $F$ is real and even. The Cauchy characteristic function $\ee^{-|t|}$ gives the last integral. At fixed start the conditional tilt has modulus at most one, since the reversed law has the same initial marginal. In particular the maximizing $v$ has $|v_i|\le1$. The maximizer of $m$ satisfies $0\le h_i\le1$: $2C$ has nonpositive off-diagonal entries and $2C\one\ge0$ by flow conservation, so the inverse of $\mathsf M+2C$ preserves order. These arguments also apply to disconnected finite systems with positive masses.
+
+\subsection{Two consequences of the comparison in item 21}
+
+We use more information than its entropy-free ceiling. With $k=F/(1-F)$, the needed estimates are
+\begin{equation}
+ k(y)\ \ge\ \frac{4}{s(1+y^2)}=:k_0(y),\qquad \int k\,\dd\gamma\le x .
+ \label{comparison}
+\end{equation}
+Here is a short derivation following sections III and IV of the proofs of \cite{project}. For chains replace a channel by an interval of length $t$, weight $Wp$ and velocity one. On a balanced edge use length one, weight $W$ and velocity zero. Use the diffusion forms above with unit covariance, edge weight as volume, and source and mass at the vertices. Minimizing $K_y$ over interiors gives \eqref{edge} after summing: a gauge removes the phase and the endpoint matrix is $Wp/2$ times the matrix with diagonals $\coth t$ and off-diagonals $-\operatorname{csch}t$ with the corresponding phases. Opposite diagonal corrections cancel by conservation. For $D+4U$ the interior equation is $h''=4h$ and the analogous endpoint matrix uses $Wp$, $2t$, and zero phases. This gives $2C$ after summation. Balanced edges use linear interpolation.
+
+The rank-one identity gives $k=G(K_y+Z)$. Splitting off the constant mode in the $U$ inner product gives $k_0$ from constants, since $A$ annihilates constants. On the subspace $U(\one,v)=0$, take $D+Z$ as inner product. Represent $U,\ii A,\mu$ there by $V,H,z$ respectively. These operators are bounded by Poincar\'e and the trace inequality, $V\ge0$, and $H^2\le4V$ by Cauchy--Schwarz. With $N=I+(1+y^2)V$ the excesses of $k,x$ over $k_0,2/s$ are respectively
+\[
+ \ip{z}{(N-yH)^{-1}z},\qquad 2\ip{z}{(I+4V)^{-1}z}.
+\]
+The even part of the first inverse is $(N-y^2HN^{-1}H)^{-1}$. Inverse order implies
+$HN^{-1}H\le H^2[I+(1+y^2)H^2/4]^{-1}\le4VN^{-1}$.
+At a spectral value $v>0$ the resulting upper bound is
+$\tfrac12\sum_\pm[(1\pm y\sqrt v)^2+v]^{-1}$. Its Cauchy integral is $2/(1+4v)$ by convolution. At zero the integral is one. This proves \eqref{comparison} without a commutation assumption.
+
+In particular $M\ge1$. Equality forces $k=k_0$, hence
+\begin{equation}
+ \mathcal B(x,2/x)=1-(1+2x)^{-1/2}.
+ \label{boundary}
+\end{equation}
+A constant drift on a circle at the specified dissipation realizes this value. A finite chain with $s>0$ has $C[\one]=\sum Wp^2<s/2$, hence $x>2/s$ by the constant trial function. The boundary belongs only to the diffusion class.
+
+\section{Computable bounds before optimization}
+
+For $M>1$ let $z=Z_*(M)>0$ solve $z/\tanh z=M$, put $p=\tanh z$, and define $p=0$ at $M=1$. The function $t\coth t$ increases from one to infinity. Use the notation
+\begin{align}
+ R(x,M)&=1-\frac1{\sqrt{1+2x+x^2 p^2}},&
+ U_0(x)&=\frac{x}{1+x}.
+ \label{ring}
+\end{align}
+
+\begin{thm}[Finite-price separation]\label{thm:strict}
+For $M>1$, put $L_0=s(1+x)/2$ and define $a>0$ by
+\begin{equation}
+ L_0=a-\frac{\sinh a\cosh a-a}{2\sinh^2 a},\qquad
+ V(L_0)=\frac{\sinh a\cosh a-a}{2\sinh^4 a}+\frac{2}{\ee^{2a}-1}.
+ \label{V}
+\end{equation}
+Then
+\begin{align}
+ R(x,M)\le\mathcal B(x,s)&\le\min\{U_V,U_J,U_G\}<U_0(x),\label{practical}\\
+ U_V&=1-\frac1{1+x-V(L_0)},\nonumber\\
+ U_J&=1-\frac{s/2}{Z_*(M+s)},\qquad
+ U_G=1-\frac1{\sqrt{1+4/s}}+x-\frac2s.\nonumber
+\end{align}
+Two additional caps $U_P$ and $U_C$ are given below.
+\end{thm}
+
+\subsection{An explicit achievable value and where it is optimal}
+
+Take a homogeneous three-site ring with clockwise and counterclockwise jump rates $(1\pm p)/(2xp^2)$ at each site. Its uniform stationary law gives $s=2z/(xp)$. Translation symmetry makes the optimizing clock constant in the vertex dual. The constant test gives $x=1/\sum Wp^2$. Define
+\[
+ g_t(y)=\frac{\cosh t-\cos(yt)}{\sinh t}.
+\]
+For the ring $F(y)=[1+g_z(y)/(xp)]^{-1}$. Put $\cosh H=\cosh z+xp\sinh z$. Expanding the Poisson kernel gives
+\begin{equation}
+ F(y)=\frac{xp\sinh z}{\sinh H}\left(1+2\sum_{\ell=1}^\infty \ee^{-\ell H}\cos(\ell zy)\right).
+ \label{series}
+\end{equation}
+Cauchy integration multiplies each cosine by $\ee^{-\ell z}$, giving $R(x,M)$ after simplification. The equality uses the time-odd optimum and includes ties. The high-entropy limit at fixed $x$ is $U_0(x)$.
+
+Consider the subclass with several marks of fixed biases $p_\ell=\tanh t_\ell$, whose positive and negative events occur at state-independent rates $W_\ell(1\pm p_\ell)/2$. Balanced marks are immaterial. This is realized by independent biased walks on a finite product of rings. More generally the following argument just needs these outgoing rates at every state. Then the constant mode solves both quadratic problems, giving
+\begin{align}
+ \omega_\ell&=xW_\ell p_\ell^2,\qquad
+ \sum\omega_\ell=1,\qquad M=\sum\omega_\ell t_\ell/p_\ell,\\
+ F(y)&=\left[1+\sum_\ell\omega_\ell g_{t_\ell}(y)/(xp_\ell)\right]^{-1}.
+\end{align}
+The same formulas allow a constant drift Gaussian contribution through $g_t(y)/\tanh t\to(1+y^2)/2$. Convexity of the reciprocal gives $b\le\sum_\ell\omega_\ell R(x,t_\ell/p_\ell)$. Since
+$\operatorname{atanh}(\sqrt v)/\sqrt v=\sum_{j\ge0} v^j/(2j+1)$
+is increasing and strictly convex, its inverse $p^2(M)$ is increasing and strictly concave. The map $v\mapsto1-(1+2x+x^2v)^{-1/2}$ is also increasing and strictly concave. Thus $b\le R(x,M)$, with equality precisely for a common positive half-affinity among active marks when $M>1$. This conditional optimality does not constrain state-dependent rates to be homogeneous.
+
+\subsection{Why a nonconstant tilt costs a uniform amount}
+
+Let $X=|S_T|/2$ and write $P$ for its law. Reversal pairs the signs with odds $\ee^{2X}$, so
+\begin{align}
+ F(y)&=\int\frac{\cos(yt)}{\cosh t}\,\dd P(t),&
+ d:=1-b&=\int\tanh t\,\dd P(t),&
+ \int t\tanh t\,\dd P(t)&=s/2.\label{FT}
+\end{align}
+Use the probability law $\dd Q(t)=\tanh(t)\dd P(t)/d$, supported on positive values, and $D_y=1-F(y)$. Its mean is $L=s/(2d)$, and $D_y/d=\int g_t(y)\dd Q(t)$. Although $P$ may have a large atom at zero, it drops out of this last expression. Since $0<D_y\le1$, \eqref{comparison} and an exact reciprocal expansion give
+\begin{equation}
+ 1+x\ \ge\ \int \frac{\dd\gamma(y)}{D_y}
+ =\frac1d+\int\frac{(D_y/d-1)^2}{D_y}\,\dd\gamma(y)
+ \ \ge\ \frac1d+\Var_\gamma(D_y/d).
+ \label{gap}
+\end{equation}
+In particular $d\ge1/(1+x)$ and $L\le L_0$. The Cauchy transform of a cosine and the product formula give
+\[
+ \int g_t\,\dd\gamma=1,\qquad
+ \int g_tg_u\,\dd\gamma-1
+ =\frac{\ee^{-|t-u|}-\ee^{-t-u}}{2\sinh t\sinh u}
+ =\frac{2}{\ee^{2\max(t,u)}-1}.
+\]
+The nonnegative kernels permit Tonelli's theorem. Writing $H_Q(v)=Q((0,v])$, we obtain
+\begin{equation}
+ \Var_\gamma(D_y/d)=\int_0^\infty\frac{H_Q(v)^2}{\sinh^2 v}\,\dd v,
+ \qquad \int_0^\infty(1-H_Q(v))\,\dd v=L\le L_0.
+ \label{var}
+\end{equation}
+For any $a>0$ minimize the integrand plus $2(1-H_Q(v))/\sinh^2 a$ pointwise on $[0,1]$. The minimizer is the distribution function $\min\{1,\sinh^2 v/\sinh^2 a\}$. Its mean is continuous and strictly increasing from zero to infinity, since its tails increase strictly on a positive-measure interval with $a$. Choosing its mean equal to $L_0$ proves \eqref{V} by integration. It is the exact minimum for this relaxed variance problem alone. Substituting in \eqref{gap} gives $U_V$. Feasibility of the ring ensures that the denominator is positive. In particular $V(L_0)>0$ rules out even sequences approaching $U_0$ at fixed finite data. The weaker expression $2/(\ee^{4L_0}-1)$ follows directly from Jensen applied to $\max(t,u)\le t+u$.
+
+
+\subsection{A relative gap using positive Fourier measures}\label{positive}
+
+Retaining the denominator in \eqref{gap} yields a useful second estimate. Define
+\begin{align}
+ c_a&=\frac{a+(1-\ee^{-2a})/2}{\sinh^2 a},&
+ r_a&=\frac{a+\tanh a}{2\sinh^2 a},\qquad
+ U_P=1-\frac{1+V(L_0)/(1+2c_a-r_a)}{1+x}.
+ \label{upos}
+\end{align}
+Then $\mathcal B\le U_P$. To see this, put $U=D_y/d$ in this subsection only and use the optimizing law $Q_*$ of \eqref{var}. Its corresponding response satisfies
+\begin{equation}
+ \phi=1-U_*=C_a(y)-c_a,\qquad
+ C_a(y)=\int_{-a}^a\ee^{\ii ty}\frac{\cosh t}{\sinh^2 a}\,\dd t.
+\end{equation}
+Indeed $Q_*' =2\sinh t\cosh t/\sinh^2 a$ on $(0,a)$ and $c_a=\int C_a\,\dd\gamma$. Write $\langle\cdot\rangle$ for Cauchy averaging. We have $\langle\phi^2\rangle=V=V(L_0)$, and
+\begin{equation}
+ B_*=\langle(1-U)\phi\rangle=\int_0^\infty
+       \frac{H_Q(v)H_*(v)}{\sinh^2 v}\,\dd v\ge V.
+\end{equation}
+The inequality follows by the first variation of \eqref{var} toward $Q$ or by integrating the difference of the two distribution functions on $(0,a)$. For all real $t$, $\langle(1-U)\cos(ty)\rangle\ge0$: for each positive $u$ use
+$\tfrac12(\ee^{-|t-u|}+\ee^{-|t+u|})\ge\ee^{-|t|-u}$.
+This extends to cosine transforms of finite positive measures by integration.
+
+The Fourier density of $C_a^2$ dominates $r_a$ times that of $C_a$. On $0\le t\le a$ the ratio from convolution is
+\[
+ \frac{(2a-t)+\sinh(2a-t)/\cosh t}{2\sinh^2 a}\ge r_a.
+\]
+Use evenness on the negative axis and positivity elsewhere. Thus $\langle(1-U)C_a^2\rangle\ge r_a B_*$ and
+\[
+ \langle U\phi^2\rangle\le V+(2c_a-r_a)B_* .
+\]
+Since $2c_a>r_a$, weighted Cauchy--Schwarz gives
+\begin{equation}
+ \left\langle\frac{1}{U}\right\rangle-1
+ =\left\langle\frac{(1-U)^2}{U}\right\rangle
+ \ge\frac{B_*^2}{V+(2c_a-r_a)B_*}
+ \ge\frac{V}{1+2c_a-r_a}.
+\end{equation}
+Using $\langle 1/U\rangle\le d(1+x)$ proves \eqref{upos}. This argument keeps a relative improvement in $d$ when $x$ grows at fixed $M$.
+
+\subsection{Two additional bounds and asymptotics}
+
+Normalize the best clock to $j=1$. Under the symmetrized path law its second moment is $x+2$, and its correlation with $\tanh(S_T/2)$ is one by oddness. Consequently
+\begin{equation}
+ \frac1{x+2}\le \E_P\tanh^2 X=d\,\E_Q\tanh X\le d\tanh\!\left(\frac{s}{2d}\right).
+ \label{stopped}
+\end{equation}
+The last step is Jensen, in the spirit of involution bounds \cite{exchange,inv}. This yields $U_J$ by monotonicity of $t\coth t$. The function $k\mapsto k/(1+k)$ on the positive axis is increasing and 1-Lipschitz. Applying it in \eqref{comparison} gives the Gaussian value plus $x-2/s$, hence $U_G$.
+
+A sharper use of exactly the same scalar relaxation takes the pointwise floor $k_0$ into account. For $x>2/s$ choose $c>0$ so that
+\[
+ \int\max(k_0(y),c)\,\dd\gamma(y)=x,\qquad
+ U_C=\int\frac{\max(k_0(y),c)}{1+\max(k_0(y),c)}\,\dd\gamma(y).
+\]
+Subtract $(1+c)^{-2}k$ from the integrand and maximize pointwise over $k\ge k_0$. This proves $\mathcal B\le U_C\le U_0$ and also $U_C\le U_G$. If $M\ge2$ the cap reduces to $U_0$. For $1<M<2$, let $A=4/s$, $0<\theta<\pi/2$, $c=A\cos^2\theta$. The substitution $y=\tan u$ gives
+\begin{align}
+ x/A &=\frac{\theta+\sin\theta\cos\theta+(\pi-2\theta)\cos^2\theta}{\pi},\label{theta}\\
+ 1-U_C&=\frac2\pi\left[
+ \frac{\arctan(\tan\theta/\sqrt{1+A})}{\sqrt{1+A}}
+ +\frac{\pi/2-\theta}{1+c}\right].\label{uc}
+\end{align}
+The right side of \eqref{theta} decreases strictly from one to $1/2$. This cap uses no input about the number of states.
+
+For fixed $M>1$ and $x\to\infty$, $Z_*(M+s)=z+O_M(1/x)$. The ring and $U_J$ squeeze
+\[
+ 1-\mathcal B(x,2M/x)=\frac{1}{xp}+O_M(x^{-2}).
+\]
+For $x\downarrow0$ at that $M$, expanding $R$ and $U_0$ gives $\mathcal B(x,2M/x)=x+O_M(x^2)$. For fixed $x$ and $M\downarrow1$, $U_G$ and the ring give \eqref{boundary} up to $O_x(M-1)$. The large-$x$ estimate is nonuniform there. At fixed $x$ and $M\to\infty$ the ring and $U_0$ give a gap at most $O_x(\ee^{-2M})$, since $M-z=2z/(\ee^{2z}-1)$. We do not infer a matching decay exponent from \eqref{gap}.
+
+\section{Positive spectral spreading and the high-dissipation exponent}\label{spectral}
+
+The quantitative separation can be made uniform at the correct exponential scale. Put $T_0=M+1$ (a frequency cutoff, unrelated to the random movie duration) and
+\begin{equation}
+ U_F=U_0(x)-\frac{x^2}{(1+x)^3}
+ \left(\frac{T_0(T_0-M)}{M(\ee^{T_0}+1+T_0)}\right)^2.
+ \label{UF}
+\end{equation}
+\begin{thm}[Exponential scale]\label{thm:expo}
+At every interior point $\mathcal B\le U_F$. In particular, for fixed $x>0$,
+\begin{equation}
+ \ee^{-2}\ \le\
+ \liminf_{M\to\infty}\frac{(1+x)^3\ee^{2M}}{x^2}
+ \big[U_0(x)-\mathcal B(x,2M/x)\big]
+ \ \le\ \limsup_{M\to\infty}\frac{(1+x)^3\ee^{2M}}{x^2}
+ \big[U_0(x)-\mathcal B(x,2M/x)\big]\ \le\ 2 .
+ \label{scale}
+\end{equation}
+The constants bracket the prefactor. The exponent is sharp.
+\end{thm}
+
+\subsection{A positive test for a matrix pencil}
+
+For real $T_0>0$ define the integrable function
+\begin{equation}
+ h(y)=\int_0^{T_0}(T_0-u)\ee^u\cos(yu)\,\dd u
+ =\Re\frac{\ee^{(1+\ii y)T_0}-1-(1+\ii y)T_0}{(1+\ii y)^2}.
+ \label{fejer}
+\end{equation}
+Then $\int h\,\dd y/\pi=T_0$ by Fourier inversion. Convolution with the unit Cauchy density $P_1(y)=1/[\pi(1+y^2)]$ gives
+\begin{equation}
+ (P_1*h)(r)=\frac{1-\cos(T_0r)}{r^2}\ge0,\qquad
+ (P_1*h)(0)=T_0^2/2 .
+\end{equation}
+We prove the inequality
+\begin{equation}
+ \int h(y)\,[k(y)-k_0(y)]\,\frac{\dd y}{\pi}\ge0 .
+ \label{pos}
+\end{equation}
+Pointwise comparison alone would not suffice since $h$ changes sign.
+
+First compress $V,H,z$ in the splitting of \eqref{comparison} to finite-dimensional subspaces of the form Hilbert space. Compression preserves $H^2\le4V$ because orthogonal projection contracts norms. The kernel of the compressed $V$ is killed by $H$ and gives a nonnegative constant contribution to the excess. On its orthogonal complement conjugation by $V^{-1/2}$ gives the matrix
+\[
+ P(y)=(yI-A)^2+B,\qquad A=\tfrac12V^{-1/2}HV^{-1/2},\qquad
+ B=I+V^{-1}-A^2\ge I.
+\]
+Indeed $\|HV^{-1/2}\|\le2$ also bounds the adjoint. The excess on this complement is a fixed quadratic test of $P(y)^{-1}$.
+
+\begin{lem}[Matrix factorization]\label{factor}
+For Hermitian finite matrices $A,B$ with $B\ge I$, the inverse of $(yI-A)^2+B$ is a convolution of the scalar Cauchy density $P_a(y)=a/[\pi(a^2+y^2)]$ with a positive matrix-valued integrable density for every $0<a<1$.
+\end{lem}
+\begin{proof}
+For an initial value $f(0)=v$ minimize over the half-line the energy
+\[
+ \int_0^\infty\big(\|f'-\ii A f\|^2+\ip{f}{Bf}\big)\,\dd r .
+\]
+Finite-dimensional bounded coefficients and $B\ge I$ give a coercive quadratic form on $H^1$. The trace is continuous, so the minimizer exists uniquely and depends linearly on $v$. Its energy is $\ip{v}{Dv}$ for a Hermitian matrix $D\ge I$: gauge out $\ii A$ and use $\int(\|g'\|^2+\|g\|^2)\ge\|g(0)\|^2$. The Euler equation is $-(\partial_r-\ii A)^2 f+B f=0$. The minimizer is smooth and the boundary flux is $Df(0)=-(f'-\ii A f)(0)$ by integration by parts. Minimizing each tail gives the same relation at every $r$. Thus $f' = Z_1 f$ with $Z_1=\ii A-D$ and
+\[
+ B=D^2+\ii[A,D],\qquad P(y)=(\ii yI-Z_1)^*(\ii yI-Z_1).
+\]
+Let $E(r)=\exp(rZ_1)$ for $r\ge0$. Then $\|E(r)\|\le\ee^{-r}$ and
+\[
+ R_1=\int_0^\infty E(r)E(r)^*\,\dd r\le I/2,\qquad
+ Z_1R_1+R_1Z_1^*=-I.
+\]
+The inverse Fourier transform of $P(y)^{-1}$, with measure $\dd y/(2\pi)$ and phase $\ee^{\ii yr}$, is $E(r)R_1$ for $r\ge0$, and its reflected adjoint otherwise. This follows by multiplying the two one-sided Laplace integrals for the inverse factors.
+
+Replace $Z_1$ by $Z_a=Z_1+aI$, still strictly stable, and insert $Q_a=I-2aR_1\ge0$ between the two resolvents. The positive integrable density
+\[
+ N_a(y)=(\ii yI-Z_a)^{-1}Q_a[(\ii yI-Z_a)^{-1}]^*
+\]
+has inverse transform $\ee^{ar}E(r)R_1$ on the positive half-line because $Z_aR_1+R_1Z_a^*=-Q_a$. Multiplication by $\ee^{-a|r|}$ on both half-lines proves $P^{-1}=P_a*N_a$. The total integral of $N_a$ is $2\pi R_1$, independent of $a$.
+\end{proof}
+
+By \eqref{fejer}, $P_a*h$ converges uniformly to $P_1*h$ as $a\uparrow1$ by integrating on the compact frequency interval. The fixed total integral in Lemma~\ref{factor} proves \eqref{pos} for each compression. Now use nested finite subspaces with dense union. The variational inverses on them increase pointwise to the full excess. The product with $|h|$ is dominated by a constant times $k/(1+y^2)$, integrable by \eqref{comparison}. Dominated convergence proves \eqref{pos} for both model classes. This step requires no inverse of an infinite-dimensional $V$.
+
+\subsection{Testing the Jensen deficit}
+
+Put $\psi=(1+y^2)h$. The second expression in \eqref{fejer} gives $|\psi|\le\ee^{T_0}+1+T_0$, using $\Re[(1+y^2)/(1+\ii y)]=1$. For any $T_0>M$, the constant-mode contribution in \eqref{pos} implies
+\begin{align}
+ \int\psi(k-x)\,\dd\gamma
+ &\ge \frac4s\,\frac{T_0^2}2-xT_0
+ =xT_0(T_0-M)/M>0 .\label{tested}
+\end{align}
+The exact concavity remainder is
+\[
+ (1+x)^2[U_0-b]=x-\int k\,\dd\gamma+
+ \int\frac{(k-x)^2}{1+k}\,\dd\gamma .
+\]
+The first difference is nonnegative. Bound the square of \eqref{tested} by the last integral times $\int\psi^2(1+k)\,\dd\gamma\le(1+x)(\ee^{T_0}+1+T_0)^2$. This gives \eqref{UF}. For $T_0=M+1$ the scaled deficit is at least $\ee^{-2}+o(1)$. For the ring $1-p^2=\operatorname{sech}^2 z\sim4\ee^{-2M}$, so \eqref{ring} gives the upper constant $2$ in \eqref{scale}.
+
+\subsection{A sharper finite bound from the test norm}\label{sharper}
+
+The test can be centered. For any $T_0>M$, write
+\begin{align}
+ A_0&=xT_0(T_0-M)/M,\quad W_0=\ee^{T_0}+1+2T_0,\nonumber\\
+ E_0&=(\ee^{2T_0}-1)/2-2T_0^2,\qquad
+ U_N=U_0-\frac{A_0^2}{(1+x)^2[(1+x)E_0+W_0A_0]}.\label{UN}
+\end{align}
+Then $\mathcal B\le U_N$. In fact $\phi=\psi-T_0$ satisfies $|\phi|\le W_0$, $\int\phi(k-x)\dd\gamma\ge A_0$ and $\int\phi^2\dd\gamma=E_0$. For the norm identity the inverse transform of $h$ is $(T_0-|u|)_+\ee^{|u|}/2$. Plancherel for the function and its weak derivative gives
+\begin{equation}
+ \int\psi^2\,\dd\gamma=\int_0^{T_0}\ee^{2u}
+ \big[(T_0-u)^2+(T_0-u-1)^2\big]\dd u
+ =(\ee^{2T_0}-1)/2-T_0^2.
+\end{equation}
+Let $R=\int(k-x)^2/(1+k)\,\dd\gamma$ and $Z_0=\int\phi^2(1+k)\,\dd\gamma$. Then $v=\sqrt{RZ_0}\ge A_0$. Moreover $Z_0=(1+x)E_0+\int\phi^2(k-x)\dd\gamma\le(1+x)E_0+W_0v$. Therefore
+$R\ge v^2/[(1+x)E_0+W_0v]\ge A_0^2/[(1+x)E_0+W_0A_0]$, as required. Taking $T_0=M+1$ doubles the lower constant in \eqref{scale} to $2\ee^{-2}$. The numerical table also tests $T_0=M+4/3$. Either value is valid without optimizing the test.
+
+\subsection{A tapered test and a prefactor above one}\label{taper}
+
+The same positivity result allows a smooth taper. Write $t=M+2$, $a=\ee^{-t}$ and use on $[0,t]$ the symmetric profile
+\[
+ f(r)=(1-\ee^{-r})(1-\ee^{r-t}),\quad
+ I_f=\int f=(1+a)t-2(1-a),\qquad C_f=\int f^2=(1+4a+a^2)t+3a^2-3 .
+\]
+Extend $f$ by zero and let $g=f*f$. For $0\le u\le t$ the autocorrelation is $g(t-u)$. Use the test
+\begin{align}
+ h_f(y)&=\int_0^t\ee^u g(t-u)\cos(yu)\,\dd u,\qquad
+ \phi_f(y)=(1+y^2)h_f(y)-C_f.\label{taper-test}
+\end{align}
+Its convolution with $P_1$ is $|\int f(u)\ee^{\ii yu}\dd u|^2/2$. The proof of \eqref{pos} applies because the compactly supported integrand is piecewise smooth with bounded second derivative and vanishes at $t$. Thus $\int\phi_f\,\dd\gamma=0$ and $\int\phi_f(k-x)\dd\gamma\ge A_f=x(I_f^2/M-C_f)$. In fact
+\[
+ A_f/x=1-2Ma+\left(3+\frac{16}{M}\right)a^2
+ \quad\text{after collecting terms in }a .
+\]
+This is positive since $2Ma\le2\ee^{-3}$ for $M\ge1$.
+
+Plancherel as before and integration by parts give the exact variance
+\begin{equation}
+ E_f=\int\phi_f^2\,\dd\gamma=\frac{1}{a^2}\int_0^t\ee^{-2r}g'(r)^2\,\dd r-2C_f^2 ,
+ \quad
+ g'(r)=(1+a)^2-(a+r+1)\ee^{-r}+(a^2r-a^2-a)\ee^r .
+ \label{tvar}
+\end{equation}
+Two integrations by parts in \eqref{taper-test} give
+$\phi_f=-2C_f+\int_0^t\ee^{t-r}(2g'-g'')(r)\cos(y(t-r))\dd r$.
+With $B_f=\int_0^t\ee^{-r} f(r)\dd r=(1-a^2)/2-at$ and $D_f=\int_0^t\ee^{-r}|f'(r)|\dd r=(1-a)^2/2$,
+\[
+ |\phi_f|\le W_f=2C_f+(2B_fD_f+D_f^2)/a .
+\]
+Indeed $g'=f'*f$, $g''=f'*f'$ because the taper has zero endpoints. Bound the two integrals of absolute convolutions by extending to the full positive half-line. This proves the finite upper bound
+\begin{equation}
+ U_T=U_0-\frac{A_f^2}{(1+x)^2[(1+x)E_f+W_f A_f]}
+ \label{UT}
+\end{equation}
+by the same quadratic argument as for \eqref{UN}.
+
+As $M$ grows, $A_f/x\to1$, $aW_f$ stays bounded and
+\[
+ \lim_{M\to\infty}a^2 E_f
+ =\int_0^\infty\ee^{-2r}\left(1-(1+r)\ee^{-r}\right)^2\dd r=\frac5{288}.
+\]
+The integrand is dominated by a constant times $\ee^{-2r}$ because $a\ee^r\le1$ on the integration domain and $at$ is bounded. Therefore the lower constant in \eqref{scale} can be raised to
+\begin{equation}
+ \boxed{\quad \frac{288}{5\ee^4}=1.05498\ldots \quad}
+ \label{prefactor}
+\end{equation}
+while the three-site construction still gives the upper constant two. Optimizing the taper is not needed for the rate.
+
+\subsection{A stronger asymptotic constant by a polynomial profile}\label{profile}
+
+For completeness, a quadratic polynomial in a single exponential improves \eqref{prefactor}. Let $h_*(r)=(1+3r/2+3r^2)\ee^{-2r}$ for $r\ge0$ and take $t=M+1+2J$, $J=\int_0^\infty h_*^2\,\dd r=143/128$. Use the symmetric test profile $f_t(r)=(1-h_*(r))(1-h_*(t-r))$ on $[0,t]$, extended by zero. With the same integral definitions of $I_f,C_f,A_f,E_f,W_f$, the proof of \eqref{UT} applies whenever $A_f>0$. Let $K=\int_0^\infty h_*$. Polynomial times exponential decay controls the interaction between the two ends, giving
+\[
+ I_f=t-2K+o(1),\qquad C_f=t-4K+2J+o(1),\qquad A_f/x=1+o(1).
+\]
+The two weighted integrals in $W_f$ are bounded independently of $t$, so $W_f=O(\ee^t)$. On any fixed compact subset of the positive axis $g_t=f_t*f_t$ converges with its first derivative to
+\begin{align}
+ g_\infty(r)&=r-13/4+\ee^{-2r}
+ \left(\frac{3r^5}{10}+\frac{3r^4}4+\frac{19r^3}8
+       +\frac{9r^2}2+\frac{11r}2+\frac{13}4\right).
+\end{align}
+Indeed the limit is the convolution of $1-h_*$ with itself on the half-line. Since $\|f_t\|_\infty$ and $\|f'_t\|_1$ are bounded, so is $g'_t$. Dominated convergence in \eqref{tvar} gives
+\[
+ \ee^{-2t} E_f\longrightarrow \int_0^\infty \ee^{-2r}g_\infty'(r)^2\dd r=\frac{245}{186624}.
+\]
+Integrating monomials against exponentials verifies all constants. Consequently the best lower constant proved here in \eqref{scale} is
+\begin{equation}
+ \boxed{\quad \frac{186624}{245}\exp(-207/32)=1.1815687\ldots \quad}
+ \label{sharpconstant}
+\end{equation}
+because $2+4J=207/32$. This explicit choice was suggested by a numerical search. Its proof has no numerical optimization input.
+
+\section{From two inequalities back to the two exact data}\label{calib}
+
+The following construction is important. Rounding may produce an optimizer with too little entropy or a better clock than prescribed. Neither deficiency can simply be ignored.
+
+\begin{lem}[Exact calibration]\label{lem:calib}
+Fix $m=x/(2+x)$, $s>0$ with $m>1/(1+s)$, equivalently $M>1$. Allow intermediate finite direct sums of labelled networks, including balanced components and self events with an involution on their marks. Evaluate their triples $(m',s',b')$ by \eqref{edge}--\eqref{fourier}. Then
+\begin{equation}
+ \sup_{\text{irreducible finite, exact }m,s} b
+ =\sup_{\text{finite sums, } m'\le m,\ s'\le s} b'.
+ \label{relaxed}
+\end{equation}
+More quantitatively, choose
+\[
+ m_L=\tfrac12\big(m+(1+s)^{-1}\big),\quad x_L=2m_L/(1-m_L),\quad
+ s_L=\tfrac12(s+2/x_L),\quad
+ \delta=\min(m-m_L,s-s_L)>0.
+\]
+If $m'\le m+e$ and $s'\le s+e$ for $e\ge0$, the left side of \eqref{relaxed} is at least $(1-e/(\delta+e))b'$.
+\end{lem}
+
+\begin{proof}
+First eliminate self events. Duplicate the states of each component in two sheets with half masses. Copy ordinary channels within sheets with half flows. For a self event with flows $f^+,f^-$, put two labelled channels between its copies, one oriented each way, each with half the original flows in its own orientation. A mark fixed by reversal can first be split by a fair coin into two paired marks. The sheet interchange leaves both quadratic problems invariant. Uniqueness of the maximizers forces equal values on the copies, so all three coordinates stay the same. Disconnected pieces are harmless at this stage. In a direct sum, scaling masses and flows of each piece by the same probability weight gives the weighted average of the triples. This linearity uses $m$, not $x$.
+
+A ring exists at $(m_L,s_L)$ because $x_Ls_L>2$. Mix in this ring with any weight $\beta>e/(\delta+e)$ smaller than one. The resulting triple $(m_0,s_0,b_0)$ has strict slack in both inequalities and $b_0\ge(1-\beta)b'$. Add an idle component at $(1,0,1)$ and a second ring at $(m_L,H,b_H)$ with $H$ arbitrarily large. With weights $(w,1-w-v,v)$ on the three pieces the constraints at zero connection are
+\begin{equation}
+ w(1-m_0)+v(1-m_L)=1-m,\qquad ws_0+vH=s .
+ \label{mixweights}
+\end{equation}
+As $H\to\infty$, $w\to(1-m)/(1-m_0)\in(0,1)$ and $v=(s-ws_0)/H\to0$ from above. Thus all weights are positive for large $H$ and the limiting $b$ is at least $b_0$.
+
+At each such finite $H$ add balanced bridges of equal small flow $\eta$ to connect all pieces, including any internal components. Preserve the weighted masses. These flows change neither the divergence nor the entropy. Eliminate $v$ using the entropy equation. At $\eta=0$ the slope of $m$ with respect to $w$ is $-(1-m_0)+(1-m_L)s_0/H<0$. In a small interval of admissible weights the values at either end straddle the target. Positive mass ensures continuity of the finite quadratic inverses. Hence for small $\eta>0$ there is a solution of the exact clock equation converging to the original solution. Continuity of $b$ follows by dominated convergence in \eqref{fourier}. First send $\eta$ to zero, then $H$ to infinity and $\beta$ to its threshold. This proves the quantitative claim and the only nontrivial inequality in \eqref{relaxed}. The argument uses sequences, without asserting attainment.
+\end{proof}
+
+\section{A uniform reduction to bounded rates}\label{blocks}
+
+Controlling the number of states alone would leave the jump rates unbounded. Rate truncation can destroy both observables. Instead we first build a new marked process from independent exponential pieces of the old one.
+
+\begin{lem}[Block process]\label{lem:block}
+For an integer $n\ge2$ put $q=n-1$, $\alpha=q/n$. There exists a stationary marked process with event rate $q$ everywhere, possibly with a continuum of states or marks, for which
+\begin{equation}
+ b_{\rm blk}=1/n+\alpha b,\qquad s_{\rm blk}=\alpha s,\qquad
+ m_{\rm blk}\le m+(1-m)/n .
+ \label{blocks-eq}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+An event from state $i$ samples a complete trajectory of the original process from $i$ until an independent exponential time of rate $n$. The record, including its internal duration, is the mark and the endpoint is the next state. Reverse a mark by playing that segment backward. The event chain preserves $\mu$. The event waiting times in the new process are independent exponentials of rate $q$, unrelated to the recorded durations. The stationary directed event measure is $q$ times the law of one mark from $\mu$. Its likelihood ratio relative to its reversal is $\exp(S_{\rm mark})$. Thus half-affinities add and the entropy per unit time is $qs/n$.
+
+The number $N$ of events before the independent unit-rate stop has probabilities $n^{-1}\alpha^k$ for $k=0,1,\ldots$. Given $N>0$, the sum of the recorded durations is exponential of rate one:
+\[
+ \sum_{k\ge1}n^{-1}\alpha^{k-1}\left(\frac{n}{n+w}\right)^k
+ =\frac1{1+w}\quad(w\ge0).
+\]
+One may couple the marks by cutting a single stationary original trajectory at independent times. The total internal duration is independent of that trajectory. Since the likelihood telescopes, the overlap given at least one mark is $b$. With no marks it is one.
+
+For a trial clock on the new process use the increment of the old optimal current on each recorded segment. This is a fixed odd function of the mark. It does not use the external waiting time. Its mean rate is $\alpha j$, and its stopped second moment is $\alpha j^2(x+2)$ by concatenation. Thus $x_{\rm blk}+2\le(x+2)/\alpha$, which gives the claimed inequality for $m$. A minimizing sequence gives the same bound.
+
+For completeness the quadratic identities hold for this intermediate process with sums interpreted as integrals. The event measure and its reversal have the same marginals $q\mu$. Pair them by orientation of nonnegative entropy, splitting zero scores symmetrically. Equivalently, integrate against the symmetric average on both orientations and flip every negative score. This defines a traffic measure of total mass $q$. The corresponding drift map is bounded on the squared-increment space by conditional Cauchy--Schwarz. The generator is $q(P-I)$ for a Markov contraction $P$, and the corrector resolvent is a Neumann series. The square identity follows for bounded increments by conditioning on successive events, then in $L^2$ by truncation. The quadratic form $\mathsf M+2C$ is coercive. The centered dual $C+Z/2$ is also coercive here: its vanishing along a unit sequence would force convergence to constants up to a subsequence, impossible since $C[\one]=\int p^2\,\dd W>0$. The finite-rate tilted event operator is a Hermitian contraction by pairing. Its Neumann series gives \eqref{fourier} and the conditional bound $|v|\le1$. No continuous-state optimization is required in the final program.
+\end{proof}
+
+\section{The finite linear program}\label{LP}
+
+We give explicit, deliberately conservative resolutions. Here the word finite refers to a mathematical error guarantee. The full programs grow rapidly. Section~\ref{impl} specifies the smaller examples actually run.
+
+\subsection{Sampling frequencies and grouping states}
+
+For $n\ge2$ put $K=n^2$, $y_k=k/n$ for $0\le k<K$ and
+\[
+ \omega_k=\frac2\pi\left[\arctan((k+1)/n)-\arctan(k/n)\right],\quad
+ \mathcal Q F=\sum_{k=0}^{K-1}\omega_k F(y_k).
+\]
+From \eqref{FT}, $|F'(y)|\le\sup_{t\ge0} t/\cosh t\le1$ for every stationary experiment here. Evenness and $0\le F\le1$ imply
+\begin{equation}
+ \mathcal Q F-1/n\le b\le\mathcal Q F+1/n+2/(\pi n).
+ \label{quad}
+\end{equation}
+The same estimate applies to all direct sums with self marks.
+
+Use one potential site for every word in
+\begin{equation}
+ \mathcal D_n=\{(j+\ii l)/n^2:j,l\in\mathbb Z,\ j^2+l^2\le n^4\}^{K}.
+ \label{words}
+\end{equation}
+Each site $i$ now has fixed complex values $v_{ik}$ in the unit disk. For the block process take the conditional maximizing responses $v(y_k)$ in \eqref{fourier} and round each real and imaginary coordinate toward zero. This partitions its state space measurably by words. Push the masses and the oriented traffic to the corresponding pairs of sites, initially retaining $p$ on each mark. The total outgoing rate is still $q$ at each occupied site. All tests constant on a cell have exactly their old quadratic costs. Restricting the clock supremum to these tests can only decrease $m$. For the movie, using the fixed word itself as test gives
+\begin{equation}
+ \sum_k\omega_k(2\Re\mu(v_k)-\mathsf M[v_k]-K_{y_k}[v_k])
+ \ \ge\ \mathcal Q F_{\rm blk}-\frac{2(1+2q)}{n^4}.
+ \label{wordloss}
+\end{equation}
+Indeed the loss from perturbing a quadratic maximizer is exactly the form on the perturbation. Here $\mathsf M+K_y\le(1+2q)\mathsf M$ by the contraction bound and the squared rounding distance is at most $2/n^4$. Vacuum sites need no mass.
+
+\subsection{Preserving currents while discretizing the marks}
+
+Use the rational grid
+\[
+ P=1-n^{-8},\qquad \mathcal P_n=\{j/n^{12}:0\le j\le n^{12}-n^4\},\qquad h=n^{-4}.
+\]
+Cap $p>P$ by $P$ while increasing its traffic to $Wp/P$. This preserves each net current and only adds balanced traffic. Since $t$ decreases at fixed $Wp$, entropy cannot increase. At a site the incident traffic (loops counted twice) was $2q\mu_i$, and the new outgoing flow is at most $(q/P)\mu_i\le2q\mu_i$ by balance. The total traffic is at most $2q$. For $0\le u_i,u_j\le1$ the change in $2C$ per capped channel is
+\[
+ \frac W2\left[(p/P-1)(u_i-u_j)^2+p(P-p)(u_i+u_j)^2\right]\ge-2W n^{-8}.
+\]
+For $|v|,|w|\le1$ the increase in the tilted cost is at most
+\[
+ W\big[P^{-1}-1+(1+P^{-1})\sqrt{1-P^2}\big]\le 7W/n^4 .
+\]
+This follows by bounding the change of the two diagonals and both cross terms, even if the phase rotates arbitrarily fast.
+
+Split each remaining traffic between adjacent grid points with mean bias equal to the original capped bias. This preserves traffic and net flows. The step in $t$ is at most $n^{-12}/(1-P^2)\le h$. The squared affine expression for $C$ is convex in $p$, so this step cannot decrease it. The entropy increase is at most $2h$ times post-cap traffic, since $\sum Wp$ is preserved for each split and $t$ increases by at most $h$. In $L_y$ the diagonal terms are affine in $p$ and the phase coefficient $\operatorname{sech} t\,\ee^{\ii yt}$ has derivative bounded in modulus by $1+|y|$. Combining both steps,
+\begin{align}
+ m_{\rm grid}&\le m+(1-m)/n+2q/n^8,\quad
+ s_{\rm grid}\le s+4qh, \label{costs}\\
+ \text{loss in the fixed movie test}&\le 7qh+2q(1+n)h.\label{caploss}
+\end{align}
+In \eqref{costs} one can evaluate the difference at the bounded optimizer of the new finite clock. Merging marks with identical data leaves both quadratic forms unchanged.
+
+\subsection{All coefficients and constraints}
+
+For rational input $m,s$ use the following program. Its variables are $\mu_i\ge0$ for $i\in\mathcal D_n$ and $W_{ijp}\ge0$ for all ordered pairs (including $i=j$) and $p\in\mathcal P_n$. Each triple represents one paired channel. Define outgoing flow
+$r_i=\sum_{j,p}(a_+W_{ijp}+a_-W_{jip})$ and incoming flow by exchanging $a_\pm$. Require
+\begin{equation}
+ \sum_i\mu_i=1,\qquad r_i=\text{incoming flow at }i,\qquad r_i\le2q\mu_i .
+ \label{rows}
+\end{equation}
+A zero-mass site carries no flows. For each site or channel define the real constants
+\begin{align}
+ A_i &=\sum_k\omega_k(2\Re v_{ik}-|v_{ik}|^2),\nonumber\\
+ B_{ijp}&=\sum_k\omega_k L_{y_k}(v_{ik},v_{jk};p),\qquad E_p=2p\operatorname{atanh}p .
+\end{align}
+Use rational approximations marked with hats of absolute error at most $h$ per constant. These can be obtained with interval arithmetic to width below $h$ followed by a rational midpoint. Put
+\[
+ e_m=1/n+2q/n^8,\qquad e_s=6qh,\qquad
+ \mathcal H_n=\{0,1/n^2,\ldots,1\}^{|\mathcal D_n|}.
+\]
+The program for $L_n$ is
+\begin{align}
+ L_n={}&\max_{\mu,W}\left(\sum_i\mu_i\widehat A_i-\sum_{ijp}W_{ijp}\widehat B_{ijp}\right),\label{lpobj}\\
+ &\text{subject to \eqref{rows},}\quad \sum_{ijp}W_{ijp}\widehat E_p\le s+e_s,\nonumber\\
+ &\sum_i\mu_i(2u_i-u_i^2)-2\sum_{ijp}W_{ijp}(a_+u_i-a_-u_j)^2\le m+e_m
+ \qquad(u\in\mathcal H_n).\label{lprows}
+\end{align}
+The clock tests and the movie words are fixed numbers, so these are linear constraints and a linear objective. There is no search over topologies, node coordinates or unknown test values outside the finite program. The polytope is compact since $\sum W\le2q$. The projection of the three-site ring proves feasibility by \eqref{costs} and the entropy rounding allowance $2qh$. If $m,s$ are supplied as computable reals, use rational upper endpoints within $h$ of the data in the right sides. All subsequent bounds allow this extra error.
+
+\subsection{Two-sided certificate from one value}
+
+Define
+\begin{align}
+ r_n&=(1+2q)h,\qquad
+ D_n=2/n+2(1+2q)h+7qh+2q(1+n)h+r_n,\nonumber\\
+ e_n&=h+\max\{e_m+(1+4q)h,\ e_s+2qh\},\quad
+ \beta_n=e_n/(\delta+e_n),\label{errors}
+\end{align}
+where $\delta$ is from Lemma~\ref{lem:calib}.
+
+\begin{thm}[A finite modulus for the sharp ceiling]\label{thm:LP}
+For all $M>1$, both the finite-chain supremum and the joint supremum \eqref{sup} belong to
+\begin{equation}
+ \boxed{\quad
+ (1-\beta_n)\max(0,L_n-r_n-1/n)
+ \ \le\ \mathcal B(x,s)\ \le\ \min(1,L_n+D_n).
+ \quad}\label{enclosure}
+\end{equation}
+Its width is at most $D_n+r_n+1/n+\beta_n$. The two suprema coincide and equal $\lim_{n\to\infty} L_n$. Intersecting all intervals up to $n$ and the analytic bounds yields nested enclosures. These conclusions do not assert equality for a diffusion-only supremum in the interior.
+\end{thm}
+
+\begin{proof}
+For the upper estimate start with any admissible process. Its block overlap is at least $b$. Quadrature, the fixed-word test, clipping and splitting lose at most the first four terms of $D_n$ by \eqref{quad}, \eqref{wordloss} and \eqref{caploss}. Coefficient rounding loses at most $r_n$. The resulting variables obey every constraint, so $L_n\ge b-D_n$.
+
+Conversely take a maximizing rational solution. Remove zero masses. Interpret the flows on the occupied sites as stationary marked rates, retaining loops temporarily. Replacing the hats by true coefficients changes the objective by at most $r_n$. At each frequency the optimal value dominates the word test. By \eqref{quad}, $b'\ge L_n-r_n-1/n$, and the entropy is at most $s+e_s+2qh+h$.
+
+For every real $u$, convexity of a square gives
+\[
+ 2C[u]\le2\sum W(a_+u_i^2+a_-u_j^2)=2\sum_i r_i u_i^2\le4q\mathsf M[u].
+\]
+Round the optimizing $0\le u_i\le1$ to the clock grid, extending by zero at unused sites. The loss at the stationary point is at most $(1+4q)h$. Hence $m'\le m+e_m+(1+4q)h+h$. Lemma~\ref{lem:calib} now gives the lower bound by irreducible finite chains with both data exact. Since $L_n-r_n-1/n\le1$, the stated width follows. At fixed interior data it tends to zero with an explicit $O((1+\delta^{-1})/n)$ bound. The required $n$ can be selected before solving. In particular a positive rational lower bound on $\delta$ suffices for computable inputs in the open region.
+\end{proof}
+
+A finite elementary operation count may be obtained by enumerating vertices of the rational polytope after removing dependent equality rows. There are at most $(2n^2+1)^{2n^2}$ sites and $(n^{12}+1)|\mathcal D_n|^2$ channels, and the clock alone uses $(n^2+1)^{|\mathcal D_n|}$ rows. Such a count is an existence bound, not a suggested computational scale. One may replace the clock rows by the single semidefinite constraint
+\[
+ \begin{pmatrix}\mathsf M+2C&\mu\\ \mu^\top&m+e_m\end{pmatrix}\succeq0
+\]
+without changing convergence, since the projected example obeys this stronger condition. The rational linear version avoids any accuracy assumption for semidefinite optimization.
+
+\section{Filling the interval with connected networks}\label{interval}
+
+There is a consequence for the original two-sided problem. Define $b_{\min}(m,1+s)$ by section II of the sharpness supplement of \cite{project}. In its notation it is the lower boundary of the convex hull of
+\[
+ \left(t,\frac1t,1-\sqrt{\frac{1-t}{1+3t}}\right),\qquad 0<t\le1,
+\]
+at the specified first two coordinates. That work shows it is the infimum for finite chains and diffusions at the interior data. Its attainment depends on the class.
+
+\begin{cor}[All intermediate values]\label{cor:interval}
+For $M>1$, every $b_*$ strictly between $b_{\min}(m,1+s)$ and $\mathcal B(x,s)$ is realized exactly by an irreducible finite labelled chain with precisely the prescribed $m,s$. In particular the closure of the range of finite chains at these data is the full interval. This statement makes no assertion of upper-end attainment.
+\end{cor}
+\begin{proof}
+Choose two finite irreducible networks at the same $m,s$ with values $b_-<b_*<b_+$. Their existence follows from the two infimum and supremum statements. The point $(m,s)$ lies in the open set
+$\mathcal O=\{0<m<1,\ s>1/m-1\}$. Choose three nearby points of $\mathcal O$ forming a triangle containing $(m,s)$ strictly inside it. At each vertex take its explicit three-state ring. Give the three rings a small total probability $\epsilon>0$ in the barycentric proportions of $(m,s)$. Distribute $1-\epsilon$ over the original two networks so that the full direct sum has overlap $b_*$. This is possible with positive weights by the strict inequalities and small $\epsilon$. All three coordinates are now exact at zero bridge strength.
+
+The map from the five weights with sum one to $(m,s,b)$ has derivative of rank three at this point. The three ring vertices supply two independent directions after projection to $(m,s)$ and the difference of the two original networks supplies a nonzero vertical direction. Add a balanced bridge of flow $\eta$ per direction along a tree on the five components. The map is continuously differentiable near zero bridge strength. For the movie, all matrices $\mathsf M+K_y$ at zero are bounded below uniformly in $y$ by the positive minimum vertex mass. The phases are fixed since every component's flows scale together. Both the matrix entries and their weight derivatives are uniformly bounded in $y$, so the resolvent and its derivative pass through the integral. The clock is a single coercive matrix inverse. One can extend the algebraic bridge coefficients to small signed $\eta$ for this local argument. Freezing one weight coordinate and solving for three independent coordinates by the implicit function theorem keeps the entire triple fixed. At small positive $\eta$ the weights stay positive and all components are connected by actual reversible channels.
+\end{proof}
+
+For a concrete instance take $x=1$, $s=4$, with $\lambda=1$. The ring has $z\simeq1.91500805$ and clockwise and counterclockwise rates about $1.06755793$ and $0.02317590$. The error on this ring exceeds $24\%$. To see directly that $24\%$ is inside the interval, take the equal-mass two-point distribution at $t=(1\pm\sqrt{2/5})/3$. Its arithmetic mean is $1/3$ and its mean reciprocal is five. Its mean last coordinate on the curve above is below $0.40$ (bound the respective square roots below by $0.79$ and $0.41$). By the preceding corollary a connected finite motor with exactly $24\%$ error exists. We use the convex-hull distribution only to locate the target. A two-point distribution does not by itself describe the required connected chain.
+
+Finally $\mathcal B(2m/(1-m),s)$ is jointly concave and nondecreasing in $(m,s)$ on $\mathcal O$. Indeed $\mathcal O$ is convex, and taking a direct sum of two nearly optimal finite systems preserves the convex combination of their triples. Lemma~\ref{lem:calib} converts the sum to an irreducible approximating sequence and also gives monotonicity. Bounded concavity implies local Lipschitz continuity in the interior. These claims concern the coordinate $m$. An arbitrary nonlinear change of clock coordinates need not preserve concavity.
+
+\subsection{A minimal example at exactly 24 percent}\label{witness}
+
+The preceding existence argument can be made explicit with just two sites for the example $x=1,s=4,b_*=12/25$. Take channel A oriented from 0 to 1 with half-affinity $h$ and channel B oriented from 1 to 0 with half-affinity $4h$. Let $p=\tanh h,\ q=\tanh(4h)$ and give them each net flow $J=2/(5h)$. Thus $s=2J(h+4h)=4$. A channel of bias $v$ has flows $J(1\pm v)/(2v)$. Divide each by its own departure mass to obtain the rates. Put
+\begin{align}
+ A&=\tfrac J2(p^{-1}+p+q^{-1}+q),\quad
+ B=\tfrac J2(p^{-1}-p+q^{-1}-q),\quad r=\tfrac J2(p^{-1}+q^{-1}),\nonumber\\
+ D&=\frac{2A-A^2+B^2}{6(A-B)-2},\qquad
+ u=(1-\sqrt{1-4D})/2,\qquad \mu=(u,1-u).
+ \label{twopar}
+\end{align}
+Here $A,B$ denote scalar entries, while roman A and B identify the channels. With this mass the clock matrix has diagonal entries $u+A,1-u+A$ and off-diagonal $-B$. Thus
+\[
+ m=\frac{D+A-2(A-B)D}{D+A+A^2-B^2}=\frac13.
+\]
+The movie error admits a one-dimensional formula. Define $c=J/(2\sinh h)$, $d=J/(2\sinh(4h))$, $l=D+r$ and $j=Jr$. The tilted matrix has diagonal $u+r,1-u+r$ and upper off-diagonal $-c\ee^{\ii yh}-d\ee^{-4\ii yh}$. Its determinant is $X-Y\cos(5hy)$ with
+\[
+ X=l+j\coth(5h),\qquad Y=j/\sinh(5h),\qquad
+ \Delta=\sqrt{X^2-Y^2}=\sqrt{l^2+2lj\coth(5h)+j^2}.
+\]
+Set $\eta=Y\ee^{-5h}/(X+\Delta)$ and $L_k=(\ee^{-kh}+\eta\ee^{kh})/(1-\eta)$ for $0\le k\le5$. The Poisson expansion of the inverse determinant integrates $\cos(khy)$ to $L_k/\Delta$ against $\gamma$, with the inverse determinant as weight. The numerator of the quadratic inverse yields
+\begin{align}
+ b&=\frac{[D+r(1-2D)]L_0+2D(cL_1+dL_4)}{\Delta}
+    =1-\frac{J(2D+r)}{\Delta}.
+ \label{twob}
+\end{align}
+The simplification uses $cL_1+dL_4=rL_0-J$ and $lL_0=\Delta-j$.
+
+The code \texttt{witness.py} brackets a crossing of $b=12/25$ between $0.53$ and $0.54$. After 200 rational bisections the final endpoints have certified opposite signs by both expressions in \eqref{twob}. Over their whole interval the denominator of \eqref{twopar} is positive and $0<D<1/4$, so continuity proves existence. No uniqueness assumption is required. The resulting $h$ is about $0.5301193452$, with mass $u\simeq0.2525268476$. The rates in the order A forward, A reverse, B forward, B reverse are about
+\[
+ (4.5713963821,\ 0.5349399420,\ 1.0242060385,\ 0.0436367223).
+\]
+The saved rational endpoints in \texttt{two\_states.json} specify intervals, while the exact model uses a root and \eqref{twopar}. The rounded rates alone do not impose exact equality. Two states are minimal because one site has no admissible channel. A single reciprocal channel between two sites is reversible, so the two visible channels are also minimal. Combining the labels would erase all entropy in this model.
+
+\section{Implementation and independent checks}\label{impl}
+
+\subsection{Analytic enclosures}
+
+The table \texttt{bounds.csv} is the numerical source for the first two plots. It gives 242 distinct rational pairs. For each, \texttt{certify.py} evaluates $R,U_0,U_J,U_G,U_C,U_V,U_P,U_F,U_N$ and $U_T$. The second choice $T_0=M+4/3$ in $U_N$ has column code H. The other codes are the subscripts. The upper bound is the smallest of the nine priced tests. The following percentage endpoints are rounded outwards from that table. The data column $s$ follows from $2M/x$.
+\begin{table}[h]
+\centering
+\caption{Enclosures for $50\mathcal B$ in percent. The lower endpoint is from the feasible three-site ring. The last column identifies the active upper test.}
+\begin{tabular}{rrrrrc}
+\toprule
+$x$ & $M$ & $s$ & Lower (\%) & Upper (\%) & Test\\
+\midrule
+$1/4$ & $3/2$ & $12$ & 9.78802655 & 9.90186005 & T\\
+$1$ & $10001/10000$ & $10001/5000$ & 21.13392953 & 21.13649517 & C\\
+$1$ & $3/2$ & $3$ & 24.13567119 & 24.73156141 & T\\
+$1$ & $2$ & $4$ & 24.73591739 & 24.89642114 & T\\
+$1$ & $4$ & $8$ & 24.99578580 & 24.99787907 & T\\
+$2$ & $3/2$ & $3/2$ & 32.26515269 & 33.05319420 & H\\
+$10$ & $3/2$ & $3/10$ & 44.86232728 & 45.23849993 & P\\
+$100$ & $3/2$ & $3/100$ & 49.42541055 & 49.43605738 & J\\
+\bottomrule
+\end{tabular}
+\label{table}
+\end{table}
+
+The generation pass at 352-bit Arb working precision brackets the roots $z,w=Z_*(M+s),a$ and, if needed, $2\theta/\pi$ by 172 rational bisections with certified signs. It rounds the resulting bounds outwards in base ten. Exact rational comparison of upper endpoints selects a candidate, then disjoint balls certify the choice. A separate reader uses 472-bit arithmetic to check the rational root brackets, the Poisson series summed geometrically, the original hyperbolic expression for $V$, the complementary angle for $U_C$, and polynomial-exponential moments of \eqref{tvar} instead of the expanded expression. It verifies inclusion in all published intervals, including gap and width, and rejects twelve single-field corruptions. Counts for the active tests are C 69, J 24, P 18, H 1, T 130. All lower numbers bound the supremum from below. They need not bound each individual model from below.
+
+The symbolic checks in \texttt{algebra.py} verify 22 identities, including the ring, clipping, splitting, the matrix factorization on a noncommuting pair and the profile constants. The two exact fractions in section~\ref{profile} are checked by polynomial moments over the half-line. The numerical tests below have a different purpose and cannot establish universal inequalities.
+
+\subsection{Finite programs at two different scales}
+
+\begin{figure}[t]
+ \centering
+ \includegraphics[width=.90\linewidth]{finite_programs.pdf}
+ \caption{(a) The proved width of the full hierarchy, capped at one. Curves are evaluated from \eqref{errors} alone. (b) Six solved restrictions at $m=1/2,s=2$. The LP uses relaxed budgets. Its raw objective can exceed the ring. Only the corrected lower values apply to the full problem. The feasible ring gives a stronger lower bound here.}
+ \label{programs}
+\end{figure}
+
+The code \texttt{program.py} gives lazy column and constraint generators and the exact rational error budget. At $n=2$ the unit disk already contains 49 grid points, hence $49^4=5\,764\,801$ words before the edge variables are formed. The full program was not materialized. At $m=1/3,s=4$ the a priori width for $n=4096$ is below $0.004382$ in $b$. This width is a theorem about what a full solution would achieve. The table above uses only the analytic enclosures.
+
+For a tractable unit test we keep one or two specific words, drawn from ring responses rounded toward zero, and a small set of grid biases. All clock rows for the retained sites are used. Such a solution extends by zero to the other sites, so its objective $L_{\rm sub}$ is at most $L_n$. The left side of \eqref{enclosure} remains valid with $L_{\rm sub}$ substituted for $L_n$. The right side cannot be inferred this way. At $(m,s)=(1/2,2)$ each example has 7 or 27 variables and between 105 and 10206 constraints, including equality rows but excluding variable signs. A floating-point linear optimizer locates a basis. Exact rational elimination reconstructs the primal and dual, including any zero columns needed to complete a degenerate basis. We verify all constraints, nonnegativity, and matching primal and dual costs in rational arithmetic, then reread the saved sparse solutions. The input words, biases, and exact values are in \texttt{programs.json}. These six rational optima refer only to the displayed restrictions. Their columns change with $n$. They are not a nested approximation.
+
+\subsection{Numerical tests with independent formulas}
+
+\texttt{audit.py} uses seed 151221. We explicitly separate these floating-point residuals from the directed enclosures.
+\begin{itemize}
+\item On 32 noncommuting Hermitian pencils of dimensions two through six, a stable Schur subspace gives $D$, a Lyapunov solve gives $R_1$, and direct integration checks the convolution with $a=0.99$. The maximum Frobenius residual was below $1.3\times10^{-14}$.
+\item On 48 nonuniform rings the code composes the two successive resolvents. Independent differentiation of the signed jump-count generator through order two gives maximum errors below $8\times10^{-16}$ for the sampled tilted law and $7\times10^{-14}$ for the stopped second moment.
+\item On 60 systems with duplicate sites and near-one biases, the code groups sites, applies the cap, splits traffic and lifts self events to two sheets. It tests the inequalities pointwise. The lift changes the three coordinates (sampled $F$ for the third) by less than $3.1\times10^{-14}$. Twelve balanced-bridge examples recover $m=1/2,s=2$ with maximum absolute residual below $10^{-15}$ on these runs.
+\end{itemize}
+
+\texttt{networks.py} uses seed 5177 for 3000 additional nonuniform examples on two to six sites. Groups 0, 1 and 2 respectively use one directed cycle with reciprocal edges, add a second such cycle, or add a balanced channel. Parallel channels remain distinguishable. Each input lists $h$, masses, and tuples $(i,j,l,J)$. For $l>0$, $t=lh$ and $J$ is the net flow. For $l=0$, $J$ is the flow \emph{in each direction}. Folding the Cauchy measure modulo $2\pi$ after the change $\theta=hy$ gives the Poisson weight $\sinh h/(\cosh h-\cos\theta)$. Independent midpoint resolutions 128 and 512 differed by at most $9\times10^{-16}$ in these runs. No case exceeded its matched ring at a tolerance of $10^{-11}$. The largest observed $b-R$ was about $-6.84\times10^{-9}$. Resolution agreement is not a rigorous quadrature error estimate. This search neither proves uniform-ring optimality nor excludes better topologies. The finite construction and the analytic bounds do not rely on the search.
+
+\section{Scope for reuse}
+
+The comparison in \cite{project} is a crucial input. Current-only optimization \cite{hyper}, general clock inference \cite{clocks}, and classification with other decision rules \cite{class} have distinct feasible sets. The full labelled movie convention gives the conditional contraction, the sign identity, and the ability to label entire pieces. A hidden jump type, a clock with even increments or a path-dependent stopping rule can break these reductions. The present ceiling is an effective limit with explicit error bounds. The global shape of its maximizing sequences at intermediate $M$, a simple closed form there and the sharp high-price prefactor remain open.
+
+\begin{thebibliography}{9}
+\bibitem{project} Project item 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, main text, proofs and supplement on sharpness (2026). The guide links the original files.
+\bibitem{hyper} D. M. Busiello and C. E. Fiore, \href{https://arxiv.org/abs/2205.00294}{Hyperaccurate bounds in discrete-state Markovian systems} (2022).
+\bibitem{clocks} K. Prech \emph{et al.}, \href{https://arxiv.org/abs/2406.19450}{Optimal time estimation and the clock uncertainty relation for stochastic processes} (2025).
+\bibitem{exchange} A. M. Timpanaro, G. Guarnieri, J. Goold, and G. T. Landi, \href{https://arxiv.org/abs/1904.07574}{Thermodynamic uncertainty relations from exchange fluctuation theorems} (2019).
+\bibitem{inv} D. S. P. Salazar, \href{https://arxiv.org/abs/2211.05878}{Thermodynamic uncertainty relation from involutions} (2022).
+\bibitem{class} Y. Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers} (2026).
+\end{thebibliography}
+\end{document}
