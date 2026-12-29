@@ -1,0 +1,28 @@
+{
+ "rejected": [
+  "four z",
+  "four shift",
+  "four scale",
+  "four eta",
+  "variable4 scale",
+  "variable4 alpha",
+  "variable4 parameters",
+  "src",
+  "level",
+  "k_forward",
+  "k_reverse",
+  "mass",
+  "half_scores",
+  "groups",
+  "conditional_hi",
+  "missing last row",
+  "tail",
+  "error percent",
+  "signed trial mass",
+  "lattice index",
+  "local multiplier",
+  "inflated finite lower bound",
+  "swapped continuum endpoints"
+ ],
+ "count": 23
+}

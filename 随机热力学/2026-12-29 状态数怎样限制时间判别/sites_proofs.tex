@@ -1,0 +1,807 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How many states does a time-direction detector need? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Opt}{B_*}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\sbar}{\overline w}
+\newcommand{\gam}{\dd\gamma}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\nH}[1]{\|#1\|_{\cH}}
+\newcommand{\cost}{\mathcal E}
+\begin{document}
+\title{How many states does a time-direction detector need?\\[2pt]
+\large Proofs and constructions for a fixed activity budget}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+With complete jump records and a fixed expected number of jumps and mean entropy, we compare fully observed simple networks to networks with distinguishable parallel channels. A spectral comparison solves the three-site problem and all connected networks with only one cycle for every positive duration. A four-site design with five edges improves strictly. Both counts are minimal. The excess optimal error for a simple network of $N$ sites is of order $N^{-2}$ at fixed positive data. A local rank problem gives the exact first improvement for short records. We solve it on every odd size and on four sites, where a nonuniform six-edge design is required to attain the leading coefficient. We also give a finite approximation with explicit errors at arbitrary duration and fixed size. Separate numerical checks include a two-sided enclosure of the four-site coefficient and direct evaluation of nonuniform generators.
+\end{abstract}
+\maketitle
+
+\section{The experiment and the two different size constraints}\label{problem}
+
+We work in the setting of item 16 \cite{source}. A movie records a stationary irreducible continuous-time Markov chain on $N$ states over a fixed duration $T$. Observers see all jump times and states. If a channel label is present, the label and its reverse are distinguishable. All states are even under time reversal, the rates are time independent and each present channel is reciprocal. There are no self jumps. Simple networks have at most one undirected channel between each pair of vertices. The hypotheses are forward and reversed playback at equal odds. With $S$ the stationary log likelihood ratio, the optimal error probability is $B/2$, where
+\begin{equation}
+ B=\E\min(1,\ee^{-S})=2\Pr(S<0)+\Pr(S=0).
+\end{equation}
+Write $\mu$ for the invariant probability vector. Normalize time by the mean jump rate $\Gamma$ so the duration is $x=\Gamma T$ and the sum of all directed stationary flows is one. Keep $x>0$ and the entropy per jump $m=\sigma/\Gamma>0$ fixed. At each edge $e$ orient the larger flow forward. Define
+\begin{align}
+ F_e^\pm&=\tfrac{w_e}{2}(1\pm\tanh t_e),\quad t_e=\tfrac12\log(F_e^+/F_e^-),\qquad
+ w=\sum_e w_e\delta_{t_e},\quad \sum_e w_e=1,\\
+ h(t)&=2t\tanh t,\qquad s(t)=\sech t,\qquad
+ m=\sum_e w_e h(t_e),\qquad v=h^{-1}(m).
+ \label{resource}
+\end{align}
+Thus $t_e$ is half a log ratio, not elapsed time. Conservation says the net flows $w_e\tanh t_e$ are a circulation. Conversely given these flows and any positive masses of sum one, division by the mass of the departing site gives the rates, with an overall factor $\Gamma$ in physical units. Write $r_i=\frac12\sum_{e\ni i}w_e$ for the normalized outgoing flow at site $i$, equal to its incoming flow.
+
+Let $B_N(x,m)$ be the infimum over simple irreducible $N$-site chains, $N\ge3$. Let $\Opt(x,m)$ allow any finite size and let $B_{\rm hom}$ be the overlap of the homogeneous biased ring with a single strength $v$ and total rate one at each site. We compare these quantities with the labelled problem where the number of channels at each pair may be any finite number. All infima fix $x,m$ in every approximating model.
+
+\subsection{The reduction from item 16 and its equality condition}
+
+For a finite signed measure $\nu$ on $\R$ use $\widehat\nu(q)=\int\ee^{\ii qt}\dd\nu(t)$ and $\gam=\dd q/[\pi(1+q^2)]$. Set
+\begin{align}
+ R_i&=\sum_{e:\,i\to j}\frac{w_es(t_e)}2\delta_{t_e}
+     +\sum_{e:\,j\to i}\frac{w_es(t_e)}2\delta_{-t_e},\qquad
+ \sbar=\sum_i R_i,\\
+ \ind_x(w)&=\int\ee^{x(\widehat{\sbar}(q)-1)}\gam.
+ \label{independent}
+\end{align}
+The sum $\sbar$ puts half the tilted traffic at each sign. At $t_e=0$ choose either orientation. Define $K_q$ on the space with inner product $\sum\mu_i\bar f_i g_i$ through the Hermitian form
+\begin{equation}
+ \ip{f}{K_q f}_\mu=\sum_{e:i\to j}
+ \left|\sqrt{F_e^+}f_i-\ee^{\ii qt_e}\sqrt{F_e^-}f_j\right|^2 .
+ \label{generator}
+\end{equation}
+Stationarity cancels the residence terms from the likelihood. The tilted path identity and the Fourier representation of $\ee^{-|t|}$ give
+\begin{equation}
+ B=\int\ip{\one}{\ee^{-xK_q}\one}_\mu\gam\ge
+ \int\ee^{-x\ip{\one}{K_q\one}_\mu}\gam=\ind_x(w)
+ \label{comparison}
+\end{equation}
+by scalar Jensen in the spectral measure at $\one$ \cite{source}. In particular $\mu_i(K_q\one)_i=r_i-\widehat R_i(q)$ and $\ip{\one}{K_q\one}_\mu=1-\widehat{\sbar}(q)\in[0,2]$. Both the zero-jump and the return-to-tie events are included.
+
+Equality requires and suffices that $K_q\one$ is constant in space for all $q$ by continuity and strict convexity. Uniqueness of finite Fourier transforms then says that for each positive strength $t$ used with total traffic $w(t)$, every site has
+\begin{equation}
+ \sum_{\substack{e:i\to j\\t_e=t}}w_e=
+ \sum_{\substack{e:j\to i\\t_e=t}}w_e=\mu_i w(t).
+ \label{equality}
+\end{equation}
+The atom at zero places no further condition on the balanced edges. Hence $n$ distinct positive strengths require at least $2n+1$ sites on a simple equality network. At that size every colour has one entering and one leaving edge per site. Its edges form disjoint directed cycles and the masses are equal along each such edge, hence uniform by connectedness. Conversely any such colouring at equal masses with traffic $w(t)/N$ on edges of each colour realizes equality. In particular steps $\pm j$ on $\mathbb Z/N$ for $1\le j\le n$ work for every $N\ge2n+1$. The positive colours can be assigned so the unit step has positive rate. These claims concern equality for a supplied law supported on positive strengths. A balanced part would require additional free edges at the minimum size.
+
+In labelled networks two states suffice for every finite strength law: for each positive strength use two oppositely oriented channels, each with half its total traffic, and equal masses. A balanced part can use one more channel. On $N\ge3$ states overlay the colour cycles on a single directed ring, keeping labels distinct. Thus at any prescribed labelled size $N\ge2$ the infimum is $\Opt$. It is unattainable with finitely many channels by the non-atomicity below. If the labels are erased the observation law changes. In particular a two-site process observed without labels is reversible.
+
+\subsection{Inputs on the unrestricted optimum}
+
+We use the density theorem of \cite{source} for the problem over all probability laws $w$ on $[0,\infty)$ with $\int h\,\dd w=m$. It states that $\Opt=\ind_x(w_*)$ for a unique law $w_*$ supported on a compact subset $K$ of $(0,\infty)$ with bounded Lebesgue density $f_*$. It supplies the variational inequality
+\begin{equation}
+ D_*(t)+\lambda h(t)\ge C,\qquad
+ D_*(t)=s(t)\int\cos(qt)\ee^{x(\widehat{\overline w_*}(q)-1)}\gam,
+ \label{obstacle}
+\end{equation}
+with equality on $K$ and $\lambda>0$. We only need positive density on a measurable set of positive length, which follows from $\int f_*=1$. No single-interval assertion is assumed. The score $\ind_x$ is the overlap for independent signed observations at Poisson count $x$. A discrete law with $n$ positive atoms is realized on $2n+1$ sites as above. These statements, including the density theorem, are prior inputs. A bound on atom count alone would allow $\binom N2$ atoms in a simple $N$-site network. It misses the rate derived next.
+
+\section{A sharp order at any fixed pair of budgets}\label{gap}
+
+\begin{thm}[Size penalty]\label{size}
+For every fixed $x,m>0$ there are constants $0<c_{x,m}\le C_{x,m}<\infty$ independent of the number of sites such that
+\begin{equation}
+ \frac{c_{x,m}}{N^2}\le B_N(x,m)-\Opt(x,m)\le\frac{C_{x,m}}{N^2},\qquad N\ge3 .
+ \label{sizeeq}
+\end{equation}
+The lower bound remains valid with $N$ replaced by one plus the maximum number of incident labelled channels. The constants are not asserted to be uniform at short or long durations.
+\end{thm}
+
+\subsection{A local remainder in the replacement inequality}
+
+For a signed measure $\xi$ define its squared norm
+\begin{equation}
+ \nH{\xi}^2=\int|\widehat\xi|^2\gam=\iint\ee^{-|t-u|}\dd\xi(t)\dd\xi(u)
+ =\sup_{f\in H^1(\R)}\left\{2\int f\dd\xi-\tfrac12\int(f^2+f'^2)\dd t\right\}.
+ \label{norm}
+\end{equation}
+For the last identity take real tests. The kernel is the Green function of $(1-\partial^2)/2$, so its convolution with the measure attains the supremum. In particular the dual bound for one test is $\nH{\xi}^2\ge 2(\int f\dd\xi)^2/\int(f^2+f'^2)$. Write
+\begin{equation}
+ \xi_i=(r_i-\mu_i)\delta_0-R_i+\mu_i\sbar.
+ \label{xi}
+\end{equation}
+
+\begin{lem}[Local spectral cost]\label{spectral}
+For each network
+\begin{align}
+ B-\ind_x(w)&\ge\frac{x^2\ee^{-2x}}2
+       \sum_i \frac{\nH{\xi_i}^2}{\mu_i+2xr_i},\label{local}\\
+ B-\ind_x(w)&\le\frac{x^2}2\sum_i\frac{\nH{\xi_i}^2}{\mu_i},\label{localup}\\
+ \ind_x(w)-\Opt&\ge\frac{x^2\ee^{-2x}}{2}\nH{\sbar-\overline w_*}^2.\label{glob}
+\end{align}
+\end{lem}
+\begin{proof}
+At a frequency $q$ put $a=\ip{\one}{K_q\one}_\mu$. For $z\ge0$ Taylor's formula with integral remainder gives
+\[
+ \ee^{-xz}-\ee^{-xa}+x\ee^{-xa}(z-a)
+ =x^2(z-a)^2\int_0^1(1-u)\ee^{-x[(1-u)a+uz]}\dd u.
+\]
+The integral is at most $1/2$. It is at least $\ee^{-2x}/[2(1+xz)]$ since $0\le a\le2$ and $\int_0^1(1-u)\ee^{-yu}\dd u\ge1/[2(1+y)]$ for $y\ge0$. The latter follows from $y^2-2+2(1+y)\ee^{-y}\ge0$ by differentiation. Insert the spectral measure at $\one$. The linear term integrates to zero. The form bound $K_q\le2\operatorname{diag}(r_i/\mu_i)$ follows by the squared triangle inequality on \eqref{generator}. Inverse order for $I+xK_q$ now gives \eqref{local} because the $i$th residual $(K_q-a)\one$ is $\widehat\xi_i/\mu_i$. Using the upper remainder gives \eqref{localup}. Finally the exponential in \eqref{independent} has second derivative between $x^2\ee^{-2x}$ and $x^2$ as a function of $\widehat{\sbar}\in[-1,1]$. The first variation at $w_*$ is nonnegative by \eqref{obstacle}. This gives \eqref{glob}. The denominators in \eqref{local} are essential when a few sites become arbitrarily fast.
+\end{proof}
+
+\subsection{Proof of the lower bound in Theorem~\ref{size}}
+
+Write $d_i=\mu_i+2xr_i$, $\zeta_i=(r_i-\mu_i)\delta_0-R_i+\mu_i\overline w_*$. By the triangle inequality, $d_i\ge\mu_i$ and $\sum_i\mu_i=1$,
+\begin{equation}
+ B-\Opt\ge\frac{x^2\ee^{-2x}}4\sum_i\frac{\nH{\zeta_i}^2}{d_i}.
+ \label{localstar}
+\end{equation}
+Choose $0<A<D$ covering the positive support and $c>0$ so that $\overline w_*$ has density at least $c$ on a measurable subset $E$ of $[A,D]$ of length $l>0$. Let $d$ be the maximum incident channel count. At a site $i$ take the distance to the two endpoints and to all atoms of $R_i$ in $[A,D]$, extended by zero outside the interval. Call this $H^1$ test $f_i$. It has $\int(f_i^2+f_i'^2)\le (D-A)[1+(D-A)^2]$ and $\int f_i\dd\zeta_i\ge c\mu_i\int_E f_i$. The union of radius $l/[4(d+2)]$ neighbourhoods of the test zeros has length at most $l/2$ inside the interval. Thus $\int_E f_i\ge l^2/[8(d+2)]$. The dual bound in \eqref{norm} and $\sum_i\mu_i^2/d_i\ge1/(1+2x)$ give
+\[
+ B-\Opt\ge\frac{x^2\ee^{-2x}c^2 l^4}{128(1+2x)(D-A)[1+(D-A)^2](d+2)^2}.
+\]
+Since $d\le N-1$ for simple networks, this proves the lower order. The argument uses local availability of signed jumps. It does not count the total number of edges.
+
+\subsection{A constructive upper bound}
+
+Partition $[A,D]$ into $k$ intervals of width $\Delta=(D-A)/k$. In each occupied interval replace $w_*$ by a mixture on the first and last support points of its restriction, matching both mass and mean $h$. Use the closure of the interval for those support points. Both belong to $K$. A single point suffices if the two coincide. The new law $w_k$ has at most $2k$ positive atoms. It has no first-order loss because the affine contact condition \eqref{obstacle} is exact at every chosen point.
+
+For a test $f\in H^1$, put $g(t)=s(t)(f(t)+f(-t))/2$ and let $M_j$ be the mass of cell $j$. Cellwise cancellation gives
+\[
+ \left|\int f\,\dd(\overline w_k-\overline w_*)\right|
+ \le\sum_j M_j\sqrt\Delta\,\|g'\|_{L^2(I_j)}
+ \le\sqrt{\|f_*\|_\infty}\,\Delta\|g'\|_{L^2([A,D])}.
+\]
+Here $\sum M_j^2\le\|f_*\|_\infty\Delta$ and $\|g'\|_{L^2([A,D])}\le\|f\|_{H^1(\R)}$ by boundedness of $s,s'$ and disjoint positive and negative intervals. Thus the squared norm is at most $2\|f_*\|_\infty\Delta^2$. The second derivative upper bound in Lemma~\ref{spectral} now gives $\ind_x(w_k)-\Opt\le x^2\|f_*\|_\infty\Delta^2$. Use a ring with these colours and $k=\lfloor(N-1)/4\rfloor$ when $N\ge5$. Increase the fixed constant to cover $N=3,4$ using the single-strength ring. This finishes the proof of Theorem~\ref{size}.
+
+The same proof gives order $n^{-2}$ for the independent problem with at most $n$ strengths at every fixed $x,m$. There one applies the distance test directly to \eqref{glob}. The argument for network size is stronger because a dense simple graph has order $N^2$ different available edges. The equality construction costs order $N$ sites for order $N$ strengths.
+
+\section{Short records and the ranks of incident edges}\label{short}
+
+Fix $m$ and define $u(z)=\tanh h^{-1}(z)$, $\kappa=-u''(m)>0$ and
+\begin{equation}
+ d=\tanh v+v\sech^2v,\qquad b=\frac{u'(m)}{2\kappa}=\frac{d^2}{2},\qquad
+ C_m=\frac{u'(m)^2}{24\kappa}=\frac{\sech^2 v\,d}{48}.
+ \label{constants}
+\end{equation}
+The unrestricted leading saving $B_{\rm hom}-\Opt=C_m x^3+O_m(x^4)$ and the factor $1-1/n^2$ with $n$ independent strengths are from \cite{source}. We find which part survives at a fixed number of states.
+
+Consider an orientation of a simple graph on at most $N$ sites and nonnegative edge weights $a_e$ of total one. Require a circulation,
+\begin{equation}
+ \sum_{e:i\to j}a_e=\sum_{e:j\to i}a_e=\pi_i .
+ \label{circ}
+\end{equation}
+In sums involving a specified vertex the other endpoint is free. Ignore vertices of zero weight. Put the edges in an arbitrary strict total order. At the tail $i$ of $e$ rank it among outgoing edges, and at the head $j$ among incoming edges. Use signed weighted midranks
+\begin{equation}
+ R_i^+(e)=\frac{\sum_{f<e:\,i\to\cdot}a_f-\sum_{f>e:\,i\to\cdot}a_f}{\pi_i},
+ \quad R_j^-(e)=\frac{\sum_{f<e:\,\cdot\to j}a_f-\sum_{f>e:\,\cdot\to j}a_f}{\pi_j},
+ \quad R_e=\frac{R_i^+(e)+R_j^-(e)}{2}.
+ \label{ranks}
+\end{equation}
+For a zero-weight edge its contribution to the following score is zero. Define
+\begin{equation}
+ \boxed{\qquad \eta_N=\max_{\text{orientation, order, circulation}} 3\sum_e a_e R_e^2.\qquad}
+ \label{eta}
+\end{equation}
+The maximum exists by compactness: a disappearing vertex affects only edges of vanishing weight, with ranks bounded by one. The finite list of orders and orientations and rational functions on the nonzero faces reduce this to a finite real algebraic optimization for any $N$. For example a decision threshold for $\eta_N$ is given by polynomial inequalities after clearing the positive denominators separately on each support. All quantities in \eqref{eta} are independent of $m$.
+
+\begin{thm}[Short-time design]\label{shortTh}
+For each fixed $N\ge3$ and $m>0$,
+\begin{align}
+ B_{\rm hom}-B_N(x,m)&=C_m\,\eta_N x^3+o_m(x^3), \label{shortmain}\\
+ \eta_{2k+1}&=1-1/k^2\qquad(k\ge1),\label{odd}\\
+ \eta_{2k+2}&<1-\tfrac12[k^{-2}+(k+1)^{-2}]\qquad(k\ge1).
+ \label{even}
+\end{align}
+An optimal leading design has costs $h(t_e)=m+xbR_e+O_m(x^2)$ on the positive-weight edges of a maximizing order and circulation. The formula describes optimal short-time families and imposes no assertion of finite-time optimality at nonzero $x$.
+\end{thm}
+
+\subsection{Control of disappearing edges}
+
+We detail the limit because small masses and arbitrarily fast states preclude a uniform Taylor expansion of the generator. Take any sequence with $x\downarrow0$ and $B\le B_{\rm hom}$, allowing an error $o(x^3)$ if needed. Pass to a subsequence of fixed graph and orientation, with limits of the finitely many masses and weights. Let $Z=h(t)$ under the traffic law, and define
+\begin{equation}
+ L(z)=u(m)+u'(m)(z-m)-u(z),\qquad
+ \ell=\E L(Z)=u(m)-\E u(Z).
+\end{equation}
+Strict concavity gives $L>0$ off $m$, quadratic growth there locally and linear growth at infinity. In particular $|u(z)-u(m)|^2\le C L(z)$ with $C$ depending on $m$. The independent one-jump loss relative to the single strength is $\ell$. The two-jump overlap is
+$1-\E u(Z)-\tfrac12\E|u(Z)-u(Z')|$,
+where $Z'$ is independent. The largest strength decides on two observations with random tie breaking. For $j\ge3$ the difference in overlaps is bounded by $Cj\sqrt\ell$. Indeed replace the observations one at a time, coupling the signs. The sign mismatch probability is bounded by $|u(z)-u(m)|/2$ and the change of the bounded likelihood loss at a matched sign is controlled by a constant times the same difference, using the local inverse at $m$ and boundedness outside. Therefore \eqref{comparison} gives
+\[
+ x\ell\le Cx^2\sqrt\ell+o(x^3),\qquad \ell=O(x^2).
+\]
+This is the tightness argument for the independent problem in \cite{source}. In particular the variables $Y_x=(u(Z)-u(m))/(x u'(m))$ have bounded second moments and mean tending to zero. At every edge with positive limiting weight $a_e$ we may suppose $Y_x\to Y_e$ and $(h(t_e)-m)/x\to Y_e$. First absolute moments on all disappearing edges vanish by Cauchy--Schwarz. Thus $\sum_e a_eY_e=0$, and conservation gives \eqref{circ}. Define $Y$ with probabilities $a_e$ at $Y_e$, and let $G(Y)=\E|Y-Y'|$ for two independent copies. Poisson expansion and nonnegativity of $L$ on the disappearing edges imply
+\begin{equation}
+ \liminf\frac{\ind_x(w)-B_{\rm hom}}{x^3}
+ \ge\frac{\kappa}2\sum a_eY_e^2-\frac{u'(m)}4 G(Y).
+ \label{indlim}
+\end{equation}
+The same estimates give $\ind_x(w)\ge B_{\rm hom}-O(x^3)$. Thus the left side of \eqref{local} is $O(x^3)$, forcing $\nH{\xi_i}\to0$ for each $i$. In the weak limit the nonzero edge strengths are $v$ on positive-weight edges, and $\xi_i$ has the limit
+$(\pi_i-\lim\mu_i)[\delta_0-s(v)(\delta_v+\delta_{-v})/2]$.
+The kernel is bounded and continuous, so the norm convergence implies $\mu_i\to\pi_i$ for every site. In particular the limiting local distributions below use the true limiting stationary masses.
+
+\subsection{Local resolution at the moving strength scale}
+
+Let $F$ be the distribution function of $Y$, and $F_i^+$ and $F_i^-$ those of the edges leaving and entering site $i$, normalized by $\pi_i$, using their limiting weights $a_e$. Both weighted mixtures with weights $\pi_i$ equal $F$. We claim
+\begin{equation}
+ \liminf\frac{B-\ind_x(w)}{x^3}\ge
+ \frac{u'(m)}4\sum_i\pi_i\int_\R[(F_i^+-F)^2+(F_i^--F)^2]\,\dd y .
+ \label{localgini}
+\end{equation}
+
+To prove it put $\epsilon=x/h'(v)$. Near $v$ use coordinates $t=v+\epsilon y$, and near $-v$ use $t=-v-\epsilon y$. On these two windows, tested against fixed compactly supported functions of $y$, $\xi_i$ has respective limiting measures
+\[
+ \rho_i^\pm=\frac{\pi_i s(v)}2\,\dd(F-F_i^\pm).
+\]
+Atoms of disappearing edges have vanishing total mass. The atom at zero is outside both windows. For two real compactly supported smooth functions $g_\pm$, use the test equal to $\epsilon g_\pm(y)$ on the two windows and zero elsewhere in \eqref{norm}. After division by $\epsilon$ its derivative cost tends to $\frac12\sum_\pm\int(g_\pm')^2$ and the mass cost vanishes. For a compactly supported signed measure $\rho$ of total zero with cumulative function $A$, integration by parts yields
+\[
+ \sup_{g\in C_c^\infty}\{2\int g\dd\rho-\tfrac12\int(g')^2\}=2\int A^2.
+\]
+Indeed derivatives of such tests are dense in $L^2(\R)$, since an orthogonal function would be constant distributionally. We obtain
+\[
+ \liminf\frac{\nH{\xi_i}^2}{x}
+ \ge\frac{\pi_i^2 s(v)^2}{2h'(v)}
+ \int[(F_i^+-F)^2+(F_i^--F)^2].
+\]
+Insert this in \eqref{local} for $\pi_i>0$ and drop the nonnegative contributions of the remaining sites. Since $u'(m)=s(v)^2/h'(v)$ this is \eqref{localgini}. Using only tests on the two windows avoids any assumption that a small amount of very high entropy behaves regularly.
+
+For a law with cumulative function $F$, $G(F)=2\int F(1-F)$, by integrating the probability that independent observations straddle each point. Hence
+\[
+ G(F)-\sum_i\pi_i\int[(F_i^+-F)^2+(F_i^--F)^2]
+ =\tfrac12\sum_i\pi_i[G(F_i^+)+G(F_i^-)].
+\]
+Combining \eqref{indlim} and \eqref{localgini} gives the sharp limiting objective
+\begin{equation}
+ \mathcal L(a,Y)=\frac{\kappa}2\sum_e a_eY_e^2
+ -\frac{u'(m)}8\sum_i\pi_i [G(F_i^+)+G(F_i^-)].
+ \label{localcriterion}
+\end{equation}
+The pair advantage counts only comparisons between edges that can actually follow one another with opposite signs at a shared vertex.
+
+\subsection{Recovery and the rank optimization}
+
+For fixed connected positive circulation and centered bounded $Y$, set
+\begin{equation}
+ h(t_e)=m+xY_e+c(x),\quad
+ w_e=\frac{a_e/\tanh t_e}{\sum_f a_f/\tanh t_f},\qquad
+ \mu_i=\frac12\sum_{e\ni i}w_e .
+ \label{compile}
+\end{equation}
+The weighted mean cost has derivative one in the common shift $c$ at $(x,c)=(0,0)$ and derivative zero in $x$. Thus a unique smooth shift $c=O(x^2)$ near zero imposes the exact budget. The net flows are proportional to the original circulation and every escape rate equals one. All rates are strictly positive in both directions of the used channels. Equation~\eqref{indlim} is now an equality. For each local residual the masses in its positive and negative clusters are $O(x)$ after summation within each cluster, and there is no zero atom since $\mu_i=r_i$. Cross-cluster terms in \eqref{norm} are $O(x^2)$ by the factorization of the exponential kernel at separated arguments. Within each cluster, expand $\ee^{-\epsilon|y-z|}=1-\epsilon|y-z|+O(x^2)$ on a bounded interval. The constant term is $O(x^2)$. The identity $-\iint|y-z|\dd\rho(y)\dd\rho(z)=2\int A^2$ for a zero-mass limit recovers the lower estimate with equality. The matching upper bound \eqref{localup} proves \eqref{localcriterion} is attained to order $x^3$.
+
+A disconnected positive circulation is a mixture of connected ones. The rank objective below is linear in the total mass of each component, so a maximizing component suffices. Extra sites to reach exactly $N$ may be attached as a balanced path. For instance reserve total mass and traffic $\epsilon=x^5$ for the new sites and bridges, distribute each positively, scale the old masses and flows by $1-\epsilon$, and use mean cost $m/(1-\epsilon)$ on the original network. The probability of starting outside or crossing a bridge is $O(\epsilon+x\epsilon)$ by stationarity. Prior to a bridge crossing the original jumps have unchanged rates. Coupling gives an $o(x^3)$ change, and the small shift in cost preserves the expansion.
+
+Finally order the edges by increasing $Y$ with ties broken arbitrarily. Then the sum of the two local $G$ terms in \eqref{localcriterion} is $4\sum a_eR_eY_e$, and $\sum a_eR_e=0$. For any order the corresponding linear expression is bounded by that same sum of absolute differences. Thus minimizing over $Y$ and orders is an ordinary minimum over both choices, with no need to assume rank consistency beforehand. Completing the square gives $Y_e=bR_e$ and minimum $-3C_m\sum a_eR_e^2$. A maximizing order realizes equality since a better order for its selected values would contradict maximality. This proves \eqref{shortmain}.
+
+\subsection{Odd and even sizes}
+
+For a list with positive probabilities $p_j$ summing to one, the weighted second moment of its signed midranks is $(1-\sum_jp_j^3)/3$. This follows by partitioning $[0,1]$ into consecutive intervals of lengths $p_j$, projecting $2u-1$ to the constants on each interval. For $d_i^\pm$ positive outgoing and incoming counts, convexity therefore gives
+\begin{align}
+ 3\sum_e a_eR_e^2
+ &\le1-\tfrac12\sum_i\pi_i\sum_{\pm}\sum_{e\in i^\pm}(a_e/\pi_i)^3\nonumber\\
+ &\le1-\tfrac12\sum_i\pi_i[(d_i^+)^{-2}+(d_i^-)^{-2}].
+ \label{degree}
+\end{align}
+The first inequality is equality exactly when the two incident ranks of every positive edge agree. The second requires equal probabilities within each list. For simple graphs $d_i^++d_i^-\le N-1$, so equal or nearly equal degrees give the upper bounds in \eqref{odd} and \eqref{even}.
+
+At $N=2k+1$ use the complete cyclic orientation with forward displacements $1,\ldots,k$, equal edge weights, and order the edges first by displacement. Both ranks of each edge agree. This proves \eqref{odd}. In any equality design every vertex has $k$ incoming and $k$ outgoing edges. Equality of the weights at both ends propagates uniformity. Each rank thus forms a permutation of the vertices by directed edges. Conversely every such ranked decomposition attains the coefficient.
+
+At $N=2k+2$, equality in the degree estimate would require all pairs to be present and degree types $(k,k+1)$ and $(k+1,k)$ in equal numbers. Lists of lengths $k$ and $k+1$ with uniform weights have disjoint sets of signed midranks: equality would give $(2i-1)(k+1)=(2j-1)k$, impossible by parity. Thus every edge would have to go between opposite types. This contradicts completeness, since each type has $k+1\ge2$ sites. Compactness makes the inequality strict. Using a smaller odd graph gives the general lower bound $\eta_{2k+2}\ge1-1/k^2$.
+
+\section{The four-site extremum}\label{four}
+
+\begin{thm}[Four sites]\label{foursites}
+Let $z$ be the unique positive zero of
+\begin{equation}
+ 5z^5+45z^4+86z^3+86z^2+69z-35=0.
+ \label{quintic}
+\end{equation}
+Then
+\begin{equation}
+ \eta_4=\frac{3(1-z)(5z^3+11z^2+15z+1)}{8(1+z)^2(3+z)}
+ =0.31257734732212\ldots .
+ \label{fourval}
+\end{equation}
+Up to relabelling, every maximizing positive circulation has all six edges, with the flow proportions in \eqref{flows} and $p=r=(1-z)/2$. The ordering that attains it is unique on comparisons within the incident lists up to reversing all comparisons.
+\end{thm}
+
+\begin{proof}
+Positive edges of a circulation belong to directed cycles. With four sites the used subgraph is connected and strongly connected on its support. If there are just three used sites the score is zero. In the other case complete any missing comparisons between sites to a strongly connected tournament, assigning zero weight to the added edges. There are two vertices of outdegree two and two of outdegree one. Name the former $A,B$ with $A\to B$ and the latter $C,D$ with $C\to D$. The remaining directions are forced: $C$ already has its outgoing edge, so $A,B$ both point to $C$, then $D\to A$ and $B\to D$. Normalize the flow $D\to A$ to one for the moment. Both outgoing edges of $A$ and both incoming edges of $D$ carry total one by conservation. Write
+\begin{equation}
+ \begin{array}{c|cccccc}
+ e&AB&AC&BC&BD&CD&DA\\ \hline
+ (3+z)a_e&1-p&p&z&r&1-r&1
+ \end{array}
+ \qquad p+r+z=1,\qquad p,r,z\ge0 .
+ \label{flows}
+\end{equation}
+Here $D\to A$ must carry positive weight for any nonzero circulation because deleting it leaves an acyclic graph. The sum of the unnormalized weights is $3+z$.
+
+There are four nontrivial comparisons, at the tails $A,B$ and heads $C,D$. In each two-item list the rank magnitudes are fixed, with opposite signs assignable to the two edges. For the edges $AC,BC,BD$ with two nonzero ranks, we maximize the square by matching their two signs. Simultaneous matching is possible: put $AC$ above $AB$ and $BC$, and $BD$ above $BC$ and $CD$. The edge $DA$ has zero ranks. For positive weights these comparisons and their joint reversal are the only choices. The resulting maximum for a given circulation is $3G/[4(3+z)]$ with
+\begin{align}
+ G&=(1-p)p^2+p\left(1-p+\frac z{1-r}\right)^2
+ +z\left(\frac p{1-r}+\frac r{1-p}\right)^2\nonumber\\
+ &\hspace{1cm}+r\left(1-r+\frac z{1-p}\right)^2+(1-r)r^2 .
+ \label{Gfour}
+\end{align}
+At zero weights use the continuous extension.
+
+Put $p=(1-z)/2+u,\ r=(1-z)/2-u$ for $|u|\le(1-z)/2$. Direct subtraction of the value at $u$ from the value at zero yields
+\[
+ \frac{3u^2[17z^4+44z^3+46z^2+4z+1-4(1+z)^2u^2]}
+ {2(1+z)^2(3+z)[(1+z)^2-4u^2]} .
+\]
+The square bracket in the numerator is at least $4z(4z^3+11z^2+12z+1)$. Hence $u=0$ is optimal, uniquely so in the interior. Substitution gives the expression in \eqref{fourval} as a function of $z$. The derivative is $-3$ times the polynomial in \eqref{quintic} divided by $8(1+z)^3(3+z)^2$. Its zero is unique in $(0,1)$, proving the result including the strict loss at the boundary.
+\end{proof}
+
+For this orientation the four ranks up to the symmetry exchanging $AB$ with $CD$ and $AC$ with $BD$ are
+\begin{equation}
+ R_{AB}=R_{CD}=-p/2,\quad
+ R_{AC}=R_{BD}=(1-p+z/(1-p))/2,\quad
+ R_{BC}=-p/(1-p),\quad R_{DA}=0 .
+ \label{fourr}
+\end{equation}
+In particular the support uses four strengths at first order. A three-site triangle has no local list with two entries of the same sign, so $\eta_3=0$. A five-site ring with two colours has $\eta_5=3/4$. The topology of \eqref{flows} lies strictly between those cases. Deleting any one edge cannot give the optimum even with singular limiting rates. This follows from the upper bound with disappearing edges and the uniqueness of the maximizing positive circulation.
+
+\begin{cor}[Payoff from the sixth edge]\label{fiveedge}
+If the four-site graph may have at most five edges, the short-time coefficient is
+\begin{equation}
+ \eta_{4,5}=\frac{3z_0(1-z_0^2)}{2(3+z_0)}
+ =0.16211064278354\ldots,\qquad 2z_0^3+9z_0^2-3=0,\quad 0<z_0<1.
+ \label{edge5}
+\end{equation}
+\end{cor}
+\begin{proof}
+With at most five positive edges one is on the boundary of the simplex in \eqref{flows}, or on a single triangle of zero score. At $z=0$ the best is $p=r=1/2$ with score $1/8$. This directs a pair of triangles with one common edge. At $p=0$ or $r=0$ the expression is $3z(1-z^2)/[2(3+z)]$, already larger than $1/8$ at $z=1/2$. Its derivative is $-3(2z^3+9z^2-3)/[2(3+z)^2]$, proving the formula. Use $p=0$: $AB,DA$ have normalized proportions $1,1$, $BC,CD$ have $z_0,z_0$, and $BD$ has $1-z_0$, all divided by $3+z_0$. Their respective average ranks are $0,-(1-z_0)/2,z_0$. The construction in \eqref{compile} uses only these five edges. The upper bound already covers edges whose strengths or site masses degenerate with $x$.
+\end{proof}
+
+\subsection{How much can one extra edge buy?}\label{rank2}
+
+\begin{cor}[Short records at the minimum edge budget]\label{twocycles}
+For every $N\ge4$, impose at most $N+1$ undirected edges as well as $N$ sites. The leading coefficient in \eqref{shortmain} is then exactly $\eta_{4,5}$ in \eqref{edge5}, independent of $N$.
+\end{cor}
+\begin{proof}
+The limiting circulation in Theorem~\ref{shortTh} can lose edges or even sites. Deleting edges cannot increase cycle rank, so its support has at most two independent cycles in total. Every positive edge lies on a directed cycle. In particular there are no bridges. A connected component of rank one has zero score. With rank two, the sum of $(\deg i-2)$ over the component is two. Thus it has either one vertex of degree four or two vertices of degree three, with all other degrees two. Suppressing paths through degree-two vertices leaves either two loops at one vertex or three paths between two vertices. Two loops joined by a path would require a bridge. On each suppressed path circulation is constant, and the interior endpoint ranks are zero.
+
+For two loops, normalize their currents to $r,1-r$. The only nontrivial lists are the entering and leaving lists at the common vertex. Each has weighted squared ranks summing to $r(1-r)$. Each contributing edge has one nonzero endpoint rank. Total flow before normalization is at least three since each loop has length at least three. The score is at most $3\cdot2r(1-r)/(4\cdot3)\le1/8$.
+
+For three paths normalize the two parallel currents to $r,1-r$ and the return current to one. The only nontrivial lists are at the split and merge. If the two parallel paths both have length at least two the previous bound still holds: there are four distinct contributing edges and total flow is at least three. Otherwise there is a direct parallel edge. Give it weight $1-z$, the other parallel path weight $z$. Both longer paths now have length at least two by simplicity. The total flow is at least $3+z$. The direct edge has average rank of absolute value at most $z$. The two ends of the other forward path each have absolute rank $(1-z)/2$. Thus
+\[
+ 3\sum_e a_eR_e^2\le
+ \frac{3}{3+z}\left[(1-z)z^2+\frac{z(1-z)^2}{2}\right]
+ =\frac{3z(1-z^2)}{2(3+z)} .
+\]
+This gives precisely the cubic extremum above, attained by the four-site support and balanced attachments using one additional edge per additional site. The attachments may depend on duration. This proves the corollary.
+\end{proof}
+
+\section{The triangle at all positive durations}\label{triangle}
+
+\begin{thm}[Three states, exact answer]\label{three}
+For $x,m>0$ the unique simple three-state optimum, up to relabelling, is the homogeneous biased ring. In the time units with $\Gamma=1$ its clockwise and counterclockwise rates are $(1\pm\tanh v)/2$ and
+\begin{equation}
+ B_3(x,m)=B_{\rm hom}(x,m)
+ =\int_{-\pi}^\pi \frac{\sinh v}{\cosh v-\cos y}
+       \exp[-x(1-\sech v\cos y)]\,\frac{\dd y}{2\pi}.
+ \label{triresult}
+\end{equation}
+\end{thm}
+
+We first derive a trace identity on any cycle. Its two extremal eigenvalue comparisons are sufficient in dimension three.
+
+\subsection{A Green matrix on the unwrapped cycle}
+
+A simple connected three-state graph with $m>0$ must be a cycle, since a stationary current on a tree vanishes. For a ring of $N\ge3$ sites orient the nonzero current clockwise. Write $t_i>0$ for the strength between $i$ and $i+1$ with indices repeated periodically, $J>0$ for the common current and $L=\sum t_i=Na$. The constraints become
+\begin{equation}
+ w_i=J\coth t_i,\qquad J\sum_i\coth t_i=1,\qquad
+ 2JL=m,\qquad a\ge v.
+ \label{circlebudget}
+\end{equation}
+Indeed $\coth$ is strictly convex on $(0,\infty)$, so $2a/m\ge\coth a$, with equality only for constant strengths.
+
+Unwrap the cycle on $\mathbb Z$ with locations $u_{i+1}-u_i=t_i$ and $u_{i+N}=u_i+L$. The symmetric tilted operator on the lift is the periodic tridiagonal matrix
+\begin{align}
+ H_{ii}&=\frac{J(\coth t_{i-1}+\coth t_i)}{2\mu_i},\qquad
+ H_{i,i+1}=H_{i+1,i}=-\frac{J}{2\sqrt{\mu_i\mu_{i+1}}\sinh t_i}.
+ \label{lift}
+\end{align}
+The diagonal is the actual exit rate. Its negative off-diagonal entries are minus the geometric means of the two rates. Multiplying this matrix by
+\begin{equation}
+ G_{ij}=\sqrt{\mu_i\mu_j}\,\ee^{-|u_i-u_j|}
+ \label{green}
+\end{equation}
+gives $HG=J I$: away from the source the two adjacent terms cancel by $\ee^{\pm t}/\sinh t=\coth t\pm1$, and at the source each side gives $J/2$. The row sums of $|G|$ are uniformly bounded by geometric decay, so the multiplication also gives a bounded inverse.
+
+For a lifted path from $i$ to $j$, $S/2=u_j-u_i$. The smaller path probability is the geometric mean of the playback probabilities times $\ee^{-|u_j-u_i|}$. Integrating the jump and residence factors of the geometric mean gives $\sqrt{\mu_i\mu_j}(\ee^{-xH})_{ij}$. Summing with one initial period gives
+\begin{equation}
+ B=\operatorname{Tr}_{\rm cell}(G\ee^{-xH})
+   =\int_{-\pi}^\pi\operatorname{tr} f_{xJ}(G_\phi)\frac{\dd\phi}{2\pi},
+ \qquad f_c(y)=y\ee^{-c/y},\quad G_\phi=J H_\phi^{-1}.
+ \label{celltrace}
+\end{equation}
+Here $H_\phi$ is the $N\times N$ matrix with boundary condition $z_{i+N}=\ee^{\ii\phi}z_i$. To see the second equality one can periodize each kernel by summing translations by $bN$ against $\ee^{\ii b\phi}$. Kernel products go to matrix products by absolute summability, and integration selects the zero translation. In particular
+\begin{equation}
+ \operatorname{tr}G_\phi=\sum_i\mu_i\sum_{b\in\mathbb Z}\ee^{-|b|L}\ee^{\ii b\phi}
+ =\frac{\sinh L}{\cosh L-\cos\phi}.
+ \label{fixedtrace}
+\end{equation}
+Exactly equal total traces at each phase are important here. The comparison cycle will have the same $J,L$ but generally a different activity.
+
+\subsection{Two eigenvalues and the trace}
+
+Take the homogeneous comparison cycle with strengths $a$, masses $1/N$ and current $J$. Its $H_\phi/J$ eigenvalues are
+\[
+ N(\coth a-\cos\theta_k/\sinh a),\qquad
+ \theta_k=(\phi+2\pi k)/N,\quad k=0,\ldots,N-1 .
+\]
+We show the actual smallest eigenvalue of $H_\phi/J$ is at most its homogeneous counterpart and the largest at least its counterpart. For test vectors $z_i=\sqrt{\mu_i}\ee^{\ii\psi_i}$, the norm is one and the Rayleigh quotient equals
+\[
+ \sum_i\left(\coth t_i-\frac{\cos(\psi_{i+1}-\psi_i)}{\sinh t_i}\right),\qquad
+ \sum_i(\psi_{i+1}-\psi_i)=\phi\pmod{2\pi}.
+\]
+For the largest choose all increments equal to the $\theta_k$ with smallest cosine. This cosine is nonpositive. Convexity of both $\coth t$ and $1/\sinh t$ yields the claimed bound.
+
+For the smallest, use increments $\phi t_i/L$. Put $\beta=|\phi|/L$ and $g(t)=(\cosh t-\cos(\beta t))/\sinh t$. The tangent at $a$ lies above $g$ on $0<t\le L$. Indeed
+\[
+ g'(t)=(1+\beta^2)\frac{\int_0^t\sinh r\cos(\beta r)\dd r}{\sinh^2 t}.
+\]
+While $\beta t\le\pi/2$ this is decreasing, since it is $1/(\cosh t+1)$ times $1+\beta^2$ times a decreasing nonnegative weighted average of $\cos(\beta r)$. This range contains $a$ as $|\phi|/N\le\pi/3$. Beyond it and up to $\beta t\le\pi$, the numerator decreases. The derivative there stays at most $g'(a)$, including where it becomes negative. This proves the tangent inequality and hence $\sum_i g(t_i)\le N g(a)$. The same argument includes $\beta=0$.
+
+On taking reciprocals, the largest eigenvalue of $G_\phi$ is at least its homogeneous counterpart and the smallest is at most its counterpart. For $N=3$, equal traces give all partial sum inequalities for the decreasingly ordered eigenvalues. Thus the actual triple majorizes the homogeneous one. Since $f_c''(y)=c^2\ee^{-c/y}/y^3>0$, summing $f_c$ gives the larger value on the actual triple. For completeness, sums of $(y-b)_+$ compare by maximizing the partial sums minus $kb$ over $k$, and integration against $f_c''(b)$ gives the convex comparison. Equality requires identical triples. This proves the lower bound by the homogeneous ring at fixed $a,J$. The two extreme comparisons alone do not give the intervening partial sums when $N>3$.
+
+\subsection{Restoring the original activity}
+
+The comparison cycle has activity $NJ\coth a=m/(2a\tanh a)$, possibly less than one. Averaging its phases in \eqref{celltrace} gives
+\[
+ \int_{-\pi}^{\pi}\frac{\sinh a}{\cosh a-\cos y}
+  \exp\left[-\frac{xm}{2a}\frac{\cosh a-\cos y}{\sinh a}\right]\frac{\dd y}{2\pi}.
+\]
+Set $\tan(y/2)=\tanh(a/2)\tan(z/2)$. The prefactor turns $\dd y$ into $\dd z$. The exponential becomes
+\begin{equation}
+ \exp\left[-\frac{xm}{2[a\coth(a/2)\cos^2(z/2)+a\tanh(a/2)\sin^2(z/2)]}\right].
+ \label{restore}
+\end{equation}
+Both $a\coth(a/2)$ and $a\tanh(a/2)$ are strictly increasing for $a>0$ by differentiation. Hence the comparison is lowest at $a=v$. Equality forces all $t_i=v$ by \eqref{circlebudget}. With constant strengths, equality of the phase spectra requires uniform masses: the trace of $H_\phi$ then equals $J\coth v\sum_i1/\mu_i$, minimized uniquely at equal masses. This completes the proof of Theorem~\ref{three}.
+
+\section{All cycle lengths and the minimum number of edges}\label{cycle}
+
+\begin{thm}[One cycle, any duration]\label{onecycle}
+On a connected simple graph with a unique undirected cycle of any length and any $x,m>0$, the overlap is at least $B_{\rm hom}$. Equality requires a bare homogeneous biased cycle, up to relabelling. In particular escaping extremely fast from some states does not enable a strict improvement.
+\end{thm}
+
+The preceding triangle proof uses only the two extremes. Here we prove the needed comparison of every partial sum. We include a polynomial argument so no inverse spectral assumption is needed along the deformation. Periodic Jacobi gap terminology is standard, see e.g. \cite{jacobi}.
+
+\subsection{A polynomial comparison}
+
+Let $L>0$ and $N\ge3$. Consider real polynomials $D$ of degree $N$ such that
+\begin{equation}
+ D(0)=\cosh L,\qquad D'(0)=-\sinh L,\qquad
+ D(z)=b\ \text{has $N$ positive simple roots for every }-1<b<1.
+ \label{polydef}
+\end{equation}
+Denote these roots in increasing order by $z_1(b),\ldots,z_N(b)$. Let $T_N$ be the Chebyshev polynomial with $T_N(\cos y)=\cos(Ny)$.
+
+\begin{lem}[Reciprocal root sums]\label{gapclose}
+At each $-1<b<1$ the decreasing vector $(1/z_i(b))_{i=1}^N$ majorizes the corresponding vector for
+\begin{equation}
+ D_0(z)=T_N\!\left(\cosh a-z\sinh a/N\right),\qquad a=L/N .
+ \label{cheb}
+\end{equation}
+If $D\ne D_0$ then every proper leading partial sum is strictly larger.
+\end{lem}
+
+\begin{proof}
+The total reciprocal sum is fixed, $-D'(0)/(D(0)-b)$. Let $c_1<\cdots<c_{N-1}$ be the simple positive zeros of $D'$ interlacing the zeros of $D$. The extrema alternate with $(-1)^jD(c_j)\ge1$ by \eqref{polydef}. Conversely these critical heights with positive simple critical points and the given value and slope at zero guarantee the root condition by monotonicity on each branch.
+
+Vary the critical values $D(c_j)$ linearly toward $(-1)^j$ with a parameter $s$ running from zero to one. This determines the coefficients locally and smoothly: a first variation $\dot D$ has degree at most $N$ and vanishes to second order at zero. Evaluation at the $N-1$ distinct nonzero $c_j$ is invertible on this space by polynomial interpolation, and the moving $c_j$ give no additional term because $D'(c_j)=0$. Explicitly,
+\begin{equation}
+ \dot D(z)=\sum_{j=1}^{N-1} A_j\frac{z^2 D'(z)}{z-c_j},\qquad
+ A_j=\frac{\dd[D(c_j)]/\dd s}{c_j^2D''(c_j)}\ge0 .
+ \label{variationD}
+\end{equation}
+Each quotient is polynomial. A minimum moves upward and a maximum downward. A height that is already at its target contributes zero. For fixed $b$, differentiation of the roots gives
+\begin{equation}
+ \frac{\dd}{\dd s}\frac1{z_i(b)}=\sum_j\frac{A_j}{z_i(b)-c_j}.
+ \label{velocity}
+\end{equation}
+For each $j$ separately the sum over all $i$ of $1/(z_i-c_j)$ is zero by the logarithmic derivative of $D-b$ at $c_j$. The terms are negative for $i\le j$ and positive for $i>j$. Every proper leading partial sum is therefore negative. This proves the monotonicity on any interval of continuation, strictly if at least one height changes.
+
+For clarity we justify continuation up to $s=1$. Take $b=0$. The largest reciprocal root can only decrease and the smallest can only increase. Thus all zeros stay in the compact positive interval between the initial extreme zeros. Since the value at zero is fixed, the coefficients are bounded and the absolute leading coefficient stays bounded away from zero. Every limiting polynomial has distinct real positive roots: a collision would force an interlacing critical point to have limiting value zero, excluded by the height constraint. Its derivative therefore also has simple positive zeros. In fact all the ordered roots have limits at a candidate endpoint, since each reciprocal partial sum is monotone and bounded. The coefficients converge by factorization. Local invertibility extends the deformation past any endpoint below one.
+
+At the endpoint every critical value is $1$ or $-1$ with alternating signs. If $\alpha<\delta$ are the two outer simple roots of $D^2-1$, all other roots are the double critical contacts. Comparison of leading coefficients gives
+\[
+ N^2(D^2-1)=(z-\alpha)(z-\delta)(D')^2.
+\]
+Here $\alpha>0$ is the crossing of $+1$ before the first critical point, and the other simple crossing lies beyond the last one. Changing variables to $y=(\alpha+\delta-2z)/(\delta-\alpha)$ gives $(1-y^2)D_{yy}-y D_y+N^2D=0$ by differentiation and polynomial cancellation. Its polynomial solution with value $1$ at $y=1$ is $T_N(y)$, as follows by setting $y=\cos\theta$. The value at $z=0$ gives $y(0)=\cosh(L/N)$ and the derivative gives $y'(0)=-\sinh(L/N)/N$. This is \eqref{cheb}, proving the lemma.
+\end{proof}
+
+\subsection{Application to the cycle}
+
+For $M_\phi=H_\phi/J$ let $P>0$ be the product of the $N$ absolute off-diagonal edge entries around the ring. The determinant has the form
+\begin{equation}
+ \det(M_\phi-zI)=2P[D(z)-\cos\phi].
+ \label{disc}
+\end{equation}
+Only the two full cycle permutations carry uncancelled phase factors. Their sum is $-2P\cos\phi$. The inverse trace in \eqref{fixedtrace} gives
+\[
+ -\frac{D'(0)}{D(0)-\cos\phi}=\frac{\sinh L}{\cosh L-\cos\phi},
+\]
+hence the two normalizations in \eqref{polydef}. Positivity follows directly from the strictly positive edge forms in \eqref{lift} after division by the masses: each two-by-two block has diagonal $\coth t_i$ and off-diagonal magnitude $1/\sinh t_i$, up to the common factor $1/2$. The eigenvalues are simple for $0<\phi<\pi$. Indeed the lifted real second-order recurrence has an invertible real transfer matrix on two consecutive entries across a period. An eigenfunction obeys the multiplier $\ee^{\ii\phi}$, whose conjugate is distinct, so its eigenspace is at most one-dimensional. Hermiticity identifies algebraic and geometric multiplicities. This proves \eqref{polydef}.
+
+The eigenvalues of $G_\phi=M_\phi^{-1}$ are exactly the reciprocal roots. The corresponding roots for \eqref{cheb} are the homogeneous eigenvalues $N(\coth a-\cos\theta_k/\sinh a)$. Apply Lemma~\ref{gapclose} and strict convexity in \eqref{celltrace}, and then \eqref{restore}. This proves the bare-cycle assertion for all lengths. The argument restoring activity uses only that the total cycle traffic is at most one. As before equality forces first uniform strengths, then uniform masses by the trace of $H_\phi$.
+
+\subsection{Adding trees}\label{tree}
+Every tree edge has zero current by cutting it. The strength is zero, with no contribution to the entropy. Take a periodic lift as in \eqref{lift} with the trees copied in each period. Aggregate each root and its tree to one mass $M_i$. In each phase let $P$ take the basis vector of the aggregated site $i$ to the vector of entries $\sqrt{\mu_j/M_i}$ on its rooted tree, including the root. This is an isometry. Tree edges annihilate this subspace in the tilted form, so $P^*H_{\rm full}P=H_{\rm core}$, where the compressed matrix keeps the original cycle flows and uses masses $M_i$. The matrix of endpoint weights in the path identity is $P G_{\rm core} P^*$, since every tree vertex has the same lifted location as its root. One can also see this by giving a tree edge length zero in \eqref{green}. We use that endpoint kernel without identifying it with the inverse of the full operator.
+
+Choose an orthonormal eigenbasis $u_j$ of $H_{\rm core}$ in a given phase. The eigenvalues of $G_{\rm core}$ are positive and the same basis diagonalizes both matrices. For each $j$ scalar Jensen gives
+$\ip{Pu_j}{\ee^{-xH_{\rm full}}Pu_j}\ge\exp(-x\ip{u_j}{H_{\rm core}u_j})$.
+Multiply by the corresponding eigenvalue of $G_{\rm core}$ and sum. Phase integration yields $B_{\rm full}\ge B_{\rm core}$. This compression works for any cycle length. The phase comparison above still holds. Its activity is strictly less than one if a tree edge is present, so $J\sum\coth t_i<1$ and $a>v$. Equation~\eqref{restore} makes the inequality strict.
+This finishes Theorem~\ref{onecycle}.
+
+\section{Four sites beat the single strength at every duration}\label{diamond}
+
+The improvement on a homogeneous ring need not be confined to short movies. We distinguish strict improvement at a given duration from optimizing one asymptotic coefficient.
+
+\begin{thm}[Splitting a tie]\label{any}
+Fix any $x,m>0$. A simple four-state, five-edge chain has $B<B_{\rm hom}$. The same strict inequality holds for $B_N$ at every $N\ge4$. More generally the construction works on any strongly connected orientation admitting a positive circulation and at least one vertex with multiple entering or leaving edges.
+\end{thm}
+\begin{proof}
+Normalize a positive circulation $a$ and write $\pi$ for its outgoing sums as in \eqref{circ}. Pick real increments $d_e$ with $\sum a_ed_e=0$. Set $t_e=v+\epsilon d_e+c(\epsilon)$ and choose $w_e,\mu_i$ as in \eqref{compile}. The exact budget determines a common smooth shift with $c(0)=c'(0)=0$. Each escape rate equals one. At $\epsilon=0$ the jump signs are independent with probabilities $(1\pm\tanh v)/2$; conditional on a given sign sequence every vertex has marginal $\pi$ at its step and the chosen edge has marginal $a$. Indeed each of the two transition matrices with the sign fixed preserves $\pi$ by circulation.
+
+For a path of $j$ jumps let $\delta_k\in\{-1,1\}$ denote the signs and $E_k$ the channels. Differentiating the probability of this path gives the logarithmic derivative
+\[
+ \frac{\mu'_{i_0}}{\pi_{i_0}}+
+ \sum_{k=1}^j\left[
+ \frac{w'_{E_k}}{a_{E_k}}-\frac{\mu'_{i_{k-1}}}{\pi_{i_{k-1}}}
+ +\frac{\delta_k s(v)^2d_{E_k}}{1+\delta_k\tanh v}\right].
+\]
+Its mean conditional on any sequence of signs is zero by the preceding marginals and centering. The unperturbed likelihood loss depends only on the sign sequence. Thus the path-probability derivative makes no net contribution. At nonzero total sign the derivative of the loss itself averages to zero by centering. At zero total sign it has right derivative $-2(\sum_k\delta_k d_{E_k})_+$, whose conditional expectation equals minus the mean absolute value of the sum. Bounded rates of change of the logarithmic path factors and Lipschitz continuity of the loss justify differentiation from the right under the Poisson sum, e.g. by a bound $C(1+j)\ee^{Cj|\epsilon|}$. Therefore
+\begin{equation}
+ -B'(0+)=\E_0\!\left[\one_{\sum_k\delta_k=0}
+                  \left|\sum_k\delta_k d_{E_k}\right|\right].
+ \label{kink}
+\end{equation}
+Different values on a shared outgoing list give a positive two-step contribution from the sign order $-,+$ and different values on an incoming list work for $+,-$. This proves strict improvement for small enough $\epsilon>0$.
+
+Use the two directed triangles $A\to B\to C\to A$ and $A\to B\to D\to A$. Set $a_{AB}=1/3$ and give each of the four other edges weight $1/6$. Put $d_{AB}=0$, use $+1$ on the branch through $C$ and $-1$ through $D$. At the shared head or tail the branches are equiprobable and their mean absolute difference is one. Each of the two sign orders has probability $s(v)^2/4$ given two jumps, and the relevant vertex has probability $1/3$. The contribution from two jumps alone yields
+\begin{equation}
+ -B'(0+)\ge \ee^{-x}x^2s(v)^2/12 >0 .
+ \label{twojump}
+\end{equation}
+The exact $N$ version follows by small balanced attachments after the perturbation, adjusting the entropy per active jump as in the recovery argument. This argument does not identify the best perturbation size at a prescribed $x$.
+\end{proof}
+
+Four sites with five edges suffice for strict improvement. At least six edges are needed for the best four-site short-time coefficient. Those are distinct design goals. By Theorem~\ref{three}, four is the minimum simple state count that can strictly improve on the best three-site design for any prescribed $x,m>0$. A graph with fewer than five edges can have at most one cycle when simple and connected, so Theorem~\ref{onecycle} makes five the minimum edge count as well. More generally, every $N$-site improvement requires at least $N+1$ edges by the same theorem. Small balanced attachments show sufficiency at exactly this count. This includes arbitrarily long fixed durations. The perturbation can depend on both parameters.
+
+\section{Certified approximation at any fixed duration and size}\label{grid}
+
+The preceding results give explicit structure in two limits. We now give a separate effective characterization of $B_N(x,m)$ for arbitrary fixed positive $x,m$ and finite $N\ge3$. The unbounded escape rates and the possible concentration of dissipation on an almost absent edge both require care. A grid of raw rates with a guessed cutoff would not give the two-sided conclusion below.
+
+\subsection{Two perturbation estimates}
+
+Use a balanced directed array $F$ of total mass one, writing $\|F\|_1$ for the sum of absolute values over all directed entries. For fixed masses, maximal coupling of jump rates while two chains agree gives
+\begin{equation}
+ |B(F,\mu)-B(G,\mu)|\le2x\|F-G\|_1 .
+ \label{flowmod}
+\end{equation}
+At each common state use the coordinatewise minimum rates for shared jumps. The integrated rate of a separating event, stopped before the first separation, is bounded by its expectation over the stationary first chain without stopping. This is at most $x\|F-G\|_1$. It bounds the total variation of the path laws. Reversal is a measurable bijection and $B=1-\TV(\Prob,\Prob^R)$, giving the factor two.
+
+For fixed flows, changing the masses to $\nu$ changes the speed but leaves the embedded jump chain and all jump likelihood ratios unchanged. With $d=\|\mu-\nu\|_1$ and $0<l\le x$,
+\begin{equation}
+ |B(F,\mu)-B(F,\nu)|\le d/2+2xd/l+2l.
+ \label{massmod}
+\end{equation}
+Start the first path in $\mu$. Change its clock by $\tau(u)=\int_0^u(\nu_{X_t}/\mu_{X_t})\dd t$. The time-changed path observed up to new time $x$ has the desired rates. Initializing it instead in $\nu$ costs at most $d/2$ for any fixed $[0,1]$ loss. We evaluate the stationary jump likelihood also when comparing different initial laws, as a fixed function of the increments. By stationarity $\E|\tau(u)-u|\le ud$. Markov's inequality at $u=x\pm l$ places $\tau^{-1}(x)$ in $[x-l,x+l]$ except with probability at most $2xd/l$. With probability at least $1-2l$ there is no jump in that interval since the total stationary rate is one. The loss agrees whenever the two stopped paths contain the same jumps. For $d\le x$ take $l=\sqrt{xd}$ with the zero case by continuity. Neither estimate depends on a maximal rate.
+
+\subsection{Restoring a lower flow cutoff without changing entropy}
+
+Let $D=N(N-1)$ and take a rational $0<\epsilon<1/8$. Define
+\[
+ \tau_0=\frac{\epsilon}{4D}\exp[-4D(m+1)/\epsilon].
+\]
+Any admissible flow can be replaced by a fully positive one with the exact same entropy, minimum directed flow at least $\tau_0/2$, and $\ell^1$ change at most $10\epsilon$.
+
+If all directed entries are at least $\epsilon$, keep the array. Otherwise mix with weight $\epsilon$ the uniform directed array of entries $1/D$. By joint convexity of relative entropy the new entropy is below $m$ and each entry is at least $\epsilon/D$. The chosen small entry $i\to j$ is now at most $2\epsilon$. Reroute an amount $a$ of it from $i\to j$ to $i\to k\to j$ with $k$ distinct. This preserves divergence and increases total mass to $1+a$. Normalize by $1+a$. Stop when the original small entry before normalization equals $\tau_0$. Its reverse still has pre-normalization flow at least $\epsilon/D$. Their entropy contribution now exceeds $m$, since it is at least
+\[
+ \frac{\epsilon/D-\tau_0}{1+2\epsilon}\log\frac{\epsilon/D}{\tau_0}
+ \ \ge\ \frac{3\epsilon}{8D}\frac{4D(m+1)}\epsilon>m.
+\]
+All unordered channel contributions are nonnegative. Continuity supplies an exact crossing along the rerouting segment. The initial mixing costs at most $2\epsilon$ in $\ell^1$, the three directed changes and normalization cost at most $4a\le8\epsilon$, and the flow floor holds throughout the rerouting. This argument works for complete candidate graphs of any $N\ge3$ because absent channels may be introduced. It does not apply unchanged to a prescribed sparse topology.
+
+\subsection{A finite list with the exact budgets}
+
+Choose a rational $0<\rho<\tau_0/2$. For computable $m>0$ such a rational can be found by interval refinement. Every balanced directed flow of mass one is a convex combination of the finite list of directed simple cycles each normalized to total one, including two-cycles. Indeed subtract a cycle of the smallest flow along its edges and repeat until no flow remains. At each stage some edge disappears. Let $K$ be the number of cycles on the complete graph. Round the mixture weights to multiples of $1/L$, preserving their sum by largest remainders. The resulting array $G$ is within $K/L$ in $\ell^1$ of the original.
+
+We specify a normalization of this finite list that never requires a numerical test of equality with $m$. On a strictly positive array $G$ put
+\[
+ H=(G+G^\top)/2,\quad A=(G-G^\top)/2,\qquad G(\theta)=H+\theta A .
+\]
+Discard $A=0$ and arrays with a directed entry below $\rho/2$. On $0\le\theta<\theta_{\max}=\min_{A_{ij}\ne0}H_{ij}/|A_{ij}|$ the entropy
+$\cost(G(\theta))=\sum G_{ij}(\theta)\log[G_{ij}(\theta)/G_{ji}(\theta)]$
+is continuous, strictly increasing from zero to infinity and convex by joint convexity. Its unique crossing with $m$ is computable by strict brackets of arbitrarily short length. If a test point happens to be the root, refine by two interior probes and keep a bracket certified by strict signs. Moreover, by the chord from zero,
+\begin{equation}
+ |\theta-1|\le |m-\cost(G)|/\cost(G)\qquad
+ \text{when }\cost(G(\theta))=m.
+ \label{fix}
+\end{equation}
+Indeed for $\theta\le1$ convexity gives $m\le\theta\cost(G)$, and for $\theta\ge1$ it gives $m\ge\theta\cost(G)$. The change in array norm is at most $|\theta-1|$.
+
+On the box with entries at least $\rho/2$ and at most one, a derivative bound for entropy in the $\ell^1$ distance is $D_\rho=\log(2/\rho)+1+2/\rho$, by differentiating the pair expression. Choose $L$ so that
+\begin{equation}
+ K/L\le\min\left\{\rho/2,\ m/(2D_\rho),\ \epsilon/(1+2D_\rho/m)\right\}.
+ \label{L}
+\end{equation}
+For each original network the rounded array from the previous paragraph passes all the tests, has $\cost(G)\ge m/2$, and after normalization differs from the floored array by at most $\epsilon$. Consequently the finite list contains a strictly positive network within $11\epsilon$ of the original in flow norm at the exact same $m$.
+
+For masses choose a grid of step $1/L'$ with positive entries of total one, $L'>N$. Approximate a probability by rounding on a grid of denominator $L'-N$ and adding one count at each site before dividing by $L'$. The distance is at most $3N/L'$, so choose $3N/L'\le d_0=\min(\epsilon^2,x)$. Every combination of a mass on this grid and a normalized array on the finite list is a feasible network.
+
+\begin{thm}[A finite architecture search]\label{search}
+If $V_\epsilon$ is the minimum of $B$ on that list of networks then
+\begin{equation}
+ V_\epsilon-\left(22x\epsilon+d_0/2+4\sqrt{x d_0}\right)
+ \le B_N(x,m)\le V_\epsilon .
+ \label{modulus}
+\end{equation}
+In particular for computable interior data the infimum is a computable real. At any specified positive accuracy the list yields a feasible network within that accuracy, allowing for the numerical evaluation error. The normalized rates may be defined by scalar roots. The construction does not imply attainment on the open set of positive rates.
+\end{thm}
+\begin{proof}
+Apply \eqref{flowmod} and \eqref{massmod} with the budgets just obtained. To evaluate any member use uniformization at rate $L'$ since $r_i/\mu_i\le L'$. An event at a state that keeps the state unchanged has zero entropy. Its conditional insertion law given an observed trajectory is the same for either direction of playback, because reversed escape rates agree. Equivalently the likelihood on the augmented record is the same product of jump ratios. Thus conditional on a Poisson count one sums the smaller of the forward and reverse path probabilities along every state sequence. This is finite at any count. Truncation error is at most the Poisson tail, and each retained expression uses computable probabilities and a continuous minimum. Interval evaluation to absolute error $\epsilon$ for each member gives the corresponding enclosure for $V_\epsilon$ with the same error, using the minimum of lower and upper endpoints. A member with the smallest upper endpoint is within $2\epsilon$ of $V_\epsilon$ if each individual error is at most $\epsilon$. Let $\epsilon$ decrease until the total error is below the desired tolerance.
+\end{proof}
+
+The size penalty in \eqref{sizeeq}, the algebraic coefficient in \eqref{eta}, and the algorithm in \eqref{modulus} address different limits. The last result is intentionally a finite termination proof. Its crude flow floor and count cutoff make it far more expensive than the direct constructions in the following tests.
+
+\section{Lower bounds at finite size from a discrete trial law}\label{lowerfinite}
+
+The construction below uses the local size obstruction without knowing the optimal continuum law. It produces useful lower bounds before the very expensive finite search of Theorem~\ref{search}.
+
+\subsection{Tangent and local correction}
+
+Use a feasible finitely supported law $w_0$, its symmetric tilt $\overline w_0$, and $a_0(q)=1-\widehat{\overline w_0}(q)\in[0,A]$ with $A=1+\int s\,\dd w_0$. Write $D_0(t)$ for the first-variation function in \eqref{obstacle} with $w_0$ replacing $w_*$. For any $\lambda\ge0$ put
+\begin{align}
+ L_0&=\ind_x(w_0)-x\left[\int D_0\,\dd w_0-\inf_{t\ge0}(D_0(t)+\lambda(h(t)-m))\right],\\
+ c&=(xA)^2/(\ee^{xA}-1-xA).
+\end{align}
+Let $E_d$ be the minimum of $\nH{\overline w_0-\nu}^2$ over real signed measures on zero and at most $d$ other points of $\R$, with arbitrary coefficients. The following bound drops conservation and positivity in the local approximation but preserves their use in the path estimate:
+\begin{equation}
+ B_N(x,m)\ge L_0+\frac{x^2\ee^{-xA}}{c+2x}E_{N-1}.
+ \label{nonasym}
+\end{equation}
+
+To see this, apply the spectral Taylor formula of Lemma~\ref{spectral} directly at $a_0$, including its linear term. The linear term after integration is $x\int D_0\,\dd(w-w_0)$ and therefore gives the tangent bound $L_0$ after adding $\ind_x(w_0)$. The remainder coefficient divided by $x^2$ is at least
+\[
+ \int_0^1(1-u)\ee^{-x[(1-u)A+uz]}\dd u
+ =\ee^{-xA}r(x(z-A)),\qquad
+ r(y)=\frac{\ee^{-y}-1+y}{y^2},\quad r(0)=1/2.
+\]
+For all real $y$, $(1/r)'\le1$ since $r^2+r'=[(1-\ee^{-y})^2-y^2\ee^{-y}]/y^4\ge0$ by $2|\sinh(y/2)|\ge|y|$, with continuity at zero. Thus $r(x(z-A))\ge1/(c+xz)$. Apply the same inverse order as in \eqref{local}, obtaining a remainder at least
+\[
+ x^2\ee^{-xA}\sum_i
+ \frac{\nH{(r_i-\mu_i)\delta_0-R_i+\mu_i\overline w_0}^2}{c\mu_i+2xr_i}.
+\]
+The numerator is at least $\mu_i^2E_{N-1}$ since $R_i$ has at most $N-1$ atoms. Cauchy--Schwarz proves \eqref{nonasym}. A lower estimate on the infimum defining $L_0$ can be used everywhere in its place.
+
+\subsection{Why knots between the lattice points cannot help}
+
+For the inner product in \eqref{norm}, write $k_t=\delta_t$. Orthogonal projection on $k_0$ is free. It makes the positive and negative half-lines orthogonal, since $\ee^{-|s-t|}=\ee^{-|s|}\ee^{-|t|}$ across zero. Consider a finite set of other selected knots on the positive half-line. Subtract the projection onto all selected kernels from each $k_t$, and denote the resulting inner product kernel by $C$. In a gap $(a,b)$ between consecutive selected points, it is
+\begin{equation}
+ C(s,t)=\frac{2\sinh(s-a)\sinh(b-t)}{\sinh(b-a)},\quad a<s\le t<b.
+ \label{bridgekernel}
+\end{equation}
+For $b=\infty$ replace the ratio $\sinh(b-t)/\sinh(b-a)$ by $\ee^{a-t}$. Different gaps are orthogonal. These formulas follow by subtracting the projection onto the two endpoint kernels, or just onto $k_a$ for the final gap. The resulting residual has zero correlation with every kernel outside its gap by exponential factorization.
+
+Hold all but one knot fixed. The additional squared norm captured at a point $t$ is $(\int C(t,y)\dd\overline w_0(y))^2/C(t,t)$. On any subinterval of the gap containing no trial atom in its interior, write $U(t)=\sinh(t-a)$ and $V(t)=\sinh(b-t)$, using $V(t)=\ee^{a-t}$ at an infinite endpoint. The numerator before squaring is a linear combination of $U,V$ and the denominator is a positive multiple of $UV$. The gain is therefore a positive multiple of
+\[
+ \alpha^2 R+2\alpha\beta+\beta^2/R,\qquad R=U/V>0,
+\]
+convex in the strictly increasing coordinate $R$. Its supremum is at an endpoint. At an occupied endpoint, or at infinity beyond all atoms, the gain tends to zero directly from \eqref{bridgekernel}. Hence a knot may be moved to a trial atom or dropped without worsening the projection. Repeating for every off-support knot proves the reduction to a finite set, including configurations with arbitrarily close knots. This step avoids treating a discretized lower bound as a continuum guarantee.
+
+\subsection{Two independent recursions}
+
+Index the positive atoms by $t_1<\dots<t_n$ and put $t_0=0$. For the positive half of the trial measure $p$ define $W_j=\int\ee^{-|t_j-u|}\dd p(u)$. After projection onto $k_0$ the residual norm squared is $\nH{p}^2-W_0^2$. If the last selected point is $t_i$ and the next is $t_j>t_i$, the orthogonal innovation $k_{t_j}-\ee^{t_i-t_j}k_{t_i}$ captures
+\[
+ g_{ij}=\frac{(W_j-\ee^{t_i-t_j}W_i)^2}{1-\ee^{2(t_i-t_j)}} .
+\]
+It is orthogonal to every earlier kernel. With $b_{0,0}=0$ and impossible states omitted, use
+$b_{k,j}=\max_{i<j}(b_{k-1,i}+g_{ij})$.
+Subtract the largest final sum for $k$ knots to obtain the squared error $e_k$ on one side. By symmetry $E_d=\min_{i=0,\ldots,d}(e_i+e_{d-i})$ for $d\le n$. Zero coefficients allow unused knots. A second implementation instead minimizes the sum of squared errors \eqref{bridgekernel} over open segments and the last half-line. Its segment cost is the integral of $C$ against the product measure $p\otimes p$ restricted to the segment. The two calculations use respectively 248 and 304 bits and compare all 25 one-sided values $e_0,\ldots,e_{24}$.
+\section{Numerical checks and interpretation}
+We compare complete paths at fixed duration. Bounds on a stopping procedure, on heat alone or for a separately specified classifier \cite{roldan,cost,class} concern different data. The approximation estimate uses the Green kernel of a one-dimensional Sobolev space, related to quadrature in function spaces \cite{kernel}. The local term in \eqref{local} is what converts it to a state-size result.
+
+\subsection{A feasible continuum benchmark and its tangent}
+
+Take $v=1$, $m=2\tanh1$ and $x=4$ as in \cite{source}. We credit the earlier calculation for the active index range, the Newton approach and the interpolation in $\tanh t$. We solve anew on the points $j\Delta$, $684\le j\le1258$, $\Delta=1/1024$, without using any stored weights. Seven floating Newton steps, rounded to multiples of $10^{-13}$, give only a proposal. Solve the two linear equations for the two endpoint masses to restore total mass one and exact mean $m$, checking both remain strictly positive. All subsequent enclosure steps use ball arithmetic or integers. No optimality or support claim about the trial law is required.
+
+For the tilted trial weights $p_j=w_j\sech(j\Delta)/2$ at each sign define the nonnegative sequence
+\[
+ Q=\ee^{-4}\sum_{k\ge0}\frac{4^k}{k!}p^{*k},\qquad
+ C_j=\sum_l Q_l\ee^{-\Delta|l-j|}.
+\]
+Here $p$ includes both signs. By the Fourier kernel, $\ind_4(w_0)=C_0$ and $D_0(j\Delta)=\sech(j\Delta)C_j$. Two discrete Fourier transforms on sizes $M=98304,131072$ evaluate the periodic convolution at 196 bits. The Fourier multiplier is
+\[
+ \exp[4(\widehat p(y)-1)]\frac{\sinh\Delta}{\cosh\Delta-\cos y},\qquad
+ y=2\pi l/M,\qquad \widehat p(y)=\sum_j p_j\ee^{\ii j y}
+\]
+with the sum over signed $j$. Its inverted coefficients equal $\sum_b C_{j+bM}$. For $0\le j\le3072$ the nonnegative alias excess is bounded by
+\[
+ \frac{2\ee^{-\Delta(M-30\cdot1258-3072)}}{1-\ee^{-\Delta M}}
+ +\Pr\{\operatorname{Pois}(4)>30\}
+   \frac{1+\ee^{-\Delta M}}{1-\ee^{-\Delta M}} .
+\]
+For at most 30 jumps use the maximal displacement and sum the two geometric tails. For the remaining counts use the maximum of the full periodic exponential kernel and total tilted one-step mass at most one. Both bounds are below $1.18\times10^{-17}$. We subtract an interval from zero to the respective upper bound.
+
+An independent nonperiodic check computes $Q$ by integer convolution, retaining $k\le43$. With scale $D=10^{68}$ round the initial exponential and each signed step mass down. Update the integer polynomial by convolution and coefficientwise floor after multiplying by $4/(kD)$. The $\ell^1$ rounding error at level $k$ is bounded recursively by
+\[
+ R_0=1/D,\qquad R_k=\frac4k(R_{k-1}+1150/D)+(2\cdot1258 k+1)/D .
+\]
+This uses nonnegative coefficients and the fact that each exact level has total mass at most one. Restore absent leading zero coefficients before indexing. The sum of these bounds plus the Poisson tail beyond 43 is below $2.35\times10^{-30}$. The left and right exponential recursions give enclosures of $C_j$ without wraparound. All 3073 resulting $D_0$ enclosures lie within the corresponding saved lattice intervals.
+
+For a lower bound on the continuous infimum use the exact decimal $\lambda=0.0243909023982$. On each open cell the factors $\ee^{\pm t}/\cosh t=1\pm\tanh t$ make $D_0$ affine in $u=\tanh t$. In this coordinate $h=2u\operatorname{atanh}u$ has second derivative $4/(1-u^2)^2$. Its chord excess is at most the maximum second derivative times the squared cell width in $u$ divided by eight. Since $\cosh(t+\Delta)/\cosh(t)\le\ee^\Delta$, subtracting $\lambda\Delta^2\ee^{4\Delta}/2$ from the minimum of the endpoint values is safe on every cell. At $t\ge3$ use $D_0\ge0$ and $\lambda(h(3)-m)$. This proves, with outward rounding,
+\begin{equation}
+ 5.2374659789\%\ \le\ \Opt(4,2\tanh1)/2\ \le\ 5.2374683145\%.
+ \label{cont}
+\end{equation}
+The integer computation separately checks both ends before using the local corrections. For \eqref{nonasym} the multiplier of $E_d$ is $0.00269611060810833\ldots$. All lower endpoints in the table below are rounded down and all upper endpoints up. For three sites the exact ring theorem supersedes the weaker projection bound.
+
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+Sites & Lower error (\%) & Upper error (\%) & Edges used & Upper example\\
+\midrule
+3 & 5.4857566101 & 5.4857566102 & 3 & homogeneous ring\\
+4 & 5.2388132851 & 5.3729956072 & 6 & variable escape rates\\
+5 & 5.2380824017 & 5.2884118978 & 10 & two displacements\\
+7 & 5.2377499526 & 5.2578922534 & 21 & three displacements\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Network enclosures and controls}
+
+The first series implements the limiting circulation prescriptions using $t_e=1+\delta R_e+c$, $\delta=d\min(x,1)/4$, and traffic proportional to $a_e/\tanh t_e$. Since $\sum a_eR_e=0$, the scalar equation
+$2(1+c)=m\sum a_e/\tanh t_e$ enforces the exact mean. Its left minus right side is strictly increasing. The choice agrees to first order with \eqref{compile} since $h'(1)=2d$. The cap at $x=1$ is just a way of displaying finite examples. The data comprise 76 model-duration pairs, including the split example, the five-edge optimum to leading order, the six-edge construction and the odd circulants. At $x=1/1024$ the measured values of $(B_{\rm hom}-B)/(C_mx^3)$ for the four-site designs with five and six edges are respectively $0.16185326\ldots$ and $0.31208591\ldots$. Their analytic limits are \eqref{edge5} and \eqref{fourval}.
+
+A second series at $x=4$ uses the original five-site example as a control and eight fixed designs selected with the aid of a floating search. The decimal inputs in the generator file are exact. With normalized circulation $a_e$ and proposed relative strengths $\ell_e$, take $t_e=\alpha\ell_e$ at the unique positive root of
+\[
+ 2\alpha\sum a_e\ell_e=m\sum_e a_e\coth(\alpha\ell_e).
+\]
+The four-site variable-speed input uses the order $AB,AC,BC,BD,CD,DA$ in \eqref{flows}, $p=0.276282$, $r=0.247675$, and
+\[
+ \ell=(1.041039,0.766157,1.093185,0.710885,1.053759,1).
+\]
+Use $\mu_i$ proportional to $r_i$ times $(1.001173,1.022414,1.037027,1)_i$, where $r_i$ is the total outgoing flow. Keeping precisely these edge flows but taking $\mu_i=r_i$ gives $5.3747052909\ldots\%$ in place of $5.3729956071\ldots\%$. Thus the speed variation alone improves this particular design. The best equal-exit four-site example in this finite comparison gives $5.3741542306\ldots\%$. No global inference from a search termination flag is used.
+
+All examples are uniformized at rate one except the variable-speed example at $21/20$. If the Poisson mean is $y$, the tail after count $J$ is bounded by its next term divided by $1-y/(J+2)$ when $y<J+2$. We use a tail threshold $10^{-19}y^3$. The first computation at 336 bits groups paths by endpoint and signed counts of each strength. All paths in a group have the same likelihood ratio, so the smaller of two group masses gives their exact overlap contribution. On a circulant the endpoint can be dropped by translation. The second computation at 448 bits reconstructs the supplied masses, rates, cost and scalar brackets. It keeps every endpoint and uses steps with weight $\sqrt{k_{ij}k_{ji}}$ divided by the uniformization rate, plus unchanged null-step probabilities. Initial and final factors are $\sqrt{\mu_i}$, with the additional terminal weight $\exp(-|\sum n_l t_l|)$ for signed counts $n_l$. This verifies all 1395 count rows for 85 cases and the error intervals. The six-site and larger even leading optima and general finite-duration minimizing networks for $N\ge4$ are not determined by these examples.
+
+The cycle checks include exact characteristic polynomials on rational inputs $\ee^{t_i}$ for seven periods $3,\dots,9$. Separate floating tests compare lifted path sums to the phase formula on 34 examples, including trees, and test all partial sums at 28700 phase points for sizes 3 to 16. Those diagnostics are not interval certificates. The argument in Lemma~\ref{gapclose} supplies the proof.
+
+\begin{thebibliography}{9}
+\bibitem{source} Project item 16, \emph{Information and accuracy favor different Markov networks for detecting the arrow of time}, research draft (2026), especially the replacement proposition and the density and short-movie theorems. The accompanying guide links the source and computations.
+\bibitem{roldan} E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr, and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+\bibitem{cost} J.-C. Delvenne and G. Falasco, \href{https://doi.org/10.1103/PhysRevE.109.014109}{Thermokinetic relations}, Phys. Rev. E \textbf{109}, 014109 (2024).
+\bibitem{class} Y. Hasegawa, \href{https://arxiv.org/abs/2605.24365}{Thermodynamics of classifiers} (2026).
+\bibitem{kernel} M. Kanagawa, B. K. Sriperumbudur, and K. Fukumizu, \href{https://doi.org/10.1007/s10208-018-09407-7}{Convergence analysis of deterministic kernel-based quadrature rules in misspecified settings}, Found. Comput. Math. \textbf{20}, 155--194 (2020).
+\bibitem{jacobi} A. Arroyo, F. Castro and J. Fillman, \href{https://arxiv.org/abs/2308.12373}{On the number of closed gaps of discrete periodic one-dimensional operators} (2023).
+\end{thebibliography}
+\end{document}

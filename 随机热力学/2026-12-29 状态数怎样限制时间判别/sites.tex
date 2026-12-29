@@ -1,0 +1,239 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How many states does a time-direction detector need?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Opt}{B_*}
+\newcommand{\ind}{\mathcal I}
+\newcommand{\sbar}{\overline w}
+\newcommand{\gam}{\dd\gamma}
+\begin{document}
+\title{How many states does a time-direction detector need?}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A stationary jump process is filmed and the movie is played forward or backward with equal probability. We fix its duration, expected jump count and mean entropy production. What can a limited number of states buy? In a simple network, the best three-state detector is a homogeneous ring. No network with just one cycle can beat it at any positive duration. Four sites with five edges can, and both counts are minimal. We prove that the excess optimal error above the unrestricted infimum is of order $N^{-2}$ in the state count $N$. For short movies a local comparison of incident edges gives exact leading savings on every odd size, on four sites, and at the minimum edge budget for improvement. Resolving parallel channels changes the answer even on two states.
+\end{abstract}
+\maketitle
+
+Which machine makes it easiest to tell time's direction? Suppose a particle jumps around a biased ring. Count clockwise and anticlockwise jumps. If the two counts agree, the residual displacement is zero and the movie gives no preference to either direction. Adding more sites along the same ring might allow a more elaborate code. In fact, neither unequal waiting times nor unequal biases anywhere on a single cycle help. The first strict gain comes from a choice of routes.
+
+We study a finite, irreducible, stationary Markov jump process with time-independent rates. States are even under reversal. Observers see the whole trajectory, including the jump times. An edge has positive rates in both directions. Except when discussing labels, we use simple graphs, without self jumps or parallel edges. The observer knows the rates and must report one of two equally likely playback directions. This fixed-time decision differs from stopping once a confidence threshold is met \cite{roldan}. The thermodynamic and kinetic budgets \cite{cost} constrain the design of the machine itself.
+
+\textit{Budgets and loss.}---Write $x=\Gamma T$ for the expected number of jumps in a movie of duration $T$, and $m=\sigma/\Gamma$ for the mean entropy production per jump, in nats. Both are positive. Use time units with $\Gamma=1$ and invariant masses $\mu_i$. Orient each edge along the larger stationary flow, and write
+\begin{align}
+ F_e^\pm&=\tfrac12 w_e(1\pm\tanh t_e), & \sum_e w_e&=1,\nonumber\\
+ m&=\sum_e w_e h(t_e), & h(t)&=2t\tanh t .
+ \label{bud}
+\end{align}
+The stationary log likelihood ratio $S$ is twice the signed sum of the traversed strengths $t_e$. Residence factors cancel. The optimal error is $B/2$ with
+\begin{equation}
+ B=\E\min(1,\ee^{-S})=2\Pr(S<0)+\Pr(S=0)
+ \label{over}
+\end{equation}
+under forward playback. Write $v=h^{-1}(m)$. A ring with rates $(1\pm\tanh v)/2$ has overlap $B_{\rm hom}$.
+
+\begin{figure*}[t]
+ \includegraphics[width=.935\textwidth]{topology.pdf}
+ \caption{Arrows point along the stationary currents. Every edge also allows reverse jumps. Colours distinguish first-order strength shifts within a panel. The leading share is the fraction of the unrestricted cubic improvement over the homogeneous ring at short durations. At four sites a fifth edge permits a strict improvement at \emph{every} positive duration. The sixth edge nearly doubles the best leading share.}
+ \label{netfig}
+\end{figure*}
+
+Let $B_N$ denote the infimum for $N$ sites, and $\Opt$ allow any finite size. Item 16 \cite{source} reduces the unrestricted problem to independent signed observations and finds that minimizing the decision error requires a continuous limit of strengths. It leaves the fixed-size network problem open. We give an exact threshold for improvement, a size law, a short-duration optimization and two-sided finite-duration bounds. The proofs and numerical checks are in the accompanying supplement \cite{suppl}.
+
+\textit{One cycle.}---We first show that $B_3=B_{\rm hom}$ and, more broadly,
+\begin{equation}
+ B\ge B_{\rm hom}\quad\text{on every connected graph with one cycle}.
+ \label{ringlaw}
+\end{equation}
+Equality requires the homogeneous ring itself. Start with a bare cycle. Its edges carry a common clockwise current $J>0$. Write $L=\sum t_i=Na$. Then $2JL=m$ and $J\sum\coth t_i=1$, implying $a\ge v$. Unwrap the cycle onto a line with successive spacings $t_i$ and positions $u_i$. The symmetric tilted generator with sign reversed has diagonal equal to the exit rates and entries
+\[
+ H_{i,i+1}=-J/(2\sqrt{\mu_i\mu_{i+1}}\sinh t_i).
+\]
+A direct multiplication gives
+\begin{equation}
+ G_{ij}=\sqrt{\mu_i\mu_j}\,\ee^{-|u_i-u_j|},
+ \qquad HG=JI.
+ \label{greenletter}
+\end{equation}
+Indeed the two adjacent exponentials cancel off the diagonal. On the diagonal each side contributes $J/2$.
+
+For a lifted path from $i$ to $j$ one has $S/2=u_j-u_i$. The smaller playback probability is the geometric mean of the two times $\ee^{-|u_i-u_j|}$. Integrating paths gives the trace per period of $G\ee^{-xH}$. In cells with boundary phase $\phi$ this reads
+\begin{equation}
+ B=\int_{-\pi}^\pi \operatorname{tr} f_{xJ}(G_\phi)\frac{\dd\phi}{2\pi},
+ \qquad f_c(y)=y\ee^{-c/y}.
+ \label{phase}
+\end{equation}
+The integral selects paths with matching translations in the product. If trees are attached to the cycle they carry zero current. Grouping each tree with its root compresses the tilted matrix to the cycle with the grouped masses. The endpoint kernel is constant in lifted location on each tree. Spectral Jensen in the compressed eigenvectors gives $B_{\rm full}\ge B_{\rm cycle}$.
+
+Here is the spectral step behind Eq.~\eqref{ringlaw}. The eigenvalues of $G_\phi$ are the reciprocals of the roots of $D(z)=\cos\phi$, where $D$ is the degree-$N$ discriminant of $H_\phi/J$. Only the two full cycles in the determinant carry uncancelled phase. Summing the translates in Eq.~\eqref{greenletter} gives
+\[
+ \operatorname{tr} G_\phi=\frac{\sinh L}{\cosh L-\cos\phi}
+ =\frac{-D'(0)}{D(0)-\cos\phi}.
+\]
+Thus $D(0)=\cosh L$ and $D'(0)=-\sinh L$. For interior phases the roots are real, positive and simple. The alternating extrema at $c_j$ have absolute values at least one.
+
+Keep the value and derivative at zero fixed. Move each critical value linearly towards $(-1)^j$. Polynomial interpolation gives the variation
+\begin{equation}
+ \dot D(z)=\sum_j A_j\frac{z^2D'(z)}{z-c_j},
+ \qquad A_j=\frac{\dot D(c_j)}{c_j^2D''(c_j)}\ge0.
+\end{equation}
+For increasing roots $z_i$ of a fixed interior level, the derivative of $1/z_i$ is $\sum_j A_j/(z_i-c_j)$. Each column sums to zero by the logarithmic derivative, with negative entries first. Thus every proper leading partial sum decreases whenever any gap closes. At level zero the extreme roots stay in their initial compact positive interval. Collisions are excluded by the critical heights. This gives continuation up to the polynomial with all extrema at $\pm1$,
+\[
+ D_0(z)=T_N(\cosh a-z\sinh a/N),
+\]
+where $T_N$ is Chebyshev's polynomial. Its reciprocal root vector is that of uniform masses and spacings at the same $J,L$. By convexity of $f_c$ the trace in Eq.~\eqref{phase} is smallest there. This argument compares all partial sums even when the graph is long.
+
+The uniform comparison may have activity below one. Its overlap is the mean over $z\in[-\pi,\pi]$ of
+\[
+ \exp\!\left[-\frac{xm}{2a[\coth(a/2)\cos^2(z/2)+\tanh(a/2)\sin^2(z/2)]}\right].
+\]
+This follows from the homogeneous phase integral by a tangent half-angle substitution. Both $a\coth(a/2)$ and $a\tanh(a/2)$ increase strictly. The smallest admissible $a$ is $v$, with equality only for constant strengths and no tree traffic. Equal phase spectra then require uniform masses by the trace of $H_\phi$. This proves Eq.~\eqref{ringlaw}.
+
+\textit{The first useful extra edge.}---Take two directed triangles $ABC$ and $ABD$ sharing $AB$, with circulation $a_{AB}=1/3$ and $a_e=1/6$ on each other edge. Start all strengths at $v$. Increase those on the $C$ branch by $\epsilon$, decrease those on the $D$ branch by $\epsilon$ and add a common $O(\epsilon^2)$ shift to keep $m$ exact. Set
+\begin{equation}
+ w_e=\frac{a_e/\tanh t_e}{\sum_f a_f/\tanh t_f},\qquad
+ \mu_i=\tfrac12\sum_{e\ni i}w_e.
+ \label{make}
+\end{equation}
+Every escape rate is one and net flows conserve probability. At zero perturbation the signs $\delta_k$ of jumps are independent. Even given all signs, each step's edge has marginal $a_e$ since each sign transition preserves the unperturbed invariant law. With strength slopes $d_e$, $\sum a_e d_e=0$. Hence changes of path probabilities and changes of the loss away from ties vanish on conditional averaging. The right derivative at ties gives
+\begin{align}
+ -B'(0+)&=\E_0\!\left[\one_{\sum\delta_k=0}
+        \left|\sum_k\delta_k d_{E_k}\right|\right]\nonumber\\
+ &\ge\ee^{-x}x^2\sech^2 v/12>0 .
+ \label{split}
+\end{align}
+The bound uses two jumps alone. Thus four sites suffice for any fixed positive $x,m$. A connected $N$-site graph needs at least $N+1$ edges for a strict improvement by Eq.~\eqref{ringlaw}. This count suffices at every $N\ge4$ by attaching extra sites with small balanced traffic and adjusting the active cost. The perturbation size may depend on $x,m$.
+
+\textit{A price for finite size.}---For every fixed $x,m>0$,
+\begin{equation}
+ B_N-\Opt=\Theta_{x,m}(N^{-2}).
+ \label{sizeletter}
+\end{equation}
+The number of edges alone would give an unduly optimistic estimate. A site sees only its incident edges, even in a complete graph.
+
+Write $w=\sum w_e\delta_{t_e}$ and let $\sbar$ place $w_e\sech t_e/2$ at each of the two signs. With $\gam=\dd q/[\pi(1+q^2)]$, the replacement bound \cite{source} reads
+\begin{equation}
+ B\ge\ind_x(w)=\int\ee^{x(\widehat{\sbar}(q)-1)}\gam .
+\end{equation}
+This independent score has a unique minimizing law $w_*$ with bounded density on a compact positive support \cite{source}. Divide its support into $k$ bins. In each use the first and last support points to match mass and mean $h$. The first variation cancels by contact on the support. The second variation costs $O(k^{-2})$ by cellwise integration against $H^1$ tests in the kernel $\ee^{-|t-u|}$. Realize the resulting at most $2k$ strengths by distinct displacements along a ring with at least $4k+1$ sites.
+
+For the converse let $R_i$ be the portion of $\sbar$ corresponding to departures from $i$, with sign determined by orientation. Let $r_i$ be the total outgoing flow and $\|\xi\|^2=\int|\widehat\xi|^2\gam$. A spectral remainder in the replacement bound gives
+\begin{equation}
+ B-\Opt\ge\frac{x^2\ee^{-2x}}4
+ \sum_i\frac{\|(r_i-\mu_i)\delta_0-R_i+\mu_i\overline w_*\|^2}
+ {\mu_i+2xr_i}.
+ \label{localletter}
+\end{equation}
+The denominator allows arbitrarily fast sites. Test each residual on a positive support interval by the distance to the local atoms and both interval ends. Its $H^1$ norm stays bounded. The integral against $\mu_i\overline w_*$ is at least a constant times $\mu_i/N$, since the density exceeds a positive constant on a set of positive length and each site has at most $N-1$ atoms. Cauchy--Schwarz finishes the lower bound. Equality in the original replacement for $n$ distinct positive strengths requires each site to admit each sign of every strength. The minimum simple size is $2n+1$. With distinguishable parallel labels, two sites and two opposite channels per strength suffice. The labelled infimum is then $\Opt$ at fixed size, unattained by any finite collection of channels.
+
+\begin{figure}[t]
+ \includegraphics[width=.987\columnwidth]{short.pdf}
+ \caption{Short-record savings for $v=1$. Dashes are analytic limits. Symbols use the exact budget and a finite perturbation proportional to $x$. Sparse and full four-site designs use five and six edges.}
+ \label{gainfig}
+\end{figure}
+
+\textit{What to do with a few jumps.}---Define $d=\tanh v+v\sech^2 v$. We obtain
+\begin{equation}
+ B_{\rm hom}-B_N=C_m\eta_N x^3+o(x^3),\qquad
+ C_m=\frac{\sech^2v\,d}{48}.
+ \label{eta}
+\end{equation}
+The unrestricted coefficient is $C_m$ \cite{source}. The share $\eta_N$ depends only on the network size. Orient the edges and choose a circulation $a_e$ of total one. Order all edges. For each edge take its signed midrank on the outgoing list at its tail, the weight below minus the weight above, divided by the list weight. Repeat on the incoming list at its head. Write $R_e$ for the average of these two ranks. Then
+\begin{equation}
+ \eta_N=\max_{\rm orientations,\,orders,\,circulations}
+       3\sum_e a_e R_e^2 .
+ \label{rank}
+\end{equation}
+
+The mechanism is local. At one jump a spread in $h(t)$ costs quadratically by concavity of $u(z)=\tanh h^{-1}(z)$. At two jumps it helps linearly, by resolving ties. Only two edges on the same outgoing or incoming list can meet in an opposite-sign pair. For $h(t_e)=m+xY_e$ to first order, the limiting cost is a quadratic in $Y$ minus a weighted sum of within-list absolute differences. Ordering turns the latter into a linear term. Completing the square yields $Y_e=d^2 R_e/2$. The proof controls vanishing edges by testing the spectral residual near both $v$ and $-v$ \cite{suppl}.
+
+A list with probabilities $p_j$ has mean square midrank $(1-\sum p_j^3)/3$. Bounding both endpoint lists, then realizing equality by the $k$ displacements of a cyclic tournament, gives
+\[
+ \eta_{2k+1}=1-k^{-2}.
+\]
+For even sizes $2k+2$ the analogous upper bound $1-[k^{-2}+(k+1)^{-2}]/2$ is strict. The two uniform lists of consecutive lengths cannot have any common signed midrank.
+
+For four sites use the order
+\begin{equation}
+ AB,\ AC,\ BC,\ BD,\ CD,\ DA.
+ \label{fouredges}
+\end{equation}
+The optimal weights are proportional to $(1-p,p,z,p,1-p,1)$ with $p=(1-z)/2$. The positive root of
+\[
+ 5z^5+45z^4+86z^3+86z^2+69z-35=0
+\]
+gives $\eta_4=0.3125773473\ldots$. A fifth edge in a four-site ring already splits ties, but the sixth is required for this coefficient. In fact, with only $N+1$ edges at any $N\ge4$ the best leading share is $0.1621106427\ldots$. The optimal core has a direct edge parallel to a two-edge path, with a two-edge return as in Fig.~\ref{netfig}(b). These fractions measure the improvement in Eq.~\eqref{eta}.
+
+\begin{figure}[t]
+ \includegraphics[width=.985\columnwidth]{finite.pdf}
+ \caption{Error at four expected jumps. Segment ends enclose the fixed-size infima. The unrestricted interval is thinner than the dashed line. The three-site value follows from the ring theorem.}
+ \label{finitefig}
+\end{figure}
+
+
+\textit{Small networks at a finite duration.}---At $x=4$ set $m=2\tanh1$. On a triangle the error is $5.48575661\%$. The five-site ring in Ref.~\cite{source} gives $5.32700\%$. Changing both strengths and their relative frequencies gives $5.28841190\%$. Seven sites with three displacements give $5.25789225\%$. These are explicit constructions, with their errors rounded to the displayed digits.
+
+Here is a four-site model with nonuniform waiting times. In the same edge order as in Eq.~\eqref{fouredges}, use
+\begin{align}
+ a&\propto (1-p,p,1-p-r,r,1-r,1),\nonumber\\
+ p&=0.276282,\qquad r=0.247675,\nonumber\\
+ t&=\alpha(1.041039,0.766157,1.093185,\nonumber\\
+ &\hspace{42pt}0.710885,1.053759,1).
+\end{align}
+Use normalized weights $a_e$ and set $\alpha>0$ by the equation $2\sum a_e t_e=m\sum a_e\coth t_e$. Choose $w_e$ as in Eq.~\eqref{make}, and let $r_i$ be the resulting outgoing flow. Multiply $r_i$ by the corresponding entry of
+\[
+ (1.001173,1.022414,1.037027,1)
+\]
+and normalize to obtain $\mu_i$. Divide the directed flows in Eq.~\eqref{bud} by the departure masses to get the rates. Holding all flows fixed, this change in masses lowers the error from $5.37470529\%$ at equal escape rates to $5.37299561\%$.
+
+We check these errors by summing over path groups with common likelihood ratio. After uniformization at rate $21/20$ for the last example, the Poisson tail beyond 31 events bounds the truncation error. A second calculation propagates geometric mean probabilities and multiplies by $\ee^{-|S|/2}$ only at the end. The two methods agree for 1395 conditional overlaps, including all null jumps and ties.
+
+\textit{Lower bounds in the same units.}---A trial law $w_0$ on 575 positive strengths gives
+\begin{equation}
+ 5.2374659789\%\le\Opt/2\le5.2374683145\%.
+\end{equation}
+A convex tangent at that law gives the lower endpoint. The argument encloses all strengths between grid points, with the tail controlled by the growing cost $h$. Direct integer convolution checks the Fourier calculation.
+
+To obtain the finite-size correction, project the tilted trial measure $\overline w_0$ onto a signed measure supported at zero and at most $N-1$ free points. Denote the minimum squared residual in the norm of Eq.~\eqref{localletter} by $E_{N-1}$. Expanding the spectral integral at the trial law gives the computable correction
+\begin{equation}
+ B_N\ge L_0+\frac{x^2\ee^{-xA}}{c+2x}E_{N-1},
+ \label{correct}
+\end{equation}
+where $L_0$ is the tangent lower bound on overlap, $A=1+\int\sech(t)\dd w_0(t)$ and $c=(xA)^2/(\ee^{xA}-1-xA)$. The exponential kernel makes residuals in different gaps between selected points orthogonal. In each empty interval the gain from moving a knot is convex in a monotone coordinate. One may therefore restrict to the trial atoms. A dynamic program optimizes the cuts, once by adding projected components and independently by summing residuals on the segments.
+
+For four sites these two computations enclose the infimum as
+\begin{equation}
+ 5.2388132851\%\le B_4/2\le5.3729956072\%.
+\end{equation}
+The upper design and the lower relaxation remain separated. The supplement gives a finite search at arbitrary prescribed accuracy: floor flows by rerouting a rare edge, round cycle mixtures, restore entropy by a scalar root and control the mass grid by a random time change. This proves computability even with unbounded rates. Its full enumeration is much more expensive than the examples here and was not run. Determining the minimizing architecture at general finite duration for $N\ge4$ remains open.
+
+\begin{thebibliography}{9}
+\bibitem{source} Project item 16, \emph{Information and accuracy favor different Markov networks for detecting the arrow of time}, research draft (2026), especially the replacement proposition and the density and short-movie theorems. The accompanying guide links the source and computations.
+\bibitem{roldan} E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr, and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision Making in the Arrow of Time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+\bibitem{cost} J.-C. Delvenne and G. Falasco, \href{https://doi.org/10.1103/PhysRevE.109.014109}{Thermokinetic relations}, Phys. Rev. E \textbf{109}, 014109 (2024).
+\bibitem{suppl} Accompanying supplement, \emph{Proofs and constructions for a fixed activity budget}, with reproducible tables and scripts in this directory.
+\end{thebibliography}
+\end{document}

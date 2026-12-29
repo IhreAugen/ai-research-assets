@@ -1,0 +1,23 @@
+{
+ "bits": 448,
+ "main_cases": 76,
+ "separate_cases": 9,
+ "main_count_rows": 1107,
+ "uniformized_rows": 288,
+ "descending_error_at_4": [
+  "single",
+  "split",
+  "split4",
+  "bridge",
+  "four",
+  "other4",
+  "symmetric4",
+  "frozen4",
+  "equal4",
+  "variable4",
+  "original5",
+  "five",
+  "ring5",
+  "ring7"
+ ]
+}
