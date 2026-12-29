@@ -1,0 +1,678 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Reversing several currents with only the order of visible jumps - Proofs and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\sseq}{\sigma_{\rm seq}}
+\newcommand{\evis}{\sigma_{\rm vis}}
+\newcommand{\eall}{H_{\rm all}}
+\newcommand{\kv}{\bm j}
+\newcommand{\test}{\bm\beta}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\peak}{\mathcal K}
+\newcommand{\score}{\mathcal H}
+\newcommand{\ncut}{\mathcal B}
+\newcommand{\cv}{c_*}
+\newcommand{\wo}{\mathcal W}
+\newcommand{\re}{\mathcal R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\den}{\mathcal E}
+\newcommand{\pay}{\mathcal L}
+\newcommand{\St}{S_{\rm tr}}
+\newcommand{\inc}{\bm c}
+\newcommand{\ec}[2]{\D(#1\Vert #2)}
+\begin{document}
+\title{Reversing several currents with only the order of visible jumps\\[2pt]
+\large Proofs, finite witnesses and independent checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+For the simultaneous reversal of all measured edge currents, we improve the upper bound in project item 06. At $n$ states the new uniform multiplier grows as $(446/323)n+O(1)$. We prove a lower bound $n-2$ and give several sharp restricted results. These include a count depending on the number of observed edges and a criterion using just the measured event law. A separate bound charges each hidden waiting interval once per distinct site, irrespective of returns. We include an example where decoupling the hidden static cost from the visible entropy would lead to a false inequality. The unrestricted finite-size supremum remains open for $n\ge4$.
+\end{abstract}
+\maketitle
+
+\section{Definitions and statement}\label{sec:model}
+We use the row convention and the hypotheses of project item 06 \cite{source}. The process is a finite irreducible continuous-time chain with time-independent rates $w_{ij}$ and stationary law $\pi_i>0$. All states are even under time reversal. Each permitted transition has a reverse and each unordered pair carries at most one edge. At least two distinct undirected edges are observed, with their directions and identities. The rest are hidden. Every network is finite with finite rates. We impose no common rate cutoff across networks. All logarithms are natural.
+
+Set $U_{ij}=\pi_iw_{ij}$ on visible edges and $F_{ij}=\pi_i w_{ij}$ on hidden edges, with other entries and both diagonals zero. Let $\inc_{ij}$ be the vector of signed unit counts on visible edges and zero elsewhere. Choose one reference orientation on each edge. The long-time mean count vector per unit time is $\kv=\sum U_{ij}\inc_{ij}$. We allow linear dependencies. The tilted matrix $Q_{\test}$ has off-diagonal entries $w_{ij}\exp(-\test\cdot\inc_{ij})$ and the original generator diagonal. Write $\lambda(\test)$ for its real principal eigenvalue. The current-reversal cost is
+\begin{equation}
+ H=\eall=\sup_{\test}\{\test\cdot\kv-\lambda(\test)\}.
+ \label{H}
+\end{equation}
+This is the rate function at $-\kv$. No substitution of the cost of an arbitrary scalar projection is made. The event-order rate $S=\sseq$ compares the stationary sequence of visible jumps with its reversal, reversing also the signs, and multiplies the information per event by the observed event frequency. Durations between individual jumps are discarded. We derive its formula in Sec.~\ref{sec:green}.
+
+\begin{thm}[Unrestricted bounds]\label{unrestricted}
+Let $K_n$ be the supremum of $H/S$ over the networks just specified with $S>0$. Then $K_3=1$. For every $n\ge4$,
+\begin{equation}
+ n-2\ \le K_n\ \le\
+ U_n=1+\frac{2(n-2)\cv(n-1)}{n-2+\cv(n-1)}<2n-3,
+ \qquad \cv=\frac{223}{100}.
+ \label{univ}
+\end{equation}
+If $S=0$, then $H=0$. Both statements use the original physical clock. The lower bound holds even with a uniform stationary measure.
+\end{thm}
+The upper estimate combines two costs that behave differently when the event frequencies in opposite directions become very unequal. The constant $\cv$ has an independent finite rational verification in Sec.~\ref{sec:scalar}. Sections~\ref{sec:sharp}--\ref{sec:construct} give sharp results using the hidden blocks or the measured order law. The independent hit comparison in Sec.~\ref{sec:hits} uses extra network data when some states never appear as endpoints.
+
+\section{What can be reconstructed from event order?}\label{sec:green}
+Use the homogeneous divergence $\ec{x}{y}=x\log(x/y)-x+y$ for $x,y\ge0$, with the continuous zero-numerator convention and the value $+\infty$ for $x>0=y$. We use the same symbol for the sum over corresponding entries of two arrays. Write $\sigma(Y)=\ec{Y}{Y^T}$ for square flux arrays. Define
+\begin{align}
+ a=U^T\one,\quad b=U\one,\quad
+ r=\one^Ta=\one^Tb,\quad
+ \delta=a-b=F\one-F^T\one,\quad d=F\one+b=F^T\one+a,\\
+ M=\dg(d)-F,\qquad G=M^{-1},\qquad P=\dg(a)G\dg(b).
+ \label{eq:green}
+\end{align}
+Here $a$ counts arrivals at each state by visible jumps, $b$ counts departures, and $r$ is the event rate. Each connected hidden component, counting isolated vertices, meets the contact set $E=\{i:b_i>0\}=\{i:a_i>0\}$. Thus $M$ is invertible. Within a component $G$ is strictly positive, since the substochastic chain with transition matrix $\dg(d)^{-1}F$ is killed eventually and has a positive-probability path between every pair. Elsewhere $G$ is zero. Omit zero-support terms throughout. The relations
+\begin{equation}
+ G b=\one,\qquad G^T a=\one,\qquad P\one=a,\qquad P^T\one=b
+ \label{marg}
+\end{equation}
+follow from the two sums of $M$.
+
+Let $e=(x,i)$ and $f=(j,y)$ be successive visible jumps. The conditional transition probability and the pair rate are respectively
+\begin{equation}
+ K_{ef}=G_{ij}U_{jy},\qquad N_{ef}=U_{xi}G_{ij}U_{jy}.
+\end{equation}
+The first formula sums all intervening hidden paths, including the empty one \cite{har,meer}. Its rows sum to one. In particular the measured pair rate grouped by the end of $e$ and start of $f$ is exactly $P_{ij}$. This uses a physical rate array, so no extra $r$ multiplies it. The chain rule for relative entropy of stationary Markov words gives
+\begin{align}
+ S&=\sum_{ef}N_{ef}\log\frac{N_{ef}}{N_{\bar f\bar e}}-\sigma(U)=V+R,\qquad V=\sigma(U),\\
+ R&=\sum_{ij}P_{ij}\log(G_{ij}/G_{ji})
+ =\sigma(P)-J,\qquad J=\ec{a}{b}+\ec{b}{a}.
+ \label{split}
+\end{align}
+Indeed each visible flux ratio occurs once at each end of the pair and the marginal contribution is subtracted once. Both orientations of the ordinary relative entropy agree under an involution. By grouping visible transitions by their initial or final vertex, $J\le2V$.
+
+\subsection{The hidden trace and a positive decomposition}
+
+Knowing the directed event frequencies in physical units determines $U$. The ratios $K_{ef}/U_{jy}$ then give $G_{EE}$, even when other states are unobserved. Put $I=E^c$. For distinct $i,j\in E$, the off-diagonal hidden trace is
+\begin{equation}
+ T_{ij}=-[(G_{EE})^{-1}]_{ij}
+ =F_{ij}+F_{iI}(\dg(d_I)-F_{II})^{-1}F_{Ij}.
+ \label{trace}
+\end{equation}
+This is a Schur complement. Direct visible links remain separate. Hidden returns to a contact produce no net flux and have zero log ratio, so we set $T_{ii}=0$. The terminal matrix on $E$ is $\dg(T\one+b_E)-T$ and $\divg T=\delta_E$, where $\divg Y=Y\one-Y^T\one$. Thus $V+\sigma(T)$ is identifiable even without the individual gap durations. Neither the masses $\pi$ nor all hidden rates are determined by this observation.
+
+Define an auxiliary measure $Z_{ij}=a_iG_{ji}b_j$ and two nonnegative vectors $x=Ga$, $y=G^Tb$. Abbreviate $\den=r-\sum Z_{ij}$. Since $x-\one=G\delta$ and $y-\one=-G^T\delta$, we have
+\begin{align}
+ R&=\ec{P}{Z}+\den,\quad
+ \den=\delta^TG\delta,\label{energy}\\
+ 2\den&=\sum_i(a_i+b_i)(v_i-1)^2+
+ \sum_{ij}F_{ij}(v_i-v_j)^2,\qquad v=x\text{ or }y.
+ \label{dirichlet}
+\end{align}
+For the first identity use $\delta^TG\delta=r-b^TGa$. For the second expand the quadratic form of $M+M^T$ at $v-\one$. In particular $R\ge0$. If $S=0$ then $V=0$, all visible currents vanish and convexity of $\lambda$ at the origin gives $H=0$.
+
+\section{Two upper bounds with complementary losses}\label{sec:two}
+For unordered pairs in $P$ let $A_{ij}=\min(P_{ij},P_{ji})$ and $C_{ij}=\max(P_{ij},P_{ji})$. Use the two sums
+\begin{equation}
+ W=\sum_{i<j}\ec{A_{ij}}{C_{ij}},\qquad
+ W_+=\sum_{i<j}\ec{C_{ij}}{A_{ij}},\qquad W+W_+=R+J.
+ \label{loss}
+\end{equation}
+They obey $W\le W_+$ by differentiation of $(t+1)\log t-2(t-1)$ on $t\ge1$. The first upper bound will use $W_+$ and the second will use $R+W$.
+
+\subsection{Comparison on the time between events}
+For clarity we give a self-contained route to the grouped estimate from item 06 \cite{source}. It also gives the hit test later. At $\theta=\lambda(\test)$ let $G(\theta)=(M+\theta\dg(\pi))^{-1}$ and $f_{ij}(\theta)=-\log(G_{ij}(\theta)/G_{ij})$. The inverse exists, with the required positive entries, since deleting the visible off-diagonals strictly decreases the spectral abscissa by irreducibility. The factor multiplying $K_{ef}$ after a Laplace transform of the waiting time is $G_{ij}(\theta)/G_{ij}$. In particular
+\begin{equation}
+ \sum_{ij}P_{ij} f'_{ij}(0)=a^TG\dg(\pi)G b=1 .
+\end{equation}
+The conditional Markov kernel at the tilt is
+\begin{equation}
+ \widehat K_{ef}=K_{ef}\exp[-\test\cdot\inc_f-f_{ij}(\theta)]\,h_y/h_i ,
+\end{equation}
+with $h>0$ a right Perron vector. The eigenvalue equation proves the row sums. Compare the reversed event kernel $N_{\bar f\bar e}/U_{\bar e}$ to this kernel by relative entropy, summing with the reversed event rates. The log potentials cancel by stationarity, the mean reversed count is $-\kv$ and the pair margin is $P^T$. Consequently
+\begin{equation}
+ \test\cdot\kv-\theta\le S+
+ \sum_{ij}\big[P_{ji} f_{ij}(\theta)-P_{ij}\theta f'_{ij}(0)\big].
+ \label{renew}
+\end{equation}
+
+\subsection{A determinant estimate usable with several independent shifts}\label{sec:pivot}
+Let $M_0$ be a diagonal matrix minus a nonnegative off-diagonal matrix, and $M_1=M_0+\dg(z)$ with both nonsingular $M$-matrices. All principal submatrices along the segment have nonnegative inverses and positive determinants. For example, take positive vectors with $M_0p>0,M_1q>0$ and use their componentwise weighted geometric mean as a positive test vector along the segment, applying the arithmetic-geometric mean inequality to each ratio. For a set $B$ of vertices and $D_B(t)=\det (M_0+t\dg(z))_{BB}$, define
+\begin{equation}
+ \ell_D(t)=\log\frac{D_B(t)}{D_{B\setminus D}(t)}
+         -\log\frac{D_B(0)}{D_{B\setminus D}(0)},\qquad D\subset B ,
+ \label{ell}
+\end{equation}
+allowing $D=B$ and determinant one on the empty set. Remove the vertices in $D$ one at a time. This writes $\ell_D$ as a sum of logarithms of pivot ratios. Each pivot has the form
+\begin{equation}
+ p(t)=m_{kk}+tz_k-w_{kJ}(M_0+t\dg(z))_{JJ}^{-1}w_{Jk},
+\end{equation}
+where $J$ is the set left after removing $k$ and $w$ is the nonnegative off-diagonal weight. It is positive and concave. Indeed each entry of the inverse is a sum of nonnegative walk weights times products of reciprocal positive affine functions of $t$. Each product is log convex, thus convex, even when the signs of the $z_i$ differ. The convergent walk expansion follows by dividing by the positive diagonal. Hence, with $v=p(1)/p(0)>0$,
+\begin{equation}
+ c\log v-a\,p'(0)/p(0)\le c\log v-a(v-1)\le\ec{c}{a}.
+ \label{pivot}
+\end{equation}
+If all shifts have the same sign, the pivot changes in that direction by the inverse derivative formula. For $c<a$ and nonnegative shifts the right side can be replaced by zero. The same is true for $c>a$ and nonpositive shifts.
+
+For a resolvent entry between $i$ and $j$ the cofactor expansion sums over simple paths $D$ with both endpoints included. Each summand is its edge product times $D_{B\setminus D}/D_B$, with $B$ the whole index set. This follows by expanding the permutation in the cofactor containing the open path, leaving a complementary determinant \cite{path}. For $i=j$ take just the singleton. After normalization at $t=0$, the negative log transform is bounded above by the weighted mean of $\ell_D(1)$ by Jensen. The derivative at the origin is exactly the corresponding mean of $\ell_D'(0)$.
+
+For an unordered pair couple the two normalized path measures arbitrarily. In a sample $D,D'$ first remove the common set $D\cap D'$ in exactly the same order. Its two coefficients before and after reversal sum to the same value. Inequality~\eqref{pivot} then charges zero for those pivots. If the original weights are $A\le C$ in the two directions, the remaining loss is at most
+\begin{equation}
+ |D\setminus D'|\,\ec{C}{A}+|D'\setminus D|\,\ec{A}{C}.
+ \label{mixedpivot}
+\end{equation}
+For the common nonnegative shift direction in Eq.~\eqref{renew} the second term vanishes. For the common nonpositive direction the first vanishes. Both paths include $i,j$ and a singleton incurs no loss. Thus for either sign,
+\begin{equation}
+ H-S\le(n-2) W_+\le(n-2)(2S-R-W).
+ \label{estimate1}
+\end{equation}
+If the optimizing $\theta$ is negative, the first bound applies with $W$ in place of $W_+$. The proof with common pivots uses no variance estimate and recovers the grouped bound needed here. A hidden forest has no differing path sets, so $H\le S$ there.
+
+\subsection{A static reversal of hidden divergence}\label{sec:static}
+Consider
+\begin{equation}
+ C_F=\inf_{Y\ge0,\ \divg Y=-\delta}\ec{Y}{F}
+     =\sup_{h>0}\left[
+        \delta^T\log h-\sum_{ij}F_{ij}\left(\frac{h_j}{h_i}-1\right)\right].
+ \label{static}
+\end{equation}
+Entries of $Y$ are confined to the hidden support. Transposing $F$ gives a strictly positive feasible point on it. The objective is coercive. A zero on the support cannot minimize, by moving toward this positive point. The first-order conditions give $Y_{ij}=F_{ij}h_j/h_i$ by the incidence constraints, proving duality, including disconnected support. Components with no edges contribute zero.
+For the tilted matrix, the Perron equation gives
+$\lambda=\sum_{ij}(F+U)_{ij}(\exp(-\test\cdot\inc_{ij})h_j/h_i-1)$
+after division by $h_i$ and averaging with $\pi$. The scalar entropy inequality on visible entries with trial $U^T$ gives
+\begin{equation}
+ H\le V+C_F.
+ \label{trial}
+\end{equation}
+For example, the visible trial contributes $\sum U_{ji}\log(h_j/h_i)=-\delta^T\log h$, leaving $+\delta^T\log h$ on the right. This is a trial at the original state masses. Its weakness on some networks is important in Sec.~\ref{sec:negative}.
+
+Sort the values $\log h_i$ in descending order. Each adjacent gap $z\ge0$ defines a cut $A,B$ with $A$ the higher side. Write $f=F(A,B)$ and $g=F(B,A)$ for the total hidden crossing rates. Then $\delta(A)=f-g$. Since $\exp(v+w)-1\ge(\exp v-1)+(\exp w-1)$ when $v,w$ have the same sign, the dual expression in Eq.~\eqref{static} is bounded above by the sum of
+\begin{equation}
+ (f-g)z-f(\ee^{-z}-1)-g(\ee^z-1)
+ \le (f-g)\log(f/g)
+ \label{cut}
+\end{equation}
+over the $n-1$ cuts. The right side is the unrestricted scalar maximum at $z=\log(f/g)$. If $f=g=0$ the contribution is zero. We can reverse the sides in the right-hand expression to arrange $f\ge g$. The next section bounds every such cut using the \emph{same} $R,W$.
+
+\section{A uniform information bound on every cut}\label{sec:cut}
+\begin{lem}\label{cutlemma}
+For $f\ge g>0$ the rates across the cut obey
+\begin{equation}
+ (f-g)\log(f/g)\le \cv(R+W),\qquad \cv=223/100.
+ \label{ratio}
+\end{equation}
+\end{lem}
+The following proof separates the hidden propagation, valid on graphs of any size, from a one-variable inequality. The latter has a rational certificate with 23 pieces. A less sharp proof with $\cv=3$ is given below as well.
+
+Let $p=P(A,B)$ and $q=P(B,A)$. We have $p-q=f-g$ by the margins and $q\le g$. To check the latter, count all hidden crossings from $B$ to $A$ during a gap. Their rate is
+\begin{equation}
+ \sum_{i,j}\sum_{k\in B,\ell\in A} a_i G_{ik}F_{k\ell}G_{\ell j}b_j
+ =\sum_{k\in B,\ell\in A} F_{k\ell}=g.
+\end{equation}
+A gap from $B$ to $A$ has at least one such crossing. If $f>g$ then $p,q>0$ by reciprocal support. Also $W\ge\ec{q}{p}$. Indeed sum the smaller and larger members separately across the cut. The resulting totals $u,v$ have $u\le q\le p\le v$. The log-sum inequality gives at least $\ec{u}{v}$, which can only decrease when the two arguments move together in this order.
+
+\subsection{Clipping the two Green functions}
+For $x=Ga$, every state $\ell$ and $t\ge0$ we have the cumulative estimate
+\begin{equation}
+ \sum_{i:x_i\le t} G_{\ell i} a_i\le t .
+ \label{clip}
+\end{equation}
+To see this, let $u_i=\min(t,x_i)$. If $x_i\le t$, then $(Mu)_i\ge (Mx)_i=a_i$, because all off-diagonal coefficients are nonpositive. If $x_i>t$, then $(Mu)_i\ge t b_i\ge0$. Left multiplication by $G$ proves the claim. Transposition gives $\sum_{j:y_j\le t} b_j G_{jk}\le t$ for each $k$.
+
+Every hidden walk from $j\in B$ to $i\in A$ uses a crossing from $B$ to $A$. Marking all such crossings in the walk expansion yields
+\begin{equation}
+ Z_{ij}\le \sum_{k\in B,\ell\in A} (b_j G_{jk}) F_{k\ell}(G_{\ell i}a_i),
+ \quad i\in A,\ j\in B.
+\end{equation}
+Integrate any nonnegative coordinatewise decreasing function $w$ against these weights. The one-dimensional layer-cake formula and Eq.~\eqref{clip}, applied twice, imply
+\begin{equation}
+ \sum_{i\in A,j\in B} Z_{ij}w(x_i,y_j)
+ \le g\int_0^\infty\int_0^\infty w(u,v)\,\dd u\,\dd v .
+ \label{quad}
+\end{equation}
+There is no assumption of independence between the observed endpoints.
+
+\subsection{The test and its area}
+Put $B(u)=(u-1)_+^2/4$ and let $\eta\ge0$. Use the test
+$\phi_{ij}=[\eta-B(x_i)-B(y_j)]_+$ on $A\times B$, zero elsewhere. From Eq.~\eqref{dirichlet}, $\sum a_i B(x_i)+\sum b_j B(y_j)\le\den$. The two applications of the quadratic form each use at most $\den/2$. This choice ensures that the mass taken from the test is paid only once. In the scalar inequality $\ec{P}{Z}\ge\sum P\phi-\sum Z(\ee^\phi-1)$ apply Eq.~\eqref{quad} to the second term. Equation~\eqref{energy} now gives
+\begin{equation}
+ R\ge p\eta-g\pay(\eta),
+ \quad
+ \pay(\eta)=\int_0^\eta \ee^{\eta-v}(1+4\sqrt v+\pi v)\,\dd v .
+ \label{eta}
+\end{equation}
+Here $\pi$ in the integral is the circle constant. The level set $B(u)+B(w)\le v$ in the positive quadrant consists of a unit square, two strips of width $2\sqrt v$ and a quarter disk of radius $2\sqrt v$. This explains the area and also proves
+\begin{equation}
+ \pay(\eta)=(1+\pi)(\ee^\eta-1)+2\sqrt{\pi}\ee^\eta\operatorname{erf}\sqrt\eta
+       -4\sqrt\eta-\pi\eta <8\ee^\eta .
+ \label{closedL}
+\end{equation}
+
+With $t=f/g>1$ let $\beta(t)=\log t-1+1/t$. At fixed $\Delta=f-g$ the derivative of $\ec{q}{q+\Delta}+(q+\Delta)\eta$ in $q$ equals $\eta-\beta(1+\Delta/q)$. If $0\le\eta\le\beta(t)$ this derivative is nonpositive for $q\le g$. Thus
+\begin{equation}
+ \frac{R+W}{g}\ge t-1-\log t + t\eta-\pay(\eta),
+ \quad 0\le\eta\le\beta(t).
+ \label{func}
+\end{equation}
+This reduction does not set the number of crossings of a gap to one. The slack between $q$ and $g$ is kept until after adding the two bounds.
+
+\section{Scalar inequality and rational certificate}\label{sec:scalar}
+Write $N(t)=(t-1)\log t$ and $D_0(t)=t-1-\log t$. It suffices to exhibit, for each $t\ge1$, a permissible $\eta$ such that
+\begin{equation}
+ \cv [D_0(t)+t\eta-\pay(\eta)]-N(t)\ge0 .
+ \label{cert}
+\end{equation}
+
+\paragraph{Two tails.}
+At $t=1$ take zero. For $1<t\le3/2$ use $\eta=0$. The ratio $N/D_0$ increases since $N'/D_0'=1+t\log t/(t-1)$ increases, and both functions vanish at one. The margin at $3/2$ exceeds $0.00808$. For $t\ge64$ use $\eta=\log(t/8)$, admissible since $\log8>1$. By Eq.~\eqref{closedL} the margin exceeds $\cv[t\log(t/8)-1-\log t]-N(t)$. The latter and its derivative are strictly positive at 64 and the second derivative is $(\cv-1)(1/t+1/t^2)>0$.
+
+\paragraph{Finite middle range.}
+The file \texttt{pieces.csv} stores exact rationals $(l,r,\eta)$ for 23 consecutive closed intervals from $3/2$ to 64. Each uses a constant $\eta$ with $0\le\eta<\beta(l)$. The second derivative of the margin in Eq.~\eqref{cert} is $(\cv-1-t)/t^2<0$ there. Checking the two endpoints covers the whole interval. In particular this is a finite verification of the continuum. The smallest certified endpoint margin exceeds $4.0685\cdot10^{-5}$. The smallest slack in $\beta(l)-\eta$ exceeds $0.04734$. The file \texttt{scalar.py} constructs the partition and verifies the inequalities in interval arithmetic. The search rounds 34 bisections of $\pay'(\eta)=t$ at the midpoint toward smaller fields. Only the rational fields and the endpoint signs matter to the verification.
+
+\paragraph{Independent integer and fraction calculation.}
+The script \texttt{rational.py} reads those triples and repeats the sign checks using just the standard library. Here are all the error rules. Reduce each log to an integer multiple of $\log 2$ plus $\log u$ for $1\le u\le2$. With $a=(u-1)/(u+1)$ use
+\begin{equation}
+ 0\le\log u-2\sum_{j=0}^{N_0-1}\frac{a^{2j+1}}{2j+1}
+ \le \frac{2a^{2N_0+1}}{(2N_0+1)(1-a^2)},\qquad N_0=28 .
+\end{equation}
+Use Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ and twelve terms plus the alternating remainder at each argument to verify $\pi<3141593/10^6$. Square roots use the next dyadic with denominator $2^{55}$, checked by squaring. For $\pay(\eta)$ expand $\ee^{\eta-v}$ in the integral. Upper bounds on the first terms for the three parts are $\eta$, $(8/3)\eta\sqrt\eta$, $\pi\eta^2/2$. Successive term ratios at index $j$ are $\eta/(j+2)$, $\eta/(j+5/2)$, $\eta/(j+3)$, by direct integration. Use $N_0$ terms, then the first omitted sum divided by $1-\eta/(N_0+2)$. All the supplied $\eta$ are between zero and two. These prescriptions use rational operations only and prove Lemma~\ref{cutlemma}.
+
+\paragraph{An alternative with rounded constants.}
+For an analytic check independent of the finite partition, take the slightly weaker $\cv=3$. In Eq.~\eqref{eta} the integral is also at most $8(\ee^\eta-1)$ since the increasing area has mean below 8 under a unit exponential and conditioning it to be at most its upper argument decreases the mean. More explicitly, divide the integral by $\ee^\eta-1$ to obtain the conditional mean of the area given $v\le\eta$. Use $\eta=0$ through $t=8$, and $\eta=\log(t/8)$ above. For $t\ge8$ the required inequality reduces to
+$2(t-1)\log t-3t\log8+21\ge0$.
+It is convex. Its tangent at $t=9273/1000$ has slope above $0.00020$ and value at 8 above $0.00146$, by the short log bounds above. This variant gives asymptotic coefficient $3/2$.
+
+\subsection{Combining the two losses}
+By Eqs.~\eqref{trial} and \eqref{cut} and Lemma~\ref{cutlemma},
+\begin{equation}
+ H-S\le C_F-R\le(n-1)\cv(R+W)-R\le(n-1)\cv(R+W).
+ \label{estimate2}
+\end{equation}
+Take the smaller of Eqs.~\eqref{estimate1} and \eqref{estimate2}. The two linear functions of $R+W$ meet at $2(n-2)S/[n-2+(n-1)\cv]$. This proves the unrestricted upper bound in Theorem~\ref{unrestricted}. The proof does not assume that any given set of contact currents almost saturates both estimates. For a specific network, $R,W$ are measured quantities, and retaining the subtracted $R$ in Eq.~\eqref{estimate2} is advantageous. If the largest hidden component has $m\ge2$ vertices, the path bound uses $m-2$ in place of $n-2$. Sorting each component separately bounds its static cost by $(m-1)\cv$ times its own $R+W$. Both quantities add, giving the corresponding improvement with $m$ throughout. An empty hidden graph has no waiting correction.
+
+\section{A separate test from visits to each state}\label{sec:hits}
+Define for each state $k$, including all contacts,
+\begin{equation}
+ q^k_{ij}=\frac{G_{ik}G_{kj}}{G_{kk}G_{ij}},\qquad
+ h_k=\sum P_{ij}q^k_{ij}=\frac1{G_{kk}},\qquad
+ h'_k=\sum P_{ji}q^k_{ij}.
+ \label{hit}
+\end{equation}
+The first expression is used only for positive $P_{ij}$. It is the probability of visiting $k$ at least once in a gap with endpoints $i,j$. To verify it, split the path resolvent at the first visit to $k$. The killed walk reaches $k$ with probability $G_{ik}/G_{kk}$. This includes a visit at time zero. The rest of its weight to $j$ is then $G_{kj}$. The expression for $h_k$ uses Eq.~\eqref{marg}. Hence $h'_k$ uses the original conditional hidden law, weighting endpoint pairs by their reversed rates. In particular, $h'_k$ is not a measurement of a new physical stationary process. A contact's $h_k,h'_k$ can be obtained directly from $G_{EE}$.
+
+\begin{prop}[Hit bound]\label{phits}
+For every network as in Section~\ref{sec:model},
+\begin{align}
+ H&\le S+\sup_{\theta}\sum_k
+  [h'_k\log(1+\theta\pi_k/h_k)-\theta\pi_k]\nonumber\\
+ &\le S+\sum_k\ec{h'_k}{h_k}.
+ \label{hitbound}
+\end{align}
+One may take the scalar supremum on the whole interval $1+\theta\pi_k/h_k>0$ for every $k$. If $\sum\pi_k h'_k/h_k=1$, then $H\le S$. For the reversible contact trace defined in Sec.~\ref{sec:sharp}, this condition is necessary and sufficient for $H=S$ when $\kv\ne0$.
+\end{prop}
+
+For a fixed path set $D$ in the cofactor formula of Sec.~\ref{sec:pivot}, use the shift vector $z$ itself as argument of $\ell_D$ and write $G^z=(M+\dg z)^{-1}$. Denote by $G^z_{\bar D}$ the padded inverse of the principal submatrix omitting $D$. For distinct $k,l$ the mixed derivative is
+\begin{equation}
+ -G^z_{kl}G^z_{lk}+(G^z_{\bar D})_{kl}(G^z_{\bar D})_{lk}\le0,
+\end{equation}
+since omission of sites deletes walks with nonnegative weights. All coordinate boxes between zero and $z=\theta\pi$ lie in the resolvent domain, by monotonicity and the common sign. Integrating the mixed derivatives over the rectangles gives $\ell_D(z)\le\sum_k\ell_D(z_k e_k)$ for either common sign. By a rank-one determinant update and concavity of $\log$,
+\begin{equation}
+ \ell_D(z_ke_k)=\log(1+z_kG_{kk})-\log(1+z_k(G^0_{\bar D})_{kk})
+ \le\left(1-\frac{(G^0_{\bar D})_{kk}}{G_{kk}}\right)\log(1+z_kG_{kk}).
+\end{equation}
+The parenthesis averaged over the path measure at zero is exactly $q^k_{ij}$. Indeed, differentiate the path identity at zero and compare with $-\partial_{z_k}\log G^z_{ij}|_0=G_{ik}G_{kj}/G_{ij}$. This handles repeated visits, including paths with arbitrarily many loops. Averaging and applying Jensen gives
+\begin{equation}
+ f_{ij}(\theta)\le\sum_k q^k_{ij}\log(1+\theta\pi_k/h_k).
+\end{equation}
+Equation~\eqref{renew} proves the first claim. Independent scalar maximization gives the second. The scalar function is concave, zero at zero, and its derivative there is $\sum\pi_k h'_k/h_k-1$. This proves the one-sided equality test.
+
+\section{Adding a reversible marker at one site}\label{sec:markers}
+We will need a comparison for discarding observations with zero net injection. Allow nonnegative margins $a,b$ with difference $\divg F$ that need not come from visible edges, requiring positive total killing in each component. Equation~\eqref{split} for $R$ using $G$ still makes sense. It extends by continuity when one of $a_i,b_i$ is zero. Increase both $a_k,b_k$ by $t>0$ with $F$ fixed. Write $R(t)$ for this modified quantity. A reversible point marker at $k$, with rate $t/\pi_k$ while at $k$, realizes this operation as an auxiliary observation, without changing any state transitions. It is used only in the proof. There are still no self jumps in the physical model.
+
+\begin{prop}[Marginal value of one marker]\label{probe}
+With $c=t/(t+h_k)$ and the \emph{initial} quantities of Eq.~\eqref{hit},
+\begin{equation}
+ R(t)-R(0)=\sum_{ij}P_{ij}\,d_{\rm Ber}(c q^k_{ij}\Vert c q^k_{ji}),
+ \quad d_{\rm Ber}(u\Vert v)=\ec{u}{v}+\ec{1-u}{1-v}.
+ \label{probeeq}
+\end{equation}
+The derivative at zero is $\sum P_{ij}\ec{q^k_{ij}}{q^k_{ji}}/h_k$. The increment is nonnegative and is strictly increasing and strictly concave unless all the weighted directional hit probabilities coincide.
+\end{prop}
+In the formula at vanishing margins define $q^k_{ji}$ by the Green entries whenever $P_{ij}>0$. To prove it use
+$G(t)_{ij}=G_{ij}(1-c q^k_{ij})$ and
+$G(t)_{ik}=G_{ik}(1-c)$.
+Split the new marker from the old margin when summing Eq.~\eqref{split}. Old-to-old terms have weights $P_{ij}(1-c q^k_{ij})$. Old-to-marker terms have rate $c a_i G_{ik}/G_{kk}=c\sum_jP_{ij}q^k_{ij}$ and analogously for marker-to-old. Marker-to-marker has log ratio zero. The change in log weights for a marked path uses
+\begin{equation}
+ \log\frac{G_{ik}G_{kj}G_{ji}}{G_{ki}G_{jk}G_{ij}}
+   =\log(q^k_{ij}/q^k_{ji}).
+\end{equation}
+Combining the terms gives Eq.~\eqref{probeeq}. All expressions for pairs in a different component are zero. The limit at $t=0$ gives the derivative.
+
+For the curvature take fixed $p=q^k_{ij}$, $q=q^k_{ji}$ and write $z=t/h_k$, $c=z/(1+z)$. The integral representation of relative entropy for a Bernoulli pair yields
+\begin{equation}
+ d_{\rm Ber}(cp\Vert cq)=(p-q)^2\int_0^1
+ \frac{1-u}{w}\,\frac{z}{1+(1-w)z}\,\dd u,\qquad w=q+u(p-q).
+ \label{concave}
+\end{equation}
+This follows by integrating the second derivative of binary negative entropy on the segment. Each term is increasing and concave in $z$ and is strict on a set of positive measure when $p\ne q$. This latter representation alone suffices for both signs of $p-q$.
+
+\section{Exact multipliers when the contact trace is reversible}\label{sec:sharp}
+Call the hidden trace reversible when positive weights $m_i$ on the contacts obey $m_i T_{ij}=m_j T_{ji}$. The weights need not be the stationary masses of the physical chain. The property holds if each hidden component meets at most two contacts. It can hold even with strongly driven interior cycles.
+
+\begin{lem}\label{tracedb}
+For all networks $R\le\sigma(T)$, with equality precisely for a reversible hidden trace. This condition can be checked from the event law alone. In a component with a nonreversible trace, a positive marker at any one of its existing contacts increases $R$ strictly.
+\end{lem}
+Indeed the inverse of a diagonally symmetrizable matrix retains the same symmetry. By Eq.~\eqref{trace}, reversibility is equivalent to $m_i G_{ij}=m_jG_{ji}$ on contacts in each component. It is also equivalent to the triangle ratios in Proposition~\ref{probe} being one for all contact pairs through a chosen contact $k$ in that component. For the converse assign the weights by their ratios along the links to $k$, since every such Green entry is positive. In the reversible case $R=\sum P_{ij}(\log m_j-\log m_i)=\sigma(T)$ by the shared divergence. In general add the same $t$ at every contact. The trace $T$ is unchanged. Inverting the contact matrix gives $G(t)_{ij}=T_{ij}/t^2+O(t^{-3})$ on distinct contacts with a trace edge. Other off-diagonal entries are of order $t^{-1-l}$ for shortest trace distance $l>1$, the same power in both directions and positive leading coefficients. Thus $R(t)\to\sigma(T)$. Monotonicity, including strict increase at any contact in a nonreversible component, proves the assertion.
+
+\subsection{A field with zero eigenvalue for the reversed order law}
+Suppose the trace is reversible. Put $h_i=1/m_i$ on $E$. For every visible $(i,j)$ choose
+\begin{equation}
+ \test_0\cdot\inc_{ij}=\log(U_{ij}/U_{ji})+\log(h_j/h_i).
+ \label{star}
+\end{equation}
+Then $\test_0\cdot\kv=V+R=S$. The reverse event kernel is
+$K^R_{ef}=N_{\bar f\bar e}/U_{\bar e}=G_{ji}U_{yj}$ for $e=(x,i), f=(j,y)$. This is precisely $K_{ef}\exp(-\test_0\cdot\inc_f)h_y/h_i$. Its row sums give the tilted eigenvector equation at zero on $E$, extended positively to $I$ by hidden harmonic extension, so $\lambda(\test_0)=0$. Thus $H\ge S$ in this class. In a hidden forest the hidden flux ratios are gradients of vertex potentials and symmetrization survives elimination. In this case Eq.~\eqref{renew} gives $H=S$ as in the original result.
+
+Differentiating the row sums of $\widehat K$ at $\test_0$ and averaging with the reversed stationary event rates cancels the derivative of the eigenvector. The result is
+\begin{equation}
+ \nabla\lambda(\test_0)=\frac{\kv}{\sum_{ij} P_{ji} f'_{ij}(0)}
+        =\frac{\kv}{\sum_k \pi_k h'_k/h_k}.
+ \label{speed}
+\end{equation}
+This derivative exists by Perron simplicity. Convexity now proves the remaining equivalence in Proposition~\ref{phits} for $\kv\ne0$. Thus opposite durations enter the test only through one mean, even with a vector of dependent currents. Absent trace reversibility, $S$ can exceed $H$. For instance, take a circulating hidden triangle, an external fourth vertex with three symmetric visible spokes and no net visible current. Then $H=0$ while Eq.~\eqref{probeeq} and the nonzero trace affinity give order information. Directly, here $a=b$ and $G_{EE}$ is nonsymmetric, hence $\sigma(P)>0$.
+
+
+\subsection{Identical ordered events, different reversal costs}\label{sec:holding}
+Keep the entire stationary flux matrix $F+U$ fixed, while allowing arbitrary positive holding masses $\pi$. Row division gives an irreducible chain with stationary law $\pi$ for every such choice. This leaves the whole jump chain, all mean directed fluxes, the physical event rate, $S$, and even the total entropy production unchanged.
+
+\begin{prop}\label{holding}
+For a reversible trace with $S>0$, the infimum of $H/S$ over the open simplex of holding masses is one. The ratio is independent of the masses precisely when $h'_k=h_k$ at every site. For each fixed $n,s,m$ in Theorem~\ref{contact} below, the sharp supremum of the ratio of the larger to the smaller $H$ for two positive mass assignments on \emph{the same fluxes}, optimized over those fluxes with reversible trace, equals the multiplier in that theorem. Every ratio strictly between one and the upper endpoint is attainable. The claim includes fixing all directed fluxes on unobserved edges within each comparison.
+\end{prop}
+
+For a contact $k$, symmetrization on $E$ implies $q^k_{ij}=q^k_{ji}$ and thus $h'_k=h_k$. Concentrate the masses on the contacts, keeping a positive limiting weight at each of them. Write $g_\pi(\theta)$ for the sum in the first bound of Eq.~\eqref{hitbound}. It is strictly concave with $g_\pi(0)=0$. Its derivative at zero tends to zero and its second derivative at zero has strictly negative limit. In a fixed neighborhood of zero, the denominators are uniformly positive and the second derivatives stay bounded away from zero in magnitude. Thus the maximum is at an interior critical point tending to zero and the maximum tends to zero. Together with $H\ge S$ this proves the infimum. More precisely, if the noncontact mass is $\tau$, this argument gives $0\le H/S-1=O(\tau^2)$ at fixed fluxes. The constant need not be uniform in the bias.
+
+If every ratio $h'_k/h_k$ equals one, Eq.~\eqref{speed} gives equality for every $\pi$. Otherwise choose masses concentrating on one site with a different ratio, giving $H>S$. Here $\kv$ must be nonzero since $S>0$ and $H\ge S$. For the sharp factor, first choose fluxes and a mass assignment approaching the upper bound of Theorem~\ref{contact}, then a second assignment at the same fluxes approaching the infimum. This order of choices avoids assuming uniformity.
+
+For the intermediate values, $H$ is continuous on line segments inside the positive simplex. To see this, quotient the fields by those inducing gradients on the full graph, which act by diagonal similarity and have zero score. In a fixed complement, every unit field has a nonzero sum on at least one simple cycle. By compactness the largest absolute sum has a positive minimum. Choose the favorable orientation. Add a common diagonal constant to the tilted generator to obtain a nonnegative matrix, using bounded exit rates on the mass segment. Its Perron root is at least the geometric mean along the cycle and therefore grows at least exponentially in the norm of the field, uniformly on the segment. The supremum in Eq.~\eqref{H} is confined to a compact set. This proves continuity and the intermediate value assertion, by joining the two assignments. In particular some models have the same entire untimed experiment but strictly different costs, even if their total dissipation is supplied.
+
+\subsection{Sharper dependence on the contact count}
+For a terminal set $B$ containing all sites with nonzero hidden divergence and meeting each component, let $I=B^c$. Define $T^B$ as in Eq.~\eqref{trace} with $B$ in place of $E$ and $d_i=(F\one)_i$ on $I$. Define $L^B_{ij}$ to be the maximum cardinality of the internal vertex set difference $D\setminus D'$ over two simple hidden paths from $i$ to $j$ with all internal vertices in $I$. A direct edge has no internal vertices. Absent pairs are omitted.
+
+\begin{prop}[A static trace bound]\label{ptrace}
+For $A_{ij},C_{ij}$ the smaller and larger of $T^B_{ij},T^B_{ji}$,
+\begin{equation}
+ C_F\le\sigma(T^B)+\sum_{i<j} L^B_{ij}
+       \big(\ec{C_{ij}}{A_{ij}}+\ec{A_{ij}}{C_{ij}}\big).
+ \label{statictrace}
+\end{equation}
+The factor multiplying the divergences can be refined by taking the two expected set differences in Eq.~\eqref{mixedpivot} under any coupling of the corresponding path laws. This form permits removal of neutral contact sites with nonzero visible traffic.
+\end{prop}
+To prove this fix $h>0$ in Eq.~\eqref{static}. Write $d_i^h=(F\one)_i$, $z_i=\sum_j F_{ij}(h_j/h_i-1)$. On $I$ put $M_0=\dg(d_I^h)-F_{II}$. Its shift by $z_I$ is diagonally similar to the killed Laplacian of hidden rates $F_{ij}h_j/h_i$, so both endpoints meet the hypotheses of Sec.~\ref{sec:pivot}. Include returns on the diagonal for the following calculation and put
+\begin{equation}
+ T(t)=F_{BB}+F_{BI}(M_0+t\dg(z_I))^{-1}F_{IB},
+ \quad \ell_{ij}(t)=-\log[T_{ij}(t)/T_{ij}(0)] .
+\end{equation}
+Empty interiors use $T(t)=F_{BB}$. Elimination gives $\sum_j T_{ij}(1)h_j/h_i=d_i^h+z_i$ on $B$, and the corresponding equality at zero uses $h=\one$. Also
+$\sum T_{ij}(0)\ell'_{ij}(0)=\sum_{i\in I}z_i$, using conservation on $I$ on both sides of the inverse. Relative entropy of $T(0)^T$ against the tilted terminal array $T_{ij}(1)h_j/h_i$ is nonnegative. Expand it to obtain
+\begin{equation}
+ \delta^T\log h-\sum_i z_i\le\sigma(T^B)+
+ \sum_{i,j\in B}\big[T_{ji}(0)\ell_{ij}(1)-T_{ij}(0)\ell'_{ij}(0)\big].
+\end{equation}
+The cofactor proof of Sec.~\ref{sec:pivot} applies with internal sets only. A direct edge contributes a constant summand. For returns the two coefficients agree and concavity gives no loss. Equation~\eqref{mixedpivot} gives Eq.~\eqref{statictrace}, even for mixed signs. Taking $B=E$ recovers a static variant of the timing comparison. The original timing bound of item 06 uses just the larger divergence for each pair. For the present static comparison it is the possibility of dropping contacts that matters.
+
+\begin{thm}[Contact count]\label{contact}
+In the reversible-trace class, fix $n$ and $s=|E|$ with $3\le s\le n$, and use any number of visible edges. Then
+\begin{equation}
+ \sup H/S=1+n-s .
+\end{equation}
+If the number $m$ of visible edges is also fixed and $\lceil s/2\rceil\le m<\binom{s}{2}$, the same supremum holds. If $m=\binom{s}{2}$ it is $\max(1,n-s)$. These values are suprema for $S>0$, unattained above one. All measured currents can be nonzero in every lower construction. The lower limit $\lceil s/2\rceil$ is needed simply to cover all contacts.
+\end{thm}
+Indeed $L^E_{ij}\le n-s$ for each pair and, if all pairs are visible, every hidden crossing must have at least one interior site, so $L^E_{ij}\le\max(0,n-s-1)$. Combine Eqs.~\eqref{trial} and \eqref{statictrace} with $R=\sigma(T)$. For a multiplier above one strictness follows from $V>0$ when $H>0$. The constructions are given in Sec.~\ref{sec:construct}.
+
+At fixed $m\ge2$ only, let $s_0$ be the least integer with $m<\binom{s_0}{2}$. The resulting sharp reversible-trace multiplier is $\max(1,1+n-s_0)$. Indeed either $s\ge s_0$ or $s=s_0-1$ with every pair visible. If $s_0\le n$ then $m\ge s_0-1$ and the first construction applies. Otherwise the visible graph is complete.
+
+\section{Beyond reversible traces}\label{sec:blocks}
+Split each connected hidden component at its articulation vertices into maximal biconnected blocks, treating each bridge as a two-site block. Isolated states enter no bound. In a block use only its own directed fluxes when computing $\delta$, including at the articulation. We say a block has one source if only one entry of this local divergence is positive. One sink is defined analogously.
+
+\begin{thm}[Hidden blocks]\label{blockthm}
+Suppose each block with nonzero local divergence either has only two nonzero entries or is a simple cycle with one source or one sink. With $d$ the largest order of such an active block, put $d=2$ if there is none. Then
+\begin{equation}
+ H\le V+(d-1)R\le(d-1)S.
+ \label{blockbound}
+\end{equation}
+For every $3\le d\le n-1$ the multiplier is optimal among these networks with largest active block of order at most $d$. It is also optimal if only a bound $d\ge3$ on all block orders is given and the same hypothesis is imposed on their divergences. For $d=3$ no divergence hypothesis is needed.
+\end{thm}
+
+\subsection{Why the estimate adds at a shared site}
+The static dual in Eq.~\eqref{static} is a sum of edge objectives, so $C_F$ is bounded by the sum of the block costs. In fact equality holds by shifting the optimizing log potentials to agree at each articulation. To split $R$, let two parts $A,B$ meet at $k$ and nowhere else. Project every vertex of $B\setminus\{k\}$ to $k$ when looking at $A$, and conversely. A crossing entry factors as
+\begin{equation}
+ G_{ij}=G_{ik}G_{kj}/G_{kk},\qquad i\in A,\quad j\in B.
+\end{equation}
+Consequently $\log(G_{ij}/G_{ji})$ is the sum of the two projected log ratios. In $A$ use the original $F$ restricted to $A$, with new margins at $k$ alone given by
+\begin{equation}
+ a_k^{A}=a_k+\sum_{i\in B\setminus\{k\}} a_iG_{ik}/G_{kk},
+ \qquad b_k^{A}=b_k+\sum_{i\in B\setminus\{k\}}G_{ki}b_i/G_{kk}.
+\end{equation}
+The restricted Green matrix $G_{AA}$ is the correct inverse. Eliminating $B\setminus\{k\}$ changes only the diagonal at $k$ and the two normalization equations follow from Eq.~\eqref{marg}. They also give exactly the required local divergence. Off the pair $(k,k)$, the projected $P$ is $\dg(a^A)G_{AA}\dg(b^A)$ by the factorization above. The exceptional pair has zero score. Summing thus splits $R$ exactly, and iteration gives nonnegative block contributions $R_D$ by Eq.~\eqref{energy}.
+
+For an active block reduce both margins at each site by their common minimum, leaving $a=\delta_+$ and $b=(-\delta)_+$. These have positive total in the connected block. The resulting $R_0$ is no larger than $R_D$ by Proposition~\ref{probe} and continuity. If just two nonzero entries remain, take these two terminals in Eq.~\eqref{statictrace}. Their trace is reversible, and $\sigma(T^B)=R_0$ by the gradient identity of Lemma~\ref{tracedb}, valid also with zero margins by continuity. The internal difference has at most $d-2$ sites, giving $C_F\le(d-1)R_0$ on that block. Blocks with zero divergence need no change in $F$ and cost zero. These arguments already cover the case of a bridge and any block with only one transfer pair, without any constraint on the additional neutral observations.
+
+\subsection{A simple cycle with an arbitrary number of sinks}
+This argument is local to one block of length $l$. Transpose if necessary so the sole source is 0. Transposition preserves the static cost by transposing the trial and preserves $R_0$ by reversing the two margins. Use the reduced margins from the preceding paragraph. Write $a=J_0 e_0$, $J_0>0$. The identities $a^TG=\one^T$ and $M G e_0=e_0$ show that $\phi_i=J_0G_{i0}$ obeys
+\begin{equation}
+ \phi_0=1,\qquad \sum_j F_{ij}\phi_j=(F^T\one)_i\phi_i .
+\end{equation}
+It is a hitting probability, so $0<\phi_i\le1$. Write $u_i=1/\phi_i$ and $c_{ij}=F_{ij}/u_j$. Then $c$ is balanced and
+\begin{equation}
+ R_0=\sum_i b_i\log u_i=\sum_{ij} F_{ij}\log(u_j/u_i).
+ \label{ringR}
+\end{equation}
+The first equality follows from $G_{0i}=1/J_0$, the second from the divergence. On the cycle the net circulation of $c$ is constant. If it vanishes $c$ is symmetric and the reversed array $F^T$ itself costs $R_0$. Otherwise orient and divide all fluxes by the positive circulation, using homogeneity. The clockwise and counterclockwise entries on bond $i,i+1$ then read
+\begin{equation}
+ (1+g_i)u_{i+1},\quad g_i u_i,\qquad g_i>0.
+\end{equation}
+Indices are cyclic with $u_l=u_0=1$. Put $t_i=u_{i+1}+g_i(u_{i+1}-u_i)$ for the net clockwise flux. All nonzero-index divergences are nonpositive, so $t_0\ge t_1\ge\cdots\ge t_{l-1}$. Once $u_{i+1}\le u_i$ we have $t_i\le u_{i+1}$ and therefore $u_{i+2}\le u_{i+1}$, until the next visit to the source. Thus there is a strict initial rise to $M_*=\max u>1$, followed by a nonincreasing descent. Denote their respective lengths by $r_0\ge1$ and $f_0\ge1$.
+
+\paragraph{Extracting the part that needs a cycle.}
+On the rise $t_i\ge M_*$. Reduce $g_i$ there to $(M_*-u_{i+1})/(u_{i+1}-u_i)$ and set $g_i=0$ on the descent. Denote the resulting directed core by $F^c$. The remainder has the form $F^r_{ij}=c^r_{ij}u_j$ with $c^r$ symmetric. Reverse the remainder at cost $\sigma(F^r)$. This is exactly its contribution in Eq.~\eqref{ringR}. On each rising core bond reduce just its clockwise entry by $M_*-1$. Its new net flux is one. On a descending bond the sole forward entry $t=u_{i+1}$ becomes $M_*+1-t$. The new and old net fluxes sum to $M_*+1$ on every bond, so the trial reverses divergence.
+
+Let $A=\ec{M_*}{1}$ and $B=\ec{1}{M_*}$, where $A\ge B$. On a rising bond the cost is at most $B$ since the old entry is at least $M_*$ and the change is fixed. On a descending bond $\ec{M_*+1-t}{t}\le A$ by joint convexity on $[1,M_*]$. Log-sum on the core and the remainder bounds the trial cost by
+\begin{equation}
+ \sigma(F^r)+r_0 B+f_0 A.
+ \label{ringcost}
+\end{equation}
+Meanwhile the core contribution in Eq.~\eqref{ringR} is $A+E_0$ with
+\begin{equation}
+ E_0=\sum_{i=1}^{f_0} \ec{v_i}{v_{i-1}},
+ \qquad M_*=v_0\ge v_1\ge\cdots\ge v_{f_0}=1 .
+\end{equation}
+Indeed the rise contributes $M_*\log M_*$, and telescoping the linear terms gives the formula.
+
+\paragraph{Recovering one bond.}
+Set $D_i=\ec{v_i}{v_{i-1}}$, $\Delta_i=v_{i-1}-v_i$ and $a_i'=\log(v_{i-1}/v_i)$. Direct expansion yields
+\begin{equation}
+ B=E_0+\sum_{i<j}a'_i\Delta_j\le
+       \left(\sum_i\sqrt{D_i}\right)^2\le f_0 E_0.
+ \label{recover}
+\end{equation}
+For the middle inequality use $D_i\ge v_i(a_i')^2/2$ from the exponential series and $D_j\ge\Delta_j^2/(2v_{j-1})$ from the integral of the log, with $v_i\ge v_{j-1}$. Thus $r_0 B+f_0 A\le(l-1)A+B\le(l-1)(A+E_0)$. Adding the remainder in Eq.~\eqref{ringcost} proves $C_F\le(l-1)R_0$. The two cases and the articulation identity prove Eq.~\eqref{blockbound}. Every triangle has either zero divergence, one source or one sink.
+
+\subsection{Consequences for the number of observed edges}
+Let $m\ge2$ be fixed and $q=\binom n2-m$ be the number of slots available to hidden edges, including absent pairs. For $n\ge4$, if the hypothesis of Theorem~\ref{blockthm} holds and all active blocks are proper subsets of the states, then
+\begin{equation}
+ \sup H/S=\max\{1,\min(n-1,q)-1\}.
+ \label{dense}
+\end{equation}
+Every cyclic block of order $d$ requires at least $d$ edges. The upper bound follows from this counting fact and Eq.~\eqref{blockbound}. The lower bound is constructed below. In particular for $q\le2$ the unrestricted answer is one, and for $q=3$ the unrestricted answer is two. No block or local divergence assumption is needed in either case. For $n=3$ observing two edges leaves at most one hidden edge, so $K_3=1$.
+
+\section{Sharp lower examples with finite positive reverse fluxes}\label{sec:construct}
+Here is one family for all the sharp lower limits. Its fields are explicit. In particular it is unnecessary to optimize a vector in the presence of count dependencies. Use $s$ principal contacts $0,\ldots,s-1$ with $u=0$, $v=s-1$, and $L\ge1$ other states $x_1,\ldots,x_L$. In the second version there is also a state $f$. Set
+\begin{equation}
+ z>1,\quad J_0=z-1,\quad \eps=z^{-L-3}.
+\end{equation}
+The entries in the last two columns are \emph{fluxes} along and against the indicated direction on each bond.
+\begin{center}
+\begin{tabular}{llrr}
+\toprule
+Type & Route & Forward & Backward\\
+\midrule
+Hidden slow & $u\to x_1\to\cdots\to x_L\to v$ & $1+\eps$ & $\eps$\\
+Hidden fast & $v\to u$ or $v\to f\to u$ & $z+\eps$ & $\eps$\\
+Visible & $0\to1\to\cdots\to s-1$ & $2J_0$ & $J_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The visible route carries the missing $J_0$ from $u$ to $v$. For $s-1\le m<\binom s2$ use the direct fast link and add any $m-s+1$ distinct visible chords outside the three routes. In the complete case take the subdivided link and all remaining visible chords on the $s$ contacts. On a chord $i\to j$ with $i<j$ put $2\eps,\eps$ and add $\eps$ to the reverse direction on each visible route bond between $i$ and $j$. This closes the extra current locally. Every visible current stays nonzero for large $z$. Choose any positive probability vector $\pi$ and divide the outgoing flux row at $i$ by $\pi_i$ to obtain the physical rates.
+
+\subsection{What is seen and what must be paid}
+The only off-diagonal trace pair is $u,v$. Its rates $A=T_{uv}$, $C=T_{vu}$ satisfy $A=1+o(1)$ and $C-A=J_0$. Indeed a trial entry into the slow route from $u$ succeeds with probability tending to one, by taking all $L$ forward steps. All other entrances into hidden routes from $u$ have rate $O(\eps)$. Conservation gives the difference. Hence
+\begin{equation}
+ V/J_0=(s-1)\log2+o(1),\qquad
+ S/J_0=V/J_0+\log(C/A)=\log z+(s-1)\log2+o(1).
+ \label{orderfamily}
+\end{equation}
+As in Eq.~\eqref{star}, choose the visible field by exponentiating to $U_{ij}h_j/(U_{ji}h_i)$, now with a different test vector,
+\begin{equation}
+ h_u=1,\quad h_{x_i}=z^i,\quad h_v=z^{L+1},
+ \qquad h_k=1\text{ elsewhere}.
+\end{equation}
+Then $\test\cdot\kv=V+J_0(L+1)\log z$. The row residuals and the eigenvalue estimate are
+\begin{equation}
+ d_i^*=\pi_i(Q_{\test} h)_i/h_i=\delta_i+\sum_j F_{ij}(h_j/h_i-1),\qquad
+ \lambda(\test)\le\max_i d_i^*/\pi_i .
+ \label{row}
+\end{equation}
+The latter follows by multiplying the componentwise inequality by a positive left eigenvector. On a slow interior site the residual is $J_0+\eps(z+z^{-1}-2)$. At $u$ the term $-J_0$ cancels the main slow term, and at $v$ the fast term is $-z+o(1)$ against $J_0$. All terms involving a reverse jump onto the highest site are bounded in magnitude by $\eps z^{L+1}=z^{-2}$ when positive. Thus every residual is at most $z$ for large $z$. For uniform $\pi$,
+\begin{equation}
+ \frac{H}{S}\ge \frac{V+J_0(L+1)\log z-nz}{S}\ \longrightarrow\ 1+L.
+ \label{lower}
+\end{equation}
+The upper bound of Theorem~\ref{contact} gives the same limit for $H/S$. This proves sharpness at $L=n-s$ with a direct fast link and $L=n-s-1$ with a subdivided one. In particular $s=3,m=2,L=n-3$ proves the lower bound of Theorem~\ref{unrestricted}.
+
+\paragraph{Sparse and even disjoint observations.}
+When $\lceil s/2\rceil\le m<s-1$ use the direct fast link. Mark $s-1-m$ bonds of the visible route hidden, starting at $i=1,3,\ldots,2(s-1-m)-1$ on bonds $i,i+1$. The two end bonds remain visible, and no two removed bonds are consecutive. Every site on the principal route is still a contact. Each new hidden bond forms a separate two-site component. Its contribution $J_0\log 2$ moves from $V$ into $R$, so $S$ in Eq.~\eqref{orderfamily} is unchanged. The score loses $(s-1-m)J_0\log2$ and the row residuals at their endpoints are $\pm J_0$, since the test heights there equal one. This does not change the limit in Eq.~\eqref{lower}. This construction includes even $s=2m$, with a matching as the entire observed graph.
+
+For the cases where Theorem~\ref{contact} gives one, take a visible path on $s$ sites and complete it to a circuit with one hidden edge when the visible graph is incomplete. Use the same alternating removals if sparse. Any additional chords can use the preceding circulation rule. If the visible graph is complete, use a visible circuit and small circulations for its remaining chords. Attach any remaining site as a leaf with symmetric hidden flux. The hidden support is a forest and the circuit carries positive current. This also handles $K_3$.
+
+\subsection{Filling any permitted number of slots}
+To prove sharpness at block order $d\in[3,n-1]$, use $s=3$ and $L=d-2$, with a direct link. The hidden cycle of size $d$ has only two sites with nonzero local divergence. The middle contact, denoted by $c$, lies outside it. If there are extra states, connect each to $c$ by a symmetric visible edge. For the fixed-$m$ claim in Eq.~\eqref{dense}, take $d=\min(n-1,q)$ when $q\ge3$. For $d<n-1$ all nonhidden pairs must then be visible, so the extra connections fit automatically. For $d=n-1$ there are no extra states. Fill any required remaining slots with symmetric visible edges of flux $\rho$ in each direction, using the same small $\rho$ for the extra connections.
+
+These edges can create \emph{new} contacts in the cycle, and the enlarged trace need not be reversible. At fixed $z$, $V$ is unchanged. The Green matrix on the cycle is continuous at $\rho=0$ since it already has killing. Isolated hidden vertices have zero $R$ for every $\rho>0$. Thus the new $R$ tends to the original value as $\rho\downarrow0$. Equation~\eqref{row} still holds with the same residuals on the old sites, zero on the added states, and unchanged score. Use uniform masses on all $n$ sites. Taking $\rho$ sufficiently small at each $z$ recovers the same limit $d-1$. This proves both sharpness claims without interchanging singular limits on isolated states. For $q\le2$ and $n\ge4$ we can choose a connected visible graph with $m\ge n$ edges containing a current-carrying cycle, with no hidden edges.
+
+\paragraph{A finite five-state check.}
+For $s=3$, $L=2$, $m=2$, $z=10^6$ with direct link, Eq.~\eqref{row} gives $H/S>2.488706192217$ at uniform masses. With
+$\pi_i$ proportional to $(d_i^*)_++1/n$, the same field and Proposition~\ref{phits} bracket the actual ratio at those masses by
+\begin{equation}
+ 2.686051140134 < H/S < 2.686052575707 .
+ \label{five}
+\end{equation}
+All quantities needed here are in the first entry of \texttt{examples.json}. The two endpoints are respectively a field lower test and an upper bound, each rounded outwards. No numerical maximization is invoked.
+
+\paragraph{A controlled change of clock.}
+For that same flux matrix, the first inequality of Eq.~\eqref{hitbound} sharpens the comparison. Define $\pi^{(\alpha)}$ by assigning each slow site the same mass $\alpha$ and splitting the rest equally among the three contacts. For the five-site case, the following rounded intervals already separate three experiments.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Mass assignment & Lower bound on $H/S$ & Upper bound on $H/S$\\
+\midrule
+$\pi^{(10^{-9})}$ & $1$ & $1.000000889262$\\
+Uniform & $2.488706192217$ & $2.660963042550$\\
+Positive parts plus $1/5$ before normalization & $2.686051140134$ & $2.686052575707$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete flux, any sequence of visible event labels with its stationary probability, and the entropy production coincide across the rows. For each upper value the script \texttt{masses.py} brackets the zero of
+$\sum_k\pi_k h'_k/(h_k+\theta\pi_k)-1$ by exact rational bisection and evaluates the tangent from the left at the right endpoint. The derivative is positive at zero for the tested assignments. An initial upper bracket is $\sum_k h'_k$. The table \texttt{masses.csv} records the bracket, the lower test, a scalar upper estimate and its excess over one at 55 decimal places across 32 cases. It also retains the case $\alpha=10^{-6}$, for which this upper estimate is about $1.155828$. The smaller scale is needed for the displayed near-unit comparison.
+
+\section{Why the visible term cannot simply be dropped}\label{sec:negative}
+It is tempting to try $C_F\le(n-1)R$ without any block or trace restriction. Even the linear dependence on $n$ fails in this proposed estimate. This is an obstruction to that method, not an example violating Theorem~\ref{unrestricted}.
+
+\begin{prop}\label{obstruction}
+For every even $n\ge4$, reciprocal networks exist with
+\begin{equation}
+ \lim_{\eps\downarrow0}\frac{C_F}{R}=\frac{n^2+8}{12},
+ \qquad \lim_{\eps\downarrow0}\frac{V+C_F}{S}=1.
+ \label{bad}
+\end{equation}
+\end{prop}
+Number a cycle modulo $n$ and put $z_i=4\min(i,n-i)-n$ and $d'_i=z_i-z_{i-1}$. Use hidden clockwise fluxes $w_i=1+\eps z_i$ and counterclockwise flux $\eps^4$ on every bond. Use opposite sites as visible pairs with
+\begin{equation}
+ b_i=\eps(-d'_i)_++\eps^3,\qquad
+ a_i=\eps(d'_i)_++\eps^3.
+\end{equation}
+This is possible since $z_{i+n/2}=-z_i$ and $a_i=b_{i+n/2}$. The divergence is $\delta_i=\eps d'_i$ on hidden bonds. Use $0<\eps<1/n$.
+
+A feasible static trial replaces $w_i$ by $2-w_i$ with unchanged counterclockwise flux. The dual potential $h_{i+1}/h_i=(2-w_i)/w_i$ is consistent around the ring by the same antisymmetry. The primal and dual values differ only by $\sum_i\eps^4\,\ec{1}{h_i/h_{i+1}}=O(\eps^6)$. Expanding at fixed $n$ gives
+\begin{equation}
+ C_F=2\eps^2\sum_i z_i^2+O(\eps^3)
+   =2\eps^2 n(n^2+8)/3+O(\eps^3).
+\end{equation}
+
+For completeness the leading order of $R$ follows directly from the event kernel. Temporarily omit the $\eps^4$ terms. Put $\ell_i=(-d'_i)_+$, $s_i=w_i/(w_i+b_i)$ and $D=\sum_i\ell_i=2n$. With $[i,j)$ denoting the clockwise arc including $i$ and excluding $j$, the Green entries are
+\begin{equation}
+ G^0_{ij}=\frac{\prod_{k\in[i,j)}s_k}{(w_j+b_j)(1-\prod_k s_k)}
+         =\frac{1+O(\eps)}{\eps D}.
+\end{equation}
+Use the empty arc on the diagonal. Restoring the counterclockwise terms changes every entry by $O(\eps^2)$ in absolute value, by the resolvent identity or a Neumann series with perturbation of order $\eps^4$. For distinct endpoints, putting $e_i=z_i+\ell_i=\max(z_i,z_{i-1})$ gives
+\begin{align}
+ P_{ij}&=\eps(d_i')_+\ell_j/D+O(\eps^2),\\
+ \log(G_{ij}/G_{ji})&=\eps\left[e_i-e_j+
+   \sum_{k\in[j,i)}\ell_k-\sum_{k\in[i,j)}\ell_k\right]+O(\eps^2).
+\end{align}
+The $e$ terms sum to zero in the leading coefficient, since $\sum_i d'_i e_i=\frac12\sum_i d'_i|d'_i|=0$. The leading endpoint law normalized by $\eps D$ draws $i$ uniformly on the $n/2$ rising sites and $j$ independently on the $n/2$ falling sites. On average the arc $[j,i)$ contains one more falling site than $[i,j)$, because it includes $j$. Each such site contributes four. Thus $R=4D\eps^2+O(\eps^3)$. Finally $V=2n\eps\log(1+4/\eps^2)$, which proves Eq.~\eqref{bad}. Already at $n=12,\eps=10^{-5}$ exact inputs and outward enclosures give
+\begin{equation}
+ 12.663711780662<C_F/R<12.663711780663,\qquad
+ H/S\le(V+C_F)/S<1.000019115755 .
+\end{equation}
+
+\section{Reproduction and scope of the checks}\label{sec:tests}
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=.90\textwidth]{diagnostics.pdf}
+ \caption{Two checks with different logical roles. Left, the static lower trial divided by $R$ already exceeds the putative linear bound for $n\ge12$ at the plotted even sizes. Dots and the quadratic limit agree at this scale. Right, twelve finite numerical maximizations restricted to the order-field line on the direct-link family at $z=10$, and the independent hit bound for each network. The mass ratio is that of a slow site to a principal contact. The line tests are diagnostics. The inequalities in the text have independent proofs.}
+ \label{checks}
+\end{figure*}
+The deterministic command \texttt{python -B verify.py} rebuilds the tables and checks. Assertions must be enabled. All flux inverses, residuals, cofactor weights, derivatives of rational kernels and stationarity solves use exact rational arithmetic. Logarithms in the enclosures use Arb. The files with paired \texttt{\_lo} and \texttt{\_hi} fields use decimal floor and ceiling on the outer interval. At the largest bias, subtracting nearly equal rates can destroy the information needed in a fixed-precision test. The witness routine uses at least $\max(320,144+4p)$ bits for $z=10^p$. Totals below are per check and overlap.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\item The universal bound is tabulated at $4\le n\le100$. The two scalar checkers independently validate the same 23 rational pieces. Those sign checks and the analytic argument for the tails are the only finite computations needed for the improved constant. The simpler constant 3 needs only the tangent estimate.
+\item The files \texttt{witness.csv} and \texttt{examples.json} give 275 lower tests, including 32 with fewer than $s-1$ measured edges, and three fully specified examples. Flux support, counts, current signs in the principal family, event pairs, contact inverse, tilted rows and upper comparisons are checked. The trace column uses the one-sided trace inequality of item 06 when the trace is reversible, and is left blank on the additional observation tests.
+\item \texttt{markers.py} checks event reconstruction and the rank-one update on 146 networks, including 50 with nonreversible contact trace. Of 2406 marker insertions, 921 increase $R$ strictly. A separate sweep uses 194 insertions. \texttt{cuts.py} checks 6074 cuts on 150 networks, including clipping, directional passages and weighted tests on nonbalanced cuts.
+\item \texttt{paths.py} checks the cofactor and hit identities on 126 networks with 7471 path terms, including mixed diagonal shifts. \texttt{rings.py} tests the split of $R$ at 25 junctions and the cycle trial on 242 instances. \texttt{obstruction.py} encloses both trials of Proposition~\ref{obstruction} on 44 reciprocal rings.
+\item The only floating-point spectral experiment is \texttt{spectra.py}. It evaluates 156 cases and checks Eq.~\eqref{speed} at 12 nontrivial roots using left and right eigenvectors and a $5\cdot10^{-7}$ absolute tolerance. The displayed residuals may round to zero. The optimized lines in Fig.~\ref{checks} can miss an optimum in the full field space. Neither the upper proof nor the lower witnesses rely on them.
+\item \texttt{audit.py} reads back the evidence, recomputes three examples, rechecks the common-parameter bound from the opposite tangent and rejects 29 deliberate in-memory modifications, including deleted edges, altered fields, incorrect rate bounds and incomplete interval coverage. The source guide specifies the software versions and the figure build.
+\end{itemize}
+
+Related problems include first-passage fluctuations \cite{raghu}, inference of paths between events \cite{maier}, and comparison of lower estimators for total dissipation \cite{recent}. Our denominator uses event order and frequency. We give no estimator guarantees for finite records. Driven traces with multiple sources and sinks remain open in general.
+
+\begin{thebibliography}{9}
+\bibitem{source} Project item 06, \emph{Sharp limits on the gain from timing a rare current reversal}, research draft (2026), section on several visible edges and Discussion. The source guide gives a permanent link and the precise question.
+\bibitem{har} P. E. Harunari, A. Dutta, M. Polettini, and \'E. Rold\'an, \href{https://doi.org/10.1103/PhysRevX.12.041026}{What to Learn from a Few Visible Transitions' Statistics?}, Phys. Rev. X \textbf{12}, 041026 (2022).
+\bibitem{meer} J. van der Meer, B. Ertel, and U. Seifert, \href{https://doi.org/10.1103/PhysRevX.12.031025}{Thermodynamic inference in partially accessible Markov networks}, Phys. Rev. X \textbf{12}, 031025 (2022).
+\bibitem{path} P.-L. Giscard, S. J. Thwaite, and D. Jaksch, \href{https://doi.org/10.1137/120862880}{Evaluating matrix functions by resummations on graphs}, SIAM J. Matrix Anal. Appl. \textbf{34}, 445 (2013).
+\bibitem{raghu} A. Raghu and I. Neri, \href{https://doi.org/10.1088/1367-2630/ae249e}{Thermodynamic bounds and symmetries in first-passage problems of fluctuating currents}, New J. Phys. \textbf{27}, 124602 (2025).
+\bibitem{maier} A. M. Maier, U. Seifert, and J. van der Meer, \href{https://arxiv.org/abs/2504.16015}{From observed transitions to hidden paths in Markov networks}, arXiv:2504.16015 (2025).
+\bibitem{recent} J. van der Meer, \href{https://arxiv.org/abs/2612.39986}{Estimating entropy production in Markov networks}, arXiv:2612.39986 (2026).
+\end{thebibliography}
+\end{document}

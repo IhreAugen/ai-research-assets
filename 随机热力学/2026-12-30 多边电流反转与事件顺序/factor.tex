@@ -1,0 +1,225 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Reversing several currents with only the order of visible jumps},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\dg}{\operatorname{diag}}
+\newcommand{\sseq}{\sigma_{\rm seq}}
+\newcommand{\evis}{\sigma_{\rm vis}}
+\newcommand{\eall}{H_{\rm all}}
+\newcommand{\kv}{\bm j}
+\newcommand{\test}{\bm\beta}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\peak}{\mathcal K}
+\newcommand{\score}{\mathcal H}
+\newcommand{\ncut}{\mathcal B}
+\newcommand{\cv}{c_*}
+\newcommand{\wo}{\mathcal W}
+\newcommand{\re}{\mathcal R}
+\newcommand{\al}{\mathcal A}
+\newcommand{\den}{\mathcal E}
+\newcommand{\pay}{\mathcal L}
+\newcommand{\St}{S_{\rm tr}}
+\newcommand{\inc}{\bm c}
+\newcommand{\ec}[2]{\D(#1\Vert #2)}
+
+\begin{document}
+\title{Reversing several currents with only the order of visible jumps}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+How much can the cost of reversing several steady currents exceed the entropy rate of their observed jump sequence? For reciprocal simple Markov networks we bound the optimal factor between $n-2$ and $(446/323)n+O(1)$, improving the previous upper estimate $2n-3$. The proof combines a comparison of waiting times with a static reversal of the hidden flux across each cut. When the hidden trace on $s$ observed sites is reversible, the sharp factor is $1+n-s$, reduced by one down to a floor of one if every pair of those sites is observed. The trace condition is decidable from the measured event law. We also give an exact formula for the extra information obtained by marking visits to a single state.
+\end{abstract}
+\maketitle
+
+A detector records that a molecule crossed one monitored bond in the forward direction and later crossed another in reverse. It knows the order of the events and their average frequency. It forgets the duration of each gap. Two hidden routes can make a large difference to this experiment. Reversal may demand a crossing along a route that is used only rarely, and the molecule has to traverse that route many times in the observation period.
+
+The statistics of successive detected transitions are well suited to inferring dissipation and hidden paths \cite{har,meer,maier}. First-passage fluctuations provide a complementary route to the cost of reversing a current \cite{raghu}. The question here, posed in the multi-edge discussion of project item 06 \cite{source}, is quantitative. Given $n$ states, how large can the ratio of the simultaneous reversal cost to the information retained in the ordered events become? There is no requirement that either statistic exhaust the actual dissipation. Comparisons with a thermodynamic uncertainty relation \cite{recent} concern a different pair of estimators.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.97\columnwidth]{envelope.pdf}
+\caption{(a) The unknown optimal multiplier lies in the shaded region. The dashed estimate is from Ref.~\cite{source}. (b) Explicit finite networks approach the lower edge $n-2$. Points use one field and a positive test vector, with holding masses chosen from the row residuals. The horizontal coordinate is the exponent of the bias on a logarithmic scale. Lines guide the eye.}
+\label{envelope}
+\end{figure}
+
+\emph{Setup.}---Consider a stationary irreducible continuous-time Markov chain with rates $w_{ij}$, probabilities $\pi_i$ and even states under time reversal. The graph is simple with both directions on each link. Each of $m\ge2$ distinct visible links has its own signed count. The vector of increments for $i\to j$ is $\inc_{ij}$, zero on hidden links, and the mean rate vector is $\kv$. In the tilted matrix $Q_{\test}$ multiply off-diagonal rates by $\exp(-\test\cdot\inc_{ij})$ and keep the generator diagonal. Write $\lambda$ for its principal eigenvalue. The current large-deviation cost in physical time is
+\begin{equation}
+ H=I(-\kv)=\sup_{\test}\{\test\cdot\kv-\lambda(\test)\}.
+ \label{Hmain}
+\end{equation}
+The counts may be dependent. Observing all these currents is generally stronger than observing one projection.
+
+Let $S$ be the relative entropy rate of the stationary visible word against its time reversal, reversing signs as well as order. Multiply the entropy per event by events per unit time. Define $K_n=\sup H/S$ for $S>0$ and no common cutoff on the rates. Our first result is $K_3=1$ and, for $n\ge4$,
+\begin{align}
+ n-2 &\le K_n\le U_n<2n-3,\nonumber\\
+ U_n&=1+\frac{2(n-2)c_*(n-1)}{n-2+c_*(n-1)},\quad c_*=\frac{223}{100}.
+ \label{kn}
+\end{align}
+At nine sites the interval is $[7,6865/621]$ in place of an upper bound of 15. The leading upper coefficient is $446/323$. A shorter analytic variant gives $3/2$. The unrestricted gap in Fig.~\ref{envelope} remains open.
+
+\emph{Visible order in physical units.}---Split the stationary fluxes $\pi_i w_{ij}$ into visible and hidden arrays $U,F$. Set $a=U^T\one$, $b=U\one$, so $\delta=a-b$ is the divergence of $F$. With $d=F\one+b$, define
+\begin{align}
+ M&=\dg(d)-F,\qquad G=M^{-1},\nonumber\\
+ P&=\dg(a)G\dg(b).
+ \label{green}
+\end{align}
+With $e=(x,i)$ followed by $f=(j,y)$ the conditional probability of the latter is $K_{ef}=G_{ij}U_{jy}$. This follows by summing walks stopped at the next event. Hence $P_{ij}$ is the rate of gaps starting at $i$ and ending at $j$. Its two margins are $a,b$. All arrays below are in rate units and zero-support terms are omitted.
+
+Write $\D(x\Vert y)=x\log(x/y)-x+y$, summed over entries for arrays, and $\sigma(Y)=\ec{Y}{Y^T}$. Applying the Markov chain rule to the visible word gives
+\begin{align}
+ S&=V+R,\qquad V=\sigma(U),\nonumber\\
+ R&=\sum_{ij}P_{ij}\log\frac{G_{ij}}{G_{ji}}=\sigma(P)-J,\nonumber\\
+ J&=\ec{a}{b}+\ec{b}{a}\le2V .
+ \label{split}
+\end{align}
+The last inequality follows by separately grouping visible fluxes at each end. For $Z_{ij}=a_iG_{ji}b_j$, the sum rules $Gb=G^Ta=\one$ imply
+\begin{equation}
+ R=\ec{P}{Z}+\delta^TG\delta .
+ \label{energy}
+\end{equation}
+The last term is nonnegative since $M+M^T$ is a graph Laplacian plus $\dg(a+b)$. If $S=0$ the visible mean vanishes and $H=0$.
+
+\emph{Two comparisons.}---For each pair $i<j$ let $A\le C$ be the sorted values of $P_{ij},P_{ji}$. Write $W=\sum\ec{A}{C}$, $W_+=\sum\ec{C}{A}$, with $W\le W_+$ and $W+W_+=R+J$. The first comparison is
+\begin{equation}
+ H-S\le(n-2)W_+\le(n-2)(2S-R-W).
+ \label{timing}
+\end{equation}
+We recall the mechanism \cite{source} because the loss $W$ will reappear with the opposite sign.
+
+At $\theta=\lambda(\test)$ write $G^\theta=(M+\theta\dg(\pi))^{-1}$ and $f_{ij}(\theta)=-\log(G^\theta_{ij}/G_{ij})$. These are the negative log Laplace transforms of the gap durations. The tilted conditional event probabilities are
+$K_{ef}\exp[-\test\cdot\inc_f-f_{ij}(\theta)]h_y/h_i$
+for a positive right eigenvector $h$. Comparing the reversed event chain to this Markov kernel by relative entropy yields
+\begin{align}
+ \test\cdot\kv-\theta-S\le
+ \sum_{ij}\left[P_{ji}f_{ij}(\theta)-P_{ij}\theta f'_{ij}(0)\right].
+ \label{gap}
+\end{align}
+The eigenvector terms cancel and $\sum P_{ij}f'_{ij}(0)=1$.
+
+For a resolvent entry, a cofactor expansion uses simple paths weighted by complementary determinants \cite{path}. Each path contributes a product of inverse elimination pivots. A pivot $p(t)$ under diagonal shift $t\theta\pi$ is positive and concave along $0\le t\le1$ by the nonnegative walk expansion of the remaining inverse. If $v=p(1)/p(0)$ then
+\begin{align}
+ c\log v-a\,p'(0)/p(0)&\le c\log v-a(v-1)\nonumber\\
+ &\le\ec{c}{a}.
+\end{align}
+Use Jensen's inequality at the path weights at zero. Couple the two opposite path laws and remove their common vertices first. Their coefficients agree and cost zero. On the remaining vertices the pivot changes with the sign of $\theta$, so only one direction can have positive cost. Each path shares both endpoints with its reverse partner. This proves Eq.~\eqref{timing} and gives $H\le S$ for a hidden forest.
+
+The second comparison keeps the original occupations and reverses the hidden divergence. Let
+\begin{align}
+ C_F&=\min_{\divg Y=-\delta}\ec{Y}{F}\nonumber\\
+ &=\sup_{h>0}\left[\delta^T\log h-\sum_{ij}F_{ij}(h_j/h_i-1)\right].
+ \label{static}
+\end{align}
+Here $Y\ge0$ and divergence means outgoing minus incoming. The transpose is feasible, and a minimizing flow is a potential tilt. Use the visible trial $U^T$ in the Perron equation to obtain $H\le V+C_F$. Sort the values $\log h_i$. Across each adjacent gap let $f,g$ be the two total crossing fluxes of $F$. Splitting an exponential along increments of the same sign and maximizing each gap separately shows that $C_F$ is bounded by a sum of $n-1$ terms $(f-g)\log(f/g)$.
+
+\emph{Where the two comparisons meet.}---The crucial inequality, for every cut, is
+\begin{equation}
+ (f-g)\log(f/g)\le c_*(R+W).
+ \label{cutmain}
+\end{equation}
+Indeed, this gives $H-S\le(n-1)c_*(R+W)-R$. Discard the final subtraction and intersect this increasing bound with Eq.~\eqref{timing}, decreasing in $R+W$. This gives the upper estimate in Eq.~\eqref{kn}. We explain the cut inequality next.
+
+Orient the cut with $f>g$, and let $p,q$ be the corresponding crossing rates of $P$. Then $p-q=f-g$, $q\le g$ by counting hidden crossings within each gap, and $W\ge\ec{q}{p}$ by log-sum. The subtle step is to recover the logarithm of a large $f/g$ without charging any hidden returns twice.
+
+Write $x=Ga$, $y=G^T b$. For each row $\ell$,
+\begin{equation}
+ \sum_{i:x_i\le t}G_{\ell i}a_i\le t,\qquad t\ge0.
+\end{equation}
+Indeed, applying $M$ to $\min(x,t)$ gives at least $a_i$ at sites with $x_i\le t$ and a nonnegative value elsewhere. Multiply by $G$ to conclude. The transposed argument works for $y$. Each reverse walk in $Z$ between opposite sides uses at least one reverse crossing. Sum over all its possible marked crossings. The two halves then have these cumulative bounds. Thus the integral of any nonnegative decreasing weight $w(x_i,y_j)$ against $Z$ on forward crossing pairs is at most $g\int_{\R_+^2}w$.
+
+Use $\phi=[\eta-B(x_i)-B(y_j)]_+$ on those pairs, zero elsewhere, with $B(u)=(u-1)_+^2/4$. In the dual test for $\ec{P}{Z}$ in Eq.~\eqref{energy}, the loss from both $B$ terms is at most $\delta^TG\delta$, by the quadratic form of $M+M^T$ at $x-\one$ and $y-\one$. The integral bound applied to $\exp\phi-1$ now gives
+\begin{align}
+ R&\ge p\eta-g\pay(\eta),\nonumber\\
+ \pay(\eta)&=\int_0^\eta \ee^{\eta-v}(1+4\sqrt v+\pi v)\,\dd v.
+\end{align}
+The area inside the integrand comprises a unit square, two strips and a quarter disk. For $t=f/g$ and $0\le\eta\le\log t-1+1/t$, the minimum of $\ec{q}{p}+p\eta$ at fixed $p-q$ and $q\le g$ is at $q=g$. Therefore
+\begin{equation}
+ \frac{R+W}{g}\ge t-1-\log t+t\eta-\pay(\eta).
+ \label{scalar}
+\end{equation}
+Multiplying by $c_*$ bounds $(t-1)\log t$ from above for suitable $\eta$. Use zero through $3/2$ and $\log(t/8)$ beyond 64. In between, 23 constant rational choices suffice. The margin is concave in $t$ on each piece, so endpoint inequalities prove the result everywhere. The supplement gives a fraction-only verification and an analytic alternative with $c_*=3$.
+
+\emph{What a detector can check.}---Let $E$ contain all $s$ endpoints of visible bonds. Both $U$ and $G_{EE}$ are determined by the event law in rate units. Eliminating all other sites gives the off-diagonal hidden trace
+\begin{equation}
+ T_{ij}=-[(G_{EE})^{-1}]_{ij},\qquad i\ne j\text{ in }E .
+\end{equation}
+A reversible trace admits positive $m_i$ with $m_i T_{ij}=m_j T_{ji}$. This does not require equilibrium inside the hidden network. It implies $R=\sigma(T)$, since $G_{ij}/G_{ji}=m_j/m_i$ and $P,T$ have the same divergence on $E$. In this class $H\ge S$. Indeed use $h_i=1/m_i$ and
+$\test_0\cdot\inc_{ij}=\log(U_{ij}h_j/U_{ji}h_i)$
+on the visible edges. The tilted event kernel at zero Laplace argument is the exact reversed kernel. Hence $\lambda(\test_0)=0$ and $\test_0\cdot\kv=S$.
+
+At fixed $n,s$ and every feasible $m$ the exact reversible-trace supremum is
+\begin{equation}
+ \sup \frac HS=
+ \begin{cases}
+  1+n-s & m<\binom s2,\\
+  \max(1,n-s) & m=\binom s2 .
+ \end{cases}
+ \label{contacts}
+\end{equation}
+To see the upper bound repeat the path argument for passages between successive contacts. Only $n-s$ interior sites can differ. If all contact pairs are visible, a hidden crossing must use at least one interior site, saving one more. The resulting correction to $S$ is bounded by the maximal set difference times $\sigma(T)$. The inequality is strict above one since then $V>0$. At $s=n$ the reversible-trace answer is exactly one. Without reversibility a circulating hidden triangle with symmetric visible spokes has $H=0<S$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.97\columnwidth]{transfer.pdf}
+\caption{(a) The net fluxes are $J=z-1$ on the two visible bonds, $z$ on the fast link and one on each slow link. Every bond has positive flux in both directions. (b) At $z=10$, marking state 3 discloses hidden passages. Marking state 0 adds no information. The two horizontal scales use the corresponding hit rate $h_k$.}
+\label{route}
+\end{figure}
+
+\emph{Reaching the edge.}---In Fig.~\ref{route} take stationary fluxes $2J,J$ along and against the visible path from $u=0$ to $v=2$, with $J=z-1$ and $z>1$. The direct hidden link $v\to u$ carries $z+\eps,\eps$. A slow path $u\to v$ with $L$ internal sites carries $1+\eps,\eps$ on every bond. Put $\eps=z^{-L-3}$. The hidden trace between $u,v$ has forward flux asymptotic to one and opposite flux larger by $J$. Hence $S/J=\log z+2\log2+o(1)$.
+
+Take uniform stationary masses and let a test vector grow along the slow path as $1,z,\ldots,z^{L+1}$, equal to one elsewhere. Use the visible field above with this vector. Its score is $V+J(L+1)\log z$, while the largest entry of $(Q_{\test}h)_i/h_i$ is at most $nz$ for sufficiently large $z$. The latter bounds $\lambda$ from above. Taking $z$ large gives $H/S\to1+L$. With $L=n-3$ this proves the unrestricted lower bound.
+
+For general $s$ lengthen the visible path. Extra visible chords carry small circulations. For sparse observations, hide nonadjacent internal bonds of the path without removing either end bond. Each such bond transfers $J\log2$ from $V$ into $R$, leaving $S$ unchanged. For all pairs visible, subdivide the fast link once. The supplement checks each case, including disjoint visible edges and the unit endpoints.
+
+\emph{Visits and markers.}---The same inverse gives the probability of visiting site $k$ at least once within an $i,j$ gap,
+\begin{align}
+ q^k_{ij}&=\frac{G_{ik}G_{kj}}{G_{kk}G_{ij}},\qquad
+ h_k=\sum P_{ij}q^k_{ij}=1/G_{kk},\nonumber\\
+ h'_k&=\sum P_{ji}q^k_{ij}.
+\end{align}
+Here $h_k$ denotes a rate, distinct from the test vector above. A refinement of the determinant comparison in Eq.~\eqref{gap} gives $H\le S+\sum_k\ec{h'_k}{h_k}$. For a reversible trace with $\kv\ne0$ we have $H=S$ exactly when $\sum\pi_k h'_k/h_k=1$, by differentiation of the tilted kernel. In Fig.~\ref{route}(a) at $z=10^6$ with masses given in the supplement, the test vector and hit upper bound give $2.68605114<H/S<2.68605258$.
+
+This example separates costs at \emph{identical} stationary fluxes. For uniform masses the scalar hit bound, using a single Laplace parameter for all sites, gives $H/S<2.66096305$. Assign $10^{-9}$ to each slow site and divide the rest equally between the three contacts. The ratio now lies between one and $1.00000089$. Neither the entire jump chain nor the dissipation changes. For a reversible trace at any fixed fluxes, concentrating the probability on the contacts gives $H/S\to1$. Indeed $h'_k=h_k$ there, so the derivative of the concave scalar objective tends to zero while its curvature stays negative near zero. Thus Eq.~\eqref{contacts} is also the sharp factor between two clocks on one flux matrix, optimizing over matrices. All intermediate ratios are possible.
+
+Add a passive marker at $k$ with physical event rate $t$ averaged over the steady state. It raises both endpoint margins there by $t$. For $\alpha=t/(t+h_k)$ the added order information is exactly
+\begin{equation}
+ \Delta R=\sum_{ij}P_{ij}\,d_{\rm Ber}(\alpha q^k_{ij}\Vert\alpha q^k_{ji}),
+\end{equation}
+where $d_{\rm Ber}$ is binary relative entropy. This follows by a rank-one inverse update. The gain is either identically zero or strictly increasing and concave, as illustrated in Fig.~\ref{route}(b). Sending the marker strengths at all contacts to infinity gives $R\le\sigma(T)$, with equality exactly for a reversible trace.
+
+\emph{Limits of the comparison.}---The supplement proves a sharp factor $d-1$ for hidden blocks of at most $d<n$ sites when each driven block has two terminals or is a cycle with a single source or sink. Every hidden triangle qualifies. If exactly three unordered pairs remain available for hidden links, the unrestricted factor is two. At most two such pairs give one. A stronger general estimate $C_F\le(n-1)R$ fails even on a cycle, where $C_F/R$ can approach $(n^2+8)/12$ at even $n$. In that example the visible cost dominates and $H/S$ is bounded above by a number tending to one. Finding the sharp unrestricted factor requires accounting for both costs.
+
+\begin{thebibliography}{9}
+\bibitem{source} Project item 06, \emph{Sharp limits on the gain from timing a rare current reversal}, research draft (2026), section on several visible edges and Discussion. The source guide gives a permanent link and the precise question.
+\bibitem{har} P. E. Harunari, A. Dutta, M. Polettini, and \'E. Rold\'an, \href{https://doi.org/10.1103/PhysRevX.12.041026}{What to Learn from a Few Visible Transitions' Statistics?}, Phys. Rev. X \textbf{12}, 041026 (2022).
+\bibitem{meer} J. van der Meer, B. Ertel, and U. Seifert, \href{https://doi.org/10.1103/PhysRevX.12.031025}{Thermodynamic inference in partially accessible Markov networks}, Phys. Rev. X \textbf{12}, 031025 (2022).
+\bibitem{path} P.-L. Giscard, S. J. Thwaite, and D. Jaksch, \href{https://doi.org/10.1137/120862880}{Evaluating matrix functions by resummations on graphs}, SIAM J. Matrix Anal. Appl. \textbf{34}, 445 (2013).
+\bibitem{raghu} A. Raghu and I. Neri, \href{https://doi.org/10.1088/1367-2630/ae249e}{Thermodynamic bounds and symmetries in first-passage problems of fluctuating currents}, New J. Phys. \textbf{27}, 124602 (2025).
+\bibitem{maier} A. M. Maier, U. Seifert, and J. van der Meer, \href{https://arxiv.org/abs/2504.16015}{From observed transitions to hidden paths in Markov networks}, arXiv:2504.16015 (2025).
+\bibitem{recent} J. van der Meer, \href{https://arxiv.org/abs/2612.39986}{Estimating entropy production in Markov networks}, arXiv:2612.39986 (2026).
+\end{thebibliography}
+\end{document}

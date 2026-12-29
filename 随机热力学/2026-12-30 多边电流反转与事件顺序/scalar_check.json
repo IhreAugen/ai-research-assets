@@ -1,0 +1,14 @@
+{
+  "area_limit_hi": "7.686500355401",
+  "area_limit_lo": "7.686500355400",
+  "c": "223/100",
+  "pieces": 23,
+  "small_slack_hi": "0.008080254865",
+  "small_slack_lo": "0.008080254864",
+  "tail_slack_hi": "23.263953300995",
+  "tail_slack_lo": "23.263953300994",
+  "tail_slope_hi": "1.689052804587",
+  "tail_slope_lo": "1.689052804586",
+  "test_ratio_hi": "2.229777534919",
+  "test_ratio_lo": "2.229777534918"
+}

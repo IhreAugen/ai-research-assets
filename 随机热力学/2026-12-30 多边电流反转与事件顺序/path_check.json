@@ -1,0 +1,11 @@
+{
+  "cofactor_hits": 8715,
+  "cofactor_terms": 7471,
+  "conditional_laplace": 5988,
+  "matched_pairs": 1750,
+  "mixed": 282,
+  "mixed_or_flat_bounds": 732,
+  "negative": 252,
+  "networks": 126,
+  "positive": 252
+}
