@@ -1,0 +1,644 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How well can steady dissipation hide the arrow of time? Proofs and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Bmax}{\mathcal B_M}
+\newcommand{\Hmax}{\mathcal H_M}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{How well can steady dissipation hide the arrow of time?\\ Proofs, realizations, and reproducible bounds}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We give a uniform separation between the Hellinger-affinity envelope and optimal playback errors in the finite-parameter problem of Ref.~\cite{prior}. We also derive a spectral constraint on every interval of tilt frequencies, a scalar upper relaxation, its strictness, and smooth realizations of both limiting coefficients. The analytic results do not require the numerical searches. Two sets of outward error brackets are certified by scalar root tests, quadrature bounds, and a smoothing estimate.
+\end{abstract}
+\maketitle
+
+\section{Question and conventions}\label{sec:model}
+
+An observer is handed the complete stationary trajectory on $[0,T]$, knows the model and the duration, and guesses its direction with equal priors. The experimenter may vary the model, including its geometry, subject to two fixed, long-time calibration data. We follow the finite-parameter note of problem 15 \cite{prior}. Its sharp bound concerns affinity. Its last question asks if the same supremum holds for optimal playback errors. Section~\ref{sec:statistics} already answers this question. The remaining sections analyze how much smaller the errors can be, and how to approach the worst case.
+
+Let $X$ be a smooth closed connected Riemannian manifold of any fixed dimension $d\ge2$, and write $\mu$ for volume normalized to one. Let $u$ be smooth, divergence free with respect to volume, and not identically zero. Let $r>0$ be smooth with $\int r\,\dd\mu=1$. The generators on functions are
+\begin{equation}
+ L_\pm=r^{-1}(\Delta/2\pm u\cdot\nabla),\qquad
+ \pi_0=r\mu,\qquad \Delta\le0 .
+ \label{gen}
+\end{equation}
+All variables are even. Integration by parts gives stationarity and mutual adjointness under $\pi_0$. Start both path laws $P,Q$ from $\pi_0$. The model and both hypotheses use the same $r$ and geometry. All comparisons across models fix $\sigma,V,T$, with no common bounds on the maximal clock speed, on the aspect ratio, or on derivatives. We use natural logarithms and $k_{\rm B}=1$. Let
+\begin{align}
+ S_T&=\log(\dd P/\dd Q)=2\int_0^T u^\flat(X_t)\circ\dd X_t,\qquad
+ \sigma=\E_P S_T/T=2\int |u|^2\,\dd\mu, \label{ll}\\
+ V&=\lim_{t\to\infty}t^{-1}\Var_P S_t,\qquad
+ M=V/(2\sigma),\qquad a=\sigma T/4,\qquad s_0=\sigma/4,\label{data}\\
+ B(T)&=\E_P\min(1,\ee^{-S_T})=1-\TV(P,Q)=2P_{\rm err}(T),\qquad
+ H(T)=\E_P\ee^{-S_T/2}. \label{def}
+\end{align}
+The flat symbol lowers a vector index. The stochastic integral is Stratonovich. The drift difference is $2u/r$ and the local covariance is the metric inverse divided by $r$. Girsanov's formula gives \eqref{ll}, with zero Stratonovich divergence term and stationary endpoints included \cite{DC,Pig}. Coefficients are bounded in each experiment. In particular $P,Q$ are mutually absolutely continuous.
+
+Write $\Bmax(a)$ and $\Hmax(a)$ for the separate suprema of $B,H$ in this class. A constant time scaling can be implemented by multiplying the metric by $c^2$ and dividing the vector field by $c^2$. This divides $\sigma,V$ by $c^2$ at fixed $M$. This explains why only dimensionless data appear. Each supremum is taken anew for its duration. Products with passive circles give the constructions below in any prescribed dimension.
+
+Set $D=-\Delta/2$, $A=u\cdot\nabla$, $U=|u|^2/2$ (a multiplication operator), $q=U/s_0$, $f=r-q$. Inner products without subscripts use volume and conjugate the first argument. We use the forms of these operators as well. Solve $(D-A)g=f$ with $g$ volume centered. Ellipticity and skew symmetry give a unique smooth solution. Applying It\^o's formula to $g$ decomposes $S_t-\sigma t$ into a bounded difference of endpoints $\sigma(g(X_t)-g(X_0))$ and a martingale with local field $(2u-\sigma\nabla g)/\sqrt r$ in an orthonormal frame. Its isometry and $\int u\cdot\nabla g\,\dd\mu=0$ give
+\begin{equation}
+ V=2\sigma+2\sigma^2 W,\qquad
+ W=D[g]=\ip f{(D-A)^{-1}f}=\frac{M-1}{\sigma}.
+ \label{var}
+\end{equation}
+Thus $M\ge1$. If $M=1$, $r=q$ and the entropy martingale has deterministic bracket $2\sigma t$. Then $S_T$ is normal with mean $4a$ and variance $8a$, giving
+\begin{equation}
+ \mathcal B_1(a)=\erfc\sqrt a,\qquad \mathcal H_1(a)=\ee^{-a}.
+ \label{gaussian}
+\end{equation}
+The constant drift ring realizes this case. We take the long-time limit in \eqref{data} before varying the model.
+
+\section{An elementary separation at every finite duration}\label{sec:statistics}
+
+Take any two equivalent laws with equal finite directional relative entropies $4a>0$. This includes the stationary path experiment by reversal. Use $R=(P+Q)/2$, let $X=|S_T|/2$ and put $d=1-B$. Under $R$ the absolute posterior bias is $\tanh X$ and the normalized geometric mean density is $\operatorname{sech}X$. It follows that
+\begin{equation}
+ d=\E_R\tanh X,\qquad
+ 1-H=\E_R(1-\operatorname{sech}X),\qquad
+ \E_R X\tanh X=2a .
+ \label{posterior}
+\end{equation}
+
+\begin{prop}[A three-outcome comparison]\label{prop:gap}
+For $a>0$ one has
+\begin{equation}
+ 1-H\le d\tanh(a/d)<d .
+ \label{tvgap}
+\end{equation}
+For a feasible pair $a,d$ the first bound is sharp for abstract experiments. In particular if $H\le h<1$ in any such family, then
+\begin{equation}
+ B\le1-d_h<h,\qquad d_h\tanh(a/d_h)=1-h .
+ \label{simple}
+\end{equation}
+\end{prop}
+\begin{proof}
+Weight $R$ by $\tanh X/d$. The left hand side of \eqref{tvgap} divided by $d$ becomes the expectation of $\tanh(X/2)$ under this probability, which has mean $2a/d$ for $X$. Use concavity. The function $d\tanh(a/d)$ is strictly increasing by $\sinh(2t)>2t$ for $t>0$. Its limit at $d=0$ is zero and a feasible observation supplies the upper bracket for the root.
+
+Equality in the first inequality requires $X=2a/d$ wherever $X>0$. This is feasible since $2a\ge d\operatorname{artanh}d$ by convexity of $t\operatorname{artanh}t$ applied to the posterior bias. Give $R$ mass $d/\tanh(2a/d)$ equally split between two points and the remainder at a third. Multiply $R$ by $1\pm\tanh(2a/d)$ on those two points and by one on the third to get $P$ and interchange the signs to obtain $Q$. This proves the abstract claim. Related divergence inequalities and finite-support reductions are treated in Refs.~\cite{Sason,GSS,FE,Sal}.
+\end{proof}
+
+For completeness, here is a sufficient uniform $h<1$ from Ref.~\cite{prior}. The half tilt kills the drift and gives $H(t)=\ip{\one}{\exp[-t r^{-1}(D+U)]\one}_{\pi_0}$. Its integrated lifetime is
+\begin{equation}
+ \kappa=\ip r{(D+U)^{-1}r}=s_0^{-1}+\ip f{(D+U)^{-1}f}\le s_0^{-1}+4W=M/s_0 .
+ \label{kappa}
+\end{equation}
+Indeed $(D+U)\one=s_0 q$. From \eqref{var}, integration by parts gives for real $h_0$
+\[
+ |\ip f{h_0}|^2\le W(D[h_0]+\norm{D^{-1/2}Ah_0}^2)
+ \le W(D[h_0]+4U[h_0]).
+\]
+The cross term vanishes by skew symmetry and the inverse ignores constants. The second bound uses $\left|\ip z{Ah_0}\right|^2\le4D[z]U[h_0]$. The variational formula for the inverse proves \eqref{kappa}. The spectral lifetime $L$ has mean $\kappa$, and $H(T)=\E\exp(-T/L)$. The least concave majorant of $x\mapsto\exp(-T/x)$ is the line from zero to its value at $T$, followed by the function itself. Thus for $F(x)=\ee^{-x}$ if $x\le1$ and $F(x)=1/(\ee x)$ otherwise, $\Hmax(a)\le F(a/M)<1$. Apply \eqref{simple} with $h=\Hmax(a)$ to prove
+\begin{equation}
+ \boxed{\Bmax(a)<\Hmax(a)\quad(0<a<\infty,\ 1\le M<\infty).}
+ \label{strict}
+\end{equation}
+This argument is uniform over geometries. Pointwise strictness on each movie law alone would leave the question about suprema unanswered.
+
+\paragraph{The sharper old benchmark.}
+For the numerical comparison we use the value proved in the finite note \cite{prior}. For $M>1$, it is $\exp(-a/M)$ for $a\le M$. For $a>M$ put $h=(M-l)/(1-l)$, $0<l<1$, and $g(x)=x\exp(-a/x)$. Then
+\begin{equation}
+ \Hmax(a)=\frac{(h-1)g(l)+(1-l)g(h)}{h-l},\qquad
+ g'(l)+g'(h)=2\frac{g(h)-g(l)}{h-l}.
+ \label{prior}
+\end{equation}
+One can check the supporting quadratic directly. The spectral law of $X=s_0 L$ has $\E X\le M$ and $\E(1/X)=1$ by the derivative at zero. Weight it by $1/X$ to get moments $1$ and at most $M$. For $a>M$ the quadratic contact condition is \eqref{prior}. The third derivative of $g$ changes sign only at $a/3$, and the quadratic coefficient is positive. Two double contacts therefore guarantee the majorant by Rolle's theorem. At $a\le M$ the relaxed law has atoms at $0,M$. Long rings with a smoothed two-level profile and exact variance adjustment realize both limits as in \cite{prior}. We use that realization only for the comparison with the project benchmark. The proof of \eqref{strict} is independent of the two-contact calculation.
+
+\section{One block, all durations, and the price of an entropy clock}\label{sec:block}
+
+Let $Z(m)$ be the unique positive solution of $z\coth z=m$ for $m>1$. The function on the left is strictly increasing from 1 to infinity, as follows from $\sinh(2z)>2z$. The following consequence of the periodic uncertainty relation \cite{FE} will be used at durations that can differ from the target duration.
+\begin{prop}\label{prop:block}
+At $a>0$,
+\begin{equation}
+ B(T)\le 1-\frac{2a}{Z(M+2a)} .
+ \label{block}
+\end{equation}
+\end{prop}
+\begin{proof}
+We give a direct proof with the normalization of this paper. Put
+$Y=S_T-\sigma(g(X_T)-g(X_0))$. It is odd on reversing the full path. The martingale decomposition \eqref{var} gives $\E_PY=4a$ and $\Var_P Y=VT$ exactly. Since $\dd P/\dd R=1+\tanh(S_T/2)$ and $Y$ is odd, Cauchy--Schwarz gives
+\begin{equation}
+ \frac{(\sigma T)^2}{VT+(\sigma T)^2}
+ =\frac{2a}{M+2a}\le \E_R\tanh^2 X
+ \le d\tanh(2a/d).
+ \label{period}
+\end{equation}
+In the last step use the same weighting by $\tanh X/d$ as in Section~\ref{sec:statistics}, now with $\tanh X$. This also follows by composing Eqs.~(8) and (11) in the preprint of Ref.~\cite{FE} with the precision of the long entropy current. Monotonicity in $d$ gives \eqref{block}. In particular for fixed $M>1$ the deficit of the error supremum from one is at least $2a/Z(M)+O_M(a^2)$.
+\end{proof}
+
+\subsection{Half tilts and the area bound}\label{sec:area}
+Use the Cauchy probability $\dd\gamma(y)=\dd y/[\pi(1+y^2)]$. Conditional on the start, tilt the transition law by $\exp[(-1+\ii y)S_t/2]$. The product rule, or completion of the square in the stochastic exponential, gives the semigroup with negative generator $r^{-1}K_y$, where
+\begin{equation}
+ K_y=D-\ii y A+(1+y^2)U,\qquad
+ K_y[h]=\tfrac12\int|\nabla h+\ii yuh|^2\,\dd\mu+U[h].
+ \label{tilt}
+\end{equation}
+The bracket in the modulus involves the vector field $u$ acting by multiplication. The two expressions agree by integration by parts. This is the Hermitian representation in project items 14 and 21 \cite{movie,clock}. For each fixed $y$ the operator has compact resolvent in $L^2(\pi_0)$ by ellipticity. Its lowest eigenvalue is strictly positive since a zero-energy function would have $uh=0$, then be constant, then vanish. The sign of $y$ is immaterial for the scalar spectral law at the constant vector. The Cauchy characteristic function $\ee^{-|s|/2}$ at argument $s/2$ gives
+\begin{align}
+ B(T)&=\int H_y(T)\,\dd\gamma(y),&
+ H_y(T)&=\E_P\ee^{(-1+\ii y)S_T/2}
+       =\ip{\one}{\ee^{-T r^{-1}K_y}\one}_{\pi_0}
+       =\int\ee^{-x}\,\dd\nu_y(x),\label{mix}\\
+ \int x\,\dd\nu_y(x)&=z_y=a(1+y^2),&
+ \int x^{-1}\,\dd\nu_y(x)&=\frac1T\ip r{K_y^{-1}r}.
+ \label{first}
+\end{align}
+Here $\nu_y$ is the probability law of the rates multiplied by $T$, by the spectral theorem. Measurability follows for instance by continuous dependence of the resolvent on any compact $y$-interval. Fubini in \eqref{mix} uses the integrable absolute weight $\exp(-S_T/2)$. In particular $H_y(T)\ge\exp(-z_y)$, and the integral of the latter is $\erfc\sqrt a$ by differentiating in $a$. For fixed $r,u$, $B(T)\le H(T)$ decays at least exponentially since the half-tilt at zero has a positive spectral gap above zero. We will also use that $y\mapsto H_y(T)$ extends analytically to $|\Im y|<1$ with modulus at most one there. Indeed the absolute value of the path weight has expectation at most one by H\"older. Analyticity follows by dominated integration on compact substrips, since $\E_P(1+\ee^{-S_T})=2$.
+
+\subsection{A stronger constraint on initial frequency intervals}\label{sec:budget}
+
+Write $W_0=\{h\in H^1:\int qh\,\dd\mu=0\}$. Use the energy inner product $D$ there, equivalent to the $H^1$ norm by Poincar\'e and continuity of the $q$-mean. Represent $U,\ii A,f$ on $W_0$ by self-adjoint operators $J,H_0$ and a vector $b$ in this inner product:
+\[
+ D(g,Jh)=U(g,h),\qquad D(g,H_0h)=\ii\ip g{Ah},\qquad D(g,b)=\ip g f .
+\]
+The estimates in \eqref{kappa} give $H_0^2\le4J$. Inverses in the next formulas are bounded on $W_0$. Splitting off constants by the $q$-mean respects $D,A,U$, with $U[\one]=s_0$. Hence
+\begin{align}
+ T\left(\int x^{-1}\,\dd\nu_y-\frac1{z_y}\right)
+ &=\ip b{[I+(1+y^2)J-yH_0]^{-1}b}_D,\label{split}\\
+ W&=\ip b{(I+H_0^2)^{-1}b}_D\ \ge\ \ip b{(I+4J)^{-1}b}_D .
+ \label{W}
+\end{align}
+The inverse of $D-A$ applied to $f$ can be shifted by a constant to $W_0$. The real part of $(I+\ii H_0)^{-1}$ is $(I+H_0^2)^{-1}$. This proves the second identity.
+
+Define the nonnegative frequency measure
+\[
+ \dd R_*(y)=\left(\int x^{-1}\,\dd\nu_y(x)-\frac1{z_y}\right)\dd\ga(y),\qquad
+ D_*=\frac{M-1}{2a}=\frac{2W}{T}.
+\]
+Nonnegativity also follows from Jensen's inequality for $1/x$.
+\begin{thm}[Frequency budget]\label{thm:budget}
+For $0\le Y\le\infty$ one has
+\begin{equation}
+ R_*([-Y,Y])\ \le\
+ D_*\,\frac{2}{\pi}\left(\arctan Y+\frac{Y}{1+Y^2}\right).
+ \label{budget}
+\end{equation}
+In particular $\int B(t)\,\dd t\le V/\sigma^2$ on $0<t<\infty$. Every nonnegative, bounded, even $c(y)$ nonincreasing on $y\ge0$ satisfies
+\begin{equation}
+ \int c\,\dd R_* \le
+ \int c(y)\frac{M-1}{z_y}\,\dd\ga(y).
+ \label{weighted}
+\end{equation}
+\end{thm}
+\begin{proof}
+We repeat the resolvent comparison of \cite{clock} to show precisely where to retain frequency information. Write $l=1+y^2$, $N=I+lJ$, $N_0=I+lH_0^2/4$. Pairing signs in \eqref{split} and conjugating by $N^{-1/2}$ gives $(N-y^2 H_0N^{-1}H_0)^{-1}$. The operator order gives
+\[
+ H_0N^{-1}H_0\le H_0^2 N_0^{-1}=(4/l)(I-N_0^{-1})
+ \le (4/l)(I-N^{-1})=4JN^{-1}.
+\]
+The resulting upper resolvent bound on a spectral value $v$ of $J$ has the scalar kernel
+\begin{equation}
+ \frac12\sum_{\pm}\frac1{(1\pm y\sqrt v)^2+v}.
+ \label{kernel}
+\end{equation}
+In particular the comparison denominator is positive and bounded below for each fixed $y$. Integrating \eqref{kernel} for $v>0$ against $\gamma$ gives $2/(1+4v)$ by the convolution of two Cauchy densities. At $v=0$ the integral is one, which is at most two.
+
+For $v>0$, put $q_0=1/\sqrt v$. After normalization, the multiplier of $\gamma$ in \eqref{kernel} is
+\begin{equation}
+ k_{q_0}(y)=\frac{4+q_0^2}{4}
+ \left(\frac1{1+(y-q_0)^2}+\frac1{1+(y+q_0)^2}\right).
+ \label{lor}
+\end{equation}
+The comparison probability has multiplier $k_0(y)=2/(1+y^2)$. The sign of $k_{q_0}(y)-k_0(y)$ at $q_0>0$ is the sign of
+\[
+ X^2+(14+q_0^2)X-3-3q_0^2,\qquad X=y^2.
+\]
+There is exactly one positive root. Both measures have mass one and the difference is negative near zero. Thus every centered interval has less mass for $q_0>0$. At $v=0$ the same comparison holds for the subprobability $\frac12\gamma$, either directly or by taking $q_0\to\infty$ on each bounded interval. Integrate against the spectral measure of $J$ at $b$ with factor $2/(1+4v)$, use \eqref{W}, and divide by $T$. This proves \eqref{budget}. Layer-cake integration proves \eqref{weighted}. No commutation of $J$ with $H_0$ is required. The total inverse moment is at most $D_*+\int z_y^{-1}\dd\gamma=M/(2a)$, proving the area claim by \eqref{mix} and Tonelli.
+\end{proof}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.86\linewidth]{budget.pdf}
+\caption{Left, the normalized residual kernel moves mass out of the central interval as $q_0$ increases. The abscissa is $Y$ and $q$ denotes $q_0$ in \eqref{lor}. Right, the affinity and spectral upper bounds after normalization. The single ring mode gives a lower witness. At fixed $M=2$ the limiting upper and lower constants for $B$ coincide at one in these units.}
+\label{fig:budget}
+\end{figure}
+
+\subsection{Borrowing information from a shorter recording}\label{sec:short}
+Let the spectral mixture of \eqref{mix} be expressed in dimensionless rates $t=x/a$ with one common probability law $\rho$. Then $\E_\rho[1/t]\le M/2$. The concave majorant argument gives the area bound of project item 21,
+\begin{equation}
+ \Bmax(a)\le F(2a/M).
+ \label{area}
+\end{equation}
+It is important to retain the short-block information even where this is strongest. Take $0<h\le a\le M/2$ and put $b_h=1-2h/Z(M+2h)$. Whenever $b_h<\exp(-2h/M)$, let $q_1\in(0,1)$ solve $q_1\exp(-2h q_1/M)=b_h$. Such $h$ exist for every $M>1$ since $Z(M)<M$.
+\begin{prop}[Two durations]\label{prop:two}
+For these choices $\Bmax(a)\le q_1\exp(-2a q_1/M)<\exp(-2a/M)$.
+\end{prop}
+\begin{proof}
+Write $v=2q_1/M$. For $a>h$ choose
+\[
+ \beta=\ee^{-(a-h)v}\frac{1-av}{1-hv}\ge0,\qquad
+ \alpha=v(\ee^{-av}-\beta\ee^{-hv})\ge0.
+\]
+The maximum of $t(\ee^{-at}-\beta\ee^{-ht})$ is at $v$. On $0<t<1/a$ the derivative changes sign exactly once as the ratio $\exp[-(a-h)t](1-at)/(1-ht)$ decreases strictly. For $1/a\le t\le 1/h$ the derivative is nonpositive, and beyond $1/h$ it is negative whenever the function is positive. Thus $\ee^{-at}\le\alpha/t+\beta\ee^{-ht}$. Integrating gives the claim by equality for mass $q_1$ at $v$ and the remaining mass formally at infinity. For $a=h$ use the probe itself. Strictness is immediate since $w\mapsto w\exp(-2aw/M)$ increases strictly up to one.
+\end{proof}
+
+\section{A scalar relaxation and its strictness}\label{sec:relax}
+
+For each frequency consider an arbitrary probability on positive dimensionless decay variables $X$ with mean $z=z_y$. Retain the integrated inverse-moment budget of Theorem~\ref{thm:budget}. At first we use only the total budget, not its localization in frequency. This is exactly the optimization
+\begin{equation}
+ U_M(a)=\sup_{\mu_y}\int \E_{\mu_y}\ee^{-X}\,\dd\ga(y),\quad
+ \E_{\mu_y} X=z_y,\quad
+ \int\left(\E_{\mu_y} X^{-1}-z_y^{-1}\right)\dd\ga(y)\le D_*.
+ \label{relax}
+\end{equation}
+Measurable kernels are understood. If $M=1$, Jensen forces point masses at $z_y$ and $U_1(a)=\erfc\sqrt a$. In the rest of this section let $M>1$.
+
+\subsection{Two contacts with one parameter}
+Put $G_c(x)=\ee^{-x}-c/x$ for $x>0$. A line above $G_c$ bounds the overlap at the cost of $c$ times the inverse moment. Its least concave majorant $L_c$ has two types of straight segments.
+
+\begin{lem}\label{lem:tangent}
+For $0<c\le1/\ee$ there is $u\in(0,1]$ with $c=u^2\ee^{-u}$. Then $L_c=G_c$ below $u$ and $L_c=G_c(u)$ above $u$. Set $v=\infty$. For $1/\ee<c<c_*=27\ee^{-3}/2$ the majorant agrees with $G_c$ off $[u,v]$ and is its common tangent there. The contacts satisfy $1<u<3<v$. They are parameterized by $d=v-u>0$ as
+\begin{align}
+ u&=\frac{d[1-(1+d)\ee^{-d}]}{d-2+(d+2)\ee^{-d}},\qquad v=u+d, \nonumber\\
+ c&=\frac{(\ee^{-u}-\ee^{-v})u^2v^2}{v^2-u^2},\qquad
+ s=\frac{c}{v^2}-\ee^{-v},\qquad b=\ee^{-v}-\frac cv-sv .
+ \label{pair}
+\end{align}
+The line is $sx+b$, with $s>0$. As $d$ increases, $u$ and $c$ strictly decrease, and $v$ strictly increases. For $c\ge c_*$ one has $L_c=G_c$ everywhere.
+\end{lem}
+\begin{proof}
+The sign of $G_c''$ is the sign of $x^3\ee^{-x}-2c$, positive only in a single interval containing 3 when $c<c_*$. For $c\le1/\ee$ the first maximum of $G_c$ is nonnegative, attained at $u\le1$, and all subsequent values are lower. Every concave majorant must have nonnegative slopes since $G_c(x)\to0$. This proves the first case.
+
+For $d>0$ solve the two equations for equal derivatives and equal intercepts, giving \eqref{pair}. In particular
+\[
+ u=\frac{\int_0^1 t\ee^{-dt}\,\dd t}{\int_0^1 t(1-t)\ee^{-dt}\,\dd t}
+   =\frac{1}{1-\E_d t},
+\]
+where the mean uses probability density proportional to $t\ee^{-dt}$ on $[0,1]$. Its derivative is minus the variance, proving $1<u<3$ and strict decrease. The same expression at $-d$ gives $v$, increasing from 3 to infinity. For $c$ in \eqref{pair}, $G_c$ minus the line has two double zeros. Rolle's theorem forces two distinct zeros of its second derivative strictly between the contacts, so both contacts lie in strictly concave regions. No further zero is possible and the line lies above $G_c$ globally. Its slope is positive since a negative slope is impossible, and a horizontal tangent at the right contact is impossible on a strictly concave tail tending to zero. Differentiating the equal intercept equations along the family gives $\dd s/\dd d=(\dd c/\dd d)/(uv)$, hence $G_c''(u)u'=(1/(uv)-1/u^2)c'$. Thus $c'<0$. The two limits in \eqref{pair} are $c_*$ and $1/\ee$. Concavity and the two contacts prove minimality. The final case follows from $G_c''\le0$.
+\end{proof}
+
+For a prescribed mean $z$ inside the segment the mixture at $u,v$ uses excess inverse moment
+\begin{equation}
+ E_{u,v}(z)=\frac1u+\frac1v-\frac{z}{uv}-\frac1z
+           =\frac{(z-u)(v-z)}{uvz} .
+ \label{ex}
+\end{equation}
+Use $1/v=0$ at infinity and put $E_{u,v}=0$ outside. In the infinite case take the limiting mixture with the upper atom tending to infinity. Its probability vanishes, yet its contribution to the first moment need not vanish.
+
+\begin{prop}[Value and rigidity of the relaxation]\label{prop:relax}
+Choose $c$ and contacts as above so that
+\begin{equation}
+ \int E_{u,v}(z_y)\,\dd\ga(y)=D_* .
+ \label{cost}
+\end{equation}
+There is exactly one solution with positive cost. Then
+\begin{equation}
+ U_M(a)=\int L_c(z_y)\,\dd\ga(y)+c\,\frac{M}{2a},\qquad
+ \Bmax(a)<U_M(a)\le F(2a/M).
+ \label{duality}
+\end{equation}
+\end{prop}
+\begin{proof}
+The contacts move apart as $c$ decreases, first at finite $v$ and then with $u\downarrow0$ at $v=\infty$. At any point in the active interval \eqref{ex} increases strictly, as is seen by differentiating with respect to $u,v$. The cost is continuous, starts at zero, and tends to infinity. Integrability and continuity away from $c=0$ follow from $0\le E_{u,v}\le1/u$. This proves the assertion about \eqref{cost}.
+
+Jensen applied to $L_c$ gives the upper value in \eqref{duality}. At finite $v$ take the two-atom mixture on the active interval and the unchanged point mass elsewhere. At infinite $v$ mix at $u$ and $v_j=z_y+j$ when $z_y>u$. This gives no more than the required cost by \eqref{ex} and approaches the bound by dominated convergence. The area inequality follows directly from the integrated reciprocal moment of any feasible kernel. It remains to exclude physical sequences approaching the relaxed value.
+
+Suppose such a sequence exists. Denote the corresponding frequency curves by $H_{y,n}(T)$. At fixed $z_y$ subtract $G_c$ from the supporting line of $L_c$ there. The result is a nonnegative function $D_y(x)$ equal to
+\[
+ L_c(z_y)+L_c'(z_y)(x-z_y)-G_c(x).
+\]
+The mean slack integrated in $y$ tends to zero, as does the unused budget times $c$. Pass to a subsequence with $\E_{\nu_{y,n}}D_y\to0$ almost everywhere. For each such $y$ the laws are tight at infinity by their fixed mean and at zero by divergence of $D_y$. Where the supporting slope is positive the mean also cannot escape at infinity, since $D_y$ there grows linearly and the expected slack tends to zero. Any limit law must be supported on the zero set. This determines the pointwise limit, away from the two contacts, as
+\begin{equation}
+ H_{y,n}(T)\longrightarrow
+ \begin{cases}
+ \ee^{-z_y}, &z_y\notin[u,v],\\
+ \displaystyle\frac{(v-z_y)\ee^{-u}+(z_y-u)\ee^{-v}}{v-u},
+       &u<z_y<v<\infty,\\
+ \ee^{-u}, &u<z_y,\ v=\infty .
+ \end{cases}
+ \label{profile}
+\end{equation}
+With zero slope the only finite contact on the active part is $u$, sufficient for bounded continuous test functions. At finite $v$ the upper contact satisfies $v>a$ by positive cost. The limiting curve therefore agrees with the Gaussian expression on an open frequency interval and differs on another by strict convexity of $\ee^{-x}$. This also happens at infinite $v$ if $u>a$. By the locally uniform compactness of bounded analytic functions on $|\Im y|<1$ (Montel's theorem), a further subsequence has an analytic limit. Equality almost everywhere on one interval extends to the whole real axis. This contradicts \eqref{profile}.
+
+In the remaining case $v=\infty$, $u\le a$, \eqref{cost} reads $1/u=M/(2a)$, so in particular $a\le M/2$. The relaxed value is $\exp(-2a/M)$. Proposition~\ref{prop:two} excludes it even as a supremum. This proves strictness for every $M>1$.
+\end{proof}
+
+\begin{cor}
+For $M>1$ and $a>M/2$ the physical supremum is also strictly below the area bound. For $a\le M/2$ this follows from Proposition~\ref{prop:two}.
+\end{cor}
+\begin{proof}
+Use the last inequality and the strict first inequality in \eqref{duality}.
+\end{proof}
+
+\subsection{Localized upper bounds without solving a functional optimization}
+For any nonincreasing, even, bounded multiplier $c\ge0$, Eqs.~\eqref{weighted} and \eqref{first} give
+\begin{equation}
+ \Bmax(a)\le\int\left[L_{c(y)}(z_y)+c(y)M/z_y\right]\dd\ga(y).
+ \label{localized}
+\end{equation}
+Each $L_c$ can be replaced by any global affine majorant of $G_c$. On a finite interval $Y_0<|y|\le Y_1$ take the line in \eqref{pair} at one chosen $d$. With the notation
+\begin{equation}
+ W(Y)=(W_0,W_1,W_{-1})(Y)
+ =\frac1\pi\left(2\arctan Y,\ 2aY,\ [\arctan Y+Y/(1+Y^2)]/a\right)
+ \label{integrals}
+\end{equation}
+the contribution is at most $b\Delta W_0+s\Delta W_1+cM\Delta W_{-1}$. These are integrals of $1,z_y,z_y^{-1}$ on the specified frequency interval. Beyond the final cut use $c=1/\ee$ and the zero line, giving $(M/\ee)(1/(2a)-W_{-1})$. The latter is valid since $x\ee^{-x}\le1/\ee$. Only the monotonicity of the multipliers and global support matter for validity. A finite grid of multiplier choices introduces no unbounded-frequency quadrature error.
+
+\subsection{The long-time upper coefficient}
+For $a>3$ fix a contact $v=a$ and use the corresponding $c$ from \eqref{pair}. Since $z_y\ge a$ every mean lies on the untouched part of the majorant. The integrated budget then gives
+\begin{equation}
+ \Bmax(a)\le \erfc\sqrt a+\frac{M-1}{2a}\,c,\qquad
+ c=\ee^{-1}(1+2/a+O(a^{-2})).
+ \label{large}
+\end{equation}
+Indeed $u=1+2/a+O(a^{-2})$ and $c=u^2\ee^{-u}(1+O(a^{-2}))$. The term $1/(2a)$ from the Gaussian mode has disappeared from the excess budget. For $M>1$ this implies $\limsup_{a\to\infty} a\Bmax(a)\le(M-1)/(2\ee)$. The localized cap \eqref{localized} and the optimized total-budget cap \eqref{duality} often improve the finite-duration numbers.
+
+The older affinity value has $\lim_{a\to\infty}a\Hmax(a)=(M-1)/\ee$. To see this without formal differentiation at a singular limit, let $u=a/h$, $v=a/l$ in \eqref{prior}. The two tangent equations give \eqref{pair}, as can also be checked by substitution. The moment condition is $a(u+v)-Muv=a^2$. Since $v\ge a$ and $u\to1$, one has $v=a(a-u)/(a-Mu)=a+M-1+o(1)$. The size-biased weight at $h$ is $(v-a)/(v-u)$, which proves the claim. The ratio between the two suprema consequently tends to $1/2$ once the lower construction is established.
+
+\section{Realization on a ring}\label{sec:ring}
+
+\subsection{Calibration before taking a singular limit}
+Take one periodic direction on a flat product torus. In physical arclength $x_1$ use constant drift $u=\sqrt{\sigma/2}\,e_1$ and choose the circumference so that $s=\sqrt{\sigma/2}\,x_1$ has period $L$. All remaining directions are passive. Use $r=r(s)$ and let $\nu(\dd s)=r(s)\,\dd s/L$ be a probability on the ring. In time $a$, the longitudinal generators and entropy are
+\begin{equation}
+ r^{-1}(\partial_s^2\pm2\partial_s),\qquad
+ S_T=2(\widetilde s_T-\widetilde s_0).
+ \label{scaled}
+\end{equation}
+The lift is observed by continuous tracking. The extra coordinates do not enter the likelihood ratio. Fourier expansion in \eqref{var}, with $\widehat\nu_n=\int\exp(-2\pi\ii n s/L)\,\dd\nu$, gives
+\begin{align}
+ M
+ &=1+\sum_{n\ne0}\frac{|\widehat\nu_n|^2}{1+(\pi n/L)^2}
+   =\iint C_L(s-t)\,\dd\nu(s)\,\dd\nu(t),\nonumber\\
+ C_L(s)&=L\frac{\cosh(L-2|s|)}{\sinh L}\quad(-L\le s\le L),
+ \quad C_L(s+L)=C_L(s).
+ \label{kernelring}
+\end{align}
+Indeed $(D-A)/s_0$ acts on mode $n$ by $\xi^2-2\ii\xi$ with $\xi=2\pi n/L$, giving the stated multiplier after taking the real part and multiplying by $\sigma/s_0$. The formula for $C_L$ follows by integrating its Fourier coefficients. It is Lipschitz with constant $2L$ and the series converges absolutely even for probability measures.
+
+With $m=L\nu$, a convenient family is
+\begin{equation}
+ \nu=(1-p)\frac{\dd s}{L}+p\delta_0,\qquad
+ M=1+p^2(L\coth L-1),\qquad
+ L=Z\big(1+(M-1)/p^2\big),\quad 0<p\le1.
+ \label{atom}
+\end{equation}
+A measure with an atom is a computational limit. Only smooth, strictly positive profiles enter the original optimization. We will show that the playback functional has a continuous extension to such measures and that the variance constraint can be imposed exactly before passing to the limit.
+
+\subsection{The full likelihood average is a trace}
+For a phase $-\pi\le\theta\le\pi$ use the Hilbert space
+\[
+ \mathcal D_\theta=\{h\in H^1[0,L]:h(L)=\ee^{\ii\theta}h(0)\},\qquad
+ \mathcal E(h,k)=\int_0^L(\overline{h'}k'+\bar h k)\,\dd s .
+\]
+Here and below we write $\dd s$ for Lebesgue measure. Point evaluation is continuous. Its kernel in the energy inner product is
+\begin{equation}
+ G_\theta(s,t)=\frac1L\sum_{j\in\mathbb Z}
+ \frac{\ee^{\ii y_j(s-t)}}{1+y_j^2}
+ =\frac12\sum_{\ell\in\mathbb Z}
+ \ee^{\ii\ell\theta-|s-t-\ell L|},\qquad
+ y_j=(2\pi j+\theta)/L .
+ \label{green}
+\end{equation}
+Both series solve the Green equation for $-\partial_s^2+1$ with the stated phase. Let $T_\theta(m)$ be the positive operator defined by
+\[
+ \mathcal E(h,T_\theta(m) k)=\int\bar h k\,\dd m .
+\]
+Equivalently it is the integral, against $m$, of the rank-one operators on the evaluation vectors $G_\theta(\cdot,t)$. Its trace is $L G_\theta(0,0)$. The reciprocals $\lambda_{j,\theta}$ of its positive eigenvalues are the generalized rates for $\mathcal E$ relative to $\dd m$. We omit the zero eigenvalues of $T_\theta$. Write $\langle\cdot\rangle_\theta$ for the normalized phase average.
+
+\begin{thm}[Trace formula]\label{thm:trace}
+With $f_a(t)=t\exp(-a/t)$ for $t>0$ and $f_a(0)=0$,
+\begin{equation}
+ B_\nu(a)=\frac{2}{L}\left\langle\tr f_a(T_\theta(m))\right\rangle_\theta
+ =\frac{2}{L}\left\langle
+ \sum_j\frac{\ee^{-a\lambda_{j,\theta}}}{\lambda_{j,\theta}}
+ \right\rangle_\theta .
+ \label{trace}
+\end{equation}
+This agrees with the full trajectory overlap for smooth positive $r$. It is normalized to one at $a=0$ and continuous under weak convergence of the probability in relative coordinates $s/L$, also when $L$ varies towards a strictly positive finite limit.
+\end{thm}
+\begin{proof}
+For smooth $r$ the tilt in \eqref{tilt} reduces in these units to $r^{-1}[-(\partial_s+\ii y)^2+1]$. Conjugation by multiplication by $\ee^{\ii ys}$ turns the periodic problem into the twisted one with $\theta=yL\bmod 2\pi$ and source $\ee^{\ii ys}$. Let $h$ be any rate eigenfunction normalized in $L^2(m)$. Its contribution to $H_y$ is
+\[
+ \frac{\ee^{-a\lambda}}{L}
+ \left|\int \bar h(s)\ee^{\ii ys}\,\dd m(s)\right|^2.
+\]
+Fold the integral over $y$ into one phase interval as in Bloch decomposition \cite{Kuch}. The Cauchy weight in \eqref{mix} is essential. By \eqref{green} the folded sum is
+\[
+ \sum_j\frac{\left|\int\bar h(s)\ee^{\ii y_j s}\,\dd m(s)\right|^2}{1+y_j^2}
+ = L\iint\bar h(s)G_\theta(s,t)h(t)\,\dd m(s)\,\dd m(t)=L/\lambda .
+\]
+The last equality is the weak eigenvalue equation. Use $\dd y=\dd\theta/L$ to obtain \eqref{trace}. Nonnegative sums can be interchanged. The trace of $T_\theta$ averages to $L/2$, proving normalization.
+
+At fixed $L,\theta$ the rank-one evaluation operators are continuous in trace norm in the ring coordinate, since the vectors are norm continuous by \eqref{green} and the phase cancels at the seam. Their integrals converge in trace norm under weak convergence, by uniform approximation by finite sums of scalar continuous functions times fixed operators. If $L$ varies, identify the energy spaces by the normalized modes $\ee^{\ii(2\pi j+\theta)s/L}/\sqrt{L(1+y_j^2)}$. The squared tails of the evaluation vectors are uniformly bounded by a constant times $\sum_{|j|>N}(1+j^2)^{-1}$ on compact length intervals. This proves joint continuity. The eigenvalue lists of positive compact operators converge in $\ell^1$ here, by individual continuity and convergence of their sums. Since $0\le f_a'\le1$ on the positive axis, the traces converge. The bound $L G_\theta(0,0)\le (L/2)\coth(L/2)$ permits phase integration.
+\end{proof}
+
+For \eqref{atom} at $p=1$, work first at $L_0=Z(M)$. Approximate the point in relative coordinates by smooth positive probability densities, mixing a shrinking smooth bump with a vanishing uniform component. For each nonconstant profile the right hand side of \eqref{kernelring} is continuous and strictly increasing in $L$. At $L_0$ it is below $M$ and at any fixed $L_0+\delta$ eventually above $M$, by convergence of the series. Choosing the intervening root gives $L\to L_0$ with the specified $\sigma,V$ at every step. For $p<1$ one can instead hold $L$ fixed and recalibrate $p$, as follows.
+
+
+\subsection{A quantitative return to smooth experiments}
+Let $\nu=(1-p)\,\dd s/L+p\beta$ for a probability $\beta$, $0<p<1$, and define $C(\beta)=\iint C_L(s-t)\,\dd\beta(s)\,\dd\beta(t)-1$ so that $M-1=p^2 C(\beta)>0$. Convolve $\beta$ with any smooth probability bump supported at ring distance at most $\eps<L/2$ to get $\beta_\eps$.
+\begin{prop}[Smoothing with exact calibration]\label{prop:smooth}
+If $C(\beta)-4L\eps>M-1$, then
+\begin{equation}
+ p_\eps=\sqrt{(M-1)/C(\beta_\eps)}
+ \in \left[p,\sqrt{\frac{M-1}{C(\beta)-4L\eps}}\right]\subset(0,1).
+ \label{retune}
+\end{equation}
+The probability $\nu_\eps=(1-p_\eps)\,\dd s/L+p_\eps\beta_\eps$ corresponds to a smooth, strictly positive $r$, has exactly the required $M$, and satisfies
+\begin{equation}
+ B_{\nu_\eps}(a)\ge B_\nu(a)-\frac{27\ee^{-3}}{a} Lp^2\eps .
+ \label{smooth}
+\end{equation}
+\end{prop}
+\begin{proof}
+Kernel Lipschitz continuity gives the loss bound $4L\eps$ and convolution only decreases the Fourier sum of squares. This proves \eqref{retune}. The functional in \eqref{trace} is invariant under rotations by unitary equivalence and convex in the measure. Indeed $f_a''(t)=a^2 t^{-3}\exp(-a/t)$ lies between zero and $K=27\ee^{-3}/a$. For either convex function $f_a$ or $Kt^2/2-f_a$, convexity of the trace follows by taking diagonal matrix elements in an eigenbasis of the averaged operator and applying scalar Jensen twice. Both functions vanish at zero and the sums converge on the relevant bounded spectral intervals. The rotation average minimizes the functional. Thus increasing the weight from $p$ to $p_\eps$ after smoothing can only increase $B$ by convexity along the line from the uniform law.
+
+Before recalibration, smoothing averages the rotated measures with shift $\delta$ in the bump. Write $T_{\theta,\delta}$ for the corresponding operator before averaging, and $\overline T_\theta$ for the average. Trace convexity for the second function bounds the trace loss for the first by
+\[
+ \tfrac K2\mathbb E_\delta \norm{T_{\theta,\delta}-\overline T_\theta}_{\rm HS}^2
+ \le \tfrac K2\mathbb E_\delta \norm{T_{\theta,\delta}-T_{\theta,0}}_{\rm HS}^2.
+\]
+Here $\mathrm{HS}$ denotes the Hilbert--Schmidt norm. The uniform component cancels. By convexity of the squared norm we may estimate for a single atom and multiply by $p^2$. For that atom, including the total mass factor $L$, the averaged squared difference is
+\begin{align*}
+ 2L^2\left\langle G_\theta(0,0)^2-|G_\theta(\delta,0)|^2\right\rangle_\theta
+ &=\frac L2\left[C_L(0)-C_L(\delta)\right]\le L^2|\delta|.
+\end{align*}
+This follows by orthogonality in the image sum of \eqref{green}. Multiplication by $2/L$ in \eqref{trace} gives \eqref{smooth}.
+\end{proof}
+
+\subsection{Winding coefficients and a rigorous phase quadrature}
+Write $Q_a(\theta)=2\tr f_a(T_\theta)/L$. It is even and continuous. The Fourier coefficients satisfy
+\begin{equation}
+ 0\le\widehat Q_a(j)\le\widehat Q_0(j)=\ee^{-|j|L},\qquad
+ 0\le\frac{1}{2n}\sum_{j=0}^{2n-1}Q_a(\pi j/n)-B_\nu(a)
+ \le\frac{2}{\ee^{2nL}-1} .
+ \label{alias}
+\end{equation}
+To prove this first take a smooth positive density. The trace in $Q_a$ is the time integral from $a$ to infinity of the heat trace for $r^{-1}(-\partial_s^2+1)$ at phase $\theta$. Lift the coefficients to the line. At each positive time the heat kernel on the cell is the sum of the lifted kernels over images weighted by the phases $\ee^{\ii j\theta}$. Indeed this sum satisfies the twisted boundary conditions and the same initial value problem. Convergence follows from the Gaussian bound at fixed positive time for a smooth uniformly elliptic diffusion with bounded killing. The coefficient of order $j$ in the heat trace is the integral, against $m$ on one period, of the positive lifted kernel from $s$ to $s+jL$ (up to reversing $j$). Integrating over times from $a$ to infinity can only decrease it relative to $a=0$. The sum over all images is integrable even from zero because the phase-zero trace of $T_0$ is finite. At $a=0$ use \eqref{green}. Theorem~\ref{thm:trace} and its domination pass the bounds to general measures. Averaging the absolutely convergent Fourier series leaves exactly multiples of $2n$, proving \eqref{alias}. In particular, subtracting this last error from a partial sum of nonnegative terms on the phase grid always gives a lower bound. Using the error with the opposite sign on a truncated sum would be unsound.
+
+
+\subsection{The point and its background}
+At $p=1$, the evaluation operator has rank one. Equation~\eqref{green} gives one rate and the expansion
+\begin{align}
+ \lambda_\theta&=\frac{2}{L}(\coth L-\cos\theta/\sinh L),\nonumber\\
+ B_{\delta_0}(a)&=1-\frac{2a}{L}+\frac{2a^2\coth L}{L^2}+O_L(a^3).
+ \label{shortreal}
+\end{align}
+These follow by using $L G_\theta(0,0)$ as the lifetime. The initial loss is linear in $a$. For intuition the same function is obtained from a walk with independent Poisson counts in the two directions of rates $(\coth L\pm1)/L$ in time $a$. Indeed the tilted walk has rate $\lambda_\theta$ in the Fourier variable of its net count and the weight $2/(L\lambda_\theta)$ is the Fourier sum of $\ee^{-L|j|}$. The log likelihood per net forward step is $2L$. This interpretation is optional. The smooth realization above is used for the lower bound.
+
+For $0<p<1$, set $b=1-p$, $d=pL$, so $m=b\,\dd s+d\delta_0$. On open intervals the rate equation reads $h''=(1-b\lambda)h$ and each atom gives a derivative jump $-\lambda d h$. A transfer matrix with determinant one has eigenphase $\theta$ exactly when its half trace is $\cos\theta$. Multiplying the constant-coefficient matrix by the jump gives
+\begin{equation}
+ \cos\theta=\cosh(kL)-\frac{d\lambda}{2k}\sinh(kL),\qquad k^2=1-b\lambda .
+ \label{disp}
+\end{equation}
+The apparent singularity at $k=0$ is removable. We need only $dL>4b$. Then exactly one slow rate lies below $1/b$ for each phase, determined by
+\begin{equation}
+ \lambda=\frac{2k}{d}\frac{\cosh(kL)-\cos\theta}{\sinh(kL)},\qquad 0<k<1 .
+ \label{slow}
+\end{equation}
+Indeed the left hand side $(1-k^2)/b$ decreases, whereas the right hand side is a convex combination of $2k\tanh(kL/2)/d$ and $2k\coth(kL/2)/d$, both strictly increasing. Its limit at zero is at most $4/(dL)$.
+
+For all other rates put $t=\sqrt{b\lambda-1}$, $x=tL/\pi$. There is one solution in each $j\le x<j+1$, $j=1,2,\ldots$, of
+\begin{equation}
+ \cos(\pi x)-\frac{d(1+t^2)}{2bt}\sin(\pi x)=\cos\theta .
+ \label{fast}
+\end{equation}
+To see the indexing, restrict the form to $h(0)=0$, a codimension-one condition, with Dirichlet rates $\mu_j=(1+(j\pi/L)^2)/b$, $j\ge1$. The min--max principle interlaces the full rates as $\lambda_0\le\mu_1\le\lambda_1\le\mu_2\le\cdots$. At interior phases the inequalities are strict. At an integer $j\ge1$ matching $\cos\theta=(-1)^j$ the slope of the left side of \eqref{fast} has sign $-(-1)^j$ and is nonzero. The nearby root for an interior phase approaches $j$ from the right. This assigns the endpoint to its correct band by continuity and simplicity. In particular a coincident Dirichlet value must never be counted twice. Each band is monotone in $\cos\theta$ since the root is unique and interior branches for distinct cosines cannot coincide.
+
+An independent scalar transform for checking \eqref{trace} is
+\begin{align}
+ \mathcal L[B_\nu](s)
+ &=\frac1s\left[1-\frac{2}{L}\frac{D'(s)}{\sqrt{D(s)^2-1}}\right],\quad \Re s>0,\nonumber\\
+ D(s)&=\cosh(wL)+\frac{ds}{2w}\sinh(wL),\qquad w=\sqrt{1+bs}.
+ \label{laplace}
+\end{align}
+For each phase the logarithmic derivative of $D(s)-\cos\theta$ is $\sum_j 1/(s+\lambda_{j,\theta})$. Indeed this entire function has order at most $1/2$, is nonzero at $s=0$, and has precisely the negative eigenvalues as its zeros by the transfer equation. For interior phases the zeros are simple. For example the two Floquet multipliers are distinct, and a multiple zero would give a differentiable solution of the inhomogeneous differentiated rate equation with the same boundary conditions, contradicting its inner product with the eigenfunction. More explicitly, the phase derivative with respect to the spectral parameter would vanish at such a zero, so the derivative of the Floquet solution has the original phase. The genus-zero product then gives the identity. The endpoint phases have measure zero. Integrate over $\theta$ using the elementary integral of $1/(D-\cos\theta)$, then integrate \eqref{trace} in $a$ by partial fractions. The square root is positive on $s>0$ and continued as $D\sqrt{1-1/D^2}$ since $D$ avoids $[-1,1]$ in the open right half-plane. This transform is used only for a numerical check.
+
+\subsection{Two different limiting experiments}\label{sec:limits}
+\begin{thm}\label{thm:limits}
+For fixed $1<M<\infty$,
+\begin{align}
+ \Bmax(a)&=1-\frac{2a}{Z(M)}+O_M(a^2), &&a\downarrow0,\label{shortlimit}\\
+ \Bmax(a)&=\frac{M-1}{2\ee a}\left(1+O_M(a^{-1})\right), &&a\to\infty,\label{longlimit}\\
+ \lim_{a\to\infty}\Bmax(a)/\Hmax(a)&=\tfrac12 .\label{ratio}
+\end{align}
+In the joint limit with $x=2a/M$ fixed in $(0,\infty)$,
+\begin{equation}
+ \lim_{M\to\infty}\Bmax(xM/2)=F(x).
+ \label{joint}
+\end{equation}
+\end{thm}
+\begin{proof}
+Combine \eqref{block} and \eqref{shortreal} with $L=Z(M)$ for \eqref{shortlimit}. At long time use \eqref{atom} with $p=(M-1)/(2a)$. Then $L=4a^2/(M-1)+1+o(1)$ and $d=2a+p$. The root in \eqref{slow} has $k>1/2$ for large $a$ and the hyperbolic ratio is $1+O(\ee^{-L/2})$ uniformly in phase. Inserting this in $k^2=1-b\lambda$ yields $k=1-1/(2a)+O_M(a^{-2})$ and $\lambda=1/a-1/(2a^2)+O_M(a^{-3})$. Its contribution alone gives
+\[
+ \Bmax(a)\ge\frac{M-1}{2\ee a}\left(1+1/a+O_M(a^{-2})\right).
+\]
+Use \eqref{large} and the affinity calculation following it to obtain \eqref{longlimit} and \eqref{ratio}.
+
+For \eqref{joint} take $p=\min(1,1/x)$ independent of $M$. Then $L\sim M/p^2$. Equations~\eqref{shortreal} (the exact rate there) and \eqref{slow} give $a\lambda\to xp$ and $2/(L\lambda)\to p$ uniformly. The contribution $p\exp(-xp)$ is exactly the area cap \eqref{area} in the limit. In all these arguments, for each finite duration take the supremum over smooth models before the asymptotic limit. The calibration and continuity results permit arbitrarily small error at that step.
+\end{proof}
+The result in \eqref{joint} is consistent with the rare-clock regime of \cite{prior}. It cannot be substituted for \eqref{longlimit}, where the variance ratio stays finite.
+
+\section{What can be verified at finite parameters?}\label{sec:numbers}
+
+\subsection{Four enclosures at $M=2$}
+Table~\ref{tab:errors} reports ordinary error probabilities in percent. All interval endpoints are outward rounded. The first two numeric columns compare the earlier project bounds obtained from affinity \cite{prior} and from the total area \cite{clock}. For a comparison in the same units we divide both upper bounds on $B$ by two and multiply by 100. At $a=4$ the affinity benchmark is about $0.158449$ for $H$, or $7.92246\%$ as a bound on the error. The bracket for the largest error itself is within $0.244$ percentage points. At $a=1$ the improvement over the area cap is small but strictly resolved by the interval calculation.
+
+\begin{table}[h]
+\caption{Upper benchmarks and enclosures for $50\mathcal B_2(a)$ in percent. The first two columns of numbers are rounded up. The last column bounds the distance between the unrounded lower and upper certificates in percentage points.}
+\label{tab:errors}
+\centering
+\begin{tabular}{rrrrrr}
+\toprule
+$a$ & Affinity cap & Area cap & Smooth lower & Upper & Width at most\\
+\midrule
+1 &30.326533&18.393973&18.104772&18.393967&0.289195\\
+2 &18.393973& 9.196987& 8.437185& 8.687542&0.250357\\
+4 & 7.922459& 4.598494& 3.276287& 3.519962&0.243674\\
+6 & 4.486166& 3.065663& 1.905656& 2.041242&0.135585\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Upper side.}
+For $a=1$ use Proposition~\ref{prop:two} with $h=1/30$. The other three points use \eqref{localized} with the affine majorants of \eqref{pair}. Initial intervals $[0,2.2]$ at $a=2$ and $[0,0.61]$ at $a=4$ use $d=11.92$ and $6.91$ respectively. There is no initial interval at $a=6$. Divide the remaining range into 256 intervals uniform in $1/(1+y)$ and use the zero line for the last interval. To choose $d$ in a finite cell, insert the midpoint frequency into $z=a(1+y^2)$ and approximately solve $u+v=z+2uv/z$. This choice is suggested by \eqref{ex} with excess $1/z$. The certificate needs only $d>0$ and monotonically decreasing $c$. It checks both and integrates the lines exactly up to interval rounding. The values are stored in \texttt{multipliers.csv}. No optimality claim about the multipliers is needed.
+
+\paragraph{One concentrated region.}
+The first check uses \eqref{atom} at $p=(0.890,0.495,0.196,0.112)$, in increasing order of $a$. For $(n,J)=(12,4),(7,7),(3,23),(2,60)$, take the $2n$ phases in \eqref{alias} and include bands zero through $J$ using \eqref{slow}--\eqref{fast}. Noninteger roots are bracketed by strict signs. At matching integer endpoints we use the exact Dirichlet roots. The trapezoidal sum $S$ of these terms encloses the singular-model value as follows:
+\begin{equation}
+ S-\frac{2}{\ee^{2nL}-1}\le B_\nu(a)\le S+\coth(nL)\exp\left[-\frac{a}{b}\left(1+\frac{(J+1)^2\pi^2}{L^2}\right)\right].
+ \label{omit}
+\end{equation}
+Indeed the total grid mass at $a=0$ is $\coth(nL)$, and all omitted rates exceed or equal $\mu_{J+1}$. Monotone Riemann sums per band also give a coarser independent lower check. Apply \eqref{smooth} for an admissible approximation. These single-atom limits are below the four smooth lower entries in Table~\ref{tab:errors}. They are benchmarks at the specified $p$, without a claim of optimality over $p$.
+
+\paragraph{Nested intervals.}
+For a better construction, write $\beta=\sum_{i=1}^3\omega_i\,\operatorname{Unif}[-w_i,w_i]$. Use Table~\ref{tab:inputs}, $p=C(\beta)^{-1/2}$ and radius $\eps=10^{-7}$ in \eqref{retune}. The smoothing kernel can be proportional to $\exp[-1/(1-(s/\eps)^2)]$ on $|s|<\eps$ and zero elsewhere. The exact formula used for calibration, from integrating \eqref{kernelring} on two boxes, is
+\begin{equation}
+ C(\beta)=\sum_{i,j}\omega_i\omega_j\left[
+ \frac{L}{4UV}\left(2V-\frac{\sinh(L-2U)\sinh(2V)}{\sinh L}\right)-1\right],
+ \qquad U=\max(w_i,w_j),\quad V=\min(w_i,w_j).
+ \label{boxes}
+\end{equation}
+Here $V$ inside the sum denotes a width only. For fixed $|t|\le V$ the integral of $C_L(s-t)$ over $-U<s<U$ is $L[1-\sinh(L-2U)\cosh(2t)/\sinh L]$, giving \eqref{boxes} after the second integration. With these choices $C(\beta)-4L\eps>1$ holds by interval evaluation.
+
+\begin{table}[h]
+\caption{Exact inputs for the layered lower bounds. Divide widths and weights by $1000$. The last column counts all disjoint sign brackets on $[0,\pi]$ across the phase samples, with no multiplicity inferred.}
+\label{tab:inputs}
+\centering
+\begin{tabular}{rrllrr}
+\toprule
+$a$ & $L$ & $1000(w_1,w_2,w_3)$ & $1000(\omega_1,\omega_2,\omega_3)$ & $n$ & Brackets\\
+\midrule
+1 & 2.26 &(24,88,320)&(655,269,76)&10&11\\
+2 & 5.27 &(153,422,1009)&(448,366,186)&5&33\\
+4 &23.45 &(154,426,1099)&(274,440,286)&2&56\\
+6 &72.67 &(109,334,1039)&(281,512,207)&2&142\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The piecewise constant rate equation on each layer of length $h$ and density $r_i=1-p+p\sum_{j:w_j\ge |s|}\omega_j L/(2w_j)$ has the transfer matrix
+\begin{equation}
+ \begin{pmatrix}
+ \cosh(kh)&\sinh(kh)/k\\ k\sinh(kh)&\cosh(kh)
+ \end{pmatrix},\qquad k^2=1-r_i\lambda .
+ \label{matrix}
+\end{equation}
+Use the entire extension at zero and real trigonometric functions when $k^2<0$. For the ordered product on the half cell, write the entries as $P,Q,R,S$ in row order. Reflection gives $PS+QR$ as the half trace on the full cell. For each phase a strict sign change of this expression minus $\cos\theta$ certifies at least one rate. Disjoint positive rational brackets are recorded in \texttt{brackets.csv}. A missed root or unresolved multiplicity only weakens the lower bound. Use one summand per bracket at its right endpoint in \eqref{trace}, average with half weights at phases $0,\pi$ on the half mesh, and subtract \eqref{alias} and \eqref{smooth}. These two subtractions control distinct errors. The first pays for sampling phases, the second for replacing the step profile by a smooth one.
+
+\subsection{Reproduction and limitations}
+\texttt{verify.py} runs the following calculations from source without cached numerical inputs. Integer and rational input choices for the certificates are in \texttt{certify.py} and \texttt{layers.py}. The former uses 208-bit Arb balls for the support sum and the one-atom tests, and the latter uses 224 bits for the layered tests. A floating grid proposes intervals only. Every endpoint used in the lower proof must pass a strict sign test after enclosure. The separate reader \texttt{check.py} at 256 bits re-evaluates all 242 brackets using eight layers over a full period, all 767 finite multiplier cells using the other tangent contact and a change to the Cauchy angle, and the short probe using the original hyperbolic equation. It shares the specified profiles and scalar utilities with the writer. Its outward percentages are in \texttt{independent.json}.
+
+Diagnostic checks have a different role. In \texttt{audit.py}, inverse Laplace evaluation of \eqref{laplace} and a displaced phase sum agree within $10^{-12}$ on the four single-atom controls. Independent Fourier sums with 200000 positive modes check the variance calibration of the step profiles. If $N$ modes are retained, $|\widehat\nu_n|\le p\sum_i\omega_i L/(2\pi n w_i)$ bounds the omitted variance contribution by $2[p\sum_i\omega_i L^2/(2\pi^2 w_i)]^2/(3N^3)$. Piecewise linear Rayleigh--Ritz calculations with a phase twist at four mesh densities check the layered spectra. On the finest meshes the largest absolute difference in $B$ from the transfer lower values before smoothing is less than $6\times10^{-5}$. A scan of 424 pairs $(M,a)$ compares the earlier affinity value in two parameterizations, the scalar cost equation, the area bound and the ring examples. Further checks of kernels, supporting lines and limits are included in the tables. Floating-point tests and the optional profile search do not certify global optimality.
+
+The finite equality question \eqref{strict} is settled for every feasible triple in the stated model. The exact value of $\mathcal B_M(a)$ at a general interior pair $M>1$, $0<a<\infty$ remains open. In particular neither the scalar optimization nor a search over longitudinal clocks proves optimality among all manifolds. Restricting the geometry, imposing common regularity bounds, observing discrete frames or reversing odd variables would change the problem.
+
+\begin{thebibliography}{14}
+\bibitem{prior} Problem 15, \emph{Sharp Finite-Time Affinity at Fixed Entropy Rate and Variance}, finite-parameter note to \emph{Intermittent Entropy Production and the Information in the Arrow of Time}, project research draft (2026). See the companion guide for the precise snapshot.
+\bibitem{movie} Problem 14, \emph{Sharp limits on the probability of mistaking the arrow of time}, project research draft (2026), in particular the Hermitian semigroup and the Gaussian lower envelope. The guide links the source.
+\bibitem{clock} Problem 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, project research draft (2026), first supplement, sections III--IV and VII. The resolvent comparison and mean-lifetime benchmark are used here with attribution.
+\bibitem{DC} L. Da Costa and G. A. Pavliotis, \href{https://doi.org/10.1088/1751-8121/acdf98}{J. Phys. A \textbf{56}, 365001 (2023)}.
+\bibitem{Pig} S. Pigolotti, I. Neri, \'E. Rold\'an, and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.119.140604}{Phys. Rev. Lett. \textbf{119}, 140604 (2017)}.
+\bibitem{FE} G. Falasco, M. Esposito, and J.-C. Delvenne, \href{https://doi.org/10.1088/1367-2630/ab8679}{New J. Phys. \textbf{22}, 053046 (2020)}, \href{https://arxiv.org/abs/1906.11360}{preprint}, Eqs.~(8) and (11).
+\bibitem{Sason} I. Sason, \href{https://arxiv.org/abs/1403.7164}{IEEE Trans. Inf. Theory \textbf{61}, 701 (2015)}.
+\bibitem{GSS} A. Guntuboyina, S. Saha, and G. Schiebinger, \href{https://arxiv.org/abs/1302.0336}{IEEE Trans. Inf. Theory \textbf{60}, 104 (2014)}.
+\bibitem{Sal} D. S. P. Salazar, \href{https://doi.org/10.1103/PhysRevE.104.L062101}{Phys. Rev. E \textbf{104}, L062101 (2021)}.
+\bibitem{Kuch} P. Kuchment, \href{https://arxiv.org/abs/1510.00971}{Bull. Amer. Math. Soc. \textbf{53}, 343 (2016)}.
+\end{thebibliography}
+\end{document}

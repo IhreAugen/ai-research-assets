@@ -1,0 +1,34 @@
+{
+  "precision": 256,
+  "convention": "probability of error in percent",
+  "records": {
+    "1": {
+      "roots": 11,
+      "multipliers": 0,
+      "error_percent_lower": "18.104772",
+      "error_percent_upper": "18.393967",
+      "absolute_gap_percentage_points": "0.289195"
+    },
+    "2": {
+      "roots": 33,
+      "multipliers": 256,
+      "error_percent_lower": "8.437185",
+      "error_percent_upper": "8.687542",
+      "absolute_gap_percentage_points": "0.250357"
+    },
+    "4": {
+      "roots": 56,
+      "multipliers": 256,
+      "error_percent_lower": "3.276287",
+      "error_percent_upper": "3.519962",
+      "absolute_gap_percentage_points": "0.243674"
+    },
+    "6": {
+      "roots": 142,
+      "multipliers": 255,
+      "error_percent_lower": "1.905656",
+      "error_percent_upper": "2.041242",
+      "absolute_gap_percentage_points": "0.135585"
+    }
+  }
+}

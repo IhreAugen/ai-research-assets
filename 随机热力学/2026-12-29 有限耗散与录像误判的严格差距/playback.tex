@@ -1,0 +1,225 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How well can steady dissipation hide the arrow of time?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\Bmax}{\mathcal B_M}
+\newcommand{\Hmax}{\mathcal H_M}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{How well can steady dissipation hide the arrow of time?}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A stationary process is calibrated by the mean and long-time variance rates of its entropy production. How often can an optimal observer mistake a complete trajectory for its time reverse? We show that the sharp Hellinger-affinity bound is separated from twice the largest error at every positive, finite observation time. We determine the leading short- and long-time laws over smooth time-changed diffusions of variable geometry. With excess variance fixed, the largest overlap is asymptotically half the affinity benchmark. A frequency-resolved constraint on the distribution of decay times and a family of smooth ring experiments bound the largest error within $0.29$ percentage points at four finite durations. The construction also explains how a different joint limit evades the fixed-variance loss.
+\end{abstract}
+\maketitle
+
+Give an observer a movie of a driven particle, a description of the apparatus and an even bet on its direction. A particle that moves most of the time will reveal the drift. A particle that spends most of its time in one small region can dissipate the same amount on average while leaving many movies almost undecidable. Long runs of the second apparatus also produce large fluctuations. How much ambiguity remains if we fix both the average and the strength of those fluctuations?
+
+Consider a specific calibration. In units of $k_{\rm B}=1$, let the mean entropy in a movie be 16 and let the long-time entropy variance rate be four times its mean rate. The sharp affinity bound in a recent project note \cite{prior} allows an error of $7.93\%$ after rounding up. An integral constraint on distinguishability \cite{clock} lowers this to $4.60\%$. Here we confine the largest optimal error to $3.2762$--$3.5200\%$. Both endpoints concern the same pair of calibration data and the same movie length. The upper limit holds for all the geometries considered. The lower one is attained or exceeded by a smooth two-dimensional experiment.
+
+\emph{What is fixed.}
+Use the class in Ref.~\cite{prior}. On a smooth, closed, connected Riemannian manifold of dimension $d\ge2$, write $\mu$ for normalized volume. The two generators are
+\begin{equation}
+ L_\pm=r^{-1}(\Delta/2\pm u\cdot\nabla),\qquad
+ \pi_0=r\mu .
+ \label{gen}
+\end{equation}
+The field $u$ is smooth, divergence free and nonzero somewhere. The local residence density $r$ is smooth and strictly positive, of unit mean. The two dynamics are adjoints at their common stationary law $\pi_0$. All coordinates are even under reversal. The initial point is stationary and the full path is observed. Write $P,Q$ for the two laws at time horizon $T$. The entropy $S_T=\log(\dd P/\dd Q)$ equals $2\int_0^T u^\flat\circ\dd X_t$ with the metric dual of $u$ and the Stratonovich convention \cite{DC,Pig}. Define
+\begin{align}
+ \sigma&=\E_P S_T/T=2\int |u|^2\,\dd\mu,\quad
+ V=\lim_{t\to\infty}t^{-1}\Var_P S_t,\nonumber\\
+ a&=\sigma T/4,\qquad M=V/(2\sigma)\ge1 .
+ \label{fixed}
+\end{align}
+The variance is measured on long records of the same apparatus. The error is tested on a fresh movie of the specified length.
+
+For equal priors let $B(T)$ denote twice the minimum error probability, and $H(T)$ the affinity,
+\begin{equation}
+ B=\E_P\min(1,\ee^{-S_T}),\qquad H=\E_P\ee^{-S_T/2}.
+ \label{BH}
+\end{equation}
+We take separate suprema $\Bmax(a),\Hmax(a)$ over \eqref{gen} at fixed $\sigma,V,T$. A rescaling of length and speed removes the overall time unit. Geometry and density may change with the target duration. Each experiment is smooth and elliptic, with no common bounds on derivatives or speeds. The general question is about a family of machines. On any one of them $B(T)$ decays at least exponentially.
+
+\emph{A finite gap.}
+The affinity note \cite{prior} leaves open whether the sharp upper bound on $H$ can be approached by $B$. We find
+\begin{equation}
+ \boxed{\Bmax(a)<\Hmax(a)}\quad
+ (0<a<\infty,\ 1\le M<\infty).
+ \label{gap}
+\end{equation}
+In fact the statistical part works for any two equivalent laws with both relative entropies equal to $4a$. This holds here by reversal. Under $R=(P+Q)/2$ set $X=|S_T|/2$ and $d_0=1-B$. The absolute posterior bias is $\tanh X$, giving
+\begin{align}
+ d_0&=\E_R\tanh X,\quad 2a=\E_R X\tanh X,\nonumber\\
+ 1-H&=\E_R[\tanh X\,\tanh(X/2)].
+\end{align}
+Weight $R$ by $\tanh X/d_0$ and use concavity,
+\begin{equation}
+ 1-H\le d_0\tanh(a/d_0)<d_0.
+ \label{concave}
+\end{equation}
+The middle expression is strictly increasing in $d_0$. Set it equal to $1-\Hmax(a)$ to obtain a lower bound on $d_0$ strictly greater than $1-\Hmax(a)$. The sole dynamical input needed here is $\Hmax(a)<1$. For example, the mean decay time bound in Ref.~\cite{prior} gives $\Hmax(a)\le F(a/M)$, where
+\begin{equation}
+ F(x)=\begin{cases}\ee^{-x}&x\le1,\\1/(\ee x)&x>1.\end{cases}
+ \label{area}
+\end{equation}
+This proof remains valid along arbitrary sequences of models. The first inequality in \eqref{concave} is sharp for abstract experiments with likelihood taking three values. Additional physical constraints give stronger bounds below.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.91\textwidth]{limits.pdf}
+ \caption{Two ways to make the movie long. (a) At fixed $M=2$ the shaded region lies between feasible ring limits and the smaller of the block and scalar upper bounds. The two curves have the same leading terms at both ends. (b) In units of $V/\sigma^2$, the leading ring mode approaches the area bound $F(x)$ as the variance ratio grows. The right axis variable $B$ is twice the actual error, while the left panel displays percentages. Curves are numerical illustrations.}
+ \label{fig:limits}
+\end{figure*}
+
+\emph{How the gap scales.}
+At $M=1$ the entropy has deterministic drift and deterministic quadratic variation, so $\mathcal B_1(a)=\erfc\sqrt a$ and $\mathcal H_1(a)=\ee^{-a}$. For $M>1$, let $Z(M)>0$ solve $Z\coth Z=M$. Our limiting laws at fixed $M$ are
+\begin{align}
+ \Bmax(a)&=1-2a/Z(M)+O_M(a^2),\quad a\downarrow0,\label{short}\\
+ \Bmax(a)&=\frac{M-1}{2\ee a}\left[1+O_M(a^{-1})\right],\quad a\to\infty .
+ \label{long}
+\end{align}
+The earlier affinity value is asymptotic to $(M-1)/(\ee a)$ at long times \cite{prior,supp}. The ratio therefore tends to $1/2$. In contrast, under the joint scaling $x=2a/M=T\sigma^2/V$ fixed,
+\begin{equation}
+ \lim_{M\to\infty}\Bmax(xM/2)=F(x).
+ \label{joint}
+\end{equation}
+The crossover at $x=1$ separates experiments where all stationary mass can help conceal the arrow from ones where only a fraction is used by the construction. Figure~\ref{fig:limits} compares the two limits.
+
+\emph{One short observation.}
+Put $D=-\Delta/2$, $A=u\cdot\nabla$, $U=|u|^2/2$, $q=4U/\sigma$, and solve $(D-A)g=r-q$ with zero volume mean. It\^o's formula writes $Y=S_T-\sigma[g(X_T)-g(X_0)]$ as $\sigma T$ plus a martingale. The added endpoint term leaves long-time rates unchanged. The martingale isometry gives
+\begin{equation}
+ \Var_P Y=VT,\qquad
+ M=1+\sigma\ip g{Dg}_\mu.
+ \label{V}
+\end{equation}
+Here $Y$ is odd under reversal. Cauchy--Schwarz applied to $\E_R[Y\tanh(S_T/2)]$ and the concavity argument above give
+\begin{equation}
+ \frac{2a}{M+2a}\le\E_R\tanh^2 X\le d_0\tanh(2a/d_0).
+\end{equation}
+Equivalently, $B\le1-2a/Z(M+2a)$. This block bound also follows from the periodic uncertainty relation of Falasco, Esposito and Delvenne \cite{FE}. It gives one side of \eqref{short}. A singular limit of smooth clocks gives the other.
+
+\emph{Which decay rates can coexist?}
+In this model the overlap is completely monotone \cite{movie,clock}. Let $\dd\gamma(y)=\dd y/[\pi(1+y^2)]$. For the tilt $\exp[(-1+\ii y)S_T/2]$ the effective positive operator is $r^{-1}K_y$, with
+\begin{equation}
+ K_y=D-\ii y A+(1+y^2)U.
+\end{equation}
+The quadratic form is half the norm squared of $\nabla h+\ii yuh$ plus $\int U|h|^2\dd\mu$. Take the spectral probability of $T r^{-1}K_y$ at the constant unit vector in $L^2(\pi_0)$, with $T$ here denoting duration. Write $X_y$ for the corresponding positive random variable. The Fourier transform of $\gamma$ and the first moment give
+\begin{equation}
+ B=\int \E\ee^{-X_y}\,\dd\gamma(y),\qquad
+ \E X_y=z_y=a(1+y^2).
+ \label{mix}
+\end{equation}
+Jensen recovers the opposite extremum $\erfc\sqrt a$ \cite{movie}. To bound the largest overlap one needs information on the small rates. Define their excess reciprocal moment by
+\begin{equation}
+ \dd R_*=(\E X_y^{-1}-z_y^{-1})\,\dd\gamma(y)\ge0 .
+\end{equation}
+The total mass is at most $(M-1)/(2a)$ by the area inequality $\int_0^\infty B(t)\dd t\le V/\sigma^2$ \cite{clock}. Retaining the frequency dependence gives, for every $Y\ge0$,
+\begin{equation}
+ R_*([-Y,Y])\le
+ \frac{M-1}{\pi a}\left(\arctan Y+\frac{Y}{1+Y^2}\right).
+ \label{localized}
+\end{equation}
+Thus the excess cannot all be placed at the most favorable tilts.
+
+Here is the key comparison. On functions of zero $q$-mean use the energy inner product defined by $D$. Represent $U$ and $\ii A$ by $J$ and $H_0$ there. Integration by parts gives $H_0^2\le4J$. Pair the two signs of $y$ in the resolvent and apply this order as in Ref.~\cite{clock}. At spectral value $v>0$ of $J$ the resulting upper density relative to $\gamma$, normalized to unit mass, is
+\begin{equation}
+ k_b(y)=\frac{4+b^2}{4}\sum_{\pm}\frac1{1+(y\pm b)^2},\quad b=v^{-1/2}.
+\end{equation}
+It starts below $k_0$ and crosses exactly once on $y>0$. Indeed the sign of $k_b-k_0$ is the sign of $y^4+(14+b^2)y^2-3(1+b^2)$. This proves \eqref{localized} by integration and \eqref{V}, with the zero spectral value treated by a limit \cite{supp}.
+
+\emph{Upper bounds from straight lines.}
+For $c>0$ let $L_c$ be the least concave majorant of $\ee^{-x}-c/x$ on $x>0$. The interval constraint \eqref{localized} implies
+\begin{equation}
+ \Bmax(a)\le\int\left[L_{c(y)}(z_y)+\frac{M c(y)}{z_y}\right]\dd\gamma(y)
+ \label{cap}
+\end{equation}
+for every bounded nonnegative even multiplier decreasing with $|y|$ and strictly positive. Indeed integrate \eqref{localized} over the level sets of $c$, then apply Jensen at each mean in \eqref{mix}. The straight part of $L_c$ either extends to infinity or joins two contacts. In the second case let their separation be $d>0$ and set
+\begin{align}
+ u&=\frac{d[1-(1+d)\ee^{-d}]}{d-2+(d+2)\ee^{-d}},\quad v=u+d,\nonumber\\
+ c&=\frac{\ee^{-u}-\ee^{-v}}{u^{-2}-v^{-2}}.
+ \label{pair}
+\end{align}
+The line tangent at both $u,v$ lies above the entire curve since its second derivative changes sign just twice. Each such line gives a bound on a chosen frequency interval. For $a>3$ take the constant $c$ with $v=a$. Every $z_y$ is then on the untouched part of the majorant, giving
+\begin{equation}
+ \Bmax(a)\le\erfc\sqrt a+\frac{M-1}{2a}c,\quad
+ c=\ee^{-1}(1+2/a+O(a^{-2})).
+ \label{longup}
+\end{equation}
+This proves the upper coefficient in \eqref{long}. Keeping only the area bound would give $M$ in place of $M-1$.
+
+Optimizing a constant $c$ in \eqref{cap} solves the relaxed problem with the given spectral means and one integrated inverse moment. For every $M>1$ its value is strictly larger than the physical supremum \cite{supp}. Away from a flat limiting profile, saturation would require the tilt curve to agree with the Gaussian one on one open interval and to depart from it on another. Yet all the curves extend analytically to $|\Im y|<1$ with modulus at most one. This property survives locally uniform subsequential limits. In the flat case a shorter observation and the block bound exclude saturation. In particular $\Bmax(a)<F(2a/M)$ at finite $M>1$.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.91\textwidth]{witness.pdf}
+ \caption{Finite experiments with $M=2$. (a) Green bars enclose the supremum of the error probability. Labels are rounded outwards. The two hollow symbols show previous upper bounds on this probability. (b) A layered residence profile giving the lower endpoint at $a=4$, shown before a narrow smoothing and exact recalibration. The three nested intervals are centered at $s=0$ on a ring of length $23.45$. Over half the mass lies outside them.}
+ \label{fig:witness}
+\end{figure*}
+
+\emph{Building an ambiguous movie.}
+Take a flat torus with constant drift of magnitude $\sqrt{\sigma/2}$ around a periodic direction. In units $s=\sqrt{\sigma/2}\,x_1$ let that ring have length $L$. Its generators in time $a$ are $r^{-1}(\partial_s^2\pm2\partial_s)$. The entropy equals twice the unwrapped displacement. Write $\nu=r(s)\dd s/L$ for the stationary longitudinal probability. Fourier expansion in \eqref{V} gives
+\begin{equation}
+ M=1+\sum_{n\ne0}\frac{|\widehat\nu_n|^2}{1+(\pi n/L)^2}.
+ \label{ring}
+\end{equation}
+Put a fraction $p$ of this probability at one site, leaving the rest uniform. Then
+\begin{equation}
+ M=1+p^2(L\coth L-1).
+ \label{calibrate}
+\end{equation}
+This is a limit of smooth experiments with the same calibration. Replace the point by a smooth bump, then increase $p$ slightly, or adjust $L$ for a pure point. Continuity of \eqref{ring} fixes the variance exactly.
+
+There is a useful way to compute the full likelihood average for any such clock. Let $\lambda_j(\theta)$ be the positive rates of the form $\int_0^L(|h'|^2+|h|^2)\dd s$ relative to $L\nu$, with $h(L)=\ee^{\ii\theta}h(0)$. The Cauchy integral in \eqref{mix} folds into a trace,
+\begin{equation}
+ B_\nu(a)=\frac2L\int_{-\pi}^{\pi}
+ \sum_j\frac{\ee^{-a\lambda_j(\theta)}}{\lambda_j(\theta)}
+ \frac{\dd\theta}{2\pi}.
+ \label{trace}
+\end{equation}
+Indeed multiplication by $\ee^{\ii ys}$ converts the tilt into phase $\theta=yL$ modulo $2\pi$. At fixed $\theta$ the weights $1/(1+y^2)$ are precisely the Green multipliers for the free form. Their sum against the squared source projections gives $L/\lambda_j$ for a normalized mode. The Green operator integrated against the residence measure is continuous in trace norm under weak convergence, so \eqref{trace} survives concentration at a point \cite{supp}.
+
+At $p=1$ there is one mode per phase,
+\begin{equation}
+ \lambda_0(\theta)=\frac{2}{L}\left(\coth L-\frac{\cos\theta}{\sinh L}\right).
+\end{equation}
+The derivative at zero of \eqref{trace} is $-2/L$. Since $L=Z(M)$ this attains the coefficient in \eqref{short}. For $0<p<1$ a concentrated site on a long ring supports a slow mode. Continuity and the derivative jump $-pL\lambda h$ at the site give
+\begin{equation}
+ \lambda=\frac{2k}{pL}\frac{\cosh(kL)-\cos\theta}{\sinh(kL)},\quad
+ k^2=1-(1-p)\lambda .
+ \label{mode}
+\end{equation}
+For $pL^2>4(1-p)$ there is a unique root $0<k<1$. In the fixed-$M$ long-time experiment take $p=(M-1)/(2a)$. Then $L\sim4a^2/(M-1)$ and $\lambda=1/a+O_M(a^{-2})$ uniformly in phase. Its weight $2/(L\lambda)$ is asymptotic to $p$. This mode alone contributes $(M-1)/(2\ee a)$ to leading order, matching \eqref{longup}. For the joint limit \eqref{joint} take $p=\min(1,1/x)$ and $L\sim M/p^2$. The weight tends to $p$ and $a\lambda\to xp$. Hence the mode contributes $p\ee^{-xp}=F(x)$, saturating the area bound in the limit.
+
+\emph{Finite calibration.}
+A second construction improves the lower bounds at the finite durations in Fig.~\ref{fig:witness}. Spread the concentrated fraction over three nested intervals. The profiles are chosen by numerical search and then fixed as rational lengths and mixing proportions. On each constant layer the rate equation is $h''=(1-r\lambda)h$. Disjoint sign brackets for the transfer trace supply positive terms in \eqref{trace}. One may drop all unresolved modes. With $2n$ uniformly spaced phases the overestimate from the phase grid is at most $2/(\ee^{2nL}-1)$ by positivity of the lifted heat kernel. Smoothing with radius $\eps$ and recalibrating the mixture costs at most $27\ee^{-3}Lp^2\eps/a$. In the four examples we take $\eps=10^{-7}$. Interval arithmetic certifies the signs, calibration, losses and upper supports \cite{supp}.
+
+For $a=1,2,4,6$ at $M=2$ the respective error brackets have widths below $0.290$, $0.251$, $0.244$ and $0.136$ percentage points. The first upper bound uses a shorter block and the others use \eqref{cap}. These intervals leave room for further optimization. At long duration only a shrinking fraction of the stationary probability needs to move slowly. Its size is controlled by the excess variance $V-2\sigma$. At finite duration the spatial distribution of that fraction matters, and the exact best profile, even on a ring, remains to be determined.
+
+\begin{thebibliography}{10}
+\bibitem{prior} Problem 15, \emph{Sharp Finite-Time Affinity at Fixed Entropy Rate and Variance}, finite-parameter note to the project draft on intermittent entropy production (2026).
+\bibitem{clock} Problem 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, project draft and proofs (2026).
+\bibitem{movie} Problem 14, \emph{Sharp limits on the probability of mistaking the arrow of time}, project draft (2026).
+\bibitem{DC} L. Da Costa and G. A. Pavliotis, \href{https://doi.org/10.1088/1751-8121/acdf98}{J. Phys. A \textbf{56}, 365001 (2023)}.
+\bibitem{Pig} S. Pigolotti, I. Neri, \'E. Rold\'an, and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.119.140604}{Phys. Rev. Lett. \textbf{119}, 140604 (2017)}.
+\bibitem{FE} G. Falasco, M. Esposito, and J.-C. Delvenne, \href{https://doi.org/10.1088/1367-2630/ab8679}{New J. Phys. \textbf{22}, 053046 (2020)}, \href{https://arxiv.org/abs/1906.11360}{preprint}, Eqs.~(8) and (11).
+\bibitem{supp} See the accompanying \emph{Proofs, realizations, and reproducible bounds} for the statistical inequalities, frequency comparison, scalar optimization and strictness, smooth realization, error analysis and verification tables.
+\end{thebibliography}
+\end{document}
