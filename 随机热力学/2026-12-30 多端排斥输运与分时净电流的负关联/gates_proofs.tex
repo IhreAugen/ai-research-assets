@@ -1,0 +1,1320 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,pre,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\urlref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\SM}{Supplemental Material}
+\newcommand{\la}{\lambda}
+\newcommand{\sig}{\Sigma}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\mH}{\mathcal H}
+\DeclareMathOperator{\atanh}{artanh}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\pint}{\int_I}
+\newcommand{\wmax}{W_\star}
+\newcommand{\astar}{A_\star}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\title{Supplemental Material for\\ Dissipation from current noise in separate time windows}
+\date{December 30, 2026}
+\begin{abstract}
+We give proofs for finite, time-dependent networks. Sections I--IV derive
+a contact entropy balance and the correction for an unresolved outer
+covariance. Sections V--VII solve inverse problems with and without
+activity measurements. Sections VIII--X treat equilibrium realizations,
+including the number of sites at the feasibility boundary. The last
+sections give measurement tests and reproducible checks.
+\end{abstract}
+\maketitle
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\section{Dynamics and measurement conventions}\label{sec:model}
+
+On $n$ sites a configuration $\eta$ has bits $\eta_x$. An independent
+Poisson clock of rate $b_{xy}=b_{yx}$ on each unordered pair exchanges
+them. Independent reservoir clocks $\alpha$, each at a site $x(\alpha)$,
+have intensities $c_\alpha$ and fresh-bit densities $r_\alpha$. At a ring
+the site takes an independent new value $X$ with probability $r_\alpha$
+of one. The mark is $\eta_x-X$ using the old occupation. Thus a particle
+leaving the system contributes $+1$. One may have several reservoirs
+at the same site. All functions of time are deterministic and piecewise
+continuous, with bounded rates, on $[0,T]$. Unless specified otherwise
+all densities, including initial product marginals, lie in
+$[\epsilon,1-\epsilon]$ for some model-dependent $\epsilon>0$.
+The law has full support by the chance of no rings. Rates of zero are
+allowed. A protocol with disjoint components is admissible.
+
+Let $C_x=\sum_{\alpha:x(\alpha)=x}c_\alpha$,
+$\mathcal B_{xy}=b_{xy}$ for $x\ne y$, and choose the diagonal of
+$\mathcal B$ to make its row sums zero. Set
+$D=\mathcal B-\operatorname{diag}(C_x)$. Denote the fundamental solution
+by $U(t,s)$, so $\partial_t U=D(t)U$ and $U(s,s)=1$ in matrix notation.
+Columns follow walkers killed at any contact. Its chronological products
+need not be symmetric. Entry $U_{yx}(t,s)$ is the change of the future
+mean at $y$ per unit change of the current mean at $x$.
+
+A window collects a deterministic set of contacts over a specified
+interval. Keep probabilities independent of direction are included by
+Poisson splitting. We can insert hidden contacts anywhere. For a
+contact integrand $v_\alpha(t)$ use
+\begin{equation}
+  \int_J v=\int_0^T\sum_{\alpha\in J(t)}
+  c_\alpha(t)v_\alpha(t)\,\dd t .
+\end{equation}
+The focal window $I$ has expected attempt count $\Lambda=\int_I 1$.
+Denote the observed net outputs before, during and after $I$ by
+$Y_P,Y_I,Y_Q$ respectively, merging disjoint intervals on each side.
+We can discard any other observations.
+\begin{align}
+ h&=\tfrac12\Var Y_I,\qquad B=-\Cov(Y_P,Y_I),\nonumber\\
+ F&=-\Cov(Y_I,Y_Q),\qquad W=-\Cov(Y_P,Y_Q).
+\end{align}
+$R$ is the expected number of nonzero marks in $I$ and $L=R/2-h$.
+An inactive window has $R=\Lambda=h=0$ and a zero row. Results with
+division by a budget concern active windows.
+
+Use nats. The reversed experiment starts from the final joint law,
+reverses the schedules, and retains physical reservoir labels.
+A forward emission has rate $c_\alpha(1-r_\alpha)$ and a reverse
+injection rate $c_\alpha r_\alpha$. Dwell terms cancel and internal
+exchanges have unit rate ratio. With $m_x=\E\eta_x$,
+$\ell(p)=\log[p/(1-p)]$ and Shannon entropy $H_t$, the usual path
+relative entropy \cite{seifert} reads
+\begin{equation}\label{sigma}
+ \Sigma=H_T-H_0-\int_{\rm all}(m_x-r)\ell(r).
+\end{equation}
+This concerns actual labelled changes. The null attempts in the clock
+description are unobservable by a pure jump detector. The time cost of
+changing kinetic barriers or preparing the initial product state is
+outside Eq.~\eqref{sigma}. The class called equilibrium below has a
+common density $r$, including at the initial time. It is invariant at
+all times, has $\Sigma=0$, and permits deterministic changes of rates.
+
+\section{A joint representation for signed counts}\label{sec:ledger}
+
+A binary law is strongly Rayleigh (SR) if its generating polynomial is
+nonzero whenever every variable lies in the open upper half-plane.
+Products, positive rescalings, marginals and conditioning on any
+specified bits preserve this property, for events of positive probability.
+Use the partial symmetrization and negative association theorems of
+Borcea, Br\"and\'en and Liggett \cite[Theorems 4.20 and 4.9]{bbl}.
+In particular swapping any two registers with a specified probability
+preserves SR. For context, related use of negative dependence in
+exclusion current limit theorems appears in Ref.~\cite{vr}.
+
+\begin{proposition}\label{ledger}
+For independent initial bits one may record initial holes, final
+occupations and any finite family of disjoint groups of signed
+reservoir marks. One can also route a jump independently to at most
+one group or discard it, with probabilities depending on time, contact
+and direction. After any positive exponential tilt and any compatible
+conditioning on exact counts of other groups, the remaining vector
+has the following properties.
+\begin{enumerate}
+\item Bounded increasing functions of disjoint subfamilies have
+nonpositive covariance.
+\item A single count has log-concave mass and interval support in
+$\Z$. Increasing one conditioned count by one, when both values occur,
+admits a coupling in which all other counts weakly decrease and their
+sum decreases by at most one.
+\item Covariance matrices are diagonally dominant with nonpositive
+off-diagonal entries.
+\end{enumerate}
+With an arbitrary initial SR law, the same conclusions hold when
+initial holes are omitted.
+\end{proposition}
+
+\begin{proof}
+Split each reservoir into an empty clock of rate $c(1-r)$ and a full
+clock of rate $cr$. Only emission can occur on an empty clock and
+only injection on a full one. Thin each clock separately by its routing
+probabilities. This reproduces exactly the generator including the
+count fields. Approximate by small time steps with one independent
+Bernoulli decision per clock per step, in a fixed order. A contact
+decision swaps the site with a new pure bit when accepted. Reserve
+that register even for a rejected decision. Its final value minus
+its fixed initial bit equals the signed contribution. Internal swaps
+need no extra registers.
+
+Couple an initial site and its hole with polynomial
+$m_x z_x+(1-m_x)w_x$. The product with all fresh pure bits is a
+homogeneous SR law. Partial symmetrizations preserve both properties.
+With an initial SR law alone homogeneity is unnecessary. Group sums
+of distinct spent bits, shifted by deterministic integers, give the
+desired counts. A tilt just rescales the corresponding variables.
+To condition on a sum, first symmetrize the group by repeated random
+transpositions, which preserve the rest jointly with the sum.
+Averaging transpositions converges to uniform permutation on each
+orbit, and stability is closed under normalized limits. Now fix any
+particular bit pattern with that sum. The remaining law is the
+conditional law sought. This procedure also handles several sums.
+
+Negative association follows by applying it to the disjoint sets
+of bits. Setting equal variables within a single group gives a real-rooted
+univariate polynomial with nonpositive roots, hence the asserted shape.
+For consecutive values use nested patterns differing by one bit.
+Condition all common bits and use the stochastic covering property
+\cite[Proposition 2.2]{pp} for the last one. The coupling changes at
+most one bit outside the group, in the claimed direction.
+
+The finite clocks have a Poisson bound on their ring counts, and the
+approximations have uniform exponential moments of accepted decisions
+of every fixed order. For example the probability of two or more
+rings in a step of length $\Delta$ is $O(\Delta^2)$ for the whole
+finite system. Coupling with Bernoulli decisions of probability
+$1-\exp(-\int_{\rm step}{\rm rate})$ proves convergence in law with
+all tilted moments. Deterministic shifts can grow, but the signed
+increments are bounded by accepted decisions. Positive-probability
+equalities pass to the limit on the integer lattice. Tightness of both
+coupled marginals gives a limiting coupling with the same closed
+support. Interval support follows from the geometric interpolation
+inequality between any two positive masses.
+
+Finally, for any one coordinate $X$, the conditional mean of the
+sum of the others has slopes between $-1$ and zero on its support.
+Adding $X$ makes the regression increasing, so
+$\Cov(X,\sum_j X_j)\ge0$. This gives diagonal dominance.
+\end{proof}
+
+With a complete record, initial holes plus all outputs plus final
+occupation sum to $n$. Homogeneity makes the one-unit loss in the
+coupling exact for the full complementary record. The thermodynamic
+inequalities below use unconditional counts and direction-independent
+selection. A detector depending on direction can be used for the
+proposition without qualifying for those inequalities.
+
+\section{Covariance transport and spectral entropy}\label{sec:id}
+
+\subsection{Propagation and the two sides of a window}
+
+Set $K_{xy}=-\Cov(\eta_x,\eta_y)$ for $x\ne y$ and $K_{xx}=0$.
+Write $K_x=\sum_y K_{xy}$, $\chi(p)=p(1-p)$ and $N=\sum_x\eta_x$.
+The entries of $K$ are nonnegative by Proposition~\ref{ledger}.
+Put $q_x=\Cov(\eta_x,N)=\chi(m_x)-K_x$. For an observed contact at $x$
+abbreviate its density by $r$ and define
+\begin{align}
+ a&=m_x+r-2m_xr,\quad g=m_x^2-2m_xr+r,\nonumber\\
+ u&=a/2-q_x=(m_x-r)(m_x-\tfrac12)+K_x .
+ \label{defu}
+\end{align}
+Here $g=(m_x-r)^2+\chi(r)$, $a=g+\chi(m_x)$ and
+$g+K_x=a/2+u$. At the first ring in $\dd s$ the mark is $\eta_x-X$.
+Its product with the updated occupation at $x$ has expectation
+$r(m_x-1)$. Subtracting the product of unconditional means gives
+$r(m_x-1)-(m_x-r)m_x=-g$ per unit clock measure. For a spectator $y$
+the corresponding expression is $-K_{xy}$. Conditional future means
+are affine. Two differentials at times $s<t$, sites $x,y$ thus have
+covariance density relative to the two clock measures
+\begin{equation}\label{kernel}
+ -g(s) U_{yx}(t,s)-\sum_z U_{yz}(t,s)K_{xz}(s).
+\end{equation}
+At equal time the shot term on the same contact is $a$. These formulas
+use the same Green function principle as the open-chain calculation of
+Sadhu and Derrida \cite[Sec.~3]{sd}. The sign in Eq.~\eqref{kernel}
+uses \emph{reservoir} output at both ends.
+
+The integral of $a$ is $R$. Integrating minus Eq.~\eqref{kernel} over
+the ordered pairs within $I$ gives $L$, strictly positive for an active
+window. Indeed on some site the visibly integrated rate is positive.
+Two occurrences on it have $g>0$ and $U_{xx}>0$. Also $h>0$ by paths
+with zero and one jump. Integrating over future contacts can only
+kill a walker once, and there is a positive survival probability, so
+\begin{equation}
+ F+L<\int_I (g+K_x).
+\end{equation}
+For the incoming side, let $Y_{\rm past}$ include all contacts up to
+$s$ and use $Y_{\rm past}+N(s)=N(0)$. The total incoming magnitude
+at $x$ is
+\begin{equation}\label{past}
+ \begin{aligned}
+ -\Cov(Y_{\rm past},\eta_x(s))
+   &=q_x(s)-\sum_y U_{xy}(s,0)\chi(m_y(0))\\
+   &<q_x(s).
+ \end{aligned}
+\end{equation}
+The last identity uses the initial product. Each part of the incoming
+magnitude is nonnegative, so $B+L<\int_I q_x$. Thus for $U_I=\int_I u$
+\begin{equation}\label{oneside}
+ F-h<U_I<h-B,\qquad B+F<2h<R.
+\end{equation}
+With all contacts observed, $\partial_t\Var N$ is twice the instantaneous
+sum of $cu$, by the generator acting on $N$ and $N^2$. A hidden
+contact can contribute to this derivative even if the window records
+zero output there.
+
+We will need a forward comparison for the available incoming magnitude.
+A contact at $x$ changes $q_x$ at rate $g-q_x$ per unit clock rate,
+and $q_y$ at rate $K_{xy}$ for $y\ne x$. Exchange transports $q$ linearly
+because it conserves $N$. In vector form
+\begin{equation}\label{qode}
+ \dot q=Dq+\sum_{\alpha} c_\alpha(g_\alpha e_x+K_{\cdot x}),
+ \qquad x=x(\alpha).
+\end{equation}
+For example at $x$ the change of $\E[\eta_xN]$ is
+$r(1+\E N-m_x)-\E[\eta_xN]$. Subtract the changes of
+$m_x\E N$ to get the stated derivative. The two-site equations used
+in the numerical checks are
+\begin{align}
+ \dot m&=Dm+\sum_\alpha c_\alpha r_\alpha e_x,\nonumber\\
+ \dot K_{xy}&=(DK+KD)_{xy}+2b_{xy}K_{xy}\nonumber\\
+ &\hspace{15mm}{}+b_{xy}(m_x-m_y)^2,\qquad x\ne y .
+\end{align}
+The correction $2b_{xy}K_{xy}$ removes two forbidden moves onto the
+other site. The bond $(x,y)$ leaves $\eta_x\eta_y$ unchanged, giving
+the last term upon differentiation of $m_xm_y$.
+
+\subsection{Reading the total-number polynomial at one site}
+
+The occupation law remains SR by the swap construction. Write
+\begin{equation}
+ f(z)=\E z^N=\prod_{l=1}^n L_{p_l}(z),\qquad
+ L_p(z)=1+p(z-1).
+\end{equation}
+Its zeros are real and negative, and full support gives $0<p_l<1$.
+For each finite experiment the parameters stay uniformly away from
+zero and one by compactness. This is a factorization of the count law.
+The site occupations can be correlated.
+
+\begin{lemma}\label{read}
+Write $g_x^*(z)=\E[\eta_x z^{N-1}]$. There are weights
+$\lambda_{xl}\ge0$, with both row and column sums one, such that
+\begin{equation}\label{ratio}
+ \frac{g_x^*(z)}{f(z)}=\sum_l\lambda_{xl}\frac{p_l}{L_{p_l}(z)} .
+\end{equation}
+In particular, with $\E_\lambda$ denoting the row for $x$,
+\begin{align}
+ m_x&=\E_\lambda p,\qquad q_x=\E_\lambda\chi(p),\nonumber\\
+ K_x&=\Var_\lambda p,\qquad u=\E_\lambda(p-r)(p-\tfrac12).
+ \label{lambda}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Add $w$ to the variable at $x$ and set all others to $z$ in the
+multivariate generating polynomial. The result $f+w g_x^*$ is
+nonzero for $\Im z,\Im w>0$. Hence $\Im(g_x^*/f)\le0$ there, by
+testing $w=-f/g_x^*$ when possible. A real rational function with
+this mapping property and only real poles can have only simple poles
+with positive residues. Approach a pole along arbitrary rays in the
+upper half-plane to see this. The quotient vanishes at infinity
+with leading term $1/z$, by full support. Since
+$p/L_p(z)=1/(z+1/p-1)$, its residues give the weights. Split any
+residue equally over repeated copies of the same root. Column sums
+follow by summing the functions to obtain $f'/f$. Evaluation at one
+and differentiation of $z g_x^*/f$ there yield Eq.~\eqref{lambda}.
+\end{proof}
+
+\subsection{Entropy balance without following individual roots}
+
+Define $H_{\rm b}(p)=-p\log p-(1-p)\log(1-p)$,
+$S_t=\sum_l H_{\rm b}(p_l)$, and $G_t=H_t-S_t$.
+Theorem~4.10 of Alishahi and Barzegar \cite{ab} gives $G_t\ge0$.
+For clarity the following direct argument also exhibits a local
+remainder. Use the convergent representation
+\begin{equation}\label{entint}
+ H_{\rm b}(p)=\int_0^\infty
+  \log\frac{(s+p)(1+s-p)}{s(1+s)}\,\dd s .
+\end{equation}
+Differentiate and check the value at $p=0$. Summing over roots expresses
+$S$ as the integral of $\log f(1+1/s)+\log f(s/(1+s))$. This is concave
+under mixtures of count polynomials whenever the resulting law also
+has a real-rooted count polynomial.
+
+The joint law of $(\eta_x,N)$ can be obtained by selecting a single
+independent Bernoulli coordinate with probabilities $\lambda_{xl}$ and
+reading it and the sum, by Eq.~\eqref{ratio}. Conditional on the selected
+value, the remaining count polynomial is a mixture of products with
+one factor deleted, with the posterior weights. It is real rooted by
+SR conditioning. Induct on $n$, applying the bound to both conditional
+laws of the other sites, then concavity and the Shannon chain rule.
+This gives, with the empty law as base case,
+\begin{equation}\label{gap}
+ H_t-S_t\ge H_{\rm b}(m_x)-\E_\lambda H_{\rm b}(p)\ge0 .
+\end{equation}
+This reasoning uses only the joint law with one selected bit at a time.
+
+Exchanges do not change $f$. At a contact the new number polynomial
+is $L_r[f-(z-1)g_x^*]$. Its difference from $f$, divided by $f$,
+simplifies to
+\begin{equation}\label{dlog}
+ \E_\lambda\frac{(r-p)(z-1)}{L_p(z)} .
+\end{equation}
+Consequently $\dot S=\sum_\alpha c_\alpha \E_\lambda (p-r)\ell(p)$.
+Indeed the sum of the two log derivatives at the arguments following
+Eq.~\eqref{entint} is bounded for small $s$ and $O(s^{-2})$ at
+infinity uniformly on the protocol. This justifies integration at
+repeated roots, including a time at which they split. Combining with
+Eq.~\eqref{sigma} gives
+\begin{align}\label{balance}
+ \Sigma&=G_T-G_0+\int_{\rm all}\E_\lambda J(p,r),\nonumber\\
+ J(p,r)&=(p-r)[\ell(p)-\ell(r)] .
+\end{align}
+The initial product has $G_0=0$. For a correlated SR preparation
+the subtraction of $G_0$ must be retained. Ignoring this term or
+substituting the sum of marginal entropies for the physical entropy
+can give an invalid cost estimate.
+
+Put $a_p=p+r-2pr$ and $j=\int_I\E_\lambda|p-r|$.
+Because $|p-r|<a_p$, $j<R$. Use
+$J=2|p-r|\atanh(|p-r|/a_p)$ and Jensen with measure
+$a_p\lambda_{xl}c_\alpha\dd t/R$. The assigned part of the entropy
+obeys
+\begin{equation}\label{kin}
+ \int_I\E_\lambda J\ge 2j\atanh(j/R),\qquad
+ |U_I|\le j/2 .
+\end{equation}
+The force--activity inequality belongs to the general framework
+of Refs.~\cite{sfs,dec,df}. Here the challenge is to infer a lower
+bound on $j$ from counts with potentially zero observed mean.
+Assigned lower bounds from different disjoint windows can be added.
+One must take a maximum over different tests of the \emph{same}
+window before summing.
+
+\section{An unresolved outer covariance}\label{sec:leak}
+
+The two bounds in Eq.~\eqref{oneside} can count the same transmitted
+fluctuation. The following estimate limits this overlap using data
+from all three windows. Write $e(0,L)=0$ and for $W>0$ let
+$e=e(W,L)$ solve
+\begin{equation}\label{de}
+ \psi_W(e)=(W+e)\log(1+e/W)-e=L,\qquad e\ge0 .
+\end{equation}
+It is nondecreasing in both arguments. With $L>0$ fixed it is asymptotic
+to $L/\log(L/W)$ at small $W$, as is seen by substituting constant
+multiples of the latter expression in $\psi_W$.
+
+\begin{theorem}\label{unresolved}
+For any choice of earlier $P$ and later $Q$,
+\begin{equation}
+ B+F-h\le j/2+e(W,L).
+\end{equation}
+If a bound $A_{\max}$ on accumulated focal exposure along every
+path is available, one can replace $e$ by
+$\min\{e,W(\exp(A_{\max})-1)\}$. For instance use the integral over
+$I$ of the maximal recorded rate at any one site.
+\end{theorem}
+
+\subsection{A comparison walk}
+
+Take $I=[t_0,t_1]$ and let $s_x=-\Cov(Y_P,\eta_x(t_0))$. These
+numbers are nonnegative by Eq.~\eqref{kernel} and at most $q_x(t_0)$
+by Eq.~\eqref{past}. Start walkers with this mass. During $I$ keep
+only hidden contacts as killing events. Subsequently keep all killing
+events and restrict the path measure to a first killing in $Q$
+after $t_1$. Call the resulting finite measure $\nu$ and let
+$T_\nu=\int\dd\nu$. From any site and time inside $I$, let $\beta_x(t)$
+be the probability of this same future success under the same rules.
+
+On a surviving path define $A$ as the integrated visible rate along
+it in $I$. Define $V$ by multiplying each individual visible rate
+by $v_\alpha=(1-g_\alpha/q_x)_+$. These ratios are well defined by
+Eq.~\eqref{past}. Set
+\begin{equation}
+ W=\int\ee^{-A}\dd\nu,\qquad
+ M=\int\ee^{-V}\dd\nu,\qquad W\le M\le T_\nu .
+\end{equation}
+The equality for $W$ follows from propagating the initial covariance
+with the actual killing rates. Write $s_v(t)$ for the propagated mass
+before imposing the future success, with visible killing rates
+$c_\alpha v_\alpha$. Since a visible contact in Eq.~\eqref{qode}
+contributes $c_\alpha(g_\alpha-q_x)$ at its site and only nonnegative
+sources elsewhere, a comparison by the nonnegative propagator gives
+\begin{equation}
+ 0\le (s_v)_x(t)\le q_x(t).
+\end{equation}
+More explicitly the difference has source
+$c_\alpha[g_\alpha-(1-v_\alpha)q_x]\ge0$ at the site, plus the
+spectator terms. Solving for the mass lost due to this extra killing
+gives
+\begin{equation}\label{loss}
+ T_\nu-M=\int_I \beta_x v_\alpha (s_v)_x
+ \le\int_I\beta_x(q_x-g)_+ .
+\end{equation}
+
+\subsection{Accounting for pairs once}
+
+For a contact in $I$, let $b$ be the incoming covariance density from
+$P$, and $l$ the incoming density from strictly earlier events in $I$,
+both taken with a minus sign. Then $\int_I b=B$, $\int_I l=L$ and
+$b+l\le q_x$. In particular
+\begin{equation}
+ \int_I\beta_x b=\int(1-\ee^{-A})\dd\nu=T_\nu-W
+\end{equation}
+by the first observed contact on the suppressed walk. Therefore
+\begin{align}
+ B+F+L\le{}& T_\nu-W+\int_I(1-\beta_x)q_x\nonumber\\
+ &{}+F+\int_I\beta_x l. \label{charge}
+\end{align}
+To estimate the last line, propagate each source in $I$ using
+Eq.~\eqref{kernel}. A unit of direct source at $x$ contributes to $F$
+if it reaches $Q$ without a previous killing. If instead its first
+killing lies in $I$ at $(t,y)$ and is recorded, it contributes the
+weight $\beta_y(t)$ to the integral of $\beta l$. These alternatives
+partition the success probability $\beta_x$ by the first visible ring,
+because the continuation now suppresses all remaining visible rings.
+The off-site sources contribute at most $K_x$ in total. Thus
+\begin{equation}
+ F+\int_I\beta_x l\ \le\ \int_I(\beta_x g+K_x).
+\end{equation}
+It is important to charge the off-site sources only once, and to allow
+their future probabilities to differ from $\beta_x$. Combining
+Eqs.~\eqref{loss} and \eqref{charge} gives
+\begin{align}
+ B+F+L
+ &\le M-W+\int_I[\max(q_x,g)+K_x],\nonumber\\
+ \max(q_x,g)+K_x-\tfrac a2
+ &=\max\{-(m_x-r)(m_x-\tfrac12),u\}\nonumber\\
+ &\le\tfrac12\E_\lambda |p-r|.
+\end{align}
+We obtain $B+F-h\le j/2+M-W$.
+
+\subsection{Internal correlation spent on transmission}
+
+A direct source $g$ dominates $(1-v_\alpha)(s_v)_x$ at each observed
+contact. For a lower bound on $L$ keep just these sources and the
+part of their subsequent trajectories that survives hidden killings
+throughout $I$ and would reach $Q$ under suppression. In the walk
+representation this restriction is allowed by positivity. Write
+$\dd A_t,\dd V_t$ for the increments of exposure along the path and
+$A_t,V_t$ for their past integrals. The probability that a visible
+clock intervenes again in $I$ on this continuation is
+$1-\exp[-(A-A_t)]$. Consequently
+\begin{align}
+ L&\ge\int\dd\nu\int_I\ee^{-V_t}
+  (1-\ee^{-(A-A_t)})\,\dd(A_t-V_t)\nonumber\\
+ &\ge\int\dd\nu\,\ee^{-V}
+  [A-V-1+\ee^{-(A-V)}]. \label{delay}
+\end{align}
+The second line uses $V_t\le V$ and $A-A_t\ge(A-V)-(A_t-V_t)$.
+If $W>0$, normalize $\ee^{-V}\dd\nu$ to mass one, and apply Jensen
+to $-\log$ of $\exp[-(A-V)]$. It gives $L\ge\psi_W(M-W)$.
+Also $M-W\le T_\nu-W\le W(\exp(A_{\max})-1)$. If $W=0$, bounded
+exposure implies $\nu=0$. This proves Theorem~\ref{unresolved}.
+
+\paragraph{Using uncertain measurements.}
+When a simultaneous interval for $(B,F,h,R,W)$ is available, a
+conservative substitution uses lower endpoints for $B,F$ and upper
+endpoints for $W,R$. Use the upper endpoint of $h$ in the excesses
+and its lower endpoint in $L=R/2-h$. The cost
+$\mathcal C_R(D)=4D\atanh(2D/R)$ is increasing in $D$ and decreasing
+in $R$ on $0\le2D<R$. A data box with no feasible points should be
+flagged as inconsistent with the assumptions. The statement does not
+supply coverage from a single trajectory.
+
+\section{Sharpness at fixed jumps and a full row}\label{sec:row}
+
+Let the individual desired magnitudes be $b_j$ on earlier and $f_j$
+on later windows, with sums $B,F$. Define
+\begin{equation}
+ D_0=\max(0,B-h,F-h).
+\end{equation}
+The sign and strict inequalities in Eq.~\eqref{oneside} are necessary.
+Equations~\eqref{oneside} and \eqref{kin} give the lower bound
+$\mathcal C_R(D_0)$. For $W=0$, Theorem~\ref{unresolved} strengthens
+this to $\mathcal C_R([B+F-h]_+)$. We prove both are infima under
+exact equality constraints. We allow no further requirements on
+unobserved entries or on the number of sites.
+
+\subsection{One family of sites}
+
+Take even $n$ and pair each independent site with a reflected copy in
+which occupancies and all reservoir bits are replaced by their
+complements. All means of the recorded net outputs cancel. Equations
+below use the first type, with the total multiplicity $n$ in sums of
+variances, activities and costs. At a site of mean $p$, choose
+\begin{align}
+ r_z(p)&=\frac{p(1-z)}{1+z-2pz},\qquad -1<z<1,\nonumber\\
+ p-r_z(p)&=z[p+r_z(p)-2p r_z(p)] .
+\end{align}
+Time is measured in integrated contact rate, so $\dot p=r_z(p)-p$.
+This is a predetermined protocol obtained by solving an ordinary
+differential equation for the mean. It does not read the sample path.
+The reflected partner uses $-z$. These independent sites remain a
+product and Eq.~\eqref{balance} gives $\Sigma=2Rz\atanh z$ if all
+other contacts act at the instantaneous marginal density.
+
+Choose $z\ne0$ with
+\begin{equation}\label{zrange}
+ F-h<zR/2<h-B .
+\end{equation}
+This nonempty interval implies $|z|R/2<h$, hence $|z|<1$.
+Let $q$ now denote the total vacancy parameter $n(1-p(0))$ of
+the reference type with multiplicity $n$. Choose
+$q>\max(0,-zR)$ and finish at $q_1=q+zR$. This fixes the jump count
+in expectation. The duration is
+\begin{equation}\label{duration}
+ t=\frac{1-z}{2z}\log\frac{q_1}{q}
+   -\frac{1+z}{2z}\log\frac{n-q_1}{n-q}.
+\end{equation}
+Take $n$ large enough for both endpoints to be interior. Put
+$b=q(1-q/n)$ and $b'=q_1(1-q_1/n)$. Since a bit persists through the
+window with probability $\ee^{-t}$, the half-variance and half-change
+in number variance are
+\begin{equation}\label{rowparam}
+ U_n=(b'-b)/2,\qquad h_n=U_n+b(1-\ee^{-t}).
+\end{equation}
+As $n$ grows, $U_n\to zR/2$ and on each compact interval of admissible
+$q$,
+\begin{equation}
+ h_n\to zR/2+q\left[1-
+  (q/q_1)^{(1-z)/(2z)}\right].
+\end{equation}
+At the lower end the latter function tends to $|z|R/2$ for either
+sign. At infinity it tends to $R/2$. Choose two fixed interior points
+bracketing the required $h$. For all sufficiently large finite $n$,
+continuity supplies a $q$ between them with $h_n=h$. Uniformity
+preserves the strict inequalities $B<h-U_n$, $F<h+U_n$.
+
+\subsection{Routing the remaining covariances}
+
+Supply each earlier window with a refresh of mean $p(0)$, such that
+the chance of the \emph{last} earlier attempted refresh falling there
+is $b_j/(h-U_n)$. Work backward, dividing each desired mass by the
+remaining probability. Each conditional probability $\pi$ is below
+one and needs exposure $-\log(1-\pi)$. Similarly, later windows use
+the final marginal of $I$ and masses $f_j/(h+U_n)$ for the \emph{first}
+later refresh. All of these operations cost zero. Indeed
+$-\Cov(Y_j,Y_I)$ for an earlier window equals the last-refresh
+probability times $b(1-\ee^{-t})$. For a later window it equals the
+first-refresh probability times $b'-b\ee^{-t}$. Both match exactly.
+This holds for either orientation and for zero target entries.
+
+Approach the point of the closed interval in Eq.~\eqref{zrange}
+nearest zero by nonzero interior values, choosing $n$ separately each
+time. Thus $|z|R/2\to D_0$, proving the first infimum.
+For $B+F>0$ and the constraint $W=0$, split the construction into
+independent groups with $(R,h)$ apportioned as $B:F$. The first
+group serves the past only, and the second the future only. Drop
+a group of zero weight. Each receives a feasible row because
+$B+F<2h<R$. Homogeneity of the formula gives the second infimum
+when their costs are added. The case $B=F=0$ follows from isolated
+focal contacts, for which the outside windows can be empty.
+If a positive excess is used, the strict microscopic inequalities
+prevent attainment in a finite interior protocol. In particular the
+construction takes a sequence of models, each with the data exactly
+fixed. This proves Theorem 1 of the main paper.
+
+\section{Knowing the number of attempts}\label{sec:joint}
+
+The number of actual jumps and the integrated attempt intensity can
+be different resources. We now solve a separate inverse problem
+with \emph{compressed} observations. In addition to $R$ and $\Lambda$,
+specify the two signed excesses. The focal variance is free once these
+excesses have been specified. Use dimensionless variables
+\begin{equation}
+ a=R/\Lambda,\qquad X=(B-h)/\Lambda,\quad
+ Y=(F-h)/\Lambda .
+\end{equation}
+Here $a$ denotes a window average. For $0<a<1$ let
+\begin{align}
+ w&=\tfrac14-a/2+u,\qquad z=\frac{|u|}{a\sqrt w},\nonumber\\
+ \mathcal H(a,u)&=2az\atanh z,\quad a(a-\tfrac12)<u<a/2 .
+ \label{HH}
+\end{align}
+Extend $\mathcal H(1/2,0)=0$.
+
+\begin{theorem}\label{both}
+For three windows with free outer variances and covariance, the
+compressed data are feasible precisely if
+\begin{align}
+ &0<a<1,\quad X,Y>-a/2,\nonumber\\
+ &\max\{Y,a(a-\tfrac12)\}<\min\{-X,a/2\} .
+ \label{feasible}
+\end{align}
+The exact infimum is
+\begin{align}
+ \inf\Sigma&=\Lambda\mathcal H(a,u_*),\nonumber\\
+ u_*&=\max\{Y,\min[-X,(a-\tfrac12)_+]\}. \label{proj}
+\end{align}
+All recorded means may again be zero.
+\end{theorem}
+
+\begin{proof}
+At a single parameter pair $(p,r)$ in Eq.~\eqref{balance} use
+$a=p+r-2pr$, $u=(p-r)(p-\tfrac12)$. Then
+$w=(p-\tfrac12)^2$, and if $w>0$, one may reflect to write
+$p=\tfrac12+\sqrt w$, $r=p-u/\sqrt w$. The condition
+$|r-\tfrac12|<\tfrac12$ is equivalent to $u>a(a-\tfrac12)$,
+and $w<1/4$ requires $u<a/2$. For $p=1/2$ the point is $(1/2,0)$.
+At $w>0$ the force cost $J$ equals $\mathcal H$ and
+\begin{equation}\label{persp}
+ \mathcal H(a,u)=\int_0^1
+ \frac{u^2}{w/4-(w-su)^2}\,\dd s.
+\end{equation}
+This is obtained by integrating $\ell'$ along the line from $p$ to
+$r$. The denominator is positive and concave on the domain for
+each $s$. A quadratic divided by a positive variable is jointly
+convex and nonincreasing in its denominator. This proves convexity,
+including the origin in $(w,u)$ by setting $0/0=0$ there.
+At $p=1/2$, $J\ge0$ suffices. The extension is a lower closed value,
+not a claim of continuity in every direction.
+
+Average using the normalized contact and spectral weights.
+The average $u=U_I/\Lambda$ lies strictly between $Y$ and $-X$.
+Jensen, Eq.~\eqref{oneside} and $h<R/2$ prove the necessary
+conditions and the cost lower bound. If the only sampled parameter
+pair in the $(a,u)$ plane is $(1/2,0)$, openness of $(Y,-X)$ still
+ensures Eq.~\eqref{feasible}. At fixed $a$, minimizing $u^2/w$ gives
+$u=0$ when $a\le1/2$ and $u=a-1/2$ otherwise. Projection onto the
+allowed interval gives Eq.~\eqref{proj}. The positive cost for
+$a>1/2$ can persist without a positive excess.
+
+For sufficiency take any interior $u$ satisfying the constraints,
+and the corresponding $p,r$ with $p>1/2$. Use $n$ paired sites as
+before, now with $t=\Lambda/n$ and one constant reservoir density
+$r_n$ in the focal window for the reference type. Its mean at time
+$s$ is $p_s=r_n+(p-r_n)\ee^{-s}$. Choose $r_n$ so that
+\begin{equation}
+  a=2\chi(r_n)+(p-r_n)(1-2r_n)(1-\ee^{-t})/t .
+\end{equation}
+Solutions tend to $r$ by the implicit function theorem since the
+limiting derivative is $1-2p\ne0$. Thus $R$ and $\Lambda$ are exact.
+Here $h/\Lambda\to a/2$, $U_I/\Lambda\to u$, and
+$\Sigma/\Lambda\to J(p,r)$. The two outer refresh probabilities
+$(h+\Lambda X)/(h-U_I)$ and $(h+\Lambda Y)/(h+U_I)$ lie strictly
+between zero and one for large finite $n$. This fits both excesses
+exactly. Take $u$ to the optimizer along the admissible interval.
+At $a=1/2$, $u\downarrow0$ gives $r=1/2$ and cost tending to zero.
+\end{proof}
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.93\textwidth]{budgets.pdf}
+ \caption{Different kinetic data. (a) For one positive excess per
+ attempt, the sign of the implied variance change affects both
+ cost and domain. (b) Exact compressed data $(a,X,Y)$ are
+ $(0.30,-0.08,0.035)$, $(0.30,0.027,-0.09)$ and
+ $(0.67,-0.21,0.13)$, with unit total exposure. The gaps refer to
+ Eq.~\eqref{proj}. These are sequences of realizations.}
+ \label{fig:both}
+\end{figure*}
+
+\subsection{Only attempts and one positive excess}
+
+Suppose the available scalar observation is $d=(F-h)/\Lambda>0$
+or $d=-(B-h)/\Lambda<0$, with $\Lambda$ known. The feasible range
+is $-1/16<d<1/2$ excluding zero. The cost is
+\begin{equation}
+ \inf\Sigma=\Lambda G(d),\quad
+ G(d)=\min_{a}\mathcal H(a,d). \label{attempt}
+\end{equation}
+In the minimum use the open domain in Eq.~\eqref{HH}. Equivalently
+minimize $J(p,r)$ at $p=1/2+y$, $r=p-d/y$, over
+\begin{equation}
+ \frac{|\sqrt{1+16d}-1|}{4}<y<
+ \min\left(\tfrac12,\frac{1+\sqrt{1+16d}}4\right).
+\end{equation}
+The range follows by optimizing $(p-r)(p-1/2)$ and applying the
+strict inequalities in Eq.~\eqref{oneside}. For $d\ne0$, cost diverges
+at the two ends. The partial minimum is convex by Eq.~\eqref{persp},
+with $G(0)=0$, so minimizing over $u$ on the required side approaches
+the specified $d$. Use the previous weak-contact construction with
+$u$ slightly beyond $d$ toward that side and keep just the required
+outer refresh. The opposite excess is free. This proves sharpness
+including the asymmetric domains in Fig.~\ref{fig:both}.
+
+For small $d$ the minimizer has $w=1/8+O(d)$ because the leading
+integrand of $G(d)/d^2$ is $1/[w(1/4-w)]$. It has a strict interior
+minimum with nonzero second derivative. Optimizers stay in a compact
+interior set by Eq.~\eqref{persp}, and the implicit function theorem
+applies. Expanding at that point gives
+\begin{equation}
+ G(d)=64d^2-512d^3+O(d^4).
+\end{equation}
+In contrast, the jump-only result for a single excess $D$ is
+$\mathcal C_R(D)=8D^2/R+O(D^4/R^3)$. Equating jumps and attempts
+would give different coefficients even in the small-signal regime.
+
+\section{All covariances and unconstrained activity}\label{sec:free}
+
+A real symmetric matrix $C$ is a finite current covariance in the
+driven class exactly if its off-diagonals are nonpositive and each row
+is zero or satisfies
+\begin{equation}
+ C_{ii}>\sum_{j\ne i}|C_{ij}|.
+\end{equation}
+Necessity is Eq.~\eqref{oneside}. Even under exact equality to the
+full matrix and zero measured means, the entropy infimum is zero.
+
+For each pair $i<j$ with $w=-C_{ij}>0$, allocate an even number $n$
+of independent sites with $w/n<1/4$. Half are the particle--hole
+reflections of the others. On a reference site, increase its mean
+linearly from $\ell_0>0$ to $p$ during $i$ and lower it back in $j$.
+All other contacts on this site are switched off. Each leg has
+exposure $t$. Implement the chosen mean $m(s)$ by setting
+$r(s)=m(s)+\dot m(s)$ in exposure time. Write $v=\ee^{-t}$,
+$f=\chi(\ell_0)$, $g=\chi(p)$. The pair contributes
+\begin{align}
+ -C^{(ij)}_{ij}&=n(1-v)(g-vf),\nonumber\\
+ C^{(ij)}_{ii}&=n(f+g-2vf),\nonumber\\
+ C^{(ij)}_{jj}&=n(f+g-2vg).
+\end{align}
+Indeed the bit covariances between leg endpoints equal the initial
+variance of that leg times $v$. The shared endpoint appears with
+opposite signs. Set $g=w/[n(1-v)]+vf$ and take the smaller root $p$
+of $\chi(p)=g$. For small fixed $\ell_0$ and large $t$ the protocol
+is interior. Both diagonal contributions approach $w+nf$. Choose the
+initial $\ell_0$ sufficiently small across this finite set of groups
+to leave strict slack at every active row. Then take $t$ large.
+A site at density $1/2$ refreshed at equilibrium in only one window
+contributes any variance in $(0,1/2)$ by adjusting exposure. A finite
+number of such sites supplies the exact residual diagonal.
+
+The rates of change of the means are $O(1/t)$ on a fixed compact
+density range. Thus each leg dissipates $O(1/t)$ by Eq.~\eqref{balance}.
+The durations can also be compressed by increasing rates. This proof
+controls the full covariance, adding an observable constraint to the
+general tradeoff between small dissipation and large activity
+\cite{dec}. It does not constrain prescribed nonequilibrium mean currents.
+
+\section{Equilibrium realization of three-window data}\label{sec:eq}
+
+\subsection{Independent segments}
+
+Suppose every input bit, including the preparation, has the same
+density $r$, with $\chi=r(1-r)$. Condition on the internal exchange
+times and on all hidden refresh times, leaving fresh bit values and
+recorded clocks random. Worldlines follow the interchanges. Cut at
+each hidden refresh to obtain independent bit histories, conditional
+on this skeleton. Different segments use disjoint site-time pieces
+of the recorded Poisson clocks. In chronological window $i$, let
+$A_i$ be the integrated visible rate along a given segment and let
+$p_i=1-\ee^{-A_i}$. The indicators of at least one attempt in distinct
+windows are independent on this segment. If there is a refresh, the
+signed output telescopes to the entering bit minus the last fresh bit.
+Conditional means are zero, even given the attempt pattern. A segment
+with attempts at $i$ and $j$ contributes $-\chi$ to their covariance
+exactly when there is no intermediate window with an attempt.
+
+In particular one segment's averaged contributions to the
+half-variances and the off-diagonal magnitudes $w_{ij}$ are
+\begin{equation}\label{atom}
+ h_i=\chi p_i,\qquad
+ w_{ij}=\chi p_i p_j\prod_{i<k<j}(1-p_k),\quad i<j .
+\end{equation}
+Each focal attempt has probability $2\chi$ of a jump, so $R/2$
+receives $\chi A$ with $A=A_I$. Sum contributions and average over
+the skeleton. One may merge the earlier windows and the later
+windows separately. This procedure does not condition on the measured
+currents.
+
+\subsection{An exact test, including finite clock budgets}
+
+We give a version with optional extra kinetic constraints. In the
+three ordered windows $P,I,Q$, impose strict upper bounds $a_j>0$
+on the integral of the maximal visible rate over sites. Allow
+$a_j=\infty$ and define $\rho_j=1-\exp(-a_j)$. Set
+\begin{align}
+ b&=B/\rho_P,\qquad f=F/\rho_Q,\nonumber\\
+ w&=W/(\rho_P\rho_Q),\qquad \phi(t)=t/(1-\ee^{-t})-1 .
+\end{align}
+Use $\phi(\infty)=\infty$ and $(\ee^{a_I}-1)w=0$ for $w=0$.
+
+\begin{theorem}\label{eqth}
+With free common density, finite equilibrium networks realize
+$(B,F,W,h,R)$ with active $I$ and those open budgets exactly when
+$b,f,w\ge0$ and
+\begin{align}
+ &\max(b,f)<h,\qquad 0<L<h\phi(a_I),\nonumber\\
+ &b+f-h<\min\{e(w,L),(\ee^{a_I}-1)w\}. \label{eqtest}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Use extra independent coins on each segment with probabilities
+$p_P/\rho_P$ and $p_Q/\rho_Q$. They are strictly below one.
+Call a segment shared if both coins succeed. All expectations over
+segments here include the factor $\chi$. Write $x$ for the shared
+mass weighted by $1-\ee^{-A}$, and $w$ for the shared mass weighted
+by $\ee^{-A}$, as follows from Eq.~\eqref{atom}. The earlier and later
+successes with focal activity weigh $b$ and $f$. There is a positive
+mass with neither success and focal activity. Hence
+$x>b+f-h$ and $\max(b,f)<h$. Internal cost $L$ sums $A-1+\ee^{-A}$,
+so $0<L<h\phi(a_I)$. Under the shared measure, Jensen applied to
+$-\log\ee^{-A}$ gives $\psi_w(x)\le L$. If $w=0$, necessarily $x=0$.
+Otherwise $x\le(\ee^{a_I}-1)w$. This proves necessity.
+
+For the converse, if $b+f<h$ take $x=0$. Otherwise choose
+\begin{equation}
+ b+f-h<x<\min\{b,f,e(w,L),(\ee^{a_I}-1)w\}.
+\end{equation}
+Take $s<1$ sufficiently close to one that the four masses
+\begin{equation}
+ x,\quad b/s-x,\quad f/s-x,\quad h+x-(b+f)/s
+\end{equation}
+are nonnegative and the last is positive. Assign them to groups with
+both outer probabilities equal to $s\rho_j$, just the earlier, just
+the later, or neither. Each mass is the sum of $\chi p_I$ in that
+group. If $x>0$ choose a shared exposure $\tau$ strictly between
+$\log(1+x/w)$ and $a_I$ with
+\begin{equation}
+ 0<L-x\phi(\tau)<(h-x)\phi(a_I).
+\end{equation}
+This is possible by continuity, since the smallest shared cost
+$\psi_w(x)$ is below $L$ and the maximum total exceeds it. The
+shared contribution to $w$ is $s^2x/(\ee^\tau-1)<w$. When $x=0$
+omit this group. The remaining groups may all use a common interior
+exposure with $\phi$ equal to the required residual cost per mass.
+
+To implement real weights with integer numbers of sites, vary the
+single common $\chi$ toward zero. For each group of positive mass
+$y$ and target exposure $t$, round the number
+$y/[\chi(1-\ee^{-t})]$ up and adjust the probability to give exactly
+$y$. Exposures tend to their targets. Reserve the last, focal-only
+group for correction. Before rounding, split it between two strictly
+interior distinct exposures bracketing its target, matching the
+required average of $\phi$. After rounding the two counts, adjust
+the two probabilities to match its mass and the remaining $L$.
+The Jacobian columns are positive total site weights times
+$(1,p/(1-p))^{\T}$, linearly independent at the chosen probabilities.
+The inverse function theorem gives a solution for all sufficiently
+small common $\chi$. All strict margins persist. Any residual $w$
+is supplied by sites serving the outer windows only. Their product
+of normalized probabilities may vary continuously from zero to
+arbitrarily near one. Use independent sites, constant rates on each
+window and no exchanges. The integral of each maximal rate is
+therefore the maximum of the individual exposures. This proves
+sufficiency, including $w=0$.
+\end{proof}
+
+Without caps, Eq.~\eqref{eqtest} is the test in the main paper. For
+fixed $L$ take $n$ independent sites and set $\chi=L/[n(t-1+\ee^{-t})]$
+for large $t$. Use exposure $t$ in all three windows. Then
+$h=n\chi p$, $B=F=n\chi p^2$, $W=n\chi p^2\ee^{-t}$, $p=1-\ee^{-t}$.
+As $t\to\infty$, $(B+F-h)/e(W,L)\to1$. This gives the slow
+logarithmic rate even at equilibrium. The susceptibility varies along
+the example, and $h$ tends to zero.
+
+\section{Size at the equilibrium boundary}\label{sec:size}
+
+Fix $0\le B,F<h<R/2$ with $d=B+F-h>0$. Let $W_*>0$ be the unique
+solution of $\psi_{W_*}(d)=L$. For $W=W_*+\delta$ and $\delta>0$,
+let $n_{\min}$ be the smallest number of sites in the common-density
+equilibrium class realizing these five data. Neither outer variance
+is fixed. Put
+\begin{align}
+ T_*&=W_*+d,\quad A_*=\log(1+d/W_*),\nonumber\\
+ \kappa&=d/W_*-A_*,\quad
+ C(c)=\frac{(h-F)^2+(h-B)^2}{2c\kappa},\nonumber\\
+ k_-&=\lceil4T_*\rceil,\qquad k_+=\lfloor4T_*\rfloor+1 .
+\end{align}
+
+\begin{theorem}\label{size}
+With no upper clock budget,
+\begin{align}
+ C(T_*/k_-)&\le\liminf_{\delta\downarrow0}\delta n_{\min}\nonumber\\
+ &\le\limsup_{\delta\downarrow0}\delta n_{\min}\le C(T_*/k_+).
+ \label{nlimit}
+\end{align}
+The constants coincide if $4T_*$ is nonintegral. On the integer locus
+the bounds here give the order and leave a gap in the prefactor.
+\end{theorem}
+
+\subsection{The cost of the two outer groups}
+
+Use the uncapped segment representation of Sec.~\ref{sec:eq}.
+The outer flags now record actual attempts. The expectation includes
+the skeleton and these flags, keeping the focal clocks independent.
+Write $x$ for the shared active mass as above. Since
+$d<x\le e(W,L)$, we have $x=d+O(\delta)$. The shared part costs at least
+$\psi_W(x)$, so the remaining internal cost satisfies
+\begin{equation}\label{res}
+ L_{\rm rem}\le L-\psi_W(d)=\kappa\delta+O(\delta^2).
+\end{equation}
+Every segment capable of connecting an early attempt to $I$ is
+present at the start of $I$. There are at most $n$ such segments per
+realization, even when the number of hidden resets is unbounded.
+The analogous assertion at the end holds for the late group.
+Each segment with $p=1-\ee^{-A}$ contributes at least $\chi p^2/2$
+to internal cost since $-\log(1-p)-p\ge p^2/2$.
+Cauchy--Schwarz separately for the early-only and late-only groups
+therefore gives
+\begin{equation}\label{finite}
+ \frac{(B-x)^2+(F-x)^2}{2n\chi}
+ \le L_{\rm rem}.
+\end{equation}
+For a finite bound on $n$, put $x=\min\{B,F,e(W,L)\}$ and
+$\chi=1/4$ on the left and use the upper bound
+$L-\psi_W(d)$ on the right.
+
+\subsection{Why a common susceptibility is quantized in the limit}
+
+Consider any sequence with bounded $n\delta$. By
+Eqs.~\eqref{res} and \eqref{finite}, after passing to a subsequence
+$\chi\to c>0$. We show $T_*/c$ is an integer. The main point is that
+a random mixture of two counts of shared segments, which would evade
+ordinary integer rounding, cannot persist in the equality limit.
+
+Let $N_s$ be the number of shared segments. The sum of their masses
+before choosing focal attempts is $W+x=\chi\E N_s$. For each realization,
+the sum of the exposures of \emph{all} segments is deterministic,
+$\Lambda=R/(2\chi)$, bounded uniformly along the subsequence. Write
+$A_e$ for a segment's exposure in $I$. Strict convexity in the shared
+Jensen estimate and Eq.~\eqref{res} imply
+\begin{equation}\label{rigid}
+ \E\!\left[\sum_{e\ {\rm shared}}(A_e-A_*)^2+
+           \sum_{e\ {\rm other}}A_e^2\right]\longrightarrow0 .
+\end{equation}
+Indeed the shared Jensen gap of $-\log z$, at $z=\ee^{-A_e}$, is
+bounded by $L-\psi_W(x)\to0$, after multiplication by $W+x$.
+The argument lies in a fixed compact subinterval of $(0,1]$ and its
+weighted mean tends to $\ee^{-A_*}$. On this compact interval the
+inverse logarithmic transformation is Lipschitz. For other segments
+$A-1+\ee^{-A}$ bounds a positive constant times $A^2$ on the bounded
+exposure range. All factors $\chi$ stay bounded away from zero.
+
+At a deterministic point $(t,y)$ in $I$, let $U^-,U^+$ denote the
+focal exposure accumulated along its segment before and after the
+point, respectively. They are independent random variables. To trace
+backward uses only earlier exchange and hidden clocks and tracing
+forward uses only later ones. This is where independent increments
+of the physical clocks are essential. Write
+$\dd\mu=\sum_y c^{\rm vis}_y(t)\dd t$ for the deterministic site-time
+measure of focal attempts. The following integral tends to zero by
+Eq.~\eqref{rigid}, since integration along one segment multiplies
+a function of its total exposure by $A_e$.
+\begin{equation}\label{rigid2}
+ \int \E\dist(U^-+U^+,\{0,A_*\})^2\,\dd\mu\to0.
+\end{equation}
+
+Choose a continuous nonnegative function $\gamma$ supported within
+$(0,A_*)$ with positive integral. For independent nonnegative
+variables $U,V$ on that bounded range,
+\begin{equation}
+ \E\dist(U+V,\{0,A_*\})^2\to0
+ \ \Longrightarrow\ \Var[\gamma(U)]\to0 . \label{ind}
+\end{equation}
+To prove this, pass to a weak limit of the two marginals, retaining
+their product. Every pair of support points has sum zero or $A_*$.
+If $U$ has an interior support point, every support point of $V$
+must equal its complement, strictly positive. This forces $U$ to
+be constant. Otherwise $\gamma(U)=0$. Compactness gives the uniform
+implication for all such marginal pairs. Splitting the integral in
+Eq.~\eqref{rigid2} above and below any small error threshold now
+gives $\int\Var[\gamma(U^-)]\,\dd\mu\to0$.
+
+By Cauchy--Schwarz and the bounded mass of $\mu$, the variance of
+the random integral $Z$ below vanishes.
+\begin{equation}
+ Z=\int\gamma(U^-)\,\dd\mu
+   =\sum_e\int_0^{A_e}\gamma(s)\,\dd s .
+\end{equation}
+For shared segments, Eq.~\eqref{rigid} and bounded $\E N_s$ show
+that replacing $A_e$ by $A_*$ changes this sum by $o(1)$ in $L^1$.
+The other integrals are bounded by a constant times $A_e^2$, using
+the gap between the support and zero. Hence
+$Z-N_s\int_0^{A_*}\gamma(s)\dd s\to0$ in $L^1$.
+It follows that $N_s-\E N_s$ tends to zero in probability.
+Since $\E N_s\to T_*/c$ and $N_s$ is an integer, $T_*/c$ is an
+integer. In particular $c\le T_*/k_-$. Combining with
+Eqs.~\eqref{res} and \eqref{finite} proves the first inequality of
+Eq.~\eqref{nlimit}.
+
+\subsection{A construction that reuses the outer sites}
+
+Use $k=k_+$ shared sites and $n$ auxiliary sites. All sites have
+outer attempt probability $s$ in each of the two outer windows.
+The shared sites have one focal exposure with attempt probability
+$p_0$. Auxiliary sites have two focal subintervals, with probabilities
+$p_1,p_2$, separated by an unobserved equilibrium refresh of survival
+probability $v>0$. Use no internal bonds. Let
+\begin{equation}
+ b=B/s,\quad f=F/s,\quad w=W/s^2,\quad x=b+f-h .
+\end{equation}
+Choose the common susceptibility $c$ and the probabilities by
+\begin{align}
+ c&=\frac{x+w}{k+nv},\quad
+ p_1=\frac{h-f}{(1-v)nc},\quad
+ p_2=\frac{h-b}{(1-v)nc},\nonumber\\
+ p_0&=\frac{x-ncv(p_1+p_2-p_1p_2)}{kc}. \label{reuse}
+\end{align}
+To check the construction, an auxiliary site creates two segments
+with probability $1-v$, and stays intact otherwise. Its contributions
+to $h,b,f,w$ divided by $c$ are respectively
+\begin{gather}
+ p_1+p_2-vp_1p_2,\qquad p_1+v(1-p_1)p_2,\nonumber\\
+ p_2+vp_1(1-p_2),\qquad v(1-p_1)(1-p_2).
+\end{gather}
+A shared site supplies $(p_0,p_0,p_0,1-p_0)$ in the same units.
+Summing verifies all four prescribed values exactly.
+With $A(p)=-\log(1-p)$ it remains to match
+\begin{equation}\label{remaining}
+ R/2=c[kA(p_0)+nA(p_1)+nA(p_2)].
+\end{equation}
+
+Take $c_*=T_*/k<1/4$, any $\xi>0$ and
+$n=\lceil(C(c_*)+\xi)/\delta\rceil$, $v=\delta^3$.
+For $s=1-\theta\delta$ on a bounded interval of $\theta\ge0$,
+the probabilities are valid for small positive $\delta$ apart from
+the ideal outer value at $\theta=0$, used only for comparison.
+In particular $c\to c_*$ and $p_0\to d/T_*\in(0,1)$.
+The right side of Eq.~\eqref{remaining} minus $h$ is
+\begin{align}
+ \psi_w(x)+
+ \frac{(h-f)^2+(h-b)^2}{2nc_*}+O(\delta^2).
+\end{align}
+This follows by Taylor expansion of $A(p_i)$ for $i=1,2$,
+using $nv=O(\delta^2)$. At $\theta=0$ the expression is strictly below
+$L$ to first order. Its linear increase per $\theta\delta$ is
+\begin{equation}
+ (B+F)A_*-2W_*\kappa>0 .
+\end{equation}
+Indeed $B+F=h+d>2d$ and
+$(d+W_*)A_*-d=L>0$. A fixed sufficiently large $\theta$ puts the
+expression above $L$. Continuity yields an exact solution with $s<1$
+and all rates finite. Letting $\xi\downarrow0$ proves the upper
+bound. The gap in Eq.~\eqref{nlimit} for integral $4T_*$ arises
+because this construction needs $c_*<1/4$.
+
+\section{The whole equilibrium covariance matrix}\label{sec:cone}
+
+Here no jump counts are specified. Let the $m$ windows be ordered,
+and let $\rho_i=1-\ee^{-a_i}$ for strict exposure caps $a_i>0$ as
+in Sec.~\ref{sec:eq}. Infinite caps are allowed. Each datum
+$(h_i,w_{ij})$ is a vector in $\R^{m(m+1)/2}$ with $h_i=C_{ii}/2$
+and $w_{ij}=-C_{ij}$ for $i<j$. Define
+\begin{equation}
+ v(p)=\left(p_i,\ p_i p_j \prod_{i<k<j}(1-p_k)\right)_{i,\ i<j}.
+\end{equation}
+For a nonempty subset $S$ use $v_S=v(\rho\one_S)$, with the product
+taken coordinatewise.
+
+\begin{theorem}\label{cone}
+The closure of common-density equilibrium data is the nonnegative
+cone generated by all $v_S$. With no caps this reduces to the tests
+$w_{ij}\ge0$ and
+\begin{equation}
+ \sum_{j<i}w_{ji}\le h_i,\qquad \sum_{j>i}w_{ij}\le h_i .
+ \label{half}
+\end{equation}
+Exact realization with the open caps holds precisely when there is
+a decomposition in this cone with the following additional conditions.
+\begin{enumerate}
+\item Each set with positive coefficient is a clique of the support
+graph (each pair in it has $w_{ij}>0$).
+\item Every active singleton and every positive pair also appear with
+strictly positive coefficients as sets of size one and two, respectively.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{atom} and multi-affinity in each coordinate give the
+cone containment. Indeed $v(p)$ is the average over independent
+inclusions with probabilities $p_i/\rho_i$. The cone is closed, since
+it is finitely generated. The zero subset contributes zero. For
+strict caps every positive path weight splits with positive weights
+on all its nonempty subsets. Every pair on a segment's list of
+active windows contribute strictly to the corresponding $w_{ij}$
+because no intermediate attempt is certain. Integration proves the
+two extra conditions.
+
+For closure, an atom with a real weight can be approximated using
+independent sites with common $\chi\downarrow0$, count rounded to
+the nearest integer after division by $\chi$, and service probabilities
+tending to their cap values from below. With no caps a subset is the
+increasing path through its ordered elements. Its visits have weight
+one and it supplies weight one to each consecutive edge. A vector
+satisfying Eq.~\eqref{half} defines an acyclic flow on ordered
+vertices with arc masses $w_{ij}$, source edges supplying missing
+incoming flow up to $h_i$, and sink edges taking the outgoing slack.
+Successively remove a positive source-to-sink path at its bottleneck
+weight until no arc remains. This gives the desired decomposition.
+
+For exact realization, first realize the terms of size at least three
+approximately with one sufficiently small common $\chi$. They cannot
+pollute a prescribed zero by the clique restriction. The residual
+pair masses $w'_{ij}$ on positive edges converge to
+$\rho_i\rho_j$ times their positive two-point coefficients. Each can
+be fitted exactly by taking
+\begin{equation}
+ n_{ij}=\left\lfloor w'_{ij}/(\chi\rho_i\rho_j)\right\rfloor+1
+\end{equation}
+sites with probabilities $\rho_i t,\rho_j t$,
+$t^2=w'_{ij}/(\chi n_{ij}\rho_i\rho_j)<1$. Their diagonal contributions
+converge to the required two-point contributions. Thus the positive
+singleton margins remain available for exact fitting by the same
+rounding with a single probability. Inactive vertices receive no
+sites. This proves both directions.
+\end{proof}
+
+The exact criterion is a finite linear program. Drop noncliques and
+maximize a common lower slack on the required singletons and pairs.
+If the data are all zero the empty sum works. On triangle-free support,
+uncapped finite realizability reduces to the strict sum of both sides
+in Eq.~\eqref{half} being below $h_i$ for every active row. A true
+zero can thus change an exact test even when it has no effect on the
+closed inequalities. If a hard finite cap can be attained, the cone
+still gives the closure but the two extra conditions are only
+sufficient in general.
+
+\section{Which measurements preserve the sign?}\label{sec:limits}
+
+\subsection{Converse for independent marks}
+
+Consider a detector adding independent, identically distributed,
+bounded integer vectors $Z_+$ and $Z_-$ on successful emissions and
+injections, respectively. There are no phantom marks. Require the
+tilted covariance sign and diagonal dominance of
+Proposition~\ref{ledger} universally, including one further perfect
+later counter. This holds precisely for marks supported on
+\begin{equation}
+ Z_+\in\{0,e_1,\ldots,e_m\},\quad
+ Z_-\in\{0,-e_1,\ldots,-e_m\}.
+\end{equation}
+Sufficiency follows already from the proposition. For necessity use
+a site initially full with one empty contact and then a near-certain
+perfect emptying. In the limit the first detector sees $DZ_+$ and
+the perfect counter $1-D$, with $D$ a nondegenerate Bernoulli release
+indicator. These limits of interior models preserve the covariance
+tests by exponential moment convergence. Under tilt
+$\exp(\theta\cdot DZ_+)$, write $s$ for the new release probability
+and $\E_\theta$ for the conditional mark law on release. Cross
+covariance is $-s(1-s)\E_\theta Z_{+,i}$. Varying $\theta_i$ toward
+$-\infty$ forces every component to be nonnegative. Dominance of the
+perfect counter row then requires
+$\sum_i\E_\theta Z_{+,i}\le1$ for every tilt. Tilting equally toward
+$+\infty$ forces the maximum component sum to be at most one.
+For injection take a site initially empty and read it by a perfect
+drain after the injection trial. The perfect output is now $D$, forcing
+all coordinates nonpositive and the magnitude of the sum at most one.
+Strict failures persist for interior parameters.
+
+\subsection{Ways to fail a physical inference}
+
+Independent sign-blind loss is allowed. For a biased detector
+at density $1/2$, record only emissions during $I$ and use a perfect
+later window. With attempt exposure $t$ small, emission probability
+to first order is $t/4$ and the half-variance is $t/8+O(t^2)$.
+Its negative covariance with a later nearly complete refresh is only
+$t/8+O(t^2)$ in the complete-refresh limit. To see a strict failure
+choose a density $r>1/2$ instead. The half-variance is then
+$t\chi(r)/2+O(t^2)$ whereas the negative covariance is
+$t\chi(r)r\,p_Q+O(t^2)$, with $p_Q$ the later attempt probability.
+Taking $p_Q>1/(2r)$ makes $F>h$ at zero entropy production. The
+direction restriction is essential to the use of Eq.~\eqref{kin}.
+
+A common random switch enabling or disabling two independent
+positive-mean emissions makes their covariance positive through the
+variance of the conditional mean. An arbitrary initial distribution
+can do the same if two bits are identical and are later read at
+different sites. Two successive internal-bond currents also need
+not satisfy the sign. Start a single particle at site 1, activate
+only bond $(1,2)$, then only $(2,3)$. The two forward net currents
+are $D$ and $DE$ for independent nondegenerate Bernoulli variables,
+so their covariance is positive. These are finite, open violations
+of the covariance inequality and survive small perturbations.
+
+Internal symmetry is testable. Isolate two sites initially at
+independent mean $1/2$ with hop rates $a$ and $b$ in the two directions.
+Write $\Delta=(a-b)(1-\ee^{-(a+b)t})/[4(a+b)]$. Since double occupancy
+is unchanged while the means become $1/2\mp\Delta$, their covariance
+is $\Delta^2$. Two subsequent isolated reservoir readouts with attempt
+probabilities $s_1,s_2$ have covariance $s_1s_2\Delta^2$.
+A positive value witnesses a failure of the symmetric model, without
+by itself identifying a thermodynamic affinity.
+
+\section{Reproduction and numerical checks}\label{sec:checks}
+
+All examples are deterministic probability calculations. Only
+protocol generation and the ancillary cone tests use pseudorandom
+inputs. No trajectories are sampled. The companion directory contains
+source, tabulated values and vector figures. The following checks
+are diagnostic, independent of the analytical proofs.
+
+\paragraph{Exact coefficients.}
+\texttt{exact.py} starts with six rational marginals, applies twelve
+specified partial swaps or refreshes and tests all six contact positions
+at each of thirteen stages. Coefficient identities in Eq.~\eqref{dlog},
+the mean derivative and the variance derivative are checked with
+fractions. The file \texttt{rational.json} records all 64 probabilities
+in lexicographic bit order at each stage, including the seed. With
+80 decimal digits, the script compares the implicit root derivative
+of $S$ to Eq.~\eqref{balance} at these 78 probes. The largest combined
+residual is below $6\times10^{-79}$ at a test threshold $10^{-65}$.
+Those root checks use simple roots. The proof by logarithmic
+integration does not require simplicity.
+
+\paragraph{Full versus reduced dynamics.}
+\texttt{transport.py} generates 96 protocols of six pieces on one to
+five sites, including 12 common-density controls. It stores the
+complete rates and initial data in \texttt{protocols.json}. A sparse
+block matrix exponential propagates the full bit probabilities,
+their first and second signed count derivatives, actual jump counts
+and medium entropy. Separately, a DOP853 integration propagates $m,K$,
+the three current--state covariance vectors, the count covariances,
+jump counts and medium entropy using Eqs.~\eqref{kernel}--\eqref{qode}.
+Absolute and relative tolerances there are $10^{-14}$ and
+$2\times10^{-12}$. The largest absolute difference over the tested
+observables is below $2.4\times10^{-13}$. Another forward and backward
+calculation of $W$ agrees within $1.4\times10^{-14}$. The acceptance
+threshold is $3\times10^{-9}$. The comparison walk is integrated with
+slightly different tolerances to handle the positive part in $v$.
+The code also checks both entropy bounds and the path inequalities.
+Typical randomly driven networks have substantial slack.
+
+\paragraph{Inverses and constructive tests.}
+\texttt{witnesses.py} independently integrates the rate and force
+on the diluted arms. The largest tested moment or cost residual
+is below $10^{-11}$ for the row witnesses and $3\times10^{-13}$ for
+the joint-budget witnesses. For the fixed full matrix in Fig.~2(b)
+of the main paper the diagonal is $(0.73,0.90,0.81)$ and the three
+upper off-diagonals in row order are $(-0.35,0,-0.38)$.
+\texttt{equilibrium.py} builds ten finite witnesses and checks
+98 pairs of feasible and infeasible cone problems at two to eight
+windows. \texttt{capacity.py} verifies forty finite boundary examples
+directly from Eq.~\eqref{reuse} with strictly positive hidden survival.
+The maximum discrepancy there is below $1.4\times10^{-15}$. Site
+groups are represented by multiplicities. These are exact formulas
+evaluated at floating-point control parameters. Reported residuals
+refer to the run before rounding the printed tables. Network counts
+in the tables are upper bounds, except where an explicit lower bound
+or asymptote is labelled. The integer gap in Eq.~\eqref{nlimit}
+remains open.
+
+\paragraph{Independent audit of rounded inputs.}
+The stand-alone script \texttt{verify.py} imports no construction code.
+It enumerates all input and output bit patterns at subinterval
+boundaries, including the hidden refresh. Given initial and final
+means $p,p'$ and exposure $t$, the conditional final mean for a
+starting bit $b$ is $p'+(b-p)\exp(-t)$. This determines each transition
+matrix. The audit also integrates the driven one-site forward equation
+and the reservoir entropy separately, before adding the endpoint
+Shannon entropy change. Over 113 entries of the saved equilibrium,
+capacity, arm and joint tables, the maximum absolute deviation in
+the checked observables was below $1.2\times10^{-12}$ at a threshold
+of $2\times10^{-8}$.
+
+\begin{thebibliography}{12}
+\bibitem{seifert} U. Seifert, \urlref{1205.4176}{Stochastic thermodynamics, fluctuation theorems, and molecular machines}, Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+\bibitem{sfs} N. Shiraishi, K. Funo, and K. Saito, \urlref{1802.06554}{Speed limit for classical stochastic processes}, Phys. Rev. Lett. \textbf{121}, 070601 (2018).
+\bibitem{dec} A. Dechant, \urlref{2110.01141}{Minimum entropy production, detailed balance and Wasserstein distance for continuous-time Markov processes}, J. Phys. A \textbf{55}, 094001 (2022).
+\bibitem{df} J.-C. Delvenne and G. Falasco, \urlref{2110.13050}{The thermo-kinetic relations}, arXiv:2110.13050.
+\bibitem{sd} T. Sadhu and B. Derrida, \urlref{1608.03867}{Correlations of the density and of the current in non-equilibrium diffusive systems}, J. Stat. Mech. (2016) 113202.
+\bibitem{ch} S. Chowdhury, K. Sharma, S. Jangid, and T. Sadhu, \urlref{2608.12119}{Macroscopic fluctuation theory for the multi-time statistics of current in non-stationary diffusive systems}, arXiv:2608.12119.
+\bibitem{sz} J. Salez, \urlref{2201.03463}{Universality of cutoff for exclusion with reservoirs}, arXiv:2201.03463.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \urlref{0707.2340}{Negative dependence and the geometry of polynomials}, J. Am. Math. Soc. \textbf{22}, 521 (2009).
+\bibitem{vr} A. Vandenberg-Rodes, \urlref{1002.4148}{A limit theorem for particle current in the symmetric exclusion process}, arXiv:1002.4148.
+\bibitem{ab} K. Alishahi and M. Barzegar, \urlref{2006.13923}{Paving property for real stable polynomials and strongly Rayleigh processes}, arXiv:2006.13923, Theorem 4.10.
+\bibitem{pp} R. Pemantle and Y. Peres, \urlref{1108.0687}{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures}, arXiv:1108.0687, Proposition 2.2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,366 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\urlref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\SM}{Supplemental Material}
+\newcommand{\la}{\lambda}
+\newcommand{\sig}{\Sigma}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\mH}{\mathcal H}
+\DeclareMathOperator{\atanh}{artanh}
+\DeclareMathOperator{\logit}{logit}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\pint}{\int_I}
+\newcommand{\wmax}{W_\star}
+\newcommand{\astar}{A_\star}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+
+\title{Dissipation from current noise in separate time windows}
+\date{December 30, 2026}
+\begin{abstract}
+Can current measurements certify dissipation when all recorded means vanish?
+For symmetric exclusion with open contacts, we determine the least entropy
+production compatible with one row of the current covariance matrix and
+the expected number of jumps in that window. The signal is the amount
+by which anticorrelations to one side exceed half the variance. If the past
+and future counts are uncorrelated, their two contributions add. For a
+small unresolved correlation we give a continuous correction, prove its
+sharpness at equilibrium, and determine how the number of sites required
+for equilibrium diverges near the boundary. With unrestricted jump counts
+even the full covariance matrix has zero cost as an infimum.
+\end{abstract}
+\maketitle
+
+A detector sums particles emitted by a set of contacts and subtracts
+particles absorbed from them. The recorded mean can vanish even as the
+device dissipates. Which second moments could force a strictly positive
+entropy cost? A negative covariance between two successive counts is
+common at equilibrium. A particle just emitted by the system has to be
+replaced before it can leave again. The useful signal is how much of a
+window's noise can be accounted for by this mechanism on \emph{one side}
+of it.
+
+Activity constrains changes of state and directed transport
+\cite{seifert,sfs,dec,df}. Current correlations have been computed
+microscopically on an open chain \cite{sd} and studied at several
+times in fluctuating hydrodynamics \cite{ch}. Here the unknowns include
+the network, its size, the preparation and the protocol. We solve an
+inverse problem at finite times. Only the contacts included in an
+observed count have to be monitored for jumps. Neither the state
+distributions nor any signed mean currents are required.
+
+\paragraph{Experiment.}
+A finite set of sites carries occupations $\eta_x=0,1$. A clock on each
+undirected bond exchanges its two bits. A contact clock at $x$ replaces
+the bit by a fresh Bernoulli variable of mean $r$, recording the old bit
+minus the new one. Clocks are independent Poisson processes. Rates
+are deterministic, bounded and piecewise continuous on a finite interval.
+Reservoir densities may vary, staying in a compact subinterval of $(0,1)$
+for each protocol. Initial bits are independent with interior means.
+Rates may vanish. These assumptions allow symmetric exclusion with
+reservoirs on arbitrary networks \cite{sz} and permit isolated sites.
+An attempt need not change the bit. Only changes count as jumps.
+
+Each of several ordered, disjoint time windows can collect a different
+set of contacts. Independent thinning common to both directions amounts
+to splitting a clock. Discarded contacts participate in the dynamics.
+Let $I$ be the window of interest, $P$ all earlier windows and $Q$ all
+later ones. Write $Y_J$ for the net output in $J$ and set
+\begin{align}
+ 2h&=\Var Y_I,\qquad R=\E[\text{jumps counted in }I],\nonumber\\
+ B&=-\Cov(Y_P,Y_I),\quad F=-\Cov(Y_I,Y_Q),\nonumber\\
+ W&=-\Cov(Y_P,Y_Q),\qquad L=R/2-h. \label{obs}
+\end{align}
+Entropy production $\Sigma$ in units of $k_B$ includes the system
+entropy change. Reversal starts from the final law, reverses the schedule
+and keeps the contact labels. Occupations are even and outputs change sign.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.975\columnwidth]{windows.pdf}
+\caption{All current means can be zero. (a) Arc labels give minus the
+covariance. Each neighbor accounts for less than half the focal variance.
+(b) With the two other covariances and the focal data fixed, the
+entropy bound remains positive for sufficiently small $W$.
+The upper horizontal line gives the infimum for $W=0$.}
+\label{fig:win}
+\end{figure}
+
+\paragraph{The cost of a row.}
+All off-diagonal covariances are nonpositive. An active row is possible
+precisely when its off-diagonal entries have this sign and
+$B+F<2h<R$. For such a row define
+\begin{equation}
+ \begin{aligned}
+ D_0&=\max\{0,B-h,F-h\},\\
+ \mathcal C_R(D)&=4D\atanh(2D/R).
+ \end{aligned} \label{cost}
+\end{equation}
+\begin{theorem}\label{row}
+With the entire focal row and $R$ fixed, the infimum of total entropy
+production is $\mathcal C_R(D_0)$. If $W=0$ is imposed as well, the same
+rows are possible and the infimum is $\mathcal C_R([B+F-h]_+)$.
+Both answers hold with all observed means fixed to zero.
+\end{theorem}
+
+No other entries are prescribed. Infima range over finite protocols,
+with no common rate or size bound. For Fig.~\ref{fig:win}, the difference
+between knowing the row and also knowing the outer covariance is the
+difference between zero and $1.12\atanh(0.28)=0.322204\ldots$.
+If $R$ is unconstrained, \emph{every} attainable covariance matrix
+admits the same entries with entropy production arbitrarily close to zero.
+In particular a covariance that rules out a common equilibrium density
+can still be reproduced at arbitrarily low cost.
+
+\paragraph{The role of the outer pair.}
+To avoid treating a small signal as an exact zero, let $e(W,L)$ be the
+unique nonnegative solution of
+\begin{equation}
+ (W+e)\log(1+e/W)-e=L \label{allow}
+\end{equation}
+for $W>0$, and put $e(0,L)=0$. Our bound for measured $W$ is
+\begin{equation}
+ \Sigma\ \ge\ \mathcal C_R\big(\max\{D_0,B+F-h-e(W,L)\}\big).
+ \label{robust}
+\end{equation}
+One may substitute an upper confidence limit for $W$ because $e$ increases
+with $W$. At fixed $L>0$, $e\sim L/\log(L/W)$ as $W\downarrow0$.
+The slow decay has an equilibrium realization. More generally, with precisely
+$(B,F,h,R,W)$ specified and $W,B,F\ge0$, a common density for the
+initial law and all reservoirs is possible on a finite network exactly when
+\begin{equation}
+ 0<h<R/2,\quad \max(B,F)<h,\quad B+F-h<e(W,L).
+ \label{equil}
+\end{equation}
+Equality in the last comparison may thus exclude equilibrium while giving
+a zero lower bound. We do not claim the full dissipation infimum for
+arbitrary positive $W$.
+
+\paragraph{From correlations to a flux.}
+Let $N=\sum_x\eta_x$, $m_x=\E\eta_x$, $K_{xy}=-\Cov(\eta_x,\eta_y)$ for
+$x\ne y$, $K_x=\sum_{y\ne x}K_{xy}$ and $q_x=\Cov(\eta_x,N)$.
+At one contact introduce
+\begin{align}
+ a&=m_x+r-2m_xr,\quad g=(m_x-r)^2+r(1-r),\nonumber\\
+ u&=a/2-q_x,\qquad g+K_x=a/2+u. \label{shares}
+\end{align}
+We use $\int_I$ to sum over recorded contacts and integrate against
+their clock rates times $\dd t$. Thus $R=\int_I a$.
+The output increment's covariance with the occupation after the event,
+per unit clock measure, is $-g$ at $x$ and $-K_{xy}$ at all other sites.
+The future mean propagates linearly by a walk killed upon reservoir
+contact. Since $K_{xy}\ge0$ \cite{bbl}, the distinct-time covariance
+density is nonpositive. Its integrated magnitude within $I$,
+counting each time pair once, is $L$.
+
+The past supplies at most $q_x$ to the contact, by conservation and
+negative association with initial holes. The future can receive at most
+$g+K_x$, since a killed walk exits only once. Both inequalities are
+strict after integration, by the positive probability of no intervening
+clock and interior densities. Charging internal pairs to the later,
+then to the earlier contact gives
+\begin{equation}
+ \begin{gathered}
+ B+L<\pint q_x,\quad F+L<\pint(g+K_x),\\
+ F-h<\pint u<h-B.
+ \end{gathered}\label{bud}
+\end{equation}
+For full observation over $I$, $\int_I u$ is half the change in
+$\Var N$. Its sign distinguishes growth from decay of fluctuations.
+
+\paragraph{A thermodynamic identity.}
+Replacing $q_x$ by $m_x(1-m_x)$ would lose the contributions of
+interactions. Instead factor the instantaneous number polynomial as
+$f(z)=\E z^N=\prod_l(1-p_l+p_lz)$. This use of independent Bernoulli
+parameters is related to exclusion current limits \cite{vr}. Stability
+\cite{bbl} gives a probability vector $\lambda_x$ such that
+\begin{equation}
+ \frac{\E\eta_x z^{N-1}}{f(z)}
+ =\sum_l\frac{\lambda_{xl}p_l}{1-p_l+p_lz}. \label{read}
+\end{equation}
+The rational function maps the upper half-plane into the lower one.
+Its residues are nonnegative and sum to one. Thus
+$m_x=\E_\lambda p$ and $q_x=\E_\lambda p(1-p)$, where each expectation
+uses the contact's own weights. In particular
+$u=\E_\lambda(p-r)(p-\tfrac12)$.
+
+Write $S=\sum_l H_{\rm b}(p_l)$ with binary entropy in nats, $H$ for
+the physical joint entropy and $\ell(p)=\log[p/(1-p)]$.
+Alishahi and Barzegar proved $H\ge S$ for strongly Rayleigh laws
+\cite{ab}. Internal exchanges leave $f$ unchanged. A refresh changes
+$\log f$ at rate $\E_\lambda (r-p)(z-1)/(1-p+pz)$ per unit clock measure.
+Integrating this identity against the logarithmic representation of
+binary entropy yields the exact balance over all contacts
+\begin{align}
+ \Sigma={}&H_T-S_T+\int_{\rm all}\E_\lambda J(p,r),\nonumber\\
+ J(p,r)={}&(p-r)[\ell(p)-\ell(r)] .\label{balance}
+\end{align}
+The initial difference vanishes by independence. This argument handles
+coincident roots and includes hidden contacts.
+
+Put $j=\int_I\E_\lambda |p-r|$. Since $|u|\le\E_\lambda|p-r|/2$,
+Eq.~\eqref{bud} implies $D_0\le j/2$. With $a_p=p+r-2pr$ we have
+$J=2|p-r|\atanh(|p-r|/a_p)$ and $\int_I\E_\lambda a_p=R$.
+Convexity gives $\Sigma\ge2j\atanh(j/R)$, the familiar force--activity
+function \cite{dec,df}. The effective flux here is inferred from noise.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.94\textwidth]{cost.pdf}
+\caption{Independent pairs of particle--hole reflected sites.
+(a) The middle row in Fig.~\ref{fig:win} and $R=2$, $W=0$ are exact
+throughout. (b) Holding the same covariances, with outer variances
+$0.73$ and $0.81$, allows $\Sigma\to0$ as jumps proliferate.
+Lines connect deterministic evaluations.}
+\label{fig:cost}
+\end{figure*}
+
+\paragraph{Controlling the contribution counted twice.}
+A portion of the past signal can also be read in the future.
+Start walkers at the entrance of $I$ with masses
+$-\Cov(Y_P,\eta_x)$. Keep the internal exchanges and all
+unobserved killing. Restrict to walks whose first contact after $I$
+belongs to $Q$. Denote this path measure by $\nu$. On each walk let $A$
+be the accumulated rate of observed refreshes in $I$ and $V$ the
+same integral with each rate multiplied by $(1-g/q_x)_+$. Then
+\begin{equation}
+ W=\int \ee^{-A}\dd\nu,\qquad M=\int\ee^{-V}\dd\nu\ge W .
+\end{equation}
+The supplement proves two estimates
+\begin{align}
+ B+F-h &\le j/2+M-W ,\label{split}\\
+ L&\ge\int \ee^{-V}[A-V-1+\ee^{-(A-V)}]\dd\nu .\label{delay}
+\end{align}
+To see the first, separate internal contributions according to whether
+the continuing walk would reach $Q$ with the observed clocks suppressed.
+Charge the first class to its source and the other to its destination.
+The excess from incoming paths is controlled by $M-W$ because the
+loss from replacing $1$ by $\ee^{-V}$ can be charged locally
+against $(q_x-g)_+$. Correlations with other sites consume at most $K_x$.
+The resulting local charge is at most
+$\max(q_x,g)+K_x\le a/2+\E_\lambda|p-r|/2$.
+
+For the second, the total density $q_x$ dominates walkers surviving the
+reduced killing rate. The directly emitted covariance $g$ can therefore
+finance at least their remaining local fraction $\min(1,g/q_x)$.
+Integrating the probability of one more observation gives
+Eq.~\eqref{delay}. Jensen's inequality now gives $L\ge M\log(M/W)-M+W$,
+so $M-W\le e(W,L)$. For $W=0$ the path measure vanishes.
+The same argument works with subsets of $P,Q$ and permits adding
+the resulting bounds over different focal windows by Eq.~\eqref{balance}.
+
+\paragraph{Approaching the infimum at fixed data.}
+Take many independent sites and their particle--hole complements.
+On one type keep the ratio of signed to total jump rate equal to $z$
+during the focal window. If the mean occupation is $p$, this requires
+\begin{equation}
+ r=\frac{p(1-z)}{1+z-2pz},\qquad
+ \Sigma=2R z\atanh z . \label{construction}
+\end{equation}
+The complement uses $-z$. We choose $zR/2$ strictly between $F-h$
+and $h-B$ and send it to the point nearest zero. By making one type
+nearly full we make $\int_I u$ approach $zR/2$. The duration fixes
+$R$ and the initial vacancy controls $h$. Equilibrium refreshes
+outside $I$ tune the individual covariances with other windows without
+cost. These controls solve the finite row equations exactly at every
+step along the sequence. For $W=0$, divide the sites between an early
+and a late group, allocating $h$ and $R$ in proportion to $B$ and
+$F$. The two costs sum to the stated infimum [Fig.~\ref{fig:cost}(a)].
+
+With free activity, use a separate group for each negative covariance.
+Move its density slowly from a small value up to a chosen intermediate
+value and back during the two windows. The intermediate fluctuation fixes
+the anticorrelation. Strict row slack allows the remaining diagonal
+entries to be supplied at equilibrium [Fig.~\ref{fig:cost}(b)].
+
+\paragraph{Equilibrium and the number of sites.}
+At common density $r$ follow a bit along the exchange clocks, cutting
+the trajectory at hidden refreshes. Within each resulting segment a
+window with at least one recorded attempt replaces an independent bit
+by another one. Multiple observations in that window telescope.
+Consecutive windows with attempts on the segment contribute
+$\chi=r(1-r)$ to their anticorrelation, and each contributes $\chi$
+to its half-variance. Conditional means vanish.
+
+A segment with integrated focal rate $A$ is active there with probability
+$1-\ee^{-A}$. Among segments serving both outer windows, let $x$ be
+the expected active mass in $I$ in units weighted by $\chi$.
+Then $x>B+F-h$ because some segments serve neither outer window.
+Their inactive counterparts supply at most $W$, and convexity requires
+$L\ge(W+x)\log(1+x/W)-x$ for $W>0$. If $W=0$, $x=0$.
+Conversely, dividing sites among the four possible outer assignments,
+tuning their exposures and correcting the integer counts gives the
+strict feasibility test~\eqref{equil}.
+
+\begin{figure}[t]
+\centering\includegraphics[width=.95\columnwidth]{size.pdf}
+\caption{Finite equilibrium realizations of Fig.~\ref{fig:win}.
+The horizontal line is the limit of $\delta$ times the least size.
+The shaded interval uses a finite-size inequality and explicit networks,
+with $0<\delta=W-\wmax$.}
+\label{fig:size}
+\end{figure}
+
+For $d=B+F-h>0$ with $\max(B,F)<h$, let $\wmax$ solve
+$e(\wmax,L)=d$. Write $T_*=d+\wmax$, $\chi_*=T_*/\lceil4T_*\rceil$,
+and $\kappa=d/\wmax-\log(1+d/\wmax)$. As $W=\wmax+\delta$ decreases
+to the boundary, the minimum equilibrium size diverges as
+$\Theta(1/\delta)$. If $4T_*$ is nonintegral the exact limit is
+\begin{equation}
+ \lim_{\delta\downarrow0}\delta n_{\min}
+ =\frac{(h-F)^2+(h-B)^2}{2\chi_*\kappa}. \label{size}
+\end{equation}
+The integer in this result reflects a common susceptibility per site.
+Near equality, the segments serving both outer windows must have nearly
+the same nonzero exposure. For bounded $n\delta$, this count concentrates
+on an integer. Singly served segments must share a vanishing remaining
+budget for internal pairs. A construction reuses the same sites on the
+two sides of a hidden refresh. In the example $\wmax\simeq0.0185104$
+and the limit is $0.00404291$ (Fig.~\ref{fig:size}). At $\delta=10^{-5}$
+a network of 409 sites suffices.
+
+\paragraph{Scope.}
+The \SM{} gives proofs, a finite test for an entire equilibrium
+covariance matrix, and sharp bounds when the attempt count is known.
+It establishes negative association under exact count conditioning
+and a one-unit coupling \cite{pp}. The thermodynamic statements concern
+unconditioned moments. Distinct internal bonds, direction-biased
+detection, a common random gate or initial correlations can invalidate
+the inference. The distinction between equilibrium exclusion and a
+positive cost uses measured activity together with the dynamical model.
+The results are ensemble statements. Statistical errors in a finite
+record require joint uncertainty intervals.
+
+\begin{thebibliography}{12}
+\bibitem{seifert} U. Seifert, \urlref{1205.4176}{Stochastic thermodynamics, fluctuation theorems, and molecular machines}, Rep. Prog. Phys. \textbf{75}, 126001 (2012).
+\bibitem{sfs} N. Shiraishi, K. Funo, and K. Saito, \urlref{1802.06554}{Speed limit for classical stochastic processes}, Phys. Rev. Lett. \textbf{121}, 070601 (2018).
+\bibitem{dec} A. Dechant, \urlref{2110.01141}{Minimum entropy production, detailed balance and Wasserstein distance for continuous-time Markov processes}, J. Phys. A \textbf{55}, 094001 (2022).
+\bibitem{df} J.-C. Delvenne and G. Falasco, \urlref{2110.13050}{The thermo-kinetic relations}, arXiv:2110.13050.
+\bibitem{sd} T. Sadhu and B. Derrida, \urlref{1608.03867}{Correlations of the density and of the current in non-equilibrium diffusive systems}, J. Stat. Mech. (2016) 113202.
+\bibitem{ch} S. Chowdhury, K. Sharma, S. Jangid, and T. Sadhu, \urlref{2608.12119}{Macroscopic fluctuation theory for the multi-time statistics of current in non-stationary diffusive systems}, arXiv:2608.12119.
+\bibitem{sz} J. Salez, \urlref{2201.03463}{Universality of cutoff for exclusion with reservoirs}, arXiv:2201.03463.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en, and T. M. Liggett, \urlref{0707.2340}{Negative dependence and the geometry of polynomials}, J. Am. Math. Soc. \textbf{22}, 521 (2009).
+\bibitem{vr} A. Vandenberg-Rodes, \urlref{1002.4148}{A limit theorem for particle current in the symmetric exclusion process}, arXiv:1002.4148.
+\bibitem{ab} K. Alishahi and M. Barzegar, \urlref{2006.13923}{Paving property for real stable polynomials and strongly Rayleigh processes}, arXiv:2006.13923, Theorem 4.10.
+\bibitem{pp} R. Pemantle and Y. Peres, \urlref{1108.0687}{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures}, arXiv:1108.0687, Proposition 2.2.
+\end{thebibliography}
+\end{document}
