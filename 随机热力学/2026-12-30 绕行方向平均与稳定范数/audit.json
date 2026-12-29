@@ -1,0 +1,42 @@
+{
+  "accepted_mutations": 0,
+  "rejected_mutations": [
+    "brackets:trial_lo",
+    "brackets:alpha_hi",
+    "brackets:t_hi",
+    "brackets:leading_hi",
+    "brackets:fraction_lo",
+    "brackets:gap_hi",
+    "speed:index",
+    "speed:speed_hi",
+    "speed:excess_lo",
+    "chord:orthogonal",
+    "chord:same",
+    "chord:one_third",
+    "chord:strict_chord_gap",
+    "crosschecks:K0_series_hi",
+    "crosschecks:M0_arb_lo",
+    "crosschecks:error_bound_exact",
+    "seams:paired_seams",
+    "seams:pair_excess_lo",
+    "seams:uniform_excess_hi",
+    "constants:stable_first_lo",
+    "constants:uniform_trial_quartic_hi",
+    "patch:by_parts",
+    "patch:s",
+    "losses:lhs_lo",
+    "transport:integrated_lo"
+  ],
+  "rows": {
+    "brackets": 77,
+    "chord": 275,
+    "constants": 10,
+    "crosschecks": 35,
+    "losses": 25,
+    "patch": 165,
+    "seams": 55,
+    "speed": 339,
+    "transport": 29
+  },
+  "symbolic_identities": 31
+}

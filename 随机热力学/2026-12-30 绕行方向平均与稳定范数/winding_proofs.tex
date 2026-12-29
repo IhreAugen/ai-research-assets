@@ -1,0 +1,1259 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How costly is a typical winding on a surface? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\db}{\,\dd\beta}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\st}{\mathrm{st}}
+\newcommand{\KZ}{\varphi}
+\newcommand{\Qm}{Q_z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Harm}{\operatorname{Harm}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\pr}{\mathop{\rm pr}}
+
+\begin{document}
+\title{How costly is a typical winding on a surface?\\
+\large Derivations, uniform constants and reproducible bounds}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+The metric in this problem can change with the requested velocity.
+We give estimates in which neither the density of the metric nor the
+injectivity radius is controlled. The upper bound uses the constant row
+sums of a kernel and a curvature identity at the zeros of harmonic forms.
+For the reverse inequality a thin seam has little area and small ordinary
+capacity. Current conservation gives a stronger comparison across the seam.
+We also treat the opposite end of the velocity range, where a degenerating
+sequence must be ruled out before perturbation theory can be used.
+\end{abstract}
+\maketitle
+\section{Statement and choices of units}\label{setup}
+
+Let $X$ be a connected oriented closed surface of genus $p\ge2$.
+Allow all smooth metrics $g$ of area one. Let $G_g$ be the large
+deviation rate of Brownian homology per unit time for the generator
+$\Delta_g/2$ with $\Delta_g=\Div_g\nabla_g$.
+A Hodge-unit harmonic real one-form $\eta$ determines a homology
+class $h$ by $h([\alpha])=\int\ip{\alpha}{\eta}_g\dm$ for closed
+$\alpha$ and $\dd\mu=\dd A_g$. We sample $\eta$ uniformly on the Hodge
+unit sphere. The associated expectation is denoted by $\E$. Define
+\begin{equation}\label{ext}
+ M_p(v)=\sup_g\E G_g(vh),\qquad
+ C_p=\frac{1+(p-1)\pi/4}{p},\qquad
+ R_p=\frac{\pi^2(p-1)}4,\qquad
+ W_p=\frac{\sqrt p\,\Gamma(3/2)\Gamma(p)}{\Gamma(p+1/2)} .
+\end{equation}
+All suprema below are taken \emph{after} averaging. The random unit
+vector is resampled in the natural Euclidean structure for each metric.
+In particular this optimization does not fix a marked homology vector.
+
+\begin{thm}\label{main}
+Both $\E\norm h_\st<W_p$ and $\E\norm h_\st^2<C_p$ are strict
+with sharp suprema. For all $p\ge2$ and $v>0$,
+\begin{equation}\label{uniform}
+ 2^{-44}\min(p,v^2)\ \le\ M_p(v)-C_p v^2/2\
+ <\ \min\{(1-C_p)v^2/2,R_p\}.
+\end{equation}
+The upper bound can be replaced by the one-variable minimization
+in Sec.~\ref{trial}. At fixed genus, the limsup of the excess is at most
+\begin{equation}\label{limsup}
+ \frac{\pi(p-1)}{2}\sqrt{p}\,\E\frac{1}{\sum_i|z_i|}
+ <\frac{3\pi^{3/2}}8(p-1),
+\end{equation}
+where $z$ is uniform on the complex unit sphere.
+\end{thm}
+The scale $\min(p,v^2)$ is sharp up to universal factors. No optimality
+of the small numerical lower constant is intended. Section~\ref{rigid}
+describes directional concentration forced by near equality.
+For the low-speed statements let $\KZ$ be the Kawazumi--Zhang invariant
+in Eq.~\eqref{KZ} and write $\KZ_*=\min_X\KZ(X)$ at fixed genus.
+
+\begin{thm}\label{small}
+For each fixed $p$ the supremum $M_p(v)$ is attained at all sufficiently
+small positive $v$. With the canonical area $\dd\beta$ of Eq.~\eqref{P},
+the best area in any fixed conformal class is unique for sufficiently
+small $v$, is analytic in $v^2$ near zero and is $(1+O(v^2))\dd\beta$.
+Uniformity holds on compact sets of conformal structures. One has
+\begin{equation}\label{smallM}
+ 2M_p(v)=v^2-\frac{\KZ_*}{4\pi p(p+1)}v^4+
+ H_*v^6+o(v^6),\qquad H_*=\max_{\KZ(X)=\KZ_*}H_X(1)
+\end{equation}
+with $H_X$ given by Eq.~\eqref{six}. Every sequence with
+$\E G_{g_v}(vh)=M_p(v)+o(v^4)$ stays in a compact part of moduli space
+as $v\downarrow0$, approaches the minimizers of $\KZ$, and has
+$\dd\mu_v-\dd\beta_v\to0$ weakly in smooth local markings.
+\end{thm}
+
+\subsection{Canonical metric and local energy}
+The complex structure is the one induced by the oriented metric.
+Use a basis of holomorphic differentials satisfying
+$(\ii/2)\int_X\omega_j\wedge\overline{\omega_k}=\delta_{jk}$.
+In a chart $w$ with $\omega_i=a_i\dd w$ define
+\begin{equation}\label{P}
+ \dd\beta=\frac{\ii}{2p}\sum_i\omega_i\wedge\bar\omega_i,\qquad
+ P=\frac{aa^*}{a^*a},\qquad F=pP-I,\qquad \int_X P\db=I/p .
+\end{equation}
+The canonical linear system is base point free by Riemann--Roch.
+Writing $g=r g_\beta$ gives $\dd\mu=r\,\dd\beta$ and $\int r\db=1$.
+The Hodge star on one-forms and their integrated inner products
+are conformally invariant. The forms $\eta_z=\operatorname{Re}(z^*\omega)$
+parametrize the entire real unit sphere without a radial correction.
+Set
+\begin{equation}
+ Q_z=X_z^2=p z^*Pz=1+z^*Fz,\qquad
+ |\eta_z|_g^2\dm=Q_z\db,\qquad \int Q_z\db=1 .
+\end{equation}
+In particular $X_z$ is the norm in the canonical metric.
+Denote the curvature of that metric by $K$. Its length squared factor
+is $a^*a/p$, so off the zeros of the differential $z^*\omega$,
+\begin{equation}\label{curv}
+ \Delta_\beta\log X_z=K,\qquad
+ |\nabla_\beta P|^2_\HS=-2K,\qquad
+ \int_X(-K)\db=4\pi(p-1).
+\end{equation}
+For the middle identity rotate $a$ at the point onto the first coordinate.
+In the flat chart both $|\nabla P|^2_\HS$ and $\Delta\log(a^*a)$ then
+equal $4\sum_{i>1}|a_i'|^2/|a_1|^2$. The last identity is Gauss--Bonnet.
+These conventions agree with the equilibrium winding calculation in the
+project~\cite{local}. Our $C_p$ refers to the stable second moment.
+
+\subsection{Density and flux}\label{costsection}
+For clarity we derive the variational formula used in both limits.
+For a smooth closed form $\xi$, let $\Lambda(\xi)$ denote the principal
+eigenvalue of
+\[
+ K_\xi=\tfrac12\Delta_g+\xi^\sharp\cdot\nabla_g+
+           \tfrac12\Div_g\xi^\sharp+\tfrac12|\xi|_g^2 .
+\]
+This operator follows by conjugating the generator with a local
+exponential primitive, equivalently by tilting the Stratonovich integral.
+A change by an exact form acts by conjugation. The principal eigenvalue
+is simple, convex in the real cohomology parameter and even by adjunction.
+The homology rate is its convex conjugate, as in the diffusion setting
+of Ref.~\cite{gm}. Here one can apply the differentiable log moment
+generating function theorem directly, since all the tilts exist on the
+closed surface. We use vector fields for currents. The condition $[J]=h'$
+means $\int\alpha(J)\dm=h'([\alpha])$ for every smooth closed $\alpha$,
+which includes $\Div_g J=0$ by testing exact forms. Then
+\begin{equation}\label{cost}
+ 2G_g(h')=\inf\left\{\int_X|\dd f|_g^2\dm+
+ \int_X\frac{|J|_g^2}{f^2}\dm:\ f>0,\quad \int_X f^2\dm=1,\quad [J]=h'\right\}.
+\end{equation}
+The infimum can be taken over smooth fields.
+
+Indeed, for a positive right eigenfunction $\e^u$, integration by parts
+in its logarithmic equation gives
+\[
+ 2\Lambda(\xi)=\int f^2|\xi+\dd u-\dd\log f|^2\dm
+                    -\int|\dd f|^2\dm .
+\]
+Completing the square proves the upper bound on $2G_g$ in
+Eq.~\eqref{cost}. Taking $f=1$ gives $\Lambda(\xi)\ge
+\norm{[\xi]}_{\rm Hodge}^2/2$, so a maximizing tilt exists. Write
+$\e^{u_+},\e^{u_-}$ for positive right and left eigenfunctions with
+$\int \rho\dm=1$ for $\rho=\e^{u_++u_-}$. Set
+\begin{equation}\label{optJ}
+ f=\sqrt\rho,\qquad J=\rho\big(\xi+\tfrac12\dd(u_+-u_-)\big)^\sharp .
+\end{equation}
+The difference of the two eigenvalue equations shows $\Div_gJ=0$.
+Differentiating the right eigenvalue equation in a closed direction
+$\alpha$, pairing with the left eigenfunction and integrating by parts
+gives $\partial_\alpha\Lambda=\int\alpha(J)\dm$. Conjugate optimality
+sets this equal to $h'([\alpha])$. The square vanishes. In particular
+$G_g(vh_z)\le v^2/2$ by the harmonic current $v\eta_z^\sharp$ and $f=1$.
+
+The stable norm is dual to the infimal comass of smooth closed representatives
+\cite{mm}. Thus
+\begin{equation}\label{stable}
+ v^2\norm{h_z}_\st^2\le 2G_g(vh_z),\qquad
+ \norm{h_z}_\st\le\int_X X_z\sqrt r\db .
+\end{equation}
+For the first inequality bound the flux pairing with a closed covector
+of pointwise norm at most one by $\int|J|\dm$, then use Cauchy--Schwarz.
+The second uses the harmonic current. For fixed smooth $g$ the first
+inequality is asymptotically sharp after division by $v^2$.
+One proof starts with a real cycle of mass near the infimum. A smoothing
+by averaging its pushforwards along small diffeomorphisms isotopic to
+the identity preserves the homology class and increases mass by a
+factor at most $1+o(1)$. For example compose the short flows of a finite
+family of vector fields spanning each tangent plane, with parameters
+of smooth density supported in a small ball. The map from parameters
+to the image of a point is a submersion uniformly on that ball, so
+the averaged kernel is smooth. For the resulting smooth current $J_0$
+use $J=vJ_0$ and $f^2$ proportional to $\sqrt{\epsilon^2+|J_0|^2}$.
+Let $v$ tend to infinity before $\epsilon$ tends to zero and before
+improving the mass approximation. The resulting leading term is
+$(\int|J_0|\dm)^2$. We will need a uniform result with the metric
+also varying, for which this argument gives no remainder.
+
+\section{A chord on complex lines}\label{chordsec}
+For projectors $U,V$ onto lines in $\C^p$ set $a=\tr(UV)\in[0,1]$.
+Write $Q(U)=pz^*Uz$, $X(U)=\sqrt{Q(U)}$ and $f_t(q)=\sqrt{1+tq}$
+for $t>0$. Consider
+\[
+ \psi(a)=\E X(U)X(V),\qquad
+ K_t(a)=\E\frac{Q(U)}{f_t(Q(U))} f_t(Q(V)).
+\]
+\begin{lem}\label{chord}
+Both functions are convex, with $\psi(0)=\pi/4$, $\psi(1)=K_t(1)=1$.
+For some $b_p>0$ one has
+$\psi(a)\le\pi/4+(1-\pi/4)a-b_p a(1-a)$.
+\end{lem}
+\begin{proof}
+Let $u=Q(U)/p$ and $w=Q(V)/p$. For integers $j,k\ge0$ the mixed
+moment $\E(1-u)^j(1-w)^k$ is a polynomial in $a$ with nonnegative
+coefficients. To see this, replace $z$ by a standard complex Gaussian
+$Z$ with $\E ZZ^*=I$. Its squared radius is independent of its direction
+and has moments $(p)_m=p(p+1)\cdots(p+m-1)$. The Gaussian integral is
+\begin{equation}\label{det}
+ \E \exp[Z^*(s(I-U)+h(I-V))Z]=
+ \frac{(1-s-h)^{-(p-2)}}{(1-s)(1-h)-ash}.
+\end{equation}
+Expand near zero in powers of $a$, and multiply the coefficient of
+$s^jh^k$ by $j!k!/(p)_{j+k}$. All coefficients through degree
+$\min(j,k)$ are positive. The two constant terms in the factors
+$f_t(pu)$ and $pu/f_t(pu)=(f_t(pu)-1/f_t(pu))/t$ are followed
+only by negative coefficients in powers of $1-u$. This follows by
+expanding at $u=1$ with ratio $pt/(1+pt)<1$. Only cross products
+affect the nonconstant part in $a$, proving convexity. One can
+also use $\sqrt{pu}$ in both factors by the absolutely convergent
+binomial expansion up to its endpoint. The $(j,k)=(2,2)$ term has
+positive quadratic coefficient and gives the stated chord defect.
+Finally the squared coordinates of $z$ have the uniform simplex law,
+so $p\E|z_1 z_2|=\Gamma(3/2)^2$ and $p\E|z_1|^2=1$.
+\end{proof}
+The chord integrates to $C_p$ in \emph{either} variable against
+$\dd\beta$ by Eq.~\eqref{P}, for every fixed value of the other line.
+Consequently
+\begin{align}
+ \E\norm{h_z}_\st^2
+ &\le\iint\sqrt{r(x)r(y)}\,\psi(\tr(P_xP_y))\db_x\db_y
+ < C_p .\label{schur}
+\end{align}
+We used $\sqrt{r(x)r(y)}\le(r(x)+r(y))/2$ and the chord bound.
+Strictness follows because $P$ is continuous and nonconstant on a
+connected surface. For fixed $x$ there are lines at intermediate
+overlap with $P_x$ on an open set, by isotropy and connectedness.
+No isotropy of the measure $\dd\mu$ is assumed.
+
+For the first moment, Eq.~\eqref{stable} gives the bound
+$\E X_z(x)\int\sqrt r\db\le W_p$. In fact the harmonic current can
+always be improved in mass. Away from its zeros the first variation
+against rotated gradients $(*\dd u)^\sharp$ vanishes for every compactly
+supported $u$ only if $\dd(\eta_z/|\eta_z|_g)=0$. A nonzero holomorphic
+differential has a zero of order $k\ge1$ when $p\ge2$. In an adapted
+coordinate it is $w^k\dd w$. For $g=\e^{2\sigma}|\dd w|^2$ its normalized
+real part has coefficients $\e^\sigma(\cos k\theta,-\sin k\theta)$.
+The curl has a term of size $k\e^\sigma\sin((k+1)\theta)/|w|$
+up to sign, plus a bounded term. Thus a test away from the zero
+strictly decreases the mass at first order, keeping the class unchanged.
+This proves strictness also for the first moment. Sharpness of both
+bounds is established in Sec.~\ref{build}.
+
+\section{A uniform trial at every speed}\label{trial}
+
+For each $z$ take $J=v\eta_z^\sharp$ and
+\begin{equation}\label{ft}
+ f^2=\frac{f_t(Q_z)}{Z_z},\qquad Z_z=\int f_t(Q_z)\dm .
+\end{equation}
+The averaged kinetic cost in Eq.~\eqref{cost}, divided by $v^2$, is
+$\iint K_t(\tr(P_xP_y))\db_x\dm_y$. By Lemma~\ref{chord} its
+upper bound is $1/p+(1-1/p)K_t(0)$. Only the first variable must have
+canonical area. This one-sided use of isotropy is important at high speeds.
+
+\subsection{The cost at a zero}
+Let $Y=\log X_z$ and $L=f_t(\e^{2Y})$. Direct differentiation gives
+\begin{equation}\label{primitive}
+ B(Y)=\tfrac14(L+L^{-1}-2),\qquad B'(Y)=
+ \left(\frac{\dd\sqrt L}{\dd Y}\right)^2 .
+\end{equation}
+By conformal invariance and integration of $\Div_\beta(B\nabla_\beta Y)$,
+\begin{equation}\label{energy}
+ \int|\dd f|^2\dm=\frac1{4 Z_z}\int(-K)(L+L^{-1}-2)\db .
+\end{equation}
+For a zero of order $k$, $B=O(|w|^{4k})$ while $|\dd Y|=O(|w|^{-1})$,
+so the boundary integral on the excised circle tends to zero. In
+particular no cost proportional to the number of zeros is missing.
+
+Use $1/Z_z\le\int f_t(Q_z)^{-1}\dm$. For fixed projectors $U,V$
+the mean of $(f_t(Q(U))+f_t(Q(U))^{-1}-2)/f_t(Q(V))$ is largest
+when $U,V$ are orthogonal. Indeed choose a complex two-plane containing
+both, allowing an arbitrary second line if they coincide. Condition
+on $T$ equal to $p$ times the squared projection length onto this
+plane. Each of $Q(U),Q(V)$ is uniform on $[0,T]$ given $T$. The two
+factors are respectively increasing and decreasing. The bound by
+the pairing $Q(V)=T-Q(U)$ follows by integrating their superlevel
+sets, whose intersection is at most the smaller individual measure.
+Orthogonal lines give this pairing.
+
+Let $Q_1=p|z_1|^2$, $Q_2=p|z_2|^2$, $T=Q_1+Q_2$ and $L_i=f_t(Q_i)$.
+Now $T=2$ at $p=2$ and $T/p\sim{\rm Beta}(2,p-2)$ otherwise.
+Put
+\begin{align}
+ K_0(t)&=\E[Q_1L_2/L_1],&
+ M_0(t)&=\E[(L_1+L_1^{-1}-2)/L_2],\nonumber\\
+ U_p(v,t)&=\frac{v^2}{2p}\{1+(p-1)K_0(t)\}
+                +\frac{\pi(p-1)}{2}M_0(t),&
+ U_p(v)&=\inf_{t>0}U_p(v,t).\label{U}
+\end{align}
+Combining the inequalities yields $M_p(v)\le U_p(v)$. The factor in
+front of $M_0$ includes both the factor $1/2$ of Brownian motion
+and the $1/4$ in Eq.~\eqref{primitive}.
+
+\subsection{Exact evaluation and optimization}
+With $b=tT$, $y=\sqrt{1+b}$ and
+$\theta=2\arctan y-\pi/2=\arcsin(b/(2+b))$, define
+\begin{align}
+ k(b)&=\frac{(b^2/4-1)\theta+by/2}{b^2},&
+ m(b)&=\frac{(b+4)\theta-4(y-1)}b .
+\end{align}
+Then $K_0(t)=\E[T k(tT)]$, $M_0(t)=\E m(tT)$.
+Indeed conditional integration replaces $tQ_1$ by $u$ uniform on
+$[0,b]$. The numerators are
+\begin{align*}
+ b^2 k(b)&=\int_0^b u\sqrt{\frac{1+b-u}{1+u}}\,\dd u,\\
+ b m(b)&=\int_0^b\left(\sqrt{1+u}+(1+u)^{-1/2}-2\right)
+                       \frac{\dd u}{\sqrt{1+b-u}} .
+\end{align*}
+Set $u=b/2+(1+b/2)\sin x$ in the terms with two square roots.
+The integration limits become $-\theta,\theta$ and the denominator
+$\sqrt{(1+u)(1+b-u)}$ cancels. Integrating the remaining constant,
+sine and squared sine terms gives the displayed functions.
+
+\begin{prop}\label{optimization}
+The function $t\mapsto U_p(v,t)$ has a unique minimum. Its minimizer
+$t_*$ satisfies
+\begin{equation}\label{range}
+ \frac{v^2}{3\pi p}<t_*<\frac{v^2}{2\pi p}.
+\end{equation}
+For fixed $p$ the small- and large-speed expansions are
+\begin{align}
+ U_p(v)&=\frac{v^2}2-\frac{p-1}{16\pi p(p+1)}v^4+O_p(v^6),
+                  && v\downarrow0,\label{smalltrial}\\
+ U_p(v)&=C_p\frac{v^2}2+R_p-\frac{2\pi(p-1)\sqrt{3\pi p}}v
+                 \E T^{-1/2}+O_p(v^{-2}),&& v\to\infty .\label{largetrial}
+\end{align}
+\end{prop}
+\begin{proof}
+Define $D=y-y^{-1}-2\theta$ and $N=(y-1)^4/(y(y^2+1))$ as
+functions of $b$. Differentiation gives
+\[
+ -b^3 k'(b)=D,\qquad b^2m'(b)=2D+N,\qquad
+ \partial_y D=\frac{(y^2-1)^2}{y^2(y^2+1)},\qquad
+ \frac{\partial_y N}{\partial_y D}=\frac{y^2-1}{y^2+1}.
+\]
+Both $D,N$ vanish at $y=1$. Thus $N/D$ increases strictly from
+zero to one as a weighted average of the last ratio (the upper
+limit also follows by division by $y$). The sign of $\partial_t U_p$
+is the sign of
+\[
+ \pi p t\left(2+\frac{\E[N(tT)/T]}{\E[D(tT)/T]}\right)-v^2 .
+\]
+At $p=2$ the quotient is $N(2t)/D(2t)$. Otherwise it averages $N/D$
+with density proportional to
+$D(b)(1-b/(pt))^{p-3}$ on $(0,pt)$. At a larger $t$ the ratio
+of densities is increasing on their common support, allowing a
+constant ratio when $p=3$, with additional mass to the right.
+Consequently the average increases. This proves Eq.~\eqref{range}
+and uniqueness. In particular $U_p$ is strictly below both
+endpoint values of $U_p(v,t)$.
+
+For $b\downarrow0$,
+$k=1/2-b/12+b^2/16+O(b^3)$ and $m=b^2/12+O(b^3)$.
+Use $\E T=2$ and $\E T^2=6p/(p+1)$. The minimizer is
+$v^2/(2\pi p)+O_p(v^4)$ and substitution gives Eq.~\eqref{smalltrial}.
+For $b\to\infty$,
+\[
+ k=\frac{\pi}{8}+\frac{2}{3b^{3/2}}+O(b^{-2}),\qquad
+ m=\frac{\pi}{2}-\frac6{\sqrt b}+O(b^{-1}).
+\]
+The stated remainder bounds hold for all $b>0$ upon enlarging
+the constants. Since $\E T^{-1}<\infty$, substitution into
+Eq.~\eqref{U} throughout the bracket gives, after subtracting
+$C_pv^2/2+R_p$,
+\[
+ (p-1)\E T^{-1/2}
+    \left(\frac{v^2}{3p\,t^{3/2}}-\frac{3\pi}{\sqrt t}\right)+O_p(v^{-2}).
+\]
+The leading correction is minimized at the left endpoint of
+Eq.~\eqref{range}. Comparing with the trial at that endpoint
+proves Eq.~\eqref{largetrial}. Finally
+$\E T^{-1/2}=\Gamma(3/2)\Gamma(p)/(\sqrt p\,\Gamma(p-1/2))$.
+\end{proof}
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=.93\linewidth]{crossover.pdf}
+ \caption{Every plotted point comes from an enclosure of the optimized
+ trial in Eq.~\eqref{U}. The excess above the leading stable term
+ reaches an appreciable fraction of its trial ceiling when $v$ is on
+ the scale $\sqrt p$. The curves concern a single family of densities.
+ A sharper asymptotic ceiling for the geometric supremum follows in
+ Sec.~\ref{rigid}.}\label{fcross}
+\end{figure}
+
+\section{A family with small area loss and prescribed comass}\label{build}
+
+The sharpness problem at finite speed needs more than convergence of
+the stable norm. We give the construction and track the dependence on
+$p$. Start with $p$ copies of the flat unit square torus, ordered
+in a chain. Each edge cuts one disk of radius $\eps$ out of each
+of two neighboring tori. The possible centers on a torus are
+$(1/4,1/2)$ on the left and $(3/4,1/2)$ on the right. Glue the
+boundary circles by orientation reversing isometries. The graph is
+a tree, so the genus is exactly $p$.
+
+Here $\eps<2^{-44}$ suffices. In each mouth multiply Euclidean lengths by
+a smooth positive radial factor $\kappa$ equal to $\eps/r_0$ on
+$[\eps,5\eps/4]$, where $r_0$ is radius from the center. Take
+$\kappa=7$ on $[2\eps,3\eps]$, $\kappa=1$ beyond $4\eps$, and
+interpolate with $\kappa\le7$, $\kappa\ge1$ beyond $3\eps/2$.
+These prescriptions are compatible by smooth cutoffs. In logarithmic
+radius the inner part is a flat cylinder, so the gluing is smooth.
+Let $g_0$ denote the resulting metric before area normalization,
+$W$ its area, and $g=g_0/W$ the final metric. Put
+\begin{equation}\label{adef}
+ a=8192\eps^2,\qquad p\le W\le p(1+a).
+\end{equation}
+Indeed the annulus with factor seven more than compensates for
+the disk and any contraction. An upper bound on added area per piece
+is $2\cdot16\pi\cdot49\eps^2$.
+
+For each unit covector $u_i$ on torus $i$ form a closed covector $D_i$
+on the surface. Take $u_i$ outside the mouths and replace it near each
+hole by $\dd[\chi(r_0/\eps)u_i(x)]$ with $x$ measured from that center.
+Use $0\le\chi\le1$, $\chi=0$ up to 2, $\chi=1$ from 3 on, and
+$0\le\chi'\le2$. Extend by zero to all other pieces.
+The Euclidean norm on the transition is at most $1+3\cdot2=7$.
+Thus $|D_i|_{g_0}\le1$, while
+$|D_i|_{g_0}^2\dd A_0$ has density at most $49$ in Euclidean coordinates.
+The two coordinate choices on each piece give a cohomology basis.
+Their periods are the original ones on core curves avoiding the holes,
+and the intersection matrix $\mathcal J$ is the standard symplectic
+matrix in pairs. This also follows by integrating the wedges before
+cutting the disks since the modifications are exact there and the
+modified forms vanish on the removed disks.
+
+Let $B$ be the Hodge Gram matrix in this basis. By taking the
+modified representatives for every linear combination, then using
+the intersection pairing,
+\begin{equation}\label{Gram}
+ (1+a)^{-1}I\ \le B\le (1+a)I .
+\end{equation}
+For the lower bound pair a vector $x$ with $-\mathcal J x$ using
+the wedge integral. Its absolute value is $|x|^2$ and is at most
+$\sqrt{x^TBx}\sqrt{(1+a)|x|^2}$ by the Hodge isometry.
+Write $z$ as a uniform real unit vector in $p$ coordinate pairs
+(so $|z_i|$ is the length of pair $i$).
+The harmonic form for a random direction has coefficients $B^{-1/2}z$,
+and the pairings of the dual homology are $B^{1/2}z$. Choose the slopes
+$u_i$ along the latter pairs, arbitrarily if zero. Define
+\begin{equation}\label{ddef}
+ c_i=|(B^{1/2}z)_i|,\qquad A=\sum_i c_i,\qquad
+ d=A/W,\qquad D=\frac{\sum_i D_i}{\sqrt W},\qquad L=A/\sqrt W .
+\end{equation}
+Then $|D|_g\le1$, $h(D_i)=c_i$ and $h(D)=L$. In particular
+$\norm h_\st\ge L$. We have $0<d\le2/\sqrt p$ and
+$\norm{c-(|z_i|)_i}_2\le a$. For $L_0=p^{-1/2}\sum_i|z_i|$ this gives
+\begin{equation}\label{Gram2}
+ L\ge L_0-\tfrac32 a,\qquad
+ \E L^2\ge \E L_0^2-3a=C_p-3a,\qquad \E L_0=W_p.
+\end{equation}
+Here $L_0\le1$ and $\E |z_i||z_j|=\pi/(4p)$ for $i\ne j$.
+Taking $\eps\to0$ proves the stable sharpness assertions.
+
+\section{A positive finite-speed price across the seams}\label{price}
+Set
+\begin{equation}\label{scales}
+ V=\max(64,v/\sqrt p),\qquad \delta=2^{-44},\qquad
+ \eps=\delta/V,\qquad u=\min(1,v/\sqrt p).
+\end{equation}
+A density that nearly realizes the stable bound would have to
+give different weights to adjacent pieces. The gradient energy alone
+cannot compare those weights uniformly across small disks. We use
+the current constraint in Eq.~\eqref{cost} to do so.
+
+\subsection{An exact square and a flat extension}
+For an admissible $f,J$ put
+\begin{equation}\label{square}
+ \mathcal B=\int|\dd f|_g^2\dm+
+ \int\frac{|J-vL f^2D^{\sharp_g}|_g^2}{f^2}\dm+
+ v^2L^2\int f^2(1-|D|_g^2)\dm .
+\end{equation}
+Adding $v^2L^2$ gives precisely the trial in Eq.~\eqref{cost}
+because $\int D(J)\dm=vL$. Split $\mathcal B=\sum_i B_i$ into
+nonnegative piece costs. In the raw metric define
+\[
+ F_i=J/W-vd f^2D_i^{\sharp_0},\qquad
+ H_i=\left(\int_i f^2 |D_i|_{g_0}^2\dd A_0\right)^{1/2}.
+\]
+Then $\int_i |F_i|_{g_0}^2 f^{-2}\dd A_0\le B_i$.
+Integration against $D_i$ and Cauchy--Schwarz imply
+\begin{equation}\label{mass}
+ \sum_i H_i^2\le W,\qquad
+ |c_i-dH_i^2|\le H_i\sqrt{B_i}/v,\qquad
+ \sum_i|c_i-dH_i^2|\le\sqrt{W\mathcal B}/v .
+\end{equation}
+
+Extend $f$ into the missing Euclidean disks by harmonic extension.
+On a disk the Dirichlet energy of a nonconstant mode of order $n$
+with specified boundary trace is proportional to $|n|$ times
+the squared amplitude. The annulus $[\eps,2\eps]$ has conformal
+cylinder length $\log 2$. With the same inner trace and free outer
+edge its least energy has the extra factor $\tanh(|n|\log 2)$,
+by solving the one-dimensional equation with outer Neumann data.
+Thus each extension costs at most $\coth(\log2)=5/3$ times the
+annular energy. The constant mode costs zero. Dirichlet energy
+is conformally invariant and the annuli are disjoint. For the
+mean $m_i$ of the extension on the full unit torus, flat Poincar\'e gives
+\begin{equation}\label{torP}
+ \norm{f-m_i}_{L^2(\text{flat torus }i)}
+ \le\frac{\sqrt{8/3}}{2\pi}\sqrt{B_i}\le\sqrt{B_i}/3 .
+\end{equation}
+The means are nonnegative. On the bulk of area at least $1-32\pi\eps^2$
+per torus the raw metric is Euclidean, so
+$\norm m_2\le(\sqrt W+\sqrt{\mathcal B}/3)/\sqrt{1-32\pi\eps^2}
+\le2\sqrt p+\sqrt{\mathcal B}$.
+The norm of $D_i$ in raw $L^2$ lies in $[1-a,1+a]$ by the bulk
+area and Eq.~\eqref{Gram}. Therefore
+\begin{equation}\label{Hminus}
+ \norm{H-m}_2\le7\sqrt{\mathcal B}/3+a\norm m_2
+                       \le4\sqrt{\mathcal B}+2a\sqrt p .
+\end{equation}
+
+\subsection{Transport through flat patches}\label{transport}
+Fix an incident mouth and take orthonormal flat coordinates
+$(x,y)$ from its center, with $D_i=\dd x$ outside the collar.
+The patch will lie beyond the collar, well within a Euclidean chart,
+and away from the other mouth. In it, the current constraint reads
+\begin{equation}\label{divpatch}
+ vd\,\partial_x(f^2)=-\Div F_i .
+\end{equation}
+For $0\le t\le \frac12\log(V/32)$ set
+\[
+ s=\e^t/V,\quad \ell=Vs^2,\quad
+ \phi(\xi,\zeta)=\frac{15}{\sqrt8}(\xi-1)(2-\xi)(1-\zeta^2)
+ \quad(1\le\xi\le2,\ |\zeta|\le1).
+\]
+Extend $\phi$ by zero. It has $\int\phi^2=1$, $|\phi|\le2$,
+$|\nabla\phi|\le6$ almost everywhere. Use
+\begin{equation}
+ w_t(x,y)=\frac{\phi(x/\ell,y/s)^2}{\ell s},\qquad
+ M(t)=\left(\int w_t f^2\,\dd x\dd y\right)^{1/2}.
+\end{equation}
+The inequalities $1/V\le s\le\ell\le1/32$ ensure all the claimed
+geometric properties. Differentiating after rescaling to the reference
+rectangle gives
+\[
+ 2M M'=\int w_t(2x\partial_x+y\partial_y)f^2\,\dd x\dd y.
+\]
+The transverse contribution in absolute value is at most
+$4M\sqrt{s/\ell}\sqrt{B_i}$.
+For the longitudinal part integrate Eq.~\eqref{divpatch} by parts
+against $2xw_t$. There is no boundary term. The estimate
+\[
+ |\nabla(2xw_t)|\le52\frac{\ell}{s}\frac{\sqrt{w_t}}{\sqrt{\ell s}}
+\]
+follows from the two pointwise bounds on $\phi$ and $x\le2\ell$.
+Pair with $F_i/f$ and $f\sqrt{w_t}$ to obtain
+\begin{equation}\label{integrable}
+ |M'(t)|\le \left(2+\frac{26V}{vd}\right)\e^{-t/2}\sqrt{B_i} .
+\end{equation}
+The integral of the scale factor is at most two, independently of
+the number of scales. An isotropic patch would lose precisely this decay.
+
+\begin{figure}[tb]
+ \centering\includegraphics[width=.93\linewidth]{strips.pdf}
+ \caption{Left, rectangles move away from the mouth along the selected
+ current. Their centers, lengths and widths change with $t$.
+ Right, the factor $\int_0^{\log(V/64)/2}\e^{-t/2}\dd t$ for a terminal
+ length $1/64$ compared with the elementary radial loss. Either $1/64$
+ or $1/32$ gives an integrable estimate. The proof uses $1/32$.}
+ \label{patchfig}
+\end{figure}
+
+\subsection{Matching both ends of the comparison}
+Write $m_\circ$ for the circular mean on the seam. The two pieces
+have the same $m_\circ$ because the gluing preserves angular measure.
+At $t=0$ the rectangle is contained in $1/V\le r_0\le3/V$ with
+$w_0\le4V^2$. Subtract the angular mean at each radius.
+Poincar\'e on the circle bounds the weighted $L^2$ norm of this
+difference by $6\sqrt{B_i}$, using $r_0\le3/V$ and the angular part
+of the energy. The radial means differ from $m_\circ$ by at most
+$\sqrt{\log(3/\delta)/(2\pi)}\sqrt{B_i}$ by radial Cauchy--Schwarz.
+We use the larger constant $\sqrt{\log(3/\delta)}\le6$.
+Since $m_\circ\ge0$, the reverse triangle inequality gives
+\begin{equation}
+ |M(0)-m_\circ|\le12\sqrt{B_i}.
+\end{equation}
+At $t_f=\frac12\log(V/32)$, $\ell=1/32$. For any fixed
+$x\in[\ell,2\ell]$ take the transverse interval $I=[-1/16,1/16]$.
+It lies in the flat chart and contains the full transverse patch.
+For $u_0=f-m_i$,
+\[
+ \sup_I|u_0(x,\cdot)|^2
+ \le 16\int_I|u_0|^2\,\dd y+\tfrac14\int_I|\partial_y u_0|^2\,\dd y .
+\]
+Indeed compare with the interval mean and apply Cauchy--Schwarz.
+Since $\int w_{t_f}(x,y)\dd y\le8/\ell$, Eq.~\eqref{torP} gives
+\[
+ |M(t_f)-m_i|^2\le\frac8\ell\left(\frac{16}9+\frac14\right) B_i
+                         \le 32^2 B_i .
+\]
+Combining both ends with Eq.~\eqref{integrable} yields
+\begin{equation}\label{onemouth}
+ |m_i-m_\circ|\le\left(48+\frac{52V}{vd}\right)\sqrt{B_i}.
+\end{equation}
+
+\subsection{Why the lower constant is independent of genus}
+Use the disjoint edges $(1,2),(3,4),\ldots$ and denote differences
+on these pairs by $\delta_2$. Its Euclidean operator norm is $\sqrt2$.
+Using Eqs.~\eqref{Hminus} and \eqref{onemouth} on disjoint endpoints,
+\begin{align*}
+ \norm{\delta_2 m}_2&\le (200+120V/(vd))\sqrt{\mathcal B},\\
+ \norm{\delta_2 H}_2&\le (208+120V/(vd))\sqrt{\mathcal B}+4a\sqrt p .
+\end{align*}
+The vector of pairwise sums of $H$ has norm at most
+$\sqrt{2W}\le2\sqrt p$. Put $S=p^{-1/2}\sum_{\rm pairs}|c_i-c_j|$.
+Equation~\eqref{mass} now gives
+\begin{align}
+ S&\le 2\sqrt{\mathcal B}/v+
+       2d\left[(208+120V/(vd))\sqrt{\mathcal B}+4a\sqrt p\right]
+    \le 2^{15}\frac{\sqrt{\mathcal B/p}}u+16a .\label{pair}
+\end{align}
+Here $d\le2/\sqrt p$ and $V/v\le64/(u\sqrt p)$.
+The factor $1/d$ in the comparison through a mouth cancels.
+All bounds hold for every admissible pair, so we may take
+$\mathcal B=2G_g(vh_z)-v^2L^2$.
+
+Replacing $c_i$ by $|z_i|$ changes $S$ by at most $a$. Given
+$|z_i|^2+|z_j|^2$, the fraction in the first coordinate is uniform.
+The conditional mean difference of their absolute values equals
+$\sqrt{|z_i|^2+|z_j|^2}$ times
+$4(1-1/\sqrt2)/3>1/4$. The expectation of the square root is at
+least $\E|z_i|\ge1/(2\sqrt p)$, for example by log convexity of
+$\Gamma$ applied to $\Gamma(p+1/2)$. There are at least $p/3$
+pairs. Hence
+$\E S-16a\ge1/24-17a\ge1/64$.
+Equation~\eqref{pair} and Jensen give
+\begin{equation}\label{Bfloor}
+ \E\mathcal B\ge 2^{-42}pu^2 .
+\end{equation}
+Finally $3av^2\le 3\cdot8192\delta^2\min(p,v^2)\le
+2^{-73}\min(p,v^2)$. Subtract this loss in Eq.~\eqref{Gram2}
+from Eq.~\eqref{Bfloor} and divide by two. This proves the
+lower bound in Eq.~\eqref{uniform}. The surface is selected once
+for each $(p,v)$. Only the test covectors and the flux comparison
+depend on the direction.
+
+\section{What near equality forces at high speed}\label{rigid}
+All constants in this section may depend on fixed $p$. Write
+$m=P_\#\beta$, $n=P_\#\mu$ for probability measures on rank-one
+projectors. In particular $\int U\,\dd m(U)=I/p$.
+For $a(U,V)=\tr(UV)$ define
+\[
+ b(U,V)=a(U,V)(1-a(U,V)),\qquad J(\lambda,\nu)=\iint b\,\dd\lambda\dd\nu .
+\]
+
+\begin{prop}\label{concentration}
+Suppose $2\E G_g(vh_z)/v^2\ge C_p-\tau$, $\tau\ge0$.
+Set $\epsilon_0=\tau+v^{-2}$. There is an orthonormal frame with
+line projectors $E_i$ for which
+\begin{align}
+ \int(1-\max_i a(E_i,U))\,\dd(m+n)(U)&=O_p(\epsilon_0),\label{con}\\
+ m(A_i)=1/p+O_p(\epsilon_0),\qquad
+ n(A_i)&=1/p+O_p(\sqrt{\epsilon_0}),\label{conm}
+\end{align}
+where $A_i$ assigns each line to a nearest frame line with any
+fixed measurable rule for ties. For the analogous assumption on
+$\E\norm h_\st^2$, one may drop $v^{-2}$.
+\end{prop}
+\begin{proof}
+It suffices to treat small $\epsilon_0$. First we claim, for any smooth
+real function $u$ on projectors with $\norm u_{C^1}\le1$,
+\begin{equation}\label{weights}
+ 2\E G_g(vh_z)/v^2\le
+ \iint\psi(a(U,V))\e^{u(V)-u(U)}\,\dd m(U)\dd n(V)+O_p(v^{-2}).
+\end{equation}
+Use the harmonic current and the density proportional to
+$\e^{u(P)}\sqrt{\epsilon+Q_z}$. The kinetic term passes to the
+limit $\epsilon\downarrow0$ by bounded convergence. Before division
+by its mass the gradient cost is uniformly bounded for $0<\epsilon\le1$
+using the product rule, Eq.~\eqref{curv}, and Eq.~\eqref{primitive}
+rescaled by $\sqrt\epsilon$. The latter controls the integral by a
+constant times $\int(-K)\sqrt{\epsilon+Q_z}\db$.
+The reciprocal mass is at most
+$\e\int X_z^{-1}\dm$ in the extended sense.
+Its expectation is finite and depends only on $p$ since
+$p^{-1}Q_z$ has the $\mathrm{Beta}(1,p-1)$ law at each point.
+This proves Eq.~\eqref{weights}.
+
+Taking $u=0$ gives $J(m,n)=O_p(\epsilon_0)$ from the strict chord.
+Define $h(V)=\int b(U,V)\,\dd m(U)$. This is nonnegative, at most
+one and uniformly bounded in $C^1$. In Eq.~\eqref{weights} take
+$u=s h$ for a small fixed $s>0$. The linear change in the right
+side is bounded above by
+$s(J(m,n)-(\pi/4)J(m,m))$, since $\pi/4\le\psi\le1$ by
+Lemma~\ref{chord} and its positive-coefficient proof. The absolute
+quadratic remainder is at most $C s^2(J(m,n)+J(m,m))$.
+Choosing $s$ small gives $J(m,m)=O_p(\epsilon_0)$ as well.
+
+Independently sample $p$ lines from $m$ with unit columns $u_i$.
+The squared determinant of the column matrix has expectation
+$p!/p^p$ by multilinearity in the independent projectors and isotropy.
+It is at most one, so with probability bounded below it exceeds
+$p!/(2p^p)$. Meanwhile the expectation of
+\[
+ \sum_{i<j} b(U_i,U_j)+\sum_i\int b(U_i,V)\,\dd(m+n)(V)
+\]
+is $O_p(\epsilon_0)$ for $U_i=u_i u_i^*$. Choose a tuple with
+both the determinant lower bound and the displayed sum of this
+order. Hadamard applied after projection off a column bounds the
+squared determinant by $1-a(U_i,U_j)$. Thus distinct overlaps are
+$O_p(\epsilon_0)$. The polar factor of the column matrix gives
+orthonormal columns moving each projector by $O_p(\sqrt{\epsilon_0})$
+in Hilbert--Schmidt norm. Since
+$b(U,V)=\norm{UV-VU}_\HS^2/2$, the integral sum for the moved
+projectors $E_i$ remains $O_p(\epsilon_0)$. Writing $a_i=a(E_i,V)$
+and using $\sum b(E_i,V)=1-\sum a_i^2\ge1-\max a_i$ proves
+Eq.~\eqref{con}. The integral of $a_i$ against $m$ is $1/p$,
+so rounding the lines gives the first mass estimate.
+
+For the second, use $u=\pm\sqrt{\epsilon_0}\,a_i$ in
+Eq.~\eqref{weights}, absorbing a fixed scale factor if needed.
+The two resulting inequalities show
+\[
+ \left|\iint\psi(a(U,V))(a_i(U)-a_i(V))\,\dd m(U)\dd n(V)\right|
+ =O_p(\sqrt{\epsilon_0}).
+\]
+The cost of replacing $\psi$ by its chord is $O_p(\epsilon_0)$
+because its integral defect is of that size by the zero test.
+Replacing $a_i$ by indicators costs the same by Eq.~\eqref{con}.
+On a pair of cells $A_j,A_k$ the overlap differs from
+$\mathbf 1_{\{j=k\}}$ by at most a constant times
+$(1-a_j(U))+(1-a_k(V))$. For the same cell use the squared
+triangle inequality on projectors. For distinct cells expand the
+scalar product of aligned unit vectors around the orthogonal pair
+and square. Writing $n_i=n(A_i)$ now gives
+\[
+ (1/p+O_p(\epsilon_0))[\pi/4+(1-\pi/4)n_i]
+                =C_p n_i+O_p(\sqrt{\epsilon_0}),
+\]
+as required. For stable norm near equality use Eq.~\eqref{stable}
+and take $v\to\infty$ in the weighted tests before choosing the frame.
+\end{proof}
+
+\subsection{A smaller ceiling for the limiting excess}
+It suffices to consider metrics with $2\E G_g(vh_z)/v^2\ge C_p$
+by the lower bound. Work in the frame just found. Because
+$X_z(U)=\sqrt p\,|Uz|$ is Lipschitz in $U$ uniformly in $z$,
+Eqs.~\eqref{con} and \eqref{conm} imply
+\[
+ Z^0_z=\int X_z\dm=\sum_i|z_i|/\sqrt p+O_p(1/v)\ge 1/(2\sqrt p)
+\]
+for large $v$. In Eq.~\eqref{energy} let $t\to\infty$ after
+dividing numerator and denominator by $\sqrt t$. The kinetic term
+is bounded by $C_p v^2$ in the limit by the chord. Hence
+\[
+ \E G_g(vh_z)-C_p v^2/2
+ \le\frac18\int(-K)\E[X_z(P)/Z^0_z]\db.
+\]
+For fixed $P$, condition on the unordered magnitudes of the coordinates.
+Averaging over phases and permutations gives $\E[X_z(P)^2\mid
+\{|z_i|\}]=1$. Thus the conditional mean is at most one while the
+leading denominator is fixed. Using $\int(-K)\db=4\pi(p-1)$ proves
+the first bound in Eq.~\eqref{limsup}. Finally
+$1=(\sum|z_i|^2)^2\le(\sum|z_i|)(\sum|z_i|^3)$ implies
+\[
+ \sqrt p\,\E(\sum|z_i|)^{-1}
+ \le \frac{p^{3/2}\Gamma(5/2)\Gamma(p)}{\Gamma(p+3/2)}
+ <\Gamma(5/2)
+\]
+by strict Jensen for the $3/2$ power of a unit-scale gamma variable
+of shape $p$. This completes Theorem~\ref{main}.
+
+\section{Preventing escape at low speed}\label{proper}
+We next justify the optimization behind Theorem~\ref{small}.
+Write $A_\beta=-\Delta_\beta$ and $\norm q_{-1}^2=
+\int q A_\beta^{-1}q\db$ on zero-mean functions, with the trace
+pairing on Hermitian fields. Our scale for the invariant is
+\begin{equation}\label{KZ}
+ \KZ(X)=4\pi\norm F_{-1}^2,\qquad F=pP-I .
+\end{equation}
+In the spectral formula of Ref.~\cite{wilms}, Lemmas 3.1 and 3.2,
+the positive Arakelov Laplacian is $A_\beta/(2\pi)$ in these conventions.
+The entries against a nonconstant eigenfunction are integrals against
+$(\ii/2)\omega_i\wedge\overline{\omega_j}$, since the constant part
+of $F$ drops out. This also gives Eq.~\eqref{KZ} directly in the
+normalization of the project~\cite{local}.
+
+Let $D_v(g)=(v^2-2\E G_g(vh_z))/v^4$. For smooth real tests
+$\phi_z$ with uniformly bounded sup norms and Dirichlet integrals
+set $f^2=1+v^2(\phi_z-\int\phi_z\dm)$ and use $v\eta_z^\sharp$.
+Expansion in Eq.~\eqref{cost} yields
+\begin{equation}\label{testlow}
+ D_v(g)\ge
+ \E\left[\int\phi_z(Q_z\db-\dd\mu)-
+                   \tfrac14\int|\dd\phi_z|^2\db\right]-O(v^2).
+\end{equation}
+The constant requires only the two test bounds. Indeed $f^2\ge1/2$
+eventually, $\int Q_z\db=1$, and the Dirichlet term equals
+$v^4\int|\dd\phi_z|^2/f^2\db\,/4$. Take a pointwise traceless Hermitian
+matrix $U$ and set $\phi_z=z^*Uz$. Using the second moment of the
+uniform complex sphere, the leading right side becomes
+\begin{equation}\label{traceless}
+ \frac{\int\tr(UF)\db-\frac14\int|\nabla U|_\HS^2\db}{p(p+1)} .
+\end{equation}
+Indeed $\E[(z^*Uz)(z^*Vz)]=(\tr U\tr V+\tr(UV))/(p(p+1))$
+as follows from independent phases and uniform simplex moments.
+This removes an arbitrary clock $r$.
+
+\begin{lem}\label{compact}
+If $v_j\downarrow0$ and $D_{v_j}(g_j)$ is bounded, the conformal
+structures stay in a compact subset of moduli space. The same conclusion
+holds whenever $\KZ(X_j)$ stays bounded.
+\end{lem}
+\begin{proof}
+In the first case, for any family of traceless $U_j$ uniformly bounded
+in value and tending to zero in Dirichlet energy, one must have
+$\int\tr(U_jF_j)\dd\beta_j\to0$. Otherwise apply
+Eq.~\eqref{traceless} to $\pm L U_j$ along a subsequence, for arbitrarily
+large fixed $L$, taking $j\to\infty$ first. The same assertion holds
+under a bound on $\KZ$ by Dirichlet duality.
+
+Suppose a subsequence degenerates. Use hyperbolic metrics to fix
+the conformal charts. By Deligne--Mumford compactness and the collar
+description in Ref.~\cite{rtz}, Appendix A, after extraction the
+thick pieces converge smoothly on compact subsets of punctured
+components. For each pinched curve there is a conformal cylinder
+$(-L_j,L_j)\times(\R/2\pi\mathbb Z)$, $L_j\to\infty$.
+The outer bands of width one and the complement of these collars
+have a uniform positive injectivity radius. This follows from
+the explicit collar factor
+$\ell/(2\pi\cos(\ell s/(2\pi)))$ and
+$L=(2\pi/\ell)(\pi/2-\arctan(\sinh(\ell/2)))$ for length $\ell$,
+and the positive lower bounds on all unpinched short lengths.
+One can also take slightly shorter collars by removing a fixed width
+at both ends. The hyperbolic metric plays no role in the norm of
+the differentials or the energies of the tests.
+
+Pass to locally convergent orthonormal holomorphic bases by interior
+estimates and the global $L^2$ bound. Limit differentials extend
+across punctures, since their Laurent series has finite $L^2$ mass.
+On one component use a compactly supported scalar cutoff times any
+constant traceless matrix. Cutoffs tending to one with Dirichlet
+energy going to zero exist by linear interpolation in logarithmic
+radius at each puncture. To apply the vanishing-pairing assertion,
+first take the limit for each fixed cutoff, then exhaust the component,
+using a diagonal subsequence for both energy and pairing. Since
+$F\db$ paired against a traceless matrix is just the matrix of
+products of the differentials, the limiting Gram matrix on that
+component is scalar. Every component has genus less than $p$
+after a genuine degeneration. Indeed any nonseparating pinch reduces
+the sum of genera and an all-separating tree with an edge has at
+least two positive-genus ends by stability. The component Gram
+matrix has rank less than $p$, hence is zero.
+
+The original basis therefore has vanishing mass on every fixed
+thick region, including the outer bands. On the cylinders use
+$w=s+\ii\theta$ and expand each coefficient of $\dd w$ in
+$\sum_{k\in\mathbb Z} a_k\e^{kw}$. Each nonconstant mode has its
+total mass bounded by $(1-\e^{-2})^{-1}$ times its mass on the
+band of width one at the growing end. Orthogonality in $\theta$
+eliminates cross terms. All remaining mass lies on constant modes.
+Some cylinder must have constant-mode Gram matrix
+$4\pi L_j a_0 a_0^*$ tending along a subsequence to a nonzero
+rank-one matrix. Take a fixed nonnegative smooth cutoff of $s/L_j$
+supported strictly inside $(-1,1)$ and positive near zero. Its
+energy is $O(1/L_j)$. Pair it times the traceless part of the
+limiting matrix against $F_j$. The limit is strictly positive,
+contradicting the vanishing assertion. This proves the lemma.
+\end{proof}
+
+Thus $\KZ$ is proper, continuous by smooth elliptic dependence, and
+attains its infimum. On any compact part of moduli space take
+$\phi_z=2 A_\beta^{-1}(Q_z-1)$ in Eq.~\eqref{testlow}.
+The test has zero spherical mean at every point. We obtain uniformly
+in \emph{all} positive smooth clocks
+\begin{equation}\label{slowall}
+ D_v(g)\ge \frac{\KZ(X)}{4\pi p(p+1)}-O(v^2).
+\end{equation}
+Any fixed additional scalar test $h_0$ adds
+$\int h_0(\dd\beta-\dd\mu)-\frac14\int|\dd h_0|^2\db$ to the leading
+right side. Hence, once the matching value at a minimizer is proved,
+near equality to quartic order forces $\mu-\beta\to0$ weakly.
+Indeed test along a converging conformal subsequence with
+$\pm s h_0$ in smooth markings and then take $s\downarrow0$.
+
+\section{Optimizing the clock without assuming it is close}\label{clocksec}
+
+We work first on a fixed compact set of conformal classes, using local
+smooth markings. All estimates in this section can be taken uniform
+on that set. Use the harmonic tilt $\xi$ at the conjugate optimum
+for $vh_z$. With $\lambda=2\Lambda$ and eigenfunction logs as in
+Eq.~\eqref{optJ}, the equations in canonical units are
+\begin{equation}\label{logs}
+ \Delta_\beta u_\pm+|\pm\xi+\dd u_\pm|_\beta^2=\lambda r,\qquad
+ \partial\Lambda=vh_z,\qquad
+ \rho=\frac{\e^{u_++u_-}}{\int\e^{u_++u_-}r\db}.
+\end{equation}
+Normalize the two logs by their canonical means. For $r$ close to
+one in $C^{k,\alpha}$, $k\ge2$ and $0<\alpha<1$, these quantities
+depend analytically on $v,r$. Indeed solve each logarithmic equation
+with tilt fixed, using the invertibility of
+$(u,l)\mapsto\Delta_\beta u-lr$ on mean-zero $C^{k+2,\alpha}$
+times the scalars. The two eigenvalues coincide by adjunction.
+The Hessian of $\Lambda$ at zero is the identity in Hodge coordinates,
+as seen by integrating Eq.~\eqref{logs} to second order in $\xi$,
+since the first logarithmic correction vanishes. The second equation
+then fixes the tilt by the implicit function theorem. Convexity
+ensures global conjugate optimality. The tilt is odd in $v$,
+whereas $\lambda,\rho$ are even. In particular
+\begin{equation}\label{localexp}
+ \xi=v\eta_z+O(v^3),\quad \lambda=v^2+O(v^4),\quad
+ \rho=1+v^2 a_z+O(v^4),\qquad
+ A_\beta a_z=2(Q_z-r),\quad \int a_z r\db=0 .
+\end{equation}
+The same construction works locally at any fixed smooth positive
+$r$. Smooth dependence on conformal parameters follows by using local
+smooth metric and harmonic frames and the same inverses. It holds
+with any fixed finite number of derivatives on compact charts.
+
+\subsection{Stationarity and a smooth solution}
+Vary $r$ at fixed tilt in the first equation, or use the generalized
+eigenproblem $2K_{\xi,\beta}\e^{u_+}=\lambda r\e^{u_+}$. Pair the
+derivative with the left eigenfunction. Conjugate stationarity
+cancels variation of the tilt and gives
+$\delta(2G_g)=\lambda\int\rho\,\delta r\db$.
+Thus the condition for a critical clock is that $\E\lambda\rho$
+be spatially constant. The map
+\[
+ W(v^2,r)=v^{-4}A_\beta\E(\lambda\rho)=2(1-r)+O(v^2)
+\]
+extends analytically in $v^2$ as a map into the zero-mean
+$C^{k,\alpha}$ functions by Eq.~\eqref{localexp}. Its derivative
+in the affine space $\int r\db=1$ is $-2I$ at $(0,1)$.
+The implicit function theorem gives a unique nearby solution
+$r_v=1+O(v^2)$. It is positive for sufficiently small speeds.
+At positive $v$, putting $B_z=\xi+\frac12\dd(u_+-u_-)$ gives
+\begin{equation}\label{smooth}
+ \Delta_\beta\rho=
+ \rho\left(2\lambda r-2|B_z|_\beta^2+
+                    \tfrac12|\dd\log\rho|_\beta^2\right).
+\end{equation}
+Multiplication by $\lambda$ and averaging determines $r$ pointwise
+with coefficient $2\E(\lambda^2\rho)>0$. The other terms on the
+right have one more derivative than $r$, so iteration proves smoothness.
+
+\subsection{A comparison with arbitrary area densities}
+A local critical point alone does not justify taking a supremum
+over unconstrained clocks. Fix $r_v$ and the minimizing $\rho,J$
+at this clock for each direction. In canonical coordinates use
+$j=r_v J$ for the current, so both the constraint and the kinetic
+cost $\int|j|_\beta^2/\rho\db$ are independent of the clock. The
+only clock dependence in Eq.~\eqref{cost} is the scalar normalization
+of the density. For $q_s=\rho+s(\rho-1)$ write
+\[
+ I(s)=\int\frac{|j|_\beta^2}{q_s}\db,\qquad
+ E(s)=\int|\dd\sqrt{q_s}|_\beta^2\db .
+\]
+At $s=0$, $I+E=2G_{r_vg_\beta}(vh_z)$ and $I-E=\lambda$
+by the principal eigenvalue identity. Also $I'(0)+E'(0)=0$
+because $q_s$ stays normalized under $r_v$. For bounded $s$ the
+first and second derivatives of $I,E$ are $O(v^4)$, since
+$j=O(v)$ and $\rho-1=O(v^2)$ in $C^1$.
+
+For an arbitrary other positive smooth probability density $\tilde r$,
+put $c=\int(\rho-1)\tilde r\db$. This number depends on $z$ but
+is uniformly $O(v^2)$ regardless of $\tilde r$. Normalize
+$q_{-c}$ by its mass $Z=1+c-c^2$ under $\tilde r$. Holding the
+canonical current fixed gives
+\begin{align}
+ 2G_{\tilde r g_\beta}(vh_z)
+ &\le Z I(-c)+E(-c)/Z \nonumber\\
+ &=I(0)+E(0)+\lambda c-\lambda c^2+O(v^4 c^2).
+ \label{compensated}
+\end{align}
+For instance $1/Z=1-c+2c^2+O(|c|^3)$, $E(0)=O(v^4)$ and
+the linear derivative terms cancel. The term $-c(\rho-1)$ in
+the trial density is essential for the negative quadratic sign.
+Since $\E\lambda\rho$ is constant, $\E\lambda c=0$ by comparing
+the two probability measures. As $\lambda=v^2+O(v^4)$, averaging
+Eq.~\eqref{compensated} proves global optimality for small $v$.
+
+Equality requires $c=0$ almost surely and equality in the trial
+for almost every direction. For such a direction the same density
+and current are optimal for both clocks. The density first variation
+at fixed current is the same linear functional on both sides.
+Its multiplier for a clock is $E(0)-I(0)=-\lambda$ by testing
+scaling of $\rho$. It is nonzero. Hence the two normalization
+functionals coincide and $\tilde r=r_v$. This proves global uniqueness
+within the conformal class, with no bound on the competing density.
+
+\subsection{The sixth-order term and the best conformal class}
+Let $\Pi$ denote orthogonal projection of one-forms onto the coexact
+subspace for $g_\beta$. We identify $j$ with its canonical dual
+covector. At fixed $r$ write
+\[
+ \rho=1+v^2a_z+v^4 b_z+O(v^6),\qquad
+ j=v\eta_z+v^3j_3+v^5j_5+O(v^7).
+\]
+The higher current coefficients are coexact because the prescribed
+pairings with all closed forms are linear in $v$. Minimization in the
+current gives $\Pi(j/\rho)=0$, hence $j_3=\Pi(a_z\eta_z)$.
+Since $\int a_z r\db=\int b_z r\db=0$, the expansion of the cost reads
+\begin{align}
+ 2\E G_g(vh_z)&=v^2-v^4 D_X(r)+v^6 H_X(r)+O(v^8),\nonumber\\
+ D_X(r)&=\E\norm{Q_z-r}_{-1}^2
+       =\norm{1-r}_{-1}^2+\frac{\KZ(X)}{4\pi p(p+1)},\label{quart}\\
+ H_X(r)&=\E\left[\int a_z^2\frac{3Q_z+r}{4}\db
+                    -\norm{\Pi(a_z\eta_z)}_{L^2}^2\right].\label{six}
+\end{align}
+For detail, the order-four coefficient before averaging is
+$-\int Q_z a_z\db+\frac14\int|\dd a_z|^2\db=-\norm{Q_z-r}_{-1}^2$.
+At sixth order the $b_z$ terms give
+$-\int Q_z b_z\db+\frac12\int\ip{\dd a_z}{\dd b_z}\db=0$.
+The pairing of $j_5$ with $\eta_z$ vanishes. Combining
+$\norm{j_3}^2-2\ip{a_z\eta_z}{j_3}$ gives the negative projection
+term. The remaining integrand is $a_z^2Q_z-a_z|\dd a_z|^2/4$.
+Use $\int a_z|\dd a_z|^2\db=\int a_z^2(Q_z-r)\db$
+to obtain Eq.~\eqref{six}. The second identity in Eq.~\eqref{quart}
+uses the complex second moment from Sec.~\ref{proper}.
+
+At the optimizing clock $r_v=1+O(v^2)$ one has
+$D_X(r_v)=D_X(1)+O(v^4)$ and $H_X(r_v)=H_X(1)+O(v^2)$.
+Thus the first possible improvement over the canonical clock is
+of order $v^8$. More precisely at $r=1$ write
+$\lambda=v^2+v^4\lambda_4+O(v^6)$ and use $a_z,b_z$ at this clock.
+Then
+\begin{align}
+ h_X&=\tfrac12 A_\beta\E(b_z+\lambda_4 a_z),&
+ r_v&=1+v^2h_X+O(v^4),\label{clockshift}\\
+ 2\E[G_{r_vg_\beta}(vh_z)-G_{g_\beta}(vh_z)]
+       &=v^8\norm{h_X}_{-1}^2+O(v^{10}).\label{clockgain}
+\end{align}
+Indeed Eq.~\eqref{clockshift} is the next coefficient in $W(v^2,r_v)=0$.
+Differentiating the rate at $r=1$ in a scalar mean-zero direction $h$
+gives $v^6\int \E(b_z+\lambda_4 a_z)h\db+O(v^8)$ since $\E a_z=0$.
+Its leading term equals $2v^6\ip{h_X}{A_\beta^{-1}h}$.
+Use the quadratic term of Eq.~\eqref{quart} and Taylor expansion
+at $1$ to get Eq.~\eqref{clockgain}. This formula includes the case
+$h_X=0$.
+
+To finish the proof, comparison with a single canonical minimizer
+gives a uniform bound on $D_v$ for every metric competitive with
+that choice. By Lemma~\ref{compact} all such metrics stay in a
+fixed compact part of moduli space for sufficiently small speeds.
+Otherwise an exhaustion by compact sets would yield an escaping
+sequence with $v\downarrow0$. Enlarge the compact set to include
+the minimizers. Optimize each clock by the preceding argument.
+The reduced objective is continuous in the conformal structure,
+so the maximum exists. Equation~\eqref{slowall} and the additional
+scalar tests give the near-equality conclusions of Theorem~\ref{small}.
+Every maximizing sequence approaches the minimizer set of $\KZ$.
+On that set choose a maximizer of $H_X(1)$ for the lower comparison.
+For the upper comparison drop the nonpositive order-four difference
+and use continuity of $H_X(1)$ along convergent subsequences.
+This proves Eq.~\eqref{smallM} including the stated little-oh error.
+
+\begin{cor}\label{stationary}
+If the global minimizer of $\KZ$ is a single conformal class with
+positive definite Hessian on a local marked chart, the best conformal
+class is unique for all small positive $v$ and depends smoothly on $v^2$.
+If the automorphism group there fixes no nonzero real cotangent vector,
+that same class is optimal for all sufficiently small $v$.
+In this case the error in Eq.~\eqref{smallM} is $O(v^8)$.
+\end{cor}
+\begin{proof}
+Divide the reduced Gaussian deficit by $v^4$ and extend across zero
+by Eq.~\eqref{quart}. On a marked chart its Hessian tends to the
+positive Hessian of $\KZ/(4\pi p(p+1))$ by the smooth parameter
+dependence above. The implicit function theorem gives a unique local
+minimum in a small ball, and compactness forces global minima there
+up to changes of markings. Under the stated symmetry its differential
+at the original class must vanish for every small $v$ by invariance,
+so the minimum stays fixed. Use the fixed-class expansion.
+\end{proof}
+
+\section{Checks that can be run without constructing a surface}\label{compute}
+The data serve to test constants, evaluations and signs. Neither theorem
+depends on numerical approximations. All interval columns use lower and
+upper decimal endpoints rounded outwards. In particular an enclosure
+of $U_p$ is an upper estimate for $M_p$ only through its upper endpoint.
+
+\subsection{Finite integrations and one-dimensional brackets}
+For $p=2$ use $b=2t$. For $p>2$ put $B=pt$ and expand
+$(1-b/B)^{p-3}$ by the binomial theorem. For $j\ge0$ use
+\[
+ H_j=\int_0^B\frac{b^j}{\sqrt{1+b}}\dd b,\quad
+ R_j=\int_0^B\frac{b^j}{\sqrt{1+b}(b+2)}\dd b,\quad
+ I_j=\int_0^B b^j\theta(b)\dd b,\quad U_j=B^{j+1}/(j+1).
+\]
+The initial terms are $H_0=2(\sqrt{1+B}-1)$ and $R_0=\theta(B)$.
+For $j\ge1$, integrating $(b^j\sqrt{1+b})'$ and dividing by
+$b+2$ respectively give
+\[
+ H_j=\frac{2(B^j\sqrt{1+B}-jH_{j-1})}{2j+1},\qquad
+ R_j=H_{j-1}-2R_{j-1}.
+\]
+For all $j$, $I_j=U_j\theta(B)-R_{j+1}/(j+1)$.
+Substitute in the two beta integrals and the derivative quotient,
+using $N=(b^2+8b+8)/(y(b+2))-4$.
+The program \texttt{envelope.py} bisects $\alpha=\pi pt/v^2$
+on $[1/3,1/2]$ with 92 signed decisions. The decreasing kinetic part
+and increasing Dirichlet part are enclosed separately using the
+opposite endpoints of the last bracket. No numerical derivative or
+black-box search enters these intervals.
+
+For comparison the centered test from the project review~\cite{review}
+uses $\rho=1+s(Q_z-\int Q_z\dm)$ and the harmonic current.
+Putting $q=Q_z-\int Q_z\dm$, bound $(1+sq)^{-1}$ above by
+$1-sq+s^2 q^2/(1-ps)$ for $0<s<1/p$. The linear average
+$\E\int Q_z q\db=(p-1)/(p+1)$ uses $\int Q_z\db=1$.
+For the second-order costs use $|q|\le p$ and
+$\E\int|\dd Q_z|^2\db=8\pi p(p-1)/(p+1)$ by Eq.~\eqref{curv}.
+This gives a Gaussian deficit of at least
+\begin{equation}\label{old}
+ \max_{0<s<1/p}\left(A s-\frac{B_0s^2}{1-ps}\right)
+ =\frac{(\sqrt{B_0+pA}-\sqrt{B_0})^2}{p^2},\quad
+ A=\frac{(p-1)v^2}{2(p+1)},\quad B_0=\frac{p^2v^2}{2}+\frac{\pi p(p-1)}{p+1}.
+\end{equation}
+At $p=2$, $v=8$, Eq.~\eqref{old} gives $0.2023670218\ldots$.
+For the optimized trial in Eq.~\eqref{U} we obtain
+\[
+ 29.568453800580\le U_2(8)\le29.568453800581,
+ \qquad 32-M_2(8)\ge2.431546199419 .
+\]
+The centered guarantee has the same fourth-order
+coefficient as Eq.~\eqref{smalltrial}. The sharp coefficient for
+$M_p$, however, is strictly larger by Eq.~\eqref{smallM} and
+Theorem 1.1 of Ref.~\cite{wilms}. Indeed the latter gives
+\[
+ \KZ_*>\frac{p(p+2)-(2p+1)\sum_{j=1}^p 1/j}{p-1}\ge(p-1)/2 .
+\]
+For the last weak inequality the required harmonic-number upper
+bound is $(p^2+6p-1)/(4p+2)$, equal at two and increasing by
+at least $1/(p+1)$ from $p$ to $p+1$ for $p\ge2$.
+
+\subsection{Independent expansions and negative controls}
+The program \texttt{series.py} checks Eq.~\eqref{det} on 275
+moment triples. At overlap $1/3$ it expands in coordinates and
+integrates phases, keeping only equal powers of each phase and its
+conjugate. For the orthogonal averages it expands in $r_0=B/(1+B)$
+using the two binomial series for $(1-r_0(1-u))^{\pm1/2}$.
+Each coefficient in absolute value is at most one. Each normalized
+moment is bounded by one, including the additional $pu$ for the
+kinetic factor since $\E pu=1$. A common bound for the two tails
+after degree $n$ is $5r_0^{n+1}(n+2)/(1-r_0)^2$ by summing the
+absolute convolution, including the shift from $1-r_0$ in $L_1^{-1}L_2^{-1}$.
+At $n=160$ and the 35 pairs tested with $B\le2$ this is below
+$10^{-23}$. All these comparisons use rational series, with the
+other side evaluated afresh at 2304 bits.
+
+The 25 inequalities of \texttt{seams.py} check accumulated constants
+in the lower argument. Its genus-dependent refinement substitutes
+$\lfloor p/2\rfloor\,2(1-1/\sqrt2)\E|z_1|/\sqrt p$ for $1/24$.
+The 165 rational tests of \texttt{patch.py} differentiate patch
+moments two ways, constructing a transverse residual with the
+prescribed divergence. These local polynomial tests do not solve
+the global variational problem. The symbolic checks in
+\texttt{identities.py} cover series coefficients, differentiation,
+integral recurrences, the compensated density and the moving scales.
+The table audit performs consistency checks on 1,010 rows, then
+requires rejection of 25 single-field changes. Run \texttt{verify.py}
+followed by \texttt{figure.py} to regenerate the evidence.
+
+\subsection{A diagnostic with a nonconstant clock}
+The projection in Eq.~\eqref{six} can be tested without any holomorphic
+data of genus two or higher. Take a flat unit square torus with
+$r=1+c\cos(2\pi y)$, $|c|<1$. This example checks the fixed-direction
+expansion only. Write $l=4\pi^2$ and $u=\cos(2\pi y)$.
+For either unit axis $Q_z=1$ and $a=(c^2-2cu)/l$.
+The order-four deficit of the doubled rate is $c^2/(2l)$.
+The vertical covector $a\,\dd y$ is closed. The horizontal covector
+$a\,\dd x$ has coexact part $-2cu\,\dd x/l$. Consequently the two
+sixth-order coefficients are
+\[
+ H_{\rm horizontal}=\frac{c^4}{2l^2},\qquad
+ H_{\rm vertical}=\frac{2c^2+c^4/2}{l^2}.
+\]
+Omitting the projection would make them identical.
+
+For a separate check average the pair $(\rho,j)$ in the $x$ direction.
+The quadratic-over-linear functions $|\nabla\rho|^2/(4\rho)$ and
+$|j|^2/\rho$ are convex. This operation preserves normalization, flux
+and divergence. For dependence on $y$ alone, $j_y$ is constant.
+The least horizontal cost follows by Cauchy--Schwarz at $j_x$
+proportional to $\rho$. Thus the exact one-dimensional functionals
+for the doubled rates are
+\[
+ \int_0^1\frac{(\rho')^2}{4\rho}\,\dd y+
+ \begin{cases}
+ v^2/(\int_0^1\rho\,\dd y),&\text{horizontal},\\[1mm]
+ v^2\int_0^1\rho^{-1}\,\dd y,&\text{vertical}.
+ \end{cases}
+\]
+Both are minimized with $\int_0^1r\rho\,\dd y=1$.
+At order $v^4$ the common functional in $a$ is
+$\int (a')^2/4-\int a$, with $\int ra=0$. Its stationary point
+is the $a$ above. The contribution from the next density coefficient
+therefore vanishes at order six. The two kinetic terms give
+$(\int a)^2$ and $\int a^2$ respectively at this order and the
+gradient term contributes $-\int a(a')^2/4=-c^4/(2l^2)$.
+This recovers the two distinct values directly.
+
+\subsection{Boundaries of the result}
+The fixed-speed optimizer among all surfaces is unidentified away
+from the small-speed regime. Equations~\eqref{uniform} and
+\eqref{limsup} do not assert that the excess converges at large
+speed. Concentration of the pushforwards in Proposition~\ref{concentration}
+does not prescribe a unique limiting marked surface or a unique neck
+profile. The distinction matters because the lower construction changes
+the radii with the requested speed. No uniform exchange of speed and
+metric limits was made in that construction.
+
+\begin{thebibliography}{10}
+\bibitem{gm} A. Galkin and M. Mariani,
+\href{https://arxiv.org/abs/2406.17683}{Asymptotic properties of random homology induced by diffusion processes}, arXiv:2406.17683 (2024).
+\bibitem{mm} D. Massart and B. Muetzel,
+\href{https://doi.org/10.1007/s00229-013-0615-0}{On the intersection form of surfaces}, Manuscripta Math. \textbf{143}, 19 (2014).
+\bibitem{wilms} R. Wilms,
+\href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang--Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026).
+\bibitem{rtz} M. Rupflin, P. M. Topping and M. Zhu,
+\href{https://arxiv.org/abs/1209.3783}{Asymptotics of the Teichm\"uller harmonic map flow}, arXiv:1209.3783, Appendix A.
+\bibitem{local} Project notes on equilibrium winding, thin necks and stable norms, items 07, 10 and 13, \href{https://github.com/ZerooVector/ai-research-assets/tree/216bb0428cca8862f3aa472293d6c2eb569b8373}{research archive}, December 2026. The accompanying README gives direct paths.
+\bibitem{review} Directional stable norms, item 11 of the same archive, peer-style review and response excerpts. These record the chord and torus ideas, the centered estimate and the suggested curvature regularization.
+\end{thebibliography}
+\end{document}
