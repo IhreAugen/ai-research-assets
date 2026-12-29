@@ -1,0 +1,662 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How many states must a stochastic clock have? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\renewcommand{\theequation}{S\arabic{equation}}
+\begin{document}
+\title{How many states must a stochastic clock have?\\
+Derivations, minimal networks and checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We give state and channel minima for the sharp lower bounds of project item 21. The obstruction is topological, uniform at fixed data and bounded cycle size, and allows unbounded rates and arbitrarily small stationary probabilities. We give a positive numerical exclusion threshold, explicit families using one reversible bridge, a different two-cycle construction above the exponential-cutoff transition, and replication tests. We use both the labelled-channel convention of the original question and the simple-graph restriction.
+\end{abstract}
+\maketitle
+
+\section{The precise size question}\label{sec:size}
+
+We use the conventions and sharp bounds of Ref.~\cite{project}. A continuous-time finite-state Markov chain is stationary, irreducible and time homogeneous. A channel joins distinct states and has a strictly positive transition rate in each direction. This follows the usual network convention \cite{sch}. A channel counts once, including both directions. In the labelled model, parallel channels are allowed, observed and reversed with the same label. In the simple model each unordered pair carries at most one channel. All states are even under reversal. In particular there are no counted self-events, no hidden labels and no channels of zero reverse rate. All these restrictions apply at every finite step. Rates and channel counts need have no common upper bound across a sequence unless stated.
+
+Write $\mu$ for the stationary probability vector and $F_e^\pm$ for the flows in an orientation of channel $e$ and its reverse, each equal to the rate times the stationary mass at the tail. A carrying channel is oriented so that $J_e=F_e^+-F_e^->0$, with $t_e=\tfrac12\log(F_e^+/F_e^-)>0$. All other channels are balanced with $F_e^+=F_e^-=F_e$. At each state the excess flows balance. On the complete movie the log likelihood ratio $S_t$ relative to reversal is the sum of the signed $2t_e$ along jumps. Waiting times cancel and the stationary endpoints are included. For equal priors use
+\begin{align}
+ \sigma&=2\sum_e J_et_e>0,\qquad B(t)=\E\min(1,\ee^{-S_t})=2P_{\rm err}(t),\nonumber\\
+ \tau&=\int_0^\infty B(t)\,\dd t,\qquad b_\lambda=\lambda\int_0^\infty \ee^{-\lambda t}B(t)\,\dd t,\quad\lambda>0 .
+ \label{obs}
+\end{align}
+The clock uses a signed increment per channel, reversed in sign on a reverse jump. Let $J_t(d)$ be its additive current of mean $jt$ with $j\ne0$. The precision cost is the infimum, over such readouts, of
+\[
+ \lim_{t\to\infty}\frac{\Var J_t(d)}{t j^2}\quad\text{for }P=P_0,\qquad
+ \frac{\E[(J_T(d)-jT)^2]}{j^2\E T}\quad\text{for }P_\lambda,\quad T\sim{\rm Exp}(\lambda).
+\]
+The exponential horizon is independent. Its duration is given to the classifier but cannot be used as a clock reading. The variance is conditional on duration before averaging. Fix $\sigma>0$ and $P_\lambda>2/\sigma$ ($P>2/\sigma$ at zero). Every single network used for approximation must have \emph{exactly} these data.
+
+\begin{thm}[Minimum size]\label{thm:size}
+Let $r=2$ in the labelled class and $r=3$ in the simple class. The smallest numbers of states and channels needed to approach the respective unrestricted lower infima at each such pair of data are given in Table~\ref{tab:size}. Both minima in each row are achieved by the same family. At zero cutoff this size can also realize every admissible $\tau$ exactly. No finite network attains the lower infimum.
+\end{thm}
+
+\begin{table}[h]
+\centering
+\caption{Each entry lists states and bidirectional channels. Here $x_* = 10+6\sqrt3$. The last row concerns only the upper endpoint at zero cutoff.}
+\label{tab:size}
+\begin{tabular}{lll}
+\toprule
+Task & Labelled & Simple\\
+\midrule
+Approach $\inf\tau$ or cover the entire feasible interval & $4,5$ & $6,7$\\
+Approach $\inf b_\lambda$, \quad $0<\lambda P_\lambda<x_*$ & $4,5$ & $6,7$\\
+Approach $\inf b_\lambda$, \quad $\lambda P_\lambda\ge x_*$ & $2,3$ & $4,5$\\
+Realize $\tau=P$ alone & $2,2$ & $3,3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The assertion about covering an interval concerns a single size sufficient for every value. An individual interior triple may require fewer states. We compare the complete-movie error with the best antisymmetric current, building on cycle, fluctuation and clock questions considered in Refs.~\cite{cycle,fano,hyper,clock}. The result also tests the graph itself. If all directed simple cycles of nonzero stationary flow intersect pairwise, an explicit gap remains at zero cutoff and on the low-$x$ branch at positive cutoff. This conclusion holds with only a bound on the largest number of edges in a simple directed cycle. Above the transition a single independent cycle, even with arbitrary balanced attachments, still gives a gap at bounded cycle size. The two cycles that suffice can then share vertices.
+
+\section{Tools from the original comparison}\label{sec:tools}
+
+We give the reductions to specify exactly which results are inherited. Write $M=\operatorname{diag}\mu$, $Z=M-\mu\mu^{\mathsf T}$. Let $F$ have column $F_e^+{\bf e}_i-F_e^-{\bf e}_j$ for channel $e:i\to j$ and let
+\begin{equation}
+ C=F\operatorname{diag}\big((F_e^++F_e^-)^{-1}\big)F^{\mathsf T},\qquad
+ P_\lambda=\mu^{\mathsf T}(C+\lambda Z/2)^{-1}\mu .
+ \label{gram}
+\end{equation}
+The second formula is the precision identity of Ref.~\cite{project}, first supplement, Sec.~II. At $\lambda=0$ adding an endpoint difference to a unit-mean current makes its drift constant by a Poisson equation. After correction the mean quadratic variation is $\sum_e(F_e^++F_e^-)d_e^2$, to be minimized subject to $Fd=\mu$. At $\lambda>0$ the analogous resolvent correction adds $2\lambda\Var_\mu\chi$ to the quadratic variation and replaces the constraint by $Fd=\mu+\lambda M\chi$ with $\mu^{\mathsf T}\chi=0$. Eliminating the correction and increments by least squares gives \eqref{gram}. Invertibility follows since $F^{\mathsf T}h=0$ on a connected graph would imply either $h=0$ or detailed balance around every cycle.
+
+Use $\dd\gamma(y)=\dd y/[\pi(1+y^2)]$. The vertex form $K_y$ is the sum over channels of
+\begin{equation}
+ F_e^+|h_i|^2+F_e^-|h_j|^2
+ -2\sqrt{F_e^+F_e^-}\,\Re(\ee^{\ii y t_e}\bar h_i h_j) .
+ \label{vertex}
+\end{equation}
+Here a balanced channel has $t_e=0$. The Cauchy transform of the signed log likelihood gives
+\begin{equation}
+ I_\lambda=\int\mu^{\mathsf T}(K_y+\lambda M)^{-1}\mu\,\dd\gamma(y),\qquad
+ I_0=\tau,\quad \lambda I_\lambda=b_\lambda\quad(\lambda>0).
+ \label{tilt}
+\end{equation}
+Indeed the tilt $\exp[(-1+\ii y)S_t/2]$ gives a semigroup with generator $-M^{-1}K_y$. Its scalar matrix element at one is nonnegative and time integration gives \eqref{tilt}.
+
+\subsection{An exact metric graph}
+Following Ref.~\cite{project}, first supplement, Sec.~III, replace each carrying channel by a segment of length $t_e$ and weight $w_e=J_e/2$. Define on continuous functions, $H^1$ on each segment,
+\[
+ D[h]=\sum_e w_e\int |h'|^2,\quad
+ U[h]=\sum_{\rm carrying}w_e\int |h|^2,\quad
+ A(g,h)=2\sum_{\rm carrying}w_e\int\bar g h'.
+\]
+Balanced channels have unit length and weight $F_e$ in $D$ only. The source $\mu$ and multiplication form $M$ act at vertices only. Let $\one$ be the constant one and $E=U[\one]=\sigma/4$. Conservation makes $A$ skew. Eliminating all interiors of the form $D-\ii yA+(1+y^2)U$ gives $K_y$, and eliminating those of $(D+4U)/2$ gives $C$. For the first elimination use the gauge $\ee^{\ii y s}$ and minimize $\int(|g'|^2+|g|^2)$. The endpoint diagonal is $w_e\coth t_e$ and the cross coefficient is $-w_e/\sinh t_e$ times the phase. For the second use $g''=4g$ to obtain the diagonal $w_e\coth(2t_e)$ and off-diagonal $-w_e/\sinh(2t_e)$. The diagonal discrepancies from the vertex formulas cancel by current conservation. Balanced segments use linear interpolation. This construction does not insert extra states into the experiment.
+
+Our energy inner product and its induced operators are
+\begin{equation}
+ H=D+\lambda M+4U,\qquad T=H^{-1}(D+\lambda M),\qquad I-T=4H^{-1}U .
+ \label{H}
+\end{equation}
+All form inverses act from the energy dual. Write $\norm{h}_H^2=H[h]$. The operator $T$ is self-adjoint on this space with $0\le T\le I$. At $\lambda=0$, $\ker T$ consists of constants. The energy is coercive for each graph by connectedness and $E>0$. At positive $\lambda$ the spectrum stays away from zero on each individual graph. No common coercivity is needed. When $Hf$ is supported on the vertices, $f$ satisfies $f''=4f$ along carrying intervals, and $f''=0$ along balanced ones. For a positive source the function is positive by testing the negative part and using the vertex minimum principle.
+
+\subsection{Zero cutoff in a bounded spectral coordinate}
+Let $f=H^{-1}\mu$, $h=f-\one/\sigma$, $W=(P-2/\sigma)/2$. Then $U(\one,h)=0$, $\norm h_H^2=W>0$. For $\tau$ take real trial functions in \eqref{tilt} on the graph. The skew term vanishes on real functions, so the resulting value is a lower bound. In the $H$ inner product the remaining form is
+\[
+ T+(1+y^2)(I-T)/4.
+\]
+For a spectral parameter $0\le t\le1$, the integral of its scalar inverse against $\gamma$ is
+\begin{equation}
+ L(t)=\frac{\phi(t)}{t},\qquad
+ \phi(t)=1-\sqrt{\frac{1-t}{1+3t}},\qquad L(0)=2.
+ \label{L}
+\end{equation}
+This follows by partial fractions, including the limits at zero and one. Write $s=\sqrt{(1-t)/(1+3t)}$ and $s_*=2/\sqrt3-1$. Then
+\begin{equation}
+ L(t)=\frac{1+3s^2}{1+s},\quad
+ L(t)-2\gamma_*=\frac{3(s-s_*)^2}{1+s},\quad
+ \gamma_*=2\sqrt3-3,\quad
+ m_*=\frac{1+\sqrt3}{3}.
+ \label{sq}
+\end{equation}
+Here $t=m_*$ corresponds to $s=s_*$. The constant projection gives $2/\sigma$, so for the unrestricted lower endpoint
+\begin{equation}
+ \tau_{\min}=2/\sigma+\gamma_*(P-2/\sigma),\qquad
+ \tau-\tau_{\min}\ge \tfrac38\,\norm{(T-m_*I)h}_H^2 .
+ \label{zslack}
+\end{equation}
+Indeed $|\dd t/\dd s|=8s/(1+3s^2)^2\le 2$ on $[0,1]$. This version of the scalar comparison controls an explicit residual. The upper bound $\tau\le P$ and the value of the unrestricted infimum are from Ref.~\cite{project}. We construct all intermediate values below.
+
+\subsection{Positive cutoff and two moment constraints}
+Put
+\begin{equation}
+ x=\lambda P_\lambda,\quad m=x/(2+x),\qquad k=1+\sigma/\lambda,\quad mk>1.
+ \label{data}
+\end{equation}
+Let $\rho$ be the spectral probability of $T$ at $\one/\sqrt\lambda$ in the $D+\lambda M$ inner product. This uses the same functional calculus since $D+\lambda M=HT$. In particular
+\begin{equation}
+ \int t\,\dd\rho=m,\qquad
+ \int t^{-1}\,\dd\rho=k,\qquad
+ b_\lambda\ge\int\phi(t)\,\dd\rho(t).
+ \label{mom}
+\end{equation}
+To see the first formula, $f=T\one=\lambda H^{-1}\mu$ satisfies $\mu(f)=m$ by \eqref{gram} and the rank-one subtraction $\lambda\mu\mu^{\mathsf T}$. The second follows from $H[\one]=\lambda+\sigma$. The third again uses real trial functions and \eqref{L}. Write $\dd Q=\dd\rho/(kt)$, a probability equal to the $H$-spectral law at $\one/\sqrt{\lambda k}$. It satisfies $\E_Q t=1/k$, $\E_Q t^2=m/k$. We also have
+\begin{align}
+ \norm f_H^2&=\lambda m,\qquad
+ 4U(\one,f)=\lambda(1-m),\nonumber\\
+ 4U[f]&=\lambda\int t(1-t)\,\dd\rho(t),\qquad
+ D[f]\le\lambda m .
+ \label{fpos}
+\end{align}
+The variance in the $U$ measure is thus
+\begin{equation}
+ 4\min_{c\in\R} U[f-c]
+ =\lambda\left(\int t(1-t)\,\dd\rho(t)-\frac{(1-m)^2}{k-1}\right).
+ \label{upos}
+\end{equation}
+
+For $m<m_*$ the sharp scalar optimizer from Ref.~\cite{project}, second supplement, Sec.~II, has two contacts $0<l<m<u<1$. They satisfy
+\begin{align}
+ u&=\frac{m-l}{1-kl},\qquad
+ pq[3(p^2+3pq+q^2)+2]=1,\nonumber\\
+ p&=\sqrt{(1-l)/(1+3l)},\quad
+ q=\sqrt{(1-u)/(1+3u)} .
+ \label{contacts}
+\end{align}
+The masses of $\rho$ are $(u-m)/(u-l)$ and $(m-l)/(u-l)$. Write $b_*$ for the corresponding average of $\phi$. For clarity, a quadratic $Q_2$ tangent to $F(t)=t\phi(t)$ at both contacts exists exactly when the second condition in \eqref{contacts} holds. The tangent curve decreases from $(0,m_*)$ to $(1/2,1/2)$ because the left side of the second equation increases in each of $p,q$. The moment curve increases from $u=m$ to one at $l=(1-m)/(k-1)$, with $l<m$. At $l=1/2$ if reached earlier, it has $u>m>l$. Hence the crossing is unique. The derivative
+\[
+ F'''(t)=\frac{12(2t-1)\phi'(t)}{[(1-t)(1+3t)]^2}
+\]
+has one change of sign. Rolle's theorem at the two double contacts gives two simple crossings of $F''-Q_2''$ between them and strict positivity at both contacts. Thus $F-Q_2$ is strictly positive elsewhere on $[0,1]$. In particular
+\begin{equation}
+ c_0=\min_{0\le t\le1}\frac{F(t)-Q_2(t)}{(t-l)^2(t-u)^2}>0
+ \label{c0}
+\end{equation}
+using the continuous extensions. For a computable positive lower estimate, multiply $F-Q_2$ by $(1+3s^2)^2$ after setting $t=(1-s^2)/(1+3s^2)$. The resulting polynomial is
+\[
+ (s-p)^2(s-q)^2(3s+C_0),\qquad C_0=\frac{1+3p^2q^2}{2pq(p+q)}.
+\]
+The double roots and the coefficients of $s^5$ and $s$ determine it. Using $t-l=4(p^2-s^2)/[(1+3s^2)(1+3p^2)]$ and its counterpart for $u$, one obtains
+\[
+ c_0\ge \frac{C_0(1+3p^2)^2(1+3q^2)^2}{256(1+p)^2(1+q)^2}.
+\]
+The two moments of $Q$ give
+\begin{equation}
+ b_\lambda-b_*\ \ge\ k c_0\,\E_Q[(t-l)^2(t-u)^2]
+ =\frac{c_0}{\lambda}\norm{(T-l I)(T-u I)\one}_H^2 .
+ \label{pslack}
+\end{equation}
+In particular any sequence approaching this bound has $Q$ tending weakly to the unique two-contact law and $\rho=kt Q$ tending to the stated masses. For the law at the contacts the bracket in \eqref{upos} is
+\begin{equation}
+ d_*=(1-l)(1-u)(mk-1)/(k-1)>0 .
+ \label{contrast}
+\end{equation}
+Indeed $t^2=(l+u)t-lu$ on the contacts and $k=(l+u-m)/(lu)$. For a general feasible law the deviation of the bracket from $d_*$ is $-\int(t-l)(t-u)\dd\rho$. Its absolute value is bounded by
+$\sqrt{mk}\,\norm{(T-l I)(T-u I)\one}_H/\sqrt{\lambda k}$
+by Cauchy--Schwarz and $\E_Q t^2=m/k$.
+
+For $m\ge m_*$ the sharp infimum is $b_*=\phi(m)$. The tangent at $m$ globally supports $\phi$ from below. This follows from \eqref{sq} at $m_*$ and strict convexity beyond $m_*$, since $\phi''$ changes sign at $2/3$. Its only contact on $(0,1]$ is $m$, with a further contact at zero only when $m=m_*$. Thus any optimizing sequence has $\rho\Rightarrow\delta_m$. Indeed on $[0,1]$ the limiting measures must be supported on the contacts and have mean $m$. Consequently
+\begin{equation}
+ \norm{T\one-m\one}_{D+\lambda M}^2
+ =\lambda\int(t-m)^2\,\dd\rho(t)\longrightarrow0.
+ \label{highconv}
+\end{equation}
+Equality at finite size would force $\rho=\delta_m$ and $k=1/m$, contradicting $mk>1$. The lost reciprocal moment can escape to zero. This is why the next obstruction is specific to the two-contact branch. The equality value of $b_*$ for unrestricted sequences will also follow from our constructions.
+
+\section{Why two disjoint directed cycles are needed}\label{sec:necessity}
+
+In the zero-cutoff case put $R=(T-m_* I)h$ and $a=m_*/\sigma$. On the lower positive-cutoff branch put $R=(T-l I)(T-u I)\one$ and $a=lu$. In each case use the corresponding $f$ from Section~\ref{sec:tools}. We have $a>0$, $f>0$ and
+\begin{equation}
+ f''=4f,\qquad H(g,R)=-4U(g,f-a)
+ \label{local}
+\end{equation}
+in every carrying interval, tested with zero vertex values. At zero cutoff this follows by expanding $R$ and using $Hf=\mu$. At positive cutoff use $f=T\one$, $Hf=\lambda\mu$ and $HT=H-4U$. The same local system therefore governs both residuals. The norms of $R$ have the units of the corresponding energy norm. Put $r_0=\norm R_H$.
+
+\subsection{A local test on the interior of a driven edge}
+For a cutoff length $d>0$ let $\mathcal L$ denote edges with $t_e\ge d$. Write $E_{\mathcal L}=\sum_{e\in\mathcal L} w_e t_e$. For $j=1,3$ define
+\begin{align}
+ C_j&=\frac{((j\pi)^2+16d^2)^{3/2}}{8\sqrt2\, j\pi d},\qquad
+ K=\frac{9\pi^2}{32d^2}\sqrt{C_1^2+C_3^2},\nonumber\\
+ J&=2\left[C_1+(1+16d^2/\pi^2)K\right].
+ \label{const}
+\end{align}
+The constant $J$ here has no edge index.
+\begin{lem}\label{lem:long}
+There are bounds
+\begin{equation}
+ a\sqrt{E_{\mathcal L}}\le K r_0,\qquad
+ \left(\sum_{e\in\mathcal L}w_e t_e\sup_e f^2\right)^{1/2}
+ \le J\sqrt{2}\,r_0
+ \label{longtest0}
+\end{equation}
+if the long edges have lengths at most $2d$. For general lengths the first bound still holds, and the second holds with each edge replaced by its pieces of lengths in $[d,2d]$, with $J$ in place of $J\sqrt2$. In particular
+\begin{equation}
+ \sqrt{U_{\mathcal L}[f]}\le J r_0,\qquad
+ \sum_{e\in\mathcal L}w_e d\left(f_i^2+f_j^2\right)\le 2J^2 r_0^2 .
+ \label{longtest}
+\end{equation}
+\end{lem}
+\begin{proof}
+Partition each such interval into $\lfloor t_e/d\rfloor$ equal pieces. On a piece of length $L\in[d,2d]$ and weight $w$, test with $g_j(s)=\sin(j\pi s/L)$ extended by zero. These are mutually orthogonal in $H$, also across different pieces. Write $\rho_j=|H(g_j,R)|/\norm{g_j}_H$. If $A$ is the average of the endpoint values of $f$ on the piece, integration by parts twice yields
+\[
+ \int_0^L g_j f\,\dd s
+ =\frac{2L}{j\pi}\frac{A}{1+4L^2/(j\pi)^2},\qquad
+ \norm{g_j}_H^2=\frac{wL}{2}\left[4+(j\pi/L)^2\right].
+\]
+Inserting these into \eqref{local} gives
+\[
+ \sqrt{wL}\left|A-\left(1+\frac{4L^2}{(j\pi)^2}\right)a\right|
+ =\frac{((j\pi)^2+4L^2)^{3/2}}{8\sqrt2\,j\pi L}\rho_j\le C_j\rho_j .
+\]
+Subtract the two expressions to eliminate $A$. Their coefficients at $a$ differ by $32L^2/(9\pi^2)$. Thus $a\sqrt{wL}\le K(\rho_1^2+\rho_3^2)^{1/2}$. Positivity and convexity give $\sup f\le2A$ on the piece. The $j=1$ test now bounds $\sqrt{wL}\sup f$ by $J(\rho_1^2+\rho_3^2)^{1/2}$. Sum squares and use Bessel's inequality. A full edge endpoint is incident on a piece of length at least $d$, and each piece can contribute to at most two endpoints. If $t_e\le2d$, the whole-edge supremum is on one such piece with $t_e/L\le2$, proving all versions.
+\end{proof}
+
+\subsection{A cycle estimate independent of the number of channels}
+Orient all carrying edges along their stationary currents. Conservation decomposes the weights as a nonnegative sum of directed simple cycle flows. For completeness, follow positive edges until the first repeated vertex, subtract the smallest weight on that cycle and repeat. Each subtraction removes at least one edge. A cycle of length two is possible only on distinct parallel channels. For a cycle $C$ let $w_C$ be the weight in this decomposition, so $w_e=\sum_{C\ni e}w_C$. All energies over carrying edges can thus be summed over cycles with multiplicity and weight $w_C$.
+
+\begin{lem}\label{lem:cycle}
+Assume all simple directed cycles have at most $N$ channels and every pair of cycles made entirely of edges $t_e<d$ shares a vertex. Let
+\[
+ V_f=\min_{c\in\R}\sqrt{U[f-c]},\quad
+ F_0=\sqrt{U[f]},\quad
+ B_0=(Nd/\pi)\sqrt{D[f]},\quad J_N=J\sqrt{1+2N}.
+\]
+Then
+\begin{equation}
+ V_f\le B_0+
+ \left[J_N+\frac{\sqrt N K}{a\sqrt E}(F_0+V_f)\right]r_0 .
+ \label{intersect}
+\end{equation}
+\end{lem}
+\begin{proof}
+Call a cycle short if every one of its edges has length less than $d$. Take the closed interval between the least and greatest vertex values of $f$ for each short cycle. These intervals intersect pairwise, so all contain a common real number $c$. If there is no short cycle take $c=0$. On a short cycle the continuous function $f$ reaches $c$ somewhere. Cut there and use the Dirichlet inequality on a segment of length at most $Nd$:
+\[
+ \int_C |f-c|^2\le (Nd/\pi)^2\int_C |f'|^2.
+\]
+For a cycle containing long edges its total length is at most $N$ times its long-edge length. The total $U$ mass of these cycles is thus at most $N E_{\mathcal L}$.
+
+On these latter cycles form a comparison function $g$ by keeping $f$ on long edges and interpolating linearly over each remaining run of short edges. Each run has length at most $Nd$ and ends on long edges. Its integral of $g^2$ is at most its length times the sum of the two squared endpoint values. Summing with the cycle weights and using \eqref{longtest} bounds the squared norm of $g$ on all these cycles by $(1+2N)J^2 r_0^2$. Indeed each endpoint is used at most once per cycle and the combined weight of occurrences of any edge is $w_e$. On a run the interpolant minimizes Dirichlet energy at fixed endpoints. Hence $\int|(f-g)'|^2\le\int|f'|^2$, and the Dirichlet inequality applies to $f-g$. The function $g$ is used only on separate copies of the cycles. It need not descend to a graph function.
+
+Put $X=\sqrt{U[f-c]}$. Combining the derivative bounds in squares first, then the comparison function and the constant on the long-edge cycles by the triangle inequality, gives
+\[
+ X\le B_0+J_N r_0+|c|\sqrt{N E_{\mathcal L}},\qquad
+ |c|\sqrt E\le F_0+X .
+\]
+Insert \eqref{longtest0}. If $\sqrt N K r_0/(a\sqrt E)<1$, move its multiple of $X$ to the left and use $V_f\le X$. Otherwise \eqref{intersect} is automatic. This proof never divides by a vertex mass or by the flow of an individual cycle.
+\end{proof}
+
+\subsection{Explicit exclusions}
+Here is a constructive consequence useful even when the topological restrictions are the only information known about a competing model. Choose $D_0,F_*,V_*,r_*$ from the following table, with $w=1-m_*$ and $d_*$ from \eqref{contrast}:
+\begin{equation}
+\begin{array}{c|cccc}
+ &D_0&F_*&V_*& r_*\\\hline
+ \lambda=0 & W & \sqrt{P/8} & \sqrt{wW/8} & w\sqrt W/2\\[2pt]
+ 0<m<m_* & \lambda m & \sqrt{\lambda m}/2 & \sqrt{\lambda d_*/8} & d_*\sqrt{\lambda}/(2\sqrt m)
+\end{array}
+ \label{inputs}
+\end{equation}
+In both cases $D[f]\le D_0$, $F_0\le F_*$, and $r_0\le r_*$ implies $V_f\ge V_*$. For zero cutoff this follows from $D[f]=D[h]\le W$, $\norm f_H^2=P/2$ and
+\[
+ 4V_f^2=4U[h]=H(h,(I-T)h)
+ \ge (1-m_*)W-\sqrt W\,r_0 .
+\]
+For positive cutoff use \eqref{fpos}--\eqref{contrast} and the deviation bound following \eqref{contrast}. With
+\begin{align}
+ d&=\frac{\pi V_*}{2N\sqrt{D_0}}, \qquad
+ r_{\min}=\min\left\{r_*,\
+ \frac{V_*/2}{J_N+\sqrt N K(F_*+V_*)/(a\sqrt E)}\right\}
+ \label{threshold}
+\end{align}
+we have $B_0\le V_*/2$. If there are no two disjoint short cycles, Lemma~\ref{lem:cycle} implies $r_0\ge r_{\min}>0$. To see this directly, when $r_0\le r_*$ divide the rearranged inequality by $J_N+\sqrt N K(F_*+V_f)/(a\sqrt E)$. The quotient increases with $V_f$. Thus
+\begin{equation}
+ \tau-\tau_{\min}\ge \tfrac38 r_{\min}^2\quad\text{or}\quad
+ b_\lambda-b_*\ge (c_0/\lambda) r_{\min}^2
+ \label{exclusion}
+\end{equation}
+in the respective regimes. The constants are conservative. Any smaller $d$ can be used in this argument with the corresponding new $K,J$. As a result, along a bounded-cycle-size optimizing sequence, for every sufficiently small fixed $d>0$ all sufficiently late graphs contain two vertex-disjoint directed cycles with \emph{all} their $t_e<d$.
+
+Every such pair requires at least $2r$ vertices and at least $2r+1$ channels including a connection. To use \eqref{exclusion} for the state lower bound, use $N=2r-1$ on all smaller graphs. For the channel lower bound one can use $N=2r$ when there are at most $2r$ channels. A connected graph with two disjoint cycles needs the additional connection even if it is balanced. This also proves a strict gap for graphs where the carrying cycles all pass through a common vertex, for any bounded cycle size. In both regimes of this section a single finite network cannot attain the unrestricted lower value, since a positive minimum carrying length allows $d$ to be chosen below it.
+
+\section{One bridge suffices at zero cutoff}\label{sec:bridge}
+
+\subsection{Flows and exact calibration}
+Use two disjoint rings, each of $r=2$ or $3$ states, and connect one chosen vertex on each by a single balanced channel of flow $J$ each way. For a two-state ring use \emph{two} labelled channels, each oriented from its own vertex to the next, so their orientations are opposite. Use $0<\eps<1$ and define
+\begin{align}
+ A_\eps&=\operatorname{artanh}(\eps)/\eps,\qquad
+ D_b=\sigma/(2A_\eps),\qquad
+ D_1=qD_b,\quad D_2=(1-q)D_b,\nonumber\\
+ F_i^\pm&=\frac{D_i(1\pm\eps)}{2r\eps^2}
+ \quad\text{on every edge of ring }i,\qquad
+ R_b=D_1^{-1}+D_2^{-1},\quad J=c/R_b .
+ \label{bridge}
+\end{align}
+Assign mass $p_i/r$ to each site on ring $i$ with $p_1=p,\ p_2=1-p$. Rates equal flows divided by departing mass. These choices give stationarity and $\sigma=2D_b A_\eps$. The construction is related to the two triangles of Ref.~\cite{project}, second supplement, Sec.~V. A single bridge breaks the rotational symmetry used there. It changes the cost at nonzero bias, so simply deleting bridges without retuning the masses would give incorrect data.
+
+Let $\omega_j=2\pi j/r$. Put
+\begin{align}
+ G_r&=\sum_{j=1}^{r-1}\frac{\eps^2}{\sin^2(\omega_j/2)+\eps^2\cos^2(\omega_j/2)},\qquad
+ A_r=1-\frac{1}{2/c+1+G_r} .
+ \label{Gr}
+\end{align}
+Then the exact precision is
+\begin{equation}
+ P=\frac1{D_b}+(p-q)^2 R_b A_r .
+ \label{Pbridge}
+\end{equation}
+In fact before adding the bridge the Gram matrix on ring $i$ has Fourier eigenvalues
+\[
+ \frac{D_i}{r}\left[1+\frac{1-\eps^2}{2\eps^2}(1-\cos\omega_j)\right].
+\]
+The diagonal of its inverse is $(1+G_r)/D_i$. The source is uniform on each ring. Adding the bridge changes the matrix by $(J/2)vv^{\mathsf T}$, with $v$ the difference of its two coordinate vectors. The rank-one inverse formula subtracts
+$(p/D_1-(1-p)/D_2)^2/[2/J+(1+G_r)R_b]$
+from $p^2/D_1+(1-p)^2/D_2$, giving \eqref{Pbridge}.
+
+Use $c=x_*=10+6\sqrt3$ and let $\eps_*$ be the unique solution $2A_{\eps_*}/\sigma=P$. Pick
+\begin{equation}
+ 0<q<\left[1+(P\sigma/2-1)(1+c/2)\right]^{-1},\qquad
+ p=q+\sqrt{\frac{P-1/D_b}{R_b A_r}},\qquad 0<\eps\le\eps_*.
+ \label{cal}
+\end{equation}
+Here $A_\eps$ increases strictly from 1 to infinity. Since $A_r\ge 2/(2+c)$ and $D_b\le\sigma/2$, the shift is less than $1-q$ by the chosen bound on $q$. Thus all rates are positive, masses sum to one and the data are exact.
+
+\subsection{Whole-network overlap and a scalar formula}
+Put $\theta=y\operatorname{artanh}\eps$, $\beta=\sqrt{1-\eps^2}$ and
+\begin{equation}
+ h(\theta)=\frac{\eps^2}{1-\beta\cos\theta},\qquad
+ S_r(\theta)=\sum_{j=0}^{r-1} h(\theta+\omega_j),\qquad
+ z=\sqrt{\frac{1-\eps}{1+\eps}} .
+ \label{h}
+\end{equation}
+The tilt eigenvalues before the bridge are $D_i/[rh(\theta+\omega_j)]$. This follows directly from the circulant vertex form, also for the oppositely oriented labelled edges at $r=2$. The fold of $\theta$ modulo $2\pi$ has density $h(\theta)/\eps$ relative to the uniform distribution by the Cauchy characteristic function. In particular $\int h(\theta)\dd\gamma(y)=1$. The bridge now adds $Jvv^{\mathsf T}$. A second application of the rank-one inverse formula gives
+\begin{align}
+ \tau&=\frac1{D_b}+(p-q)^2 R_b B_r,\nonumber\\
+ B_r&=1-\int\frac{h(\theta)^2}{1/c+S_r(\theta)}\,\dd\gamma(y),\qquad
+ \tau=\frac1{D_b}+\left(P-\frac1{D_b}\right)\frac{B_r}{A_r}.
+ \label{Bbridge}
+\end{align}
+The numerator $h^2$ comes from the uniform source on each ring. All modes contribute to the denominator because the bridge attaches at a single site.
+
+The discrepancy from the symmetric two-ring integral in Ref.~\cite{project} has a simple bound. In the absence of the nonconstant terms in $S_r$, the value of $B_r$ would be
+\begin{equation}
+ F_\eps(c)=\int\frac{h}{1+ch}\,\dd\gamma
+  =\frac1c\left(1-\frac1{\sqrt{1+2c+c^2\eps^2}}\right).
+ \label{Fe}
+\end{equation}
+This integral follows by the fold and partial fractions. The difference in the two integrands after subtracting the fraction from one is between zero and $S_r-h$, since $h^2\le(1/c+h)(1/c+S_r)$. Multiplying Poisson kernels or summing their Fourier series yields
+\[
+ \int h(\theta+\omega_j)\,\dd\gamma
+ =\eps\,\frac{1-z^4}{1+z^4-2z^2\cos\omega_j}
+ =\frac{\eps^2}{\sin^2(\omega_j/2)+\eps^2\cos^2(\omega_j/2)} .
+\]
+Therefore
+\begin{equation}
+ F_\eps(c)\le B_r\le F_\eps(c)+G_r,\qquad
+ \lim_{\eps\downarrow0}\frac{B_r}{A_r}
+ =\frac{2+c}{2c}\left(1-\frac1{\sqrt{1+2c}}\right)=\gamma_*
+ \quad(c=x_*).
+ \label{limitBridge}
+\end{equation}
+The approach of $\tau$ to $\tau_{\min}$ is $O_{\sigma,P,r}(\eps^2)$. At $\eps=\eps_*$ we have $p=q$ and $\tau=P$. The calibrated path is continuous. Consequently each interior target occurs on this one fixed graph, by the intermediate value theorem. Bisection needs a sign bracket only. No monotonicity or uniqueness of this sparse path is presumed. For the upper endpoint alone a single ring with total strength $D_b=1/P$ and bias $\eps_*$ suffices by the same circulant formulas. Fewer than $r$ states or channels cannot carry a nonzero stationary current.
+
+\subsection{A closed expression for certified inverse design}
+There is no need for an increasingly fine angular mesh as $\eps$ decreases. With $\xi=z^r$ define
+\begin{align}
+ A&=1+\xi^2+cr\eps(1-\xi^2),&
+ \Delta&=\sqrt{A^2-4\xi^2},&
+ v&=\frac{2\xi^2}{A+\Delta},&
+ W_0&=\frac{3-\eps^2}{2},\nonumber\\
+ L_r&=W_0\frac{1+v}{1-v}
+ +3r\eps\frac{v}{(1-v)^2}
+ +r^2\eps^2\frac{v(1+v)}{(1-v)^3} .
+ \label{ang}
+\end{align}
+All denominators are positive. The required formula is
+\begin{equation}
+ B_r=1-cW_0+\frac{c^2 r\eps(1-\xi^2)}{\Delta}\,L_r.
+ \label{closed}
+\end{equation}
+To derive it, write $h=\eps\sum_{n\in\mathbb Z}z^{|n|}\exp(\ii n\theta)$. Retaining multiples of $r$ gives $S_r=r\eps(1-\xi^2)/(1+\xi^2-2\xi\cos r\theta)$. Thus the inverse of $1/c+S_r$ is
+\[
+ c-\frac{c^2 r\eps(1-\xi^2)}{A-2\xi\cos r\theta}.
+\]
+The fold in \eqref{Bbridge} supplies one additional factor $h/\eps$. The Fourier coefficients of $h^3/\eps$, at frequencies $\pm n$ for $n\ge0$, are
+$z^n(3-\eps^2+3n\eps+n^2\eps^2)/2$.
+For example differentiate the coefficient
+$(\beta/(s+\sqrt{s^2-\beta^2}))^n/\sqrt{s^2-\beta^2}$
+of $1/(s-\beta\cos\theta)$ twice in $s$ at $s=1$ and multiply by $\eps^5/2$. The last denominator has coefficients $(2\xi/(A+\Delta))^n/\Delta$ at $\pm rn$. The three geometric sums give \eqref{closed}. This calculation makes no continuum approximation.
+
+\section{Exponential horizons}\label{sec:exp}
+
+\subsection{Two finite contacts with one bridge}
+For $m<m_*$ the same graph as in \eqref{bridge}, now with independently chosen strengths, suffices. Here is a calibration argument which only requires a small positive connection. At first take the bridge flow $J=0$. Use sufficiently small $\eps>0$ with $k_\eps=1+(k-1)/A_\eps$ and $mk_\eps>1$. Solve \eqref{contacts} with $k_\eps$ in place of $k$ for $t_1,t_2$. Let
+\begin{equation}
+ p=\frac{t_2-m}{t_2-t_1},\quad
+ d_i=\frac{\lambda(1-t_i)}{2t_i},\quad D_i=p_i d_i,\quad
+ p_1=p,\quad p_2=1-p.
+ \label{lowdesign}
+\end{equation}
+Their sum is $D_b=\lambda(k_\eps-1)/2$ and the entropy is exact. The two uncoupled rings give
+\begin{align}
+ g(0)&=\lambda\mu^{\mathsf T}(2C+\lambda M)^{-1}\mu
+     =\sum_i p_i\frac{\lambda}{\lambda+2d_i}=m,\nonumber\\
+ b_\lambda(0)&=\sum_i p_i\left(1-\frac1{\sqrt{1+2c_i+\eps^2c_i^2}}\right),
+ \qquad c_i=\lambda/d_i .
+ \label{uncoupled}
+\end{align}
+For the cost use \eqref{gram} and its rank-one correction. For the other equality use \eqref{Fe} including the uniform killing rate $\lambda$. At zero bridge the formulas denote the continuous limits of the two matrix expressions. We do not use a reducible chain as a competitor.
+
+Keep $p$ fixed, put $D_1'=D_1-\delta$, $D_2'=D_2+\delta$ and turn on the bridge. At $\delta=0$ it strictly lowers $g$ because $d_1>d_2$ and the two constant responses differ. At $J=0$ the derivative of $g$ in $\delta$ is
+\[
+ 2\lambda[(\lambda+2d_1)^{-2}-(\lambda+2d_2)^{-2}]<0 .
+\]
+Thus the required $\delta$ is \emph{negative}. Moving strength into the more strongly driven ring increases the contrast. For every sufficiently small $J>0$ the implicit function theorem gives a root $\delta(J)\to0$ retaining both data exactly. It can also be bracketed on $[-\eta,0]$ for arbitrarily small $\eta>0$ by reducing $J$. All strengths are strictly positive. Since $0\le\lambda\mu^{\mathsf T}(K_y+\lambda M)^{-1}\mu\le1$, dominated convergence justifies the small-bridge limit of $b_\lambda$. Now let $\eps\downarrow0$, choosing $J$ small enough along the sequence. The contacts converge by uniqueness, \eqref{uncoupled} tends to the two-contact value, and \eqref{exclusion} proves minimality.
+
+\subsection{Why a single directed cycle fails at and above the transition}
+Assume $m\ge m_*$, $mk>1$. Along a putative optimizing sequence, the function $f=T\one$ has $0<f\le1$ by the maximum principle applied to $f$ and to $\one-f$, since $H(\one-f)=4U\one$. Equations~\eqref{highconv}, \eqref{fpos} and \eqref{upos} imply
+\begin{align}
+ D[f]&\longrightarrow0,\qquad
+ 4U[f]\longrightarrow\lambda m(1-m)>0,\nonumber\\
+ 4V_f^2&\longrightarrow\lambda(1-m)(mk-1)/(k-1)>0 .
+ \label{highlimits}
+\end{align}
+If there is just one directed simple cycle in the carrying graph, conservation gives common $J_e$ on it, with all other channels balanced. This covers every connected graph of cycle rank one, regardless of attached trees. Let the cycle have at most $N$ edges, total metric length $L$ and common weight $w=E/L$. Along any subsequence with bounded $L$ the periodic Poincar\'e inequality gives $V_f^2\le(L/2\pi)^2D[f]\to0$, a contradiction. If $L\to\infty$, edges of length below one have total potential mass at most $NE/L$ and $f\le1$ there. On any edge of length $d\ge1$, $f''=4f$ gives
+\begin{equation}
+ \int |f'|^2\ge4\,\frac{\sinh(2)-2}{\sinh(2)+2}\int |f|^2 .
+ \label{largeedge}
+\end{equation}
+Indeed about the center the $\cosh$ and $\sinh$ solutions are orthogonal also in derivative energy. The smaller ratio is $4(\sinh(2d)-2d)/(\sinh(2d)+2d)$, increasing in $d$. Thus $U[f]\to0$ along the long cycles, again contradicting \eqref{highlimits}. No compactness of rates was used. This argument includes $m=m_*$ because the first moment excludes any limiting mass at zero under $\rho$.
+
+A connected network with $n$ states and $e$ channels has cycle rank $e-n+1$. Each of the two conventions needs rank at least two in any sequence of bounded size sufficiently near this infimum. Without self-events, a labelled network thus needs at least two states and three channels. A simple graph on at most three states has rank at most one, so at least four states and five edges are needed in that case.
+
+
+\paragraph{A positive exclusion at the transition itself.}
+The preceding argument also gives a computable bound uniform in the rates. Let $a_m=\sqrt{(1-m)/(1+3m)}\le s_*$, $s=\sqrt{(1-t)/(1+3t)}$ and
+$\delta=\int(t-m)^2\,\dd\rho$. The tangent remainder is
+\begin{align}
+ \phi(t)-\phi(m)-\phi'(m)(t-m)
+ &=\frac{(s-a_m)^2[1-3a_m^2-6a_m s]}{2a_m(1+3s^2)}
+ \ge \frac38 t(t-m)^2 .
+ \label{tangenthigh}
+\end{align}
+Use $1-3a_m^2-6a_m\ge0$, $(1-s)/(1+3s^2)=t/(1+s)$ and $|\dd t/\dd s|\le2$. Cauchy--Schwarz with $\int t^{-1}\dd\rho=k$ and $|t-m|\le1$ yields $b_\lambda-\phi(m)\ge 3\delta^2/(8k)$. This remains positive for a separated $\delta$ even though the tangent also touches zero at $m=m_*$.
+
+Define $u=m(1-m)$, $v=(1-m)(mk-1)/(k-1)$, $L_0=4N(k-1)/u$ and $C_2=4(\sinh(2)-2)/(\sinh(2)+2)$. For a single directed cycle with at most $N$ edges,
+\begin{equation}
+ \delta\ge\delta_0=\min\left\{\frac v2,\ \frac{\pi^2 v}{2L_0^2},\ \frac{C_2 u}{16}\right\},\qquad
+ b_\lambda-b_*\ge\frac{3\delta_0^2}{8k}.
+ \label{highgap}
+\end{equation}
+Indeed $D[f]\le\lambda\delta$, $4U[f]=\lambda(u-\delta)$ and $4V_f^2=\lambda(v-\delta)$. For $\delta<v/2$ and $L\le L_0$ use the periodic inequality above. If $L>L_0$, the short edges contribute less than $\lambda u/16$ to $U[f]$ while $U[f]\ge\lambda u/8$ because $v\le u$. Apply \eqref{largeedge} to the rest. This is an exclusion for all simpler models in the final positive-cutoff row of Table~\ref{tab:size} by using $N=2$ in the labelled two-channel case and $N=4$ for simple graphs with at most four channels.
+
+\subsection{Concentrating excess entropy on a rare channel}
+We now meet those smaller counts. Use a uniform ring on $s=2$ sites with opposite labels, or on $s=4$ sites with distinct neighbors. Its edge flows are
+\[
+ F^\pm=\frac{D_b(1\pm\eps)}{2s\eps^2},\qquad J_0=F^+-F^-.
+\]
+In this subsection the base strength $D_b$ varies near $1/P_\lambda$. Choose a forward run of $j=1$ edges for $s=2$ and $j=2$ edges for $s=4$, from vertex 0 to vertex $j$. Add a channel from $j$ to 0 with net stationary current $I>0$ and half-affinity $R>0$. Its flows are $I/(1-\ee^{-2R})$ and $I\ee^{-2R}/(1-\ee^{-2R})$. Increase only the forward flow by $I$ on each of the $j$ run edges. Current conservation and uniform stationary masses are then exact. The entropy equation is
+\begin{equation}
+ \sigma=2D_b A_\eps+2RI
+ +j\left[(J_0+I)\log\frac{F^++I}{F^-}
+              -J_0\log\frac{F^+}{F^-}\right].
+ \label{rare}
+\end{equation}
+Choose a compact interval of positive $D_b$ straddling $1/P_\lambda$ strictly below $\sigma/2$. At every sufficiently small fixed $\eps$, the right side at $I=0$ is below $\sigma$. It increases strictly to infinity, so the solution exists, is continuous in $D_b$ and satisfies $I\le\sigma/(2R)$.
+
+As $R\to\infty$ at fixed bias, $C$ in \eqref{gram} tends uniformly on this strength interval to the ring matrix. The contribution of the rare column is bounded in norm by its traffic, and the changed return flows converge uniformly. The cost tends to $1/D_b$. Consequently for all sufficiently large $R$ the endpoint values straddle $P_\lambda$ and there exists a strength giving exactly this cost. Every such strength tends to $1/P_\lambda$. In the tilt matrix the phase on the rare edge cannot spoil convergence, because its off-diagonal entry has modulus $\sqrt{F_{\rm rare}^+F_{\rm rare}^-}$ tending to zero. The other entries converge pointwise in $y$. Dominated convergence as in \eqref{uncoupled} yields
+\begin{equation}
+ b_\lambda\longrightarrow1-(1+2x+\eps^2x^2)^{-1/2}
+ \quad(R\to\infty),\qquad
+ \lim_{\eps\downarrow0}\lim_{R\to\infty} b_\lambda
+ =1-(1+2x)^{-1/2}=\phi(m).
+ \label{highresult}
+\end{equation}
+A diagonal sequence suffices. The entropy fraction on the rare channel tends in the two limits to $1-2/(\sigma P_\lambda)>0$. The rare flow itself goes to zero. Its return path reuses existing vertices. The construction achieves the appropriate unrestricted infimum only for $x\ge x_*$. For $x<x_*$ the last expression is strictly above the two-contact value.
+
+\begin{cor}[Graph interpretation]\label{cor:top}
+At bounded size, the sharp lower limits require two independent cycles. For zero cutoff and below the positive-cutoff transition they require two vertex-disjoint cycles. A single bridge meets the latter counts, and a chord or an extra label meets the former counts above and at the transition. These statements concern the complete labelled current and full record. Erasing a channel label changes both problems.
+\end{cor}
+
+\section{The answer on a prescribed graph}\label{sec:graph}
+
+A graph here specifies \emph{all} channels, each of which must be assigned strictly positive rates in both directions. A cycle in the undirected graph is simple, with two different parallel channels allowed as a cycle of length two. Let $G$ be connected with cycle rank at least one. The next classification is over all choices of rates on that fixed graph, with both target data imposed exactly. It does not assert the same for a network with specified edge affinities, masses or rate bounds.
+
+\begin{thm}[Fixed graph]\label{thm:graph}
+For any feasible pair $\sigma>0$, $P_\lambda>2/\sigma$ the following are necessary and sufficient.
+\begin{enumerate}
+\item At zero cutoff the unrestricted infimum is approachable on $G$ exactly when it has two vertex-disjoint cycles. When this holds all points in $(\tau_{\min},P)$ are realizable on $G$.
+\item At zero cutoff the upper endpoint $P$ is realizable exactly when every vertex lies on a cycle. Thus to realize the whole half-open interval one needs and suffices to have both graph properties.
+\item At positive cutoff below $x_*$ the criterion for approaching the unrestricted lower infimum is again two vertex-disjoint cycles. At and above $x_*$ it is cycle rank at least two.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The lower-end necessities were proved in Sections~\ref{sec:necessity} and \ref{sec:exp}. We give the fixed-graph sufficiency in detail.
+
+\paragraph{Two disjoint rings.}
+Choose two vertex-disjoint cycles of lengths $r_1,r_2\ge2$. The two-ring analysis above is unchanged for unequal lengths if one replaces $G_r$ and $S_r$ in \eqref{Gr} and \eqref{Bbridge} by their averages with weights $D_i^{-1}/R_b$. These weights are independent of $p$. This follows directly from the two diagonal entries in the rank-one formula. Both nonconstant contributions to the bound \eqref{limitBridge} still vanish for fixed lengths. The small-bridge construction at positive cutoff uses only the two uniform Fourier modes at zero bridge and remains valid.
+
+Replace a single bridge by a shortest path of $h$ channels between the two cycles, with flow $hJ$ in each direction on every path edge. The interiors of this path avoid both cycles. Connect the remaining vertices by a forest rooted on this subgraph, one root per tree, with arbitrary fixed positive balanced flows. For the moment give all vertices outside the cycles zero mass, and leave all unused channels at zero flow. These intermediate objects are only matrices. Eliminating a massless path puts balanced conductances in series, giving effective flow $J$ for the tilt and $J/2$ for the precision matrix. Each tree has constant minimizing extension and makes no change. At positive bridge flow the resulting matrices are nonsingular, including at $\lambda=0$. For the tilt this is uniform in the phase: the two rings have a positive real killing gap at zero phase and the form on moduli at zero phase bounds every phase from below.
+
+Now give the extra vertices arbitrarily small positive total mass, reducing the cycle masses proportionately, and all unused channels arbitrarily small positive balanced flows. Both the precision and the overlap are continuous at the chosen limiting matrices. At zero cutoff the phase integrals are dominated on any compact subinterval of $0<\eps<\eps_*$ with $q$ fixed by the uniform gap just noted. In \eqref{Pbridge} the derivative in $p$ at the calibrated value is $2(p-q)R_b A_r>0$. It stays bounded away from zero on such a compact interval. Exact adjustment of $p$ after the small perturbation therefore gives a continuous nearby calibrated path, by the implicit function theorem or strict local monotonicity on a uniform tube. The entropy is unaffected by changing masses or adding balanced flows. For any target strictly between the endpoints, first choose two internal biases bracketing it strictly, then perturb the entire closed bias interval between them. The target remains bracketed, so it occurs for strictly positive rates on all channels. This proves the first assertion. Below the positive-cutoff transition, use the same perturbation at each fixed small bias and positive bridge flow in \eqref{lowdesign}. The derivative in the transfer of strength is nonzero for small bridges by continuity from $J=0$. This allows exact recalibration before taking each limit.
+
+\paragraph{The upper endpoint.}
+By the equality characterization in Ref.~\cite{project}, first supplement, Sec.~VI, every vertex of an equality network must have positive outgoing excess. Conservation puts each such vertex on a cycle. Conversely, delete bridges only for the purpose of choosing a circulation. Every nonbridge edge belongs to a cycle. A finite sum of signed cycle currents with generic real coefficients is nonzero on every nonbridge edge, since cancellation at any fixed such edge is a proper hyperplane condition. Orient by the signs and denote the resulting currents by $J_e>0$. Normalize $\sum J_e=W_c=1/(P\eps_*)$. Assign
+\[
+ F_e^\pm=\frac{J_e(1\pm\eps_*)}{2\eps_*},
+ \qquad
+ \mu_i=\frac{1}{W_c}\sum_{e:\,i\to j}J_e .
+\]
+The hypothesis makes every $\mu_i$ positive. Bridges get arbitrary positive balanced flows. Entropy is $2W_c\operatorname{artanh}\eps_*=\sigma$. The forward and reverse event rates in the carrying orientation, summed at each site, are $W_c(1\pm\eps_*)/(2\eps_*)$ independently of the site. Thus the constant function reduces both matrices just as on a uniform ring, giving $\tau=P=1/(W_c\eps_*)$. This uses the allowed single cyclic layer. It imposes no divisibility relation between cycle lengths. For example a triangle and square meeting in one vertex can realize the upper endpoint. They cannot approach the lower endpoint. Two disjoint triangles joined by a two-edge path with a degree-two middle vertex have the reverse behavior.
+
+\paragraph{At or above the transition.}
+Choose any base cycle and another simple cycle with $h\ge1$ edges outside the base. Use the base flows of \eqref{rare} with $s$ now equal to the base length. Orient the second cycle, add flow $I$ along it on each shared edge in its directed sense, and give the $h$ new edges the rare-channel flows of \eqref{rare}. The remaining channels receive positive balanced flows. This preserves stationarity. At fixed $\eps$ the change in entropy on shared edges is $O(I)$ with bounded derivative for small $I$, uniformly on the compact strength interval. The new edges contribute $2hRI$. Hence the entropy equation has a small positive root $I=O(1/R)$ continuous in the strength, by strict increase near that root for sufficiently large $R$. This also works when the second cycle has no shared vertices.
+
+Distribute mass $1-\eta$ uniformly on the base, and $\eta>0$ uniformly over any remaining vertices. Use $\eta=0$ if there are none. At fixed masses let the unused balanced flows tend to zero and $R$ to infinity. The matrices with the full positive mass term remain invertible even when the additional vertices become isolated. The scalar $g=\lambda\mu^{\mathsf T}(2C+\lambda M)^{-1}\mu$ then tends to
+\[
+ \eta+\frac{\lambda(1-\eta)^2}{2D_b+\lambda(1-\eta)}.
+\]
+For small $\eta$ the endpoint values of the strength interval still straddle $m$. Exact calibration at positive flows follows by continuity. For the objective, the unused vertices have limiting contribution $\eta$ and the base is a uniform ring with rates divided by $1-\eta$. The tilt integral is dominated by one in the normalized units. Let $\eta\downarrow0$ if needed, then let $\eps\downarrow0$. Equation~\eqref{highresult} follows along a diagonal sequence with all channels present.
+\end{proof}
+
+\section{Finite examples and replication}\label{sec:examples}
+
+\subsection{Bracketing the design}
+Set $(\sigma,P)=(4,0.58)$ and $q=0.15$. Then $\tau_{\min}=0.53712812921102\ldots$. We aim for 1, 10, 25, 50, 75, 90 and 99 percent of the way from this limit to the upper endpoint. For both sizes, \texttt{certify.py} uses Arb balls at 256 bits, checks strict opposite signs at the ends of each bias bracket and evaluates \eqref{cal} over the entire bracket. The largest width is below $10^{-34}$. Table~\ref{tab:mid} gives an example at the midpoint $\tau=0.55856406460551\ldots$. Displayed decimals are rounded. The bracket and continuity guarantee an exact solution. The rows of \texttt{channels.csv} enclose the rates jointly as functions of the bias. Arbitrary independent choices within their intervals need not have the specified data.
+
+\begin{table}[h]
+\centering
+\caption{Two networks for the midpoint. $J$ is the one-way stationary bridge flow, not its rate.}
+\label{tab:mid}
+\begin{tabular}{cccc}
+\toprule
+States & Bias $\eps$ & First ring mass $p$ & Bridge $J$\\
+\midrule
+4 & 0.413198666092 & 0.383600744210 & 4.889267016797\\
+6 & 0.388028120611 & 0.347462892972 & 4.927659346252\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\eps=10^{-12}$ both constructions have
+\[
+ 1.23128\,10^{-25}<\tau-\tau_{\min}<1.23129\,10^{-25}.
+\]
+For $N=3,4,5,6$, Eq.~\eqref{exclusion} gives lower bounds greater than $4.39\,10^{-17}$, $6.04\,10^{-18}$, $1.29\,10^{-18}$ and $3.64\,10^{-19}$, respectively, under its cycle hypothesis. Thus explicit \emph{finite} calibrated examples already separate the minimum state counts and channel counts from all smaller alternatives. Large rates in these examples serve to establish separation. They need not be accessible in an experiment.
+
+\subsection{Bounding the error without time or angle truncation}
+For the exponential examples we take $\lambda=1$. When $x=4$, $\sigma=1$ the two-contact value is $0.65546612938718\ldots$. We use $J=\eps^3$ in these units and bracket $-\delta>0$ in the construction of Sec.~\ref{sec:exp}. At fixed retuned strengths and masses, removing the balanced bridge subtracts a positive semidefinite form from the tilt. Thus \eqref{uncoupled}, evaluated with those \emph{retuned} strengths, bounds $b_\lambda$ from above. At $\eps=10^{-24}$ both examples give $0<b_\lambda-b_*<3.53\,10^{-49}$. The smallest of the four corresponding exclusion bounds for $N=3,4,5,6$ exceeds $8.10\,10^{-20}$.
+
+For the rare return take $\sigma=1/5$ and $R=\eps^{-2}$. The entropy equation is enclosed by interval Newton iteration at each trial strength. The cost then has opposite signs relative to the target at the ends of a strength bracket. To control $b_\lambda$, couple the complete chain and its base ring at the \emph{same} $D_b$ and stationary law. The full rates are the base rates augmented by additional jumps. Use the same base jumps until the first extra event. Under stationarity the expected number of extra jumps up to the independent horizon equals
+\[
+ \lambda^{-1}\big(jI+F_{\rm rare}^++F_{\rm rare}^-\big).
+\]
+This bounds the probability of a discrepancy and hence total variation between the two movie laws. Reversal preserves this distance. Since $b_\lambda$ is one minus total variation from the reversed law for the experiment including duration, the triangle inequality gives
+\begin{equation}
+ b_\lambda\le 1-\left[1+2\lambda/D_b+\eps^2(\lambda/D_b)^2\right]^{-1/2}
+       +2\big(jI+F_{\rm rare}^++F_{\rm rare}^-\big)/\lambda .
+ \label{couple}
+\end{equation}
+At $\eps=10^{-8}$ the excess is below $1.16\,10^{-16}$ for $x=x_*$ and $1.39\,10^{-16}$ for $x=27$ for both sizes. The single-cycle lower bounds in \eqref{highgap} exceed $2.01\,10^{-9}$ in all four comparisons. The reverse flow contains $\exp(-2\,10^{16})$ and remains strictly positive. Standard double precision would turn this into zero. We use 896-bit Arb arithmetic with an arbitrary exponent range for these checks. Results in \texttt{cutoff.json} bound the difference from the infimum. They do not evaluate a tiny difference of two simulated error rates.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=.88\linewidth]{horizons.pdf}
+ \caption{Independent exponential end. (a) The supporting quadratic of \eqref{c0} touches at two distinct arguments. The vertical scale is restricted to the neighborhood of the contacts. (b) Calibrated flows at $x=27$ and fixed $\eps=0.1$ (the curves lie close). The indicated entropy share $17/27$ refers to the further limit $\eps\downarrow0$ after $R\to\infty$.}
+ \label{fig:cut}
+\end{figure}
+
+\subsection{Checks using different formulas}
+The entry point \texttt{verify.py} first checks 22 algebraic identities with SymPy. After both enclosure programs it calls a 1024-bit reader, \texttt{recheck.py}. This reader independently evaluates the principal brackets and excess bounds for 14 targets, 20 small biases, 20 two-contact cases and 28 rare returns. It checks all 15 reported exclusion thresholds as well. It uses an alternative vertex solve for the precision, a second-order Taylor coefficient of a folded resolvent for the area, the upper contact and slope equation for the two-contact law, and bisection of the rare-flow equation. These checks concern specified finite examples. The topology theorem uses the estimates of Secs.~\ref{sec:necessity}--\ref{sec:graph}.
+
+As a separate floating-point check, \texttt{audit.py} recovers stationary probabilities from the saved rate tables. It compares the Gram formula with a current-covariance calculation and integrates the full complex tilt matrix on two angular grids. Over all 14 targets the largest absolute errors are below $9.4\,10^{-15}$ in entropy rate, $5.0\,10^{-15}$ in clock cost and $2.24\,10^{-14}$ in area. It also checks 166 points of the calibrated paths and a separate moderate-parameter sample at positive cutoff. No floating-point mesh is used to infer an exclusion at the scales above.
+
+The NetworkX graph atlas contains 995 connected simple graphs of orders two through seven. Of these 472 have disjoint cycles, 582 have every vertex on a cycle, 400 have both properties and 917 have rank at least two. The two tests at zero cutoff are thus distinct already on small graphs. On the triangle and square meeting at one site, using shares $0.4$ and $0.6$ of $W_c$ on the two rings, direct integration gives $\tau=0.5799999999999997$ with cost $0.5799999999999998$. See \texttt{graphs.csv} and \texttt{audit.json}.
+
+\subsection{Reconstructing a clock from the saved rates}
+
+Sum all rates from state $i$ to state $j$, set the diagonal to give row sums zero and call the resulting generator $Q_{\rm gen}$. Solve $\mu^{\mathsf T}Q_{\rm gen}=0$ with total mass one. Form \emph{separate} stationary flow columns $F$ for all labels, retaining even the parallel pair on a two-site ring. A rounding error in this recovery can make a balanced bridge appear slightly biased. After checking agreement of the two flows within $2\,10^{-10}$, the code restores a common value before folding phases. The input model prescribes exact balance.
+
+Let $B$ in this subsection be the incidence matrix with column $\mathbf e_j-\mathbf e_i$ on the oriented edge $i\to j$, $R=\operatorname{diag}(F_e^++F_e^-)$ and $\mathbf J$ the vector of net flows. To compute the cost independently of the minimization in \eqref{gram}, solve
+\begin{align}
+ (\lambda I-Q_{\rm gen}+\one\mu^{\mathsf T})X
+    &=M^{-1}F-\one{\bf J}^{\mathsf T},\nonumber\\
+ A&=I+B^{\mathsf T}X,\qquad
+ K=A^{\mathsf T}RA+2\lambda X^{\mathsf T}MX .
+ \label{cov}
+\end{align}
+The right side of the first equation is centered. Each column of $X$ is the potential correction for the current that counts one channel with sign. Hence for a vector of increments $d$, $Xd$ is the centered correction, $Ad$ the corrected increments and $d^{\mathsf T}Kd$ the cost before division by $({\bf J}^{\mathsf T}d)^2$. This is the Poisson or resolvent representation of Ref.~\cite{project}, first supplement, Sec.~II. At zero cutoff a gradient current is an endpoint difference and drops out. Choose a matrix $V$ with orthonormal columns spanning $\ker B$ there, or the full identity for $\lambda>0$. Compute
+\begin{equation}
+ d_0=V(V^{\mathsf T}KV)^{-1}V^{\mathsf T}{\bf J},\qquad
+ d=\frac{d_0}{{\bf J}^{\mathsf T}d_0}.
+ \label{readout}
+\end{equation}
+Stationarity implies $B{\bf J}=0$. At zero cutoff $K$ vanishes precisely on gradients because the corrected increments then vanish. At positive cutoff a null vector must have $Xd=0$ and $Ad=0$, hence $d=0$. The compressed solve in \eqref{readout} is therefore nonsingular. The code compares $d^{\mathsf T}Kd$ with the vertex solve and checks a second readout against the full covariance. For the area it sums the two complex off-diagonal terms of every labelled channel, folds the phase using \eqref{h}, and doubles the number of integration nodes. Merging parallel labels before computing $F$, $X$ or the tilted entries would erase the currents of the two-state rings.
+
+\begin{thebibliography}{12}
+\bibitem{project} Project item 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, main text, proofs and supplement on sharpness, research drafts (2026). The accompanying guide links the source files at the original project location.
+\bibitem{sch} J. Schnakenberg, \href{https://doi.org/10.1103/RevModPhys.48.571}{Rev. Mod. Phys. \textbf{48}, 571 (1976)}.
+\bibitem{cycle} P. Pietzonka, A. C. Barato, and U. Seifert, \href{https://arxiv.org/abs/1605.07542}{Affinity- and topology-dependent bound on current fluctuations} (2016).
+\bibitem{fano} A. C. Barato and U. Seifert, \href{https://arxiv.org/abs/1505.03450}{Universal Bound on the Fano Factor in Enzyme Kinetics} (2015).
+\bibitem{hyper} D. M. Busiello and C. E. Fiore, \href{https://arxiv.org/abs/2205.00294}{Hyperaccurate bounds in discrete-state Markovian systems} (2022).
+\bibitem{clock} K. Prech \emph{et al.}, \href{https://arxiv.org/abs/2406.19450}{Optimal time estimation and the clock uncertainty relation for stochastic processes} (2025).
+\end{thebibliography}
+\end{document}

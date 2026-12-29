@@ -1,0 +1,9 @@
+{
+  "precision": 1024,
+  "zero_targets": 14,
+  "zero_limits": 20,
+  "lower_cutoff": 20,
+  "upper_cutoff": 28,
+  "exclusions": 15,
+  "brackets_and_bounds_rechecked": true
+}

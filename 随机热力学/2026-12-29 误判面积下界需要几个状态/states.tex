@@ -1,0 +1,176 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How many states must a stochastic clock have?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+\title{How many states must a stochastic clock have?}
+\date{Research draft for review, December 2026}
+
+\begin{abstract}
+How many states does a Markov network need to make time reversal maximally distinguishable at fixed dissipation and clock precision? We prove that the sharp lower limit on the integrated error requires two vertex-disjoint cycles. Two triangles and one reversible bridge suffice. Four states suffice if parallel channels can be resolved. We give a positive error gap for every smaller network, allowing divergent rates. A random exponential end changes the answer. At a dimensionless clock cost $10+6\sqrt3$ the two cycles can begin to share states. The minimal labelled network then has two states and three channels. We also characterize the graphs realizing every allowed integrated error.
+\end{abstract}
+\maketitle
+
+A stationary molecular machine can serve as a clock by counting net steps. Its trajectories also provide evidence for the direction of time. A complete movie allows the observer to use every waiting time and every jump. If the precision of the best current and the mean rate of entropy production are both fixed, how many internal states are needed to make the arrow of time as easy to read as the laws of stochastic dynamics permit?
+
+Constraints on currents can reveal the number of states in an enzyme cycle, its affinity, or the available network topology \cite{sch,fano,cycle}. Optimizing the readout has led to hyperaccurate currents and to uncertainty relations for time estimation \cite{hyper,clock}. Our question compares the best current with a separate optimal decision on the whole trajectory. Earlier work in this project gives sharp limits for that comparison and a six-state realization approaching the lower one \cite{project}. It leaves open whether a smaller machine can match it.
+
+We find two distinct answers depending on what is observed. On a simple graph six states are necessary. If parallel jumps carry observable labels, four states are necessary and sufficient. A graph test explains the difference and also applies to independent exponential observation times. In the latter case a second regime allows a further reduction in size (Fig.~\ref{fig:net}).
+
+\emph{Two measurements.}---We consider a stationary irreducible continuous-time Markov chain on a finite set of even states. The dynamics is time homogeneous. A channel joins two different states, has positive rates in both directions and counts as one connection. The simple graph allows one channel per unordered pair. In the labelled graph we keep distinct channels between the same pair and retain their identities upon reversal. These identities are known to both measurements.
+
+Write $\mu$ for the stationary law. Orient each channel so that the stationary forward and backward flows $F_e^\pm$ satisfy $J_e=F_e^+-F_e^-\ge0$. Each flow is a rate multiplied by the mass at its source. Write $t_e=\tfrac12\log(F_e^+/F_e^-)$. A jump contributes $\pm2t_e$ to the log likelihood ratio $S_t$ of the movie to its reversal, including the initial and final masses. With equal prior probabilities, the mean entropy production rate and the doubled optimal error are
+\begin{equation}
+ \sigma=2\sum_e J_et_e,\qquad B(t)=\E\min(1,\ee^{-S_t}).
+\end{equation}
+We measure the area $\tau=\int_0^\infty B(t)\,\dd t$. For an independent length $T\sim{\rm Exp}(\lambda)$, given to the classifier, we measure $b_\lambda=\E B(T)$.
+
+The clock accumulates an increment $d_e$ in the positive direction and $-d_e$ in reverse. Its reading $J_t(d)$ has mean $jt$, where $j=\sum_e J_e d_e$. Among all such currents with $j\ne0$ minimize
+\begin{equation}
+ \lim_{t\to\infty}\frac{\Var J_t(d)}{tj^2},\qquad
+ \frac{\E[(J_T(d)-jT)^2]}{j^2\E T}
+ \label{eq:clock}
+\end{equation}
+to define $P$ and $P_\lambda$, respectively. Both have units of time. The second expression uses conditional variance before averaging. The clock itself has no access to the length.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.92\textwidth]{architectures.pdf}
+ \caption{Minimal graphs approaching the unrestricted lower limit. Arrows show net stationary currents. Every channel permits both directions. In (a) and (b) a balanced bridge joins two independently driven rings. Below the transition the same graph also works for an exponential end, with different rates. In (c) and (d) the orange edge carries rare events with large entropy increments. Its return current closes along existing ring edges.}
+ \label{fig:net}
+\end{figure*}
+
+\emph{Minimum size.}---Fix $\sigma>0$ and $P>2/\sigma$ exactly, including at every step of a limiting sequence. The possible areas \cite{project} are
+\begin{align}
+ &\tau_{\min}<\tau\le P,\nonumber\\
+ &\tau_{\min}=2/\sigma+(2\sqrt3-3)(P-2/\sigma).
+ \label{eq:range}
+\end{align}
+We prove the following statements for any prescribed connected graph with freely adjustable positive rates \cite{supp}.
+
+(i) Approach to $\tau_{\min}$ is possible precisely when two cycles have disjoint vertex sets. In that case \emph{every} interior area is attainable. A two-edge cycle uses two distinct labelled channels.
+
+(ii) The right endpoint is attainable precisely when each vertex belongs to some cycle. A single ring suffices if only this endpoint is wanted.
+
+(iii) With $\sigma$ and $P_\lambda>2/\sigma$ fixed, put $x=\lambda P_\lambda$ and $x_*=10+6\sqrt3$. For $x<x_*$ the same disjoint-cycle test governs approach to $\inf b_\lambda$. For $x\ge x_*$ the test becomes cycle rank at least two. A connected graph with $n$ states and $e$ channels has rank $e-n+1$.
+
+In particular, the two graphs in the top row of Fig.~\ref{fig:net} have the fewest states and the fewest channels needed to span the full interval in Eq.~\eqref{eq:range}. The counts need not apply to any one specified interior area. Even an arbitrary number of labelled channels cannot make three states enough for the whole interval.
+
+\emph{Why disjoint cycles?}---A difficulty is that a sequence may have tiny stationary masses, rapidly growing rates and almost reversible currents on the same network. Counting parameters or checking a bounded range of rates cannot exclude it. We outline a quantitative argument.
+
+
+
+Replace each carrying channel by an interval of length $t_e$ with weight $w_e=J_e/2$. Use continuous functions, with a square-integrable derivative on each edge. Introduce the quadratic forms
+\begin{align}
+ D[h]&=\sum_e w_e\int |h'|^2,\qquad
+ U[h]=\sum_{J_e>0}w_e\int |h|^2.
+\end{align}
+A balanced edge contributes only to $D$, with unit length and weight $F_e^+$. The total $U$ mass is $\sigma/4$. This representation integrates out to the original vertex matrices for both measurements \cite{project,supp}. No states are added to the physical chain.
+
+At zero cutoff set $H=D+4U$, $\mathcal T=H^{-1}D$ and $f=H^{-1}\mu$, where $\mu$ is a vertex source. The precision formula gives $\|f\|_H^2=P/2$. Put $h=f-1/\sigma$ and $m_*=(1+\sqrt3)/3$. A useful version of the lower comparison is
+\begin{align}
+ \tau-\tau_{\min}&\ge \tfrac38\|R\|_H^2,\qquad
+ R=(\mathcal T-m_* I)h .
+ \label{eq:loss}
+\end{align}
+It follows by taking real test functions in the tilted inverse for the error area. In a spectral coordinate $t$ of $\mathcal T$, the resulting multiplier is $L(t)=(1+3s^2)/(1+s)$ with $s=\sqrt{(1-t)/(1+3t)}$. Its excess over the minimum is $3(s-2/\sqrt3+1)^2/(1+s)$. The constant component is fixed, and $\|h\|_H^2=W=(P-2/\sigma)/2>0$.
+
+Consequently, as the lower bound is approached, the gradient energy $D[f]$ stays bounded and the contrast satisfies
+\begin{equation}
+ \min_c U[f-c]\longrightarrow (1-m_*)W/4>0.
+ \label{eq:contrast}
+\end{equation}
+But on a carrying interval the same $f$ must obey both
+\begin{equation}
+ f''=4f,\qquad H(g,R)=-4U(g,f-m_*/\sigma)
+\end{equation}
+for every test function $g$ vanishing at the vertices. These requirements are in tension. A small residual favors a constant on the interior, while the differential equation bends a positive solution away from a constant.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.92\textwidth]{calibration.pdf}
+ \caption{One balanced bridge, $\sigma=4$ and $P=0.58$. (a) The four- and six-state paths pass through the same target halfway from $\tau_{\min}$ to $P$ at different biases. The open circle marks the limiting value. (b) The two excesses nearly coincide on logarithmic axes. Horizontal lines give conservative lower bounds for every smaller state count in its own class. At sufficiently small positive bias both examples lie strictly below the appropriate line.}
+ \label{fig:path}
+\end{figure*}
+
+Fix a small length $d>0$. Divide each edge of length at least $d$ into pieces with lengths $L$ between $d$ and $2d$. On each piece test with $\sin(\pi s/L)$ and $\sin(3\pi s/L)$ in the local coordinate $s$. The two equations eliminate the unknown average of the endpoint values. Orthogonality and positivity then bound both the total $U$ mass of these edges and their weighted squared endpoint values by constants times $\|R\|_H^2$. The constants depend on $d$ and the data, independently of the number of channels \cite{supp}.
+
+Decompose the stationary current into positive directed cycle flows. Suppose every simple cycle has at most $N$ edges and no two cycles consisting only of short edges are vertex-disjoint. The intervals between the least and greatest vertex values of $f$ on those cycles intersect pairwise. They therefore contain a common number $c$, even if the cycles have no common vertex. Cut each such cycle where $f=c$. The Dirichlet inequality bounds the norm of $f-c$ by $Nd/\pi$ times the derivative norm. On a cycle containing a long edge, interpolate linearly across the remaining short runs and apply the same inequality to the deviation from the interpolant. The endpoint estimate controls the interpolants. Summing over cycles yields
+\begin{equation}
+ \min_c\sqrt{U[f-c]}\le
+ \frac{Nd}{\pi}\sqrt{D[f]}+C(d,N,\sigma,P)\|R\|_H .
+\end{equation}
+First choosing $d$ small, then taking the residual to zero contradicts Eq.~\eqref{eq:contrast}. Keeping the constants gives a positive gap. In fact both disjoint cycles must eventually be available using only edges with arbitrarily small half-affinities.
+
+
+
+\emph{Reaching the bound.}---Let $r=2$ or $3$ be the ring size. Use a common bias $0<\eps<1$, strengths $D_1=qD_b$, $D_2=(1-q)D_b$ and one balanced bridge with flow $J$ in each direction. Put
+\begin{align}
+ D_b&=\frac{\sigma\eps}{2\operatorname{artanh}\eps},\quad
+ F_i^\pm=\frac{D_i(1\pm\eps)}{2r\eps^2},\nonumber\\
+ R_b&=D_1^{-1}+D_2^{-1},\qquad J=x_*/R_b .
+\end{align}
+Spread mass $p$ uniformly over the first ring and $1-p$ over the second. These stationary flows enforce $\sigma$ exactly. The single bridge breaks rotational symmetry. Its effect on the precision matrix is a rank-one update. Writing $s_j=\sin(\pi j/r)$ and $c_j=\cos(\pi j/r)$, we obtain
+\begin{align}
+ P&=1/D_b+(p-q)^2R_b A_r,\nonumber\\
+ A_r&=1-\left[1+2/x_*+
+ \sum_{j=1}^{r-1}\frac{\eps^2}{s_j^2+\eps^2 c_j^2}\right]^{-1}.
+\end{align}
+For sufficiently small fixed $q>0$ this determines a valid $p\ge q$ throughout $0<\eps\le\eps_*$, where $1/D_b(\eps_*)=P$. The tilted inverse has a related rank-one correction. Combining it with the Cauchy integral for the error gives
+\begin{equation}
+ \frac{\tau-1/D_b}{P-1/D_b}
+ \longrightarrow\frac{2+x_*}{2x_*}\left(1-\frac1{\sqrt{1+2x_*}}\right)
+ =2\sqrt3-3 .
+\end{equation}
+Here $\eps\downarrow0$. At $\eps=\eps_*$ the two rings have identical rates of forward and backward events and $\tau=P$. Continuity fills the interval (Fig.~\ref{fig:path}). A series path can replace the bridge. Small positive masses and additional balanced channels can then be included while adjusting $p$ to keep $P$ exact at interior targets.
+
+For $\tau=P$ every vertex needs outgoing current by the equality condition of Ref.~\cite{project}. Conversely, if every vertex lies on a cycle, choose a circulation nonzero on all nonbridge edges. Give them a common bias and set the mass of each vertex proportional to its outgoing excess. This gives spatially constant total forward and total reverse rates. For example a triangle and a square sharing just one vertex attain this endpoint. They fail the disjoint-cycle test at the other end.
+\emph{When sharing states becomes possible.}---An independent exponential end introduces a second scale. Write $M=\operatorname{diag}\mu$ and replace $D$ by $D+\lambda M$ in $H$ and $\mathcal T$. Put $m=x/(2+x)$ and $k=1+\sigma/\lambda$. In the $D+\lambda M$ inner product the spectral law $\rho$ at the normalized constant satisfies \cite{project,supp}
+\begin{align}
+ \E_\rho t&=m,\quad \E_\rho(1/t)=k,\nonumber\\
+ b_\lambda&\ge\E_\rho\phi(t),\qquad
+ \phi(t)=1-\sqrt{\frac{1-t}{1+3t}}.
+\end{align}
+Below $m_*$ the optimizing law has two distinct contacts $l,u$ in $(0,1)$. A quadratic supporting $t\phi(t)$ gives a loss bounded below by a positive multiple of $\|(\mathcal T-lI)(\mathcal T-uI)\one\|_H^2$. With this residual, $f=\mathcal T\one$ obeys the same local equations as above with $lu$ replacing $m_*/\sigma$. Its limiting contrast is positive. The disjoint-cycle argument therefore still applies. Conversely the two rings can approximate the two contacts. One turns on a small bridge and transfers strength between rings to restore the clock cost without changing $\sigma$.
+
+At and above $m_*$, equivalently $x\ge x_*$, the sharp limit is $\phi(m)$. The optimizing spectral laws converge weakly to a single atom at $m$, with excess reciprocal moment escaping toward zero. Now $D[f]\to0$, while both $U[f]$ and $\min_c U[f-c]$ have strictly positive limits. A single cycle of bounded metric length would lose the contrast by the periodic Poincar\'e inequality. If its length diverges with a bounded number of edges, almost all the weight lies on long edges. There $\int |f'|^2$ controls $\int |f|^2$ since $f''=4f$, contradicting the positive limit of $U[f]$. Thus at least two independent cycles are still needed.
+
+Add a rare return to an existing ring, as in Fig.~\ref{fig:net}(c,d). A half-affinity $R$ and a net flow $I$ contribute entropy $2RI$. Complete the circulation by adding $I$ along the intervening ring edges. Solve the entropy equation for $I$, then adjust the ring strength to fix $P_\lambda$. As $R\to\infty$ and subsequently $\eps\downarrow0$, the rare current vanishes but its share of entropy tends to $1-2/(\sigma P_\lambda)$. This is the mechanism allowing shared vertices. The two-state example would become a reversible process on erasing channel labels. Both the observation convention and the independent random stopping rule are essential to the size statements.
+
+\emph{Finite separation.}---The gap is already visible in exact inequalities on finite networks. Take $\sigma=4$ and $P=0.58$. The limiting area is $0.53712812921102\ldots$. At $q=0.15$ and $\eps=10^{-12}$ the excess of either network in Fig.~\ref{fig:net}(a,b) is below $1.232\times10^{-25}$. With at most three labelled states the excess must exceed $4.39\times10^{-17}$. With at most five simple-graph states it must exceed $1.29\times10^{-18}$. The calculation uses a closed expression for the folded angle integral and interval arithmetic. At moderate rates one can instead target the midpoint of the allowed interval. The required biases are approximately $0.4132$ and $0.3880$, respectively.
+
+On the exponential boundary itself, take $\lambda=1$, $\sigma=1/5$ and $P_\lambda=x_*$. The example with the rare return needs only two labelled states to get within $1.16\times10^{-16}$ of the infimum, while a cycle with two channels must miss it by at least $8.73\times10^{-8}$. Here the entropy per rare jump is $2\times10^{16}$. The extreme rates exhibit the distinction between finite size and finite experimental resources.
+
+The topology tests separate two physical requirements. Two independently driven regions sustain the contrast in the integrated error problem. A rare additional channel can absorb excess dissipation when the random end makes a single spectral value optimal. Neither requirement fixes the minimum size for every particular interior target. That inverse problem is still open.
+
+\begin{thebibliography}{12}
+\bibitem{project} Project item 21, \emph{Current precision and the time needed to distinguish forward from reversed motion}, main text, proofs and supplement on sharpness, research drafts (2026). The accompanying guide links the source files at the original project location.
+\bibitem{supp} See the accompanying \emph{Derivations, minimal networks and checks} for both graph theorems, explicit exclusions, rate calibration and numerical checks.
+\bibitem{sch} J. Schnakenberg, \href{https://doi.org/10.1103/RevModPhys.48.571}{Rev. Mod. Phys. \textbf{48}, 571 (1976)}.
+\bibitem{cycle} P. Pietzonka, A. C. Barato, and U. Seifert, \href{https://arxiv.org/abs/1605.07542}{Affinity- and topology-dependent bound on current fluctuations} (2016).
+\bibitem{fano} A. C. Barato and U. Seifert, \href{https://arxiv.org/abs/1505.03450}{Universal Bound on the Fano Factor in Enzyme Kinetics} (2015).
+\bibitem{hyper} D. M. Busiello and C. E. Fiore, \href{https://arxiv.org/abs/2205.00294}{Hyperaccurate bounds in discrete-state Markovian systems} (2022).
+\bibitem{clock} K. Prech \emph{et al.}, \href{https://arxiv.org/abs/2406.19450}{Optimal time estimation and the clock uncertainty relation for stochastic processes} (2025).
+\end{thebibliography}
+\end{document}
