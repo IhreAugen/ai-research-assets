@@ -1,0 +1,231 @@
+% AI-assisted research draft. No authorship or journal submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How fast can a harmonic trap be opened without infinite variance?},pdfauthor={}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\id}{\mathsf I}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tc}{T_{\rm c}}
+\newcommand{\opt}{^{\rm opt}}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\title{How fast can a harmonic trap be opened without infinite variance?}
+\date{Research draft, December 2026}
+\begin{abstract}
+The exponential average of work gives the correct free energy even when no driving protocol can give it finite variance. For an overdamped particle in a harmonic trap we find the strict time threshold for each moment and the unique minimizing stiffness protocol above it. The solution allows coupled coordinates, rotating axes and endpoint jumps. In one dimension we determine how many constant settings are necessary and how much time they add. At and below the variance threshold the logarithmic free energy estimate still has finite mean squared error. We determine its best large-sample rate and coefficient, allowing the entire protocol to change with sample size. The number of directions reaching the threshold together controls a logarithmic factor in that rate.
+\end{abstract}
+\maketitle
+
+Reduce the stiffness of an equilibrated optical trap by a factor of four. Measure the work $W$ and average $\exp(-W)$ over independent repetitions in thermal units. The answer has the correct expectation at any switching time \cite{Jar}. How much time must we allow if the answer is also to have finite variance?
+
+In units of the initial position relaxation time the duration must \emph{exceed four}. At $T=4.1$ there is a smooth interior drive with two jumps whose normalized second moment is $\sqrt{41}$. At the same duration the drive minimizing mean work gives infinite variance. If the apparatus holds a sequence of fixed settings, three settings are insufficient at $4.1$ and four suffice (Fig.~\ref{f:design}). Repeating a failing protocol more often leaves the variance of the sample average infinite at every finite sample size. The logarithm used to estimate free energy behaves differently.
+
+The distinction between minimizing mean work \cite{SS,Aurell} and improving free energy estimates has motivated numerical optimization of the work exponential \cite{GD} and near-equilibrium design principles \cite{BS}. Adiabatic work-fluctuation bounds address isolated dynamics \cite{XG}. For driven harmonic traps one can calculate work statistics for a given continuous or stepwise protocol \cite{KNP,Chvosta}, including rare-event tails \cite{NE}. We optimize the entire predetermined stiffness history in a single overdamped bath. A reverse conditional integral turns the moment problem into a matrix endpoint problem. This also determines the leading error at fixed duration once the sample size becomes large.
+
+\emph{Experiment.} Let $A,B\succ0$ be the prescribed initial and final stiffness matrices. The position has even coordinates, thermal energy and mobility are one, and $G_t$ is standard Brownian motion. Put
+\begin{align}
+ \dd X_t&=-K(t)X_t\,\dd t+\sqrt2\,\dd G_t,\quad
+ X_0\sim{\cal N}(0,A^{-1}),\nonumber\\
+ W&=\tfrac12\int_{[0,T]}X_t^\top\dd K(t)X_t,\qquad
+ \Delta F=\tfrac12\log\frac{\det B}{\det A}.
+ \label{m:model}
+\end{align}
+The positive symmetric $K$ has bounded variation, with $K(0-)=A$ and $K(T+)=B$. Both endpoint jumps contribute to the work. There is no constraint on the final position law. All protocols are fixed in advance. With $p>1$ and $q=p-1$, let
+\begin{equation}
+ Z=\exp(\Delta F-W),\quad \E Z=1,\quad M_p=\E Z^p .
+\end{equation}
+The relative variance of a single exponential weight is $M_2-1$.
+
+\emph{A sharp boundary.} Some protocol has a finite $M_p$ if and only if
+\begin{equation}
+ \boxed{\ T>\Tc(p)=2\lambda_{\max}(qB^{-1}-pA^{-1})\ } .
+ \label{m:time}
+\end{equation}
+The strict inequality includes the instantaneous quench test at $T=0$. Neither a temporary reversal nor coupling two directions can bypass it.
+
+To see this, reverse the experiment, starting from equilibrium at $B$. The work identity for reversed paths \cite{Crooks} gives $M_p=\ee^{q\Delta F}\E_R\exp(qW_R)$. Conditional on starting the reversed segment from forward time $t$ at $x$, the remaining reverse weight has expectation
+\begin{equation}
+ \exp\left[c(t)+\tfrac q2 x^\top(Y(t)-K(t))x\right].
+\end{equation}
+The backward equation, written as a function of forward $t$, gives $Y(0)=A$, $c(0)=0$ and
+\begin{align}
+ \dot Y&=2p(K-\alpha Y)^2-Y^2/(2p),\nonumber\\
+ \dot c&=q\tr(Y-K),\qquad \alpha=1-1/(2p).
+ \label{m:ric}
+\end{align}
+At stiffness jumps $Y,c$ stay continuous. If $Y$ exists through $T$ and $R_T=pB-qY(T)\succ0$, Gaussian integration gives
+\begin{equation}
+ M_p=\left(\frac{\det B}{\det A}\right)^{p/2}
+ \ee^{c(T)}\sqrt{\frac{\det A}{\det R_T}} .
+ \label{m:moment}
+\end{equation}
+A pole or failure of terminal positivity gives infinity \cite{Notes}. Intermediate forward weights can have infinite expectation at order $p$ while the final moment is finite. For example, quench from 1 to $1/4$, hold for $-2\log(0.9)$ and return to 1. The first jump alone has infinite second moment. The complete $M_2$ is $\sqrt{20/11}$.
+
+The matrix $Y$ stays positive. Writing $X=Y^{-1}$ temporarily, the identity
+\begin{equation}
+ \dot X=\frac{\id}{2p}-2p(KX-\alpha\id)^\top(KX-\alpha\id)
+ \label{m:square}
+\end{equation}
+gives an upper bound on the growth in every direction. Thus $Y(T)\succeq G_T^*$, where $G_t^*=(A^{-1}+t\id/(2p))^{-1}$. We need $R_0=pB-qG_T^*\succ0$, equivalent to Eq.~\eqref{m:time}. The protocol $K=\alpha G_t^*$ realizes the maximal growth. The protocol minimizing the whole moment must also account for $c(T)$.
+
+\begin{figure*}[t]
+ \centering\includegraphics[width=.96\textwidth]{design.pdf}
+ \caption{Opening a trap from 1 to $1/4$. (a) At $T=4.1$ the mean-work optimum has no finite second exponential moment. The green curve attains $M_2=\sqrt{41}$. The four holds at stiffnesses $(0.678,0.565,0.476,0.404)$ for durations $(0.851,0.961,1.078,1.210)$ give $M_2\simeq23.76$. All three procedures include the work of reaching the final stiffness. (b) The time must lie strictly above the indicated boundary for the chosen number of holds. The dashed line is the unrestricted threshold.}
+ \label{f:design}
+\end{figure*}
+
+\emph{The minimizing drive.} For $T>0$ strictly above the threshold, set
+\begin{align}
+ d&=2p/T,\quad C=A+d\id,\quad N_0=C^{1/2}R_0 C^{1/2},\nonumber\\
+ F&\succ0,\qquad pF^2+dF=N_0,\nonumber\\
+ U&=C^{-1/2}(d\id+F)C^{-1/2},\nonumber\\
+ H&=(U^{-1}-\id)/T .
+ \label{m:recipe}
+\end{align}
+Solving for $F$ requires only a positive matrix square root. Write $L_t=\id+tH$ and $P=A-2pH$. The optimal interior stiffness and the minimum are
+\begin{align}
+ K_p(t)&=L_t^{-1}\big[A-H+(2p-1)tH^2\big]L_t^{-1},\label{m:opt}\\
+ M_p\opt&=\left(\frac{\det B}{\det A}\right)^{p/2}
+  (\det L_T)^p\sqrt{\frac{\det A}{\det P}} .
+ \label{m:value}
+\end{align}
+The drive jumps from $A$ to $A-H$ and from $B+HL_T^{-1}$ to $B$. Between the jumps it stays positive definite even when $A$ and $B$ do not commute.
+
+Here is a proof of global optimality. For an arbitrary finite competitor define $J=Y-K$, $\dot L=JL$, $L(0)=\id$. Then
+\begin{align}
+ c(t)&=q\log\det L(t),\nonumber\\
+ L^\top Y L&=A+2p\int_0^t\dot L^\top\dot L\,\dd s.
+ \label{m:line}
+\end{align}
+At fixed $V=L(T)^{-1}$ the integral is bounded below in matrix order by using the straight line from $\id$ to $V^{-1}$. Thus
+\begin{equation}
+ Y(T)\succeq G_T^*+(V-dC^{-1})^\top C(V-dC^{-1}).
+\end{equation}
+We therefore maximize $(\det V)^{2q}\det R_T$ in Eq.~\eqref{m:moment}. Setting $S=C^{1/2}VC^{1/2}$ reduces the upper bound on this quantity to
+\begin{equation}
+ (\det S)^{2q}\det[N_0-q(S-d\id)^\top(S-d\id)]
+\end{equation}
+up to a fixed multiplier, with positive bracket. In an eigenbasis of $N_0$ write $\nu_i$ for its eigenvalues and $x_i$ for the lengths of the columns of $S$. Hadamard's inequality on both determinants gives the upper bound
+\begin{equation}
+ \prod_i x_i^{2q}[\nu_i-q(x_i-d)^2] .
+\end{equation}
+Each factor has its unique maximum at $x_i=d+w_i$ with $p w_i^2+d w_i=\nu_i$, $w_i>0$. Alignment of column $i$ with basis vector $i$ is necessary and sufficient for equality there. This fixes $V=U$. The straight line $L_t$ is positive definite and $P=C^{1/2}F(d\id+F)^{-1}C^{1/2}\succ0$. Substitution gives $Y=L_t^{-1}(A+2ptH^2)L_t^{-1}$, $R_T=UPU$ and Eqs.~\eqref{m:opt}--\eqref{m:value}. Equality throughout fixes the interior protocol almost everywhere. The same infimum holds with continuous ramps of unrestricted speed, by approximating the endpoint jumps \cite{Notes}.
+
+\emph{A scalar experiment.} Write $A=a$, $B=b$, $H=g$. The terminal condition gives $b(1+Tg)^2=a-2g+2qTg^2$, hence
+\begin{align}
+ g&=\frac{a-b}{1+bT+\sqrt{1+abT(T-\Tc)}},\nonumber\\
+ K_p(t)&=\frac{a-g+(2p-1)tg^2}{(1+gt)^2}.
+ \label{m:scalar}
+\end{align}
+For $a=1$, $b=1/4$, $p=2$ and $T>4$, $g=1/T$. The optimal $M_2$ is $\sqrt{T/(T-4)}$. Its divergence has exponent $1/2$. In several dimensions the exponent is half the multiplicity of the top eigenvalue in Eq.~\eqref{m:time}, at a positive critical time \cite{Notes}.
+
+For comparison, write $s(t)=\sqrt{\E X_t^2}$ in one dimension. Minimizing mean work gives a straight line in $s$ \cite{SS}. For the example in Fig.~\ref{f:design}, $s=1+ht$ and
+\begin{equation}
+ K_{\rm mean}=s^{-2}-h/s,\qquad
+ (1+hT)^2+8h(1+hT)=4 .
+\end{equation}
+Its mean dissipated work is about $0.12894$, compared with $0.13390$ for $K_2$. This small saving entails a divergent second moment. Indeed $x=1/Y$ obeys $\dot x=1/4-4(Kx-3/4)^2$ and finiteness requires $x(T)>2$. At $T=4.1$ we must have
+\begin{align}
+ 39/40+t/4&<x(t)\le1+t/4,\nonumber\\
+ \int_0^T(Kx-3/4)^2\,\dd t&<1/160.
+\end{align}
+On eight equal time intervals the first inequality and $0.1319<h<0.132$ give a rational lower bound exceeding $0.007641$ for the integral with $K_{\rm mean}$ \cite{Notes}. This exceeds $1/160$.
+
+\emph{How many settings?} Suppose $x_f=q/(pb)>x_0=1/a$. The apparatus holds at most $n$ constant stiffnesses for independently chosen durations. A successful experiment must first reach $x_f$ and then exceed it. On a hold of stiffness $k$ the state evolves according to
+\begin{equation}
+ \dot x=f(kx),\qquad f(y)=2p(1-y)(y-q/p).
+\end{equation}
+To increase $x$ from $u$ to $v$ in finite time, $q/p<ku<kv<1$. Hence $x_f/x_0<(p/q)^n$ is necessary. It is sufficient for some finite time by choosing equal ratios. A temporary decrease cannot help, since keeping only the parts of holds which raise the running maximum preserves the increase and saves time.
+
+For feasible ratios, minimize the sum of times
+\begin{equation}
+ \sum_{i=1}^n D(x_{i-1},x_i),\quad
+ D(u,v)=\min_{q/(pu)<k<1/v}\int_u^v\frac{\dd x}{f(kx)}
+ \label{m:holds}
+\end{equation}
+with $x_n=x_f$. The stiffness minimum is unique by strict convexity. With $h_0=1/f$ it satisfies $\int_{ku}^{kv}y h_0'(y)\dd y=0$. Therefore $ku<\alpha<kv$ and $kv$ increases strictly with $v/u$. The derivative of $D(1,r)$ is $h_0(k r)$ at the minimizing $k$, strictly increasing in $r$. Since $D(u,v)=uD(1,v/u)$, Eq.~\eqref{m:holds} is convex in the nodes. Equality in convexity forces identical ratios throughout. Each additional allowed hold improves the time strictly by splitting an interval. At a free node,
+\begin{equation}
+ k_i x_i+k_{i+1}x_i=2\alpha .
+\end{equation}
+Together with the integral condition this determines a unique decreasing stiffness sequence by scalar bisection \cite{Notes}.
+
+Denote the resulting arrival time by $T_n$. The exact criterion is $T>T_n$ because extending only the last hold increases $x$ strictly. For $a=1$, $b=1/4$, $p=2$, no single hold suffices. The next three boundaries are $4.4150424$, $4.1684534$ and $4.0920678$ to the precision shown. The settings of Fig.~\ref{f:design} are checked directly with rational intervals.
+
+For large $n$, a simple scheduling rule follows. A short increment $\delta$ from $u$ costs $2p\delta$ plus
+$(2p)^3\alpha^2\delta^3/(12u^2)$ to leading order in the excess time. Thus nearly uniform spacing in $x^{1/3}$ is efficient. In fact \cite{Notes}
+\begin{align}
+ T_n&=\Tc+C_2/n^2+O(n^{-4}),\nonumber\\
+ C_2&=\tfrac94(2p)(2p-1)^2(x_f^{1/3}-x_0^{1/3})^3 .
+\end{align}
+The extra time controls the size of the moment close to the boundary. For $T=T_n+\eps_n$ with $\eps_n\downarrow0$, the best $n$-hold value satisfies
+\begin{equation}
+ \sqrt{\eps_n}\,M_{p,n}\opt(T)
+ \longrightarrow (b/a)^{p/2}(a x_f)^q\sqrt{2pa x_f^2/q}.
+ \label{m:window}
+\end{equation}
+Indeed $x(T)-x_f\le\eps_n/(2p)$ and extending the last hold achieves this bound asymptotically. Equation~\eqref{m:square} forces every finite competitor to approach the maximal-growth path, so $c(T)\to q\log(a x_f)$ uniformly. This determines Eq.~\eqref{m:window} by the terminal precision. At $T=4+2/n^2$ in the example, the discrete minimum divided by $n$ tends to $2.63149$ and the continuous one divided by $n$ tends to $\sqrt2$.
+
+\emph{The error after taking a logarithm.} The free energy error for $N$ independent repetitions is $-\log S_N$, with $S_N=N^{-1}\sum_i Z_i$. Its bias $b_N$ and mean squared error $e_N$ are finite for every fixed protocol and every $N$. How small can they be made, allowing a different predetermined protocol at each sample size?
+
+Let $\rho$ be the supremum of orders admitting a finite moment. From Eq.~\eqref{m:time} it is the reciprocal of the largest generalized eigenvalue of the pair
+\begin{equation}
+ (B^{-1}-A^{-1},\ B^{-1}+T\id/2)
+\end{equation}
+when positive, and infinity otherwise. For $\rho>2$ the best limits of $N b_N$ and $N e_N$ are $(M_2\opt-1)/2$ and $M_2\opt-1$, attained by $K_2$. At $\rho\le2$ let $h$ denote half the multiplicity of this eigenvalue and define
+\begin{equation}
+ C_*=\lim_{p\uparrow\rho}
+ \frac{(\rho-p)^h M_p\opt}{\rho\Gamma(h)} .
+\end{equation}
+This constant is positive and finite. For $1<\rho<2$ the separate infima obey
+\begin{align}
+ \inf_K b_N &\sim \frac{\pi C_*}{|\sin(\pi\rho)|}
+ N^{1-\rho}(\log N)^{h-1},\nonumber\\
+ \inf_K e_N &\sim 2[\psi(\rho)+\gamma_{\rm E}]\inf_K b_N ,
+ \label{m:err}
+\end{align}
+with $\psi$ the digamma function and $\gamma_{\rm E}$ Euler's constant. At the threshold $\rho=2$,
+\begin{equation}
+ \inf_K e_N\sim 2\inf_K b_N\sim
+ \frac{2 C_*}{h}\frac{(\log N)^h}{N}.
+ \label{m:threshold}
+\end{equation}
+Both leading constants are attained by the limiting drive $K_\rho$ obtained from Eq.~\eqref{m:opt}. For example at $T=4$ with $a=1$, $b=1/4$, $K_\rho(t)=3/(4+t)$ and $C_*=1/\sqrt{6\pi}$. The best mean squared error is asymptotic to $4\sqrt{\log N}/(\sqrt{6\pi}\,N)$.
+
+To explain the role of the multiplicity, diagonalize $-2W$ in the Gaussian inputs. A mode with coefficient $s$ contributes the independent mean-one factor $\sqrt{1-s}\exp(sG^2/2)$ with $G$ a standard normal. At order $\rho$, test the Gaussian precision along paths $v$ satisfying $(2\rho-1)\dot v=Kv$ with $v(T)\in\ker R_0$. Integration by parts makes the quadratic form nonpositive on this entire subspace \cite{Notes}. Thus every admissible drive has at least $2h$ modes with $s\ge1/\rho$. The limiting optimizer has exactly $2h$ such modes, all at equality. Their sum of squares gives
+\begin{equation}
+ \pr(Z>z)\sim C_* z^{-\rho}(\log z)^{h-1}.
+\end{equation}
+The logarithmic factor survives the sample average.
+
+For a fixed law the bias and fluctuations follow from Laplace integrals \cite{ZW,Notes}. For instance, if $\phi(t)=\E\exp(-tZ)$, then
+\begin{equation}
+ b_N=\int_0^\infty\big[\phi(t/N)^N-\ee^{-t}\big]\,\frac{\dd t}{t}.
+\end{equation}
+Taking a fixed-law limit alone would leave open improvements from changing the schedule with $N$. For this stronger claim, the unavoidable modes allow a common independent gamma contribution to $\log Z$ to be separated for every design. Any schedule matching the proposed rate obeys a bound on $\E[(Z\wedge N)^2]$ from the positive Laplace integrals. This controls the remaining factor. Its limiting $\rho$ moment is bounded below by the optimal moments at orders approaching $\rho$ from below. The detailed argument also covers the finite-variance regime \cite{Notes}.
+
+The strict time threshold therefore separates two experimental decisions. Above it, minimizing the variance of the weight also gives the best leading error of the logarithm. At and below it, the drive obtained at the largest possible moment index controls that error even though the variance remains infinite. These statements concern asymptotic errors of independent one-way estimates. Finite sample corrections can be substantial, and imposing feedback, a fixed slew rate or a final equilibrium law would change the control problem.
+
+\begin{thebibliography}{12}
+\raggedright
+\bibitem{Jar} C. Jarzynski, \href{https://doi.org/10.1103/PhysRevLett.78.2690}{Phys. Rev. Lett. \textbf{78}, 2690 (1997)}.
+\bibitem{SS} T. Schmiedl and U. Seifert, \href{https://doi.org/10.1103/PhysRevLett.98.108301}{Phys. Rev. Lett. \textbf{98}, 108301 (2007)}.
+\bibitem{Aurell} E. Aurell, C. Mej\'ia-Monasterio, and P. Muratore-Ginanneschi, \href{https://doi.org/10.1103/PhysRevLett.106.250601}{Phys. Rev. Lett. \textbf{106}, 250601 (2011)}.
+\bibitem{GD} P. Geiger and C. Dellago, \href{https://doi.org/10.1103/PhysRevE.81.021127}{Phys. Rev. E \textbf{81}, 021127 (2010)}.
+\bibitem{BS} S. Blaber and D. A. Sivak, \href{https://doi.org/10.1063/5.0033405}{J. Chem. Phys. \textbf{153}, 244119 (2020)}.
+\bibitem{XG} G. Xiao and J. Gong, \href{https://doi.org/10.1103/PhysRevE.92.022130}{Phys. Rev. E \textbf{92}, 022130 (2015)}.
+\bibitem{KNP} C. Kwon, J. D. Noh, and H. Park, \href{https://doi.org/10.1103/PhysRevE.88.062102}{Phys. Rev. E \textbf{88}, 062102 (2013)}.
+\bibitem{Chvosta} P. Chvosta, D. Lips, V. Holubec, A. Ryabov, and P. Maass, \href{https://doi.org/10.1088/1751-8121/ab95c2}{J. Phys. A \textbf{53}, 275001 (2020)}.
+\bibitem{NE} D. Nickelsen and A. Engel, \href{https://doi.org/10.1140/epjb/e2011-20133-y}{Eur. Phys. J. B \textbf{82}, 207 (2011)}.
+\bibitem{Crooks} G. E. Crooks, \href{https://doi.org/10.1103/PhysRevE.60.2721}{Phys. Rev. E \textbf{60}, 2721 (1999)}.
+\bibitem{Notes} See the accompanying \emph{Proofs and reproducibility checks} for the conditional integral, optimization, time expansion, uniform statistical bounds and numerical tests.
+\bibitem{ZW} D. M. Zuckerman and T. B. Woolf, \href{https://doi.org/10.1023/B:JOSS.0000013961.84860.5B}{J. Stat. Phys. \textbf{114}, 1303 (2004)}.
+\end{thebibliography}
+\end{document}

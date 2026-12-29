@@ -1,0 +1,721 @@
+% Research draft. Compile in this directory with tectonic -X compile --untrusted switch_proofs.tex.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{amsthm,booktabs,xcolor,graphicx}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Exponential work in a harmonic trap. Proofs and reproducibility checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\id}{\mathsf I}
+\newcommand{\transpose}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cl}[1]{\left(#1\right)}
+\newcommand{\Min}{M_p^{\rm opt}}
+\newcommand{\Crit}{T_{\rm c}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\begin{document}
+\title{Exponential work in a harmonic trap\\Proofs and reproducibility checks}
+\date{Research draft, December 2026}
+\begin{abstract}
+These notes derive a sharp time condition, an optimal stiffness protocol and the best leading error of the logarithmic free energy estimate. They also give an exact design rule when only finitely many constant settings can be held. The work includes both endpoint jumps. None of the lower bounds assumes a monotone protocol, simultaneous diagonalization or a bound on the allowed total variation uniform over experiments. The scalar example and the associated four-setting design are checked with rational arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Setup and results}\label{s:setup}
+
+A particle with $m$ even position coordinates is coupled to one bath. Thermal energy and mobility are one. Write $\id$ for the identity and use $\succ$ for strict positive definiteness. An admissible control on $[0,T]$ has deterministic symmetric positive definite stiffness $K$ of bounded variation, with prescribed $K(0-)=A\succ0$, $K(T+)=B\succ0$. Use one-sided values at jumps. Values at individual interior points do not affect the experiment. The BV measure includes both endpoint changes. We allow as large a finite total variation as desired, with no common bound. We prescribe no final particle law. The experiment, work and dimensionless free energy difference are
+\begin{align}
+ \dd X_t&=-K(t)X_t\,\dd t+\sqrt2\,\dd G_t,\qquad X_0\sim {\cal N}(0,A^{-1}), \nonumber\\
+ W&=\tfrac12\int_{[0,T]} X_t\transpose\,\dd K(t)\,X_t,\qquad
+ \Delta F=\tfrac12\log\frac{\det B}{\det A}.
+ \label{p:model}
+\end{align}
+$G$ is independent standard Brownian motion. The integral means the pathwise sum of scalar Lebesgue--Stieltjes integrals. In particular an instantaneous change costs half the change in the stiffness quadratic form at the current position. For a fixed mobility $\mu\succ0$ with diffusion $\mu$ and drift $-\mu KX$, transform the position by $\mu^{-1/2}$ and all stiffnesses by congruence with $\mu^{1/2}$. This leaves $W$ and $\Delta F$ unchanged.
+
+For $p>1$ put $q=p-1$, $Z=\exp(\Delta F-W)$ and $M_p=\E Z^p$. Jarzynski's equality gives $\E Z=1$ \cite{Jar,Crooks}. The single-trajectory relative variance of $\exp(-W)$ is $M_2-1$. Section~\ref{s:condition} gives an exact test for an arbitrary protocol. Sections~\ref{s:time} and \ref{s:opt} optimize over all protocols. Section~\ref{s:example} separates the result from mean-work minimization. Sections~\ref{s:finite}--\ref{s:window} treat scalar instruments with finitely many holds. Sections~\ref{s:tail}--\ref{s:lower} concern the bias and mean squared error of $-\log \overline Z_N$ for $N$ independent runs. Section~\ref{s:checks} gives the checks. The estimator uses the original one-way exponential weights throughout.
+
+\section{A conditional calculation that permits infinite intermediate moments}\label{s:condition}
+
+For a prescribed time-dependent trap, Gaussian integration and Riccati equations are useful tools \cite{KNP,Chvosta}. There is a domain issue if one normalizes a weighted density after every step. A later positive work jump can suppress the very paths that caused an earlier divergence.
+
+\begin{lem}[Terminal test]\label{l:cond}
+Let $Y(0)=A$, $c(0)=0$ and solve the following absolutely continuous equations up to their maximal time,
+\begin{align}
+ \dot Y &=2pK^2-(2p-1)(KY+YK)+2qY^2,\qquad
+ \dot c=q\,\tr(Y-K),\label{p:ric}\\
+ R_T&=p B-qY(T).\nonumber
+\end{align}
+$Y$ is positive definite as long as it exists. If the solution exists through $T$ and $R_T\succ0$, then
+\begin{equation}
+ M_p=\left(\frac{\det B}{\det A}\right)^{p/2}
+        \ee^{c(T)}\sqrt{\frac{\det A}{\det R_T}} .
+ \label{p:moment}
+\end{equation}
+Otherwise $M_p=+\infty$. No condition on $pK(t)-qY(t)$ in the interior is needed.
+\end{lem}
+
+\begin{proof}
+First we establish the change of measure with the endpoint convention in Eq.~\eqref{p:model}. Start Brownian motion with infinitesimal covariance $2\id$ from Lebesgue measure, a reversible sigma-finite reference. The drift part of the forward log density is
+\begin{equation}
+ -\tfrac12\int (KX)\transpose\dd X
+ -\tfrac14\int |KX|^2\dd t
+ =
+ -\tfrac14\left(X_T\transpose B X_T-X_0\transpose A X_0-2W-2\int\tr K\,\dd t\right)
+ -\tfrac14\int |KX|^2\dd t .
+\end{equation}
+The stochastic integral on the left is in the It\^o convention. The equality follows by the product rule for $X_iX_j$ against deterministic BV functions, valid also for a singular continuous part. Reverse the schedule and start at equilibrium for $B$. On the reversed path the endpoint difference and $W$ both change sign, while the last two time integrals are invariant. Including the initial Gaussian densities gives $\dd P_F/\dd(P_R\circ\theta)=\exp(W-\Delta F)$, with $\theta$ path reversal. Thus
+\begin{equation}
+ M_p=\ee^{q\Delta F}\E_R\exp(q W_R).
+ \label{p:reverse}
+\end{equation}
+This identity holds for extended nonnegative expectations. All drift changes used here have bounded deterministic linear coefficients on the interval under consideration. For clarity, stop the stochastic exponential when the position exits a ball. The changed drift has at most linear growth uniformly in the stopping radius. The usual second-moment estimate for the supremum, by the Brownian maximal inequality and Gronwall's bound, is $C(1+|x|^2)$ from each fixed $x$. The exit probabilities under the stopped measures tend to zero. The unstopped exponential is therefore a true martingale. This argument also applies below.
+
+Fix a terminal forward time $t$ at which the solution is bounded on $[0,t]$. Start the reverse run at $x$ with the current stiffness $K(t)$, including a jump from the indicated side if present. Its continuation toward $A$ satisfies
+\begin{equation}
+ h(t,x)=\E_{R,x}\exp(q W_{t\to 0})
+   =\exp\left(c(t)+\tfrac q2 x\transpose[Y(t)-K(t)]x\right).
+ \label{p:conditional}
+\end{equation}
+Indeed $h(0-,x)=1$. Along the reverse trajectory at elapsed time $s$, multiply $h(t-s,X_s)$ by the weight accumulated through $s$. In the logarithm the terms containing $\dd K$ cancel, including the jumps and any singular part. If $J=Y-K$, the remaining drift vanishes in the product precisely for $\dot c=q\tr J$ and $\dot Y=-(JK+KJ)+2qJ^2$. This is Eq.~\eqref{p:ric}. After dividing by its initial value the product is a stochastic exponential with integrand $\sqrt2\,q J(t-s)X_s$, hence has mean one by the stopping argument. At $t=T+$ the initial reverse Gaussian gives the precision $B-q(Y(T)-B)=R_T$. Integrating over it proves Eq.~\eqref{p:moment}. A negative or zero eigenvalue makes that integral infinite.
+
+For positivity put $L(0)=\id$, $\dot L=JL$. The determinant of $L$ is strictly positive. Since $\dot Y=-(JY+YJ)+2pJ^2$, we have
+\begin{equation}
+ L(t)\transpose Y(t)L(t)=A+2p\int_0^t \dot L(s)\transpose\dot L(s)\,\dd s,
+ \qquad c(t)=q\log\det L(t).
+ \label{p:energy}
+\end{equation}
+This proves positivity. Suppose now that the solution has a pole at $t_0\le T$. Local existence and continuation for the integral equation follow from boundedness of $K$ and local Lipschitz continuity in $Y$. With $u=1+\|Y\|$ in operator norm, $|\dot u|\le C u^2$ almost everywhere. Integration toward times of unbounded norm gives $u(t)\ge 1/[C(t_0-t)]$. Positivity then forces $c(t)\to+\infty$. In the full reverse run, split at the time corresponding to forward $t\uparrow t_0$, avoiding jumps. On a prefix staying within a fixed ball, the already accumulated work is bounded by a constant depending on the ball and total variation. The continuation in Eq.~\eqref{p:conditional} is bounded below there by $\exp(c(t)-C')$. The prefix event has probability at least the positive probability of staying in that ball for the whole experiment, taking a sufficiently large ball. Equation~\eqref{p:reverse} is infinite.
+\end{proof}
+
+For an explicit check take $A=B=1$, a quench to $k=1/4$, a hold of length $\tau$ and a return to 1. The squared weight just after the first jump has infinite expectation. Write $d=\exp(-\tau/2)$. The joint covariance of $(X_0,X_\tau)$ has entries $1,\sqrt d,4-3d$ on its upper triangle. The determinant in the final second-moment integral is $1-\frac92(1-d)$. The two work increments have opposite signs, so the initially positive direction of the precision stays positive and the determinant decides finiteness. At $d=9/10$ the final $M_2=\sqrt{20/11}$. At $d=3/4$ the terminal precision is negative and at $d=1/2$ even the conditional integral has reached a pole.
+
+\section{The strict time boundary}\label{s:time}
+
+\begin{thm}[Feasibility]\label{t:time}
+For $T>0$ there exists an admissible protocol with $M_p<\infty$ exactly when
+\begin{equation}
+ T>\Crit(p)=2\lambda_{\max}(q B^{-1}-p A^{-1}).
+ \label{p:time}
+\end{equation}
+If $T=0$, the quench has finite moment exactly for $pB-qA\succ0$, also equivalent to Eq.~\eqref{p:time}. For $T>0$ the infimum of feasible durations is $\max(0,\Crit(p))$.
+\end{thm}
+\begin{proof}
+Let $\alpha=(2p-1)/(2p)$, $X=Y^{-1}$ in this calculation only, and $G_t=(A^{-1}+t\id/(2p))^{-1}$. This $X$ is a deterministic matrix and will be written $x$ in the scalar design problem. Completing a square gives
+\begin{align}
+ \dot Y&=2p(K-\alpha Y)^2-Y^2/(2p),\nonumber\\
+ \dot X&=\id/(2p)-2p(KX-\alpha\id)\transpose(KX-\alpha\id).
+ \label{p:square}
+\end{align}
+Thus $Y(T)\succeq G_T$. From Lemma~\ref{l:cond} finiteness requires $R_0=pB-qG_T\succ0$. Inverting positive matrices reverses their order, giving Eq.~\eqref{p:time}. The control $K=\alpha G_t$ on the open interval makes $Y=G_t$ identically. Its endpoint jumps are included, so the terminal test proves sufficiency. The same Gaussian integral at $T=0$ gives the quench condition. A singular $R_0$ cannot yield a strictly positive $R_T$.
+\end{proof}
+
+The maximum possible moment index, defined as the supremum of exponents $p>1$ for which some $M_p$ is finite, is
+\begin{equation}
+ \rho=\left[\lambda_{\max}\left(D^{-1/2}(B^{-1}-A^{-1})D^{-1/2}\right)\right]^{-1},
+ \qquad D=B^{-1}+\tfrac T2\id ,
+ \label{p:index}
+\end{equation}
+with value $+\infty$ if the largest eigenvalue is nonpositive. The index exceeds 1 since $D-(B^{-1}-A^{-1})\succ0$. A finite $\rho$ cannot be included in the moment domain. Section~\ref{s:tail} constructs one protocol simultaneously finite at all orders strictly below it. The same supremum and the same infima of finite moments hold if controls are required to be continuous with prescribed endpoints but have no common speed bound. Indeed the piecewise smooth constructions can be joined to the endpoints by linear ramps of vanishing duration. In Eq.~\eqref{p:ric}, bounded $L^1$ perturbations of $K$ with a common $L^\infty$ bound give uniform convergence of the solutions on the compact interval when the limiting solution exists there. This follows by stopping on a larger bounded set and using Gronwall's bound. Strict final positivity is open. Exact attainment in the continuous class may fail.
+
+\section{A global optimum without an assumption on the axes}\label{s:opt}
+
+Fix $T>0$ above the boundary for the chosen $p$. Define the following positive matrices, using principal square roots,
+\begin{align}
+ d&=2p/T,\qquad C=A+d\id,\qquad R_0=pB-qG_T,\qquad N_0=C^{1/2}R_0 C^{1/2},\nonumber\\
+ F&=2N_0\big[d\id+(d^2\id+4pN_0)^{1/2}\big]^{-1},\qquad
+ U=C^{-1/2}(d\id+F)C^{-1/2},\nonumber\\
+ H&=(U^{-1}-\id)/T,\qquad P=A-2pH,\qquad L_t=\id+tH .
+ \label{p:matrices}
+\end{align}
+Here $H$ can have either sign. $P$ and $L_t$ are positive definite.
+
+\begin{thm}[Optimal exponential moment]\label{t:opt}
+The unique minimizing interior protocol, up to equality almost everywhere, and its value are
+\begin{align}
+ K_p(t)&=L_t^{-1}\big[A-H+(2p-1)tH^2\big]L_t^{-1},\qquad 0<t<T,\label{p:optimal}\\
+ \Min&=\left(\frac{\det B}{\det A}\right)^{p/2}(\det L_T)^p
+          \sqrt{\frac{\det A}{\det P}} .
+ \label{p:best}
+\end{align}
+In particular $K_p(0+)=A-H$ and $K_p(T-)=B+H L_T^{-1}$.
+\end{thm}
+
+\begin{proof}
+Use Eq.~\eqref{p:energy} for any finite competitor and write $V=L(T)^{-1}$ for its inverse endpoint. The integral of $(\dot L-\overline{\dot L})\transpose(\dot L-\overline{\dot L})$ is positive semidefinite, with $\overline{\dot L}=(L(T)-\id)/T$. Thus
+\begin{equation}
+ Y(T)\succeq V\transpose A V+d(\id-V)\transpose(\id-V)
+ =G_T+(V-dC^{-1})\transpose C(V-dC^{-1}).
+ \label{p:line}
+\end{equation}
+Here $G_T=d\id-d^2 C^{-1}$. Equality forces an affine path $L$. Minimizing Eq.~\eqref{p:moment} amounts to maximizing $(\det V)^{2q}\det R_T$. Since $R_T\succ0$, the determinant increases strictly if a nonzero positive semidefinite matrix is added. Use Eq.~\eqref{p:line}, put $S=C^{1/2}VC^{1/2}$, and obtain the upper bound
+\begin{equation}
+ (\det C)^{-(2q+1)}(\det S)^{2q}
+   \det\big[N_0-q(S-d\id)\transpose(S-d\id)\big].
+ \label{p:detbound}
+\end{equation}
+Both the bracket and $\det S$ are positive. No symmetry is assumed for $S$.
+
+Use an orthonormal eigenbasis of $N_0$ with eigenvalues $\nu_i>0$. Write $s_i$ for column $i$ of $S$, $x_i=|s_i|$. Apply Hadamard's inequality first to the columns and then to the positive bracket. Using $|s_i-d e_i|^2\ge (x_i-d)^2$, the variable part of Eq.~\eqref{p:detbound} is bounded above by
+\begin{equation}
+ \prod_i x_i^{2q}\big[\nu_i-q(x_i-d)^2\big].
+\end{equation}
+Each bracket is positive. On this domain the logarithm of each factor is strictly concave. Its maximum occurs at $x_i=d+w_i$, where $p w_i^2+d w_i=\nu_i$ and $w_i>0$. All bounds are attained together exactly at $s_i=(d+w_i)e_i$. In a repeated eigenspace the answer is scalar. This gives $S=d\id+F$ and $V=U$.
+
+It remains to verify realizability. $L_t$ is the interpolation from $\id$ to $U^{-1}\succ0$, and
+\begin{equation}
+ P=C-dU^{-1}=C^{1/2}F(d\id+F)^{-1}C^{1/2}\succ0 .
+ \label{p:pfactor}
+\end{equation}
+$A-H=(1-1/(2p))A+P/(2p)\succ0$ ensures positive stiffness. Set
+\begin{equation}
+ J=H L_t^{-1},\qquad Y=L_t^{-1}(A+2ptH^2)L_t^{-1}.
+\end{equation}
+$J$ is symmetric, $K_p=Y-J$ and differentiation recovers Eq.~\eqref{p:ric}. The identity $pF^2+dF=N_0$ now gives
+\begin{align}
+ C^{1/2}R_T C^{1/2}
+ &=N_0-qF^2=F(d\id+F)=C^{1/2}UPU C^{1/2}.
+ \label{p:terminal}
+\end{align}
+Hence $R_T=UPU=Y(T)-2pJ(T)\succ0$, or $B=Y(T)-2J(T)$. This proves both endpoint formulas and Eq.~\eqref{p:best}. The equality conditions fix $L$, $Y$ and $K$ successively, so the optimizer is unique.
+\end{proof}
+
+For $A$ and $B$ commuting, the construction acts on each mode separately. In general, rotating an eigenspace during the experiment cannot evade Eq.~\eqref{p:time}. Changing the \emph{prescribed} relative orientation of the endpoints can change the boundary substantially.
+\begin{figure}[ht]
+ \centering\includegraphics[width=.87\linewidth]{rotation.pdf}
+ \caption{Two separate examples. (a) $A=\diag(0.8,2.4)$, $B$ a rotation of $\diag(0.23,0.9)$, $p=2$. The curve is $\Crit$. The dashed horizontal line crosses it even though both individual spectra stay fixed. (b) At $T=7$ use $(A_{11},A_{12},A_{22})=(2,0.65,0.9)$ and $(B_{11},B_{12},B_{22})=(0.28,-0.09,0.7)$. The minimizing off-diagonal entry changes sign, with both eigenvalues of $K$ remaining positive.}
+ \label{f:rotation}
+\end{figure}
+
+\section{A scalar protocol and a different optimum for mean work}\label{s:example}
+
+In one dimension write $A=a,B=b,H=g$. The terminal condition gives $b(1+Tg)^2=a-2g+2qTg^2$. Solving for the admissible root yields
+\begin{equation}
+ g=\frac{a-b}{1+bT+\sqrt{1+2(pb-qa)T+abT^2}},\quad
+ K_p(t)=\frac{a-g+(2p-1)tg^2}{(1+tg)^2},\quad
+ \Min=(b/a)^{p/2}(1+Tg)^p\sqrt{\frac{a}{a-2pg}} .
+ \label{p:scalar}
+\end{equation}
+The root continues from $a=b$ and obeys $1+Tg>0$, $a-2pg>0$ by the construction above. The discriminant under the square root is $1+abT(T-\Crit)$, strictly positive throughout the feasible region. The derivative of $K_p$ has sign $-g$ since $2a-(2p+1)g+(2p-1)tg^2>0$. Both jumps have the same sign as the motion between them.
+
+Set $a=1$, $b=1/4$ and $p=2$. The threshold is 4, and for $T>4$ Eq.~\eqref{p:scalar} reduces to $g=1/T$ and $\Min=\sqrt{T/(T-4)}$. Consider instead the minimum of ordinary mean work \cite{SS,Aurell}. Write $v=\E X_t^2$ and $s=\sqrt v$. Then $\dot v=2-2Kv$, so $K=1/s^2-\dot s/s$. Integration by parts gives
+\begin{equation}
+ \E W=\frac{b\,s(T)^2-1}{2}-\log\frac{s(T)}{s(0)}+\int_0^T\dot s^2\,\dd t .
+\end{equation}
+At fixed $s(T)$ the unconstrained straight line minimizes the integral. Minimizing the strictly convex endpoint cost gives $s(t)=1+ht$ in this example, with
+\begin{equation}
+ (1+hT)^2+8h(1+hT)-4=0,\qquad
+ K_{\rm mean}(t)=\frac{1}{(1+ht)^2}-\frac{h}{1+ht}.
+ \label{p:mean}
+\end{equation}
+The solution between 1 and 2 for $s(T)$ has $hs(T)<1$ by the endpoint equation, so the stiffness is feasible. This is the mean-work optimum with endpoint jumps.
+
+\begin{prop}[A separation checked over the rationals]\label{p:rational}
+At $T=41/10$ the protocol in Eq.~\eqref{p:mean} has $M_2=\infty$, whereas the minimum of $M_2$ equals $\sqrt{41}$.
+\end{prop}
+\begin{proof}
+If $M_2$ were finite, $x=1/Y$ would satisfy $x(0)=1$, $x(T)>2$ and $\dot x=1/4-4(Kx-3/4)^2$. In particular
+\begin{equation}
+ 39/40+t/4 < x(t)\le 1+t/4,\qquad
+ \int_0^T(Kx-3/4)^2\,\dd t<1/160 .
+ \label{p:budget}
+\end{equation}
+Write $k(t,h)$ for Eq.~\eqref{p:mean}. The endpoint polynomial brackets $h$ between $h_-=1319/10000$ and $h_+=132/1000$. $k(t,h)$ decreases with $h$ here. For $u=39/40,1$ and $h=h_\pm$, $4(1+ht)^3$ times the derivative of $(u+t/4)k(t,h)$ is the affine function
+\begin{equation}
+ 1-h-8uh+4uh^2+(4uh^3-h-h^2)t .
+\end{equation}
+It is negative at both ends. On each of eight equal cells $[\ell,r]$ the absolute deviation is therefore at least
+\begin{equation}
+ \max\left\{0,\ (39/40+r/4)k(r,h_+)-3/4,\ 3/4-(1+\ell/4)k(\ell,h_-)\right\}.
+\end{equation}
+The sum of the squares times $41/80$ exceeds $7641/10^6>1/160$, contradicting Eq.~\eqref{p:budget}. The program \texttt{exact.py} computes the eight fractions and the sum without rounding. Four cells do not give a contradiction with these bounds. Bounds obtained by minimizing the two factors independently are weaker and needed 64 cells among the tested sizes.
+\end{proof}
+
+
+\section{Exactly how many constant holds are needed?}\label{s:finite}
+
+A hold is a positive duration with one positive fixed stiffness. There are at most $n$ such durations and instantaneous changes are allowed between them and at the endpoints. We work in one dimension with $p>1$. Write
+\begin{equation}
+ x=1/Y,\quad x_0=1/a,\quad x_f=\beta/b,\quad
+ \beta=q/p,\quad \alpha=(1+\beta)/2,\quad a_0=2p-1 .
+\end{equation}
+To obtain a finite moment one must keep $x$ positive and end strictly above $x_f$. If $x_f<x_0$ the quench already works. Holding the initial stiffness and quenching at the end gives the same result at any duration. If $x_f=x_0$ one hold at $\alpha/x_0$ succeeds for any positive duration. The rest of this section assumes $x_f>x_0$.
+
+\begin{thm}[Finite resolution]\label{t:holds}
+Put $R=x_f/x_0>1$. If $R\ge \beta^{-n}$ the moment is infinite at every finite duration with at most $n$ holds. For $R<\beta^{-n}$ let $T_n$ denote the minimum time to reach $x_f$. Then $M_p<\infty$ is possible exactly for $T>T_n$. The minimizing schedule to \emph{reach} the boundary is unique, has $n$ strictly decreasing stiffnesses and is found by one scalar shooting equation. It gives an infinite moment at $T=T_n$.
+\end{thm}
+
+\begin{proof}
+For a hold of stiffness $k$ the autonomous equation is
+\begin{equation}
+ \dot x=f(kx),\qquad
+ f(y)=2p(1-y)(y-\beta)=\frac{1-[2p(y-\alpha)]^2}{2p}.
+ \label{p:veld}
+\end{equation}
+A finite increase from $u$ to $v>u$ requires $\beta/u<k<1/v$. Otherwise the velocity is nonpositive somewhere or an equilibrium would have to be reached in finite time. Write $h=1/f$ on $(\beta,1)$. The time and its optimal value are
+\begin{equation}
+ D(u,v;k)=\int_u^v h(kx)\,\dd x
+ =\frac1{2k}\log\frac{(kv-\beta)(1-ku)}{(ku-\beta)(1-kv)},\qquad
+ D(u,v)=\min_k D(u,v;k)=u\,d_0(v/u).
+ \label{p:holdcost}
+\end{equation}
+A general schedule reaching $x_f$ can be shortened to its record increases until first arrival. On each hold the solution moves in one direction, so a record increase is a single subinterval. Discarding the time spent below the running maximum and joining record subintervals leaves a path from $x_0$ to $x_f$ with at most $n$ holds. This argument requires only that the original path has not hit a pole. It gives the ratio obstruction. Conversely dividing the required ratio geometrically gives a feasible path whenever $R<\beta^{-n}$.
+
+For $u<v$ the integrand is strictly convex in $k$ and the integral diverges at both ends of the feasible interval. The unique minimum satisfies, with $y=ku$ and $z=kv$,
+\begin{equation}
+ \int_y^z t h'(t)\,\dd t=0,\qquad \beta<y<\alpha<z<1 .
+ \label{p:balance}
+\end{equation}
+The left-hand side decreases to a negative value as $z$ moves down to $\alpha$ and tends to infinity as $z\uparrow1$. Along the solution, $\dd z/\dd y=y h'(y)/(z h'(z))<0$. Thus $z$ increases strictly with the ratio $v/u=z/y$. The envelope derivatives of $D$ with respect to $u,v$ are $-h(y),h(z)$, respectively. It follows that $d_0'(v/u)=h(z)$ is strictly increasing. Also $d_0(1)=0$ and $d_0'(1+)=2p$ by the limit $y,z\to\alpha$. The perspective $D(u,v)$ is jointly convex, strictly so between pairs with different ratios.
+
+Minimize the sum of these costs over $x_0\le x_1\le\cdots\le x_n=x_f$ using infinite cost for any infeasible ratio. The extended function is lower semicontinuous, including divergence as the ratio approaches $\beta^{-1}$. Compactness gives a minimum. Zero increments cannot occur at the minimum since splitting any positive hold strictly improves its time. Indeed the same $k$ cannot minimize two adjacent nontrivial subintervals, as both would have to contain $\alpha/k$ in their interiors. The endpoints are fixed, so equality along any convex combination of two minimizers would force identical successive ratios and hence identical paths. This proves uniqueness. At each internal node stationarity gives $h(z_i)=h(y_{i+1})$, or $y_{i+1}=2\alpha-z_i$, where $y_i=k_i x_{i-1}$ and $z_i=k_i x_i$. In particular $k_{i+1}<k_i$. There is also a downward jump from $a$ and a downward jump to $b$ at the boundary schedule, since $y_1<1$ and $z_n>\beta$.
+
+Finally, first arrival at $x_f$ along any successful path occurs strictly before its end. On the shortest path, extending only the last hold by any positive time increases $x$ strictly beyond $x_f$ without leaving the interval of positive velocity. This proves the strict criterion.
+\end{proof}
+
+For implementation use $r_i=a_0-2p y_i$ and $r_{i+1}=2p z_i-a_0$, in $(0,1)$. Define
+\begin{align}
+ B_\pm(s)&=\frac{a_0s^2\pm s}{1-s^2}\mp\operatorname{atanh}s,\quad
+ B_+(r_{i+1})=B_-(r_i),\label{p:shoot}\\
+ \frac{x_i}{x_{i-1}}&=\frac{a_0+r_{i+1}}{a_0-r_i},\qquad
+ k_i=\frac{a_0-r_i}{2p x_{i-1}},\qquad
+ \tau_i=\frac{\operatorname{atanh} r_i+\operatorname{atanh} r_{i+1}}{k_i}.
+ \label{p:rec}
+\end{align}
+Integration by parts in Eq.~\eqref{p:balance} gives Eq.~\eqref{p:shoot}. The derivatives $2s(a_0\pm s)/(1-s^2)^2$ are positive. Both $B_\pm$ diverge at 1 and $B_+>B_-$ on $(0,1)$, so $0<r_{i+1}<r_i$. As $r_1$ runs from 0 to 1, the product of the $n$ ratios increases continuously from 1 to $\beta^{-n}$. Bisection fixes its value to $R$. Another integration by parts gives a useful independent check,
+\begin{equation}
+ T_n=\sum_{i=1}^n\tau_i
+ =\sum_{i=1}^n\big(x_i h(z_i)-x_{i-1}h(y_i)\big)
+ =2p\left(\frac{x_f}{1-r_{n+1}^2}-\frac{x_0}{1-r_1^2}\right).
+ \label{p:telescoping}
+\end{equation}
+
+\begin{table}[ht]
+ \caption{A discrete boundary and a strict design at $a=1$, $b=1/4$, $p=2$. Left, rigorous intervals for $T_n$, widened in the last printed digit. Right, a separate feasible schedule of duration $4.1$. The rounded settings in the right table are the exact inputs. The $x_i$ are rounded outputs.}
+ \begin{ruledtabular}
+ \begin{tabular}{cclcccc}
+ $n$ & Boundary interval & \hspace{3em} & Hold & $k_i$ & $\tau_i$ & $x_i$\\ \hline
+ 2 & $[4.41504237,4.41504238]$ && 1 & .678 & .851 & 1.207026\\
+ 3 & $[4.16845340,4.16845341]$ && 2 & .565 & .961 & 1.441530\\
+ 4 & $[4.09206781,4.09206782]$ && 3 & .476 & 1.078 & 1.705263\\
+ 8 & $[4.02241556,4.02241557]$ && 4 & .404 & 1.210 & 2.001873\\
+ \end{tabular}
+ \end{ruledtabular}
+ \label{tab:strict}
+\end{table}
+
+At these endpoints $R=2=\beta^{-1}$, so no single hold succeeds at any finite $T$. At $T=4.1$ exactly four holds are necessary and sufficient. The recipe in Table~\ref{tab:strict} has $564.418575426<M_2^2<564.418575427$ or $M_2\simeq23.7575$. This is a feasible value. The minimization defining $T_n$ concerns the time to reach a specified level, not the full finite-duration cost $M_p$. The next section quantifies the associated time penalty.
+
+
+\section{The price of discrete control}\label{s:penalty}
+
+Write $u=x_0^{1/3}$, $v=x_f^{1/3}$, $\Delta=v-u>0$ and $I_j=\int_u^v z^{-j}\,\dd z$. In this section $a_0=2p-1$, and the following three scalar coefficients do not denote stiffness matrices,
+\begin{equation}
+ A_3=\frac{9a_0^2}{4},\qquad B_5=\frac{9a_0^2(27a_0^2-40)}{80},\qquad
+ C_7=\frac{3a_0^2(3645a_0^4-6993a_0^2+6440)}{2240}.
+ \label{p:coeff}
+\end{equation}
+
+\begin{thm}[Large hold budget]\label{t:asympt}
+For fixed $p>1$ and $x_f>x_0>0$, as $n\to\infty$,
+\begin{align}
+ T_n&=\Crit+\frac{C_2}{n^2}+\frac{C_4}{n^4}+\frac{C_6}{n^6}+O(n^{-8}),\qquad
+ \Crit=2p(x_f-x_0),\label{p:asympt}\\
+ C_2&=2p A_3\Delta^3,\qquad
+ C_4=2p B_5\Delta^4 I_2,\nonumber\\
+ C_6&=2p\Delta^6\left[
+ (C_7-B_5/4)I_4-\frac{4B_5^2}{3A_3}\left(I_4-I_2^2/\Delta\right)
+ \right].\nonumber
+\end{align}
+Equally spacing the cube roots of the $x_i$ and optimizing each hold already gives the first two corrections. Relaxing that spacing first affects the coefficient of $n^{-6}$. These estimates are uniform for endpoints on compact subsets of $0<x_0<x_f$ and $p$ in a compact subset of $(1,\infty)$.
+\end{thm}
+
+\begin{proof}
+We give the details since the sign of $C_4$ matters when the available time is just $\Crit+C_2/n^2$.
+
+\emph{One cell.} Let consecutive cube roots be $m_0-\ell/2$, $m_0+\ell/2$. Use $z=\ell/(2m_0)$, $k m_0^3/\alpha=\eta$. In Eq.~\eqref{p:holdcost} average over $y$ uniform on $[-1,1]$. The variable $x/m_0^3$ then has the form $V=1+3z^2+(3z+z^3)y$. The excess time over $2p$ times the increase in $x$, divided by $2p$, equals the minimum in $\eta$ of
+\begin{equation}
+ \ell m_0^2(3+z^2)
+ \E_y\left[\frac{a_0^2(\eta V-1)^2}{1-a_0^2(\eta V-1)^2}\right].
+ \label{p:local}
+\end{equation}
+The average is analytic near $(\eta,z)=(1,0)$, even in $z$ and strictly convex in $\eta$ there. Its minimizing $\eta$ is analytic and even by the implicit function theorem, and by uniqueness agrees with the physical optimum for small $z$. Set $\eta=1+b_2 z^2+b_4 z^4+O(z^6)$. The normalized derivative condition to order $z^2$ is $b_2+6=0$. Expanding the geometric series through the sixth power of $\eta V-1$ and averaging $y^{2j}$ by $1/(2j+1)$ gives, after substituting $b_2=-6$,
+\begin{equation}
+ {\cal D}(\ell,m_0)=A_3\ell^3+B_5\ell^5/m_0^2+C_7\ell^7/m_0^4+O(\ell^9).
+ \label{p:localexpand}
+\end{equation}
+The $b_4$ terms cancel by stationarity. Equation~\eqref{p:coeff} gives the coefficients, independently expanded by \texttt{series.py}. Analyticity on a compact set controls differentiated remainders too.
+
+\emph{Control of the mesh.} Put $h=\Delta/n$, $z_i=x_i^{1/3}$, $\ell_i=z_i-z_{i-1}$, $m_i=(z_i+z_{i-1})/2$. Uniform spacing gives total excess $O(n^{-2})$. Each cell costs at least a positive constant times $\ell_i^3$. Indeed, $h_{\rm vel}(y)=1/f(y)$ obeys $h_{\rm vel}(y)-2p\ge(2p)^3(y-\alpha)^2$, and for $0<s<t$,
+\begin{equation}
+ \min_k\int_s^t(kx-\alpha)^2\dd x
+ =\frac{\alpha^2(t-s)^3}{4(s^2+st+t^2)}.
+\end{equation}
+Consequently the maximum spacing tends to zero. For small $r_i$, Eq.~\eqref{p:shoot} implies
+$r_{i+1}=r_i-2r_i^2/(3a_0)+O(r_i^3)$, by taking the positive analytic square roots of $B_\pm$. Equation~\eqref{p:rec} gives $\ell_i$ comparable to $r_i$ uniformly. The increments of $1/r_i$ are bounded above by a constant $C$. Since $\sum_i r_i$ is bounded while
+$\sum_{i=1}^n r_i\ge \sum_{j=0}^{n-1}r_1/(1+Cj r_1)$, we obtain $r_1=O(n^{-1})$. Thus every $\ell_i=O(h)$.
+
+Varying $z_i$ shows that the neighboring values of $\partial_\ell{\cal D}$ differ by at most $O(h^5)$, since $\partial_m{\cal D}=O(h^5)$. The total spread is $O(h^4)$. Using $\partial_\ell{\cal D}=3A_3\ell^2+O(h^4)$, the spread of $\ell_i^2$ is $O(h^4)$. Their lengths average to $h$, so $\delta_i=\ell_i-h=O(h^3)$.
+
+\emph{Global correction.} For $g(z)=z^{-2}$, midpoint integration gives
+$\ell_i g(m_i)=\int_{z_{i-1}}^{z_i}g(z)\dd z-\ell_i^3 m_i^{-4}/4+O(\ell_i^5)$.
+Using $\sum\delta_i=0$, the sum of Eq.~\eqref{p:localexpand} is
+\begin{align}
+ A_3\Delta h^2 + B_5 I_2 h^4 +(C_7-B_5/4) I_4 h^6
+ +\sum_i\ell_i\left(3A_3\delta_i^2+4B_5 h^3\delta_i\, g(m_i)\right)+O(h^8).
+ \label{p:deform}
+\end{align}
+For example $\ell_i^5=\ell_i(h^4+4h^3\delta_i+O(h^8))$, and replacing $h$ by $\ell_i$ in $3h\delta_i^2$ costs only $O(h^8)$ after summation. We may center $g$ by $I_2/\Delta$ since $\sum\ell_i\delta_i=\sum\delta_i^2=O(h^5)$. Completing the square then gives the negative correction $-4B_5^2 h^6(I_4-I_2^2/\Delta)/(3A_3)$, to $O(h^8)$. This bound is attained to the stated order. Take
+\begin{equation}
+ \delta_i=-\frac{2B_5 h^3}{3A_3}\left[g\big(u+(i-\tfrac12)h\big)
+ -\frac1n\sum_{j=1}^n g\big(u+(j-\tfrac12)h\big)\right].
+\end{equation}
+The midpoints change by $O(h^2)$ and the discrete average differs from $I_2/\Delta$ by $O(h^2)$. The completed-square residual is $O(h^5)$ before squaring, and the resulting positive spacings sum to $\Delta$. Restoring the factor $2p$ proves the expansion.
+\end{proof}
+
+\section{Moments just above the time boundary}\label{s:window}
+
+Let $M_{p,n}^{\rm opt}(T)$ be the infimum over at most $n$ holds, with value $+\infty$ if necessary. The boundary problem controls the full moment in a shrinking time window.
+
+\begin{thm}[Critical window]\label{t:window}
+Suppose $x_f>x_0$ and $T=T_n+\eps_n$ with $\eps_n>0$, $\eps_n\to0$. Then
+\begin{equation}
+ \sqrt{\eps_n}\,M_{p,n}^{\rm opt}(T)\longrightarrow
+ D_0=(b/a)^{p/2}(a x_f)^q\sqrt{2p a x_f^2/q}.
+ \label{p:window}
+\end{equation}
+Extending the final hold of the time-minimizing schedule by $\eps_n$ achieves this asymptotic optimum.
+\end{thm}
+\begin{proof}
+Each finite competitor must first reach $x_f$ at or after $T_n$. The velocity bound gives $0<x(T)-x_f\le\eps_n/(2p)$. For the extended final hold the initial velocity on the extension is $(1-r_{n+1}^2)/(2p)$ by Eq.~\eqref{p:rec}, tending to $1/(2p)$. Boundedness of its stiffness and the velocity derivative locally show that the upper bound is attained up to a $1+o(1)$ factor, even for very small positive $\eps_n$.
+
+For every finite competitor, Eq.~\eqref{p:square} gives
+\begin{equation}
+ 2p\int_0^T(Kx-\alpha)^2\dd t
+ = x_0+T/(2p)-x(T)\le (T-\Crit)/(2p)=o(1).
+\end{equation}
+Thus $x(t)=x_0+t/(2p)+o(1)$ uniformly, bounded away from zero. By Cauchy--Schwarz,
+$c(T)=q\int(1-Kx)\dd t/x=q\log(x_f/x_0)+o(1)$ uniformly. The precision is $R_T=q(x(T)-x_f)/(x(T)x_f)$. Inserting these estimates into Eq.~\eqref{p:moment} proves both directions of Eq.~\eqref{p:window}.
+\end{proof}
+
+In particular for $T=\Crit+\lambda/n^2$ and $\lambda>C_2$, $M_{p,n}^{\rm opt}/n\to D_0/\sqrt{\lambda-C_2}$. The continuous optimum divided by $n$ tends to $D_0/\sqrt{\lambda}$, by Eq.~\eqref{p:scalar} or the same argument with $K=\alpha G_t$. For $\lambda<C_2$ the discrete moment cannot be finite for large $n$. At $\lambda=C_2$ the sign of $C_4$ resolves the question. For $1<p<(1+\sqrt{40/27})/2$ the moment is eventually finite and its optimal value divided by $n^2$ tends to $D_0/\sqrt{-C_4}$. For larger $p$ it is eventually infinite. At equality in this last comparison $B_5=0$, $C_7=170/21>0$, hence $C_6>0$ and it is also eventually infinite.
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=.87\linewidth]{holds.pdf}
+ \caption{Scalar decompression from 1 to $1/4$, $p=2$. (a) $C_2=81(\sqrt[3]2-1)^3\simeq1.4223595$. (b) At $T=4+2/n^2$, extending only the final hold gives $M_2/n\simeq2.631503$ for $n=512$. The limit is $2/\sqrt{2-C_2}\simeq2.631487$. The continuous optimum tends to $\sqrt 2$ on this scale. The discrete points give achievable moments, with optimality proved at leading order only.}
+ \label{f:window}
+\end{figure}
+
+
+\section{Critical directions and the tail of a weight}\label{s:tail}
+
+We now return to arbitrary dimension. The logarithmic estimator need not have divergent error just because the weight does. To obtain the best large-sample error we need more information than a bound on $M_p$ at any one $p$. We first count the dangerous Gaussian modes for \emph{every} protocol.
+
+Let $\calH$ be the Cameron--Martin space of the centered forward path. For $T>0$ it consists of absolutely continuous $v$ with square integrable derivative, with norm
+\begin{equation}
+ \norm v_{\calH}^2=v(0)\transpose A v(0)+\tfrac12\int_0^T|\dot v+Kv|^2\dd t .
+\end{equation}
+Indeed the Gaussian inputs are a standard normal initial coordinate and standard white noise, transformed into $v$ by initial condition $A^{-1/2}z$ and force $\sqrt2\,u$ with squared norm $|z|^2+\int |u|^2$. Point evaluations $E_t:v\mapsto v(t)$ are bounded operators into $\R^m$ with uniformly bounded norm by variation of constants. They are norm continuous since the norm controls the ordinary $H^1$ norm. The self-adjoint operator
+\begin{equation}
+ S=-\int E_t^*\,\dd K(t)\, E_t
+\end{equation}
+is trace class, as is seen by integrating finite-rank outer products of evaluation vectors against the finite scalar variation measures. Denote its nonzero eigenvalues by $s_j$. Diagonalization gives
+\begin{equation}
+ -2W\ \stackrel{\rm law}{=}\ \sum_j s_j G_j^2,\qquad
+ Z\ \stackrel{\rm law}{=}\ \prod_j H_{s_j},\qquad
+ H_s=\sqrt{1-s}\exp(sG^2/2),
+ \label{p:product}
+\end{equation}
+where $G_j$ are independent standard normals and each factor uses its own coordinate. To see the first identity project the evaluation vectors on a finite input basis, integrate their Gaussian products, and pass to the limit in $L^1$ by bounded convergence and the uniform second-moment bound. The eigenbasis gives an absolutely summable random series in $L^1$. For the second identity, $\E Z=1$ precludes $s_j\ge1$. The positive part has a finite exponential moment at some order above 1 since $S$ is compact and $\sum|s_j|<\infty$. Thus Gaussian integration normalizes the product exactly. The same argument shows that some negative moment of $Z$ exists. For $T=0$ these assertions follow using $S=\id-A^{-1/2}BA^{-1/2}$ in the initial Gaussian coordinates.
+
+\begin{lem}[Unavoidable multiplicity]\label{l:modes}
+Suppose $\rho$ in Eq.~\eqref{p:index} is finite, and its defining largest generalized eigenvalue has multiplicity $r$. For \emph{every} protocol at least $r$ eigenvalues $s_j$ are at least $1/\rho$.
+\end{lem}
+\begin{proof}
+A deterministic integration by parts gives
+\begin{align}
+ \langle v,(\id-pS)v\rangle_{\calH}
+ &=p v(T)\transpose B v(T)-q\left[v(0)\transpose A v(0)+2p\int_0^T|\dot v|^2\dd t\right]
+   +\tfrac12\int_0^T|Kv-(2p-1)\dot v|^2\dd t .
+ \label{p:cm}
+\end{align}
+For any endpoint $z=v(T)$ the bracket is at least $z\transpose G_T z$, by minimizing first over paths with both endpoints fixed and then over $v(0)$. Set $p=\rho$ and take all solutions of $(2p-1)\dot v=Kv$ with $z\in\ker R_0$. The space has dimension $r$ since backward propagation is invertible. Indeed $R_0=pB-qG_T$ has the same nullity as $pG_T^{-1}-qB^{-1}$, by invertible left and right factors. The last integral vanishes, and the form is nonpositive on this space. The min--max principle proves the claim, including equality. A quench follows directly from the finite matrix.
+\end{proof}
+
+\begin{thm}[An extremal tail]\label{t:tail}
+Suppose $\rho<\infty$. Let $h=r/2$ and define
+\begin{equation}
+ D_*=\lim_{p\uparrow\rho}(\rho-p)^h\Min,\qquad
+ C_*=\frac{D_*}{\rho\Gamma(h)} .
+ \label{p:residue}
+\end{equation}
+This limit exists in $(0,\infty)$. The protocol $K_\rho$ obtained by the one-sided limit of Eq.~\eqref{p:optimal} has exactly $r$ top eigenvalues $1/\rho$ and
+\begin{equation}
+ \pr_{K_\rho}(Z>z)\sim C_* z^{-\rho}(\log z)^{h-1}.
+ \label{p:tail}
+\end{equation}
+It has all moments below $\rho$ and none at or above it. For a quench the limiting protocol means the quench itself.
+\end{thm}
+\begin{proof}
+For $T>0$ the matrices in Eq.~\eqref{p:matrices} extend analytically to a neighborhood of $\rho$, even when $N_0$ has a kernel, because $d>0$. The limiting $P$ is positive semidefinite, and $A-H\succ0$ and $L_t\succ0$ still hold. The limiting Riccati solution is bounded and the terminal precision $R_T=UPU$ has rank deficiency $r$. We check the order of its zeros.
+
+To display the dependence on the order write $G_p=(A^{-1}+T\id/(2p))^{-1}$ in this paragraph. Then $R_0(p)=pB-(p-1)G_p$. For nonzero $x$ in its critical kernel,
+\begin{equation}
+ -x\transpose R_0'(\rho)x=x\transpose\left[G_\rho/\rho+
+                 (\rho-1)T G_\rho^2/(2\rho^2)\right]x>0 .
+ \label{p:speed}
+\end{equation}
+For the fixed protocol $K_\rho$ the solution of Eq.~\eqref{p:ric} exists on the same interval for all $p$ close to $\rho$, with smooth parameter dependence by the integral equation. For this fixed family and for the analytically extended optimizing family, $R_0(p)-R_T(p)$ is positive semidefinite on both sides by Eq.~\eqref{p:square}. At $\rho$ its kernel contains $\ker R_0(\rho)$ because $R_T(\rho)\succeq0$. In fact the two precisions have the same kernel. Each compression of the difference to this kernel has zero derivative at $\rho$ by nonnegativity on both sides. Therefore $R_T$ has the same strictly negative derivative on the kernel for both families. In a basis splitting off that kernel, the off-diagonal blocks vanish to first order or faster, so their Schur correction is $O((p-\rho)^2)$. Both determinants are thus asymptotic to the same positive constant times $(\rho-p)^r$ from below. The prefactors in Eq.~\eqref{p:moment} agree at $\rho$, proving Eq.~\eqref{p:residue} with the same limit for the fixed critical protocol. For $T=0$ this follows from the finite Gaussian product.
+
+For the fixed protocol, Eq.~\eqref{p:product} and compactness imply that the exponent of the singularity is half the multiplicity of its top positive eigenvalue. Write $Z=H_* V$ in distribution, where
+\begin{equation}
+ H_*=(1-1/\rho)^h\exp(Y/\rho),\qquad Y\sim\operatorname{Gamma}(h,1).
+ \label{p:factor}
+\end{equation}
+The independent $V$ has a finite moment of order $\rho+\eta$ for some $\eta>0$. Integration of the gamma density gives
+\begin{equation}
+ \pr(H_*>z)\sim c_H z^{-\rho}(\log z)^{h-1},
+ \quad c_H=\frac{(1-1/\rho)^{h\rho}\rho^{h-1}}{\Gamma(h)},\quad
+ D_H=\lim_{p\uparrow\rho}(\rho-p)^h\E H_*^p=\rho\Gamma(h)c_H .
+ \label{p:gamma}
+\end{equation}
+Multiplication by $V$ multiplies the tail coefficient by $\E V^\rho$. Indeed for large $z$ the normalized conditional tail is bounded by $C(V^{\rho+\eta}+V^{\rho-\eta})$ with a smaller $\eta>0$ if needed. This follows from the explicit log power by bounding a power of $1+|\log V|$ by a small power of $V+1/V$, splitting at $V=\sqrt z$ and at $V=z/z_0$ for fixed large $z_0$. Dominated convergence proves the claim. The same factor multiplies the moment limit $D_H$, giving Eq.~\eqref{p:tail}.
+\end{proof}
+
+The residue can be evaluated without subtracting nearly singular matrices. At $p=\rho$ let $Q$ have orthonormal columns spanning $\ker R_0$. Write $\det_+$ for the product of strictly positive eigenvalues, with the empty product equal to one. Then
+\begin{equation}
+ D_*=\frac{(\det B/\det A)^{\rho/2}\ee^{c_\rho(T)}\sqrt{\det A}}
+ {\sqrt{\det_+ R_T(\rho)\ \det[-Q\transpose R_0'(\rho) Q]}} .
+ \label{p:stableD}
+\end{equation}
+An equivalent implementation uses $N_0$ instead of $R_0$. In Eq.~\eqref{p:pfactor} the positive eigenvalues $w$ of $F$ contribute $w/(d+w)$ to $\det P/\det C$. On $\ker N_0$ the corresponding linearized factor is the compression of $-C^{1/2}R_0'(\rho)C^{1/2}/d^2$ times $\rho-p$. This is the formula used in \texttt{verify.py}. In one dimension with $a>b$,
+\begin{equation}
+ \rho=\frac{1+bT/2}{1-b/a},\qquad
+ K_\rho(t)=\frac{2\rho-1}{2\rho/a+t},\qquad
+ D_*=(b/a)^{\rho/2}(a x_f)^{\rho-1}
+ \sqrt{\frac{a\rho x_f}{1+bT/2}},\qquad x_f=\frac{\rho-1}{\rho b}.
+ \label{p:scalarD}
+\end{equation}
+Here $g=a/(2\rho)$ at the critical order. The formulas follow from $G_\rho=1/x_f$, $c_\rho(T)=(\rho-1)\log(a x_f)$ and Eq.~\eqref{p:speed}.
+
+For completeness, a fixed positive critical \emph{time} at a fixed $p$ also gives a power law. If $\Crit(p)>0$ has multiplicity $r$ in Eq.~\eqref{p:time}, then $\Min$ grows as a positive constant times $(T-\Crit)^{-r/2}$ as $T\downarrow\Crit$. The same compression proof applies, now with $\partial_T R_0=qG_T^2/(2p)\succ0$ and time rescaled to the unit interval.
+
+
+\section{The logarithmic estimate at a fixed protocol}\label{s:fixed}
+
+Use $N$ independent repetitions with the same protocol and put
+\begin{equation}
+ S_N=\frac1N\sum_{i=1}^N Z_i,\qquad
+ \widehat{\Delta F}_N-\Delta F=-\log S_N,\qquad
+ b_N=\E[-\log S_N],\qquad e_N=\E[(\log S_N)^2].
+ \label{p:stat}
+\end{equation}
+For every finite $N$ both errors are finite. Indeed $Z$ has mean one and some negative moment, and the same is true of $S_N$ by convexity. Although the scalar harmonic $\Delta F$ is known analytically, this model isolates the error of the exponential averaging procedure. Finite-sampling bias and its relation to fluctuations have been studied for fixed weight laws \cite{ZW}. We give the constants for the logarithmic tails here and then optimize over control sequences.
+
+\begin{lem}[Fixed-law error]\label{l:fixed}
+Let $Z>0$ have mean one and some negative moment. For a tail $\pr(Z>z)\sim C z^{-\rho}(\log z)^{h-1}$, $C,h>0$ and $1<\rho\le2$, the following table gives the limits of $b_N/a_N$ and $e_N/a_N$. The last row applies to any finite-variance law. Here $\gamma_{\rm E}$ is Euler's constant and $\psi=\Gamma'/\Gamma$.
+\begin{equation}
+\begin{array}{c|c|c|c}
+ \text{regime} & a_N & b_N/a_N\ \text{limit} & e_N/a_N\ \text{limit}\\ \hline
+ 1<\rho<2 &N^{1-\rho}(\log N)^{h-1}
+ & c_b=C\pi/|\sin(\pi\rho)| & 2(\psi(\rho)+\gamma_{\rm E})c_b\\
+ \rho=2 & (\log N)^h/N & C/h & 2C/h\\
+ \Var Z<\infty & 1/N & \Var Z/2 & \Var Z
+\end{array}
+ \label{p:ratetable}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Let $\phi(t)=\E\ee^{-tZ}$ and $A(t)=\phi(t)-\ee^{-t}\ge0$. The following single-run limits hold for fixed $s>0$,
+\begin{equation}
+ \frac{N}{a_N}A(s/N)\longrightarrow L s^\nu,\qquad
+ (\nu,L)=
+ \begin{cases}
+ (\rho,-C\Gamma(1-\rho)),&1<\rho<2,\\
+ (2,C/h),&\rho=2,\\
+ (2,\Var Z/2),&\Var Z<\infty .
+ \end{cases}
+ \label{p:lap}
+\end{equation}
+For $1<\rho<2$ integrate by parts,
+\begin{equation}
+ \phi(t)-1+t=t\int_0^\infty(1-\ee^{-tz})\pr(Z>z)\,\dd z .
+\end{equation}
+Substitution $y=tz$ gives the integral of $(1-\ee^{-y})y^{-\rho}$, equal to $-\Gamma(1-\rho)$. The logarithmic ratio is bounded by a constant times $y^\eps+y^{-\eps}$ outside the bounded-$z$ part, for $\eps<\min(\rho-1,2-\rho)$. This follows by comparing powers of logs with powers of their arguments. The bounded part contributes $O(t^2)$. For $\rho=2$ truncate the integral at $1/t$, replace $1-\ee^{-tz}$ by $tz$ below this cutoff and integrate $z^{-1}(\log z)^{h-1}$. The replacement and the tail cost $O(t^2(1+(\log(1/t))^{h-1}))$, which is lower order. In either case $\ee^{-t}-1+t=O(t^2)$ is negligible. For finite variance use the second derivative at zero.
+
+Frullani's formula and independence give the nonnegative integrals
+\begin{align}
+ b_N &=\int_0^\infty \frac{\phi(s/N)^N-\ee^{-s}}{s}\,\dd s,\label{p:lapb}\\
+ \Var(\log S_N)&=\int_0^\infty\!\int_0^\infty
+ \frac{\phi((s+t)/N)^N-[\phi(s/N)\phi(t/N)]^N}{st}\,\dd s\,\dd t .
+ \label{p:lapvar}
+\end{align}
+For a truncation of the integral representation of $-\log x$, the integrand has constant sign for each $x$. Thus the truncated variable is dominated by $|\log x|$ and convergence is in $L^2$. Covariances of decreasing functions of the same scalar are nonnegative by symmetrization with an independent copy. This justifies the limits in both identities. The second numerator is the covariance of the two sample Laplace functions.
+
+For fixed $s,t$, the numerators divided by $a_N$ tend respectively to
+\begin{equation}
+ L\ee^{-s}s^\nu,\qquad
+ L\ee^{-s-t}\left[(s+t)^\nu-s^\nu-t^\nu\right] .
+ \label{p:numer}
+\end{equation}
+For example, in the second case factor the difference of $N$th powers. Every summand of the geometric sum tends uniformly to $\ee^{-s-t}$ because both bases are $1-(s+t)/N+o(1/N)$. The single-run difference is a covariance. Expanding $\phi=\ee^{-t}+A$ gives Eq.~\eqref{p:numer}.
+
+Here are bounds allowing integration over the unbounded domains. A negative moment and the unit mean give $\phi(t)\le(1+c t)^{-\delta}$ for some $c,\delta>0$ and all $t\ge0$. Use the slope at zero, a polynomial upper bound at infinity and continuity in between. Hence $\phi(s/N)^{N-1}\le C_j(1+s)^{-j}$ for any fixed $j$ and all sufficiently large $N$, by monotonicity of $(1+c s/N)^N$ in $N$. For any sufficiently small $\eps>0$, the small-$t$ estimates used in Eq.~\eqref{p:lap} give
+\begin{equation}
+ \frac N{a_N}\big[\phi(s/N)-1+s/N\big]\le C_\eps(s^{\nu-\eps}+s^{\nu+\eps}).
+\end{equation}
+For $s/N$ bounded below use the linear upper bound and absorb powers of $\log N$ into $s^\eps$. The one-variable numerator is at most $N A(s/N)\phi(s/N)^{N-1}$. For the two-variable numerator use $N\phi((s+t)/N)^{N-1}$ times the single-run covariance. That covariance is bounded by the geometric mean of $\E(1-\ee^{-sZ/N})^2$ and its $t$ counterpart. Each is at most $2[\phi(s/N)-1+s/N]$ at the corresponding argument. These estimates give integrable majorants after division by $a_N s$ and $a_N st$.
+
+The bias integral is $L\Gamma(\nu)$. For the variance integral use $s+t$ and $u=s/(s+t)$ to get the additional factor
+\begin{equation}
+ \int_0^1\frac{1-u^\nu-(1-u)^\nu}{u(1-u)}\,\dd u
+ =2[\psi(\nu)+\gamma_{\rm E}] .
+\end{equation}
+For the equality use symmetry, expand $1/(1-u)$ in the integral of $(1-u^\nu)/(1-u)$ and subtract $1/\nu$. The reflection formula for $\Gamma$ gives the first row of Eq.~\eqref{p:ratetable}. Finally $b_N^2=o(a_N)$ and $e_N=\Var(\log S_N)+b_N^2$.
+\end{proof}
+
+\section{Optimization even when the schedule depends on sample size}\label{s:lower}
+
+\begin{thm}[Best leading errors]\label{t:errors}
+At fixed $A,B,T$, take separate infima of the bias and mean squared error over admissible protocols for each $N$. The limits in Eq.~\eqref{p:ratetable} continue to hold for these infima, with the following substitutions.
+\begin{itemize}
+\item If $1<\rho\le2$, use Eq.~\eqref{p:index}, $h=r/2$ from Lemma~\ref{l:modes} and $C=C_*$ from Eq.~\eqref{p:residue}. The fixed limiting protocol $K_\rho$ attains both leading constants.
+\item If $\rho>2$ (including $\rho=\infty$), use $\Var Z=M_2^{\rm opt}-1$. The fixed protocol $K_2$ attains both leading constants.
+\end{itemize}
+For $T=0$ there is only the quench. For $A=B$ the constant protocol has zero error. Each row of $N$ experiments uses one predetermined schedule and independent repetitions. No bound uniform in $N$ on the total variation of the schedules is imposed.
+\end{thm}
+
+\begin{proof}
+The upper bounds follow from Lemma~\ref{l:fixed} and Theorems~\ref{t:opt} and \ref{t:tail}. For the lower bounds take any sequence of schedules, allowing subsequences, along which the error under study is $O(a_N)$. Write $Z_N$ for one weight in row $N$, with $\phi_N(t)=\E\exp(-t Z_N)$. We will need neither a uniform Taylor expansion nor the interchange of minimization and a limit.
+
+\emph{Step 1. Two truncated bounds.} $S_N\to1$ in probability. For the MSE this follows immediately. For the bias use $b_N=\E[S_N-1-\log S_N]$ and positivity of the integrand away from 1. Thus $\phi_N(1/N)^N\to\ee^{-1}$. As $N[1-\phi_N(1/N)]\to1$ and $\E Z_N=1$,
+\begin{equation}
+ \E[(Z_N-N)_+]\le N[\phi_N(1/N)-1+1/N]=o(1).
+ \label{p:trunc1}
+\end{equation}
+Both error bounds also imply
+\begin{equation}
+ \E[(Z_N\wedge N)^2]\le C(1+Na_N).
+ \label{p:trunc2}
+\end{equation}
+For the bias restrict Eq.~\eqref{p:lapb} to $1\le s\le2$. The difference of powers dominates $N\ee^{-2}[\phi_N(s/N)-\ee^{-s/N}]$. The bracket is at least $c\E[(Z_N\wedge N)^2]/N^2-C/N^2$ by $\ee^{-x}-1+x\ge c(x\wedge1)^2$. For MSE use $e_N\ge\Var(\log S_N)$ and restrict Eq.~\eqref{p:lapvar} to $[1,2]^2$. The corresponding power difference dominates $N\ee^{-4}$ times the single-run covariance, since both bases are at least $\ee^{-(s+t)/N}$. That covariance is
+\begin{equation}
+ \E[(1-\ee^{-sZ_N/N})(1-\ee^{-tZ_N/N})]
+ -(1-\phi_N(s/N))(1-\phi_N(t/N)).
+\end{equation}
+Its lower bound has the same form since $1-\ee^{-x}\ge(1-\ee^{-1})(x\wedge1)$ and the product of the means is at most $4/N^2$.
+
+\emph{Step 2. A fixed gamma factor.} When $\rho\le2$, we can write
+\begin{equation}
+ Z_N\stackrel{\rm law}{=}H_*V_N,\qquad H_*\ \text{independent of}\ V_N,\quad \E V_N=1,
+ \label{p:split}
+\end{equation}
+with precisely the same $H_*$ as in Eq.~\eqref{p:factor}, for every $N$. Indeed Lemma~\ref{l:modes} gives $r$ factors $H_s$ with $s\ge s_0=1/\rho$. For $s>s_0$ the variable $sG^2/2$ is the sum in law of an independent $s_0G^2/2$ and a compound Poisson variable with finite nonnegative intensity measure
+\begin{equation}
+ \frac{\ee^{-x/s}-\ee^{-x/s_0}}{2x}\,\dd x,\qquad x>0 .
+\end{equation}
+The identity follows by Laplace transformation, integrating $\ee^{-ux}-1$ against this measure. Since $s<1$, the residual exponential can be normalized to mean one, giving Eq.~\eqref{p:split}. Products over all other modes are included in $V_N$.
+
+We claim uniform integrability of $Z_N$. For $\rho>2$ this follows at once from Eqs.~\eqref{p:trunc1}--\eqref{p:trunc2}, since $Na_N=1$. For $\rho\le2$, Jensen's inequality gives $\E[(V_N-N)_+]=o(1)$ and the event $H_*\ge1$ bounds $\E[(V_N\wedge N)^2]$ by a fixed multiple of Eq.~\eqref{p:trunc2}. Choose $2-\rho<\eta<1$. Then
+\begin{equation}
+ \E[V_N\,;\,V_N>N^\eta]\le o(1)+C N^{-\eta}(1+Na_N)=o(1).
+\end{equation}
+For $1\le v\le N^\eta$, Eq.~\eqref{p:gamma} implies
+\begin{equation}
+ \E[(vH_*\wedge N)^2]=2v^2\int_0^{N/v}y\pr(H_*>y)\,\dd y
+ \ \ge\ c v^\rho N a_N .
+\end{equation}
+For $\rho<2$ restrict the integration to the upper half, where $\log(N/v)$ is comparable to $\log N$. For $\rho=2$ integrate the log power from a fixed large point, obtaining $(\log(N/v))^h$. It follows that $\E[V_N^\rho\,;\,1\le V_N\le N^\eta]$ is bounded uniformly for large $N$. Therefore $V_N$ is uniformly integrable. Multiplication by a fixed independent integrable factor preserves this property by truncation, as claimed.
+
+\emph{Step 3. Control of the full Gaussian spectrum.} Uniform integrability and the unit mean imply $\inf_N\E\sqrt{Z_N}>0$, by restricting to a common bounded interval carrying at least half the expectation. By Eq.~\eqref{p:product},
+\begin{equation}
+ -\log\E\sqrt{Z_N}
+ =\sum_j\left[\tfrac12\log(1-s_{Nj}/2)-\tfrac14\log(1-s_{Nj})\right].
+ \label{p:hell}
+\end{equation}
+Each summand is positive except at zero, behaves as $s^2/16$ there, and diverges both at $1$ and at $-\infty$. Hence all $s_{Nj}$ lie in one compact subset of $(-\infty,1)$ and $\sum_j s_{Nj}^2$ is uniformly bounded.
+
+If $\rho\le2$, we must have $\limsup_N\sup_j s_{Nj}\le1/\rho$. Otherwise a subsequence contains a factor with $s\ge s_1>1/\rho$. Split off the fixed $H_{s_1}$ as before. Its independent mean-one residual $U_N$ has $\E\sqrt{U_N}$ bounded below by Eq.~\eqref{p:hell}. Consequently $\pr(U_N\ge c)\ge c'$ for some fixed $c,c'>0$ by Cauchy--Schwarz. The truncated second moment of $cH_{s_1}$ grows at least as $N^{2-1/s_1}/\sqrt{\log N}$ up to a positive constant. This contradicts Eq.~\eqref{p:trunc2}. For $\rho>2$ we similarly get the \emph{strict} inequality $\limsup_N\sup_j s_{Nj}<1/2$. If a single $s_{Nj}$ tends along a subsequence to $s\ge1/2$, keep the associated factor and use the same lower probability for the rest. The truncated second moment diverges by Fatou's lemma applied to the common normal $G$, contradicting boundedness.
+
+It follows in the first regime that for every fixed $1<p<\rho$ the powers $Z_N^p$ are uniformly integrable for all sufficiently large $N$. Indeed choose $p<p'<\rho$. The logarithm of $\E Z_N^{p'}$ is the sum of $\big[p'\log(1-s)-\log(1-p's)\big]/2$, bounded above by a constant times $s^2$ on the common spectral range for large $N$. In the finite-variance regime the same reasoning gives a common moment strictly above 2 for all sufficiently large $N$.
+
+\emph{Step 4. Passing the lower bound through the logarithm.} For $\rho>2$, take a subsequence with $\Var Z_N\to v\ge M_2^{\rm opt}-1$. The uniform integrability of the squares makes the second-order expansion in Eq.~\eqref{p:lap} valid for every fixed $s$, with $L=v/2$. Equations~\eqref{p:numer} and Fatou's lemma in the two nonnegative integrals give the required bounds.
+
+For $\rho\le2$ pass to a weakly converging subsequence $V_N\Rightarrow V$ by tightness. Uniform integrability of the powers just proved and independence in Eq.~\eqref{p:split} give
+\begin{equation}
+ \E V^p=\lim_N\frac{\E Z_N^p}{\E H_*^p}\ge\frac{\Min}{\E H_*^p}
+ \quad(1<p<\rho),\qquad
+ \E V^\rho\ge D_*/D_H .
+ \label{p:rest}
+\end{equation}
+For the second inequality let $p\uparrow\rho$, using monotone convergence on $V\ge1$ and bounded convergence below 1. An infinite value is allowed.
+
+For fixed $s,t>0$, set $f(y)=\ee^{-y}-1+y$ and $g(y,z)=(1-\ee^{-y})(1-\ee^{-z})$. Both are nonnegative and nondecreasing on nonnegative arguments. The single-run quantities that enter the bias and covariance numerators are respectively
+\begin{align}
+ &\E f(s H_*V_N/N)-f(s/N),\nonumber\\
+ &\E g(sH_*V_N/N,tH_*V_N/N)
+    -(1-\phi_N(s/N))(1-\phi_N(t/N)).
+\end{align}
+The subtractions are $O(N^{-2})=o(a_N/N)$ in this regime. Conditional on $V_N=v$ fixed, the first expectation times $N/a_N$ tends to $L_H s^\rho v^\rho$, where $L_H$ is the value in Eq.~\eqref{p:lap} for $C=c_H$. The second tends to $L_H[(s+t)^\rho-s^\rho-t^\rho]v^\rho$, since $g(y,z)=f(y+z)-f(y)-f(z)$. These statements include $\rho=2$. Under a coupling with $V_N\to V$ almost surely, monotonicity bounds the conditional lower limits by the same expressions at $V$, first using $(V-\eps)_+$ and then $\eps\downarrow0$. Such a coupling on the real line is given by the generalized inverse distribution functions on a common uniform variable. Fatou's lemma yields at least the factor $\E V^\rho$ after integration.
+
+The two geometric sums divided by $N$ tend to $\ee^{-s}$ and $\ee^{-s-t}$, respectively, because $S_N\to1$ in probability. Another application of Fatou's lemma in Eqs.~\eqref{p:lapb}--\eqref{p:lapvar}, with Eq.~\eqref{p:rest}, gives the constants of Lemma~\ref{l:fixed} with $C=c_HD_*/D_H=C_*$. This argument applies on any subsequence realizing a finite lower limit of the scaled error, also for schedules within $o(a_N)$ of the separate infima. It proves the result.
+\end{proof}
+
+
+\section{Reproduction and checks}\label{s:checks}
+
+\begin{figure}[ht]
+ \centering\includegraphics[width=.87\linewidth]{sampling.pdf}
+ \caption{(a) The best possible moment index for $a=1,b=1/4$ is $(8+T)/6$. The endpoint $\rho=2$ still has infinite variance. (b) Independent check for two identical coordinates in a single quench. The ratio is the finite-$N$ MSE from Eq.~\eqref{p:mellin} divided by its leading asymptotic expression. Here $\rho=2$ has multiplicity two, with slow logarithmic convergence. The finite-time scalar experiment in (a) has multiplicity one.}
+ \label{f:sampling}
+\end{figure}
+
+\emph{Rational certificates.} Use \texttt{python -B exact.py} to verify Table~\ref{tab:strict} from integer brackets or add \texttt{--search} to regenerate the brackets from a wider interval. The elementary series for $\operatorname{atanh}s$ is summed with downward and upward integer divisions at scale $2^{120}$. After the term $s^{2j+1}/(2j+1)$ the positive remainder is at most $s^{2j+3}/[(2j+3)(1-s^2)]$. Radii have denominator $2^{78}$. Monotonicity of $B_\pm$ propagates lower and upper endpoints separately. The upper ratio from the left shooting endpoint is strictly less than 2 and the lower ratio from the right is strictly greater than 2. Equation~\eqref{p:telescoping} gives outward time bounds by taking opposite endpoints for the subtracted term. The outer intervals include all intermediate choices. No numerical sign at a singular boundary enters the test.
+
+For the rational schedule, on each hold propagate $y=kx$ with $e=\exp(-2k\tau)$. For $p=2$,
+\begin{equation}
+ x_{\rm end}=\frac{2y-1+(1-y)e}{k[2y-1+2(1-y)e]},\qquad
+ \ee^{-2\Delta c}=1-(1/y-1)(1-e).
+ \label{p:steps}
+\end{equation}
+These expressions follow either from the scalar ODE or the normal moment of an Ornstein--Uhlenbeck transition. On $1/2<y<1$ the first expression increases with $y$ and decreases with $e$. The second increases with both. The alternating exponential series through terms 34 and 35 bounds $e$ since $0<2k\tau<2$. The script checks the domain on every hold and uses rational outward rounding when multiplying the amplitude factors. The interval for $M_2^2$ comes directly from Eq.~\eqref{p:moment}. The last jump to $b$ is essential in this step.
+
+\emph{Independent Gaussian integral.} For $n$ holds, collect positions at the $n+1$ jump times, so adjacent holds share their boundary. If the preceding covariance at the current position is $\Sigma$, the next position is its linear image under $E=\exp(-k\tau)$ plus independent noise of covariance $k^{-1}(\id-E^2)$, with matrix stiffness $k\succ0$. Construct the full covariance recursively and let $D$ be its Cholesky factor. With $\Delta$ the block diagonal of the stiffness changes, the eigenvalues of $S=-D\transpose\Delta D$ give $M_p=\exp(p\Delta F)/\sqrt{\det(\id-pS)}$ exactly when $\id-pS\succ0$. The determinant sign alone is insufficient. This forward calculation uses no conditional Riccati data. In 48 seeded tests, 30 were finite and 18 divergent. All classifications agreed, and the largest discrepancy in finite log moments was below $1.4\,10^{-13}$. The largest absolute $\log M_1$ was below $4.5\,10^{-15}$.
+
+\emph{Other numerical checks.} The 60 optimization checks include 48 noncommuting pairs and dimensions one through five. They compare the conditional ODE with the analytic trajectory, precision and moment, and try both signs of a sinusoidal perturbation. The maximum recorded discrepancy among the identities was below $1.4\,10^{-12}$. Perturbations serve only as diagnostics. For 15 boundary models, the nullity is fixed by construction. At initial order gap $10^{-6}$ one five-dimensional test had a relative discrepancy $2.16\,10^{-5}$ from the asymptotic residue, above the $2\,10^{-5}$ comparison tolerance. Reducing the gap to $5\,10^{-7}$ and $2.5\,10^{-7}$ passed at the same tolerance. All 105 observations, including the miss, are in \texttt{poles.csv}. Double precision is unreliable for diagnosing exact equality. For example a generalized eigensolver gave $1.9999999999999996$ for the index at $T=4$. The scalar formula gives the exact value 2. The strict boundary follows from Theorem~\ref{t:time}.
+
+\emph{A separate law for checking the logarithm.} For a two-dimensional isotropic quench from unit stiffness to $m_0=1-1/\rho$, $Z=m_0\exp(Y/\rho)$ with $Y$ exponential of rate one. Thus $\phi(t)=\rho(m_0t)^\rho\Gamma(-\rho,m_0t)$ is known. The code uses the Mellin derivative identity
+\begin{equation}
+ e_N=2\int_{-\infty}^\infty
+ (\gamma_{\rm E}+u)\left[\phi(\ee^u/N)^N-\exp(-\ee^u)\right]\dd u .
+ \label{p:mellin}
+\end{equation}
+Indeed subtract 1 from $\E S_N^{-z}$, represent the difference by the Mellin integral of the Laplace difference divided by $\Gamma(z)$ and take two derivatives at zero. The difference is $O(s)$ at zero and decays exponentially at infinity because $Z\ge m_0>0$. The first derivative gives Eq.~\eqref{p:lapb}. The numerical check uses 58 decimal digits and two log meshes, with separate integrals for $N=1,2$. For $N=2$ the minimum and absolute difference of two unit exponentials are independent with rates 2 and 1, respectively. Writing the log mean in those variables integrates out the minimum exactly. In Fig.~\ref{f:sampling}(b) the $\rho=2$, $N=10^4$ ratio is about $0.8435$. These are quadratures of a theoretical distribution. They illustrate finite-sample corrections and provide no interval guarantee.
+
+The script \texttt{verify.py} generates all tables, including the finite-duration examples, the independent covariance comparisons and the symbolic and 50-digit checks of Eq.~\eqref{p:asympt}. The script \texttt{figure.py} reads those tables and creates the figures. All input matrices are synthetic. No measurements, data-dependent feedback, final equilibration constraint, correlated replicas, underdamped inertia or speed-limited actuator model enter the results.
+
+\begin{thebibliography}{10}
+\bibitem{Jar} C. Jarzynski, \href{https://doi.org/10.1103/PhysRevLett.78.2690}{Phys. Rev. Lett. \textbf{78}, 2690 (1997)}.
+\bibitem{Crooks} G. E. Crooks, \href{https://doi.org/10.1103/PhysRevE.60.2721}{Phys. Rev. E \textbf{60}, 2721 (1999)}.
+\bibitem{KNP} C. Kwon, J. D. Noh, and H. Park, \href{https://doi.org/10.1103/PhysRevE.88.062102}{Phys. Rev. E \textbf{88}, 062102 (2013)}.
+\bibitem{Chvosta} P. Chvosta, D. Lips, V. Holubec, A. Ryabov, and P. Maass, \href{https://doi.org/10.1088/1751-8121/ab95c2}{J. Phys. A \textbf{53}, 275001 (2020)}.
+\bibitem{SS} T. Schmiedl and U. Seifert, \href{https://doi.org/10.1103/PhysRevLett.98.108301}{Phys. Rev. Lett. \textbf{98}, 108301 (2007)}.
+\bibitem{Aurell} E. Aurell, C. Mej\'ia-Monasterio, and P. Muratore-Ginanneschi, \href{https://doi.org/10.1103/PhysRevLett.106.250601}{Phys. Rev. Lett. \textbf{106}, 250601 (2011)}.
+\bibitem{ZW} D. M. Zuckerman and T. B. Woolf, \href{https://doi.org/10.1023/B:JOSS.0000013961.84860.5B}{J. Stat. Phys. \textbf{114}, 1303 (2004)}.
+\end{thebibliography}
+\end{document}

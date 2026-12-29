@@ -1,0 +1,90 @@
+{
+  "crossings_numerical": {
+    "linear": 5.987544506541744,
+    "mean": 4.22597004157625
+  },
+  "double_quench": {
+    "final_M2": 1.3483997249263937,
+    "prefix_infinite": true,
+    "short_hold": 0.21072103131565256,
+    "tests": [
+      {
+        "decay": 0.9,
+        "duration": 0.21072103131565256,
+        "min_I_pS": 0.25,
+        "moment": 1.3483997249264843,
+        "reason": "finite"
+      },
+      {
+        "decay": 0.8,
+        "duration": 0.4462871026284194,
+        "min_I_pS": 0.034902830191509526,
+        "moment": 3.1622776601683755,
+        "reason": "finite"
+      },
+      {
+        "decay": 0.75,
+        "duration": 0.5753641449035618,
+        "min_I_pS": -0.039500702247036834,
+        "moment": null,
+        "reason": "terminal precision"
+      },
+      {
+        "decay": 0.5,
+        "duration": 1.3862943611198906,
+        "min_I_pS": -0.2761715890373182,
+        "moment": null,
+        "reason": "conditional pole"
+      }
+    ]
+  },
+  "example": {
+    "M2": 23.75749514208676,
+    "conditional": 23.75749514777786,
+    "spectral": 23.757495142091297,
+    "x_end": 2.001873040049992
+  },
+  "full_jump_law": {
+    "divergent": 18,
+    "finite": 30,
+    "log_M1_max": 4.440892098500626e-15,
+    "max_difference": 1.2956302697375577e-13
+  },
+  "last_hold": {
+    "last_value": 2.6315030471297365,
+    "max_direct_error": 1.5988987911441654e-11,
+    "predicted": 2.631486683353555
+  },
+  "matrix": {
+    "cases": 60,
+    "max_residual": 1.3473293950785225e-12,
+    "min_tested_gap": 3.1972607977825973e-07,
+    "noncommuting": 48
+  },
+  "pareto": {
+    "max_relative_check": 8.548717289613705e-15
+  },
+  "poles": {
+    "cases": 105,
+    "max_relative_at_smallest_gap": 5.401984257802361e-06,
+    "misses_at_initial_gap_1e_6": [
+      [
+        5,
+        2,
+        2.5
+      ]
+    ],
+    "smallest_gap": 2.5e-07
+  },
+  "seed": 2901217,
+  "series": {
+    "coefficients": [
+      "9*a**2/4",
+      "9*a**2*(27*a**2 - 40)/80",
+      "3*a**2*(3645*a**4 - 6993*a**2 + 6440)/2240"
+    ],
+    "relative_stiffness_z2": "-6",
+    "special_z6": "170/21",
+    "variable": "a=2p-1"
+  }
+}
