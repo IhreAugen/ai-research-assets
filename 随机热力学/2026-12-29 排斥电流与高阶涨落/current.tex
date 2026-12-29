@@ -1,0 +1,234 @@
+% Internal research draft. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,floatfix,nobibnotes]{revtex4-2}
+\usepackage{graphicx,bm,amsthm,booktabs,xcolor}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdfauthor={},pdfsubject={Research draft for internal review}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\T}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\urlref}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\Prb}{\mathbb P}
+\begin{document}
+\title{When does one-third noise determine the full current statistics?}
+\date{Research draft for internal review, December 2026}
+\begin{abstract}
+Two exclusion channels can have the same mean current and variance yet different probabilities of a sustained current surge. We show that this ambiguity vanishes in a specific limit. For any sequence of finite, weighted, two-terminal symmetric exclusion networks, a Fano factor tending to one third forces every normalized current cumulant to its diffusive value. At each fixed nonzero real counting field the error in the scaled generating function lies between two positive multiples of the excess noise. Even the decay rate of the probability of no input tests convergence. The proof uses exchange symmetry and bounds on correlations of trial states, without a continuum assumption. For two growing spherical contacts we derive the capacity and an inverse-square correction in the smaller radius.
+\end{abstract}
+\maketitle
+
+Consider two stations between a source and a drain. Each station holds at most one particle. The source fills an empty first station, the stations exchange their contents, and the drain empties an occupied last station. These three attempts have independent Poisson clocks. Give their mean waiting times in that order. The two devices
+\[
+ {\rm A}=(1,5,4),\qquad {\rm B}=(2,2,6)
+\]
+both carry one particle per ten time units on average. Both have long-time variance rate $1/20$. The third cumulant per mean transferred particle, studied for such barriers in Ref.~\cite{RDD}, is $529/2500$ for A and $49/250$ for B. The exponential moment of the input grows faster for A at \emph{every} positive counting field. The order reverses for every negative field (Supplemental Material, Sec.~X).
+
+Can noise alone ever determine the statistics of rare transfers? A natural place to look is the familiar one-third noise of a diffusive conductor. The open one-dimensional symmetric simple exclusion process (SSEP) exhibits this limit and predicts a particular sequence of higher cumulants~\cite{DDR}. With macroscopic contacts, fluctuation theory predicts that geometry changes the overall scale while leaving the normalized statistics unchanged~\cite{ABDS}. Microscopic contacts in three dimensions can defeat this prediction. For mesoscopic contacts it has been proposed that the same macroscopic formula should again apply~\cite{BD}. These questions persist for networks with no evident spatial dimension or separation of scales.
+
+We give a microscopic criterion. A measurement of one-third noise in the limit determines the entire normalized long-time counting function. Conversely, agreement at even one nonzero counting field forces this noise limit. The comparison is quantitative on each finite graph. It also distinguishes a contact that grows with the sample from one that stays microscopic.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{chains.pdf}
+ \caption{(a) Two stations with matched mean and variance. Numbers on the segments denote mean attempt times, proportional to resistance. Squares mark the full and empty reservoirs. (b),(c) In longer even chains the middle resistance $R$ varies and all other resistances equal one. Only $R=n$ retains a voltage drop of one half. The third cumulant and the excess noise then remain visibly separated from their diffusive values. The lines join finite computations from the first three particle sectors. The theorem concerns the counting function and bounds each fixed cumulant error from above.}
+ \label{fig:chains}
+\end{figure*}
+
+\paragraph{Observable.}
+Each positive edge rate $c_e$ on a finite undirected graph is a conductance. Internal clocks exchange occupations. Contact clocks refresh their incident site from a reservoir. Start at full bias, with reservoir densities $1,0$. The contacts act as pinned vertices, never directly linked to each other. Identifying pins of each type makes the graph connected. Count net input $Q_t$ at the full side, starting in stationarity. Reversal leaves occupations unchanged and reverses signed transfers. The one-way contacts require no finite entropy-production assumption.
+
+Let $h$ be the harmonic voltage with boundary values $1,0$. It equals the stationary mean density. Count each edge once, set $d_e=|h_i-h_j|$, and define
+\begin{align}
+ G=\sum_e c_e d_e^2,\qquad m=\frac{\sum_e c_ed_e^4}{G}.
+ \label{eq:G}
+\end{align}
+The mean current is $G$. Weighting edges by the fractions of electrical power $c_e d_e^2/G$ makes $m$ the mean squared voltage drop. Define
+\begin{align}
+ P(z)&=\lim_{t\to\infty}\frac{\log\E z^{Q_t}}{Gt},\quad
+ \Psi(\lambda)=P(\ee^\lambda),\nonumber\\
+ c_k&=\Psi^{(k)}(0),\quad F=c_2,\quad \eps=F-1/3 .
+ \label{eq:P}
+\end{align}
+At $z=0$ the numerator is $\log\Prb(Q_t=0)$. Every size limit comes \emph{after} this time limit.
+
+\paragraph{Result.}
+The diffusive target in fugacity $z$ is
+\begin{equation}
+ P_*(z)=\begin{cases}
+ -\arccos^2\sqrt z,&0\le z\le1,\\
+ \acosh^2\sqrt z,&z\ge1.
+ \end{cases}
+ \label{eq:target}
+\end{equation}
+For every fixed $z>0$, $z\ne1$, there are strictly positive constants independent of the graph such that
+\begin{equation}
+ \boxed{a_z\eps\le P(z)-P_*(z)\le b_z\eps .}
+ \label{eq:main}
+\end{equation}
+The constants can be chosen locally uniformly away from $0,1,\infty$. For each fixed $k\ge2$,
+\begin{equation}
+ |c_k-\Psi_*^{(k)}(0)|\le A_k\eps,\qquad
+ \Psi_*(\lambda)=P_*(\ee^\lambda).
+ \label{eq:deriv}
+\end{equation}
+As the excess vanishes, the targets for $c_2,c_3,c_4$ are $1/3$, $1/15$, and $-1/105$, respectively. A particular higher cumulant might already take its target value on a finite graph. Still, a weak one-site channel in parallel with a long chain shows that the error order in Eq.~\eqref{eq:deriv} is optimal for each $k$.
+
+The previous variance criterion~\cite{old} gives
+\begin{equation}
+ \tfrac23 m\le\eps\le\tfrac12\sqrt m+\tfrac16m.
+ \label{eq:old}
+\end{equation}
+Consequently any of the following tests suffices for the entire limit. The power fraction on edges with drop above each fixed positive threshold tends to zero. Equivalently $F\to1/3$, or $P(z)\to P_*(z)$ at one fixed $z\ge0$, $z\ne1$. The endpoint test reads
+\begin{equation}
+ \lim_{t\to\infty}\frac{-\log\Prb(Q_t=0)}{Gt}\ \longrightarrow\ \pi^2/4 .
+ \label{eq:zero}
+\end{equation}
+At this endpoint the lower estimate in Eq.~\eqref{eq:main} persists. We only prove a weaker upper bound.
+
+For the rate of $Q_t/(Gt)$ at speed $Gt$, write $I$ and $I_*$ for the convex conjugates of $\Psi$ and $\Psi_*$. At every fixed $j>0$, $j\ne1$, the gap $I_*(j)-I(j)$ is bounded above and below by positive multiples of $\eps$. To see this, evaluate at the unique target maximizing field for the upper bound. For the lower bound use Eq.~\eqref{eq:main} in a small neighborhood of that field. Outside it the target objective loses a fixed positive amount and $\eps\le2/3$. Thus at a specified fraction above or below the mean, large deviations on a finite network cost less than the diffusive prediction.
+
+\paragraph{Why higher derivatives are controlled.}
+The first ingredient is a common domain of analyticity. At full bias count discharge into the empty side. At fixed graph size the difference from input is bounded. In a time discretization, replace each contact attempt by a random swap with a fresh occupied or vacant bit. A used drain bit records a transferred particle. Partial symmetrization preserves real stability of the multiaffine probability polynomial~\cite{BBL,VR}. Keeping only these drain bits and equating their variables gives a polynomial with real nonpositive zeros. Its normalization makes it a product of factors $1+p(z-1)$, $0\le p\le1$. Taking the time mesh to zero and then the long-time limit gives
+\begin{equation}
+ P(z)=\int_0^1\frac{\log(1+p(z-1))}{p}\,\dd\nu(p),
+ \label{eq:measure}
+\end{equation}
+where the $p=0$ integrand is $z-1$ and $\nu$ is a probability measure. This ensures analyticity on the slit plane. The first moment alone, $1-F$, cannot specify a general measure. We next use the generator to show why the limit forces $\dd\nu_*(p)=\dd p/(2\sqrt{1-p})$.
+
+A common change of basis at all sites preserves exchanges. The two tilted resets are rank-one idempotents whose product has trace $z$. For reservoir densities $a,b$ the corresponding trace is~\cite{DG,LIV,ABDS}
+\begin{equation}
+ z=1+a(1-b)(\ee^\lambda-1)+b(1-a)(\ee^{-\lambda}-1).
+ \label{eq:omega}
+\end{equation}
+Thus $P(z)$ also gives the counting function at these densities. In particular the full-bias noise can be measured away from saturation by subtracting $a(1-a)+b(1-b)$ from the variance rate divided by $G$, then dividing by $(a-b)^2$ when $a\ne b$.
+
+Set $z=\cos^2\theta$. The negative tilted generator has the spectrum of a ferromagnetic exchange operator with pins along spinors at angles $\theta,0$. Rotate the basis at each site by $\theta h_i$, so both pins are up. With Pauli matrices $X,Y,Z$, $D_e=I-P_{ij}$ for a swap $P_{ij}$, and $r=\theta(h_i-h_j)$, the edge operator divided by its rate is
+\begin{align}
+ &\cos(2r)D_e+\sin^2r\,(I-Y_iY_j)\nonumber\\
+ &\qquad+\sin r\cos r\,(X_iZ_j-Z_iX_j).
+ \label{eq:rot}
+\end{align}
+A pin is an auxiliary spin compressed to the fixed up state. Real $\theta$ gives a Hermitian problem. For complex $\theta$ Eq.~\eqref{eq:measure} continues the eigenvalue $-G P(\cos^2\theta)$ near zero.
+
+On a unit vector put $E=\sum c_e\ip{D_e}$. Let $K$ be the positive operator for two exclusion walkers killed at their first pin, $s_{ij}=c_{ij}d_{ij}^2$ for interior pairs, and $B=s^\T K^{-1}s$. The exact variance formula is $G\eps=2C_4/3+2B$ with $C_4=Gm$~\cite{old}. The key estimate for \emph{arbitrary} trial states is
+\begin{equation}
+ \sum_{e=ij}c_ed_e^2|\ip{Y_iY_j}|
+       \le\sqrt{32BE}+E .
+ \label{eq:gram}
+\end{equation}
+This is where a static two-particle correction constrains all higher fluctuations.
+
+For an outline, form the Gram matrix $T$ of $Y_i\psi$ and split its eigenvalues at four. Exchange symmetry bounds the sum of squared differences of rows $i,j$ of the lower part off the two sites by $32\ip{D_e}$. Its absolute entries on pairs therefore have $K$-energy at most $32E$. Cauchy--Schwarz gives the square root in Eq.~\eqref{eq:gram}. For the remaining positive matrix the difference of columns of its square root has squared norm at most $8\ip{D_e}$. A weighted one-site inequality from the positive function $h(1-h)$ bounds the remaining term by $E$. This truncation accommodates an arbitrarily large top eigenvalue of the Gram matrix.
+
+The linear single-flip term of Eq.~\eqref{eq:rot} cancels by harmonicity. The rest of its first-order part couples the singlet to two down spins. The same weighted estimate on each particle sector bounds its expectation by $\sqrt2|\theta| E$ after summing. On $|\theta|\le1/4$, absorbing the square root in Eq.~\eqref{eq:gram} against the remaining exchange cost gives
+\begin{equation}
+ \Re f(\theta)\le12\eps|\theta|^4,\qquad
+ f(\theta)=P(\cos^2\theta)+\theta^2 .
+ \label{eq:disc}
+\end{equation}
+The Fourier coefficients of the real part on the circle give
+$|[\theta^{2k}]f|\le24\,16^{k-2}\eps$ for $k\ge2$. This proves Eq.~\eqref{eq:deriv} and convergence of all moments in Eq.~\eqref{eq:measure}. There is no estimate involving an inverse relaxation gap of the many-body system.
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{contacts.pdf}
+ \caption{(a) The third cumulants determine the slope of the scaled difference through zero. We diagonalized both four-state matrices at 193 fields. (b) Conductance of antipodal pinned balls on a four-dimensional torus in units of $2\pi^2\ell^2$. The lower line uses Eq.~(3.20) of Ref.~\cite{BD} with $S_d$ the unit sphere area.}
+ \label{fig:balls}
+\end{figure*}
+
+\paragraph{Why a single rare-event test works.}
+The leading term in $f$ is $\eps\theta^4/2$. The coefficient bound gives $f(\theta)\ge 2\eps|\theta|^4/5$ on the two axes for $|\theta|\le1/64$. How can a lower bound near zero control a distant field? At half density Eq.~\eqref{eq:omega} converts a counting field $2\ii\theta$ to $\cos^2\theta$. For real $\theta$ the minimum energy uses terms $k|v_x-\ee^{2\ii\theta g}v_{x'}|^2$ between configurations, with rate $k$ and counted transfer $g$. Multiplying every phase of $v$ by an integer $N$ increases each term by at most a factor of $N^2$ at angle $N\theta$. On the imaginary axis a real tilted generator instead gives a max-min principle with terms proportional to $\cosh u-1$. Multiplying $u$ by $N$ increases these terms at least $N^2$ times. Both arguments imply $f(\theta)\ge N^2f(\theta/N)$. Thus $a_z=2r^4/(5\lceil64r\rceil^2)$ works with $r=\sqrt{|P_*(z)|}$.
+
+For $z>1$ the last term of Eq.~\eqref{eq:rot} has imaginary expectation and the upper bound follows from the same Gram estimate with a one-sided bound on its upper part. For $0<z<1$ a real rotation can reduce the apparent exchange cost. The supplement completes a square on each edge and transports its error along descending electrical paths. This bounds the rotated exchange energy without treating shared vertices as independent. For $z=0$, monotonicity gives
+\[
+ 0\le P(0)+\pi^2/4\le P(\cos^2\theta)+\pi^2/4 .
+\]
+Take the network limit at fixed $0<\theta<\pi/2$ and then increase $\theta$ to $\pi/2$.
+
+\paragraph{A spatial prediction.}
+Consider two pinned balls in a reflecting or periodic unit-rate lattice cube in dimension $d\ge3$. The centers are a macroscopic distance apart and away from reflecting walls. In lattice units let $\ell=\min(r_1,r_2)\to\infty$ and $\max(r_1,r_2)=o(L)$ for side $L$. With $S_d$ the unit sphere area in $\R^d$, we obtain
+\begin{align}
+ G&\sim\frac{(d-2)S_d}{r_1^{2-d}+r_2^{2-d}},&
+ \eps&\asymp \ell^{-2}.
+ \label{eq:balls}
+\end{align}
+Averaging a radial continuum trial over unit cells and interpolating a lattice minimizer back to the continuum bound the conductance with the same constant. In the convention of Eq.~(3.19) of Ref.~\cite{BD}, the radial derivative contributes $(d-2)^2$ to the squared gradient. This changes the prefactor printed in Eq.~(3.20) of version 1 when $d>3$. At $d=4$, for two equal balls of radius eight in a periodic cube of side 72, the discrete conductance is $1269.77$ and the leading expression gives $1263.31$.
+
+For the correction, a barrier at each ball and a maximum principle bound every drop by $O(1/\ell)$. Nested cuts about the smaller contact give the matching lower bound on $m$. The resistance between any two sites stays bounded in $d\ge3$, even after deleting one other site. Apply this bound to a slice with one walker fixed to get $B\le C_d C_4$. Thus Eq.~\eqref{eq:main} predicts an inverse-square error at every fixed finite nonzero field. If one contact stays bounded, its incident edges retain a nonvanishing power fraction at finite drop. The counting function then stays separated from the diffusive prediction.
+
+\paragraph{Seeing the third cumulant.}
+We can compute the first correction beyond the variance by solving three linear systems for at most three walkers. Let $H_\ell$ be the coefficient of $\theta^\ell$ in the sum of Eq.~\eqref{eq:rot} times the rates and let $\Omega$ denote the vacuum. Put $U=K^{-1}s$, with zero entries outside the pair sector. Harmonicity gives $H_1\Omega=0$. The term of order two in the vacuum-normalized eigenvector is $-U$. The next coefficient is $-H_0^{-1}w$ on the vacuum complement, where $w=H_3\Omega-H_1 U$ has one or three down spins. The Rayleigh quotient through order six then gives
+\begin{align}
+ c_3&=F-\tfrac4{15}-6a_6,\nonumber\\
+ Ga_6&=-\ip{\Omega,H_6\Omega}+2\ip{U,H_4\Omega}\nonumber\\
+ &\quad-\ip{U,(H_2-GI)U}+\ip{w,H_0^{-1}w}.
+ \label{eq:third}
+\end{align}
+The last term includes a genuine three-particle contribution even on a uniform four-site chain. On the two-site examples, the inverse counting functions in the variable $x=P(z)$ satisfy
+\begin{equation}
+ z_{\rm B}(x)-z_{\rm A}(x)=
+ \frac{x^3(12x^2+190x+325)}{500(3x+10)(4x+25)}.
+\end{equation}
+The rational factor multiplying $x^3$ is positive throughout the common physical range $x\ge-5/3$. This yields the strict sign change in Fig.~\ref{fig:balls}(a).
+
+\begin{table}[t]
+ \caption{Middle resistance $R$ at $n=96$. For $R=n$ we have $m\ge1/8$ and $F\ge5/12$ at every size.}
+ \label{tab:chain}
+ \begin{ruledtabular}
+ \begin{tabular}{cccc}
+ $R$ & $m$ & $F$ & $c_3$\\
+ \hline
+ $1$ & 0.000106 & 0.336770 & 0.068743\\
+ $\sqrt{n}$ & 0.000875 & 0.337531 & 0.069360\\
+ $n$ & 0.125014 & 0.423986 & 0.119460\\
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+In Table~\ref{tab:chain} the other $n$ resistances are one. Then $m=(n+R^3)/(n+R)^3$. A divergent middle resistance preserves the diffusive limit precisely when $R=o(n)$.
+
+\paragraph{Scope and checks.}
+All 329 connected labeled unweighted graphs up to three internal sites, 104 weighted examples and six chain controls agree through third order between the full generator and the reduced calculation. The 272 density changes agree through eighth order with Eq.~\eqref{eq:omega}, all in rational arithmetic. The sparse systems in Fig.~\ref{fig:chains} reach dimension $\binom{96}{3}$ with maximum relative residual below $5.3\times10^{-13}$.
+
+An equilibrium readout follows from Eq.~\eqref{eq:omega}. With $a=b=p$ and $\chi=p(1-p)$, the variance rate divided by $G$ is $2\chi$ on every graph. The fourth cumulant rate in the same units is $2\chi(1-4\chi)+12\chi^2\eps$. At half filling it directly measures $3\eps/4$.
+
+Our bounds apply to the net current of two reservoirs. They do not cover asymmetric hopping or simultaneous time and size limits. The optimal error for the zero-input decay rate and the coefficient of the inverse-square correction for balls remain open.
+
+\begin{thebibliography}{15}
+\bibitem{RDD}
+P.-E. Roche, B. Derrida, and B. Dou\c{c}ot,
+\urlref{cond-mat/0312659}{Eur. Phys. J. B \textbf{43}, 529 (2005)}, Sec.~3.3.
+\bibitem{DDR}
+B. Derrida, B. Dou\c{c}ot, and P.-E. Roche,
+\urlref{cond-mat/0310453}{J. Stat. Phys. \textbf{115}, 717 (2004)}.
+\bibitem{ABDS}
+E. Akkermans, T. Bodineau, B. Derrida, and O. Shpielberg,
+\urlref{1306.3145}{EPL \textbf{103}, 20001 (2013)}.
+\bibitem{BD}
+T. Bodineau and B. Derrida,
+\href{https://arxiv.org/html/2605.01900v1}{arXiv:2605.01900v1 (2026)}, Sec.~3.3.
+\bibitem{old}
+\href{https://github.com/ZerooVector/ai-research-assets/pull/9}{When does exclusion noise approach one third?}, repository research draft, 28 December 2026, supplemental Secs.~I and II.
+\bibitem{DG}
+B. Derrida and A. Gerschenfeld,
+\urlref{0902.2364}{J. Stat. Phys. \textbf{136}, 1 (2009)}.
+\bibitem{LIV}
+V. Lecomte, A. Imparato, and F. van Wijland,
+\urlref{0911.0564}{Prog. Theor. Phys. Suppl. \textbf{184}, 276 (2010)}, Sec.~6.
+\bibitem{BBL}
+J. Borcea, P. Br\"and\'en, and T. M. Liggett,
+\urlref{0707.2340}{Negative dependence and the geometry of polynomials}, Theorem 4.20.
+\bibitem{VR}
+A. Vandenberg-Rodes,
+\urlref{1002.4148}{Electron. Commun. Probab. \textbf{15}, 240 (2010)}.
+\end{thebibliography}
+\end{document}
