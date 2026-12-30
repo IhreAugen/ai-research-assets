@@ -1,0 +1,255 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Finite-time nonconvexity of entropy tails for a smooth spherical clock},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\slw}{M^{(2)}}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\al}{\mathsf A}
+\newcommand{\be}{\mathsf B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\title{Finite-time nonconvexity of entropy tails for a smooth spherical clock}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A rare slow region can make the low-entropy tail of a stationary diffusion nonconvex. How soon can this be seen? For a smooth clock on $\mathbb S^1\times\mathbb S^3$ we prove nonconvexity at all nine finite horizons of a previous numerical test, including the shortest, where its chosen chord gave a negative result. Two triples of thresholds give opposite signs on the same law. The original test has a zero within a bracket of width $10^{-6}$ in the scale parameter. Our computer-assisted proof retains the continuous radial mass, bounds the fast modes by an energy estimate and inverts between one-sided bounds. Averaging the entropy noise in complex time yields intervals narrower than $2\times10^{-10}$ for all 39 entropy costs.
+\end{abstract}
+\maketitle
+
+A particle on a driven ring produces less entropy if its clock spends a long time near a region where motion is slow. A rarely visited region adds a second price, the cost of getting there. At long times different routes to small entropy can compete. A downward jump in the slope of the limiting cost then rules out convexity~\cite{problem}. A finite observation smooths the transition. This raises a concrete question. When the chord across the limiting switch fails to detect nonconvexity, has the effect gone away?
+
+For the smooth spherical example of Ref.~\cite{problem} there is a direct way to decide. Let $T=\tau^2$, let $S_T$ be the physical entropy production with stationary mean $4T$, and define
+\begin{equation}
+ D_\tau(y)=-\tau^{-1}\log\Prb(S_T\le4Ty).
+ \label{eq:D}
+\end{equation}
+Given $l<m<r$ write
+\begin{align}
+ \sC F&=F(m)-(1-\theta)F(l)-\theta F(r),\nonumber\\
+ \theta&=(m-l)/(r-l).
+ \label{eq:C}
+\end{align}
+A single positive value certifies nonconvexity. Use the two triples
+\begin{align}
+ \al&=(0.03,y_*,0.3844),\quad
+ y_*=(0.7-\sqrt{0.056})^2,\nonumber\\
+ \be&=(0.18,0.29,0.39).
+ \label{eq:two}
+\end{align}
+The original choice $\al$ places its middle threshold at the limiting switch. The second choice $\be$ tests a shorter interval farther to the right.
+
+\paragraph{Finite-time result.}
+At $\tau=120$ the two tests satisfy
+\begin{align}
+ -1.967884 &<10^3\sC_\al D_{120}<-1.967883,\nonumber\\
+ 0.3851866 &<10^3\sC_\be D_{120}<0.3851868.
+ \label{eq:first}
+\end{align}
+Figure~\ref{fig:witness} shows the violation at the shortest horizon. The original test is positive at $\tau=60j$ for each integer $3\le j\le10$. Both signs at $120$ and the eight subsequent positives hold also for the activity cost $E_\tau$ defined below. The original entropy test has at least one zero in
+\begin{equation}
+ 150.0480965 < \tau < 150.0480975.
+ \label{eq:root}
+\end{equation}
+The endpoints are tested separately in Fig.~\ref{fig:timing}. The first occurrence of nonconvexity in the family is still unknown.
+
+\paragraph{Stationary clock.}
+Take unit radii and normalized volume. In original time $s$ drive the circle at velocity $\sqrt{2}$ and let both factors have independent Brownian noises of generator $\Delta/2$. With $Y_s$ the sphere coordinate, $\mu$ its volume probability, and $a=\delta=1/\tau$, set
+\begin{align}
+ C_s&=\int_0^s V(Y_t)\,\dd t,\qquad B_s=\delta s+C_s,\nonumber\\
+ U_T&=B^{-1}(T),\qquad \nu=(\delta+V)\mu .
+ \label{eq:clock}
+\end{align}
+Start with sphere law $\nu$ and uniform circle coordinate. The generator divided by $\delta+V$ preserves this law in laboratory time. The activity cost is
+$E_\tau(y)=-\tau^{-1}\log\Prb(U_T\le Ty)$.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.90\textwidth]{witness.pdf}
+\caption{The same finite law at $\tau=120$ passes one convexity inequality and fails another. The affine change of ordinate magnifies the difference while preserving all chord excesses up to the indicated factor. Solid dots are the enclosed entropy costs. Open dots interpolate the outer values at the middle threshold. The segments connecting the outer dots are chords. No interpolation of the probability curve is used. The two panels have different axis limits.}
+\label{fig:witness}
+\end{figure*}
+
+The measure $V\mu$ consists of two radially symmetric layers at opposite poles with masses $w_i$ and central radii $R_i$ given by
+\begin{align}
+ w_1&=\ee^{-\tau/25},\quad w_0=1-a-w_1,\nonumber\\
+ R_i&=\pi k_i a w_i,\qquad (k_0,k_1)=(1/2,3/20).
+\end{align}
+The distance from the corresponding pole is $R_i(1+a d)$ with $d$ of density $\rho$ proportional to $\exp[-1/(1-d^2)]$ on $(-1,1)$. This prescribes the radial mass. Its smooth density $V$ relative to volume includes division by the polar Jacobian. Both supports avoid the poles and the laboratory clock is strictly positive.
+
+The reversed stationary process changes the sign of the drift. Conditional on $U_T$, the log likelihood of the forward record relative to its reversal is
+\begin{equation}
+ S_T=4U_T+\sqrt{8U_T}\,Z,
+ \qquad Z\sim{\cal N}(0,1).
+ \label{eq:normal}
+\end{equation}
+Here $Z$ is independent of $U_T$ by the independent Brownian noise of the lifted circle. For $0<y\le0.39$ the limiting cost from Ref.~\cite{problem} is the smaller of
+\begin{equation}
+ \frac{(1-\sqrt y)^2}{2},\qquad
+ \frac{1}{25}+\frac{3}{20}-\frac{3y}{14}.
+ \label{eq:lim}
+\end{equation}
+The constant $1/25$ is the price of activating the rare layer. The two branches cross at $y_*$. Equation~\eqref{eq:lim} motivates a test but gives no finite error estimate.
+
+\paragraph{Inverting the clock.}
+There are three numerical difficulties. The second mass at $\tau=600$ is $\exp(-24)$. Its layer is correspondingly narrow. At this horizon the lowest of the three probabilities for $\al$ is only about $7\times10^{-48}$. Finally the distance from a chord is obtained by subtracting three much larger costs. We derive probability intervals before taking logarithms or subtracting the chord.
+
+Fix $0<x<\tau$, put $h=T-x$ and let $W_h$ be the first original time at which $C_s\ge h$, divided by $\tau$. Then
+\begin{equation}
+ \Prb(U_T\le\tau x)=\Prb(W_{T-x}\le x).
+\end{equation}
+For activity use $x=\tau y$. For entropy average over the independent threshold
+\begin{equation}
+ X=\tau\!\left(\sqrt{y+Z^2/(8\tau^2)}
+                 -Z/(\tau\sqrt8)\right)^2,
+ \label{eq:threshold}
+\end{equation}
+obtained by solving the quadratic inequality in $\sqrt{U_T}$. Its moment generating function is
+\begin{equation}
+ G_y(z)=\frac{1+1/b}{2}
+          \exp\!\left(\frac{2\tau y z}{1+b}\right),\quad
+ b=\sqrt{1-z/\tau},
+ \label{eq:g}
+\end{equation}
+with $\Re b>0$ for $\Re z<\tau$. We separately bound the small part of the law beyond the inversion period.
+
+Write $z=q+\ii\omega$ with $q>0$ and $p=z/\tau$. On the direct sum of the two $L^2(\rho)$ spaces let $j$ restrict a radial volume function to the two layers and multiply by $\sqrt{w_i}$ on layer $i$. Set
+\begin{align}
+ K_p&=j(p-\Delta/2)^{-1}j^*,\quad H_p=K_p^{-1},
+ \quad e=j1.\nonumber
+\end{align}
+The transform at fixed $h$ is
+\begin{equation}
+ M_h(z)=\E\ee^{-zW_h}
+ =e^{\mathsf T}(I+H_p/z)\ee^{-hH_p} e .
+ \label{eq:M}
+\end{equation}
+The second term comes from starting in the volume part of $\nu$. To see this, transform also in $h$ at $u>0$. Feynman--Kac gives the average of $(p-\Delta/2+uV)^{-1}V1$ under $\nu$. Restricting the resolvent yields the scalar
+$e^{\mathsf T}(K_p+I/z)(I+uK_p)^{-1}e$.
+Inverting in $u$ gives \eqref{eq:M}. The primitive in $h$ removes any domain issue at zero~\cite{supp}.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{periods.pdf}
+\caption{The original thresholds $\al$. (a) The narrower entropy intervals and the wider activity intervals have the same sign at each of the nine horizons. Symbols are offset horizontally to separate the observables. (b) Two additional entropy evaluations with opposite signs. The vertical bars include all analytic and arithmetic errors. Continuity in $\tau$ implies at least one zero between the sampled endpoints.}
+\label{fig:timing}
+\end{figure*}
+
+\paragraph{One-sided probability bounds.}
+Choose a period $P$ with $\tau y<P<\tau$. The truncated exponential $\exp(-\lambda r)\one_{\{r\ge0\}}$ admits a minorant and a majorant with frequencies in $[-1,1]$ and difference $\sinc^2(\pi r)$, where $\sinc(t)=\sin(t)/t$~\cite{trunc}. Take $\lambda=qP/N$ and $r=N(x-W_{T-x})/P$. Periodize the two bounds at spacing $N$ and multiply by $\exp(q(x-W_{T-x}))$. The desired event is the zero translate. For $x<P$ earlier translates vanish and later ones contribute at most
+\begin{equation}
+ I_*=(\ee^{qP}-1)^{-1}
+\end{equation}
+in total. This term is subtracted only from the lower bound.
+
+Specifically, for $z_j=q+2\pi\ii j/P$ and $d_j=2-\one_{\{j=0\}}$ form
+\begin{equation}
+ R_\pm(x)=\sum_{j=0}^{N-1}\frac{d_j}N\Re\left[
+ A_\pm(j/N)\ee^{z_j x}M_{T-x}(z_j)\right].
+ \label{eq:inv}
+\end{equation}
+The weights follow by transforming the two entire functions~\cite{trunc}. With $Q(t)=(\ee^{\lambda+2\pi\ii t}-1)^{-1}$,
+\begin{align}
+ A_-(t)&=(1-t)Q(t)-\frac{\lambda}{2\pi\ii}[Q(t)-Q(0)],\nonumber\\
+ A_+(t)&=A_-(t)+1-t .
+\end{align}
+Consequently $R_--I_*\le\Prb(U_T\le\tau x)\le R_+$. This gives bounds even at equality. For entropy, apply these inequalities for each $0<X<P$ and integrate. A bound on the omitted probability is $G_y(\tau/4)\exp(-\tau P/4)$.
+
+\paragraph{Two resolved modes.}
+At each retained frequency the issue is to compute \eqref{eq:M} on a continuous layer. The radial Green kernel on the unit three-sphere follows by conjugating with $\sin r$. In polar angles $r\le s$ it is
+\[
+ \frac{\pi\sinh(\kappa r)\sinh(\kappa(\pi-s))}
+      {\kappa\sinh(\pi\kappa)\sin r\sin s},
+ \qquad \kappa^2=2p-1 .
+\]
+Here the reference law is $(2/\pi)\sin^2r\,\dd r$. Expanding the second hyperbolic sine gives
+\begin{equation}
+ aK_p=F B F^{\mathsf T}+D .
+\end{equation}
+Each of the two columns of $F$ lives on one layer and has value $\sinh(\kappa r)/(\kappa\sin r)$ at distance $r$ from its own pole. For two points in different layers the factored kernel is constant. Within one layer the remaining dependence is through the larger distance. Taking its central value gives the symmetric $2\times2$ matrix $B$. The block diagonal remainder $D$ satisfies $\norm D\le7a$ at every sampled frequency. Transpose here is bilinear.
+
+Put $m_n=F^{\mathsf T}D^n F$. Solve for the $2\times2$ matrix $L$ by the contraction
+\begin{equation}
+ L=\left(\sum_{n\ge0}m_n L^n\right)^{-1}B^{-1},
+ \qquad \norm L_\infty\le0.68.
+ \label{eq:L}
+\end{equation}
+Then $Y=\sum_{n\ge0}D^n F L^n$ obeys $H_pY=aYL$. In fact $BF^{\mathsf T}Y=L^{-1}$ and $Y=F+DYL$. Bilinear symmetry gives the commuting projection
+$\Pi=Y(Y^{\mathsf T}Y)^{-1}Y^{\mathsf T}$.
+The residual of \eqref{eq:L} bounds the center error since the Lipschitz constant is below $0.12$.
+
+A function annihilated by $Y^{\mathsf T}$ has small mean on both layers. For any such trace $f=ju$ in the operator domain, comparing layer variances with the radial gradient energy gives
+\begin{equation}
+ \Re\ip f{H_p f}\ge\tfrac12\int |u'|^2\,\dd\mu
+                  \ge \norm f^2/10 ,
+ \label{eq:fast}
+\end{equation}
+where $u$ is the resolvent extension of the trace. This estimate survives even when one mass becomes exponentially small, since its radial width is $2aR_i$ with $R_i=\pi k_i a w_i$.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{errors.pdf}
+\caption{Comparison with the 27 reported entropy costs in Ref.~\cite{problem}. (a) At every point the continuous cost exceeds the estimate $d_{16}$ obtained with 16 radii per layer. (b) Divide this discrepancy by the absolute shift from eight to 16 radii. The ratio lies between 0.5265 and 0.5321 in this data set. Colors and symbols have the same meaning in both panels. Bars smaller than the markers are covered by them.}
+\label{fig:errors}
+\end{figure*}
+
+\paragraph{Controlling the errors.}
+Propagate the complementary subspace for half the time using \eqref{eq:fast}. A semigroup derivative bound on the other half treats the volume term in \eqref{eq:M}. The resulting error for $0<x<P$ is less than $1000\exp(-\tau+a x)$. On the range of $\Pi$ the transform is a sum of two terms
+\begin{equation}
+ \sum_{\ell=0,1}c_\ell\exp[-(\tau-a x)\nu_\ell]
+\end{equation}
+with $\nu_\ell$ the eigenvalues of $L$. Each contribution in \eqref{eq:inv} can now be averaged exactly in $X$ using $G_y(z_j+a\nu_\ell)$. Charge a second tail beyond $P$ for extending this expression to the full positive axis.
+
+The quantities in \eqref{eq:L} are moments against independent draws from the radial bump. Each application of $D$ contributes a factor depending on the larger of two consecutive draws. Order the draws to integrate each monomial on a simplex. We retain total radial degree eight with an analytic remainder and bound the higher matrix powers by geometric series. A Taylor integration over 64 panels yields 4900 ordered integrals once for all samples. Every constant in the operator calculation is then enclosed using ball arithmetic~\cite{arb}.
+
+For activity the finite sums at $N=4P$ for $\al$ and $N=16P$ for $\be$ give the stated signs directly. For sharper entropy intervals we choose a large but finite $N=2^{340}$ and bound the unsummed frequencies analytically. The sum of absolute weights remains below 1000, by the harmonic series estimate for $|A_\pm(j/N)|/N$. Only the first $J\le10704$ frequencies per threshold are evaluated.
+
+To bound the remaining integrals, let $z=q+\ii\omega$, $\omega\ge\Omega=2\pi B$ with $BP\le J$. In the density of $X$ the exponential is
+$\exp(2\tau^2 y-\tau x-\tau^3y^2/x)$. Extend the integral to $\tau$ at a controlled cost and deform the path up to the ray $x=(1+\ii\eps)u$ followed by a vertical segment. On this contour $\Im(T-x)\le0$. The energy form for $H_p$ has numerical range between arguments $0$ and $\arg p$. Holomorphic contractivity~\cite{forms} and a Cauchy derivative estimate give $|M_{T-x}(z)|\le 2$ uniformly, including the volume contribution. For $\eps=\min(0.4,\Omega/(2\tau))$ the ray contribution is at most
+\begin{equation}
+ 4\exp\!\left(2\tau^2 y
+ \left[1-\sqrt{\frac{1+(\Omega\eps-q)/\tau}{1+\eps^2}}\right]\right).
+\end{equation}
+The vertical segment costs at most $4\tau\exp[(2y-1)\tau^2+q\tau]$. This bound applies to the full continuous transform before any projection.
+
+\paragraph{Accuracy and scope.}
+The calculations cover 39 threshold and time pairs, counting the two triples at 120 separately. Each refined entropy cost interval has width below $2.00\times10^{-10}$. At $\tau=600$ we find
+\begin{equation}
+ 0.011559226556<\sC_\al D_{600}<0.011559226565.
+\end{equation}
+At the two endpoints of \eqref{eq:root}, the intervals for $10^{12}\sC_\al D_\tau$ are $[-33.66,-21.51]$ and $[27.24,39.38]$. The clocks vary uniformly on compact time intervals along any fixed original path and have locally uniform positive slope bounds from below. The conditional probability in \eqref{eq:normal} is continuous. Weighting by the starting density therefore gives continuity of $D_\tau(y)$ and proves the zero claim.
+
+The earlier finite-shell estimates~\cite{problem} give the same signs for $\al$ on the original nine horizons. The individual differences in Fig.~\ref{fig:errors} reach $3.11\times10^{-6}$ after rounding. Such small discrepancies can matter when the question is the sign of a nearly zero excess. Complete bounds, source tables and arithmetic checks appear in Ref.~\cite{supp}.
+
+The second triple was selected using an exploratory scan. Its positive result is a statement about exact probabilities, independent of any sampling protocol. It does not supply a statistical test at finite sample size. Neither the uniqueness of the zero nor convexity at other horizons follows from these observations. At a fixed finite horizon it can be more informative to change the tested thresholds than to refine the estimate for one chord.
+\begin{thebibliography}{5}
+\raggedright
+\bibitem{problem} Research collection, item 20,
+\href{https://github.com/ZerooVector/ai-research-assets/tree/7c1e8891fc387d25e4caf81c706a9c75019d5098}{spherical example and proofs}, Sec.~8 (2026).
+\bibitem{supp} See the accompanying proofs and computational checks, Secs.~II--VIII, and the interval tables.
+\bibitem{trunc} E. Carneiro and F. Littmann, \arx{1309.1527}, Theorem 2.
+\bibitem{arb} F. Johansson, \arx{1611.02831}.
+\bibitem{forms} W. Arendt and A. F. M. ter Elst, \arx{1104.1013}.
+\end{thebibliography}
+\end{document}

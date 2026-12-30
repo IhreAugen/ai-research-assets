@@ -1,0 +1,622 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Finite-time nonconvexity of entropy tails for a smooth spherical clock Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\slw}{M^{(2)}}
+\newcommand{\sC}{\mathcal C}
+\newcommand{\al}{\mathsf A}
+\newcommand{\be}{\mathsf B}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\title{Finite-time nonconvexity of entropy tails for a smooth spherical clock\\Derivations and computational checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We bound the logarithms of small tail probabilities for a stationary diffusion on $\mathbb S^1\times\mathbb S^3$. A three-point test based on the limiting large-deviation curve misses a finite-time violation of convexity. We prove this by enclosing the continuous radial integral operator and inverting the clock law between two one-sided trigonometric bounds. The starting measure includes a volume part. The entropy calculation integrates the conditional normal variable analytically and controls the remaining high frequencies by complex time contraction. All interval tests and the one-sided errors used in this draft are given below.
+\end{abstract}
+\maketitle
+
+\section{The experiment and the claims}\label{sec:model}
+
+Use unit radii, normalized volume and the nonpositive Laplacian. In the original time $s$ take Brownian motion with generator $\Delta/2$ on each factor with independent driving noises. Add constant velocity $\sqrt{2}$ on the circle. Let $Y$ denote the spherical coordinate and $\mu$ its volume probability measure, also written $\mu$ after radial projection. In polar angle $r$ its density is $(2/\pi)\sin^2r$. Write
+\begin{align}
+ a=\delta=\tau^{-1},\quad T=\tau^2,\quad
+ w_1=\exp(-\tau/25),\quad w_0=1-a-w_1,\quad
+ k_0=1/2,\quad k_1=3/20,\quad R_i=\pi k_i a w_i. \label{eq:param}
+\end{align}
+The parameter range used below is $120\le\tau\le600$. Define
+\begin{equation}
+ b(d)=\exp[-1/(1-d^2)]\one_{\{|d|<1\}},\qquad
+ \rho(\dd d)= b(d)\,\dd d\big/\int_{-1}^1 b(v)\,\dd v,
+ \qquad r_i(d)=R_i(1+a d).
+ \label{eq:bump}
+\end{equation}
+The bump is zero at the endpoints. Place $w_0\rho$ at distances $r_0(d)$ from the north pole and $w_1\rho$ at distances $r_1(d)$ from the south pole with uniform angles. Write $V\mu$ for this measure. In particular the law in \eqref{eq:bump} specifies radial mass. The smooth volume density includes division by the spherical Jacobian. The two closed layers are disjoint and miss the poles.
+
+The laboratory clock, inverse and starting law on the sphere are
+\begin{equation}
+ B_s=\delta s+C_s,\qquad C_s=\int_0^s V(Y_v)\,\dd v,\qquad
+ U_T=B^{-1}(T),\qquad \nu=(\delta+V)\mu .
+ \label{eq:clock}
+\end{equation}
+Use a uniform independent initial circle coordinate. Dividing the generator by $\delta+V$ makes this the stationary initial law. Its adjoint in that law reverses the velocity. The entropy is twice the velocity times the lifted circle increment, by the change of drift formula. Conditional on the sphere this gives the representation
+\begin{equation}
+ S_T=4U_T+\sqrt{8U_T}\,Z,\qquad Z\sim{\cal N}(0,1)\text{ independent of }U_T.
+ \label{eq:normal}
+\end{equation}
+Indeed $U_T\le T/\delta$, so the original-time drift likelihood can be stopped there. The clock is determined by the spherical path under either drift. This is the finite example of Ref.~\cite{problem}. We will use no limiting probability approximation.
+
+For the indicated positive thresholds define
+\begin{align}
+ D_\tau(y)&=-\tau^{-1}\log\Prb_\nu(S_T\le 4Ty),&
+ E_\tau(y)&=-\tau^{-1}\log\Prb_\nu(U_T\le Ty),\label{eq:cost}\\
+ {\cal C}_{l,m,r} F
+ &= F(m)-(1-\theta)F(l)-\theta F(r),&
+ \theta&=(m-l)/(r-l),\qquad l<m<r .
+ \label{eq:chord}
+\end{align}
+The subscript in $D_\tau$ labels the member of the family. Its laboratory time is $T=\tau^2$ throughout. Use $\al$ and $\be$ for the triples
+\begin{equation}
+ \al=(0.03,(0.7-\sqrt{0.056})^2,0.3844),
+ \qquad \be=(0.18,0.29,0.39).
+ \label{eq:triples}
+\end{equation}
+All terminating decimals in the input are exact rationals. Triple $\al$ comes from the limiting switch of Ref.~\cite{problem}. Triple $\be$ was chosen by an exploratory scan, then fixed for the separate continuum test. A strictly positive value of \eqref{eq:chord} disproves convexity.
+
+\clearpage
+\begin{thm}[Finite-time test]\label{thm:result}
+Both $D_\tau$ and $E_\tau$ violate convexity at all nine values $\tau=60j$ for integers $2\le j\le10$.
+At $120$ both $\al$ tests are negative, whereas
+\begin{align}
+ 0.0003851866&< {\cal C}_{\be}D_{120}<0.0003851868,\nonumber\\
+ 0.00025639&< {\cal C}_{\be}E_{120}<0.00051849 .
+ \label{eq:early}
+\end{align}
+At each of the other eight values both $\al$ tests are positive. The function $\tau\mapsto {\cal C}_{\al}D_\tau$ has at least one zero in
+\begin{equation}
+      (150.0480965,\ 150.0480975).
+ \label{eq:zero}
+\end{equation}
+\end{thm}
+
+The proof occupies the following sections. We give the exact transform first, then a bounded trigonometric inversion. Only a finite set of transform values needs accurate evaluation. For these we bound the part of the evolution outside a two-dimensional invariant subspace, and evaluate that subspace by integration against the smooth bump. The last sections give the arithmetic checks, including a second summation of the recorded blocks.
+
+For the continuity assertion, work locally in $\tau$ on a common probability space of original paths with starting law $\mu$. The densities $V$ and $\delta+V$ vary uniformly continuously with $\tau$ in a neighborhood of each finite parameter, and $\delta$ has a uniform positive lower bound there. On a common bounded interval containing the required times the clocks therefore converge uniformly and so do their inverses. Weight the starting point by $\delta+V$ and apply bounded convergence to the conditional normal probability from \eqref{eq:normal}. It is strictly positive. This proves continuity of $D_\tau(y)$, enough for the intermediate value argument. No assertion about the number of zeros, their order, or convexity for intervening times is needed.
+\section{Two Laplace variables for a continuous layer}\label{sec:law}
+
+\subsection{A probability transform and the trace operator}
+For $0<x<T$ put $h=T-x$. Equation~\eqref{eq:clock} gives
+\begin{equation}
+ \Prb_\nu(U_T\le \tau x)=\Prb_\nu(C_{\tau x}\ge T-x)=\Prb_\nu(W_{T-x}\le x),
+ \qquad
+ W_h=\tau^{-1}\inf\{s:C_s\ge h\}.
+ \label{eq:inverse}
+\end{equation}
+Use $\inf\emptyset=+\infty$. For $z=q+\ii\omega$ with $q>0$, set $p=z/\tau$ and $M_h(z)=\E_\nu\exp(-zW_h)$. The subscript $h$ is held fixed when transforming the hitting time. It will vary with the threshold in the inversion.
+
+Let $\cH=L^2(\rho)\oplus L^2(\rho)$ and use radial functions in the volume space. Write $J:\mathbb C^2\longrightarrow\cH$ for injection as the two constants, $v=(\sqrt{w_0},\sqrt{w_1})^{\mathsf T}$ and $e=Jv$. The restriction $j$ of a radial function $u$ to the layers includes the factors $\sqrt{w_i}$,
+\[
+ (ju)_0(d)=\sqrt{w_0}u(r_0(d)),\qquad
+ (ju)_1(d)=\sqrt{w_1}u(\pi-r_1(d)).
+\]
+It is bounded from $L^2(\mu)$ for each fixed geometry, since $V$ is bounded. We have $j^*j=V$, $j1=e$ and $\norm e^2=1-\delta$. Adjoint $*$ is Hermitian. A superscript $\mathsf T$ denotes transpose in the bilinear pairing, without complex conjugation. With $L_0=\Delta/2$ define
+\begin{equation}
+ K_p=j(p-L_0)^{-1}j^*,\qquad H_p=K_p^{-1}\quad\hbox{on }\operatorname{ran}K_p .
+ \label{eq:hp}
+\end{equation}
+
+Here are the domain and sector facts we use. The restriction has dense range, by smooth functions supported inside each layer. For $g\in\cH$ let $u=(p-L_0)^{-1}j^*g$ and $f=ju=K_pg$. Pairing the equation with $u$ gives
+\begin{equation}
+ \sum_{i=0}^1\int\overline{f_i}\, g_i\,\dd\rho
+ =\tfrac12\int |u'|^2\,\dd\mu+p\int |u|^2\,\dd\mu .
+ \label{eq:form}
+\end{equation}
+Hence $K_p$ is injective, and its range is dense by $K_p^*=K_{\bar p}$. It is compact and symmetric for the bilinear pairing. Its inverse is a closed densely defined operator with the numerical range given by \eqref{eq:form} with $g=H_pf$. For $\omega\ge0$ this range lies between angles $0$ and $\arg p$. If $\Re t>0$ and $\Re(tp)>0$, the operator $tH_p$ is maximal accretive. Indeed $tI+K_p$ is an invertible compact perturbation of $tI$ by injectivity, since a null vector would contradict accretivity of $tH_p$ on its range. This proves surjectivity of $I+tH_p$. The sectorial generation theorem~\cite{forms}, applied also to rotations, gives
+\begin{equation}
+ \norm{\exp(-tH_p)}\le 1 \qquad(\Re t>0,\ \Re(tp)>0),
+ \label{eq:wedge}
+\end{equation}
+with holomorphic dependence on $t$. Equivalently one can center the sector by rotating $H_p$ by $-\arg p/2$ and then use the symmetric contraction sector. Negative frequencies follow by conjugation.
+
+\begin{lem}[Continuous inverse clock]\label{lem:inv}
+For every real $h>0$,
+\begin{equation}
+ M_h(z)=e^{\mathsf T}(I+H_p/z)\exp(-hH_p)e .
+ \label{eq:M}
+\end{equation}
+If $\omega\ge0$, $\Re h>0$ and $\Im h\le0$, its analytic continuation satisfies
+\begin{equation}
+ |M_h(z)|\le 1+2/(q\Re h).
+ \label{eq:analytic}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For real $u>0$, use $M_h=p\int_0^\infty\exp(-ps)\Prb_\nu(C_s\ge h)\,\dd s$. Fubini and the bounded-potential Feynman--Kac formula give
+\begin{align}
+ \int_0^\infty \ee^{-uh}M_h\,\dd h
+ &=u^{-1}\left[1-p\nu(p-L_0+u V)^{-1}1\right]\nonumber\\
+ &=\nu(p-L_0+u V)^{-1}V1
+ =e^{\mathsf T}(K_p+\delta I/p)(I+uK_p)^{-1}e.
+ \label{eq:double}
+\end{align}
+In the last step use $(p-L_0+uV)^{-1}j^*=(p-L_0)^{-1}j^*(I+uK_p)^{-1}$ and $\mu(p-L_0)^{-1}=\mu/p$. The identity also follows by solving the weak elliptic equation, so radial integration requires no point source convention.
+
+Write $F(h)=e^{\mathsf T}\exp(-hH_p)e$. The resolvent Laplace formula gives
+$\widehat F(u)=e^{\mathsf T}K_p(I+uK_p)^{-1}e$.
+Since $\delta/p=1/z$, the right side of \eqref{eq:double} is $\widehat F(u)+(F(0)-u\widehat F(u))/z$. Divide by $u$ before taking the inverse transform. Uniqueness for continuous primitives gives
+\[
+ \int_0^h M_r\,\dd r=\int_0^h F(r)\,\dd r+(F(0)-F(h))/z .
+\]
+This avoids any regularity requirement on $H_p e$. The pathwise inverse defined with $\ge$ is left continuous in its positive level by continuity and monotonicity of $C_s$. Dominated convergence gives left continuity for $M_h$ as well. Left differentiation proves \eqref{eq:M} even if an equality event is retained.
+
+For complex $h$ as stated, its distances to the two supporting lines of \eqref{eq:wedge} are $\Re h$ and $\Re(ph)/|p|$, both at least $q\Re h/|z|$. Use Cauchy's estimate with half this radius and $\norm e\le1$. This proves \eqref{eq:analytic}.
+\end{proof}
+
+\subsection{Integrating the entropy threshold}\label{sec:gauss}
+
+For $E_\tau$ take $x=\tau y$ in \eqref{eq:inverse}. For $D_\tau$ solve \eqref{eq:normal} for $\sqrt{U_T}$ to obtain the independent positive threshold
+\begin{equation}
+ X=\tau\left(\sqrt{y+Z^2/(8\tau^2)}-Z/(\tau\sqrt8)\right)^2,
+ \qquad \Prb_\nu(S_T\le 4Ty)=\E_X\Prb_\nu(U_T\le\tau X).
+ \label{eq:X}
+\end{equation}
+The change of variable $Z=\sqrt{2\tau}(\tau y-x)/\sqrt x$ gives density and moment generating function
+\begin{align}
+ f_y(x)&=\frac{\sqrt{\tau}}{2\sqrt\pi}
+   (x^{-1/2}+\tau y x^{-3/2})\exp(2\tau^2 y-\tau x-\tau^3y^2/x),\quad x>0,\label{eq:fx}\\
+ G_y(\xi)&=\E\exp(\xi X)=
+ \tfrac12(1+1/b_\xi)\exp\!\left(\frac{2\tau y\xi}{1+b_\xi}\right),
+ \quad b_\xi=\sqrt{1-\xi/\tau},\quad\Re\xi<\tau .
+ \label{eq:mgf}
+\end{align}
+Take the square root with positive real part. To verify this integral, use
+$\int_0^\infty x^{-1/2}\exp(-Ax-B/x)\,\dd x=\sqrt{\pi/A}\exp(-2\sqrt{AB})$
+for $A,B>0$ and its negative $B$ derivative for $x^{-3/2}$. The first identity follows by the substitution $t=\sqrt{Ax}-\sqrt{B/x}$ and pairing $t$ and $-t$. Continue analytically in $A$ through the right half-plane. We will apply \eqref{eq:inverse} only for thresholds smaller than a period $P<\tau$, charging all larger values separately.
+\section{One-sided inversion and an analytic bound for the unsummed frequencies}\label{sec:inv}
+
+\subsection{Trigonometric brackets at a fixed threshold}
+
+Let $qP>1$, $N\ge2$ an integer, $\lambda=qP/N$, and $Q(t)=(\exp(\lambda+2\pi\ii t)-1)^{-1}$. Define for $0\le t\le1$
+\begin{equation}
+ A_-(t)=(1-t)Q(t)-\frac{\lambda}{2\pi\ii}\,[Q(t)-Q(0)],\qquad
+ A_+(t)=A_-(t)+1-t .
+ \label{eq:coeff}
+\end{equation}
+For $z_j=q+2\pi\ii j/P$ and $d_j=2-\one_{\{j=0\}}$, put
+\begin{equation}
+ R_\pm(x)=\sum_{j=0}^{N-1}\frac{d_j}{N}\Re\!\left[A_\pm(j/N)
+     \ee^{z_j x}M_{T-x}(z_j)\right].
+ \label{eq:brackets}
+\end{equation}
+
+\begin{lem}\label{lem:bracket}
+If $0<x<P<\tau$, then
+\begin{equation}
+ R_-(x)-(\ee^{qP}-1)^{-1}\ \le\ \Prb_\nu(U_T\le\tau x)\ \le\ R_+(x).
+ \label{eq:ineq}
+\end{equation}
+The same inequalities hold after integration against $f_y(x)\one_{\{0<x<P\}}\,\dd x$, allowing the full indicated subtraction in the lower bound.
+\end{lem}
+
+\begin{proof}
+Use the one-sided entire approximations of Carneiro and Littmann~\cite{trunc}, Theorem 2 at scale one and shift zero. With $K(r)=(\sin(\pi r)/(\pi r))^2$ these are
+\[
+ L(r)=\sum_{n\ge1}\ee^{-\lambda n}
+ \left\{K(r-n)-\lambda[(r-n)K(r-n)-rK(r)]\right\},\qquad
+ H(r)=L(r)+K(r).
+\]
+They bracket $\ee^{-\lambda r}\one_{\{r\ge0\}}$. At zero the values are $0,1$, so inclusion of equality is valid. In the convention $\widehat K(t)=\int K(r)\ee^{-2\pi\ii tr}\,\dd r$ the transform is $(1-|t|)_+$. Multiplication by $r$ gives $-\widehat K'(t)/(2\pi\ii)$. Applying this formula in pairs to the translated differences gives exactly \eqref{eq:coeff} for nonnegative frequencies, with conjugates for negative frequencies and zero outside $[-1,1]$. The differences cancel the jumps of the derivative at $0,\pm1$. This argument works in distributions and yields continuous transforms. In fact the differences decay quadratically by the identity $\sin^2(\pi(r-n))=\sin^2(\pi r)$, splitting the summation at $n=|r|/2$ and using exponential weights for larger $n$.
+
+Periodize all three functions at spacing $N$ in $r$. The two continuous bounds have finite Fourier expansions by the transforms just obtained. Set $r=N(x-W_{T-x})/P$ and multiply by $\exp(q(x-W_{T-x}))$. The zero translate of the target becomes the event indicator. Negative translates vanish because $W_{T-x}\ge0$ and $x<P$. Translate $k\ge1$ contributes the nonnegative quantity
+$\exp(-kqP)\one_{\{W_{T-x}\le x+kP\}}$. Their total is bounded by $(\ee^{qP}-1)^{-1}$, even for atoms. Taking expectations of the two polynomials gives \eqref{eq:ineq}.
+\end{proof}
+
+We first use $N=4P$ for $\al$ and $N=16P$ for $\be$ with integer $P$. These bounds are valid for either observable. For entropy we also use $N=2^{340}$ in the theorem, retaining only $J$ consecutive indices starting at zero in the actual summation. This large integer makes the difference in the two low-frequency weights very small. No limiting argument and no array of length $2^{340}$ are required.
+
+\subsection{Tail after averaging over the normal threshold}\label{sec:ray}
+
+Taking the larger absolute weight at each index gives
+\begin{equation}
+ \sum_{0\le j<N}\frac{d_j}{N}\max_{\pm}|A_\pm(j/N)|<1000,\qquad
+ 2\le N\le2^{340}.
+ \label{eq:wbound}
+\end{equation}
+Indeed $\lambda |Q|\le1$ and $|Q(t)|^{-1}\ge2|\sin(\pi t)|\ge4\min(t,1-t)$ for $0<t<1$. Thus $(1-t)|Q(t)|\le 1/(4t)$ there. Bound $j=0$ by $1/(qP)+1/N$ after division by $N$. Summing the remaining bounds costs at most $(1+\log N)/2+2(1+1/\pi)$.
+
+Take $b=\tau/4$, $A=G_y(b)\exp(-bP)$, $\Omega\le 2\pi J/P$, $0<\eps\le1/2$ and $c=1+(\Omega\eps-q)/\tau>1$. In this calculation $q>1/4$, $q\le0.41$, $y\le0.39$.
+\begin{prop}\label{prop:high}
+For $\omega\ge\Omega$, $z=q+\ii\omega$, the absolute value of
+$\int_0^P f_y(x)\ee^{zx}M_{T-x}(z)\,\dd x$ is bounded by
+\begin{align}
+ R+V_*+D_* &=
+ 4\exp\!\left(2\tau^2y\left[1-\sqrt{c/(1+\eps^2)}\right]\right)
+ +4\tau\exp((2y-1)\tau^2+q\tau)+2\ee^{qP} A .
+ \label{eq:high}
+\end{align}
+Consequently $1000(R+V_*+D_*)$ is sufficient on each side for all terms $j\ge J$ of the entropy brackets integrated over $0<x<P$.
+\end{prop}
+
+\begin{proof}
+Extend the integral to $\tau$ and charge the piece $[P,\tau]$. Lemma~\ref{lem:inv} bounds $|M_{T-x}|$ by $2$ on $0<\Re x\le\tau$, $\Im x\ge0$. The moment bound
+$\E[\ee^{qX}\one_{\{X\ge P\}}]\le \ee^{qP}A$ gives $D_*$. Deform the integral over $(0,\tau)$ to the ray $x=(1+\ii\eps)u$, $0<u<\tau$, and the vertical segment back to $\tau$. Use the branch of $\sqrt{x}$ positive on $(0,\infty)$. The small arc at zero disappears because $\Re(1/x)$ grows as a positive constant times $1/|x|$ throughout this wedge. The sign of $\Im (T-x)$ in \eqref{eq:analytic} is essential here.
+
+On the ray put $d=\sqrt{1+\eps^2}$. Dropping powers $d^{-1/2},d^{-3/2}\le1$ from the density bounds the integral by
+\begin{equation}
+ 2d\,\frac{\sqrt\tau}{2\sqrt\pi}\ee^{2\tau^2 y}
+ \int_0^\infty (u^{-1/2}+\tau y u^{-3/2})
+ \exp(-\tau c u-\tau^3y^2/(d^2u))\,\dd u.
+\end{equation}
+By the integrals used for \eqref{eq:mgf} the prefactor after integration is $d(c^{-1/2}+d)<4$, giving $R$. On the vertical segment $|x|\ge\tau$, $\Re(1/x)\ge0$, and $\Re(zx)\le q\tau$. The prefactor of the density in absolute value is at most $(1+y)/(2\sqrt\pi)<1$. Its length is at most $\tau/2$, so $V_*$ suffices. Apply \eqref{eq:wbound}.
+\end{proof}
+
+The parameters in \texttt{tails.py} choose the first integer $B\ge5$ for which the right side of \eqref{eq:high} times 1000 is less than $\exp(-\eta\tau-32)$ with $\eta=0.20,0.16,0.10$ at the three positions, respectively. They use $\Omega=2\pi B$, $\eps=\min(0.4,\Omega/(2\tau))$ and $J=\max(BP,N_c)$ where $N_c$ is the smaller grid size. This criterion controls only the unsummed part. The probability bounds below include all other errors separately. Even when $J>BP$ we retain the bound at $2\pi B$.
+\section{Separating two slow modes from the rest of the radial dynamics}\label{sec:slow}
+
+\subsection{Rank two and a small diagonal remainder}
+
+We construct a two-dimensional invariant subspace of slow modes. We need no gap assumption on a sampled radial matrix. Write $\kappa^2=2p-1$. The kernel of $(p-L_0)^{-1}$ on radial functions, relative to $\mu$, is
+\begin{equation}
+ {\cal R}_p(r,s)=
+ \frac{\pi\sinh(\kappa\min(r,s))\,\sinh(\kappa(\pi-\max(r,s)))}
+ {\kappa\sinh(\pi\kappa)\sin r\sin s}.
+ \label{eq:green}
+\end{equation}
+Multiplication by $\sin r$ conjugates the radial equation to the Dirichlet equation for $-\partial_r^2/2+p-1/2$. This gives \eqref{eq:green} with the factor $\pi$ after conversion to volume probability. The expression is even in $\kappa$. Removable singularities are filled by continuity. The transform samples have $\kappa\ne0$.
+
+Use the nearer pole to measure the local radius of each layer. For a variable $\xi$ write
+\begin{equation}
+ W_i=R_i\kappa,\qquad
+ f_i(\xi)=\frac{\sinh(W_i(1+\xi))}{\kappa\sin(R_i(1+\xi))},
+ \qquad d_i(\xi)=\frac{W_i}{k_i}
+      \left[\coth(W_i(1+\xi))-\coth(W_i)\right].
+ \label{eq:fd}
+\end{equation}
+Let $F$ have columns $f_i(a d)$ on layer $i$, zero on the other. Let $D$ be block diagonal with kernels
+\begin{equation}
+ D_i(d,d')=f_i(a d)f_i(a d')\, d_i(a\max(d,d')) .
+ \label{eq:DD}
+\end{equation}
+Define a symmetric $2\times2$ matrix $B$ by
+\begin{equation}
+ B_{ii}=\frac{W_i\coth W_i}{k_i}-a\pi w_i\kappa\coth(\pi\kappa),
+ \qquad B_{01}=B_{10}=a\pi\sqrt{w_0w_1}\kappa\,\csch(\pi\kappa).
+ \label{eq:BB}
+\end{equation}
+The unsubscripted matrix $B$ is distinct from the path clock $B_s$. The scaled operator satisfies the exact identity
+\begin{equation}
+       {\cal A}=aK_p=F B F^{\mathsf T}+D.
+ \label{eq:split}
+\end{equation}
+For opposite layers this follows at once from \eqref{eq:green}. For the same layer expand the hyperbolic sine at $\pi-\max(r,s)$ by subtraction. After factoring the two $f_i$, the only dependence left is through $\kappa\coth(\kappa\max(r,s))$. Add and subtract its central value. This proves \eqref{eq:split}, including the sign of $D$.
+
+\begin{lem}\label{lem:bounds}
+Suppose $R_i<0.014$, $|W_i|<0.030$ on both layers. Then
+$\norm{F-J}\le0.002$, $\norm F^2\le1.01$ and $\norm D\le7a$ in Hilbert norm. Each Taylor coefficient at zero of $f_i$ or $f_i^2$ is bounded by $1.01$ in modulus. The constant coefficient of $d_i$ is zero and the remaining coefficients have modulus at most $1.01/k_i$.
+\end{lem}
+\begin{proof}
+On $|\xi|\le1$ write $f_i$ as a quotient of $\sinh u/u$ and $\sin v/v$ with $|u|\le0.060$, $|v|\le0.028$. For either quotient separately the distance to 1 is at most $\exp(|t|)|t|^2/6$ with $t=u,v$, respectively. This gives $|f_i-1|<0.0008$ and $|f_i^2-1|<0.002$. Cauchy's inequalities give the first two coefficient bounds.
+
+For $|u|\le0.060$ we have $|u\coth u-1|\le |u|^2$, by the same series bounds and $|\cosh u-1|\le \ee^{|u|}|u|^2/2$. Subtracting $1/(1+\xi)$ from $W_i\coth(W_i(1+\xi))$ leaves an analytic function on this closed disk bounded by $2|W_i|^2$. This proves the last bound. In particular $|d_i(a d)|\le 1.01a/[k_i(1-a)]$. The two measures are probability measures, and $1.01^2/[0.15(1-1/120)]<7$. Apply the uniform kernel bound to each diagonal block.
+\end{proof}
+\subsection{An invariant subspace determined by a contraction}
+
+For $2\times2$ matrices use maximum absolute row sum, denoted by $\norm{\cdot}_\infty$. Put
+\begin{equation}
+ m_n=F^{\mathsf T}D^n F,\qquad l_n=J^{\mathsf T}D^nF,\qquad
+ M(L)=\sum_{n\ge0}m_n L^n.
+ \label{eq:mom}
+\end{equation}
+Both sequences are diagonal with norm at most $1.01(7a)^n$. The order of multiplication in $M(L)$ matters. At each sampled $p$ the code checks
+$\norm{B^{-1}}_\infty<0.59$.
+
+\begin{lem}\label{lem:graph}
+In the ball $\norm L_\infty\le h_0=0.68$ there is a unique fixed point of
+\begin{equation}
+ \Phi(L)=M(L)^{-1}B^{-1}.
+ \label{eq:fixed}
+\end{equation}
+For any point $L_*$ of this ball the error is bounded by
+$\norm{\Phi(L_*)-L_*}_\infty/0.88$. At the fixed point define
+\begin{equation}
+ Y=\sum_{n\ge0}D^nF L^n,\qquad {\cal Z}=Y^{\mathsf T}Y,\qquad
+ \Pi=Y{\cal Z}^{-1}Y^{\mathsf T}.
+ \label{eq:Y}
+\end{equation}
+Then $H_pY=aYL$, $\Pi$ is a bounded projection commuting with $H_p$ and $\norm{I-\Pi}<6$.
+\end{lem}
+\begin{proof}
+Put $u_0=7ah_0<0.04$. Then
+\[
+ \norm{M(L)-I}_\infty\le0.002+\frac{1.01u_0}{1-u_0}<0.045,\qquad
+ \operatorname{Lip}(M)\le\frac{1.01\cdot 7a}{(1-u_0)^2}.
+\]
+The latter follows by telescoping powers. Thus $\norm{\Phi(L)}_\infty<0.62$ and
+$\operatorname{Lip}(\Phi)\le0.59\operatorname{Lip}(M)/0.955^2<0.12$.
+The contraction theorem gives both the solution and the residual bound.
+
+Since $L$ is invertible, $B F^{\mathsf T}Y=BM(L)=L^{-1}$ and $Y=F+DYL$ imply $\mathcal A YL=Y$. This puts the columns in the domain of $H_p$ and gives the stated action. In Hilbert operator norm
+\[
+ \norm{Y-J}\le0.002+\frac{1.01\sqrt2\,u_0}{1-u_0}<0.063
+\]
+using $\norm{L^n}_2\le\sqrt2\,h_0^n$. Consequently $\norm{{\cal Z}-I}_2\le2(0.063)+(0.063)^2<0.14$, giving invertibility and the projection bound. The code separately tests $\norm{{\cal Z}-I}_\infty<0.3$. Bilinear symmetry of $\mathcal A$ makes $\ker Y^{\mathsf T}$ invariant under it. Since the splitting is invariant, $\Pi$ commutes with $\mathcal A$, its inverse on the inverse domain and the resulting semigroup. This reasoning does not use orthogonality for the Hermitian inner product.
+\end{proof}
+\subsection{Uniform suppression of the remaining modes}
+
+Let $f\in\ker Y^{\mathsf T}$ belong to the domain of $H_p$, with extension $u$ as in \eqref{eq:form}. Since $J$ is real, $\norm{J^* f}\le\norm{Y-J}\norm f<0.1\norm f$ for $f\ne0$. Write $I_i$ for the two radial intervals, and $e_i(u)=\tfrac12\int_{I_i}|u'|^2\,\dd\mu$. The smallest $\sin r$ on $I_i$ exceeds $0.98 R_i$. By the Cauchy--Schwarz inequality,
+\begin{equation}
+ \operatorname{osc}_{I_i}(u)^2\le
+ \frac{\pi}{2}\int_{I_i}\frac{\dd r}{\sin^2r}
+ \int_{I_i}|u'|^2\,\dd\mu
+ \le\frac{2\pi a}{0.98^2R_i}\,e_i(u).
+\end{equation}
+Here oscillation is the supremum of absolute differences, also for complex $u$. The variance on each layer is half the mean squared difference of two independent values. Thus
+\[
+ 0.99\norm f^2\le \norm{(I-JJ^*)f}^2
+ \le \sum_i\frac{w_i}{2}\operatorname{osc}_{I_i}(u)^2
+ \le \sum_i\frac{e_i(u)}{0.98^2 k_i}
+ \le 8\sum_i e_i(u).
+\]
+In particular the real part in \eqref{eq:form} dominates $\norm f^2/10$ on the invariant complement. Differentiating the squared norm along the real semigroup, then using strong continuity, bounds its restriction there by $\exp(-h/10)$.
+
+Let $\slw_h(z)$ be \eqref{eq:M} with $\Pi$ inserted just before the rightmost $e$. For $0\le x\le P$ and $h=T-x$ we have
+\begin{equation}
+ |M_h(z)-\slw_h(z)|
+ \le 6(1+4/(qh))\exp(-h/20)
+ \le 1000\exp(-\tau+a x).
+ \label{eq:fast}
+\end{equation}
+Indeed on the first half of the time interval use the decay just proved. On the second half use \eqref{eq:wedge} and the Cauchy estimate of Lemma~\ref{lem:inv} at $h/2$ for the derivative divided by $z$. This avoids differentiating either the initial layer data or a rapidly varying eigenbasis. The last inequality follows from $a\le 1/120$, $q>1/4$, $h\ge T-\tau$.
+
+\subsection{Exact formula within the two-dimensional subspace}
+
+Set $w=Y^{\mathsf T}e$ and $v_*={\cal Z}^{-1}w$. Write
+\begin{align}
+ d_*&=(L_{00}-L_{11})/2,\qquad
+ g=d_*\sqrt{1+L_{01}L_{10}/d_*^2},\qquad b_*=d_*+g,\nonumber\\
+ r_*&=L_{01}/b_*,\qquad s_*=L_{10}/b_*,\qquad
+ \nu_0=L_{11}+b_*,\qquad \nu_1=L_{00}-b_* .
+\end{align}
+These $\nu_i$ are numbers, distinct from the initial measure. The implementation uses a consistent square root in each evaluation. It checks the separation $|g|>10^{-4}$ and positive $\Re\nu_i$ with $|\nu_i|<0.68$. The projectors of $L$ are
+\[
+ P_0=\frac{\binom{1}{s_*}(1,\ r_*)}{1+r_*s_*},\qquad
+ P_1=\frac{\binom{-r_*}{1}(-s_*,\ 1)}{1+r_*s_*}.
+\]
+Indeed the columns are right eigenvectors, the rows left eigenvectors, and $P_0+P_1=I$. It follows that
+\begin{equation}
+ \slw_{T-x}(z)=\sum_{\ell=0,1} c_\ell\exp[-(\tau-a x)\nu_\ell],\qquad
+ c_\ell=(1+a\nu_\ell/z)\, w^{\mathsf T} P_\ell v_* .
+ \label{eq:slow}
+\end{equation}
+The factored projectors preserve the small coefficient when one layer has very little mass. Each inversion sample must pass $\sum_\ell |c_\ell|<20$ with all divisions and square roots enclosed. The analytic high-frequency bound bypasses \eqref{eq:slow} at every unsampled index. No check on eigenvalue separation is needed there.
+\section{Interval computation of the radial moments}\label{sec:radial}
+
+\subsection{A finite collection of ordered integrals}
+
+The only integrals against a bump required for \eqref{eq:slow} can be computed once at all the parameters. Suppress the layer index and put $g=f^2$. For independent draws $d_0,\ldots,d_n$ with law $\rho$, the entry of $m_n$ is
+\begin{equation}
+ \int\prod_{j=0}^n g(a d_j)
+       \prod_{j=1}^n d_i(a\max(d_{j-1},d_j))
+       \prod_{j=0}^n\rho(\dd d_j).
+ \label{eq:path}
+\end{equation}
+For $l_n$ replace just the first $g$ by $f$. Each edge factor starts at degree one in its radial variable. Keep total radial degree at most eight for $n=0,\ldots,8$, treating $R_i$ and $W_i$ as fixed in these Taylor series.
+
+By Lemma~\ref{lem:bounds} the omitted part at each $n$ has modulus bounded by
+\begin{equation}
+ \frac{1.01^{2n+1}}{k_i^n}
+ \binom{9+n}{2n}\frac{a^9}{1-9a}.
+ \label{eq:raderr}
+\end{equation}
+In fact the scalar majorant before integration is $1.01^{2n+1} t^n/[k_i^n(1-t)^{2n+1}]$ evaluated at $t=a$. Successive terms after the one of degree nine have ratio at most $a(10+n)/(10-n)\le9a$. This replaces discretization of the radius by a bound uniform on the whole support.
+
+On any ordering of $d_0,\ldots,d_n$ place each edge exponent on its larger endpoint. Add all powers at each vertex, then read them in increasing order of position. Ties have probability zero. The resulting integral is
+\[
+ I_{j_1\cdots j_s}=\int_{-1<x_1<\cdots<x_s<1}
+                  \prod_{\ell=1}^s x_\ell^{j_\ell}\rho(\dd x_\ell),\qquad s=n+1 .
+\]
+The algorithm enumerates all permutations and exponent tuples with total at most eight, subtracting one first from every edge exponent. To combine common coefficients it records the first vertex exponent, the sorted list of remaining vertex exponents and the sorted list of edge exponents. Sorting happens \emph{after} the integral has been assigned. No exchangeability assumption is made about the ordered variables. The integer multiplicities count separately all equal products. The resulting 564 coefficients in \texttt{paths.csv} use 4900 nonempty words including prefixes in \texttt{ordered.csv}. Digits $0$ through $8$ identify exponents unambiguously. The empty tuple is indicated by a dash.
+
+\subsection{Enclosing the ordered integrals}
+
+Use unnormalized prefix integrals $U_w(x)$ up to the right endpoint $x$ with weight $b$ in \eqref{eq:bump}. They solve a triangular system
+\begin{equation}
+ U_{\emptyset}=1,\qquad U_{wj}'(x)=U_w(x)\, x^j b(x),\qquad
+ U_{wj}(-1)=0.
+ \label{eq:ordered}
+\end{equation}
+Cover $[-1+2^{-8},1-2^{-8}]$ by 64 panels. On the positive half split each interval $[1-2^{-k},1-2^{-k-1}]$, $0\le k<8$, into four equal pieces. Reflect to get the negative half. The mass omitted on either end is at most
+\[
+ \beta=2^{-8}\exp[-1/(1-(1-2^{-8})^2)] .
+\]
+Initialize the absolute uncertainty of $U_w$ to $\beta^{|w|}/|w|!$ at the left cutoff. At the right cutoff the error for words ending beyond it is at most $\ee^2\beta$ by integrating the final point last.
+
+On a panel of length $h$ with left endpoint $x_0$ use $x=x_0+h t$. Since $4h\le 1-|x_0|$, the disk $|t|\le3$ maps strictly inside the unit disk. There $|b(x)|\le1$ by $\Re(1/(1-x^2))>0$. For each boundary point of the disk continue from the real left cutoff to $x_0$ and then follow a segment. Including the real path from $-1$, the path length is bounded by 3. The simplex bound $3^{|w|}/|w|!\le\ee^3$ holds for every prefix. Compute coefficients through degree 72 in increasing word length by multiplying and integrating the series in \eqref{eq:ordered}. At $t=1$ add the Cauchy remainder
+\begin{equation}
+ \ee^3\frac{3}{2}\,3^{-73}.
+ \label{eq:orderederr}
+\end{equation}
+Only endpoint balls are passed between panels. Divide by $U_0(1)^{|w|}$, with subscript $0$ here denoting the one-letter word. We get
+\[
+ 0.44399381616807943782304892<\int_{-1}^1 b(x)\,\dd x
+ <0.44399381616807943782304893.
+\]
+Every available reversal is checked against the sign $(-1)^{\sum j_\ell}$. An all-zero word has value $1/|w|!$. In addition 2229 available products of a word with a singleton are checked by summing over all insertion positions. These identities are consistency tests. The error bound comes from the two tails, \eqref{eq:orderederr}, interval arithmetic and \eqref{eq:raderr}.
+
+\subsection{Enclosing the implicit matrices}
+
+At a trial matrix $L_*$ of norm at most $h_0$, use the first nine terms of $M(L_*)$ and enlarge each entry by a complex disk of radius
+\begin{equation}
+ t_*=1.01\,u_0^9/(1-u_0).
+ \label{eq:grapherr}
+\end{equation}
+The implementation uses enclosing squares for disks. It obtains a trial center by eleven midpoint updates from $B^{-1}$, verifies the ball condition, then computes the residual using the enlarged matrix in \eqref{eq:fixed}. The residual test certifies the final center independently of the iteration history. Apply Lemma~\ref{lem:graph} and propagate the resulting ball for $L$ in
+\begin{align}
+ J^{\mathsf T}Y&=\sum_{n\ge0}l_n L^n,\qquad
+ {\cal Z}=\sum_{n\ge0}\sum_{j=0}^n(L^j)^{\mathsf T}m_n L^{n-j}.
+ \label{eq:gram}
+\end{align}
+The first omitted part starting at $n=9$ has norm at most $t_*$. The second has norm at most $2t_*[10+u_0/(1-u_0)]$ by summation of $(n+1)u_0^n$ and the factor two converting row to column sum. Bilinear symmetry of $D$ gives \eqref{eq:gram} without any complex conjugations. All matrix inverses, eigenvalues, projectors and exponents in \eqref{eq:slow} are now covered by finite ball arithmetic.
+\section{From the transform bounds to the sign test}\label{sec:check}
+
+\subsection{One formula for every probability interval}
+
+Here is a direct reconstruction of the output of \texttt{tails.py}. For activity use the small grid $N=N_c$ and sum all its indices. Entropy uses the same small grid for a cross-check and the large grid $N=2^{340}$ with $0\le j<J$ for its finer result. In either sum replace $\ee^{z_jx}M_{T-x}(z_j)$ in \eqref{eq:brackets} by
+\begin{equation}
+ \sum_{\ell=0,1} c_\ell \ee^{-\tau\nu_\ell}
+ \begin{cases}
+ \exp[\tau y(z_j+a\nu_\ell)] & \text{for activity},\\
+ G_y(z_j+a\nu_\ell) & \text{for entropy}.
+ \end{cases}
+ \label{eq:sum}
+\end{equation}
+Parameters $\nu_\ell,c_\ell$ depend on $z_j$. The transform in the second row is finite since $\Re(z_j+a\nu_\ell)\le q+a<\tau$. Write $S_\pm$ for the resulting real sums, enclosed by balls. Set $W$ equal to the left side of \eqref{eq:wbound} restricted to the indices used. With $A=G_y(\tau/4)\exp(-\tau P/4)$, put
+\begin{align}
+ F_* &=1000 W\exp(qP-\tau+aP),\qquad
+ L_*=20 W\exp[(q+a)P]A,\nonumber\\
+ H_* &=1000(R+V_*+D_*),\qquad
+ I_*=(\exp(qP)-1)^{-1}.
+ \label{eq:errors}
+\end{align}
+Set $H_*=0$ on the small grid. For activity set $L_*=A=0$ as well. A probability interval is
+\begin{equation}
+ \left[\ \inf S_- - I_* - F_* - L_* - H_*,\quad
+          \sup S_+ + F_* + L_* + H_* + A\ \right]
+ \label{eq:interval}
+\end{equation}
+where all error terms can be rounded up. To see this, apply Lemma~\ref{lem:bracket} on the permitted thresholds. Bound the unsummed frequencies by Proposition~\ref{prop:high} before any slow-mode approximation. For the retained frequencies the error in \eqref{eq:fast} multiplied by $\exp(qx)$ costs $F_*$. In the entropy sum \eqref{eq:sum} integrates the slow expression on the entire positive axis. On $x\ge P$ the absolute integrand without the density is at most $20\exp((q+a)x)$ by \eqref{eq:slow}. Exponential tilting at $\tau/4>q+a$ bounds this contribution by $L_*$. Finally the actual event beyond $P$ has probability between zero and $A$. All steps are one-sided bounds prior to taking logarithms.
+
+The tilt and period entries used for $\al$ are also used at the corresponding positions for $\be$. With $(f_l,f_m,f_r)=(0.64,0.58,0.45)$ the period is $\lceil f_j\tau\rceil+62$, reduced to $\lfloor\tau\rfloor-1$ if the result is at least $\tau$. The tilt values are
+\[
+\begin{array}{c|ccc}
+ &\text{first range}&\text{second range}&\text{remaining range}\\ \hline
+ l&0.410\ (\tau<200)&0.360\ (200\le\tau<360)&0.322\\
+ m&0.277\ (\tau<300)&0.287\ (300\le\tau<480)&0.294\\
+ r&0.253\ (\tau<360)&0.273\ (\tau\ge360)&\text{--}
+\end{array}
+\]
+Each period and tilt is checked, including $0<\tau y<P<\tau$. The choice affects interval width and work. The inequalities \eqref{eq:ineq} and \eqref{eq:interval} control the error for each choice separately.
+
+\subsection{Arithmetic and reconstruction}
+
+The coefficient integration uses 224-bit Arb arithmetic~\cite{arb}. Per-frequency calculations use 202-bit real and complex balls in python-flint. The center iteration is followed by a residual bound with enlarged entries. Real and imaginary radii include analytic remainders. Exact fractions determine periods and threshold inputs. Inequalities in the computation must be certified by the entire ball. The cost interval is the image of the positive probability interval under $-\log(\cdot)/\tau$ with the endpoints interchanged. Write $[l_-,l_+]$, $[m_-,m_+]$, $[r_-,r_+]$ for the three resulting cost intervals. The chord test is bounded by
+\begin{equation}
+ [m_--(1-\theta)l_+-\theta r_+,\quad m_+-(1-\theta)l_--\theta r_-].
+ \label{eq:subtract}
+\end{equation}
+Ball endpoints are rounded out to 17 decimal places in the cost and chord tables. In the tables printed here we round out further.
+
+There are 39 point evaluations, 107701 retained nonnegative frequency samples including repetitions, and 863 blocks of at most 128 indices. Over these samples the certified upper bounds on $\norm{B^{-1}}_\infty$, $\norm{{\cal Z}-I}_\infty$ and the fixed-point error are below $0.505$, $0.004$ and $3.1\times10^{-13}$, respectively. The half separation $|g|$ exceeds $0.0092$. The summed absolute weights for the retained terms are below $2.18$. These are a posteriori checks from the two grid files. The proof used the more conservative margins above.
+
+The two budget files report bounds relative to the positive lower endpoint in \eqref{eq:interval}. For the refined entropy calculation the largest upper bounds across points are below $2.23\times10^{-8}$ for the period correction, $1.32\times10^{-18}$ for the fast remainder, $7.07\times10^{-17}$ for the unsummed frequencies and $6.48\times10^{-9}$ for the ball radius of either sum. The event and slow-expression terms beyond $P$ are each bounded by $10^{-25}$ in the saved decimal format. These maxima occur at different points. The total relative probability width at every point is less than $2.40\times10^{-8}$, and every refined entropy cost interval has width less than $2.00\times10^{-10}$.
+
+The two block files record lower and upper endpoints of every signed block contribution at 77 decimal places. The script \texttt{audit.py} adds these printed decimals as rational numbers. It evaluates the endpoints from \eqref{eq:interval} at 232-bit precision using the printed weight and high-frequency bounds and an independent expression for $G_y(\tau/4)$. It checks coverage of all indices, agreement within $5\times10^{-16}$ in costs and the chord signs from saved endpoints. This separate summation shares the underlying analytic majorants and the same library. The raw block bounds allow the summation to be inspected without rerunning the operator calculation.
+\section{Finite horizons and a comparison with the shell estimates}\label{sec:results}
+
+\begin{table}[h]
+\centering
+\caption{Outward enclosures of the chord excess. The refined entropy bound uses the normal law. The activity bound uses only the smaller trigonometric grid. All triples appear in \eqref{eq:triples}.}
+\label{tab:sign}
+\begin{tabular}{ccrr}
+\toprule
+$\tau$&triple& $\sC D_\tau$ & $\sC E_\tau$\\
+\midrule
+120&$\al$&$[-0.001967884,-0.001967883]$&$[-0.002537,-0.001406]$\\
+120&$\be$&$[0.0003851866,0.0003851868]$&$[0.000256,0.000519]$\\
+180&$\al$&$[0.001717336,0.001717337]$&$[0.001332,0.002085]$\\
+240&$\al$&$[0.004551361,0.004551362]$&$[0.004263,0.004822]$\\
+300&$\al$&$[0.006634318,0.006634319]$&$[0.006406,0.006848]$\\
+360&$\al$&$[0.008161613,0.008161614]$&$[0.007973,0.008337]$\\
+420&$\al$&$[0.009318346,0.009318347]$&$[0.009157,0.009468]$\\
+480&$\al$&$[0.010224980,0.010224981]$&$[0.010084,0.010356]$\\
+540&$\al$&$[0.010956086,0.010956087]$&$[0.010829,0.011075]$\\
+600&$\al$&$[0.011559226,0.011559227]$&$[0.011439,0.011671]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:result}]
+Table~\ref{tab:sign} follows from \eqref{eq:interval} and \eqref{eq:subtract}, with full precision in the two chord files. For example, at $\tau=120$ the three entropy costs of $\be$ are contained respectively in
+\[
+ [0.1365057543,0.1365057545],\quad
+ [0.1090720036,0.1090720038],\quad
+ [0.0833968739,0.0833968741].
+\]
+The chord has weights $10/21$ and $11/21$. Positive excess is visible at this precision already. Equation~\eqref{eq:early} uses all the digits. For the zero bracket the additional evaluations of $\sC_\al D_\tau$ yield
+\begin{equation}
+\begin{array}{rc}
+ \tau&10^{12}\sC_\al D_\tau\\ \hline
+ 150.0464&[-103348,-103335]\\
+ 150.0480965&[-33.66,-21.51]\\
+ 150.0480975&[27.24,39.38]
+\end{array}
+\label{eq:small}
+\end{equation}
+Use the continuity argument in Sec.~\ref{sec:model}. This proves all claims. At these three extra horizons the coarser activity intervals contain zero. They do not decide an activity crossing.
+\end{proof}
+
+At $\tau=600$ the original entropy excess is enclosed by $[0.011559226556,0.011559226565]$ in the continuous model. Ref.~\cite{problem} reported $0.0115592$. Its individual entropy costs were discretized by 16 radii per layer. For an explicit comparison let $d_{16}$ be each printed value, and $s_{8,16}$ the reported absolute shift on switching to eight radii. The 27 rows of \texttt{comparison.csv} give
+\begin{equation}
+ 0.5265 < \frac{D_\tau(y)-d_{16}}{s_{8,16}} <0.5321.
+ \label{eq:comparison}
+\end{equation}
+The inequalities concern these specific printed numbers, including all errors present in them. The maximum absolute discrepancy is between $3.10808$ and $3.10810$ in units of $10^{-6}$, at the lowest threshold and $\tau=120$. The diagnostic shifts measured in Ref.~\cite{problem} are useful for locating the relevant scale. Equation~\eqref{eq:comparison} gives no convergence rule for other discretizations. In particular it would be unjustified to assume a universal factor of one half.
+
+This study takes the original three thresholds as fixed. A second triple was chosen for its ability to separate the signs at 120. We claim no optimality or statistical power for a choice made with a finite empirical sample. The inequalities refer to the exact laws. Despite the change of sign near 150 for one chord, the full tail exponent already violates convexity at 120. The first time of nonconvexity, a possible disappearance at other parameters, and the behavior for every real $\tau$ between or beyond the sampled points remain open.
+\section{Replication guide}\label{sec:guide}
+
+The package contains all constants, including the few original columns used for the final comparison. From a clean copy of its Python sources, run \texttt{python -B verify.py} and then \texttt{python -B figure.py}. Compile the two \TeX\ files separately. The check requires assertions enabled. The reference run uses Python 3.12.16, python-flint 0.9.0 and single-threaded numerical libraries. The figures use NumPy 2.5.5 and Matplotlib 3.11.2. The scripts pass rational inputs into Arb, with no binary64 step in the probability enclosures. Figure coordinates use ordinary floating point after the check.
+
+\begin{itemize}
+\item \texttt{common.py} defines ball conversion and directed decimal rounding. \texttt{profile.py} produces \texttt{bump.csv}, \texttt{ordered.csv} and \texttt{paths.csv}. The first file contains the normalization, endpoint loss, panel count, local series remainder and maximal ordered-integral radius.
+\item \texttt{kernel.py} supplies \eqref{eq:slow} for the retained indices. It reads only the integrated path coefficients. The code named \texttt{Y} after the residual step is the small matrix $J^{\mathsf T}Y$ of \eqref{eq:gram}. The variable \texttt{om} is $\kappa$, while the two-element list \texttt{W} in \texttt{slow} contains the masses.
+\item \texttt{tails.py} generates the standard grid, budget, block, cost and chord tables. \texttt{early.py} uses the same functions for $\be$ at $120$ with a larger small grid. Its table names carry the prefix \texttt{early\_}. The original threshold triple is present at all twelve horizon inputs of \texttt{tails.py}. The refined result is labeled \texttt{entropy}, the smaller grid \texttt{entropy\_band}, and the activity result \texttt{activity}.
+\item \texttt{audit.py} checks all 117 cost intervals and rebuilds the signs. Its outputs are \texttt{recheck.csv} and \texttt{comparison.csv}. The printed reference values in \texttt{reference.py} first enter the last comparison. Their source revision and file digest are recorded there. No shell estimate, Monte Carlo sample or fitted asymptotic constant enters \eqref{eq:interval}.
+\end{itemize}
+
+The arithmetic check assumes the correctness of the stated interval primitives, interpreter and hardware. A second execution checks reproduction of the calculation with the same software. The mathematical derivation has not been formally verified. The draft is for independent review.
+\begin{thebibliography}{4}
+\bibitem{problem}
+ZerooVector/ai-research-assets, item 20,
+\emph{Recovering Nonconvex Entropy-Production Fluctuations from Time-Reversal Errors},
+\href{https://github.com/ZerooVector/ai-research-assets/tree/7c1e8891fc387d25e4caf81c706a9c75019d5098}{revision 7c1e889} (2026), proofs and verification, Sec.~8 and the associated spherical data.
+\bibitem{forms}
+W. Arendt and A. F. M. ter Elst, From forms to semigroups,
+\arx{1104.1013} (2011).
+\bibitem{trunc}
+E. Carneiro and F. Littmann, Entire approximations for a class of truncated and odd functions,
+\arx{1309.1527} (2013), Theorem 2.
+\bibitem{arb}
+F. Johansson, Arb, efficient arbitrary-precision midpoint-radius interval arithmetic,
+\arx{1611.02831} (2016).
+\end{thebibliography}
+\end{document}
