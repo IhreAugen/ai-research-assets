@@ -1,0 +1,3553 @@
+method,case,criterion,status
+alternate root,1/4096,saved bracket,passed
+alternate root,1/2048,saved bracket,passed
+alternate root,1/1024,saved bracket,passed
+alternate root,1/512,saved bracket,passed
+alternate root,1/256,saved bracket,passed
+alternate root,1/160,saved bracket,passed
+alternate root,1/128,saved bracket,passed
+alternate root,1/80,saved bracket,passed
+alternate root,1/64,saved bracket,passed
+alternate root,3/160,saved bracket,passed
+alternate root,1/40,saved bracket,passed
+alternate root,1/32,saved bracket,passed
+alternate root,1/30,saved bracket,passed
+alternate root,1/28,saved bracket,passed
+alternate root,3/80,saved bracket,passed
+alternate root,1/26,saved bracket,passed
+alternate root,1/24,saved bracket,passed
+alternate root,7/160,saved bracket,passed
+alternate root,1/22,saved bracket,passed
+alternate root,1/20,saved bracket,passed
+alternate root,1/18,saved bracket,passed
+alternate root,9/160,saved bracket,passed
+alternate root,1/16,saved bracket,passed
+alternate root,11/160,saved bracket,passed
+alternate root,1/14,saved bracket,passed
+alternate root,3/40,saved bracket,passed
+alternate root,13/160,saved bracket,passed
+alternate root,1/12,saved bracket,passed
+alternate root,7/80,saved bracket,passed
+alternate root,3/32,saved bracket,passed
+alternate root,1/10,saved bracket,passed
+alternate root,17/160,saved bracket,passed
+alternate root,9/80,saved bracket,passed
+alternate root,19/160,saved bracket,passed
+alternate root,1/8,saved bracket,passed
+alternate root,21/160,saved bracket,passed
+alternate root,11/80,saved bracket,passed
+alternate root,23/160,saved bracket,passed
+alternate root,3/20,saved bracket,passed
+alternate root,5/32,saved bracket,passed
+alternate root,13/80,saved bracket,passed
+alternate root,1/6,saved bracket,passed
+alternate root,27/160,saved bracket,passed
+alternate root,7/40,saved bracket,passed
+alternate root,29/160,saved bracket,passed
+alternate root,3/16,saved bracket,passed
+alternate root,31/160,saved bracket,passed
+alternate root,1/5,saved bracket,passed
+alternate root,33/160,saved bracket,passed
+alternate root,17/80,saved bracket,passed
+alternate root,7/32,saved bracket,passed
+alternate root,9/40,saved bracket,passed
+alternate root,37/160,saved bracket,passed
+alternate root,19/80,saved bracket,passed
+alternate root,39/160,saved bracket,passed
+alternate root,1/4,saved bracket,passed
+alternate root,41/160,saved bracket,passed
+alternate root,21/80,saved bracket,passed
+alternate root,43/160,saved bracket,passed
+alternate root,11/40,saved bracket,passed
+alternate root,9/32,saved bracket,passed
+alternate root,23/80,saved bracket,passed
+alternate root,47/160,saved bracket,passed
+alternate root,3/10,saved bracket,passed
+alternate root,49/160,saved bracket,passed
+alternate root,5/16,saved bracket,passed
+alternate root,51/160,saved bracket,passed
+alternate root,13/40,saved bracket,passed
+alternate root,53/160,saved bracket,passed
+alternate root,27/80,saved bracket,passed
+alternate root,11/32,saved bracket,passed
+alternate root,7/20,saved bracket,passed
+alternate root,57/160,saved bracket,passed
+alternate root,29/80,saved bracket,passed
+alternate root,59/160,saved bracket,passed
+alternate root,3/8,saved bracket,passed
+alternate root,61/160,saved bracket,passed
+alternate root,31/80,saved bracket,passed
+alternate root,63/160,saved bracket,passed
+alternate root,2/5,saved bracket,passed
+alternate root,13/32,saved bracket,passed
+alternate root,33/80,saved bracket,passed
+alternate root,67/160,saved bracket,passed
+alternate root,17/40,saved bracket,passed
+alternate root,69/160,saved bracket,passed
+alternate root,7/16,saved bracket,passed
+alternate root,71/160,saved bracket,passed
+alternate root,9/20,saved bracket,passed
+alternate root,73/160,saved bracket,passed
+alternate root,37/80,saved bracket,passed
+alternate root,15/32,saved bracket,passed
+alternate root,19/40,saved bracket,passed
+alternate root,77/160,saved bracket,passed
+alternate root,39/80,saved bracket,passed
+alternate root,79/160,saved bracket,passed
+alternate root,1/2,saved bracket,passed
+alternate root,81/160,saved bracket,passed
+alternate root,41/80,saved bracket,passed
+alternate root,83/160,saved bracket,passed
+alternate root,21/40,saved bracket,passed
+alternate root,17/32,saved bracket,passed
+alternate root,43/80,saved bracket,passed
+alternate root,87/160,saved bracket,passed
+alternate root,11/20,saved bracket,passed
+alternate root,89/160,saved bracket,passed
+alternate root,9/16,saved bracket,passed
+alternate root,91/160,saved bracket,passed
+alternate root,23/40,saved bracket,passed
+alternate root,93/160,saved bracket,passed
+alternate root,47/80,saved bracket,passed
+alternate root,19/32,saved bracket,passed
+alternate root,3/5,saved bracket,passed
+alternate root,97/160,saved bracket,passed
+alternate root,49/80,saved bracket,passed
+alternate root,99/160,saved bracket,passed
+alternate root,5/8,saved bracket,passed
+alternate root,101/160,saved bracket,passed
+alternate root,51/80,saved bracket,passed
+alternate root,103/160,saved bracket,passed
+alternate root,13/20,saved bracket,passed
+alternate root,21/32,saved bracket,passed
+alternate root,53/80,saved bracket,passed
+alternate root,107/160,saved bracket,passed
+alternate root,27/40,saved bracket,passed
+alternate root,109/160,saved bracket,passed
+alternate root,11/16,saved bracket,passed
+alternate root,111/160,saved bracket,passed
+alternate root,7/10,saved bracket,passed
+alternate root,113/160,saved bracket,passed
+alternate root,57/80,saved bracket,passed
+alternate root,23/32,saved bracket,passed
+alternate root,29/40,saved bracket,passed
+alternate root,117/160,saved bracket,passed
+alternate root,59/80,saved bracket,passed
+alternate root,119/160,saved bracket,passed
+alternate root,3/4,saved bracket,passed
+alternate root,121/160,saved bracket,passed
+alternate root,61/80,saved bracket,passed
+alternate root,123/160,saved bracket,passed
+alternate root,31/40,saved bracket,passed
+alternate root,25/32,saved bracket,passed
+alternate root,63/80,saved bracket,passed
+alternate root,127/160,saved bracket,passed
+alternate root,4/5,saved bracket,passed
+alternate root,129/160,saved bracket,passed
+alternate root,13/16,saved bracket,passed
+alternate root,131/160,saved bracket,passed
+alternate root,33/40,saved bracket,passed
+alternate root,133/160,saved bracket,passed
+alternate root,67/80,saved bracket,passed
+alternate root,27/32,saved bracket,passed
+alternate root,17/20,saved bracket,passed
+alternate root,137/160,saved bracket,passed
+alternate root,69/80,saved bracket,passed
+alternate root,139/160,saved bracket,passed
+alternate root,7/8,saved bracket,passed
+alternate root,141/160,saved bracket,passed
+alternate root,71/80,saved bracket,passed
+alternate root,143/160,saved bracket,passed
+alternate root,9/10,saved bracket,passed
+alternate root,29/32,saved bracket,passed
+alternate root,73/80,saved bracket,passed
+alternate root,147/160,saved bracket,passed
+alternate root,37/40,saved bracket,passed
+alternate root,149/160,saved bracket,passed
+alternate root,15/16,saved bracket,passed
+alternate root,151/160,saved bracket,passed
+alternate root,19/20,saved bracket,passed
+alternate root,153/160,saved bracket,passed
+alternate root,77/80,saved bracket,passed
+alternate root,31/32,saved bracket,passed
+alternate root,39/40,saved bracket,passed
+alternate root,157/160,saved bracket,passed
+alternate root,79/80,saved bracket,passed
+alternate root,159/160,saved bracket,passed
+alternate root,1,saved bracket,passed
+alternate root,161/160,saved bracket,passed
+alternate root,81/80,saved bracket,passed
+alternate root,163/160,saved bracket,passed
+alternate root,41/40,saved bracket,passed
+alternate root,33/32,saved bracket,passed
+alternate root,83/80,saved bracket,passed
+alternate root,167/160,saved bracket,passed
+alternate root,21/20,saved bracket,passed
+alternate root,169/160,saved bracket,passed
+alternate root,17/16,saved bracket,passed
+alternate root,171/160,saved bracket,passed
+alternate root,43/40,saved bracket,passed
+alternate root,173/160,saved bracket,passed
+alternate root,87/80,saved bracket,passed
+alternate root,35/32,saved bracket,passed
+alternate root,11/10,saved bracket,passed
+alternate root,177/160,saved bracket,passed
+alternate root,89/80,saved bracket,passed
+alternate root,179/160,saved bracket,passed
+alternate root,9/8,saved bracket,passed
+alternate root,181/160,saved bracket,passed
+alternate root,91/80,saved bracket,passed
+alternate root,183/160,saved bracket,passed
+alternate root,23/20,saved bracket,passed
+alternate root,37/32,saved bracket,passed
+alternate root,93/80,saved bracket,passed
+alternate root,187/160,saved bracket,passed
+alternate root,47/40,saved bracket,passed
+alternate root,189/160,saved bracket,passed
+alternate root,19/16,saved bracket,passed
+alternate root,191/160,saved bracket,passed
+alternate root,6/5,saved bracket,passed
+alternate root,193/160,saved bracket,passed
+alternate root,97/80,saved bracket,passed
+alternate root,39/32,saved bracket,passed
+alternate root,49/40,saved bracket,passed
+alternate root,197/160,saved bracket,passed
+alternate root,99/80,saved bracket,passed
+alternate root,199/160,saved bracket,passed
+alternate root,5/4,saved bracket,passed
+alternate root,201/160,saved bracket,passed
+alternate root,101/80,saved bracket,passed
+alternate root,203/160,saved bracket,passed
+alternate root,51/40,saved bracket,passed
+alternate root,41/32,saved bracket,passed
+alternate root,103/80,saved bracket,passed
+alternate root,207/160,saved bracket,passed
+alternate root,13/10,saved bracket,passed
+alternate root,209/160,saved bracket,passed
+alternate root,21/16,saved bracket,passed
+alternate root,211/160,saved bracket,passed
+alternate root,53/40,saved bracket,passed
+alternate root,213/160,saved bracket,passed
+alternate root,107/80,saved bracket,passed
+alternate root,43/32,saved bracket,passed
+alternate root,27/20,saved bracket,passed
+alternate root,217/160,saved bracket,passed
+alternate root,109/80,saved bracket,passed
+alternate root,219/160,saved bracket,passed
+alternate root,11/8,saved bracket,passed
+alternate root,221/160,saved bracket,passed
+alternate root,111/80,saved bracket,passed
+alternate root,223/160,saved bracket,passed
+alternate root,7/5,saved bracket,passed
+alternate root,45/32,saved bracket,passed
+alternate root,113/80,saved bracket,passed
+alternate root,227/160,saved bracket,passed
+alternate root,57/40,saved bracket,passed
+alternate root,229/160,saved bracket,passed
+alternate root,23/16,saved bracket,passed
+alternate root,231/160,saved bracket,passed
+alternate root,29/20,saved bracket,passed
+alternate root,233/160,saved bracket,passed
+alternate root,117/80,saved bracket,passed
+alternate root,47/32,saved bracket,passed
+alternate root,59/40,saved bracket,passed
+alternate root,237/160,saved bracket,passed
+alternate root,119/80,saved bracket,passed
+alternate root,239/160,saved bracket,passed
+alternate root,3/2,saved bracket,passed
+alternate root,241/160,saved bracket,passed
+alternate root,121/80,saved bracket,passed
+alternate root,243/160,saved bracket,passed
+alternate root,61/40,saved bracket,passed
+alternate root,49/32,saved bracket,passed
+alternate root,123/80,saved bracket,passed
+alternate root,247/160,saved bracket,passed
+alternate root,31/20,saved bracket,passed
+alternate root,249/160,saved bracket,passed
+alternate root,25/16,saved bracket,passed
+alternate root,251/160,saved bracket,passed
+alternate root,63/40,saved bracket,passed
+alternate root,253/160,saved bracket,passed
+alternate root,127/80,saved bracket,passed
+alternate root,51/32,saved bracket,passed
+alternate root,8/5,saved bracket,passed
+alternate root,257/160,saved bracket,passed
+alternate root,129/80,saved bracket,passed
+alternate root,259/160,saved bracket,passed
+alternate root,13/8,saved bracket,passed
+alternate root,261/160,saved bracket,passed
+alternate root,131/80,saved bracket,passed
+alternate root,263/160,saved bracket,passed
+alternate root,33/20,saved bracket,passed
+alternate root,53/32,saved bracket,passed
+alternate root,133/80,saved bracket,passed
+alternate root,267/160,saved bracket,passed
+alternate root,67/40,saved bracket,passed
+alternate root,269/160,saved bracket,passed
+alternate root,27/16,saved bracket,passed
+alternate root,271/160,saved bracket,passed
+alternate root,17/10,saved bracket,passed
+alternate root,273/160,saved bracket,passed
+alternate root,137/80,saved bracket,passed
+alternate root,55/32,saved bracket,passed
+alternate root,69/40,saved bracket,passed
+alternate root,277/160,saved bracket,passed
+alternate root,139/80,saved bracket,passed
+alternate root,279/160,saved bracket,passed
+alternate root,7/4,saved bracket,passed
+alternate root,281/160,saved bracket,passed
+alternate root,141/80,saved bracket,passed
+alternate root,283/160,saved bracket,passed
+alternate root,71/40,saved bracket,passed
+alternate root,57/32,saved bracket,passed
+alternate root,143/80,saved bracket,passed
+alternate root,287/160,saved bracket,passed
+alternate root,9/5,saved bracket,passed
+alternate root,289/160,saved bracket,passed
+alternate root,29/16,saved bracket,passed
+alternate root,291/160,saved bracket,passed
+alternate root,73/40,saved bracket,passed
+alternate root,293/160,saved bracket,passed
+alternate root,147/80,saved bracket,passed
+alternate root,59/32,saved bracket,passed
+alternate root,37/20,saved bracket,passed
+alternate root,297/160,saved bracket,passed
+alternate root,149/80,saved bracket,passed
+alternate root,299/160,saved bracket,passed
+alternate root,15/8,saved bracket,passed
+alternate root,301/160,saved bracket,passed
+alternate root,151/80,saved bracket,passed
+alternate root,303/160,saved bracket,passed
+alternate root,19/10,saved bracket,passed
+alternate root,61/32,saved bracket,passed
+alternate root,153/80,saved bracket,passed
+alternate root,307/160,saved bracket,passed
+alternate root,77/40,saved bracket,passed
+alternate root,309/160,saved bracket,passed
+alternate root,31/16,saved bracket,passed
+alternate root,311/160,saved bracket,passed
+alternate root,39/20,saved bracket,passed
+alternate root,313/160,saved bracket,passed
+alternate root,157/80,saved bracket,passed
+alternate root,63/32,saved bracket,passed
+alternate root,79/40,saved bracket,passed
+alternate root,317/160,saved bracket,passed
+alternate root,159/80,saved bracket,passed
+alternate root,319/160,saved bracket,passed
+alternate root,2,saved bracket,passed
+alternate root,4,saved bracket,passed
+alternate root,8,saved bracket,passed
+alternate root,16,saved bracket,passed
+alternate root,32,saved bracket,passed
+alternate root,64,saved bracket,passed
+alternate root,128,saved bracket,passed
+alternate root,256,saved bracket,passed
+cycle,2 1/2 1 1 equal,saved bracket,passed
+cycle,2 1/2 1 2 equal,saved bracket,passed
+cycle,2 1/2 1 5 equal,saved bracket,passed
+cycle,2 1/2 2 1 equal,saved bracket,passed
+cycle,2 1/2 2 1 skew,saved bracket,passed
+cycle,2 1/2 2 2 equal,saved bracket,passed
+cycle,2 1/2 2 2 skew,saved bracket,passed
+cycle,2 1/2 2 5 equal,saved bracket,passed
+cycle,2 1/2 2 5 skew,saved bracket,passed
+cycle,2 1/8 1 1 equal,saved bracket,passed
+cycle,2 1/8 1 2 equal,saved bracket,passed
+cycle,2 1/8 1 5 equal,saved bracket,passed
+cycle,2 1/8 2 1 equal,saved bracket,passed
+cycle,2 1/8 2 1 skew,saved bracket,passed
+cycle,2 1/8 2 2 equal,saved bracket,passed
+cycle,2 1/8 2 2 skew,saved bracket,passed
+cycle,2 1/8 2 5 equal,saved bracket,passed
+cycle,2 1/8 2 5 skew,saved bracket,passed
+cycle,2 1/2 1 1 equal,saved bracket,passed
+cycle,2 1/2 1 2 equal,saved bracket,passed
+cycle,2 1/2 1 5 equal,saved bracket,passed
+cycle,2 1/2 2 1 equal,saved bracket,passed
+cycle,2 1/2 2 1 skew,saved bracket,passed
+cycle,2 1/2 2 2 equal,saved bracket,passed
+cycle,2 1/2 2 2 skew,saved bracket,passed
+cycle,2 1/2 2 5 equal,saved bracket,passed
+cycle,2 1/2 2 5 skew,saved bracket,passed
+cycle,2 1 1 1 equal,saved bracket,passed
+cycle,2 1 1 2 equal,saved bracket,passed
+cycle,2 1 1 5 equal,saved bracket,passed
+cycle,2 1 2 1 equal,saved bracket,passed
+cycle,2 1 2 1 skew,saved bracket,passed
+cycle,2 1 2 2 equal,saved bracket,passed
+cycle,2 1 2 2 skew,saved bracket,passed
+cycle,2 1 2 5 equal,saved bracket,passed
+cycle,2 1 2 5 skew,saved bracket,passed
+cycle,2 4 1 1 equal,saved bracket,passed
+cycle,2 4 1 2 equal,saved bracket,passed
+cycle,2 4 1 5 equal,saved bracket,passed
+cycle,2 4 2 1 equal,saved bracket,passed
+cycle,2 4 2 1 skew,saved bracket,passed
+cycle,2 4 2 2 equal,saved bracket,passed
+cycle,2 4 2 2 skew,saved bracket,passed
+cycle,2 4 2 5 equal,saved bracket,passed
+cycle,2 4 2 5 skew,saved bracket,passed
+cycle,3 1/4 1 1 equal,saved bracket,passed
+cycle,3 1/4 1 2 equal,saved bracket,passed
+cycle,3 1/4 1 5 equal,saved bracket,passed
+cycle,3 1/4 2 1 equal,saved bracket,passed
+cycle,3 1/4 2 1 skew,saved bracket,passed
+cycle,3 1/4 2 2 equal,saved bracket,passed
+cycle,3 1/4 2 2 skew,saved bracket,passed
+cycle,3 1/4 2 5 equal,saved bracket,passed
+cycle,3 1/4 2 5 skew,saved bracket,passed
+cycle,3 1/4 3 1 equal,saved bracket,passed
+cycle,3 1/4 3 1 skew,saved bracket,passed
+cycle,3 1/4 3 2 equal,saved bracket,passed
+cycle,3 1/4 3 2 skew,saved bracket,passed
+cycle,3 1/4 3 5 equal,saved bracket,passed
+cycle,3 1/4 3 5 skew,saved bracket,passed
+cycle,3 1/4 4 1 equal,saved bracket,passed
+cycle,3 1/4 4 1 skew,saved bracket,passed
+cycle,3 1/4 4 2 equal,saved bracket,passed
+cycle,3 1/4 4 2 skew,saved bracket,passed
+cycle,3 1/4 4 5 equal,saved bracket,passed
+cycle,3 1/4 4 5 skew,saved bracket,passed
+cycle,3 1/8 1 1 equal,saved bracket,passed
+cycle,3 1/8 1 2 equal,saved bracket,passed
+cycle,3 1/8 1 5 equal,saved bracket,passed
+cycle,3 1/8 2 1 equal,saved bracket,passed
+cycle,3 1/8 2 1 skew,saved bracket,passed
+cycle,3 1/8 2 2 equal,saved bracket,passed
+cycle,3 1/8 2 2 skew,saved bracket,passed
+cycle,3 1/8 2 5 equal,saved bracket,passed
+cycle,3 1/8 2 5 skew,saved bracket,passed
+cycle,3 1/8 3 1 equal,saved bracket,passed
+cycle,3 1/8 3 1 skew,saved bracket,passed
+cycle,3 1/8 3 2 equal,saved bracket,passed
+cycle,3 1/8 3 2 skew,saved bracket,passed
+cycle,3 1/8 3 5 equal,saved bracket,passed
+cycle,3 1/8 3 5 skew,saved bracket,passed
+cycle,3 1/8 4 1 equal,saved bracket,passed
+cycle,3 1/8 4 1 skew,saved bracket,passed
+cycle,3 1/8 4 2 equal,saved bracket,passed
+cycle,3 1/8 4 2 skew,saved bracket,passed
+cycle,3 1/8 4 5 equal,saved bracket,passed
+cycle,3 1/8 4 5 skew,saved bracket,passed
+cycle,3 1/2 1 1 equal,saved bracket,passed
+cycle,3 1/2 1 2 equal,saved bracket,passed
+cycle,3 1/2 1 5 equal,saved bracket,passed
+cycle,3 1/2 2 1 equal,saved bracket,passed
+cycle,3 1/2 2 1 skew,saved bracket,passed
+cycle,3 1/2 2 2 equal,saved bracket,passed
+cycle,3 1/2 2 2 skew,saved bracket,passed
+cycle,3 1/2 2 5 equal,saved bracket,passed
+cycle,3 1/2 2 5 skew,saved bracket,passed
+cycle,3 1/2 3 1 equal,saved bracket,passed
+cycle,3 1/2 3 1 skew,saved bracket,passed
+cycle,3 1/2 3 2 equal,saved bracket,passed
+cycle,3 1/2 3 2 skew,saved bracket,passed
+cycle,3 1/2 3 5 equal,saved bracket,passed
+cycle,3 1/2 3 5 skew,saved bracket,passed
+cycle,3 1/2 4 1 equal,saved bracket,passed
+cycle,3 1/2 4 1 skew,saved bracket,passed
+cycle,3 1/2 4 2 equal,saved bracket,passed
+cycle,3 1/2 4 2 skew,saved bracket,passed
+cycle,3 1/2 4 5 equal,saved bracket,passed
+cycle,3 1/2 4 5 skew,saved bracket,passed
+cycle,3 1 1 1 equal,saved bracket,passed
+cycle,3 1 1 2 equal,saved bracket,passed
+cycle,3 1 1 5 equal,saved bracket,passed
+cycle,3 1 2 1 equal,saved bracket,passed
+cycle,3 1 2 1 skew,saved bracket,passed
+cycle,3 1 2 2 equal,saved bracket,passed
+cycle,3 1 2 2 skew,saved bracket,passed
+cycle,3 1 2 5 equal,saved bracket,passed
+cycle,3 1 2 5 skew,saved bracket,passed
+cycle,3 1 3 1 equal,saved bracket,passed
+cycle,3 1 3 1 skew,saved bracket,passed
+cycle,3 1 3 2 equal,saved bracket,passed
+cycle,3 1 3 2 skew,saved bracket,passed
+cycle,3 1 3 5 equal,saved bracket,passed
+cycle,3 1 3 5 skew,saved bracket,passed
+cycle,3 1 4 1 equal,saved bracket,passed
+cycle,3 1 4 1 skew,saved bracket,passed
+cycle,3 1 4 2 equal,saved bracket,passed
+cycle,3 1 4 2 skew,saved bracket,passed
+cycle,3 1 4 5 equal,saved bracket,passed
+cycle,3 1 4 5 skew,saved bracket,passed
+cycle,3 4 1 1 equal,saved bracket,passed
+cycle,3 4 1 2 equal,saved bracket,passed
+cycle,3 4 1 5 equal,saved bracket,passed
+cycle,3 4 2 1 equal,saved bracket,passed
+cycle,3 4 2 1 skew,saved bracket,passed
+cycle,3 4 2 2 equal,saved bracket,passed
+cycle,3 4 2 2 skew,saved bracket,passed
+cycle,3 4 2 5 equal,saved bracket,passed
+cycle,3 4 2 5 skew,saved bracket,passed
+cycle,3 4 3 1 equal,saved bracket,passed
+cycle,3 4 3 1 skew,saved bracket,passed
+cycle,3 4 3 2 equal,saved bracket,passed
+cycle,3 4 3 2 skew,saved bracket,passed
+cycle,3 4 3 5 equal,saved bracket,passed
+cycle,3 4 3 5 skew,saved bracket,passed
+cycle,3 4 4 1 equal,saved bracket,passed
+cycle,3 4 4 1 skew,saved bracket,passed
+cycle,3 4 4 2 equal,saved bracket,passed
+cycle,3 4 4 2 skew,saved bracket,passed
+cycle,3 4 4 5 equal,saved bracket,passed
+cycle,3 4 4 5 skew,saved bracket,passed
+cycle,4 1/6 1 1 equal,saved bracket,passed
+cycle,4 1/6 1 2 equal,saved bracket,passed
+cycle,4 1/6 1 5 equal,saved bracket,passed
+cycle,4 1/6 3 1 equal,saved bracket,passed
+cycle,4 1/6 3 1 skew,saved bracket,passed
+cycle,4 1/6 3 2 equal,saved bracket,passed
+cycle,4 1/6 3 2 skew,saved bracket,passed
+cycle,4 1/6 3 5 equal,saved bracket,passed
+cycle,4 1/6 3 5 skew,saved bracket,passed
+cycle,4 1/6 5 1 equal,saved bracket,passed
+cycle,4 1/6 5 1 skew,saved bracket,passed
+cycle,4 1/6 5 2 equal,saved bracket,passed
+cycle,4 1/6 5 2 skew,saved bracket,passed
+cycle,4 1/6 5 5 equal,saved bracket,passed
+cycle,4 1/6 5 5 skew,saved bracket,passed
+cycle,4 1/6 6 1 equal,saved bracket,passed
+cycle,4 1/6 6 1 skew,saved bracket,passed
+cycle,4 1/6 6 2 equal,saved bracket,passed
+cycle,4 1/6 6 2 skew,saved bracket,passed
+cycle,4 1/6 6 5 equal,saved bracket,passed
+cycle,4 1/6 6 5 skew,saved bracket,passed
+cycle,4 1/8 1 1 equal,saved bracket,passed
+cycle,4 1/8 1 2 equal,saved bracket,passed
+cycle,4 1/8 1 5 equal,saved bracket,passed
+cycle,4 1/8 3 1 equal,saved bracket,passed
+cycle,4 1/8 3 1 skew,saved bracket,passed
+cycle,4 1/8 3 2 equal,saved bracket,passed
+cycle,4 1/8 3 2 skew,saved bracket,passed
+cycle,4 1/8 3 5 equal,saved bracket,passed
+cycle,4 1/8 3 5 skew,saved bracket,passed
+cycle,4 1/8 5 1 equal,saved bracket,passed
+cycle,4 1/8 5 1 skew,saved bracket,passed
+cycle,4 1/8 5 2 equal,saved bracket,passed
+cycle,4 1/8 5 2 skew,saved bracket,passed
+cycle,4 1/8 5 5 equal,saved bracket,passed
+cycle,4 1/8 5 5 skew,saved bracket,passed
+cycle,4 1/8 6 1 equal,saved bracket,passed
+cycle,4 1/8 6 1 skew,saved bracket,passed
+cycle,4 1/8 6 2 equal,saved bracket,passed
+cycle,4 1/8 6 2 skew,saved bracket,passed
+cycle,4 1/8 6 5 equal,saved bracket,passed
+cycle,4 1/8 6 5 skew,saved bracket,passed
+cycle,4 1/2 1 1 equal,saved bracket,passed
+cycle,4 1/2 1 2 equal,saved bracket,passed
+cycle,4 1/2 1 5 equal,saved bracket,passed
+cycle,4 1/2 3 1 equal,saved bracket,passed
+cycle,4 1/2 3 1 skew,saved bracket,passed
+cycle,4 1/2 3 2 equal,saved bracket,passed
+cycle,4 1/2 3 2 skew,saved bracket,passed
+cycle,4 1/2 3 5 equal,saved bracket,passed
+cycle,4 1/2 3 5 skew,saved bracket,passed
+cycle,4 1/2 5 1 equal,saved bracket,passed
+cycle,4 1/2 5 1 skew,saved bracket,passed
+cycle,4 1/2 5 2 equal,saved bracket,passed
+cycle,4 1/2 5 2 skew,saved bracket,passed
+cycle,4 1/2 5 5 equal,saved bracket,passed
+cycle,4 1/2 5 5 skew,saved bracket,passed
+cycle,4 1/2 6 1 equal,saved bracket,passed
+cycle,4 1/2 6 1 skew,saved bracket,passed
+cycle,4 1/2 6 2 equal,saved bracket,passed
+cycle,4 1/2 6 2 skew,saved bracket,passed
+cycle,4 1/2 6 5 equal,saved bracket,passed
+cycle,4 1/2 6 5 skew,saved bracket,passed
+cycle,4 1 1 1 equal,saved bracket,passed
+cycle,4 1 1 2 equal,saved bracket,passed
+cycle,4 1 1 5 equal,saved bracket,passed
+cycle,4 1 3 1 equal,saved bracket,passed
+cycle,4 1 3 1 skew,saved bracket,passed
+cycle,4 1 3 2 equal,saved bracket,passed
+cycle,4 1 3 2 skew,saved bracket,passed
+cycle,4 1 3 5 equal,saved bracket,passed
+cycle,4 1 3 5 skew,saved bracket,passed
+cycle,4 1 5 1 equal,saved bracket,passed
+cycle,4 1 5 1 skew,saved bracket,passed
+cycle,4 1 5 2 equal,saved bracket,passed
+cycle,4 1 5 2 skew,saved bracket,passed
+cycle,4 1 5 5 equal,saved bracket,passed
+cycle,4 1 5 5 skew,saved bracket,passed
+cycle,4 1 6 1 equal,saved bracket,passed
+cycle,4 1 6 1 skew,saved bracket,passed
+cycle,4 1 6 2 equal,saved bracket,passed
+cycle,4 1 6 2 skew,saved bracket,passed
+cycle,4 1 6 5 equal,saved bracket,passed
+cycle,4 1 6 5 skew,saved bracket,passed
+cycle,4 4 1 1 equal,saved bracket,passed
+cycle,4 4 1 2 equal,saved bracket,passed
+cycle,4 4 1 5 equal,saved bracket,passed
+cycle,4 4 3 1 equal,saved bracket,passed
+cycle,4 4 3 1 skew,saved bracket,passed
+cycle,4 4 3 2 equal,saved bracket,passed
+cycle,4 4 3 2 skew,saved bracket,passed
+cycle,4 4 3 5 equal,saved bracket,passed
+cycle,4 4 3 5 skew,saved bracket,passed
+cycle,4 4 5 1 equal,saved bracket,passed
+cycle,4 4 5 1 skew,saved bracket,passed
+cycle,4 4 5 2 equal,saved bracket,passed
+cycle,4 4 5 2 skew,saved bracket,passed
+cycle,4 4 5 5 equal,saved bracket,passed
+cycle,4 4 5 5 skew,saved bracket,passed
+cycle,4 4 6 1 equal,saved bracket,passed
+cycle,4 4 6 1 skew,saved bracket,passed
+cycle,4 4 6 2 equal,saved bracket,passed
+cycle,4 4 6 2 skew,saved bracket,passed
+cycle,4 4 6 5 equal,saved bracket,passed
+cycle,4 4 6 5 skew,saved bracket,passed
+cycle,7 1/12 1 1 equal,saved bracket,passed
+cycle,7 1/12 1 2 equal,saved bracket,passed
+cycle,7 1/12 1 5 equal,saved bracket,passed
+cycle,7 1/12 6 1 equal,saved bracket,passed
+cycle,7 1/12 6 1 skew,saved bracket,passed
+cycle,7 1/12 6 2 equal,saved bracket,passed
+cycle,7 1/12 6 2 skew,saved bracket,passed
+cycle,7 1/12 6 5 equal,saved bracket,passed
+cycle,7 1/12 6 5 skew,saved bracket,passed
+cycle,7 1/12 11 1 equal,saved bracket,passed
+cycle,7 1/12 11 1 skew,saved bracket,passed
+cycle,7 1/12 11 2 equal,saved bracket,passed
+cycle,7 1/12 11 2 skew,saved bracket,passed
+cycle,7 1/12 11 5 equal,saved bracket,passed
+cycle,7 1/12 11 5 skew,saved bracket,passed
+cycle,7 1/12 12 1 equal,saved bracket,passed
+cycle,7 1/12 12 1 skew,saved bracket,passed
+cycle,7 1/12 12 2 equal,saved bracket,passed
+cycle,7 1/12 12 2 skew,saved bracket,passed
+cycle,7 1/12 12 5 equal,saved bracket,passed
+cycle,7 1/12 12 5 skew,saved bracket,passed
+cycle,7 1/8 1 1 equal,saved bracket,passed
+cycle,7 1/8 1 2 equal,saved bracket,passed
+cycle,7 1/8 1 5 equal,saved bracket,passed
+cycle,7 1/8 6 1 equal,saved bracket,passed
+cycle,7 1/8 6 1 skew,saved bracket,passed
+cycle,7 1/8 6 2 equal,saved bracket,passed
+cycle,7 1/8 6 2 skew,saved bracket,passed
+cycle,7 1/8 6 5 equal,saved bracket,passed
+cycle,7 1/8 6 5 skew,saved bracket,passed
+cycle,7 1/8 11 1 equal,saved bracket,passed
+cycle,7 1/8 11 1 skew,saved bracket,passed
+cycle,7 1/8 11 2 equal,saved bracket,passed
+cycle,7 1/8 11 2 skew,saved bracket,passed
+cycle,7 1/8 11 5 equal,saved bracket,passed
+cycle,7 1/8 11 5 skew,saved bracket,passed
+cycle,7 1/8 12 1 equal,saved bracket,passed
+cycle,7 1/8 12 1 skew,saved bracket,passed
+cycle,7 1/8 12 2 equal,saved bracket,passed
+cycle,7 1/8 12 2 skew,saved bracket,passed
+cycle,7 1/8 12 5 equal,saved bracket,passed
+cycle,7 1/8 12 5 skew,saved bracket,passed
+cycle,7 1/2 1 1 equal,saved bracket,passed
+cycle,7 1/2 1 2 equal,saved bracket,passed
+cycle,7 1/2 1 5 equal,saved bracket,passed
+cycle,7 1/2 6 1 equal,saved bracket,passed
+cycle,7 1/2 6 1 skew,saved bracket,passed
+cycle,7 1/2 6 2 equal,saved bracket,passed
+cycle,7 1/2 6 2 skew,saved bracket,passed
+cycle,7 1/2 6 5 equal,saved bracket,passed
+cycle,7 1/2 6 5 skew,saved bracket,passed
+cycle,7 1/2 11 1 equal,saved bracket,passed
+cycle,7 1/2 11 1 skew,saved bracket,passed
+cycle,7 1/2 11 2 equal,saved bracket,passed
+cycle,7 1/2 11 2 skew,saved bracket,passed
+cycle,7 1/2 11 5 equal,saved bracket,passed
+cycle,7 1/2 11 5 skew,saved bracket,passed
+cycle,7 1/2 12 1 equal,saved bracket,passed
+cycle,7 1/2 12 1 skew,saved bracket,passed
+cycle,7 1/2 12 2 equal,saved bracket,passed
+cycle,7 1/2 12 2 skew,saved bracket,passed
+cycle,7 1/2 12 5 equal,saved bracket,passed
+cycle,7 1/2 12 5 skew,saved bracket,passed
+cycle,7 1 1 1 equal,saved bracket,passed
+cycle,7 1 1 2 equal,saved bracket,passed
+cycle,7 1 1 5 equal,saved bracket,passed
+cycle,7 1 6 1 equal,saved bracket,passed
+cycle,7 1 6 1 skew,saved bracket,passed
+cycle,7 1 6 2 equal,saved bracket,passed
+cycle,7 1 6 2 skew,saved bracket,passed
+cycle,7 1 6 5 equal,saved bracket,passed
+cycle,7 1 6 5 skew,saved bracket,passed
+cycle,7 1 11 1 equal,saved bracket,passed
+cycle,7 1 11 1 skew,saved bracket,passed
+cycle,7 1 11 2 equal,saved bracket,passed
+cycle,7 1 11 2 skew,saved bracket,passed
+cycle,7 1 11 5 equal,saved bracket,passed
+cycle,7 1 11 5 skew,saved bracket,passed
+cycle,7 1 12 1 equal,saved bracket,passed
+cycle,7 1 12 1 skew,saved bracket,passed
+cycle,7 1 12 2 equal,saved bracket,passed
+cycle,7 1 12 2 skew,saved bracket,passed
+cycle,7 1 12 5 equal,saved bracket,passed
+cycle,7 1 12 5 skew,saved bracket,passed
+cycle,7 4 1 1 equal,saved bracket,passed
+cycle,7 4 1 2 equal,saved bracket,passed
+cycle,7 4 1 5 equal,saved bracket,passed
+cycle,7 4 6 1 equal,saved bracket,passed
+cycle,7 4 6 1 skew,saved bracket,passed
+cycle,7 4 6 2 equal,saved bracket,passed
+cycle,7 4 6 2 skew,saved bracket,passed
+cycle,7 4 6 5 equal,saved bracket,passed
+cycle,7 4 6 5 skew,saved bracket,passed
+cycle,7 4 11 1 equal,saved bracket,passed
+cycle,7 4 11 1 skew,saved bracket,passed
+cycle,7 4 11 2 equal,saved bracket,passed
+cycle,7 4 11 2 skew,saved bracket,passed
+cycle,7 4 11 5 equal,saved bracket,passed
+cycle,7 4 11 5 skew,saved bracket,passed
+cycle,7 4 12 1 equal,saved bracket,passed
+cycle,7 4 12 1 skew,saved bracket,passed
+cycle,7 4 12 2 equal,saved bracket,passed
+cycle,7 4 12 2 skew,saved bracket,passed
+cycle,7 4 12 5 equal,saved bracket,passed
+cycle,7 4 12 5 skew,saved bracket,passed
+cycle,13 1/24 1 1 equal,saved bracket,passed
+cycle,13 1/24 1 2 equal,saved bracket,passed
+cycle,13 1/24 1 5 equal,saved bracket,passed
+cycle,13 1/24 12 1 equal,saved bracket,passed
+cycle,13 1/24 12 1 skew,saved bracket,passed
+cycle,13 1/24 12 2 equal,saved bracket,passed
+cycle,13 1/24 12 2 skew,saved bracket,passed
+cycle,13 1/24 12 5 equal,saved bracket,passed
+cycle,13 1/24 12 5 skew,saved bracket,passed
+cycle,13 1/24 23 1 equal,saved bracket,passed
+cycle,13 1/24 23 1 skew,saved bracket,passed
+cycle,13 1/24 23 2 equal,saved bracket,passed
+cycle,13 1/24 23 2 skew,saved bracket,passed
+cycle,13 1/24 23 5 equal,saved bracket,passed
+cycle,13 1/24 23 5 skew,saved bracket,passed
+cycle,13 1/24 24 1 equal,saved bracket,passed
+cycle,13 1/24 24 1 skew,saved bracket,passed
+cycle,13 1/24 24 2 equal,saved bracket,passed
+cycle,13 1/24 24 2 skew,saved bracket,passed
+cycle,13 1/24 24 5 equal,saved bracket,passed
+cycle,13 1/24 24 5 skew,saved bracket,passed
+cycle,13 1/8 1 1 equal,saved bracket,passed
+cycle,13 1/8 1 2 equal,saved bracket,passed
+cycle,13 1/8 1 5 equal,saved bracket,passed
+cycle,13 1/8 12 1 equal,saved bracket,passed
+cycle,13 1/8 12 1 skew,saved bracket,passed
+cycle,13 1/8 12 2 equal,saved bracket,passed
+cycle,13 1/8 12 2 skew,saved bracket,passed
+cycle,13 1/8 12 5 equal,saved bracket,passed
+cycle,13 1/8 12 5 skew,saved bracket,passed
+cycle,13 1/8 23 1 equal,saved bracket,passed
+cycle,13 1/8 23 1 skew,saved bracket,passed
+cycle,13 1/8 23 2 equal,saved bracket,passed
+cycle,13 1/8 23 2 skew,saved bracket,passed
+cycle,13 1/8 23 5 equal,saved bracket,passed
+cycle,13 1/8 23 5 skew,saved bracket,passed
+cycle,13 1/8 24 1 equal,saved bracket,passed
+cycle,13 1/8 24 1 skew,saved bracket,passed
+cycle,13 1/8 24 2 equal,saved bracket,passed
+cycle,13 1/8 24 2 skew,saved bracket,passed
+cycle,13 1/8 24 5 equal,saved bracket,passed
+cycle,13 1/8 24 5 skew,saved bracket,passed
+cycle,13 1/2 1 1 equal,saved bracket,passed
+cycle,13 1/2 1 2 equal,saved bracket,passed
+cycle,13 1/2 1 5 equal,saved bracket,passed
+cycle,13 1/2 12 1 equal,saved bracket,passed
+cycle,13 1/2 12 1 skew,saved bracket,passed
+cycle,13 1/2 12 2 equal,saved bracket,passed
+cycle,13 1/2 12 2 skew,saved bracket,passed
+cycle,13 1/2 12 5 equal,saved bracket,passed
+cycle,13 1/2 12 5 skew,saved bracket,passed
+cycle,13 1/2 23 1 equal,saved bracket,passed
+cycle,13 1/2 23 1 skew,saved bracket,passed
+cycle,13 1/2 23 2 equal,saved bracket,passed
+cycle,13 1/2 23 2 skew,saved bracket,passed
+cycle,13 1/2 23 5 equal,saved bracket,passed
+cycle,13 1/2 23 5 skew,saved bracket,passed
+cycle,13 1/2 24 1 equal,saved bracket,passed
+cycle,13 1/2 24 1 skew,saved bracket,passed
+cycle,13 1/2 24 2 equal,saved bracket,passed
+cycle,13 1/2 24 2 skew,saved bracket,passed
+cycle,13 1/2 24 5 equal,saved bracket,passed
+cycle,13 1/2 24 5 skew,saved bracket,passed
+cycle,13 1 1 1 equal,saved bracket,passed
+cycle,13 1 1 2 equal,saved bracket,passed
+cycle,13 1 1 5 equal,saved bracket,passed
+cycle,13 1 12 1 equal,saved bracket,passed
+cycle,13 1 12 1 skew,saved bracket,passed
+cycle,13 1 12 2 equal,saved bracket,passed
+cycle,13 1 12 2 skew,saved bracket,passed
+cycle,13 1 12 5 equal,saved bracket,passed
+cycle,13 1 12 5 skew,saved bracket,passed
+cycle,13 1 23 1 equal,saved bracket,passed
+cycle,13 1 23 1 skew,saved bracket,passed
+cycle,13 1 23 2 equal,saved bracket,passed
+cycle,13 1 23 2 skew,saved bracket,passed
+cycle,13 1 23 5 equal,saved bracket,passed
+cycle,13 1 23 5 skew,saved bracket,passed
+cycle,13 1 24 1 equal,saved bracket,passed
+cycle,13 1 24 1 skew,saved bracket,passed
+cycle,13 1 24 2 equal,saved bracket,passed
+cycle,13 1 24 2 skew,saved bracket,passed
+cycle,13 1 24 5 equal,saved bracket,passed
+cycle,13 1 24 5 skew,saved bracket,passed
+cycle,13 4 1 1 equal,saved bracket,passed
+cycle,13 4 1 2 equal,saved bracket,passed
+cycle,13 4 1 5 equal,saved bracket,passed
+cycle,13 4 12 1 equal,saved bracket,passed
+cycle,13 4 12 1 skew,saved bracket,passed
+cycle,13 4 12 2 equal,saved bracket,passed
+cycle,13 4 12 2 skew,saved bracket,passed
+cycle,13 4 12 5 equal,saved bracket,passed
+cycle,13 4 12 5 skew,saved bracket,passed
+cycle,13 4 23 1 equal,saved bracket,passed
+cycle,13 4 23 1 skew,saved bracket,passed
+cycle,13 4 23 2 equal,saved bracket,passed
+cycle,13 4 23 2 skew,saved bracket,passed
+cycle,13 4 23 5 equal,saved bracket,passed
+cycle,13 4 23 5 skew,saved bracket,passed
+cycle,13 4 24 1 equal,saved bracket,passed
+cycle,13 4 24 1 skew,saved bracket,passed
+cycle,13 4 24 2 equal,saved bracket,passed
+cycle,13 4 24 2 skew,saved bracket,passed
+cycle,13 4 24 5 equal,saved bracket,passed
+cycle,13 4 24 5 skew,saved bracket,passed
+constrained,1/120,saved bracket,passed
+constrained,1/60,saved bracket,passed
+constrained,1/40,saved bracket,passed
+constrained,1/32,saved bracket,passed
+constrained,1/30,saved bracket,passed
+constrained,1/24,saved bracket,passed
+constrained,1/20,saved bracket,passed
+constrained,7/120,saved bracket,passed
+constrained,1/16,saved bracket,passed
+constrained,1/15,saved bracket,passed
+constrained,3/40,saved bracket,passed
+constrained,1/12,saved bracket,passed
+constrained,11/120,saved bracket,passed
+constrained,1/10,saved bracket,passed
+constrained,13/120,saved bracket,passed
+constrained,7/60,saved bracket,passed
+constrained,1/8,saved bracket,passed
+constrained,2/15,saved bracket,passed
+constrained,17/120,saved bracket,passed
+constrained,3/20,saved bracket,passed
+constrained,19/120,saved bracket,passed
+constrained,1/6,saved bracket,passed
+constrained,7/40,saved bracket,passed
+constrained,11/60,saved bracket,passed
+constrained,23/120,saved bracket,passed
+constrained,1/5,saved bracket,passed
+constrained,5/24,saved bracket,passed
+constrained,13/60,saved bracket,passed
+constrained,9/40,saved bracket,passed
+constrained,7/30,saved bracket,passed
+constrained,29/120,saved bracket,passed
+constrained,1/4,saved bracket,passed
+constrained,31/120,saved bracket,passed
+constrained,4/15,saved bracket,passed
+constrained,11/40,saved bracket,passed
+constrained,17/60,saved bracket,passed
+constrained,7/24,saved bracket,passed
+constrained,3/10,saved bracket,passed
+constrained,37/120,saved bracket,passed
+constrained,19/60,saved bracket,passed
+constrained,13/40,saved bracket,passed
+constrained,1/3,saved bracket,passed
+constrained,41/120,saved bracket,passed
+constrained,7/20,saved bracket,passed
+constrained,43/120,saved bracket,passed
+constrained,11/30,saved bracket,passed
+constrained,3/8,saved bracket,passed
+constrained,23/60,saved bracket,passed
+constrained,47/120,saved bracket,passed
+constrained,2/5,saved bracket,passed
+constrained,49/120,saved bracket,passed
+constrained,5/12,saved bracket,passed
+constrained,17/40,saved bracket,passed
+constrained,13/30,saved bracket,passed
+constrained,53/120,saved bracket,passed
+constrained,9/20,saved bracket,passed
+constrained,11/24,saved bracket,passed
+constrained,7/15,saved bracket,passed
+constrained,19/40,saved bracket,passed
+constrained,29/60,saved bracket,passed
+constrained,59/120,saved bracket,passed
+constrained,1/2,saved bracket,passed
+constrained,61/120,saved bracket,passed
+constrained,31/60,saved bracket,passed
+constrained,21/40,saved bracket,passed
+constrained,8/15,saved bracket,passed
+constrained,13/24,saved bracket,passed
+constrained,11/20,saved bracket,passed
+constrained,67/120,saved bracket,passed
+constrained,17/30,saved bracket,passed
+constrained,23/40,saved bracket,passed
+constrained,7/12,saved bracket,passed
+constrained,71/120,saved bracket,passed
+constrained,3/5,saved bracket,passed
+constrained,73/120,saved bracket,passed
+constrained,37/60,saved bracket,passed
+constrained,5/8,saved bracket,passed
+constrained,19/30,saved bracket,passed
+constrained,77/120,saved bracket,passed
+constrained,13/20,saved bracket,passed
+constrained,79/120,saved bracket,passed
+constrained,2/3,saved bracket,passed
+constrained,27/40,saved bracket,passed
+constrained,41/60,saved bracket,passed
+constrained,83/120,saved bracket,passed
+constrained,7/10,saved bracket,passed
+constrained,17/24,saved bracket,passed
+constrained,43/60,saved bracket,passed
+constrained,29/40,saved bracket,passed
+constrained,11/15,saved bracket,passed
+constrained,89/120,saved bracket,passed
+constrained,3/4,saved bracket,passed
+constrained,91/120,saved bracket,passed
+constrained,23/30,saved bracket,passed
+constrained,31/40,saved bracket,passed
+constrained,47/60,saved bracket,passed
+constrained,19/24,saved bracket,passed
+constrained,4/5,saved bracket,passed
+constrained,97/120,saved bracket,passed
+constrained,49/60,saved bracket,passed
+constrained,33/40,saved bracket,passed
+constrained,5/6,saved bracket,passed
+constrained,101/120,saved bracket,passed
+constrained,17/20,saved bracket,passed
+constrained,103/120,saved bracket,passed
+constrained,13/15,saved bracket,passed
+constrained,7/8,saved bracket,passed
+constrained,53/60,saved bracket,passed
+constrained,107/120,saved bracket,passed
+constrained,9/10,saved bracket,passed
+constrained,109/120,saved bracket,passed
+constrained,11/12,saved bracket,passed
+constrained,37/40,saved bracket,passed
+constrained,14/15,saved bracket,passed
+constrained,113/120,saved bracket,passed
+constrained,19/20,saved bracket,passed
+constrained,23/24,saved bracket,passed
+constrained,29/30,saved bracket,passed
+constrained,39/40,saved bracket,passed
+constrained,59/60,saved bracket,passed
+constrained,119/120,saved bracket,passed
+constrained,1,saved bracket,passed
+constrained,121/120,saved bracket,passed
+constrained,61/60,saved bracket,passed
+constrained,41/40,saved bracket,passed
+constrained,31/30,saved bracket,passed
+constrained,25/24,saved bracket,passed
+constrained,21/20,saved bracket,passed
+constrained,127/120,saved bracket,passed
+constrained,16/15,saved bracket,passed
+constrained,43/40,saved bracket,passed
+constrained,13/12,saved bracket,passed
+constrained,131/120,saved bracket,passed
+constrained,11/10,saved bracket,passed
+constrained,133/120,saved bracket,passed
+constrained,67/60,saved bracket,passed
+constrained,9/8,saved bracket,passed
+constrained,17/15,saved bracket,passed
+constrained,137/120,saved bracket,passed
+constrained,23/20,saved bracket,passed
+constrained,139/120,saved bracket,passed
+constrained,7/6,saved bracket,passed
+constrained,47/40,saved bracket,passed
+constrained,71/60,saved bracket,passed
+constrained,143/120,saved bracket,passed
+constrained,6/5,saved bracket,passed
+constrained,29/24,saved bracket,passed
+constrained,73/60,saved bracket,passed
+constrained,49/40,saved bracket,passed
+constrained,37/30,saved bracket,passed
+constrained,149/120,saved bracket,passed
+constrained,5/4,saved bracket,passed
+constrained,151/120,saved bracket,passed
+constrained,19/15,saved bracket,passed
+constrained,51/40,saved bracket,passed
+constrained,77/60,saved bracket,passed
+constrained,31/24,saved bracket,passed
+constrained,13/10,saved bracket,passed
+constrained,157/120,saved bracket,passed
+constrained,79/60,saved bracket,passed
+constrained,53/40,saved bracket,passed
+constrained,4/3,saved bracket,passed
+constrained,161/120,saved bracket,passed
+constrained,27/20,saved bracket,passed
+constrained,163/120,saved bracket,passed
+constrained,41/30,saved bracket,passed
+constrained,11/8,saved bracket,passed
+constrained,83/60,saved bracket,passed
+constrained,167/120,saved bracket,passed
+constrained,7/5,saved bracket,passed
+constrained,169/120,saved bracket,passed
+constrained,17/12,saved bracket,passed
+constrained,57/40,saved bracket,passed
+constrained,43/30,saved bracket,passed
+constrained,173/120,saved bracket,passed
+constrained,29/20,saved bracket,passed
+constrained,35/24,saved bracket,passed
+constrained,22/15,saved bracket,passed
+constrained,59/40,saved bracket,passed
+constrained,89/60,saved bracket,passed
+constrained,179/120,saved bracket,passed
+constrained,3/2,saved bracket,passed
+constrained,181/120,saved bracket,passed
+constrained,91/60,saved bracket,passed
+constrained,61/40,saved bracket,passed
+constrained,23/15,saved bracket,passed
+constrained,37/24,saved bracket,passed
+constrained,31/20,saved bracket,passed
+constrained,187/120,saved bracket,passed
+constrained,47/30,saved bracket,passed
+constrained,63/40,saved bracket,passed
+constrained,19/12,saved bracket,passed
+constrained,191/120,saved bracket,passed
+constrained,8/5,saved bracket,passed
+constrained,193/120,saved bracket,passed
+constrained,97/60,saved bracket,passed
+constrained,13/8,saved bracket,passed
+constrained,49/30,saved bracket,passed
+constrained,197/120,saved bracket,passed
+constrained,33/20,saved bracket,passed
+constrained,199/120,saved bracket,passed
+constrained,5/3,saved bracket,passed
+constrained,67/40,saved bracket,passed
+constrained,101/60,saved bracket,passed
+constrained,203/120,saved bracket,passed
+constrained,17/10,saved bracket,passed
+constrained,41/24,saved bracket,passed
+constrained,103/60,saved bracket,passed
+constrained,69/40,saved bracket,passed
+constrained,26/15,saved bracket,passed
+constrained,209/120,saved bracket,passed
+constrained,7/4,saved bracket,passed
+constrained,211/120,saved bracket,passed
+constrained,53/30,saved bracket,passed
+constrained,71/40,saved bracket,passed
+constrained,107/60,saved bracket,passed
+constrained,43/24,saved bracket,passed
+constrained,9/5,saved bracket,passed
+constrained,217/120,saved bracket,passed
+constrained,109/60,saved bracket,passed
+constrained,73/40,saved bracket,passed
+constrained,11/6,saved bracket,passed
+constrained,221/120,saved bracket,passed
+constrained,37/20,saved bracket,passed
+constrained,223/120,saved bracket,passed
+constrained,28/15,saved bracket,passed
+constrained,15/8,saved bracket,passed
+constrained,113/60,saved bracket,passed
+constrained,227/120,saved bracket,passed
+constrained,19/10,saved bracket,passed
+constrained,229/120,saved bracket,passed
+constrained,23/12,saved bracket,passed
+constrained,77/40,saved bracket,passed
+constrained,29/15,saved bracket,passed
+constrained,233/120,saved bracket,passed
+constrained,39/20,saved bracket,passed
+constrained,47/24,saved bracket,passed
+constrained,59/30,saved bracket,passed
+constrained,79/40,saved bracket,passed
+constrained,119/60,saved bracket,passed
+constrained,239/120,saved bracket,passed
+constrained,2,saved bracket,passed
+constrained,241/120,saved bracket,passed
+constrained,121/60,saved bracket,passed
+constrained,81/40,saved bracket,passed
+constrained,61/30,saved bracket,passed
+constrained,49/24,saved bracket,passed
+constrained,41/20,saved bracket,passed
+constrained,247/120,saved bracket,passed
+constrained,31/15,saved bracket,passed
+constrained,83/40,saved bracket,passed
+constrained,25/12,saved bracket,passed
+constrained,251/120,saved bracket,passed
+constrained,21/10,saved bracket,passed
+constrained,253/120,saved bracket,passed
+constrained,127/60,saved bracket,passed
+constrained,17/8,saved bracket,passed
+constrained,32/15,saved bracket,passed
+constrained,257/120,saved bracket,passed
+constrained,43/20,saved bracket,passed
+constrained,259/120,saved bracket,passed
+constrained,13/6,saved bracket,passed
+constrained,87/40,saved bracket,passed
+constrained,131/60,saved bracket,passed
+constrained,263/120,saved bracket,passed
+constrained,11/5,saved bracket,passed
+constrained,53/24,saved bracket,passed
+constrained,133/60,saved bracket,passed
+constrained,89/40,saved bracket,passed
+constrained,67/30,saved bracket,passed
+constrained,269/120,saved bracket,passed
+constrained,9/4,saved bracket,passed
+constrained,271/120,saved bracket,passed
+constrained,34/15,saved bracket,passed
+constrained,91/40,saved bracket,passed
+constrained,137/60,saved bracket,passed
+constrained,55/24,saved bracket,passed
+constrained,23/10,saved bracket,passed
+constrained,277/120,saved bracket,passed
+constrained,139/60,saved bracket,passed
+constrained,93/40,saved bracket,passed
+constrained,7/3,saved bracket,passed
+constrained,281/120,saved bracket,passed
+constrained,47/20,saved bracket,passed
+constrained,283/120,saved bracket,passed
+constrained,71/30,saved bracket,passed
+constrained,19/8,saved bracket,passed
+constrained,143/60,saved bracket,passed
+constrained,287/120,saved bracket,passed
+constrained,12/5,saved bracket,passed
+constrained,289/120,saved bracket,passed
+constrained,29/12,saved bracket,passed
+constrained,97/40,saved bracket,passed
+constrained,73/30,saved bracket,passed
+constrained,293/120,saved bracket,passed
+constrained,49/20,saved bracket,passed
+constrained,59/24,saved bracket,passed
+constrained,37/15,saved bracket,passed
+constrained,99/40,saved bracket,passed
+constrained,149/60,saved bracket,passed
+constrained,299/120,saved bracket,passed
+constrained,5/2,saved bracket,passed
+constrained,301/120,saved bracket,passed
+constrained,151/60,saved bracket,passed
+constrained,101/40,saved bracket,passed
+constrained,38/15,saved bracket,passed
+constrained,61/24,saved bracket,passed
+constrained,51/20,saved bracket,passed
+constrained,307/120,saved bracket,passed
+constrained,77/30,saved bracket,passed
+constrained,103/40,saved bracket,passed
+constrained,31/12,saved bracket,passed
+constrained,311/120,saved bracket,passed
+constrained,13/5,saved bracket,passed
+constrained,313/120,saved bracket,passed
+constrained,157/60,saved bracket,passed
+constrained,21/8,saved bracket,passed
+constrained,79/30,saved bracket,passed
+constrained,317/120,saved bracket,passed
+constrained,53/20,saved bracket,passed
+constrained,319/120,saved bracket,passed
+constrained,8/3,saved bracket,passed
+constrained,107/40,saved bracket,passed
+constrained,161/60,saved bracket,passed
+constrained,323/120,saved bracket,passed
+constrained,27/10,saved bracket,passed
+constrained,65/24,saved bracket,passed
+constrained,163/60,saved bracket,passed
+constrained,109/40,saved bracket,passed
+constrained,41/15,saved bracket,passed
+constrained,329/120,saved bracket,passed
+constrained,11/4,saved bracket,passed
+constrained,331/120,saved bracket,passed
+constrained,83/30,saved bracket,passed
+constrained,111/40,saved bracket,passed
+constrained,167/60,saved bracket,passed
+constrained,67/24,saved bracket,passed
+constrained,14/5,saved bracket,passed
+constrained,337/120,saved bracket,passed
+constrained,169/60,saved bracket,passed
+constrained,113/40,saved bracket,passed
+constrained,17/6,saved bracket,passed
+constrained,341/120,saved bracket,passed
+constrained,57/20,saved bracket,passed
+constrained,343/120,saved bracket,passed
+constrained,43/15,saved bracket,passed
+constrained,23/8,saved bracket,passed
+constrained,173/60,saved bracket,passed
+constrained,347/120,saved bracket,passed
+constrained,29/10,saved bracket,passed
+constrained,349/120,saved bracket,passed
+constrained,35/12,saved bracket,passed
+constrained,117/40,saved bracket,passed
+constrained,44/15,saved bracket,passed
+constrained,353/120,saved bracket,passed
+constrained,59/20,saved bracket,passed
+constrained,71/24,saved bracket,passed
+constrained,89/30,saved bracket,passed
+constrained,119/40,saved bracket,passed
+constrained,179/60,saved bracket,passed
+constrained,359/120,saved bracket,passed
+constrained,3,saved bracket,passed
+constrained,5,saved bracket,passed
+constrained,10,saved bracket,passed
+constrained,100,saved bracket,passed
+profile,1/8 0,saved bracket,passed
+profile,1/8 1,saved bracket,passed
+profile,1/8 2,saved bracket,passed
+profile,1/8 3,saved bracket,passed
+profile,1/8 4,saved bracket,passed
+profile,1/8 5,saved bracket,passed
+profile,1/8 6,saved bracket,passed
+profile,1/8 7,saved bracket,passed
+profile,1/8 8,saved bracket,passed
+profile,1/8 9,saved bracket,passed
+profile,1/8 10,saved bracket,passed
+profile,1/8 11,saved bracket,passed
+profile,1/8 12,saved bracket,passed
+profile,1/8 13,saved bracket,passed
+profile,1/8 14,saved bracket,passed
+profile,1/8 15,saved bracket,passed
+profile,1/8 16,saved bracket,passed
+profile,1/8 17,saved bracket,passed
+profile,1/8 18,saved bracket,passed
+profile,1/8 19,saved bracket,passed
+profile,1/8 20,saved bracket,passed
+profile,1/8 21,saved bracket,passed
+profile,1/8 22,saved bracket,passed
+profile,1/8 23,saved bracket,passed
+profile,1/8 24,saved bracket,passed
+profile,1/8 25,saved bracket,passed
+profile,1/8 26,saved bracket,passed
+profile,1/8 27,saved bracket,passed
+profile,1/8 28,saved bracket,passed
+profile,1/8 29,saved bracket,passed
+profile,1/8 30,saved bracket,passed
+profile,1/8 31,saved bracket,passed
+profile,1/8 32,saved bracket,passed
+profile,1/8 33,saved bracket,passed
+profile,1/8 34,saved bracket,passed
+profile,1/8 35,saved bracket,passed
+profile,1/8 36,saved bracket,passed
+profile,1/8 37,saved bracket,passed
+profile,1/8 38,saved bracket,passed
+profile,1/8 39,saved bracket,passed
+profile,1/8 40,saved bracket,passed
+profile,1/8 41,saved bracket,passed
+profile,1/8 42,saved bracket,passed
+profile,1/8 43,saved bracket,passed
+profile,1/8 44,saved bracket,passed
+profile,1/8 45,saved bracket,passed
+profile,1/8 46,saved bracket,passed
+profile,1/8 47,saved bracket,passed
+profile,1/8 48,saved bracket,passed
+profile,1/8 49,saved bracket,passed
+profile,1/8 50,saved bracket,passed
+profile,1/8 51,saved bracket,passed
+profile,1/8 52,saved bracket,passed
+profile,1/8 53,saved bracket,passed
+profile,1/8 54,saved bracket,passed
+profile,1/8 55,saved bracket,passed
+profile,1/8 56,saved bracket,passed
+profile,1/8 57,saved bracket,passed
+profile,1/8 58,saved bracket,passed
+profile,1/8 59,saved bracket,passed
+profile,1/8 60,saved bracket,passed
+profile,1/8 61,saved bracket,passed
+profile,1/8 62,saved bracket,passed
+profile,1/8 63,saved bracket,passed
+profile,1/8 64,saved bracket,passed
+profile,1/8 65,saved bracket,passed
+profile,1/8 66,saved bracket,passed
+profile,1/8 67,saved bracket,passed
+profile,1/8 68,saved bracket,passed
+profile,1/8 69,saved bracket,passed
+profile,1/8 70,saved bracket,passed
+profile,1/8 71,saved bracket,passed
+profile,1/8 72,saved bracket,passed
+profile,1/8 73,saved bracket,passed
+profile,1/8 74,saved bracket,passed
+profile,1/8 75,saved bracket,passed
+profile,1/8 76,saved bracket,passed
+profile,1/8 77,saved bracket,passed
+profile,1/8 78,saved bracket,passed
+profile,1/8 79,saved bracket,passed
+profile,1/8 80,saved bracket,passed
+profile,1/8 81,saved bracket,passed
+profile,1/8 82,saved bracket,passed
+profile,1/8 83,saved bracket,passed
+profile,1/8 84,saved bracket,passed
+profile,1/8 85,saved bracket,passed
+profile,1/8 86,saved bracket,passed
+profile,1/8 87,saved bracket,passed
+profile,1/8 88,saved bracket,passed
+profile,1/8 89,saved bracket,passed
+profile,1/8 90,saved bracket,passed
+profile,1/8 91,saved bracket,passed
+profile,1/8 92,saved bracket,passed
+profile,1/8 93,saved bracket,passed
+profile,1/8 94,saved bracket,passed
+profile,1/8 95,saved bracket,passed
+profile,1/8 96,saved bracket,passed
+profile,1/8 97,saved bracket,passed
+profile,1/8 98,saved bracket,passed
+profile,1/8 99,saved bracket,passed
+profile,1/8 100,saved bracket,passed
+profile,1/8 101,saved bracket,passed
+profile,1/8 102,saved bracket,passed
+profile,1/8 103,saved bracket,passed
+profile,1/8 104,saved bracket,passed
+profile,1/8 105,saved bracket,passed
+profile,1/8 106,saved bracket,passed
+profile,1/8 107,saved bracket,passed
+profile,1/8 108,saved bracket,passed
+profile,1/8 109,saved bracket,passed
+profile,1/8 110,saved bracket,passed
+profile,1/8 111,saved bracket,passed
+profile,1/8 112,saved bracket,passed
+profile,1/8 113,saved bracket,passed
+profile,1/8 114,saved bracket,passed
+profile,1/8 115,saved bracket,passed
+profile,1/8 116,saved bracket,passed
+profile,1/8 117,saved bracket,passed
+profile,1/8 118,saved bracket,passed
+profile,1/8 119,saved bracket,passed
+profile,1/8 120,saved bracket,passed
+profile,1/8 121,saved bracket,passed
+profile,1/8 122,saved bracket,passed
+profile,1/8 123,saved bracket,passed
+profile,1/8 124,saved bracket,passed
+profile,1/8 125,saved bracket,passed
+profile,1/8 126,saved bracket,passed
+profile,1/8 127,saved bracket,passed
+profile,1/8 128,saved bracket,passed
+profile,1/8 129,saved bracket,passed
+profile,1/8 130,saved bracket,passed
+profile,1/8 131,saved bracket,passed
+profile,1/8 132,saved bracket,passed
+profile,1/8 133,saved bracket,passed
+profile,1/8 134,saved bracket,passed
+profile,1/8 135,saved bracket,passed
+profile,1/8 136,saved bracket,passed
+profile,1/8 137,saved bracket,passed
+profile,1/8 138,saved bracket,passed
+profile,1/8 139,saved bracket,passed
+profile,1/8 140,saved bracket,passed
+profile,1/8 141,saved bracket,passed
+profile,1/8 142,saved bracket,passed
+profile,1/8 143,saved bracket,passed
+profile,1/8 144,saved bracket,passed
+profile,1/8 145,saved bracket,passed
+profile,1/8 146,saved bracket,passed
+profile,1/8 147,saved bracket,passed
+profile,1/8 148,saved bracket,passed
+profile,1/8 149,saved bracket,passed
+profile,1/8 150,saved bracket,passed
+profile,1/8 151,saved bracket,passed
+profile,1/8 152,saved bracket,passed
+profile,1/8 153,saved bracket,passed
+profile,1/8 154,saved bracket,passed
+profile,1/8 155,saved bracket,passed
+profile,1/8 156,saved bracket,passed
+profile,1/8 157,saved bracket,passed
+profile,1/8 158,saved bracket,passed
+profile,1/8 159,saved bracket,passed
+profile,1/8 160,saved bracket,passed
+profile,1/2 0,saved bracket,passed
+profile,1/2 1,saved bracket,passed
+profile,1/2 2,saved bracket,passed
+profile,1/2 3,saved bracket,passed
+profile,1/2 4,saved bracket,passed
+profile,1/2 5,saved bracket,passed
+profile,1/2 6,saved bracket,passed
+profile,1/2 7,saved bracket,passed
+profile,1/2 8,saved bracket,passed
+profile,1/2 9,saved bracket,passed
+profile,1/2 10,saved bracket,passed
+profile,1/2 11,saved bracket,passed
+profile,1/2 12,saved bracket,passed
+profile,1/2 13,saved bracket,passed
+profile,1/2 14,saved bracket,passed
+profile,1/2 15,saved bracket,passed
+profile,1/2 16,saved bracket,passed
+profile,1/2 17,saved bracket,passed
+profile,1/2 18,saved bracket,passed
+profile,1/2 19,saved bracket,passed
+profile,1/2 20,saved bracket,passed
+profile,1/2 21,saved bracket,passed
+profile,1/2 22,saved bracket,passed
+profile,1/2 23,saved bracket,passed
+profile,1/2 24,saved bracket,passed
+profile,1/2 25,saved bracket,passed
+profile,1/2 26,saved bracket,passed
+profile,1/2 27,saved bracket,passed
+profile,1/2 28,saved bracket,passed
+profile,1/2 29,saved bracket,passed
+profile,1/2 30,saved bracket,passed
+profile,1/2 31,saved bracket,passed
+profile,1/2 32,saved bracket,passed
+profile,1/2 33,saved bracket,passed
+profile,1/2 34,saved bracket,passed
+profile,1/2 35,saved bracket,passed
+profile,1/2 36,saved bracket,passed
+profile,1/2 37,saved bracket,passed
+profile,1/2 38,saved bracket,passed
+profile,1/2 39,saved bracket,passed
+profile,1/2 40,saved bracket,passed
+profile,1/2 41,saved bracket,passed
+profile,1/2 42,saved bracket,passed
+profile,1/2 43,saved bracket,passed
+profile,1/2 44,saved bracket,passed
+profile,1/2 45,saved bracket,passed
+profile,1/2 46,saved bracket,passed
+profile,1/2 47,saved bracket,passed
+profile,1/2 48,saved bracket,passed
+profile,1/2 49,saved bracket,passed
+profile,1/2 50,saved bracket,passed
+profile,1/2 51,saved bracket,passed
+profile,1/2 52,saved bracket,passed
+profile,1/2 53,saved bracket,passed
+profile,1/2 54,saved bracket,passed
+profile,1/2 55,saved bracket,passed
+profile,1/2 56,saved bracket,passed
+profile,1/2 57,saved bracket,passed
+profile,1/2 58,saved bracket,passed
+profile,1/2 59,saved bracket,passed
+profile,1/2 60,saved bracket,passed
+profile,1/2 61,saved bracket,passed
+profile,1/2 62,saved bracket,passed
+profile,1/2 63,saved bracket,passed
+profile,1/2 64,saved bracket,passed
+profile,1/2 65,saved bracket,passed
+profile,1/2 66,saved bracket,passed
+profile,1/2 67,saved bracket,passed
+profile,1/2 68,saved bracket,passed
+profile,1/2 69,saved bracket,passed
+profile,1/2 70,saved bracket,passed
+profile,1/2 71,saved bracket,passed
+profile,1/2 72,saved bracket,passed
+profile,1/2 73,saved bracket,passed
+profile,1/2 74,saved bracket,passed
+profile,1/2 75,saved bracket,passed
+profile,1/2 76,saved bracket,passed
+profile,1/2 77,saved bracket,passed
+profile,1/2 78,saved bracket,passed
+profile,1/2 79,saved bracket,passed
+profile,1/2 80,saved bracket,passed
+profile,1/2 81,saved bracket,passed
+profile,1/2 82,saved bracket,passed
+profile,1/2 83,saved bracket,passed
+profile,1/2 84,saved bracket,passed
+profile,1/2 85,saved bracket,passed
+profile,1/2 86,saved bracket,passed
+profile,1/2 87,saved bracket,passed
+profile,1/2 88,saved bracket,passed
+profile,1/2 89,saved bracket,passed
+profile,1/2 90,saved bracket,passed
+profile,1/2 91,saved bracket,passed
+profile,1/2 92,saved bracket,passed
+profile,1/2 93,saved bracket,passed
+profile,1/2 94,saved bracket,passed
+profile,1/2 95,saved bracket,passed
+profile,1/2 96,saved bracket,passed
+profile,1/2 97,saved bracket,passed
+profile,1/2 98,saved bracket,passed
+profile,1/2 99,saved bracket,passed
+profile,1/2 100,saved bracket,passed
+profile,1/2 101,saved bracket,passed
+profile,1/2 102,saved bracket,passed
+profile,1/2 103,saved bracket,passed
+profile,1/2 104,saved bracket,passed
+profile,1/2 105,saved bracket,passed
+profile,1/2 106,saved bracket,passed
+profile,1/2 107,saved bracket,passed
+profile,1/2 108,saved bracket,passed
+profile,1/2 109,saved bracket,passed
+profile,1/2 110,saved bracket,passed
+profile,1/2 111,saved bracket,passed
+profile,1/2 112,saved bracket,passed
+profile,1/2 113,saved bracket,passed
+profile,1/2 114,saved bracket,passed
+profile,1/2 115,saved bracket,passed
+profile,1/2 116,saved bracket,passed
+profile,1/2 117,saved bracket,passed
+profile,1/2 118,saved bracket,passed
+profile,1/2 119,saved bracket,passed
+profile,1/2 120,saved bracket,passed
+profile,1/2 121,saved bracket,passed
+profile,1/2 122,saved bracket,passed
+profile,1/2 123,saved bracket,passed
+profile,1/2 124,saved bracket,passed
+profile,1/2 125,saved bracket,passed
+profile,1/2 126,saved bracket,passed
+profile,1/2 127,saved bracket,passed
+profile,1/2 128,saved bracket,passed
+profile,1/2 129,saved bracket,passed
+profile,1/2 130,saved bracket,passed
+profile,1/2 131,saved bracket,passed
+profile,1/2 132,saved bracket,passed
+profile,1/2 133,saved bracket,passed
+profile,1/2 134,saved bracket,passed
+profile,1/2 135,saved bracket,passed
+profile,1/2 136,saved bracket,passed
+profile,1/2 137,saved bracket,passed
+profile,1/2 138,saved bracket,passed
+profile,1/2 139,saved bracket,passed
+profile,1/2 140,saved bracket,passed
+profile,1/2 141,saved bracket,passed
+profile,1/2 142,saved bracket,passed
+profile,1/2 143,saved bracket,passed
+profile,1/2 144,saved bracket,passed
+profile,1/2 145,saved bracket,passed
+profile,1/2 146,saved bracket,passed
+profile,1/2 147,saved bracket,passed
+profile,1/2 148,saved bracket,passed
+profile,1/2 149,saved bracket,passed
+profile,1/2 150,saved bracket,passed
+profile,1/2 151,saved bracket,passed
+profile,1/2 152,saved bracket,passed
+profile,1/2 153,saved bracket,passed
+profile,1/2 154,saved bracket,passed
+profile,1/2 155,saved bracket,passed
+profile,1/2 156,saved bracket,passed
+profile,1/2 157,saved bracket,passed
+profile,1/2 158,saved bracket,passed
+profile,1/2 159,saved bracket,passed
+profile,1/2 160,saved bracket,passed
+profile,2 0,saved bracket,passed
+profile,2 1,saved bracket,passed
+profile,2 2,saved bracket,passed
+profile,2 3,saved bracket,passed
+profile,2 4,saved bracket,passed
+profile,2 5,saved bracket,passed
+profile,2 6,saved bracket,passed
+profile,2 7,saved bracket,passed
+profile,2 8,saved bracket,passed
+profile,2 9,saved bracket,passed
+profile,2 10,saved bracket,passed
+profile,2 11,saved bracket,passed
+profile,2 12,saved bracket,passed
+profile,2 13,saved bracket,passed
+profile,2 14,saved bracket,passed
+profile,2 15,saved bracket,passed
+profile,2 16,saved bracket,passed
+profile,2 17,saved bracket,passed
+profile,2 18,saved bracket,passed
+profile,2 19,saved bracket,passed
+profile,2 20,saved bracket,passed
+profile,2 21,saved bracket,passed
+profile,2 22,saved bracket,passed
+profile,2 23,saved bracket,passed
+profile,2 24,saved bracket,passed
+profile,2 25,saved bracket,passed
+profile,2 26,saved bracket,passed
+profile,2 27,saved bracket,passed
+profile,2 28,saved bracket,passed
+profile,2 29,saved bracket,passed
+profile,2 30,saved bracket,passed
+profile,2 31,saved bracket,passed
+profile,2 32,saved bracket,passed
+profile,2 33,saved bracket,passed
+profile,2 34,saved bracket,passed
+profile,2 35,saved bracket,passed
+profile,2 36,saved bracket,passed
+profile,2 37,saved bracket,passed
+profile,2 38,saved bracket,passed
+profile,2 39,saved bracket,passed
+profile,2 40,saved bracket,passed
+profile,2 41,saved bracket,passed
+profile,2 42,saved bracket,passed
+profile,2 43,saved bracket,passed
+profile,2 44,saved bracket,passed
+profile,2 45,saved bracket,passed
+profile,2 46,saved bracket,passed
+profile,2 47,saved bracket,passed
+profile,2 48,saved bracket,passed
+profile,2 49,saved bracket,passed
+profile,2 50,saved bracket,passed
+profile,2 51,saved bracket,passed
+profile,2 52,saved bracket,passed
+profile,2 53,saved bracket,passed
+profile,2 54,saved bracket,passed
+profile,2 55,saved bracket,passed
+profile,2 56,saved bracket,passed
+profile,2 57,saved bracket,passed
+profile,2 58,saved bracket,passed
+profile,2 59,saved bracket,passed
+profile,2 60,saved bracket,passed
+profile,2 61,saved bracket,passed
+profile,2 62,saved bracket,passed
+profile,2 63,saved bracket,passed
+profile,2 64,saved bracket,passed
+profile,2 65,saved bracket,passed
+profile,2 66,saved bracket,passed
+profile,2 67,saved bracket,passed
+profile,2 68,saved bracket,passed
+profile,2 69,saved bracket,passed
+profile,2 70,saved bracket,passed
+profile,2 71,saved bracket,passed
+profile,2 72,saved bracket,passed
+profile,2 73,saved bracket,passed
+profile,2 74,saved bracket,passed
+profile,2 75,saved bracket,passed
+profile,2 76,saved bracket,passed
+profile,2 77,saved bracket,passed
+profile,2 78,saved bracket,passed
+profile,2 79,saved bracket,passed
+profile,2 80,saved bracket,passed
+profile,2 81,saved bracket,passed
+profile,2 82,saved bracket,passed
+profile,2 83,saved bracket,passed
+profile,2 84,saved bracket,passed
+profile,2 85,saved bracket,passed
+profile,2 86,saved bracket,passed
+profile,2 87,saved bracket,passed
+profile,2 88,saved bracket,passed
+profile,2 89,saved bracket,passed
+profile,2 90,saved bracket,passed
+profile,2 91,saved bracket,passed
+profile,2 92,saved bracket,passed
+profile,2 93,saved bracket,passed
+profile,2 94,saved bracket,passed
+profile,2 95,saved bracket,passed
+profile,2 96,saved bracket,passed
+profile,2 97,saved bracket,passed
+profile,2 98,saved bracket,passed
+profile,2 99,saved bracket,passed
+profile,2 100,saved bracket,passed
+profile,2 101,saved bracket,passed
+profile,2 102,saved bracket,passed
+profile,2 103,saved bracket,passed
+profile,2 104,saved bracket,passed
+profile,2 105,saved bracket,passed
+profile,2 106,saved bracket,passed
+profile,2 107,saved bracket,passed
+profile,2 108,saved bracket,passed
+profile,2 109,saved bracket,passed
+profile,2 110,saved bracket,passed
+profile,2 111,saved bracket,passed
+profile,2 112,saved bracket,passed
+profile,2 113,saved bracket,passed
+profile,2 114,saved bracket,passed
+profile,2 115,saved bracket,passed
+profile,2 116,saved bracket,passed
+profile,2 117,saved bracket,passed
+profile,2 118,saved bracket,passed
+profile,2 119,saved bracket,passed
+profile,2 120,saved bracket,passed
+profile,2 121,saved bracket,passed
+profile,2 122,saved bracket,passed
+profile,2 123,saved bracket,passed
+profile,2 124,saved bracket,passed
+profile,2 125,saved bracket,passed
+profile,2 126,saved bracket,passed
+profile,2 127,saved bracket,passed
+profile,2 128,saved bracket,passed
+profile,2 129,saved bracket,passed
+profile,2 130,saved bracket,passed
+profile,2 131,saved bracket,passed
+profile,2 132,saved bracket,passed
+profile,2 133,saved bracket,passed
+profile,2 134,saved bracket,passed
+profile,2 135,saved bracket,passed
+profile,2 136,saved bracket,passed
+profile,2 137,saved bracket,passed
+profile,2 138,saved bracket,passed
+profile,2 139,saved bracket,passed
+profile,2 140,saved bracket,passed
+profile,2 141,saved bracket,passed
+profile,2 142,saved bracket,passed
+profile,2 143,saved bracket,passed
+profile,2 144,saved bracket,passed
+profile,2 145,saved bracket,passed
+profile,2 146,saved bracket,passed
+profile,2 147,saved bracket,passed
+profile,2 148,saved bracket,passed
+profile,2 149,saved bracket,passed
+profile,2 150,saved bracket,passed
+profile,2 151,saved bracket,passed
+profile,2 152,saved bracket,passed
+profile,2 153,saved bracket,passed
+profile,2 154,saved bracket,passed
+profile,2 155,saved bracket,passed
+profile,2 156,saved bracket,passed
+profile,2 157,saved bracket,passed
+profile,2 158,saved bracket,passed
+profile,2 159,saved bracket,passed
+profile,2 160,saved bracket,passed
+integrated free,1/8,1e-48,passed
+integrated fixed,1/8,1e-48,passed
+integrated free,1/2,1e-48,passed
+integrated fixed,1/2,1e-48,passed
+integrated free,1,1e-48,passed
+integrated fixed,1,1e-48,passed
+integrated free,2,1e-48,passed
+integrated fixed,2,1e-48,passed
+integrated free,10,1e-48,passed
+integrated fixed,10,1e-48,passed
+Riccati,1 0 1,8e-11,passed
+Riccati,1 0 2,8e-11,passed
+Riccati,1 0 3,8e-11,passed
+Riccati,1 0 4,8e-11,passed
+Riccati,1 0 5,8e-11,passed
+Riccati,1 0 6,8e-11,passed
+Riccati,1 0 7,8e-11,passed
+Riccati,1 0 8,8e-11,passed
+Riccati,1 0 9,8e-11,passed
+Riccati,1 0 10,8e-11,passed
+Riccati,1 0 11,8e-11,passed
+Riccati,1 0 12,8e-11,passed
+Riccati,1 0 13,8e-11,passed
+Riccati,1 0 14,8e-11,passed
+Riccati,1 0 15,8e-11,passed
+Riccati,1 0 16,8e-11,passed
+Riccati,1 0 17,8e-11,passed
+Riccati,1 0 18,8e-11,passed
+Riccati,1 0 19,8e-11,passed
+Riccati,1 0 20,8e-11,passed
+Riccati,1 0 21,8e-11,passed
+Riccati,1 0 22,8e-11,passed
+Riccati,1 0 23,8e-11,passed
+Riccati,1 0 24,8e-11,passed
+Riccati,1 0 25,8e-11,passed
+Riccati,1 0 26,8e-11,passed
+Riccati,1 0 27,8e-11,passed
+Riccati,1 0 28,8e-11,passed
+Riccati,1 0 29,8e-11,passed
+Riccati,1 0 30,8e-11,passed
+Riccati,1 0 31,8e-11,passed
+Riccati,1 0 32,8e-11,passed
+derivative crossover,1,8e-11,passed
+Riccati,1 1/2 1,8e-11,passed
+Riccati,1 1/2 2,8e-11,passed
+Riccati,1 1/2 3,8e-11,passed
+Riccati,1 1/2 4,8e-11,passed
+Riccati,1 1/2 5,8e-11,passed
+Riccati,1 1/2 6,8e-11,passed
+Riccati,1 1/2 7,8e-11,passed
+Riccati,1 1/2 8,8e-11,passed
+Riccati,1 1/2 9,8e-11,passed
+Riccati,1 1/2 10,8e-11,passed
+Riccati,1 1/2 11,8e-11,passed
+Riccati,1 1/2 12,8e-11,passed
+Riccati,1 1/2 13,8e-11,passed
+Riccati,1 1/2 14,8e-11,passed
+Riccati,1 1/2 15,8e-11,passed
+Riccati,1 1/2 16,8e-11,passed
+Riccati,1 1/2 17,8e-11,passed
+Riccati,1 1/2 18,8e-11,passed
+Riccati,1 1/2 19,8e-11,passed
+Riccati,1 1/2 20,8e-11,passed
+Riccati,1 1/2 21,8e-11,passed
+Riccati,1 1/2 22,8e-11,passed
+Riccati,1 1/2 23,8e-11,passed
+Riccati,1 1/2 24,8e-11,passed
+Riccati,1 1/2 25,8e-11,passed
+Riccati,1 1/2 26,8e-11,passed
+Riccati,1 1/2 27,8e-11,passed
+Riccati,1 1/2 28,8e-11,passed
+Riccati,1 1/2 29,8e-11,passed
+Riccati,1 1/2 30,8e-11,passed
+Riccati,1 1/2 31,8e-11,passed
+Riccati,1 1/2 32,8e-11,passed
+Riccati,1 99/100 1,8e-11,passed
+Riccati,1 99/100 2,8e-11,passed
+Riccati,1 99/100 3,8e-11,passed
+Riccati,1 99/100 4,8e-11,passed
+Riccati,1 99/100 5,8e-11,passed
+Riccati,1 99/100 6,8e-11,passed
+Riccati,1 99/100 7,8e-11,passed
+Riccati,1 99/100 8,8e-11,passed
+Riccati,1 99/100 9,8e-11,passed
+Riccati,1 99/100 10,8e-11,passed
+Riccati,1 99/100 11,8e-11,passed
+Riccati,1 99/100 12,8e-11,passed
+Riccati,1 99/100 13,8e-11,passed
+Riccati,1 99/100 14,8e-11,passed
+Riccati,1 99/100 15,8e-11,passed
+Riccati,1 99/100 16,8e-11,passed
+Riccati,1 99/100 17,8e-11,passed
+Riccati,1 99/100 18,8e-11,passed
+Riccati,1 99/100 19,8e-11,passed
+Riccati,1 99/100 20,8e-11,passed
+Riccati,1 99/100 21,8e-11,passed
+Riccati,1 99/100 22,8e-11,passed
+Riccati,1 99/100 23,8e-11,passed
+Riccati,1 99/100 24,8e-11,passed
+Riccati,1 99/100 25,8e-11,passed
+Riccati,1 99/100 26,8e-11,passed
+Riccati,1 99/100 27,8e-11,passed
+Riccati,1 99/100 28,8e-11,passed
+Riccati,1 99/100 29,8e-11,passed
+Riccati,1 99/100 30,8e-11,passed
+Riccati,1 99/100 31,8e-11,passed
+Riccati,1 99/100 32,8e-11,passed
+Riccati,1/100 0 1,8e-11,passed
+Riccati,1/100 0 2,8e-11,passed
+Riccati,1/100 0 3,8e-11,passed
+Riccati,1/100 0 4,8e-11,passed
+Riccati,1/100 0 5,8e-11,passed
+Riccati,1/100 0 6,8e-11,passed
+Riccati,1/100 0 7,8e-11,passed
+Riccati,1/100 0 8,8e-11,passed
+Riccati,1/100 0 9,8e-11,passed
+Riccati,1/100 0 10,8e-11,passed
+Riccati,1/100 0 11,8e-11,passed
+Riccati,1/100 0 12,8e-11,passed
+Riccati,1/100 0 13,8e-11,passed
+Riccati,1/100 0 14,8e-11,passed
+Riccati,1/100 0 15,8e-11,passed
+Riccati,1/100 0 16,8e-11,passed
+Riccati,1/100 0 17,8e-11,passed
+Riccati,1/100 0 18,8e-11,passed
+Riccati,1/100 0 19,8e-11,passed
+Riccati,1/100 0 20,8e-11,passed
+Riccati,1/100 0 21,8e-11,passed
+Riccati,1/100 0 22,8e-11,passed
+Riccati,1/100 0 23,8e-11,passed
+Riccati,1/100 0 24,8e-11,passed
+Riccati,1/100 0 25,8e-11,passed
+Riccati,1/100 0 26,8e-11,passed
+Riccati,1/100 0 27,8e-11,passed
+Riccati,1/100 0 28,8e-11,passed
+Riccati,1/100 0 29,8e-11,passed
+Riccati,1/100 0 30,8e-11,passed
+Riccati,1/100 0 31,8e-11,passed
+Riccati,1/100 0 32,8e-11,passed
+derivative crossover,1/100,8e-11,passed
+Riccati,1/100 1/2 1,8e-11,passed
+Riccati,1/100 1/2 2,8e-11,passed
+Riccati,1/100 1/2 3,8e-11,passed
+Riccati,1/100 1/2 4,8e-11,passed
+Riccati,1/100 1/2 5,8e-11,passed
+Riccati,1/100 1/2 6,8e-11,passed
+Riccati,1/100 1/2 7,8e-11,passed
+Riccati,1/100 1/2 8,8e-11,passed
+Riccati,1/100 1/2 9,8e-11,passed
+Riccati,1/100 1/2 10,8e-11,passed
+Riccati,1/100 1/2 11,8e-11,passed
+Riccati,1/100 1/2 12,8e-11,passed
+Riccati,1/100 1/2 13,8e-11,passed
+Riccati,1/100 1/2 14,8e-11,passed
+Riccati,1/100 1/2 15,8e-11,passed
+Riccati,1/100 1/2 16,8e-11,passed
+Riccati,1/100 1/2 17,8e-11,passed
+Riccati,1/100 1/2 18,8e-11,passed
+Riccati,1/100 1/2 19,8e-11,passed
+Riccati,1/100 1/2 20,8e-11,passed
+Riccati,1/100 1/2 21,8e-11,passed
+Riccati,1/100 1/2 22,8e-11,passed
+Riccati,1/100 1/2 23,8e-11,passed
+Riccati,1/100 1/2 24,8e-11,passed
+Riccati,1/100 1/2 25,8e-11,passed
+Riccati,1/100 1/2 26,8e-11,passed
+Riccati,1/100 1/2 27,8e-11,passed
+Riccati,1/100 1/2 28,8e-11,passed
+Riccati,1/100 1/2 29,8e-11,passed
+Riccati,1/100 1/2 30,8e-11,passed
+Riccati,1/100 1/2 31,8e-11,passed
+Riccati,1/100 1/2 32,8e-11,passed
+Riccati,1/100 99/100 1,8e-11,passed
+Riccati,1/100 99/100 2,8e-11,passed
+Riccati,1/100 99/100 3,8e-11,passed
+Riccati,1/100 99/100 4,8e-11,passed
+Riccati,1/100 99/100 5,8e-11,passed
+Riccati,1/100 99/100 6,8e-11,passed
+Riccati,1/100 99/100 7,8e-11,passed
+Riccati,1/100 99/100 8,8e-11,passed
+Riccati,1/100 99/100 9,8e-11,passed
+Riccati,1/100 99/100 10,8e-11,passed
+Riccati,1/100 99/100 11,8e-11,passed
+Riccati,1/100 99/100 12,8e-11,passed
+Riccati,1/100 99/100 13,8e-11,passed
+Riccati,1/100 99/100 14,8e-11,passed
+Riccati,1/100 99/100 15,8e-11,passed
+Riccati,1/100 99/100 16,8e-11,passed
+Riccati,1/100 99/100 17,8e-11,passed
+Riccati,1/100 99/100 18,8e-11,passed
+Riccati,1/100 99/100 19,8e-11,passed
+Riccati,1/100 99/100 20,8e-11,passed
+Riccati,1/100 99/100 21,8e-11,passed
+Riccati,1/100 99/100 22,8e-11,passed
+Riccati,1/100 99/100 23,8e-11,passed
+Riccati,1/100 99/100 24,8e-11,passed
+Riccati,1/100 99/100 25,8e-11,passed
+Riccati,1/100 99/100 26,8e-11,passed
+Riccati,1/100 99/100 27,8e-11,passed
+Riccati,1/100 99/100 28,8e-11,passed
+Riccati,1/100 99/100 29,8e-11,passed
+Riccati,1/100 99/100 30,8e-11,passed
+Riccati,1/100 99/100 31,8e-11,passed
+Riccati,1/100 99/100 32,8e-11,passed
+Riccati,1/2 0 1,8e-11,passed
+Riccati,1/2 0 2,8e-11,passed
+Riccati,1/2 0 3,8e-11,passed
+Riccati,1/2 0 4,8e-11,passed
+Riccati,1/2 0 5,8e-11,passed
+Riccati,1/2 0 6,8e-11,passed
+Riccati,1/2 0 7,8e-11,passed
+Riccati,1/2 0 8,8e-11,passed
+Riccati,1/2 0 9,8e-11,passed
+Riccati,1/2 0 10,8e-11,passed
+Riccati,1/2 0 11,8e-11,passed
+Riccati,1/2 0 12,8e-11,passed
+Riccati,1/2 0 13,8e-11,passed
+Riccati,1/2 0 14,8e-11,passed
+Riccati,1/2 0 15,8e-11,passed
+Riccati,1/2 0 16,8e-11,passed
+Riccati,1/2 0 17,8e-11,passed
+Riccati,1/2 0 18,8e-11,passed
+Riccati,1/2 0 19,8e-11,passed
+Riccati,1/2 0 20,8e-11,passed
+Riccati,1/2 0 21,8e-11,passed
+Riccati,1/2 0 22,8e-11,passed
+Riccati,1/2 0 23,8e-11,passed
+Riccati,1/2 0 24,8e-11,passed
+Riccati,1/2 0 25,8e-11,passed
+Riccati,1/2 0 26,8e-11,passed
+Riccati,1/2 0 27,8e-11,passed
+Riccati,1/2 0 28,8e-11,passed
+Riccati,1/2 0 29,8e-11,passed
+Riccati,1/2 0 30,8e-11,passed
+Riccati,1/2 0 31,8e-11,passed
+Riccati,1/2 0 32,8e-11,passed
+derivative crossover,1/2,8e-11,passed
+Riccati,1/2 1/2 1,8e-11,passed
+Riccati,1/2 1/2 2,8e-11,passed
+Riccati,1/2 1/2 3,8e-11,passed
+Riccati,1/2 1/2 4,8e-11,passed
+Riccati,1/2 1/2 5,8e-11,passed
+Riccati,1/2 1/2 6,8e-11,passed
+Riccati,1/2 1/2 7,8e-11,passed
+Riccati,1/2 1/2 8,8e-11,passed
+Riccati,1/2 1/2 9,8e-11,passed
+Riccati,1/2 1/2 10,8e-11,passed
+Riccati,1/2 1/2 11,8e-11,passed
+Riccati,1/2 1/2 12,8e-11,passed
+Riccati,1/2 1/2 13,8e-11,passed
+Riccati,1/2 1/2 14,8e-11,passed
+Riccati,1/2 1/2 15,8e-11,passed
+Riccati,1/2 1/2 16,8e-11,passed
+Riccati,1/2 1/2 17,8e-11,passed
+Riccati,1/2 1/2 18,8e-11,passed
+Riccati,1/2 1/2 19,8e-11,passed
+Riccati,1/2 1/2 20,8e-11,passed
+Riccati,1/2 1/2 21,8e-11,passed
+Riccati,1/2 1/2 22,8e-11,passed
+Riccati,1/2 1/2 23,8e-11,passed
+Riccati,1/2 1/2 24,8e-11,passed
+Riccati,1/2 1/2 25,8e-11,passed
+Riccati,1/2 1/2 26,8e-11,passed
+Riccati,1/2 1/2 27,8e-11,passed
+Riccati,1/2 1/2 28,8e-11,passed
+Riccati,1/2 1/2 29,8e-11,passed
+Riccati,1/2 1/2 30,8e-11,passed
+Riccati,1/2 1/2 31,8e-11,passed
+Riccati,1/2 1/2 32,8e-11,passed
+Riccati,1/2 99/100 1,8e-11,passed
+Riccati,1/2 99/100 2,8e-11,passed
+Riccati,1/2 99/100 3,8e-11,passed
+Riccati,1/2 99/100 4,8e-11,passed
+Riccati,1/2 99/100 5,8e-11,passed
+Riccati,1/2 99/100 6,8e-11,passed
+Riccati,1/2 99/100 7,8e-11,passed
+Riccati,1/2 99/100 8,8e-11,passed
+Riccati,1/2 99/100 9,8e-11,passed
+Riccati,1/2 99/100 10,8e-11,passed
+Riccati,1/2 99/100 11,8e-11,passed
+Riccati,1/2 99/100 12,8e-11,passed
+Riccati,1/2 99/100 13,8e-11,passed
+Riccati,1/2 99/100 14,8e-11,passed
+Riccati,1/2 99/100 15,8e-11,passed
+Riccati,1/2 99/100 16,8e-11,passed
+Riccati,1/2 99/100 17,8e-11,passed
+Riccati,1/2 99/100 18,8e-11,passed
+Riccati,1/2 99/100 19,8e-11,passed
+Riccati,1/2 99/100 20,8e-11,passed
+Riccati,1/2 99/100 21,8e-11,passed
+Riccati,1/2 99/100 22,8e-11,passed
+Riccati,1/2 99/100 23,8e-11,passed
+Riccati,1/2 99/100 24,8e-11,passed
+Riccati,1/2 99/100 25,8e-11,passed
+Riccati,1/2 99/100 26,8e-11,passed
+Riccati,1/2 99/100 27,8e-11,passed
+Riccati,1/2 99/100 28,8e-11,passed
+Riccati,1/2 99/100 29,8e-11,passed
+Riccati,1/2 99/100 30,8e-11,passed
+Riccati,1/2 99/100 31,8e-11,passed
+Riccati,1/2 99/100 32,8e-11,passed
+Riccati,1/20 0 1,8e-11,passed
+Riccati,1/20 0 2,8e-11,passed
+Riccati,1/20 0 3,8e-11,passed
+Riccati,1/20 0 4,8e-11,passed
+Riccati,1/20 0 5,8e-11,passed
+Riccati,1/20 0 6,8e-11,passed
+Riccati,1/20 0 7,8e-11,passed
+Riccati,1/20 0 8,8e-11,passed
+Riccati,1/20 0 9,8e-11,passed
+Riccati,1/20 0 10,8e-11,passed
+Riccati,1/20 0 11,8e-11,passed
+Riccati,1/20 0 12,8e-11,passed
+Riccati,1/20 0 13,8e-11,passed
+Riccati,1/20 0 14,8e-11,passed
+Riccati,1/20 0 15,8e-11,passed
+Riccati,1/20 0 16,8e-11,passed
+Riccati,1/20 0 17,8e-11,passed
+Riccati,1/20 0 18,8e-11,passed
+Riccati,1/20 0 19,8e-11,passed
+Riccati,1/20 0 20,8e-11,passed
+Riccati,1/20 0 21,8e-11,passed
+Riccati,1/20 0 22,8e-11,passed
+Riccati,1/20 0 23,8e-11,passed
+Riccati,1/20 0 24,8e-11,passed
+Riccati,1/20 0 25,8e-11,passed
+Riccati,1/20 0 26,8e-11,passed
+Riccati,1/20 0 27,8e-11,passed
+Riccati,1/20 0 28,8e-11,passed
+Riccati,1/20 0 29,8e-11,passed
+Riccati,1/20 0 30,8e-11,passed
+Riccati,1/20 0 31,8e-11,passed
+Riccati,1/20 0 32,8e-11,passed
+derivative crossover,1/20,8e-11,passed
+Riccati,1/20 1/2 1,8e-11,passed
+Riccati,1/20 1/2 2,8e-11,passed
+Riccati,1/20 1/2 3,8e-11,passed
+Riccati,1/20 1/2 4,8e-11,passed
+Riccati,1/20 1/2 5,8e-11,passed
+Riccati,1/20 1/2 6,8e-11,passed
+Riccati,1/20 1/2 7,8e-11,passed
+Riccati,1/20 1/2 8,8e-11,passed
+Riccati,1/20 1/2 9,8e-11,passed
+Riccati,1/20 1/2 10,8e-11,passed
+Riccati,1/20 1/2 11,8e-11,passed
+Riccati,1/20 1/2 12,8e-11,passed
+Riccati,1/20 1/2 13,8e-11,passed
+Riccati,1/20 1/2 14,8e-11,passed
+Riccati,1/20 1/2 15,8e-11,passed
+Riccati,1/20 1/2 16,8e-11,passed
+Riccati,1/20 1/2 17,8e-11,passed
+Riccati,1/20 1/2 18,8e-11,passed
+Riccati,1/20 1/2 19,8e-11,passed
+Riccati,1/20 1/2 20,8e-11,passed
+Riccati,1/20 1/2 21,8e-11,passed
+Riccati,1/20 1/2 22,8e-11,passed
+Riccati,1/20 1/2 23,8e-11,passed
+Riccati,1/20 1/2 24,8e-11,passed
+Riccati,1/20 1/2 25,8e-11,passed
+Riccati,1/20 1/2 26,8e-11,passed
+Riccati,1/20 1/2 27,8e-11,passed
+Riccati,1/20 1/2 28,8e-11,passed
+Riccati,1/20 1/2 29,8e-11,passed
+Riccati,1/20 1/2 30,8e-11,passed
+Riccati,1/20 1/2 31,8e-11,passed
+Riccati,1/20 1/2 32,8e-11,passed
+Riccati,1/20 99/100 1,8e-11,passed
+Riccati,1/20 99/100 2,8e-11,passed
+Riccati,1/20 99/100 3,8e-11,passed
+Riccati,1/20 99/100 4,8e-11,passed
+Riccati,1/20 99/100 5,8e-11,passed
+Riccati,1/20 99/100 6,8e-11,passed
+Riccati,1/20 99/100 7,8e-11,passed
+Riccati,1/20 99/100 8,8e-11,passed
+Riccati,1/20 99/100 9,8e-11,passed
+Riccati,1/20 99/100 10,8e-11,passed
+Riccati,1/20 99/100 11,8e-11,passed
+Riccati,1/20 99/100 12,8e-11,passed
+Riccati,1/20 99/100 13,8e-11,passed
+Riccati,1/20 99/100 14,8e-11,passed
+Riccati,1/20 99/100 15,8e-11,passed
+Riccati,1/20 99/100 16,8e-11,passed
+Riccati,1/20 99/100 17,8e-11,passed
+Riccati,1/20 99/100 18,8e-11,passed
+Riccati,1/20 99/100 19,8e-11,passed
+Riccati,1/20 99/100 20,8e-11,passed
+Riccati,1/20 99/100 21,8e-11,passed
+Riccati,1/20 99/100 22,8e-11,passed
+Riccati,1/20 99/100 23,8e-11,passed
+Riccati,1/20 99/100 24,8e-11,passed
+Riccati,1/20 99/100 25,8e-11,passed
+Riccati,1/20 99/100 26,8e-11,passed
+Riccati,1/20 99/100 27,8e-11,passed
+Riccati,1/20 99/100 28,8e-11,passed
+Riccati,1/20 99/100 29,8e-11,passed
+Riccati,1/20 99/100 30,8e-11,passed
+Riccati,1/20 99/100 31,8e-11,passed
+Riccati,1/20 99/100 32,8e-11,passed
+Riccati,1/4 0 1,8e-11,passed
+Riccati,1/4 0 2,8e-11,passed
+Riccati,1/4 0 3,8e-11,passed
+Riccati,1/4 0 4,8e-11,passed
+Riccati,1/4 0 5,8e-11,passed
+Riccati,1/4 0 6,8e-11,passed
+Riccati,1/4 0 7,8e-11,passed
+Riccati,1/4 0 8,8e-11,passed
+Riccati,1/4 0 9,8e-11,passed
+Riccati,1/4 0 10,8e-11,passed
+Riccati,1/4 0 11,8e-11,passed
+Riccati,1/4 0 12,8e-11,passed
+Riccati,1/4 0 13,8e-11,passed
+Riccati,1/4 0 14,8e-11,passed
+Riccati,1/4 0 15,8e-11,passed
+Riccati,1/4 0 16,8e-11,passed
+Riccati,1/4 0 17,8e-11,passed
+Riccati,1/4 0 18,8e-11,passed
+Riccati,1/4 0 19,8e-11,passed
+Riccati,1/4 0 20,8e-11,passed
+Riccati,1/4 0 21,8e-11,passed
+Riccati,1/4 0 22,8e-11,passed
+Riccati,1/4 0 23,8e-11,passed
+Riccati,1/4 0 24,8e-11,passed
+Riccati,1/4 0 25,8e-11,passed
+Riccati,1/4 0 26,8e-11,passed
+Riccati,1/4 0 27,8e-11,passed
+Riccati,1/4 0 28,8e-11,passed
+Riccati,1/4 0 29,8e-11,passed
+Riccati,1/4 0 30,8e-11,passed
+Riccati,1/4 0 31,8e-11,passed
+Riccati,1/4 0 32,8e-11,passed
+derivative crossover,1/4,8e-11,passed
+Riccati,1/4 1/2 1,8e-11,passed
+Riccati,1/4 1/2 2,8e-11,passed
+Riccati,1/4 1/2 3,8e-11,passed
+Riccati,1/4 1/2 4,8e-11,passed
+Riccati,1/4 1/2 5,8e-11,passed
+Riccati,1/4 1/2 6,8e-11,passed
+Riccati,1/4 1/2 7,8e-11,passed
+Riccati,1/4 1/2 8,8e-11,passed
+Riccati,1/4 1/2 9,8e-11,passed
+Riccati,1/4 1/2 10,8e-11,passed
+Riccati,1/4 1/2 11,8e-11,passed
+Riccati,1/4 1/2 12,8e-11,passed
+Riccati,1/4 1/2 13,8e-11,passed
+Riccati,1/4 1/2 14,8e-11,passed
+Riccati,1/4 1/2 15,8e-11,passed
+Riccati,1/4 1/2 16,8e-11,passed
+Riccati,1/4 1/2 17,8e-11,passed
+Riccati,1/4 1/2 18,8e-11,passed
+Riccati,1/4 1/2 19,8e-11,passed
+Riccati,1/4 1/2 20,8e-11,passed
+Riccati,1/4 1/2 21,8e-11,passed
+Riccati,1/4 1/2 22,8e-11,passed
+Riccati,1/4 1/2 23,8e-11,passed
+Riccati,1/4 1/2 24,8e-11,passed
+Riccati,1/4 1/2 25,8e-11,passed
+Riccati,1/4 1/2 26,8e-11,passed
+Riccati,1/4 1/2 27,8e-11,passed
+Riccati,1/4 1/2 28,8e-11,passed
+Riccati,1/4 1/2 29,8e-11,passed
+Riccati,1/4 1/2 30,8e-11,passed
+Riccati,1/4 1/2 31,8e-11,passed
+Riccati,1/4 1/2 32,8e-11,passed
+Riccati,1/4 99/100 1,8e-11,passed
+Riccati,1/4 99/100 2,8e-11,passed
+Riccati,1/4 99/100 3,8e-11,passed
+Riccati,1/4 99/100 4,8e-11,passed
+Riccati,1/4 99/100 5,8e-11,passed
+Riccati,1/4 99/100 6,8e-11,passed
+Riccati,1/4 99/100 7,8e-11,passed
+Riccati,1/4 99/100 8,8e-11,passed
+Riccati,1/4 99/100 9,8e-11,passed
+Riccati,1/4 99/100 10,8e-11,passed
+Riccati,1/4 99/100 11,8e-11,passed
+Riccati,1/4 99/100 12,8e-11,passed
+Riccati,1/4 99/100 13,8e-11,passed
+Riccati,1/4 99/100 14,8e-11,passed
+Riccati,1/4 99/100 15,8e-11,passed
+Riccati,1/4 99/100 16,8e-11,passed
+Riccati,1/4 99/100 17,8e-11,passed
+Riccati,1/4 99/100 18,8e-11,passed
+Riccati,1/4 99/100 19,8e-11,passed
+Riccati,1/4 99/100 20,8e-11,passed
+Riccati,1/4 99/100 21,8e-11,passed
+Riccati,1/4 99/100 22,8e-11,passed
+Riccati,1/4 99/100 23,8e-11,passed
+Riccati,1/4 99/100 24,8e-11,passed
+Riccati,1/4 99/100 25,8e-11,passed
+Riccati,1/4 99/100 26,8e-11,passed
+Riccati,1/4 99/100 27,8e-11,passed
+Riccati,1/4 99/100 28,8e-11,passed
+Riccati,1/4 99/100 29,8e-11,passed
+Riccati,1/4 99/100 30,8e-11,passed
+Riccati,1/4 99/100 31,8e-11,passed
+Riccati,1/4 99/100 32,8e-11,passed
+Riccati,49/100 0 1,8e-11,passed
+Riccati,49/100 0 2,8e-11,passed
+Riccati,49/100 0 3,8e-11,passed
+Riccati,49/100 0 4,8e-11,passed
+Riccati,49/100 0 5,8e-11,passed
+Riccati,49/100 0 6,8e-11,passed
+Riccati,49/100 0 7,8e-11,passed
+Riccati,49/100 0 8,8e-11,passed
+Riccati,49/100 0 9,8e-11,passed
+Riccati,49/100 0 10,8e-11,passed
+Riccati,49/100 0 11,8e-11,passed
+Riccati,49/100 0 12,8e-11,passed
+Riccati,49/100 0 13,8e-11,passed
+Riccati,49/100 0 14,8e-11,passed
+Riccati,49/100 0 15,8e-11,passed
+Riccati,49/100 0 16,8e-11,passed
+Riccati,49/100 0 17,8e-11,passed
+Riccati,49/100 0 18,8e-11,passed
+Riccati,49/100 0 19,8e-11,passed
+Riccati,49/100 0 20,8e-11,passed
+Riccati,49/100 0 21,8e-11,passed
+Riccati,49/100 0 22,8e-11,passed
+Riccati,49/100 0 23,8e-11,passed
+Riccati,49/100 0 24,8e-11,passed
+Riccati,49/100 0 25,8e-11,passed
+Riccati,49/100 0 26,8e-11,passed
+Riccati,49/100 0 27,8e-11,passed
+Riccati,49/100 0 28,8e-11,passed
+Riccati,49/100 0 29,8e-11,passed
+Riccati,49/100 0 30,8e-11,passed
+Riccati,49/100 0 31,8e-11,passed
+Riccati,49/100 0 32,8e-11,passed
+derivative crossover,49/100,8e-11,passed
+Riccati,49/100 1/2 1,8e-11,passed
+Riccati,49/100 1/2 2,8e-11,passed
+Riccati,49/100 1/2 3,8e-11,passed
+Riccati,49/100 1/2 4,8e-11,passed
+Riccati,49/100 1/2 5,8e-11,passed
+Riccati,49/100 1/2 6,8e-11,passed
+Riccati,49/100 1/2 7,8e-11,passed
+Riccati,49/100 1/2 8,8e-11,passed
+Riccati,49/100 1/2 9,8e-11,passed
+Riccati,49/100 1/2 10,8e-11,passed
+Riccati,49/100 1/2 11,8e-11,passed
+Riccati,49/100 1/2 12,8e-11,passed
+Riccati,49/100 1/2 13,8e-11,passed
+Riccati,49/100 1/2 14,8e-11,passed
+Riccati,49/100 1/2 15,8e-11,passed
+Riccati,49/100 1/2 16,8e-11,passed
+Riccati,49/100 1/2 17,8e-11,passed
+Riccati,49/100 1/2 18,8e-11,passed
+Riccati,49/100 1/2 19,8e-11,passed
+Riccati,49/100 1/2 20,8e-11,passed
+Riccati,49/100 1/2 21,8e-11,passed
+Riccati,49/100 1/2 22,8e-11,passed
+Riccati,49/100 1/2 23,8e-11,passed
+Riccati,49/100 1/2 24,8e-11,passed
+Riccati,49/100 1/2 25,8e-11,passed
+Riccati,49/100 1/2 26,8e-11,passed
+Riccati,49/100 1/2 27,8e-11,passed
+Riccati,49/100 1/2 28,8e-11,passed
+Riccati,49/100 1/2 29,8e-11,passed
+Riccati,49/100 1/2 30,8e-11,passed
+Riccati,49/100 1/2 31,8e-11,passed
+Riccati,49/100 1/2 32,8e-11,passed
+Riccati,49/100 99/100 1,8e-11,passed
+Riccati,49/100 99/100 2,8e-11,passed
+Riccati,49/100 99/100 3,8e-11,passed
+Riccati,49/100 99/100 4,8e-11,passed
+Riccati,49/100 99/100 5,8e-11,passed
+Riccati,49/100 99/100 6,8e-11,passed
+Riccati,49/100 99/100 7,8e-11,passed
+Riccati,49/100 99/100 8,8e-11,passed
+Riccati,49/100 99/100 9,8e-11,passed
+Riccati,49/100 99/100 10,8e-11,passed
+Riccati,49/100 99/100 11,8e-11,passed
+Riccati,49/100 99/100 12,8e-11,passed
+Riccati,49/100 99/100 13,8e-11,passed
+Riccati,49/100 99/100 14,8e-11,passed
+Riccati,49/100 99/100 15,8e-11,passed
+Riccati,49/100 99/100 16,8e-11,passed
+Riccati,49/100 99/100 17,8e-11,passed
+Riccati,49/100 99/100 18,8e-11,passed
+Riccati,49/100 99/100 19,8e-11,passed
+Riccati,49/100 99/100 20,8e-11,passed
+Riccati,49/100 99/100 21,8e-11,passed
+Riccati,49/100 99/100 22,8e-11,passed
+Riccati,49/100 99/100 23,8e-11,passed
+Riccati,49/100 99/100 24,8e-11,passed
+Riccati,49/100 99/100 25,8e-11,passed
+Riccati,49/100 99/100 26,8e-11,passed
+Riccati,49/100 99/100 27,8e-11,passed
+Riccati,49/100 99/100 28,8e-11,passed
+Riccati,49/100 99/100 29,8e-11,passed
+Riccati,49/100 99/100 30,8e-11,passed
+Riccati,49/100 99/100 31,8e-11,passed
+Riccati,49/100 99/100 32,8e-11,passed
+Riccati,5/2 0 1,8e-11,passed
+Riccati,5/2 0 2,8e-11,passed
+Riccati,5/2 0 3,8e-11,passed
+Riccati,5/2 0 4,8e-11,passed
+Riccati,5/2 0 5,8e-11,passed
+Riccati,5/2 0 6,8e-11,passed
+Riccati,5/2 0 7,8e-11,passed
+Riccati,5/2 0 8,8e-11,passed
+Riccati,5/2 0 9,8e-11,passed
+Riccati,5/2 0 10,8e-11,passed
+Riccati,5/2 0 11,8e-11,passed
+Riccati,5/2 0 12,8e-11,passed
+Riccati,5/2 0 13,8e-11,passed
+Riccati,5/2 0 14,8e-11,passed
+Riccati,5/2 0 15,8e-11,passed
+Riccati,5/2 0 16,8e-11,passed
+Riccati,5/2 0 17,8e-11,passed
+Riccati,5/2 0 18,8e-11,passed
+Riccati,5/2 0 19,8e-11,passed
+Riccati,5/2 0 20,8e-11,passed
+Riccati,5/2 0 21,8e-11,passed
+Riccati,5/2 0 22,8e-11,passed
+Riccati,5/2 0 23,8e-11,passed
+Riccati,5/2 0 24,8e-11,passed
+Riccati,5/2 0 25,8e-11,passed
+Riccati,5/2 0 26,8e-11,passed
+Riccati,5/2 0 27,8e-11,passed
+Riccati,5/2 0 28,8e-11,passed
+Riccati,5/2 0 29,8e-11,passed
+Riccati,5/2 0 30,8e-11,passed
+Riccati,5/2 0 31,8e-11,passed
+Riccati,5/2 0 32,8e-11,passed
+derivative crossover,5/2,8e-11,passed
+Riccati,5/2 1/2 1,8e-11,passed
+Riccati,5/2 1/2 2,8e-11,passed
+Riccati,5/2 1/2 3,8e-11,passed
+Riccati,5/2 1/2 4,8e-11,passed
+Riccati,5/2 1/2 5,8e-11,passed
+Riccati,5/2 1/2 6,8e-11,passed
+Riccati,5/2 1/2 7,8e-11,passed
+Riccati,5/2 1/2 8,8e-11,passed
+Riccati,5/2 1/2 9,8e-11,passed
+Riccati,5/2 1/2 10,8e-11,passed
+Riccati,5/2 1/2 11,8e-11,passed
+Riccati,5/2 1/2 12,8e-11,passed
+Riccati,5/2 1/2 13,8e-11,passed
+Riccati,5/2 1/2 14,8e-11,passed
+Riccati,5/2 1/2 15,8e-11,passed
+Riccati,5/2 1/2 16,8e-11,passed
+Riccati,5/2 1/2 17,8e-11,passed
+Riccati,5/2 1/2 18,8e-11,passed
+Riccati,5/2 1/2 19,8e-11,passed
+Riccati,5/2 1/2 20,8e-11,passed
+Riccati,5/2 1/2 21,8e-11,passed
+Riccati,5/2 1/2 22,8e-11,passed
+Riccati,5/2 1/2 23,8e-11,passed
+Riccati,5/2 1/2 24,8e-11,passed
+Riccati,5/2 1/2 25,8e-11,passed
+Riccati,5/2 1/2 26,8e-11,passed
+Riccati,5/2 1/2 27,8e-11,passed
+Riccati,5/2 1/2 28,8e-11,passed
+Riccati,5/2 1/2 29,8e-11,passed
+Riccati,5/2 1/2 30,8e-11,passed
+Riccati,5/2 1/2 31,8e-11,passed
+Riccati,5/2 1/2 32,8e-11,passed
+Riccati,5/2 99/100 1,8e-11,passed
+Riccati,5/2 99/100 2,8e-11,passed
+Riccati,5/2 99/100 3,8e-11,passed
+Riccati,5/2 99/100 4,8e-11,passed
+Riccati,5/2 99/100 5,8e-11,passed
+Riccati,5/2 99/100 6,8e-11,passed
+Riccati,5/2 99/100 7,8e-11,passed
+Riccati,5/2 99/100 8,8e-11,passed
+Riccati,5/2 99/100 9,8e-11,passed
+Riccati,5/2 99/100 10,8e-11,passed
+Riccati,5/2 99/100 11,8e-11,passed
+Riccati,5/2 99/100 12,8e-11,passed
+Riccati,5/2 99/100 13,8e-11,passed
+Riccati,5/2 99/100 14,8e-11,passed
+Riccati,5/2 99/100 15,8e-11,passed
+Riccati,5/2 99/100 16,8e-11,passed
+Riccati,5/2 99/100 17,8e-11,passed
+Riccati,5/2 99/100 18,8e-11,passed
+Riccati,5/2 99/100 19,8e-11,passed
+Riccati,5/2 99/100 20,8e-11,passed
+Riccati,5/2 99/100 21,8e-11,passed
+Riccati,5/2 99/100 22,8e-11,passed
+Riccati,5/2 99/100 23,8e-11,passed
+Riccati,5/2 99/100 24,8e-11,passed
+Riccati,5/2 99/100 25,8e-11,passed
+Riccati,5/2 99/100 26,8e-11,passed
+Riccati,5/2 99/100 27,8e-11,passed
+Riccati,5/2 99/100 28,8e-11,passed
+Riccati,5/2 99/100 29,8e-11,passed
+Riccati,5/2 99/100 30,8e-11,passed
+Riccati,5/2 99/100 31,8e-11,passed
+Riccati,5/2 99/100 32,8e-11,passed
+Riccati,51/100 0 1,8e-11,passed
+Riccati,51/100 0 2,8e-11,passed
+Riccati,51/100 0 3,8e-11,passed
+Riccati,51/100 0 4,8e-11,passed
+Riccati,51/100 0 5,8e-11,passed
+Riccati,51/100 0 6,8e-11,passed
+Riccati,51/100 0 7,8e-11,passed
+Riccati,51/100 0 8,8e-11,passed
+Riccati,51/100 0 9,8e-11,passed
+Riccati,51/100 0 10,8e-11,passed
+Riccati,51/100 0 11,8e-11,passed
+Riccati,51/100 0 12,8e-11,passed
+Riccati,51/100 0 13,8e-11,passed
+Riccati,51/100 0 14,8e-11,passed
+Riccati,51/100 0 15,8e-11,passed
+Riccati,51/100 0 16,8e-11,passed
+Riccati,51/100 0 17,8e-11,passed
+Riccati,51/100 0 18,8e-11,passed
+Riccati,51/100 0 19,8e-11,passed
+Riccati,51/100 0 20,8e-11,passed
+Riccati,51/100 0 21,8e-11,passed
+Riccati,51/100 0 22,8e-11,passed
+Riccati,51/100 0 23,8e-11,passed
+Riccati,51/100 0 24,8e-11,passed
+Riccati,51/100 0 25,8e-11,passed
+Riccati,51/100 0 26,8e-11,passed
+Riccati,51/100 0 27,8e-11,passed
+Riccati,51/100 0 28,8e-11,passed
+Riccati,51/100 0 29,8e-11,passed
+Riccati,51/100 0 30,8e-11,passed
+Riccati,51/100 0 31,8e-11,passed
+Riccati,51/100 0 32,8e-11,passed
+derivative crossover,51/100,8e-11,passed
+Riccati,51/100 1/2 1,8e-11,passed
+Riccati,51/100 1/2 2,8e-11,passed
+Riccati,51/100 1/2 3,8e-11,passed
+Riccati,51/100 1/2 4,8e-11,passed
+Riccati,51/100 1/2 5,8e-11,passed
+Riccati,51/100 1/2 6,8e-11,passed
+Riccati,51/100 1/2 7,8e-11,passed
+Riccati,51/100 1/2 8,8e-11,passed
+Riccati,51/100 1/2 9,8e-11,passed
+Riccati,51/100 1/2 10,8e-11,passed
+Riccati,51/100 1/2 11,8e-11,passed
+Riccati,51/100 1/2 12,8e-11,passed
+Riccati,51/100 1/2 13,8e-11,passed
+Riccati,51/100 1/2 14,8e-11,passed
+Riccati,51/100 1/2 15,8e-11,passed
+Riccati,51/100 1/2 16,8e-11,passed
+Riccati,51/100 1/2 17,8e-11,passed
+Riccati,51/100 1/2 18,8e-11,passed
+Riccati,51/100 1/2 19,8e-11,passed
+Riccati,51/100 1/2 20,8e-11,passed
+Riccati,51/100 1/2 21,8e-11,passed
+Riccati,51/100 1/2 22,8e-11,passed
+Riccati,51/100 1/2 23,8e-11,passed
+Riccati,51/100 1/2 24,8e-11,passed
+Riccati,51/100 1/2 25,8e-11,passed
+Riccati,51/100 1/2 26,8e-11,passed
+Riccati,51/100 1/2 27,8e-11,passed
+Riccati,51/100 1/2 28,8e-11,passed
+Riccati,51/100 1/2 29,8e-11,passed
+Riccati,51/100 1/2 30,8e-11,passed
+Riccati,51/100 1/2 31,8e-11,passed
+Riccati,51/100 1/2 32,8e-11,passed
+Riccati,51/100 99/100 1,8e-11,passed
+Riccati,51/100 99/100 2,8e-11,passed
+Riccati,51/100 99/100 3,8e-11,passed
+Riccati,51/100 99/100 4,8e-11,passed
+Riccati,51/100 99/100 5,8e-11,passed
+Riccati,51/100 99/100 6,8e-11,passed
+Riccati,51/100 99/100 7,8e-11,passed
+Riccati,51/100 99/100 8,8e-11,passed
+Riccati,51/100 99/100 9,8e-11,passed
+Riccati,51/100 99/100 10,8e-11,passed
+Riccati,51/100 99/100 11,8e-11,passed
+Riccati,51/100 99/100 12,8e-11,passed
+Riccati,51/100 99/100 13,8e-11,passed
+Riccati,51/100 99/100 14,8e-11,passed
+Riccati,51/100 99/100 15,8e-11,passed
+Riccati,51/100 99/100 16,8e-11,passed
+Riccati,51/100 99/100 17,8e-11,passed
+Riccati,51/100 99/100 18,8e-11,passed
+Riccati,51/100 99/100 19,8e-11,passed
+Riccati,51/100 99/100 20,8e-11,passed
+Riccati,51/100 99/100 21,8e-11,passed
+Riccati,51/100 99/100 22,8e-11,passed
+Riccati,51/100 99/100 23,8e-11,passed
+Riccati,51/100 99/100 24,8e-11,passed
+Riccati,51/100 99/100 25,8e-11,passed
+Riccati,51/100 99/100 26,8e-11,passed
+Riccati,51/100 99/100 27,8e-11,passed
+Riccati,51/100 99/100 28,8e-11,passed
+Riccati,51/100 99/100 29,8e-11,passed
+Riccati,51/100 99/100 30,8e-11,passed
+Riccati,51/100 99/100 31,8e-11,passed
+Riccati,51/100 99/100 32,8e-11,passed
+radius,1/8 4,1e-17,passed
+mass scaling,1/8 4,1e-17,passed
+mass scaling,1/8 5,1e-17,passed
+mass scaling,1/8 6,1e-17,passed
+mass scaling,1/8 8,1e-17,passed
+mass scaling,1/8 10,1e-17,passed
+mass scaling,1/8 12,1e-17,passed
+mass scaling,1/8 16,1e-17,passed
+radius,1/8 20,1e-17,passed
+mass scaling,1/8 20,1e-17,passed
+mass scaling,1/8 26,1e-17,passed
+mass scaling,1/8 32,1e-17,passed
+mass scaling,1/8 40,1e-17,passed
+mass scaling,1/8 48,1e-17,passed
+radius,1/8 64,1e-17,passed
+mass scaling,1/8 64,1e-17,passed
+mass scaling,1/8 80,1e-17,passed
+mass scaling,1/8 96,1e-17,passed
+radius,1/8 112,1e-17,passed
+mass scaling,1/8 112,1e-17,passed
+radius,1/2 4,1e-17,passed
+mass scaling,1/2 4,1e-17,passed
+mass scaling,1/2 5,1e-17,passed
+mass scaling,1/2 6,1e-17,passed
+mass scaling,1/2 8,1e-17,passed
+mass scaling,1/2 10,1e-17,passed
+mass scaling,1/2 12,1e-17,passed
+mass scaling,1/2 16,1e-17,passed
+radius,1/2 20,1e-17,passed
+mass scaling,1/2 20,1e-17,passed
+mass scaling,1/2 26,1e-17,passed
+mass scaling,1/2 32,1e-17,passed
+mass scaling,1/2 40,1e-17,passed
+mass scaling,1/2 48,1e-17,passed
+radius,1/2 64,1e-17,passed
+mass scaling,1/2 64,1e-17,passed
+mass scaling,1/2 80,1e-17,passed
+mass scaling,1/2 96,1e-17,passed
+radius,1/2 112,1e-17,passed
+mass scaling,1/2 112,1e-17,passed
+radius,2 4,1e-17,passed
+mass scaling,2 4,1e-17,passed
+mass scaling,2 5,1e-17,passed
+mass scaling,2 6,1e-17,passed
+mass scaling,2 8,1e-17,passed
+mass scaling,2 10,1e-17,passed
+mass scaling,2 12,1e-17,passed
+mass scaling,2 16,1e-17,passed
+radius,2 20,1e-17,passed
+mass scaling,2 20,1e-17,passed
+mass scaling,2 26,1e-17,passed
+mass scaling,2 32,1e-17,passed
+mass scaling,2 40,1e-17,passed
+mass scaling,2 48,1e-17,passed
+radius,2 64,1e-17,passed
+mass scaling,2 64,1e-17,passed
+mass scaling,2 80,1e-17,passed
+mass scaling,2 96,1e-17,passed
+radius,2 112,1e-17,passed
+mass scaling,2 112,1e-17,passed
+integral chords,2 0 1,rational,passed
+integral chords,4 0 1,rational,passed
+integral chords,4 0 2,rational,passed
+integral chords,4 0 3,rational,passed
+integral chords,4 1 2,rational,passed
+integral chords,4 1 3,rational,passed
+integral chords,4 2 3,rational,passed
+integral chords,6 0 1,rational,passed
+integral chords,6 0 2,rational,passed
+integral chords,6 0 3,rational,passed
+integral chords,6 0 4,rational,passed
+integral chords,6 0 5,rational,passed
+integral chords,6 1 2,rational,passed
+integral chords,6 1 3,rational,passed
+integral chords,6 1 4,rational,passed
+integral chords,6 1 5,rational,passed
+integral chords,6 2 3,rational,passed
+integral chords,6 2 4,rational,passed
+integral chords,6 2 5,rational,passed
+integral chords,6 3 4,rational,passed
+integral chords,6 3 5,rational,passed
+integral chords,6 4 5,rational,passed
+integral chords,8 0 1,rational,passed
+integral chords,8 0 2,rational,passed
+integral chords,8 0 3,rational,passed
+integral chords,8 0 4,rational,passed
+integral chords,8 0 5,rational,passed
+integral chords,8 0 6,rational,passed
+integral chords,8 0 7,rational,passed
+integral chords,8 1 2,rational,passed
+integral chords,8 1 3,rational,passed
+integral chords,8 1 4,rational,passed
+integral chords,8 1 5,rational,passed
+integral chords,8 1 6,rational,passed
+integral chords,8 1 7,rational,passed
+integral chords,8 2 3,rational,passed
+integral chords,8 2 4,rational,passed
+integral chords,8 2 5,rational,passed
+integral chords,8 2 6,rational,passed
+integral chords,8 2 7,rational,passed
+integral chords,8 3 4,rational,passed
+integral chords,8 3 5,rational,passed
+integral chords,8 3 6,rational,passed
+integral chords,8 3 7,rational,passed
+integral chords,8 4 5,rational,passed
+integral chords,8 4 6,rational,passed
+integral chords,8 4 7,rational,passed
+integral chords,8 5 6,rational,passed
+integral chords,8 5 7,rational,passed
+integral chords,8 6 7,rational,passed
+integral chords,10 0 1,rational,passed
+integral chords,10 0 2,rational,passed
+integral chords,10 0 3,rational,passed
+integral chords,10 0 4,rational,passed
+integral chords,10 0 5,rational,passed
+integral chords,10 0 6,rational,passed
+integral chords,10 0 7,rational,passed
+integral chords,10 0 8,rational,passed
+integral chords,10 0 9,rational,passed
+integral chords,10 1 2,rational,passed
+integral chords,10 1 3,rational,passed
+integral chords,10 1 4,rational,passed
+integral chords,10 1 5,rational,passed
+integral chords,10 1 6,rational,passed
+integral chords,10 1 7,rational,passed
+integral chords,10 1 8,rational,passed
+integral chords,10 1 9,rational,passed
+integral chords,10 2 3,rational,passed
+integral chords,10 2 4,rational,passed
+integral chords,10 2 5,rational,passed
+integral chords,10 2 6,rational,passed
+integral chords,10 2 7,rational,passed
+integral chords,10 2 8,rational,passed
+integral chords,10 2 9,rational,passed
+integral chords,10 3 4,rational,passed
+integral chords,10 3 5,rational,passed
+integral chords,10 3 6,rational,passed
+integral chords,10 3 7,rational,passed
+integral chords,10 3 8,rational,passed
+integral chords,10 3 9,rational,passed
+integral chords,10 4 5,rational,passed
+integral chords,10 4 6,rational,passed
+integral chords,10 4 7,rational,passed
+integral chords,10 4 8,rational,passed
+integral chords,10 4 9,rational,passed
+integral chords,10 5 6,rational,passed
+integral chords,10 5 7,rational,passed
+integral chords,10 5 8,rational,passed
+integral chords,10 5 9,rational,passed
+integral chords,10 6 7,rational,passed
+integral chords,10 6 8,rational,passed
+integral chords,10 6 9,rational,passed
+integral chords,10 7 8,rational,passed
+integral chords,10 7 9,rational,passed
+integral chords,10 8 9,rational,passed
+integral chords,12 0 1,rational,passed
+integral chords,12 0 2,rational,passed
+integral chords,12 0 3,rational,passed
+integral chords,12 0 4,rational,passed
+integral chords,12 0 5,rational,passed
+integral chords,12 0 6,rational,passed
+integral chords,12 0 7,rational,passed
+integral chords,12 0 8,rational,passed
+integral chords,12 0 9,rational,passed
+integral chords,12 0 10,rational,passed
+integral chords,12 0 11,rational,passed
+integral chords,12 1 2,rational,passed
+integral chords,12 1 3,rational,passed
+integral chords,12 1 4,rational,passed
+integral chords,12 1 5,rational,passed
+integral chords,12 1 6,rational,passed
+integral chords,12 1 7,rational,passed
+integral chords,12 1 8,rational,passed
+integral chords,12 1 9,rational,passed
+integral chords,12 1 10,rational,passed
+integral chords,12 1 11,rational,passed
+integral chords,12 2 3,rational,passed
+integral chords,12 2 4,rational,passed
+integral chords,12 2 5,rational,passed
+integral chords,12 2 6,rational,passed
+integral chords,12 2 7,rational,passed
+integral chords,12 2 8,rational,passed
+integral chords,12 2 9,rational,passed
+integral chords,12 2 10,rational,passed
+integral chords,12 2 11,rational,passed
+integral chords,12 3 4,rational,passed
+integral chords,12 3 5,rational,passed
+integral chords,12 3 6,rational,passed
+integral chords,12 3 7,rational,passed
+integral chords,12 3 8,rational,passed
+integral chords,12 3 9,rational,passed
+integral chords,12 3 10,rational,passed
+integral chords,12 3 11,rational,passed
+integral chords,12 4 5,rational,passed
+integral chords,12 4 6,rational,passed
+integral chords,12 4 7,rational,passed
+integral chords,12 4 8,rational,passed
+integral chords,12 4 9,rational,passed
+integral chords,12 4 10,rational,passed
+integral chords,12 4 11,rational,passed
+integral chords,12 5 6,rational,passed
+integral chords,12 5 7,rational,passed
+integral chords,12 5 8,rational,passed
+integral chords,12 5 9,rational,passed
+integral chords,12 5 10,rational,passed
+integral chords,12 5 11,rational,passed
+integral chords,12 6 7,rational,passed
+integral chords,12 6 8,rational,passed
+integral chords,12 6 9,rational,passed
+integral chords,12 6 10,rational,passed
+integral chords,12 6 11,rational,passed
+integral chords,12 7 8,rational,passed
+integral chords,12 7 9,rational,passed
+integral chords,12 7 10,rational,passed
+integral chords,12 7 11,rational,passed
+integral chords,12 8 9,rational,passed
+integral chords,12 8 10,rational,passed
+integral chords,12 8 11,rational,passed
+integral chords,12 9 10,rational,passed
+integral chords,12 9 11,rational,passed
+integral chords,12 10 11,rational,passed
+integral chords,14 0 1,rational,passed
+integral chords,14 0 2,rational,passed
+integral chords,14 0 3,rational,passed
+integral chords,14 0 4,rational,passed
+integral chords,14 0 5,rational,passed
+integral chords,14 0 6,rational,passed
+integral chords,14 0 7,rational,passed
+integral chords,14 0 8,rational,passed
+integral chords,14 0 9,rational,passed
+integral chords,14 0 10,rational,passed
+integral chords,14 0 11,rational,passed
+integral chords,14 0 12,rational,passed
+integral chords,14 0 13,rational,passed
+integral chords,14 1 2,rational,passed
+integral chords,14 1 3,rational,passed
+integral chords,14 1 4,rational,passed
+integral chords,14 1 5,rational,passed
+integral chords,14 1 6,rational,passed
+integral chords,14 1 7,rational,passed
+integral chords,14 1 8,rational,passed
+integral chords,14 1 9,rational,passed
+integral chords,14 1 10,rational,passed
+integral chords,14 1 11,rational,passed
+integral chords,14 1 12,rational,passed
+integral chords,14 1 13,rational,passed
+integral chords,14 2 3,rational,passed
+integral chords,14 2 4,rational,passed
+integral chords,14 2 5,rational,passed
+integral chords,14 2 6,rational,passed
+integral chords,14 2 7,rational,passed
+integral chords,14 2 8,rational,passed
+integral chords,14 2 9,rational,passed
+integral chords,14 2 10,rational,passed
+integral chords,14 2 11,rational,passed
+integral chords,14 2 12,rational,passed
+integral chords,14 2 13,rational,passed
+integral chords,14 3 4,rational,passed
+integral chords,14 3 5,rational,passed
+integral chords,14 3 6,rational,passed
+integral chords,14 3 7,rational,passed
+integral chords,14 3 8,rational,passed
+integral chords,14 3 9,rational,passed
+integral chords,14 3 10,rational,passed
+integral chords,14 3 11,rational,passed
+integral chords,14 3 12,rational,passed
+integral chords,14 3 13,rational,passed
+integral chords,14 4 5,rational,passed
+integral chords,14 4 6,rational,passed
+integral chords,14 4 7,rational,passed
+integral chords,14 4 8,rational,passed
+integral chords,14 4 9,rational,passed
+integral chords,14 4 10,rational,passed
+integral chords,14 4 11,rational,passed
+integral chords,14 4 12,rational,passed
+integral chords,14 4 13,rational,passed
+integral chords,14 5 6,rational,passed
+integral chords,14 5 7,rational,passed
+integral chords,14 5 8,rational,passed
+integral chords,14 5 9,rational,passed
+integral chords,14 5 10,rational,passed
+integral chords,14 5 11,rational,passed
+integral chords,14 5 12,rational,passed
+integral chords,14 5 13,rational,passed
+integral chords,14 6 7,rational,passed
+integral chords,14 6 8,rational,passed
+integral chords,14 6 9,rational,passed
+integral chords,14 6 10,rational,passed
+integral chords,14 6 11,rational,passed
+integral chords,14 6 12,rational,passed
+integral chords,14 6 13,rational,passed
+integral chords,14 7 8,rational,passed
+integral chords,14 7 9,rational,passed
+integral chords,14 7 10,rational,passed
+integral chords,14 7 11,rational,passed
+integral chords,14 7 12,rational,passed
+integral chords,14 7 13,rational,passed
+integral chords,14 8 9,rational,passed
+integral chords,14 8 10,rational,passed
+integral chords,14 8 11,rational,passed
+integral chords,14 8 12,rational,passed
+integral chords,14 8 13,rational,passed
+integral chords,14 9 10,rational,passed
+integral chords,14 9 11,rational,passed
+integral chords,14 9 12,rational,passed
+integral chords,14 9 13,rational,passed
+integral chords,14 10 11,rational,passed
+integral chords,14 10 12,rational,passed
+integral chords,14 10 13,rational,passed
+integral chords,14 11 12,rational,passed
+integral chords,14 11 13,rational,passed
+integral chords,14 12 13,rational,passed
+integral chords,16 0 1,rational,passed
+integral chords,16 0 2,rational,passed
+integral chords,16 0 3,rational,passed
+integral chords,16 0 4,rational,passed
+integral chords,16 0 5,rational,passed
+integral chords,16 0 6,rational,passed
+integral chords,16 0 7,rational,passed
+integral chords,16 0 8,rational,passed
+integral chords,16 0 9,rational,passed
+integral chords,16 0 10,rational,passed
+integral chords,16 0 11,rational,passed
+integral chords,16 0 12,rational,passed
+integral chords,16 0 13,rational,passed
+integral chords,16 0 14,rational,passed
+integral chords,16 0 15,rational,passed
+integral chords,16 1 2,rational,passed
+integral chords,16 1 3,rational,passed
+integral chords,16 1 4,rational,passed
+integral chords,16 1 5,rational,passed
+integral chords,16 1 6,rational,passed
+integral chords,16 1 7,rational,passed
+integral chords,16 1 8,rational,passed
+integral chords,16 1 9,rational,passed
+integral chords,16 1 10,rational,passed
+integral chords,16 1 11,rational,passed
+integral chords,16 1 12,rational,passed
+integral chords,16 1 13,rational,passed
+integral chords,16 1 14,rational,passed
+integral chords,16 1 15,rational,passed
+integral chords,16 2 3,rational,passed
+integral chords,16 2 4,rational,passed
+integral chords,16 2 5,rational,passed
+integral chords,16 2 6,rational,passed
+integral chords,16 2 7,rational,passed
+integral chords,16 2 8,rational,passed
+integral chords,16 2 9,rational,passed
+integral chords,16 2 10,rational,passed
+integral chords,16 2 11,rational,passed
+integral chords,16 2 12,rational,passed
+integral chords,16 2 13,rational,passed
+integral chords,16 2 14,rational,passed
+integral chords,16 2 15,rational,passed
+integral chords,16 3 4,rational,passed
+integral chords,16 3 5,rational,passed
+integral chords,16 3 6,rational,passed
+integral chords,16 3 7,rational,passed
+integral chords,16 3 8,rational,passed
+integral chords,16 3 9,rational,passed
+integral chords,16 3 10,rational,passed
+integral chords,16 3 11,rational,passed
+integral chords,16 3 12,rational,passed
+integral chords,16 3 13,rational,passed
+integral chords,16 3 14,rational,passed
+integral chords,16 3 15,rational,passed
+integral chords,16 4 5,rational,passed
+integral chords,16 4 6,rational,passed
+integral chords,16 4 7,rational,passed
+integral chords,16 4 8,rational,passed
+integral chords,16 4 9,rational,passed
+integral chords,16 4 10,rational,passed
+integral chords,16 4 11,rational,passed
+integral chords,16 4 12,rational,passed
+integral chords,16 4 13,rational,passed
+integral chords,16 4 14,rational,passed
+integral chords,16 4 15,rational,passed
+integral chords,16 5 6,rational,passed
+integral chords,16 5 7,rational,passed
+integral chords,16 5 8,rational,passed
+integral chords,16 5 9,rational,passed
+integral chords,16 5 10,rational,passed
+integral chords,16 5 11,rational,passed
+integral chords,16 5 12,rational,passed
+integral chords,16 5 13,rational,passed
+integral chords,16 5 14,rational,passed
+integral chords,16 5 15,rational,passed
+integral chords,16 6 7,rational,passed
+integral chords,16 6 8,rational,passed
+integral chords,16 6 9,rational,passed
+integral chords,16 6 10,rational,passed
+integral chords,16 6 11,rational,passed
+integral chords,16 6 12,rational,passed
+integral chords,16 6 13,rational,passed
+integral chords,16 6 14,rational,passed
+integral chords,16 6 15,rational,passed
+integral chords,16 7 8,rational,passed
+integral chords,16 7 9,rational,passed
+integral chords,16 7 10,rational,passed
+integral chords,16 7 11,rational,passed
+integral chords,16 7 12,rational,passed
+integral chords,16 7 13,rational,passed
+integral chords,16 7 14,rational,passed
+integral chords,16 7 15,rational,passed
+integral chords,16 8 9,rational,passed
+integral chords,16 8 10,rational,passed
+integral chords,16 8 11,rational,passed
+integral chords,16 8 12,rational,passed
+integral chords,16 8 13,rational,passed
+integral chords,16 8 14,rational,passed
+integral chords,16 8 15,rational,passed
+integral chords,16 9 10,rational,passed
+integral chords,16 9 11,rational,passed
+integral chords,16 9 12,rational,passed
+integral chords,16 9 13,rational,passed
+integral chords,16 9 14,rational,passed
+integral chords,16 9 15,rational,passed
+integral chords,16 10 11,rational,passed
+integral chords,16 10 12,rational,passed
+integral chords,16 10 13,rational,passed
+integral chords,16 10 14,rational,passed
+integral chords,16 10 15,rational,passed
+integral chords,16 11 12,rational,passed
+integral chords,16 11 13,rational,passed
+integral chords,16 11 14,rational,passed
+integral chords,16 11 15,rational,passed
+integral chords,16 12 13,rational,passed
+integral chords,16 12 14,rational,passed
+integral chords,16 12 15,rational,passed
+integral chords,16 13 14,rational,passed
+integral chords,16 13 15,rational,passed
+integral chords,16 14 15,rational,passed
+integral chords,18 0 1,rational,passed
+integral chords,18 0 2,rational,passed
+integral chords,18 0 3,rational,passed
+integral chords,18 0 4,rational,passed
+integral chords,18 0 5,rational,passed
+integral chords,18 0 6,rational,passed
+integral chords,18 0 7,rational,passed
+integral chords,18 0 8,rational,passed
+integral chords,18 0 9,rational,passed
+integral chords,18 0 10,rational,passed
+integral chords,18 0 11,rational,passed
+integral chords,18 0 12,rational,passed
+integral chords,18 0 13,rational,passed
+integral chords,18 0 14,rational,passed
+integral chords,18 0 15,rational,passed
+integral chords,18 0 16,rational,passed
+integral chords,18 0 17,rational,passed
+integral chords,18 1 2,rational,passed
+integral chords,18 1 3,rational,passed
+integral chords,18 1 4,rational,passed
+integral chords,18 1 5,rational,passed
+integral chords,18 1 6,rational,passed
+integral chords,18 1 7,rational,passed
+integral chords,18 1 8,rational,passed
+integral chords,18 1 9,rational,passed
+integral chords,18 1 10,rational,passed
+integral chords,18 1 11,rational,passed
+integral chords,18 1 12,rational,passed
+integral chords,18 1 13,rational,passed
+integral chords,18 1 14,rational,passed
+integral chords,18 1 15,rational,passed
+integral chords,18 1 16,rational,passed
+integral chords,18 1 17,rational,passed
+integral chords,18 2 3,rational,passed
+integral chords,18 2 4,rational,passed
+integral chords,18 2 5,rational,passed
+integral chords,18 2 6,rational,passed
+integral chords,18 2 7,rational,passed
+integral chords,18 2 8,rational,passed
+integral chords,18 2 9,rational,passed
+integral chords,18 2 10,rational,passed
+integral chords,18 2 11,rational,passed
+integral chords,18 2 12,rational,passed
+integral chords,18 2 13,rational,passed
+integral chords,18 2 14,rational,passed
+integral chords,18 2 15,rational,passed
+integral chords,18 2 16,rational,passed
+integral chords,18 2 17,rational,passed
+integral chords,18 3 4,rational,passed
+integral chords,18 3 5,rational,passed
+integral chords,18 3 6,rational,passed
+integral chords,18 3 7,rational,passed
+integral chords,18 3 8,rational,passed
+integral chords,18 3 9,rational,passed
+integral chords,18 3 10,rational,passed
+integral chords,18 3 11,rational,passed
+integral chords,18 3 12,rational,passed
+integral chords,18 3 13,rational,passed
+integral chords,18 3 14,rational,passed
+integral chords,18 3 15,rational,passed
+integral chords,18 3 16,rational,passed
+integral chords,18 3 17,rational,passed
+integral chords,18 4 5,rational,passed
+integral chords,18 4 6,rational,passed
+integral chords,18 4 7,rational,passed
+integral chords,18 4 8,rational,passed
+integral chords,18 4 9,rational,passed
+integral chords,18 4 10,rational,passed
+integral chords,18 4 11,rational,passed
+integral chords,18 4 12,rational,passed
+integral chords,18 4 13,rational,passed
+integral chords,18 4 14,rational,passed
+integral chords,18 4 15,rational,passed
+integral chords,18 4 16,rational,passed
+integral chords,18 4 17,rational,passed
+integral chords,18 5 6,rational,passed
+integral chords,18 5 7,rational,passed
+integral chords,18 5 8,rational,passed
+integral chords,18 5 9,rational,passed
+integral chords,18 5 10,rational,passed
+integral chords,18 5 11,rational,passed
+integral chords,18 5 12,rational,passed
+integral chords,18 5 13,rational,passed
+integral chords,18 5 14,rational,passed
+integral chords,18 5 15,rational,passed
+integral chords,18 5 16,rational,passed
+integral chords,18 5 17,rational,passed
+integral chords,18 6 7,rational,passed
+integral chords,18 6 8,rational,passed
+integral chords,18 6 9,rational,passed
+integral chords,18 6 10,rational,passed
+integral chords,18 6 11,rational,passed
+integral chords,18 6 12,rational,passed
+integral chords,18 6 13,rational,passed
+integral chords,18 6 14,rational,passed
+integral chords,18 6 15,rational,passed
+integral chords,18 6 16,rational,passed
+integral chords,18 6 17,rational,passed
+integral chords,18 7 8,rational,passed
+integral chords,18 7 9,rational,passed
+integral chords,18 7 10,rational,passed
+integral chords,18 7 11,rational,passed
+integral chords,18 7 12,rational,passed
+integral chords,18 7 13,rational,passed
+integral chords,18 7 14,rational,passed
+integral chords,18 7 15,rational,passed
+integral chords,18 7 16,rational,passed
+integral chords,18 7 17,rational,passed
+integral chords,18 8 9,rational,passed
+integral chords,18 8 10,rational,passed
+integral chords,18 8 11,rational,passed
+integral chords,18 8 12,rational,passed
+integral chords,18 8 13,rational,passed
+integral chords,18 8 14,rational,passed
+integral chords,18 8 15,rational,passed
+integral chords,18 8 16,rational,passed
+integral chords,18 8 17,rational,passed
+integral chords,18 9 10,rational,passed
+integral chords,18 9 11,rational,passed
+integral chords,18 9 12,rational,passed
+integral chords,18 9 13,rational,passed
+integral chords,18 9 14,rational,passed
+integral chords,18 9 15,rational,passed
+integral chords,18 9 16,rational,passed
+integral chords,18 9 17,rational,passed
+integral chords,18 10 11,rational,passed
+integral chords,18 10 12,rational,passed
+integral chords,18 10 13,rational,passed
+integral chords,18 10 14,rational,passed
+integral chords,18 10 15,rational,passed
+integral chords,18 10 16,rational,passed
+integral chords,18 10 17,rational,passed
+integral chords,18 11 12,rational,passed
+integral chords,18 11 13,rational,passed
+integral chords,18 11 14,rational,passed
+integral chords,18 11 15,rational,passed
+integral chords,18 11 16,rational,passed
+integral chords,18 11 17,rational,passed
+integral chords,18 12 13,rational,passed
+integral chords,18 12 14,rational,passed
+integral chords,18 12 15,rational,passed
+integral chords,18 12 16,rational,passed
+integral chords,18 12 17,rational,passed
+integral chords,18 13 14,rational,passed
+integral chords,18 13 15,rational,passed
+integral chords,18 13 16,rational,passed
+integral chords,18 13 17,rational,passed
+integral chords,18 14 15,rational,passed
+integral chords,18 14 16,rational,passed
+integral chords,18 14 17,rational,passed
+integral chords,18 15 16,rational,passed
+integral chords,18 15 17,rational,passed
+integral chords,18 16 17,rational,passed
+integral chords,20 0 1,rational,passed
+integral chords,20 0 2,rational,passed
+integral chords,20 0 3,rational,passed
+integral chords,20 0 4,rational,passed
+integral chords,20 0 5,rational,passed
+integral chords,20 0 6,rational,passed
+integral chords,20 0 7,rational,passed
+integral chords,20 0 8,rational,passed
+integral chords,20 0 9,rational,passed
+integral chords,20 0 10,rational,passed
+integral chords,20 0 11,rational,passed
+integral chords,20 0 12,rational,passed
+integral chords,20 0 13,rational,passed
+integral chords,20 0 14,rational,passed
+integral chords,20 0 15,rational,passed
+integral chords,20 0 16,rational,passed
+integral chords,20 0 17,rational,passed
+integral chords,20 0 18,rational,passed
+integral chords,20 0 19,rational,passed
+integral chords,20 1 2,rational,passed
+integral chords,20 1 3,rational,passed
+integral chords,20 1 4,rational,passed
+integral chords,20 1 5,rational,passed
+integral chords,20 1 6,rational,passed
+integral chords,20 1 7,rational,passed
+integral chords,20 1 8,rational,passed
+integral chords,20 1 9,rational,passed
+integral chords,20 1 10,rational,passed
+integral chords,20 1 11,rational,passed
+integral chords,20 1 12,rational,passed
+integral chords,20 1 13,rational,passed
+integral chords,20 1 14,rational,passed
+integral chords,20 1 15,rational,passed
+integral chords,20 1 16,rational,passed
+integral chords,20 1 17,rational,passed
+integral chords,20 1 18,rational,passed
+integral chords,20 1 19,rational,passed
+integral chords,20 2 3,rational,passed
+integral chords,20 2 4,rational,passed
+integral chords,20 2 5,rational,passed
+integral chords,20 2 6,rational,passed
+integral chords,20 2 7,rational,passed
+integral chords,20 2 8,rational,passed
+integral chords,20 2 9,rational,passed
+integral chords,20 2 10,rational,passed
+integral chords,20 2 11,rational,passed
+integral chords,20 2 12,rational,passed
+integral chords,20 2 13,rational,passed
+integral chords,20 2 14,rational,passed
+integral chords,20 2 15,rational,passed
+integral chords,20 2 16,rational,passed
+integral chords,20 2 17,rational,passed
+integral chords,20 2 18,rational,passed
+integral chords,20 2 19,rational,passed
+integral chords,20 3 4,rational,passed
+integral chords,20 3 5,rational,passed
+integral chords,20 3 6,rational,passed
+integral chords,20 3 7,rational,passed
+integral chords,20 3 8,rational,passed
+integral chords,20 3 9,rational,passed
+integral chords,20 3 10,rational,passed
+integral chords,20 3 11,rational,passed
+integral chords,20 3 12,rational,passed
+integral chords,20 3 13,rational,passed
+integral chords,20 3 14,rational,passed
+integral chords,20 3 15,rational,passed
+integral chords,20 3 16,rational,passed
+integral chords,20 3 17,rational,passed
+integral chords,20 3 18,rational,passed
+integral chords,20 3 19,rational,passed
+integral chords,20 4 5,rational,passed
+integral chords,20 4 6,rational,passed
+integral chords,20 4 7,rational,passed
+integral chords,20 4 8,rational,passed
+integral chords,20 4 9,rational,passed
+integral chords,20 4 10,rational,passed
+integral chords,20 4 11,rational,passed
+integral chords,20 4 12,rational,passed
+integral chords,20 4 13,rational,passed
+integral chords,20 4 14,rational,passed
+integral chords,20 4 15,rational,passed
+integral chords,20 4 16,rational,passed
+integral chords,20 4 17,rational,passed
+integral chords,20 4 18,rational,passed
+integral chords,20 4 19,rational,passed
+integral chords,20 5 6,rational,passed
+integral chords,20 5 7,rational,passed
+integral chords,20 5 8,rational,passed
+integral chords,20 5 9,rational,passed
+integral chords,20 5 10,rational,passed
+integral chords,20 5 11,rational,passed
+integral chords,20 5 12,rational,passed
+integral chords,20 5 13,rational,passed
+integral chords,20 5 14,rational,passed
+integral chords,20 5 15,rational,passed
+integral chords,20 5 16,rational,passed
+integral chords,20 5 17,rational,passed
+integral chords,20 5 18,rational,passed
+integral chords,20 5 19,rational,passed
+integral chords,20 6 7,rational,passed
+integral chords,20 6 8,rational,passed
+integral chords,20 6 9,rational,passed
+integral chords,20 6 10,rational,passed
+integral chords,20 6 11,rational,passed
+integral chords,20 6 12,rational,passed
+integral chords,20 6 13,rational,passed
+integral chords,20 6 14,rational,passed
+integral chords,20 6 15,rational,passed
+integral chords,20 6 16,rational,passed
+integral chords,20 6 17,rational,passed
+integral chords,20 6 18,rational,passed
+integral chords,20 6 19,rational,passed
+integral chords,20 7 8,rational,passed
+integral chords,20 7 9,rational,passed
+integral chords,20 7 10,rational,passed
+integral chords,20 7 11,rational,passed
+integral chords,20 7 12,rational,passed
+integral chords,20 7 13,rational,passed
+integral chords,20 7 14,rational,passed
+integral chords,20 7 15,rational,passed
+integral chords,20 7 16,rational,passed
+integral chords,20 7 17,rational,passed
+integral chords,20 7 18,rational,passed
+integral chords,20 7 19,rational,passed
+integral chords,20 8 9,rational,passed
+integral chords,20 8 10,rational,passed
+integral chords,20 8 11,rational,passed
+integral chords,20 8 12,rational,passed
+integral chords,20 8 13,rational,passed
+integral chords,20 8 14,rational,passed
+integral chords,20 8 15,rational,passed
+integral chords,20 8 16,rational,passed
+integral chords,20 8 17,rational,passed
+integral chords,20 8 18,rational,passed
+integral chords,20 8 19,rational,passed
+integral chords,20 9 10,rational,passed
+integral chords,20 9 11,rational,passed
+integral chords,20 9 12,rational,passed
+integral chords,20 9 13,rational,passed
+integral chords,20 9 14,rational,passed
+integral chords,20 9 15,rational,passed
+integral chords,20 9 16,rational,passed
+integral chords,20 9 17,rational,passed
+integral chords,20 9 18,rational,passed
+integral chords,20 9 19,rational,passed
+integral chords,20 10 11,rational,passed
+integral chords,20 10 12,rational,passed
+integral chords,20 10 13,rational,passed
+integral chords,20 10 14,rational,passed
+integral chords,20 10 15,rational,passed
+integral chords,20 10 16,rational,passed
+integral chords,20 10 17,rational,passed
+integral chords,20 10 18,rational,passed
+integral chords,20 10 19,rational,passed
+integral chords,20 11 12,rational,passed
+integral chords,20 11 13,rational,passed
+integral chords,20 11 14,rational,passed
+integral chords,20 11 15,rational,passed
+integral chords,20 11 16,rational,passed
+integral chords,20 11 17,rational,passed
+integral chords,20 11 18,rational,passed
+integral chords,20 11 19,rational,passed
+integral chords,20 12 13,rational,passed
+integral chords,20 12 14,rational,passed
+integral chords,20 12 15,rational,passed
+integral chords,20 12 16,rational,passed
+integral chords,20 12 17,rational,passed
+integral chords,20 12 18,rational,passed
+integral chords,20 12 19,rational,passed
+integral chords,20 13 14,rational,passed
+integral chords,20 13 15,rational,passed
+integral chords,20 13 16,rational,passed
+integral chords,20 13 17,rational,passed
+integral chords,20 13 18,rational,passed
+integral chords,20 13 19,rational,passed
+integral chords,20 14 15,rational,passed
+integral chords,20 14 16,rational,passed
+integral chords,20 14 17,rational,passed
+integral chords,20 14 18,rational,passed
+integral chords,20 14 19,rational,passed
+integral chords,20 15 16,rational,passed
+integral chords,20 15 17,rational,passed
+integral chords,20 15 18,rational,passed
+integral chords,20 15 19,rational,passed
+integral chords,20 16 17,rational,passed
+integral chords,20 16 18,rational,passed
+integral chords,20 16 19,rational,passed
+integral chords,20 17 18,rational,passed
+integral chords,20 17 19,rational,passed
+integral chords,20 18 19,rational,passed
+intersection,1/256,rational,passed
+intersection,1/128,rational,passed
+intersection,3/256,rational,passed
+intersection,1/64,rational,passed
+intersection,5/256,rational,passed
+intersection,3/128,rational,passed
+intersection,7/256,rational,passed
+intersection,1/32,rational,passed
+intersection,9/256,rational,passed
+intersection,5/128,rational,passed
+intersection,11/256,rational,passed
+intersection,3/64,rational,passed
+intersection,13/256,rational,passed
+intersection,7/128,rational,passed
+intersection,15/256,rational,passed
+intersection,1/16,rational,passed
+intersection,17/256,rational,passed
+intersection,9/128,rational,passed
+intersection,19/256,rational,passed
+intersection,5/64,rational,passed
+intersection,21/256,rational,passed
+intersection,11/128,rational,passed
+intersection,23/256,rational,passed
+intersection,3/32,rational,passed
+intersection,25/256,rational,passed
+intersection,13/128,rational,passed
+intersection,27/256,rational,passed
+intersection,7/64,rational,passed
+intersection,29/256,rational,passed
+intersection,15/128,rational,passed
+intersection,31/256,rational,passed
+intersection,1/8,rational,passed
+intersection,33/256,rational,passed
+intersection,17/128,rational,passed
+intersection,35/256,rational,passed
+intersection,9/64,rational,passed
+intersection,37/256,rational,passed
+intersection,19/128,rational,passed
+intersection,39/256,rational,passed
+intersection,5/32,rational,passed
+intersection,41/256,rational,passed
+intersection,21/128,rational,passed
+intersection,43/256,rational,passed
+intersection,11/64,rational,passed
+intersection,45/256,rational,passed
+intersection,23/128,rational,passed
+intersection,47/256,rational,passed
+intersection,3/16,rational,passed
+intersection,49/256,rational,passed
+intersection,25/128,rational,passed
+intersection,51/256,rational,passed
+intersection,13/64,rational,passed
+intersection,53/256,rational,passed
+intersection,27/128,rational,passed
+intersection,55/256,rational,passed
+intersection,7/32,rational,passed
+intersection,57/256,rational,passed
+intersection,29/128,rational,passed
+intersection,59/256,rational,passed
+intersection,15/64,rational,passed
+intersection,61/256,rational,passed
+intersection,31/128,rational,passed
+intersection,63/256,rational,passed
+intersection,1/4,rational,passed
+intersection,65/256,rational,passed
+intersection,33/128,rational,passed
+intersection,67/256,rational,passed
+intersection,17/64,rational,passed
+intersection,69/256,rational,passed
+intersection,35/128,rational,passed
+intersection,71/256,rational,passed
+intersection,9/32,rational,passed
+intersection,73/256,rational,passed
+intersection,37/128,rational,passed
+intersection,75/256,rational,passed
+intersection,19/64,rational,passed
+intersection,77/256,rational,passed
+intersection,39/128,rational,passed
+intersection,79/256,rational,passed
+intersection,5/16,rational,passed
+intersection,81/256,rational,passed
+intersection,41/128,rational,passed
+intersection,83/256,rational,passed
+intersection,21/64,rational,passed
+intersection,85/256,rational,passed
+intersection,43/128,rational,passed
+intersection,87/256,rational,passed
+intersection,11/32,rational,passed
+intersection,89/256,rational,passed
+intersection,45/128,rational,passed
+intersection,91/256,rational,passed
+intersection,23/64,rational,passed
+intersection,93/256,rational,passed
+intersection,47/128,rational,passed
+intersection,95/256,rational,passed
+intersection,3/8,rational,passed
+intersection,97/256,rational,passed
+intersection,49/128,rational,passed
+intersection,99/256,rational,passed
+intersection,25/64,rational,passed
+intersection,101/256,rational,passed
+intersection,51/128,rational,passed
+intersection,103/256,rational,passed
+intersection,13/32,rational,passed
+intersection,105/256,rational,passed
+intersection,53/128,rational,passed
+intersection,107/256,rational,passed
+intersection,27/64,rational,passed
+intersection,109/256,rational,passed
+intersection,55/128,rational,passed
+intersection,111/256,rational,passed
+intersection,7/16,rational,passed
+intersection,113/256,rational,passed
+intersection,57/128,rational,passed
+intersection,115/256,rational,passed
+intersection,29/64,rational,passed
+intersection,117/256,rational,passed
+intersection,59/128,rational,passed
+intersection,119/256,rational,passed
+intersection,15/32,rational,passed
+intersection,121/256,rational,passed
+intersection,61/128,rational,passed
+intersection,123/256,rational,passed
+intersection,31/64,rational,passed
+intersection,125/256,rational,passed
+intersection,63/128,rational,passed
+intersection,127/256,rational,passed
+intersection,1/2,rational,passed
+intersection,129/256,rational,passed
+intersection,65/128,rational,passed
+intersection,131/256,rational,passed
+intersection,33/64,rational,passed
+intersection,133/256,rational,passed
+intersection,67/128,rational,passed
+intersection,135/256,rational,passed
+intersection,17/32,rational,passed
+intersection,137/256,rational,passed
+intersection,69/128,rational,passed
+intersection,139/256,rational,passed
+intersection,35/64,rational,passed
+intersection,141/256,rational,passed
+intersection,71/128,rational,passed
+intersection,143/256,rational,passed
+intersection,9/16,rational,passed
+intersection,145/256,rational,passed
+intersection,73/128,rational,passed
+intersection,147/256,rational,passed
+intersection,37/64,rational,passed
+intersection,149/256,rational,passed
+intersection,75/128,rational,passed
+intersection,151/256,rational,passed
+intersection,19/32,rational,passed
+intersection,153/256,rational,passed
+intersection,77/128,rational,passed
+intersection,155/256,rational,passed
+intersection,39/64,rational,passed
+intersection,157/256,rational,passed
+intersection,79/128,rational,passed
+intersection,159/256,rational,passed
+intersection,5/8,rational,passed
+intersection,161/256,rational,passed
+intersection,81/128,rational,passed
+intersection,163/256,rational,passed
+intersection,41/64,rational,passed
+intersection,165/256,rational,passed
+intersection,83/128,rational,passed
+intersection,167/256,rational,passed
+intersection,21/32,rational,passed
+intersection,169/256,rational,passed
+intersection,85/128,rational,passed
+intersection,171/256,rational,passed
+intersection,43/64,rational,passed
+intersection,173/256,rational,passed
+intersection,87/128,rational,passed
+intersection,175/256,rational,passed
+intersection,11/16,rational,passed
+intersection,177/256,rational,passed
+intersection,89/128,rational,passed
+intersection,179/256,rational,passed
+intersection,45/64,rational,passed
+intersection,181/256,rational,passed
+intersection,91/128,rational,passed
+intersection,183/256,rational,passed
+intersection,23/32,rational,passed
+intersection,185/256,rational,passed
+intersection,93/128,rational,passed
+intersection,187/256,rational,passed
+intersection,47/64,rational,passed
+intersection,189/256,rational,passed
+intersection,95/128,rational,passed
+intersection,191/256,rational,passed
+intersection,3/4,rational,passed
+intersection,193/256,rational,passed
+intersection,97/128,rational,passed
+intersection,195/256,rational,passed
+intersection,49/64,rational,passed
+intersection,197/256,rational,passed
+intersection,99/128,rational,passed
+intersection,199/256,rational,passed
+intersection,25/32,rational,passed
+intersection,201/256,rational,passed
+intersection,101/128,rational,passed
+intersection,203/256,rational,passed
+intersection,51/64,rational,passed
+intersection,205/256,rational,passed
+intersection,103/128,rational,passed
+intersection,207/256,rational,passed
+intersection,13/16,rational,passed
+intersection,209/256,rational,passed
+intersection,105/128,rational,passed
+intersection,211/256,rational,passed
+intersection,53/64,rational,passed
+intersection,213/256,rational,passed
+intersection,107/128,rational,passed
+intersection,215/256,rational,passed
+intersection,27/32,rational,passed
+intersection,217/256,rational,passed
+intersection,109/128,rational,passed
+intersection,219/256,rational,passed
+intersection,55/64,rational,passed
+intersection,221/256,rational,passed
+intersection,111/128,rational,passed
+intersection,223/256,rational,passed
+intersection,7/8,rational,passed
+intersection,225/256,rational,passed
+intersection,113/128,rational,passed
+intersection,227/256,rational,passed
+intersection,57/64,rational,passed
+intersection,229/256,rational,passed
+intersection,115/128,rational,passed
+intersection,231/256,rational,passed
+intersection,29/32,rational,passed
+intersection,233/256,rational,passed
+intersection,117/128,rational,passed
+intersection,235/256,rational,passed
+intersection,59/64,rational,passed
+intersection,237/256,rational,passed
+intersection,119/128,rational,passed
+intersection,239/256,rational,passed
+intersection,15/16,rational,passed
+intersection,241/256,rational,passed
+intersection,121/128,rational,passed
+intersection,243/256,rational,passed
+intersection,61/64,rational,passed
+intersection,245/256,rational,passed
+intersection,123/128,rational,passed
+intersection,247/256,rational,passed
+intersection,31/32,rational,passed
+intersection,249/256,rational,passed
+intersection,125/128,rational,passed
+intersection,251/256,rational,passed
+intersection,63/64,rational,passed
+intersection,253/256,rational,passed
+intersection,127/128,rational,passed
+intersection,255/256,rational,passed
+joint,2 equal,rational,passed
+cyclic intervals,2 equal,rational,passed
+joint,2 ramp,rational,passed
+cyclic intervals,2 ramp,rational,passed
+joint,2 cluster,rational,passed
+cyclic intervals,2 cluster,rational,passed
+joint,2 alternating,rational,passed
+cyclic intervals,2 alternating,rational,passed
+joint,2 powers,rational,passed
+cyclic intervals,2 powers,rational,passed
+joint,4 equal,rational,passed
+cyclic intervals,4 equal,rational,passed
+joint,4 ramp,rational,passed
+cyclic intervals,4 ramp,rational,passed
+joint,4 cluster,rational,passed
+cyclic intervals,4 cluster,rational,passed
+joint,4 alternating,rational,passed
+cyclic intervals,4 alternating,rational,passed
+joint,4 powers,rational,passed
+cyclic intervals,4 powers,rational,passed
+joint,6 equal,rational,passed
+cyclic intervals,6 equal,rational,passed
+joint,6 ramp,rational,passed
+cyclic intervals,6 ramp,rational,passed
+joint,6 cluster,rational,passed
+cyclic intervals,6 cluster,rational,passed
+joint,6 alternating,rational,passed
+cyclic intervals,6 alternating,rational,passed
+joint,6 powers,rational,passed
+cyclic intervals,6 powers,rational,passed
+joint,8 equal,rational,passed
+cyclic intervals,8 equal,rational,passed
+joint,8 ramp,rational,passed
+cyclic intervals,8 ramp,rational,passed
+joint,8 cluster,rational,passed
+cyclic intervals,8 cluster,rational,passed
+joint,8 alternating,rational,passed
+cyclic intervals,8 alternating,rational,passed
+joint,8 powers,rational,passed
+cyclic intervals,8 powers,rational,passed
+joint,10 equal,rational,passed
+cyclic intervals,10 equal,rational,passed
+joint,10 ramp,rational,passed
+cyclic intervals,10 ramp,rational,passed
+joint,10 cluster,rational,passed
+cyclic intervals,10 cluster,rational,passed
+joint,10 alternating,rational,passed
+cyclic intervals,10 alternating,rational,passed
+joint,10 powers,rational,passed
+cyclic intervals,10 powers,rational,passed
+joint,12 equal,rational,passed
+cyclic intervals,12 equal,rational,passed
+joint,12 ramp,rational,passed
+cyclic intervals,12 ramp,rational,passed
+joint,12 cluster,rational,passed
+cyclic intervals,12 cluster,rational,passed
+joint,12 alternating,rational,passed
+cyclic intervals,12 alternating,rational,passed
+joint,12 powers,rational,passed
+cyclic intervals,12 powers,rational,passed
+joint,14 equal,rational,passed
+cyclic intervals,14 equal,rational,passed
+joint,14 ramp,rational,passed
+cyclic intervals,14 ramp,rational,passed
+joint,14 cluster,rational,passed
+cyclic intervals,14 cluster,rational,passed
+joint,14 alternating,rational,passed
+cyclic intervals,14 alternating,rational,passed
+joint,14 powers,rational,passed
+cyclic intervals,14 powers,rational,passed
+joint,16 equal,rational,passed
+cyclic intervals,16 equal,rational,passed
+joint,16 ramp,rational,passed
+cyclic intervals,16 ramp,rational,passed
+joint,16 cluster,rational,passed
+cyclic intervals,16 cluster,rational,passed
+joint,16 alternating,rational,passed
+cyclic intervals,16 alternating,rational,passed
+joint,16 powers,rational,passed
+cyclic intervals,16 powers,rational,passed

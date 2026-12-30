@@ -1,0 +1,239 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Optimal hyperbolic surfaces for integral Brownian winding},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Rho}{\varrho}
+\newcommand{\sigh}{\sigma_g}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\syst}{\operatorname{sys}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cscsq}{\csc^2}
+\newcommand{\csh}{\operatorname{csch}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\pp}{\partial}
+\newcommand{\nn}{\nonumber}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\title{Optimal hyperbolic surfaces for integral Brownian winding}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+Fix the genus, curvature $-1$ and a primitive winding counter. On which surfaces does Brownian motion pay the largest fraction of its Gaussian cost for a prescribed current? We prove that maximizers exist at low and high speeds, and that the optimal fraction decreases strictly at all speeds. Pinching the counter to zero gives an exactly solvable boundary problem. Opening a cycle of necks strictly beats its sharp limit. The opposite boundary is determined by a real stable-norm maximum attained only on irrational rays. At high speed optimal surfaces stay in a compact region of moduli while their integral labels escape every finite set. At intermediate speed only a connected punctured limit can obstruct compactness. We give a necessary condition coupling all its cusp values.
+\end{abstract}
+\maketitle
+
+A fast Brownian winding can be carried by trajectories that spend extra time near a short route. The price is a change in the spatial distribution of the particle. A covariance extrapolation charges for the current at unchanged occupation. How close can these two prices be if the surface is free to vary? In particular, does the best agreement require a surface with a vanishingly narrow neck?
+
+Consider an oriented closed hyperbolic surface $X$ of genus $g\ge2$. Write $K=2g-2$ and $A=2\pi K$ for its absolute Euler characteristic and area. Use Brownian generator $\Delta/2$. A trajectory of duration $T$ has empirical current $h$ when its Stratonovich integrals of closed forms $\eta$, divided by $T$, are near $\ip{[\eta]}h$. The corresponding large-deviation rate $G_X(h)$ gives the exponential cost per unit time~\cite{GM}. We fix a primitive integral homology vector $k$ and vary the marking as well as the metric. Equivalently one can use ordinary moduli and optimize over primitive labels.
+
+A flux for $h$ is a closed one-form $\omega$ with $\int\eta\wedge\omega=\ip{[\eta]}h$. Write $E_X(h)$ for the squared $L^2$ norm of its harmonic representative. With $f^2$ an occupation density, the cost reads
+\begin{equation}
+ 2G_X(h)=\min_{f,\omega}\int_X
+ \big(|\dd f|^2+|\omega|^2/f^2\big),\qquad \int_X f^2=1 .
+ \label{action}
+\end{equation}
+The amplitude is positive. Fixing it to $1/\sqrt A$ yields twice the Gaussian prediction $AE_X(h)$. Thus
+\begin{equation}
+ R_X(sk)=\frac{2G_X(sk)}{A s^2 E_X(k)},\quad
+ \sigh(s)=\sup_{X,k} R_X(sk),\quad s>0 .
+ \label{goal}
+\end{equation}
+A genus-independent gap from one at every fixed positive speed was shown in the original study~\cite{base}. It left open where the supremum lies and whether it is attained.
+
+\paragraph{Results.}
+The envelope $\sigh$ is continuous and strictly decreasing. A smooth maximizer exists whenever
+\begin{equation}
+ (2g-2)s\,\sigh(s)\le1 ,
+ \label{low}
+\end{equation}
+in particular for $s\le1/(2g-2)$, and for all sufficiently large $s$ at fixed genus. In these regimes all maximizing sequences are precompact modulo simultaneous changes of marking. The large-speed threshold is not explicit.
+
+Two boundary values have particularly different origins. Let $L_X$ be stable length, the norm dual to comass. Put
+\begin{align}
+ S_g&=\max_{X,h\ne0}\frac{L_X(h)^2}{A E_X(h)}, \qquad h\text{ real},\label{S}\\
+ B(s)&=\frac{\Phi(2\pi s)}{(2\pi s)^2},\qquad
+ \Phi(x)=\max_{0\le t<\pi}\{2tx-2t\tan(t/2)\}.
+ \label{B}
+\end{align}
+Then for every $s>0$,
+\begin{equation}
+ 1>\sigh(s)>\max\{B(s),S_g\}. \label{margin}
+\end{equation}
+$B(s)$ is the sharp limiting ratio for counters whose Hodge energy tends to zero. $S_g$ is the limiting optimum as $s\to\infty$. The approach from above satisfies
+\begin{equation}
+ s(\sigh-S_g)\longrightarrow0,\qquad
+ s^2(\sigh-S_g)\longrightarrow+\infty .
+ \label{scale}
+\end{equation}
+At high speed the underlying optimal surfaces stay in a compact part of moduli, while $\sqrt{E_X(k)}\to\infty$ and $\sqrt{E_X(k)}/s\to0$. All limit directions normalized to unit energy maximize \eqref{S} and are irrational.
+
+There are three ways to leave compact sets. Full estimates and checks appear in Ref.~\cite{supp}.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.875\textwidth]{limit.pdf}
+\caption{The sharp limit at vanishing Hodge energy. (a) Allowing the transverse current to vary lowers the cost. The dashed curve imposes a constant current in the conformal coordinate. At $s=1$ it overestimates the limiting ratio by $10.93\%$. (b) The minimizing current at $s=1/2$ is proportional to the occupation profile $C_t^2$. The two colored areas above and below one are equal. Neither curve in (a) represents the optimized envelope $\sigh$.}
+\label{profiles}
+\end{figure*}
+
+\paragraph{Vanishing energy.}
+Suppose $E=E_X(k)\to0$. By integrality this requires pinching. Cut the shrinking hyperbolic collars at fixed small circumference~\cite{RT}. Compact pieces become vertices and collars become edges, with loops and parallel edges allowed. Each limiting punctured piece has area at least $2\pi$. There are at most $K$ vertices.
+
+Write $u\in[0,1]$ for the transverse conformal coordinate divided by the flat cylinder length and $w_e$ for its reciprocal length. For core length $\ell_e$, $w_e\sim\ell_e/\pi$. The harmonic flux has vanishing periods on compact pieces by integrality. In a collar its primitive has a linear angular mean. Orient each edge to make the mean increment $d_e$ nonnegative. The fluxes $i_e=w_e d_e$ obey Kirchhoff's law by harmonicity. The exact increments $b_e$ needed to represent the cohomology on the graph differ from $d_e$ by $O(\sqrt E)$, the oscillation of the potential on the compact pieces. Green's identity gives
+\begin{equation}
+ E=\sum_e i_e b_e=(1+o(1))\sum_e w_e d_e^2 .
+\end{equation}
+The last equality uses $\sum w_e=o(1)$ and the angular mean energy bound. This is where integer periods survive in a limit of small energy.
+
+In a collar write the amplitude before normalization as $f(u)$, with both endpoints one. At fixed integrated winding the current minimizes its cost by following $f^2$. The resulting dimensionless cell problem is
+\begin{equation}
+ \min_f \left[\int_0^1(f')^2+\frac{x^2}{\int_0^1 f^2}\right]=\Phi(x),
+ \quad x=A s d_e .
+ \label{cell}
+\end{equation}
+Writing the fraction as a supremum of $2tx-t^2\int f^2$ gives the exact saddle
+\begin{align}
+ C_t(u)&=\frac{\cos(t(u-1/2))}{\cos(t/2)},\nn\\
+ x&=\tan(t/2)+(t/2)\sec^2(t/2).
+ \label{profile}
+\end{align}
+For comparison, imposing uniform current gives the larger cost $2(x\operatorname{arsinh}x-\sqrt{1+x^2}+1)$ (Fig.~\ref{profiles}). The profile $C_t$ adds at most $O(x w_e|\log w_e|)$ to the mass in one shrinking collar. Normalizing and restoring the exact increments $b_e$ in \eqref{action} yields
+\[
+ 2G_X(sk)\le A^{-1}\sum_e w_e\Phi(A s d_e)+o(E).
+\]
+
+To see why a specific argument $2\pi s$ emerges, decompose the circulation into simple cycles. The sum of increments on a cycle is within $O(\sqrt E)$ of an integer period. Zero-period cycles contribute $o(E)$ to the total power. For any other contributing cycle $C$, the length in edges $m\le K$ and the total increment $D\ge1-o(1)$. Now $H(x)=\Phi(x)/x$ is strictly concave while $F(x)=H(x)/x$ decreases. Both facts follow by differentiating \eqref{profile}. Weighting by the circulation, the ratio on this cycle obeys
+\[
+ \frac{\sum_{e\in C}H(A s d_e)}{A s D}
+ \le F(A s D/m)\le B(s)+o(1).
+\]
+Thus $\limsup R_X(sk)\le B(s)$. To attain the limit, the power must concentrate on period-one cycles through all $K$ vertices with asymptotically equal increments.
+
+\paragraph{A finite neck improves on the limit.}
+Make a ring of $K$ pairs of pants with equal core lengths $\ell$. Pair their remaining cuffs with lengths $\ell^3$. Start with one crossing increment of one on a single ring edge, a primitive class. By adding vertex differences make the ring increments $1/K$. Keep the induced differences on the extra edges. Dropping them could spoil the integer periods of shorter cycles. Their cost is $O(w^3)$, where $w$ is the common ring conductance. Thus $E_X(k)\le w/K+O(w^3)$.
+
+The rate is also the convex conjugate of the principal eigenvalue $\Lambda_X(\eta)$ of the tilted Brownian generator, locally $\ee^{-V}\Delta\ee^V/2$ if $\eta=\dd V$. Use a tilt $tw\,\dd\theta$ on the ring cylinders of angular period one and zero on the matching edges, extended with size $O(w)$ on the compact pieces. Its pairing with $k$ is $tw$. The variational upper bound
+\begin{equation}
+ 2\Lambda_X(\eta)\le\sup_U
+ \frac{\int(|\eta|^2 U^2-|\dd U|^2)}{\int U^2}
+ \label{rayleigh}
+\end{equation}
+follows by testing against the right eigenfunction. Its denominator supplies a decisive correction.
+
+For prescribed shore values the optimizing mean mode of the numerator solves $U''+t^2U=0$. Differences between neighboring vertex means incur a strictly negative quadratic term. For equal means the profile is \eqref{profile} times their common value. Near an endpoint $C_t^2=1+P_0(t)u+O_t(u^2)$ with $P_0(t)=2t\tan(t/2)$. The area weight has first moment $w\log(1/w)+O(w)$ on each half. The two ends together therefore add $2P_0(t)w\log(1/w)$ per unit vertex mean square to the leading mass $2\pi$ (Fig.~\ref{figopen}). Dirichlet and trace inequalities absorb the profile errors at cost $O_t(w^2)$ in the Rayleigh comparison~\cite{supp}. For fixed $0<t<\pi$ this gives
+\[
+ 2\Lambda_X\le \frac{wP_0}{2\pi}
+ -\frac{P_0^2}{4\pi^2}w^2\log(1/w)+O_t(w^2).
+\]
+Choosing $t$ by \eqref{profile} with $x=2\pi s$ gives
+\begin{equation}
+ R_X(sk)\ge B(s)+\frac{P_0^2}{8\pi^3s^2}w\log(1/w)-O_{g,s}(w).
+\end{equation}
+Thus a finite opening strictly beats the exact vanishing-energy value. Although $B(s)=1-\pi^2s^2/3+O(s^4)$, the argument does not identify the small-speed coefficient of $\sigh$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.875\textwidth]{closing.pdf}
+\caption{Two effects of opening a neck. (a) Additional mass on a half collar divided by $P_0w\log(1/w)$, at outer circumference $1/4$. The limit is one. The markers are numerical quadratures. (b) Two adjacent integer choices exclude a connected punctured optimum in the shaded region. Several cusp values together can give a stronger test. Above the curve the single test leaves the question undecided.}
+\label{figopen}
+\end{figure*}
+
+\paragraph{Unbounded labels.}
+The second escape mechanism occurs even with no pinching. For $v=sL_X(k)$, the unit-speed geodesic-flow pressure $p_X$ gives a metric-independent comparison
+\begin{equation}
+ v^2\le2G_X(sk)\le
+ \begin{cases}
+ 2v,&v\le1/2,\\
+ (v+1/2)^2,&v\ge1/2.
+ \end{cases}
+ \label{L}
+\end{equation}
+The lower bound pairs a comass test with the flux in \eqref{action}. For the upper bound, $2\Lambda=p_X(p_X-1)$~\cite{An} and $p_X(a)\ge\max(1,\norm a_*)$, with $\norm{\cdot}_*$ the comass. Optimize over the tilt norm. Hence the excess over the real quotient in \eqref{S} is at most $2L_X(k)/(sAE_X(k))$. It tends to zero as $E_X(k)\to\infty$. At the opposite extreme $L_X(k)\le C_g E_X(k)$ for small $E_X(k)$. Indeed cut the harmonic circle map at a value outside the images of all compact pieces and all short increments of the finitely many shrinking collars. The resulting integer jumps are bounded by a constant times $d_e$ and occur only when $d_e$ is bounded below. Their core curves have total length $O_g(\sum w_e d_e^2)$. Thus the excess is uniformly $O_g(1/s)$ even when the label shrinks.
+
+Why is the real optimum attained? Normalize the harmonic flux to energy one and pair with a form of comass one. At a punctured limit no pairing can escape, since the omitted area bounds its square. The harmonic limits extend across filled punctures and the comass potentials can be made constant sufficiently far into the cusps, preserving the bound and the pairing. Plumb the cusp pairs back together with a common small inverse length $w$. By Obitsu and Wolpert~\cite{OW} the squared hyperbolic line element on these fixed compact supports grows by a factor at least $1+c w^2$. The limiting harmonic fluxes can be cut off at exponentially small disk radii at exponentially small cost in conformally invariant energy. The original pairing now allows a larger comass-normalized value, a contradiction. This also gives compactness. The strict inequality $S_g<1$ follows from nonconstant harmonic length.
+
+Every maximizing real direction is irrational. The stable norm touches a smooth ellipsoidal majorant there, forcing differentiability. Nonzero rational rays on orientable surfaces of genus at least two are excluded by the differentiability obstruction for the kinetic action~\cite{MS,MM}.
+
+\paragraph{Integer recurrence.}
+Fix a real optimizer $(X,h)$ with $E_X(h)=1$ and its unit supporting tilt $a$. For $z=s\ip a k\to+\infty$ the sharper pressure estimate $p_X(t a)=t+o(1)$ on this fixed surface~\cite{GJ} gives
+\begin{equation}
+ 2G_X(sk)\ge(z+1/2)^2-o(z).
+ \label{lower}
+\end{equation}
+Round $qh$ to an integer $k$ with Hodge error $\epsilon$. Tangency gives $A S_g E_X(k)-\ip a k^2\le A S_g\epsilon^2$. The linear gain of order $sq$ in \eqref{lower} beats the $O(s^2\epsilon^2)$ loss at every fixed $s$. Nonprimitive labels can be divided by their content since \eqref{action} after division by speed squared decreases with speed. This proves $\sigh(s)>S_g$.
+
+For any fixed $M$, choose $\epsilon$ sufficiently small. Returns within $\epsilon$ of the lattice have bounded gaps by compactness of the orbit closure on the label torus. For large $s$ one may take $s/M\le q\le 2s/M$. This gives $\sigh-S_g\ge c_g M/s^2$ with $c_g$ independent of $M$. Conversely \eqref{L} forces near-optimizers at large speed to approach the real maximum. Their surfaces stay compact, so bounded labels could only yield rational limit rays. Using \eqref{L} again with diverging energy proves \eqref{scale} and the sublinear growth of optimal Hodge length. At each sufficiently large fixed speed, $\sigh>S_g$ excludes unbounded labels over this compact region, proving attainment.
+\paragraph{Surviving flux on a punctured surface.}
+Suppose the surface pinches while $E_X(k)$ has a finite positive limit. Angular flux periods around shrinking curves vanish by the integer energy bound. On the punctured components $Y_i$ the limiting harmonic fluxes extend across the punctures and give integral labels $k_i$ with total energy $E_0$ no larger than the limiting one. Write $\lambda_i(a_i)$ for the principal Dirichlet eigenvalue limit on exhausting truncations with compactly supported tilt representing filled cohomology. The boundary cost is
+\begin{equation}
+ \G_Y(s)=\max_{(a_i)}\left(s\sum_i\ip{a_i}{k_i}
+                  -\max_i\lambda_i(a_i)\right).
+ \label{Y}
+\end{equation}
+The single maximum of eigenvalues enforces sharing one unit of probability. At a dual optimum the associated weights distribute the mass among active components. Taking the geometric mean of the positive right and left eigenfunctions as amplitude gives compact Dirichlet trials. Additional periods across the shrinking cylinders can be supplied at vanishing cost. Thus $\limsup G_X(sk)\le\G_Y(s)$. If $E_0=0$ the ratio tends to zero.
+
+Assume $E_0>0$. The common maximal eigenvalue $\lambda$ is positive. Write $\kappa(\kappa+1)=2\lambda$. The eigenfunctions decay as $y^{-\kappa}$ on each cusp of metric $y^{-2}(\dd x^2+\dd y^2)$. The optimal gauge $b=a+\frac12\dd\log(r/l)$ from right and left eigenfunctions $r,l$ is exponentially small there. Its geometric-mean amplitude solves the scalar equation in \eqref{rayleigh}.
+
+Open selected pairs of cusps at inverse length $w$ and all remaining pairs at $w^4$. For zero added angular tilt the spectral maximum drops by at least $c w^2$ when each active component meets a principal opening. To see the sign, the metric increases on compact cores~\cite{OW}. Along a principal half neck the lowest angular mode is controlled by the positive solution $V$ of
+\begin{equation}
+ -V''+\kappa(\kappa+1)\csc^2 z\,V=\tau^2 V,\quad
+ V'(\pi/2)=0,
+\end{equation}
+with $z=\pi w y$. At $\tau=0$ the boundary coefficient $-V'/V$ exceeds $\kappa/z$ for sufficiently small $z$. For fixed $|\tau|<1+\kappa$ it equals $\kappa/z+o(1)$. The latter interval follows from the Dirichlet ground state $\sin^{1+\kappa}z$. These comparisons restore the lost cusp tails in the scalar estimate~\cite{supp}.
+
+If there are several components, open a spanning tree first. The harmonic circle maps on the components can be shifted by constants to match along the tree. Thus no extra Hodge energy to order $w^2$ is required. The remaining integer periods cost only $O(w^4)$. The spectral gain strictly improves on $2\G_Y(s)/(As^2E_0)$ and excludes every disconnected limit.
+
+\paragraph{The last obstruction.}
+On a single component join any two cusps with a principal neck. The added harmonic increment must be $d=n+\delta$, where $\delta$ is their oriented circle-value difference modulo one. It costs at most $wd^2+o(w)$ in energy. Equal values are excluded by the preceding second-order improvement with $d=0$. At nonzero difference add angular tilt $tw\,\dd x$, $|t|<\pi(1+\kappa)$. The half-neck test uses $\tau=|t|/\pi$. Comparing the first-order gain in \eqref{Y} with the energy price forces
+\begin{equation}
+ |d+b|\le y d^2,\qquad y=\frac{K s\,\sigh(s)}{1+\kappa}
+ \label{test}
+\end{equation}
+for every integer $n$ at a maximizing limit. The offset $b$ is the difference of two linear pairings with the angular variation. Taking adjacent lifts gives the pair test in Fig.~\ref{figopen}. More strongly, list the cusp values in cyclic order with successive gaps $d_j>0$. The angular variations for successive pairs sum to zero and so do the offsets. Adding \eqref{test} gives
+\begin{equation}
+              1\le y\sum_j d_j^2 .
+\end{equation}
+This excludes escape under \eqref{low}. Equal spacing of $r$ punctures would require $y\ge r$. The joint condition is sharp for free offsets, as seen by replacing the gaps by $d_j^2/\sum_i d_i^2$. Actual geometric offsets obey additional equations.
+
+Finally, \eqref{action} gives continuity of the envelope by a two-speed squeeze. Strict decrease follows by using a maximizing limit at the larger speed as a competitor at the smaller one. On a closed optimizer the amplitude has positive gradient energy. The same holds in \eqref{Y} by decay at the cusps. Every punctured competitor can be approached from closed surfaces, yielding strict decrease also in the intermediate regime. Whether a connected punctured limit can win there, the exact values of $S_g$ and $\sigh(s)$, and the identity of the optimizing smooth surfaces remain open.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{base} Research collection, problem 10, \href{https://github.com/ZerooVector/ai-research-assets/tree/fbbb62cee0e572a11fd4380295b37d922c1bd633}{final section on the uniform gap} (2026).
+\bibitem{GM} A. Galkin and M. Mariani, \arx{2406.17683}, Sec.~3.3.
+\bibitem{An} N. Anantharaman, \href{https://irma.math.unistra.fr/~anantharaman/article2-6.pdf}{Ergodic Theory Dynam. Systems \textbf{23} (2003)}, Remark 4.3.12.
+\bibitem{GJ} Y. Gong and L. Jin, \arx{2504.12666}, Prop.~4.2.
+\bibitem{MM} D. Massart and B. Muetzel, \arx{1302.4692}, Sec.~1.
+\bibitem{MS} D. Massart and A. Sorrentino, \arx{0907.2055}, Cor.~1.
+\bibitem{RT} M. Rupflin and P. M. Topping, \arx{1605.06691}, App.~A.
+\bibitem{OW} K. Obitsu and S. A. Wolpert, \arx{0704.3169}, Thm.~4.
+\bibitem{supp} See the accompanying proofs, Secs.~II--X, and source tables.
+\end{thebibliography}
+\end{document}

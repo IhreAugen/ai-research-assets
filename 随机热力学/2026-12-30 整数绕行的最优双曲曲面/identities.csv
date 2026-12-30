@@ -1,0 +1,33 @@
+check,type,residual
+Legendre saddle,exact,0
+Legendre slope,exact,0
+F derivative,exact,0
+H derivative,exact,0
+H curvature numerator,exact,0
+weak winding series,exact,0
+shore value,exact,0
+interval equation,exact,0
+interval mass,exact,0
+endpoint form,exact,0
+two endpoints,exact,0
+two logarithmic contributions,exact,0
+weak mass integral,exact,0
+uniform flux equation,exact,0
+uniform flux first integral,exact,0
+integral of inverse density,exact,0
+uniform slope,exact,0
+retained log gain,exact,0
+pressure optimum,exact,0
+pressure linear contact,exact,0
+orthogonal rounding loss,exact,0
+two periods,exact,0
+endpoint angle normalization,exact,0
+sine eigenfunction k + 1,exact,0
+sine eigenfunction -k,exact,0
+weighted derivative,exact,0
+limiting cusp solution,exact,0
+Gauss 2F1 second derivative,exact,0
+Gauss 2F1 first derivative,exact,0
+Gauss 2F1 potential,exact,0
+resonant parameter,exact,0
+resonant derivative,exact,0

@@ -1,0 +1,628 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Optimal hyperbolic surfaces for integral Brownian winding Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\D}{\mathcal D}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Ecal}{\mathcal E}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Rho}{\varrho}
+\newcommand{\sigh}{\sigma_g}
+\newcommand{\vol}{\mathrm{vol}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\syst}{\operatorname{sys}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cscsq}{\csc^2}
+\newcommand{\csh}{\operatorname{csch}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\pp}{\partial}
+\newcommand{\nn}{\nonumber}
+\newcommand{\sgn}{\operatorname{sgn}}
+\begin{document}
+\title{Optimal hyperbolic surfaces for integral Brownian winding\\Proofs, boundary tests and reproducible examples}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+Fix a genus, curvature $-1$ and a primitive homology class. How well can the covariance of Brownian motion predict the price of a large winding? We study the compactness of maximizing sequences over marked metrics. Three limits require different estimates. We determine the sharp boundary value when the Hodge energy vanishes, exclude it by a finite collar calculation, and use an integer comparison for nonzero energy on punctured limits. At unbounded energy the relevant object is the quotient of the stable and Hodge norms. This leads to existence at both ends of the speed range, strict monotonicity, and a description of the changing integer labels at high speed. The remaining obstruction at intermediate speed is specified below.
+\end{abstract}
+\maketitle
+
+\section{Statement and conventions}\label{setup}
+Let $X$ be a closed oriented hyperbolic surface of genus $g\ge2$. Write $K=2g-2$ and $A=2\pi K$ for the absolute Euler characteristic and area. Use generator $\Delta/2$ with $\Delta=\diver\nabla$. A homology vector $h$ is represented by a flux, a closed one-form $\omega$ satisfying $\int_X\eta\wedge\omega=\ip{[\eta]}h$ for all closed $\eta$. Its Hodge energy $E_X(h)$ is the minimum of $\int|\omega|^2$ and its stable norm $L_X(h)$ is dual to the comass on cohomology. Energy is a squared norm. We keep the hyperbolic area in all covariance denominators.
+
+With $G_X$ the large-deviation rate per unit time of Brownian homology per unit time, set
+\begin{equation}
+ R_X(sh)=\frac{2G_X(sh)}{A s^2 E_X(h)},\qquad
+ \sigh(s)=\sup_{X,k}R_X(sk),\qquad
+ S_g=\sup_{X,h\ne0}\frac{L_X(h)^2}{A E_X(h)}. \label{defs}
+\end{equation}
+In $\sigh$ the labels $k$ are primitive integral. In $S_g$ they are real. Quotient surface-label pairs by simultaneous changes of marking. The first supremum then agrees with the marked one for any \emph{fixed} primitive vector, by the symplectic transitivity used in the original problem~\cite{base}. We also use arbitrary nonzero integral labels as lower tests, justifying this below. A compact set of pairs permits finitely many labels in finitely many bounded marking charts. In particular compactness of the underlying surfaces alone is weaker.
+
+Define $P_0(t)=2t\tan(t/2)$ for $0\le t<\pi$ and
+\begin{equation}
+ \Phi(x)=\max_{0\le t<\pi}\{2tx-P_0(t)\},\qquad
+ F(x)=\Phi(x)/x^2,\qquad B(s)=F(2\pi s)\quad (x,s>0). \label{B}
+\end{equation}
+The maximizer satisfies $x=\tan(t/2)+(t/2)\sec^2(t/2)$. Our results concern the remaining optimization question at the end of Ref.~\cite{base}.
+\begin{thm}\label{all}
+For fixed $g$ the following hold.
+\begin{enumerate}
+\item $0<S_g<1$. The real supremum is a maximum on a compact set after Hodge normalization. No rational ray maximizes it. For every finite $s>0$,
+\[
+       1>\sigh(s)>\max\{S_g,B(s)\}.
+\]
+Among sequences with $E_X(k)\to0$ the largest limiting value of $R_X(sk)$ is exactly $B(s)$.
+\item $\sigh$ is continuous and strictly decreasing. Every maximizing sequence is precompact in surface-label pairs at $s>0$ if $K s\,\sigh(s)\le 1$, in particular if $s\le 1/(2g-2)$, and also for all sufficiently large $s$ depending on $g$. In these regimes the maximum is attained.
+\item As $s\to\infty$,
+\[
+ s^2(\sigh(s)-S_g)\to+\infty,\qquad s(\sigh(s)-S_g)\to0.
+\]
+Every sequence with $s\to\infty$ and $R_X(sk)=\sigh(s)+o(1)$ stays in a compact part of ordinary moduli, $E_X(k)\to\infty$, and all limit points of $(X,k/\sqrt{E_X(k)})$ maximize the real quotient. For exact maximizers $\sqrt{E_X(k)}=o(s)$.
+\item At any other speed a noncompact maximizing sequence can only escape through a \emph{connected} punctured limit of positive genus. If $d_j$ are the successive gaps of the harmonic circle map at its punctures, then $K s\,\sigh(s)\sum_j d_j^2\ge1+\kappa$, for a positive spectral parameter $\kappa$ specified in Sec.~\ref{cusped}. This is a necessary condition. We do not establish existence of such an escape or classify the smooth maximizers.
+\end{enumerate}
+\end{thm}
+
+Sections~\ref{rate}--\ref{high} address large labels and the real optimization. Sections~\ref{tiny}--\ref{ring} treat the vanishing labels in the Hodge metric. Sections~\ref{cusped}--\ref{integer} treat positive finite energy, including the price of integer periods in closing a cusp pair. Section~\ref{finish} assembles the proof. Tests in Sec.~\ref{checks} check constants and selected examples independently of the compactness proof.
+\section{Rate, gauge and pressure}\label{rate}
+
+For a smooth closed tilt $\eta$, the cumulant $\Lambda_X(\eta)$ is the principal (largest real) eigenvalue of
+\[
+ K_\eta=\tfrac12\{\Delta+2\eta^\sharp\cdot\nabla+\diver\eta^\sharp+|\eta|^2\}.
+\]
+Here $\sharp$ raises the index with the given metric. The Stratonovich line integral gives this semigroup by local conjugation. Exact changes conjugate the operator globally. We use real principal eigenfunctions and $K_\eta^*=K_{-\eta}$. The large-deviation and convex dual descriptions follow from the homological diffusion framework~\cite{GM} or directly from the finite-dimensional differentiable cumulant. In our conventions
+\begin{equation}
+ G_X(h)=\max_{[\eta]}\{\ip{[\eta]}h-\Lambda_X(\eta)\}
+ =\tfrac12\min_{f,\omega}\int_X\left(|\dd f|^2+\frac{|\omega|^2}{f^2}\right).
+ \label{rateeq}
+\end{equation}
+The minimum uses $\int f^2=1$, $f>0$, and fluxes for $h$. Smooth trials suffice. We recall the proof because three different boundary conditions occur below.
+
+For any positive right eigenfunction $r$ and normalized compactly supported amplitude $f$ one has
+\begin{equation}
+ 2\Lambda_X(\eta)=\int|f(\eta+\dd\log r)-\dd f|^2-\int |\dd f|^2. \label{square}
+\end{equation}
+All squared one-form integrals include area. Integration by parts gives this identity. Completing the square with $\omega$ yields the upper estimate on the conjugate. The constant amplitude implies $\Lambda_X\ge \norm{[\eta]}_H^2/(2A)$ where $H$ denotes the Hodge norm, hence the dual maximum exists. Let $l$ be a positive left eigenfunction, $\int rl=1$. At the maximum put
+\begin{equation}
+ f=\sqrt{rl},\qquad b=\eta+\tfrac12\dd\log(r/l),\qquad
+ j=f^2 b^\sharp,\qquad \omega=\iota_j\dd V . \label{gauge}
+\end{equation}
+Subtracting and adding the two eigenfunction equations give
+$\diver j=0$ and $(\Delta+|b|^2)f=2\Lambda_X f$.
+The derivative of $\Lambda_X$ in a direction $\nu$ equals $\int\nu(j)\,\dd V$, by simplicity and differentiation against $l$. This gives the desired flux and equality. Another consequence, for \emph{any} smooth representative $a$ on a closed surface, is
+\begin{equation}
+ 2\Lambda_X(a)\le\sup_{u\ne0}
+ \frac{\int(|a|^2u^2-|\dd u|^2)}{\int u^2}. \label{sym}
+\end{equation}
+Test the real right eigenfunction against itself. The drift and divergence terms cancel. The gauge $b$ in \eqref{gauge} gives equality in \eqref{sym}. All the expressions in the numerator of \eqref{sym} and the squared one-form terms in \eqref{rateeq} are conformally invariant in two dimensions for fixed functions and forms.
+
+Writing $\omega=s\omega_1$ in \eqref{rateeq} proves monotonicity of $R_X(sk)$ in $s$. It is strict. A constant optimal amplitude would force $|b|$ constant and $b$ harmonic. A nonzero harmonic one-form has zeros on the compact surface. Testing the optimizer at the smaller speed at the larger speed therefore gives strict decrease. In particular, division by the content of a nonprimitive integral label can only help. Also $G_X(sh)$ is increasing for $s>0$ by even convexity. Thus for $u\ge s>0$
+\begin{equation}
+ (s/u)^2\sigh(s)\le\sigh(u)\le\sigh(s)\le1, \label{squeeze}
+\end{equation}
+so the envelope is continuous. We will get strict decrease of the envelope even in the remaining regime of unknown compactness. Smooth variation on a fixed compact surface implies continuity of the rate and of both norms, by uniform metric comparisons in the primal formulas (or elliptic perturbation for the rate).
+
+\paragraph{Two inputs from the geodesic flow.}
+Let $a$ be a cohomology class and $p_X(a)$ the unit speed geodesic-flow pressure of its evaluation on velocities. Write $\norm a_*$ for the comass. We use
+\begin{equation}
+ 2\Lambda_X(a)=p_X(a)(p_X(a)-1),\quad
+ p_X(a)\ge\max(1,\norm a_*),\quad
+ p_X(t a)=t+o(1)\quad(t\to\infty,\ \norm a_*=1) . \label{pressure}
+\end{equation}
+The first identity, with the factor $1/2$ for Brownian time, is Anantharaman's Remark 4.3.12~\cite{An}. The pressure bound tests the symmetric measure of maximal entropy and periodic measures. Indeed $\norm a_*$ equals the supremum of the period divided by length over oriented closed geodesics. To see the converse to the immediate bound, if the period inequalities hold with constant one, assign the periods of $a$ as values on a deck orbit in the universal cover. This function is $1$-Lipschitz. The infimum of its cones of slope one is an equivariant extension. Its differential is a weak representative of norm at most one, smoothable with arbitrarily small loss by local convolution and a partition of unity applied to the potential difference from a smooth representative. This description will also be useful at cusps. The last assertion in \eqref{pressure} is Gong and Jin, Proposition 4.2~\cite{GJ}, using zero entropy at the extremal rotation. Their norm on cohomology is our $\norm{\cdot}_*$. Only a single fixed surface and a single supporting class will require this limit.
+
+Put $v=sL_X(h)$ and define
+\begin{equation}
+ U(v)=
+ \begin{cases}2v,&0\le v\le1/2,\\
+ (v+1/2)^2,&v\ge1/2.
+ \end{cases}
+ \qquad v^2\le 2G_X(sh)\le U(v)\le v^2+2v .
+ \label{unif}
+\end{equation}
+The lower bound follows by pairing with a unit comass form in \eqref{rateeq} and applying Cauchy--Schwarz. For the upper bound maximize $2tv-\max(0,t(t-1))$ over $t\ge0$. For any fixed unit comass $a$ and arbitrary labels and speeds on that fixed surface, put $z=s\ip a h$. Then
+\begin{equation}
+ 2G_X(sh)\ge (z+1/2)^2-o(z)\qquad (z\to+\infty). \label{one}
+\end{equation}
+Use the tilt $(z+1/2)a$. In particular at a fixed nonzero label the linear correction to $2G$ is precisely $s L_X(h)+o(s)$. Replacing the last pressure estimate by a uniform statement on degenerating surfaces would require additional justification. It is not used that way here.
+\section{The real maximum and high speeds}\label{high}
+
+\begin{lem}\label{S}
+A sequence maximizing $S_g$ has no pinching subsequence. Its Hodge-normalized limit labels maximize $S_g$, and none of these labels is a real multiple of an integral class.
+\end{lem}
+
+\begin{proof}
+Suppose $X_n$ degenerates. By Deligne--Mumford compactness~\cite[Theorem A.4]{RT}, pass to smooth convergence on compact parts of a finite union of punctured finite-area surfaces $Y_i$ of total area $A$. Every component has a cusp. Choose harmonic fluxes $\beta_n$ of energy one for a maximizing sequence and smooth forms $\alpha_n$ of pointwise norm at most one pairing to $\sqrt{A S_g}+o(1)$. This follows from the comass description, scaling the approximants if necessary. On compacta $\beta_n$ converge smoothly on a subsequence by interior estimates. The closed $\alpha_n$ have weak-star limits $\alpha_i$ of norm at most one. For the limiting harmonic forms $\beta_i$,
+\begin{equation}
+ \sum_i\int_{Y_i}|\beta_i|^2\le1,\qquad
+ \sum_i\int_{Y_i}\alpha_i\wedge\beta_i=\sqrt{A S_g}. \label{pair}
+\end{equation}
+Indeed the pairing outside a compact exhaustion has absolute value bounded by the square root of the omitted area in the limit. Finite-energy harmonic forms extend smoothly to the filled surfaces, by conformal invariance and the Laurent series on each punctured disk. This also proves the period around a cusp is zero. For $\alpha_i$ the period vanishes by its norm bound on shrinking circles. Weak forms here have locally Lipschitz potentials by the Poincar\'e lemma.
+
+We can make each $\alpha_i$ compactly supported without changing its norm bound or the pairing. On a cusp it is the differential of a single-valued $1$-Lipschitz function for the intrinsic cusp metric. Take values at a fixed horocycle and prescribe a common constant for all points deeper than a sufficiently large distance, then extend in that half cusp by the infimum of cones. The compatibility follows from bounded oscillation on the horocycle. The replaced potential differs from the old one by at most a constant plus distance. Stokes' formula on truncations and smoothness of $\beta_i$ in disk coordinates give zero change in the pairing. Equivalently use a cutoff at height $Y$ in the metric $y^{-2}(\dd x^2+\dd y^2)$, $x\in\R/\Z$, and let $Y\to\infty$.
+
+We use the following consequence of the plumbing expansion~\cite[Theorem 4]{OW}. Choose the plumbing disks beyond all fixed compact supports, with coordinates $z=\exp(2\pi\ii(x+\ii y))$. Identify opposite disks by $zz'=q$ with $|q|=\exp(-2\pi/w)$. For simultaneous equal openings $w\downarrow0$, on those compact sets the new squared line element exceeds the old one by a factor at least $1+c w^2$. Indeed the coefficient is $(\pi^2/3)$ times the sum of the weight-two Eisenstein series at the opened cusps on the component, strictly positive there. All other components contribute zero to that coefficient. The remainder is $O(w^3)$. Only the hyperbolic metric changes on these sets.
+
+Cut each $\beta_i$ to zero using a cutoff on its local primitive (made zero at the puncture) in disk radius $|q|^{1/4}$ to $2|q|^{1/4}$. This is done on the two separate sides of the annulus and costs $O(|q|^{1/2})$ in squared energy. The form extends by zero. So do the compactly supported $\alpha_i$, now of new comass at most $(1+c w^2)^{-1/2}$. The weak norm estimate is enough by local smoothing as in Sec.~\ref{rate}. Their pairing is unchanged. The new Hodge energy is at most the trial energy. We obtain a quotient at least
+\[
+ S_g\frac{1+c w^2}{1+O(\exp(-\pi/w))}>S_g .
+\]
+This contradiction proves compactness in moduli. Normalized labels over the resulting compact sets are themselves precompact. Norm continuity proves existence. Also $S_g>0$ by any single class, and $S_g<1$ since $L\le\int|\beta|<\sqrt{A E}$ for each nonzero harmonic flux $\beta$.
+
+Finally a contact $L_X(h)=\sqrt{A S_g E_X(h)}$ forces all supporting linear forms of $L_X$ at $h$ to equal the derivative of the smooth majorant. At a nonzero rational ray this contradicts Massart--Sorrentino~\cite[Corollary 1]{MS}. For clarity, the kinetic Lagrangian has Mather function $\tfrac12 L_X^2$. The lower bound follows by integrating comass tests and Cauchy--Schwarz against invariant probabilities. At integral classes one gets equality by a minimizing geodesic multicurve~\cite{MM}, traversing its components at common speed with weights proportional to their lengths with multiplicities. Homogeneity and continuity give the identity everywhere. Nonzero rational rays are $1$-irrational in their terminology. They are nonsingular since the dual critical value is strictly positive, excluding rest points from the minimizing set. Genus at least two excludes a torus foliation. Their subdifferential has dimension at least $g$.
+\end{proof}
+
+\paragraph{Rounding a real contact.}
+Fix a maximizing pair $(X,h)$, $E_X(h)=1$. Write $\langle\!\langle\cdot,\cdot\rangle\!\rangle$ for the Hodge product on labels. Its comass-one support $a$ satisfies
+$\ip a k=\sqrt{A S_g}\langle\!\langle h,k\rangle\!\rangle$ by contact. For any large $q$ round $qh$ in an integral basis to $k=qh+e$ with $E_X(e)\le C$. Completing a square gives
+\begin{equation}
+ 0\le A S_g E_X(k)-\ip a k^2\le A S_g C .
+ \label{round}
+\end{equation}
+For fixed $s$ and $q\to\infty$, \eqref{one} gains a positive term of order $sq$ against this loss of order $s^2$. This proves $\sigh(s)>S_g$ since division by the content only improves the ratio. We give a stronger asymptotic by recurrence. For every fixed $\epsilon>0$ the positive integers $q$ for which $qh$ lies within $\epsilon$ of the lattice in Hodge norm have bounded gaps. Indeed the orbit closure of $h$ on the label torus is a compact group (pigeonhole gives positive returns to zero and hence the inverse in the closure). Finitely many translates of the $\epsilon$-ball by nonnegative iterates cover it. Take $M\ge1$ arbitrary and $\epsilon^2\le 1/(8M\sqrt{A S_g})$. For every sufficiently large $s$, choose such a $q$ in $[s/M,2s/M]$ and an integral $k$ with $\sqrt{E_X(e)}\le\epsilon$. In \eqref{round} use $C=\epsilon^2$. The gain from \eqref{one} is at least $s\sqrt{A S_g}\,q/2$ for large $s$, and the rounding loss is at most $s^2\sqrt{A S_g}/(8M)$. Dividing by $A s^2 E_X(k)$ gives $\sigh(s)-S_g\ge c_g M/s^2$ with $c_g$ independent of $M$. The required lower limit follows since the onset may depend on $M$.
+
+There is also a power estimate along a subsequence. Rescale $h$ so that one integral coordinate equals one. Simultaneous Dirichlet approximation in the remaining $d=2g-1$ coordinates gives an unbounded sequence of integers $q$ and errors $O_g(q^{-1/d})$ for this fixed pair, since the ray is irrational. This follows by placing $N^d+1$ iterates in $N^d$ grid boxes and taking differences. Undo the fixed rescaling in \eqref{round} and choose $s=c q^{1+2/d}$ with sufficiently small fixed $c>0$. The same gain dominates the loss, giving
+\begin{equation}
+ \limsup_{s\to\infty}s^{\,2-2/(2g+1)}(\sigh(s)-S_g)>0 . \label{subseq}
+\end{equation}
+
+\paragraph{Uniformity at the two ends of the label range.}
+By \eqref{unif}, for all labels
+\begin{equation}
+ 0\le R_X(sk)-\frac{L_X(k)^2}{A E_X(k)}
+ \le\frac{2L_X(k)}{s A E_X(k)}
+ \le\frac{2}{s\sqrt{A E_X(k)}}. \label{debt}
+\end{equation}
+At small energy we prove $L_X(k)\le C_g E_X(k)$ next. Consequently the first error bound is $O_g(1/s)$ uniformly on all nonzero integer labels. Along $s\to\infty$ every near-maximizer must therefore approach the real maximum. By Lemma~\ref{S} surfaces stay compact and energies must diverge, since bounded integral labels on a compact part take only finitely many values in bounded marking charts. Using the last bound of \eqref{debt} again on $o(1/s)$-near-maximizers proves the little-oh in Theorem~\ref{all}. For exact maximizers the same inequality and $s^2(\sigh(s)-S_g)\to\infty$ give $\sqrt{E_X(k)}=o(s)$. This also gives a fixed compact part of moduli and $s_0(g)$ containing all sufficiently close maximizing sequences for $s\ge s_0(g)$, by the same contradiction. For each such fixed $s$, \eqref{debt} and $\sigh(s)>S_g$ exclude unbounded energies. Thus the surface-label pairs are precompact and the maximum exists.
+\section{Vanishing energy and the sharp graph value}\label{tiny}
+
+Consider any sequence with $E=E_X(k)\to0$ and nonzero integral $k$. It degenerates since the Hodge lattice has a positive minimum on compact sets. Pass to a Deligne--Mumford subsequence and take only the collars whose core lengths $\ell_e$ go to zero. Cut at a fixed small circumference $c$ on each side. The compact pieces $K_v$ converge smoothly, have punctured limits of area at least $2\pi$ each, and there are at most $K$ of them. In the standard collar metric~\cite{RT}
+\begin{equation}
+ \dd r^2+\ell_e^2\cosh^2r\,\dd\theta^2
+ =\rho_e^2(\dd y^2+\dd\theta^2),\qquad
+ \rho_e=\ell_e\sec(\ell_e y),\quad
+ |y|\le D_e/2,\quad \theta\in\R/\Z ,
+ \label{col}
+\end{equation}
+where $D_e=2\arccos(\ell_e/c)/\ell_e$, $w_e=D_e^{-1}\sim\ell_e/\pi$. Write $u=1/2+w_e y\in[0,1]$. The area weight with respect to $\dd u\,\dd\theta$ is bounded above by $Cw_e/(w_e+\min(u,1-u))^2$ and below by a fixed positive multiple of the same quantity. Each half collar has area $\sqrt{c^2-\ell_e^2}$.
+
+\paragraph{Periods and powers.}
+For the harmonic flux $\beta$, all periods on compact pieces vanish by integrality and the local $O(\sqrt E)$ estimates. The latter follow on the fixed larger compact pieces from the mean-value bound for holomorphic differentials. Hence $\beta=\dd f_v$ there, with $\norm{f_v}_\infty=O(\sqrt E)$ after choosing constants. Its collar periods also vanish, so $\beta=\dd U_e$ in each collar. Orient the collar so the increment $d_e$ of the angular mean of $U_e$ is nonnegative. That mean is linear in $u$. Write $i_e=w_e d_e$ for the total outward flux at the starting vertex. These $i_e$ form a circulation by harmonicity. Let $b_e$ be the terminal minus initial values of the constants $U_e-f_v$ on the shores. Then
+\begin{equation}
+ b_e=d_e+O(\sqrt E),\qquad
+ \sum_e w_e d_e^2\le E,\qquad
+ E=\sum_e i_e b_e,\qquad
+ \sum_e w_e d_e^2=E(1+o(1)).
+ \label{powers}
+\end{equation}
+The inequality is the mean-mode energy. The equality follows by integrating by parts on all pieces and collars. Their boundary terms combine into the stated products. The last relation uses $\sum i_e\le\sqrt{E\sum w_e}$ and $\sum w_e=o(1)$. This is the graph construction of Ref.~\cite{base}, restricted here to the shrinking edges. Any purely transverse form on each collar of total increment $b_e$, zero on the other pieces, represents $k$. Indeed one can subtract it from $\beta$ and glue the primitives using the common boundary constants at the two ends of each modified collar.
+
+\paragraph{Why small integer classes have small stable length.}
+We first record the bound promised in Sec.~\ref{high}. The circle-valued primitive of $\beta$ exists since the flux has integral periods. The images of the pieces are contained in arcs of total length $O(\sqrt E)$. Include also the projected intervals between the two lifted endpoint means of each collar with $d_e<1/(4(3g-3))$, and the intervals of size $O(\sqrt E)$ needed to include both boundary traces. The total length is less than one for sufficiently small $E$. Cut the circle at an omitted value. Use the real branch given by that cut on each piece. Increments of the collar constants now become integers $b'_e$, zero on all the included collars and at most $d_e+2$ in absolute value on the others. Indeed they count the cut levels between the two shore means, which are each on the same branch as their corresponding boundary trace. Changing vertex lifts has no effect on the class. Represent the flux by these signed multiplicities on the core curves, or by transverse forms concentrating there. Thus
+\[
+ L_X(k)\le\sum_e\ell_e|b'_e|
+ \le C_g\sum_e w_e d_e^2\le C_g E .
+\]
+The constant in the last two inequalities depends only on genus once the sequence is far enough along. If no uniform bound existed as $E\downarrow0$, a contradicting sequence would have such a subsequence.
+
+\paragraph{The scalar interval problem.}
+Write $C_t(u)=\cos(t(u-1/2))/\cos(t/2)$. For real $x\ge0$,
+\begin{align}
+ \min_{f(0)=f(1)=1,\ f>0}
+ \left\{\int_0^1 |f'|^2+\frac{x^2}{\int_0^1 f^2}\right\}
+ &=\Phi(x),&
+ f&=C_t,\qquad x=t\int_0^1 C_t^2 . \label{cell}
+\end{align}
+Indeed the scalar fraction is the supremum of $2tx-t^2\int f^2$. The Dirichlet inequality with constant $\pi^2$ and integration by parts minimize $\int (f'^2-t^2f^2)$ uniquely at $C_t$ for $0\le t<\pi$, giving $-P_0(t)$. The displayed relation for $x$ makes the saddle exact. The square of the total increment divided by integrated density is essential here. The minimizing current profile is proportional to $f^2$.
+
+For later use, $F$ decreases strictly from $1$ to $0$ and $H(x)=\Phi(x)/x$, continued by $H(0)=0$, is strictly concave. Indeed $x^3 F'=2(P_0-tx)<0$ since $y>\sin y\cos y$ for $y=t/2>0$, and $H'=P_0/x^2$. The sign of $H''$ is the sign of $(P_0')^2-2P_0 P_0''$. After multiplication by $\cos^4 y/4$ the opposite difference is
+\begin{equation}
+ 4 y^2\sin^2 y-(y-\sin y\cos y)^2>0 . \label{concave}
+\end{equation}
+Use $y-\sin y\cos y=2\int_0^y\sin^2 z\,\dd z<2y\sin y$. Expansion at zero and $t\uparrow\pi$ give $F(x)=1-x^2/12+O(x^4)$ and $F(x)\sim2\pi/x$ respectively.
+
+\paragraph{Upper bound for arbitrary collapsing sequences.}
+At fixed $s$ take the amplitude before normalization to be one on the compact pieces and $C_{t_e}$ on collar $e$ for $x_e=A s d_e$. Write $J_e=\int_0^1 C_{t_e}^2$. Take trial flux $s b_e C_{t_e}^2\,\dd u/J_e$ on the collar. Endpoint traces give a continuous amplitude, and the radial flux is closed in distributions. Smooth approximation in energy is legitimate for each fixed surface by interpolating the amplitudes near the shores and smoothing the transverse profiles with their increments fixed. The squared mass $M$ before normalization satisfies
+\[
+ 0\le M-A\le C_s\sum_e w_e(1+|\log w_e|)d_e=o(1).
+\]
+In fact $0\le C_t^2-1\le Cx\min(u,1-u)$ by the derivative bound from \eqref{cell}, and one applies Cauchy--Schwarz to \eqref{powers}. The normalized trial gives
+\begin{align}
+ 2G_X(sk)&\le
+ \sum_e w_e\left\{\frac{1}{M}\int_0^1 (C_{t_e}')^2+
+ \frac{M s^2 b_e^2}{J_e}\right\}
+ =\frac{1}{A}\sum_e w_e\Phi(A s d_e)+o(E). \label{smallupper}
+\end{align}
+Here $\sum w_e(b_e-d_e)^2=O(E\sum w_e)=o(E)$, $J_e\ge1$, and $\Phi(x)\le x^2$. This handles arbitrarily large individual increments.
+
+Decompose the nonnegative circulation as a sum of directed simple cycles with nonnegative weights $\lambda_C$, removing a least edge flow at each step. Loops and parallel edges are allowed. A cycle of length $m\le K$ has $D_C=\sum_{e\in C} d_e$ within $O(\sqrt E)$ of the integer $\sum_{e\in C}b_e$, by the flux period around the corresponding loop. If that integer vanishes, every $d_e$ on it is $O(\sqrt E)$, and all such cycles together contribute at most $O(E\sum w_e)=o(E)$ to the power. On a positive cycle Jensen's inequality gives
+\begin{equation}
+ \frac{\sum_{e\in C} H(A s d_e)}{A s D_C}
+ \le F(A s D_C/m)\le F(2\pi s)+o(1). \label{cycle}
+\end{equation}
+Indeed $D_C\ge1-O(\sqrt E)$. Sum with weights $\lambda_C D_C$ and use $\sum\lambda_C D_C=\sum w_e d_e^2$. Equations~\eqref{smallupper}--\eqref{cycle} prove the claimed upper limit. Equality requires asymptotically all power on length-$K$ cycles of period one, with increments tending to $1/K$ on any such cycle carrying a positive fraction. This follows from strict decrease and strict concavity, passing to subsequences on a fixed finite graph.
+\section{Opening a cycle beats its limit}\label{ring}
+
+Here is a finite construction. Use $K$ hyperbolic pairs of pants as vertices of an oriented ring. For $K=2$ use two distinct ring edges. Pair their remaining cuffs by a matching. Give all ring edges the same small core length $\ell$ and all matching edges core length $\ell^3$, with arbitrary fixed twists in turns. Use the collars \eqref{col} with $w=1/D$ on the ring and $w'=O(w^3)$ on the matching. The compact parts of the pants have uniformly bounded geometry, as follows also from convergence to truncated three-punctured spheres.
+
+\paragraph{The integral constraint.}
+The additional cuffs can short-circuit a long ring. A transverse period of $1/K$ on every ring edge and zero on every extra edge need not give an integer class. Use the transverse form of increment $1$ on one ring edge alone and zero on the other edges. This is primitive since the whole oriented ring pairs with it once. After adding vertex differences one can give the ring edges increment $1/K$ and the matching edges bounded increments equal to differences of vertex potentials. Constant profiles in $u$ on each edge, approximated by smooth transverse forms, give
+\begin{equation}
+ E_X(k)\le w/K+O(w^3). \label{ringE}
+\end{equation}
+The quotient graph records the periods of every crossed collar, including the additional short cycles.
+
+For fixed $0<t<\pi$, use a closed tilt $\eta$ equal to $tw\,\dd\theta$ along each oriented ring edge with sign chosen to give $\ip{[\eta]}k=tw$, zero on matching edges, and $O_t(w)$ in smooth norms on the compact pieces. Such forms extend since the oriented boundary periods sum to zero on each pair of pants. For example choose a generator with the required periods in a fixed compact model and correct by exact forms near its boundary. We prove
+\begin{equation}
+ 2\Lambda_X(\eta)
+ \le\frac{w P_0(t)}{2\pi}-c_t w^2\log(1/w)+O_t(w^2),\qquad c_t>0 . \label{ringlambda}
+\end{equation}
+The logarithm will be important. Keeping just an error of order $o(w)$ would give sharpness of the boundary value but would leave open its possible optimality.
+
+\paragraph{Reduction to shore means.}
+Set $Q(u)=\int(|\eta|^2 u^2-|\dd u|^2)$ for an arbitrary real $H^1$ function (in this paragraph the argument of $Q$ denotes a function on the surface). Denote the function henceforth by $U$. Let $a_v$ be its mean over the compact piece of vertex $v$, $N=\sum a_v^2$, and $D_0$ the sum of gradient energies on those pieces. The trace and Poincar\'e inequalities on these fixed compact models bound the sum of squared differences of the shore means from their adjacent $a_v$ by $C D_0$. The sum of the contributions to $Q$ from the compact pieces is at most $C_t w^2 N-D_0/2$ for small $w$. On a matching edge the contribution is nonpositive. On the ring every nonconstant angular mode also has nonpositive contribution since $tw<2\pi$.
+
+On a ring edge let $p,q$ be the actual shore means. The angular mean is
+\[
+ U_0(u)=J_{pq}(u)+z(u),\qquad
+ J_{pq}=\frac{p\sin(t(1-u))+q\sin(tu)}{\sin t},\quad z(0)=z(1)=0 .
+\]
+Completing the square shows that its contribution to $Q$ is at most
+\begin{equation}
+ w\left[t\tan(t/2)(p^2+q^2)-\frac{t}{\sin t}(p-q)^2\right]
+ - w(1-t^2/\pi^2)\int_0^1 |z'|^2. \label{shore}
+\end{equation}
+Set $D_1=w\sum\int |z'|^2$, $D_2=w\sum_{\rm ring}(a_v-a_{v'})^2$. Replacing the shore means by $a_v,a_{v'}$ costs $O_t(w\sqrt{ND_0}+w D_0)$ by the trace bound. Absorbing this into the compact gradient penalty gives
+\begin{equation}
+ Q(U)\le (wP_0(t)+C_t w^2)N-c_t'(D_0+D_1+D_2). \label{Qbound}
+\end{equation}
+
+\paragraph{Restoring the mass, including its first variation.}
+Let $M(U)=\int U^2$. On each compact piece use Jensen. For any incident collar with conductance $b\in\{w,w'\}$ the half-collar weight in the unit coordinate from that vertex is exactly
+\[
+ m_b(u)=\frac{\ell_b^2}{b}\csc^2\big(\arcsin(\ell_b/c)+(\ell_b/b)u\big),\qquad 0\le u\le1/2 .
+\]
+It has integral $c+O(b^2)$, first moment $b\log(1/b)+O(b)$, second moment $O(b)$, and half moment $O(\sqrt b)$. For the first moment expand $\csc^2 z=z^{-2}+O(1)$ on $(0,\pi/2]$ and integrate $bu/(u+b\arcsin(\ell_b/c)/\ell_b)^2$. On matching halves, the lower bound on the mass follows by writing $U_0=p+(U_0-p)$ from that shore. With gradient energy $D'$ on that half, $|U_0-p|\le\sqrt{uD'/w'}$. Hence its mass is at least $c p^2-O((w')^2 p^2+|p|\sqrt{D'})$. Retain the negative matching energy $-D_3$ in \eqref{Qbound}, where $D_3$ sums those gradient energies.
+
+On each ring half use $U_0^2\ge J_{pq}^2-2|J_{pq}z|$. The half moment gives a total $z$ error $O_t(\sqrt{(N+D_0)D_1})$. Taylor expansion at zero gives
+\[
+ J_{pq}^2=p^2+2p\left[t\tan(t/2)p+\frac{t}{\sin t}(q-p)\right]u+O_t((p^2+q^2)u^2).
+\]
+Summing both endpoints of each ring edge yields a logarithmic coefficient $P_0(t)(p^2+q^2)-2t(p-q)^2/\sin t$. Add the matching and compact masses. Each pant has area $2\pi$ when its incident half collars are included. Writing $D=D_0+D_1+D_2+D_3$, the bounds imply
+\begin{align}
+ M(U)\ &\ge [2\pi+2P_0(t) w\log(1/w)-C_t w]N
+ - C_t\big(\sqrt{ND}+D+D_2\log(1/w)\big). \label{mass}
+\end{align}
+Indeed shore replacements cost $O_t(\sqrt{ND_0}+D_0)$, and the adverse squared differences are bounded by $C(D_2/w+D_0)$. For $\mu$ of order $w$, the mixed term in $Q-\mu M$ is absorbed at cost $O_t(w^2 N)$ and the terms $O_t(w|\log w|D)$ by the strict penalty. Taking
+\[
+ \mu=\frac{wP_0(t)}{2\pi}
+ -\frac{P_0(t)^2}{4\pi^2} w^2\log(1/w)
+\]
+leaves strictly negative logarithmic coefficient for $N$. Hence $Q-\mu M\le0$ for small $w$. This proves \eqref{ringlambda} by \eqref{sym}. The factor $1/4$ spends only half the available logarithmic improvement.
+
+\paragraph{Conclusion.}
+Testing the tilt in \eqref{rateeq}, using \eqref{ringE} and then choosing $t$ by $x=2\pi s$ in \eqref{cell}, gives
+\begin{equation}
+ R_X(sk)\ge F(2\pi s)+\frac{P_0(t)^2}{8\pi^3s^2} w\log(1/w)-O_{g,s}(w).
+ \label{improve}
+\end{equation}
+For each fixed $s>0$ the second term wins eventually. The construction and \eqref{smallupper} give the exact sharp limiting value, its strict separation from the envelope, and $\sigh(s)\to1$ as $s\downarrow0$. No uniform opening size in $s$ is needed.
+\section{The finite positive energy boundary problem}\label{cusped}
+
+Let $X_n$ degenerate and assume $0<c_1\le E_n=E_{X_n}(k_n)\le c_2$. Pass to a subsequence with $E_n\to E_*$. Every angular period on a shrinking collar is eventually zero by the energy bound $D_e$ times the squared period. The harmonic fluxes converge smoothly on compact parts of each limiting component $Y_i$ to harmonic forms $\beta_i$, after passage to a subsequence. They extend across filled punctures as in Lemma~\ref{S}. Periods on a fixed handle basis are integers and stabilize, so $\beta_i$ represents an integral label $k_i$ on the filling. Set
+\begin{equation}
+ E_0=\sum_i\int_{Y_i}|\beta_i|^2\le E_* .
+ \label{energy0}
+\end{equation}
+Keep even the components where $k_i=0$. The area in the comparison denominator is still $A$.
+
+\paragraph{The dual problem on components.}
+Use only tilts from the filled cohomology, represented in a fixed finite-dimensional smooth space of closed forms supported in a common compact set on each $Y_i$. To obtain these representatives, cut local primitives to zero around each puncture. At a given $s$ let
+\begin{equation}
+ \lambda_i(a)=\lim_{T\to\infty}\lambda_{i,T}(a),\qquad
+ \G_Y(s)=\max_{(a_i)}
+ \left\{s\sum_i\ip{a_i}{k_i}-\max_i\lambda_i(a_i)\right\}.
+ \label{cusprate}
+\end{equation}
+Here $\lambda_{i,T}$ is the principal Dirichlet eigenvalue of $K_a$ on the component cut at height $T$ in each period-one cusp. We identify forms and their classes when specifying a tilt. The common subtraction in \eqref{cusprate} is essential. Occupation mass can move between components.
+
+We give details of the exhaustion argument. On a compact truncation, uniform ellipticity, the positive compact Dirichlet heat operator and the boundary point lemma give simple positive right and left eigenfunctions vanishing simply at the boundary. The eigenvalue is real, convex in the cohomology parameters by H\"older applied to the killed tilted semigroup, differentiable by simple eigenvalue perturbation, and increasing in the domain by positive comparison. The upper bound in \eqref{sym} remains valid with zero boundary data, and in particular is bounded above on compact tilt sets, independently of $T$. At zero tilt the limit is zero by cutoffs of the constant function with vanishing Dirichlet energy in the cusps.
+
+Uniformly for large $T$, $\lambda_{i,T}(a)\ge c|a|^2-C$ in any fixed coordinate norm. Indeed use \eqref{square} with a compact amplitude constant on a core carrying compactly supported representatives of all dual periods. Cauchy--Schwarz there bounds the square term below by $c|a|^2$, since exact changes pair to zero. With normalized amplitudes tending to the positive constant on compacta, constant on this same core, and gradient cost tending to zero, one gets $\lambda_i(a)\ge c'|a|^2$. The finite convex limits are continuous and convergence is uniform on compact sets. If the cohomology space is zero the estimates are interpreted at zero.
+
+Let $\G_T(s)$ be \eqref{cusprate} with Dirichlet eigenvalues. Coercivity gives bounded maximizing tilts, and $\G_T(s)\to\G_Y(s)$. If at least one $k_i\ne0$, every limiting maximizer has common maximum $\lambda>0$. To justify this last point, $\lambda_i(a)\le C |a|^2$ by \eqref{sym}, so testing a small tilt of positive pairing gives positive objective. At zero tilt the objective is zero. Hence a nonzero component of the maximizing tilt is necessary and its limiting eigenvalue is positive.
+
+At a Dirichlet maximum there exist weights $p_i\ge0$ summing to one, supported on the active components with the largest eigenvalue, such that
+\begin{equation}
+ s k_i=p_i\,\dd\lambda_{i,T}(a_i) \qquad\text{for all }i.
+ \label{balance}
+\end{equation}
+This is the subgradient rule for a finite maximum of smooth convex functions in separate variables. In particular every nonzero label is active. As $T\to\infty$ the weights there are bounded below by a positive constant, since convexity and local uniform bounds give locally bounded derivatives. Components with zero label may be assigned tilt zero in the limiting dual problem.
+
+Use \eqref{gauge} on each active component with $\int r_i l_i=p_i$. Inactive components have zero mass and zero flux. The gradient identity \eqref{balance} ensures the fluxes represent $s k_i$ by pairing with compactly supported closed forms. The ratio $r_i/l_i$ extends smoothly and positively through the boundary by simple vanishing. Thus the flux vanishes quadratically, the amplitude linearly, and extensions by zero give trials of total mass one and total cost exactly $\G_T(s)$, with $0/0$ interpreted as zero in the current term. In deriving equality by integration by parts, the extra boundary terms vanish. For any smaller or larger speed $u$ the scaled flux with unchanged amplitude bounds $\G_Y(u)$ from above by its trial cost. To verify this, apply \eqref{square} on a still larger truncation, then let its boundary go to infinity. Pairing with globally exact changes is zero. If every $k_i=0$, take zero flux and compact cutoffs approaching constant amplitudes, giving $\G_Y(s)=0$.
+
+\paragraph{Positive eigenfunctions on a punctured component.}
+On an active component pass to a subsequence of the optimal Dirichlet tilts, and denote their limit by $a_i$. Normalize the corresponding right and left eigenfunctions separately to one at a fixed interior point. Interior Harnack and elliptic estimates give smooth convergence on compacta to positive functions $r_i,l_i$ with eigenvalue $\lambda$ for $K_{\pm a_i}$. Write
+\[
+ \kappa(\kappa+1)=2\lambda,\qquad \kappa>0.
+\]
+In a cusp the tilts vanish. There the Dirichlet eigenfunctions are bounded by $C y^{-\kappa_T}$, $\kappa_T(\kappa_T+1)=2\lambda_{i,T}$, by comparison with this positive zero mode starting on a fixed horocycle. For large $T$, $\kappa_T\ge\kappa/2$. Hence their products have no escaping mass and normalization to any positive limiting weight is harmless. The limiting functions on each cusp have the expansions
+\begin{equation}
+ r_i=c_r y^{-\kappa}+O(\ee^{-c y}),\qquad
+ l_i=c_l y^{-\kappa}+O(\ee^{-c y}),\qquad c_r,c_l>0 . \label{tails}
+\end{equation}
+The estimates hold with derivatives of any fixed order, possibly decreasing $c>0$. Indeed the mean solves $v''=2\lambda v/y^2$ and decays. Each nonzero Fourier coefficient solves $v''=((2\pi n)^2+2\lambda/y^2)v$ and is bounded by its initial modulus times $\exp(-2\pi|n|(y-y_0))$ by one-dimensional comparison. Differentiating the equation or local elliptic estimates give the derivative bounds. Positivity of the mean ensures the leading constants. Consequently $b_i=a_i+\frac12\dd\log(r_i/l_i)$ is exponentially small in cusp coordinates and $f_i=\sqrt{r_i l_i}$ solves
+\begin{equation}
+ (-\Delta+2\lambda-|b_i|^2) f_i=0,\qquad
+ f_i=c_f y^{-\kappa}+O(\ee^{-c y}).
+ \label{ground}
+\end{equation}
+In particular its gradient has strictly positive integral on some fixed compact subset. These arguments use only Dirichlet exhaustion, without assuming differentiability of a spectral edge on a noncompact surface.
+
+\paragraph{Cost comparison from above.}
+We claim
+\begin{equation}
+ \limsup_n G_{X_n}(s k_n)\le\G_Y(s).
+ \label{upperY}
+\end{equation}
+Fix $T$ first. Transport the compact Dirichlet trials by the convergence embeddings. Smooth metric convergence preserves their mass and cost in the limit. Their periods around shrinking curves are zero. The residual closed form obtained by subtracting these fluxes from $s$ times the harmonic flux is exact on each piece (including the truncated cusp portions) and each collar. It is represented by transverse increments $B_e$ in the middle of the shrinking collars. As in \eqref{powers}, $|B_e|\le C_T+C\sqrt{D_e}$ since the primitives on the fixed pieces are bounded after constants are chosen, and the change in the angular mean across the collar is bounded by Cauchy--Schwarz. This argument allows arbitrarily large changes in twist since the angular periods are zero. More explicitly, the supported fluxes may extend into the outer parts of the collars, in which case use a smaller fixed circumference depending on $T$ so their supports lie outside. The primitive constants on each shore then give the increments.
+
+A flux of increment $B_e$ supported in $|r|<1$ has squared norm at most $C\ell_e B_e^2$ by using a fixed radial bump times $\dd r$. Choose a smooth amplitude of squared mass $m_e=\sqrt{\ell_e}$, comparable to $\sqrt{m_e/\ell_e}$ on this support and zero outside $|r|<2$. Its gradient energy is $O(m_e)$ and its current cost $O(\ell_e^2 B_e^2/m_e)=O_T(\sqrt{\ell_e})$. Add these disjoint trials and renormalize. To pass from zero sets to admissible smooth trials, first replace the squared amplitude by itself plus a positive constant, then smooth its square root in $H^1$ and uniformly. Smooth the flux in its class by approximating the potential of the difference from any smooth representative in $H^1$. For the positive lower bound on the amplitude the cost converges, and the constant may then tend to zero by dominated convergence. This proves \eqref{upperY} after $T\to\infty$. In particular, if $E_0=0$ the positive energy sequence has limiting ratio zero.
+
+\paragraph{Strict change with speed on the boundary.}
+If $E_0>0$, for $0<s<u$ we have
+\begin{equation}
+ \frac{\G_Y(s)}{s^2}>\frac{\G_Y(u)}{u^2}. \label{strictY}
+\end{equation}
+Indeed scale the compact Dirichlet trial at $s$ to $u$ as above. Its gradient energy is bounded below along a subsequence by a positive constant from \eqref{tails}, the positive limiting weight and compact convergence on any active nonzero label. Dividing by the squared speeds retains a strictly positive gain before passing to the limit.
+\section{Opening punctures at positive spectral parameter}\label{opening}
+
+This section provides the lower comparison needed to test a putative escaping optimum. The surface may be chosen anew. It need only have the prescribed genus. We are free to re-pair cusps so that the graph of the resulting components is connected. All openings below have the plumbing coordinates of Lemma~\ref{S}, with parameters $w_e=w$ or $w_e=w^4$. The radius is $|q_e|=\exp(-2\pi/w_e)$. Thus $w_e$ here measures inverse full coordinate length. It agrees to leading order with the conductance convention of \eqref{col}. Call the first group of pairs the principal pairs. Each active component will be incident to at least one such pair.
+
+\begin{lem}[Spectral comparison]\label{open}
+Assume $E_0>0$. Choose a maximizing collection of component tilts as obtained by exhaustion in Sec.~\ref{cusped}. On inactive zero-label components use zero tilt. Denote the common maximum by $\lambda>0$ and write $\kappa(\kappa+1)=2\lambda$. Construct the tilt $a^0$ on the plumbed closed surface $X_w$ as follows. On each side use the optimal gauge $b_i$ cut to zero far up the cusp as specified below. Thus the periods of $a^0$ on paths crossing new necks are free real parameters. Then, with $c>0$ depending on the data,
+\begin{equation}
+ \Lambda_{X_w}(a^0)\le\lambda-cw^2 . \label{open0}
+\end{equation}
+If the limit consists of one component and one principal pair, let $\xi$ be a closed form equal to $\dd x$ on that neck, zero on all other long necks and uniformly smooth and fixed off cusp regions, with orientations matched across the principal neck. Such a form exists since the two induced boundary periods are opposite. For every fixed $|t|<\pi(1+\kappa)$ there is a finite real $\gamma$ independent of $t$ such that
+\begin{equation}
+ \Lambda_{X_w}(a^0+t w \xi)\le\lambda+t w\gamma+o(w). \label{opent}
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use the gauge $b_i$ of \eqref{ground} on each active component. The difference from its compact representative is the differential of a potential tending to constants exponentially on the cusps. These constants can differ across a neck. To use \eqref{sym}, first make the potential constant at height $Y=C_0\log(1/w)$ by cutting off its decaying remainder on $[Y-1,Y]$. Choose $C_0$ so large that every exponential error used below is $O(w^{12})$. Set the form to zero beyond that height. This changes the periods transverse to the new necks compared with extending the original representatives by zero. Such tilt periods are free. They never pair with the labels constructed below, whose angular flux periods all vanish. An attempted interpolation of the two constants across a neck could introduce an uncontrolled potential in \eqref{sym}.
+
+\paragraph{Metric estimates.}
+Write $g_w$ for the plumbed metric. The model on either half neck, in the coordinates used above, has squared density
+\begin{equation}
+ m_e(y)=(\pi w_e)^2\csc^2(\pi w_e y),\qquad y\le 1/(2w_e).
+\end{equation}
+We use the following consequences of the grafting construction of Obitsu and Wolpert~\cite[Definition 2, Theorem 4]{OW}.
+\begin{enumerate}
+\item On any fixed compact piece, $g_w\ge (1+c w^2)g_0$ if incident to a principal opening. Cut the plumbing disks sufficiently deep for a prescribed compact piece. In the fixed transition bands of the graft the same strict lower bound holds on incident components. In fact, to order $w_e^2$, the removed $y^2$ part of the Eisenstein series in the transition is exactly restored by the graft factor $(\pi w_e y/\sin(\pi w_e y))^{2\eta}$ with cutoff $\eta$. This gives the full positive coefficient on fixed sets.
+\item In the exact model part $g_w/m_e=1+O(w^2)$ as a ratio of densities squared. More precisely the lower bound there is $1-O(w^3)$. Indeed the cusp remainders in the melded series are nonnegative. In the defining cusp we subtract just the identity summand $y^2$ from the positive series, and on all other cusps use the full series. Their cutoffs take values in $[0,1]$. They are bounded on the model part once the leading term has been removed. The uniform remainder in the expansion is $O(\sum_e w_e^3)$.
+\end{enumerate}
+In particular up to height $Y$ on active components there is a lower bound $g_w\ge (1-Cw^3)g_0$ everywhere and a strict gain $c w^2$ on a fixed compact core. On those growing pieces $g_w/g_0=1+O(w^2Y^2)$.
+
+\paragraph{The scalar half neck.}
+We record a one-dimensional estimate with a free end at the middle. Let $a>0$, $0\le\tau<1+a$, $z_0=\pi w_eY$, $b=\pi/2$. For a given value at $z_0$ the minimum of
+\begin{equation}
+ \int_{z_0}^b \{v'^2+[a(a+1)\csc^2 z-\tau^2]v^2\}\,\dd z
+ \label{dnform}
+\end{equation}
+equals $D_{a,\tau}(z_0)v(z_0)^2$, where $D=-V'/V$ and $V$ solves the corresponding zero equation with $V(b)=1,V'(b)=0$. Indeed $(\sin z)^{a+1}$ solves the problem at $\tau=a+1$ with zero at the singular end and Neumann at $b$. Completing the square against this function proves strict positivity on all intervals with left Dirichlet condition for $\tau<a+1$. It follows also that $V>0$ all the way to zero. Its singular coefficient is positive. A zero coefficient would make it proportional near zero to the regular solution of order $z^{a+1}$, contradicting the strict inequality by integration to zero. For $a$ in a small compact neighborhood of a fixed $\kappa>0$ and fixed $\tau<1+\kappa$,
+\begin{equation}
+ D_{a,\tau}(z)=a/z+o(1),\qquad
+ D_{a,0}(z)\ge a/z\quad\text{for small }z .
+ \label{sign}
+\end{equation}
+For the first statement, variation of parameters about the powers $z^{-a},z^{a+1}$ gives $V(z)\asymp z^{-a}$, uniformly after shrinking the neighborhood. For detail, the regular solution is $W=z^{a+1}(1+O(z^2))$ by integrating $(z^{2a+2}(W/z^{a+1})')'=O(z^{2a+2})W/z^{a+1}$ twice. The second solution is $W(z)\int_z^{z_*} W^{-2}$ for a fixed small $z_*$. Its leading positive coefficient is continuous in $a$ and the coefficients of $V$ in this basis are continuous. For $B=z^a V$ we have
+\begin{equation}
+ (z^{-2a} B')'=z^{-2a}\left[a(a+1)(\csc^2 z-z^{-2})-\tau^2\right]B .
+ \label{wronsk}
+\end{equation}
+Integration from a fixed small point gives $B'=o(1)$ uniformly, including the logarithm at $2a=1$. This proves the first assertion.
+
+Here is a direct sign check for $\tau=0$, including small $a$ where a local series alone does not settle the sign. Set $p=(\sin z)^{-a}$, $W_0=V/p$. Then
+\[
+ (p^2 W_0')'=a^2 p^2 W_0,\qquad W_0'(b)=0 .
+\]
+For $a<1/2$ this gives $-W_0'/W_0\ge c z^{2a}$ near zero by integrating over any fixed interior interval. For $a\ge1/2$ the positive right side of \eqref{wronsk} has divergent integral as $z\downarrow0$ when $\tau=0$, so $B'<0$ eventually. Uniformity near $a=1/2$ follows by first choosing a fixed small cutoff where the latter integral already dominates the bounded upper endpoint term, then using continuity and positivity. For $a<1/2$ use $D=a\cot z-W_0'/W_0$, and $a/z-a\cot z=O(z)$. This proves \eqref{sign}.
+
+\paragraph{Putting back the core.}
+To bound the eigenvalue by $\lambda+\delta$, test the quadratic form
+\begin{equation}
+ \int|\dd U|^2+2(\lambda+\delta)\int U^2\,\dd V_w
+ -\int |a^0+tw\xi|^2 U^2 \label{totalform}
+\end{equation}
+on all real $U$. Terms involving $\xi$ only occur in \eqref{opent}. On each half neck beyond $Y$ use the lower metric estimate and replace $U$ by the square root of its angular mean square. This preserves the potential and does not increase the Dirichlet term. Apply \eqref{dnform} after $z=\pi w_e y$ with
+\[
+ a(a+1)=2(\lambda+\delta)(1-Cw^3),\qquad
+ \tau=|t|/\pi
+\]
+on a tilted pair and $\tau=0$ elsewhere. No condition is imposed at the middle. The result is a lower boundary coefficient $\pi w_e D_{a,\tau}(\pi w_e Y)$ times the angular mean square at $Y$. The coefficient is at least $\kappa/Y-O((|\delta|+w^3)/Y)$ for $t=0$. Otherwise it is at least this quantity minus $o(w)$ by \eqref{sign}. At an inactive zero-tilt component the form including its own half necks is nonnegative since $\lambda+\delta>0$.
+
+On an active truncated component $C_Y$, with metric $g_0$, put $U=f_i v$. The ground-state identity for \eqref{ground} gives
+\begin{align}
+ \int_{C_Y} \big(|\dd U|^2+2\lambda U^2-|b_i|^2 U^2\big)
+ &=J(v)+\sum_{\rm ends}\int_{y=Y} U^2\partial_y\log f_i\,\dd x,
+ &J(v)&=\int_{C_Y} f_i^2|\dd v|^2 .
+ \label{core}
+\end{align}
+The boundary derivative is $-\kappa/Y+O(w^{10})$ by \eqref{tails}. This explains the precision required of the half-neck coefficient. Write $m$ for the mean of $v$ on a fixed connected compact core. Constants below may depend on the component and the fixed data. Elementary trace estimates give
+\begin{align}
+ \int_{C_Y} f_i^2(v-m)^2\,\dd V_0&\le C(1+\log Y)J(v), \nn\\
+ \sum_{\rm ends}\int_{y=Y} U^2\,\dd x
+ &\le C\left(Y^{-2\kappa}m^2+Y J(v)\right).
+ \label{traces}
+\end{align}
+Indeed apply Poincar\'e and the trace inequality on the core, then integrate radially and use $\int_{y_0}^y f_i^{-2}\,\dd y'\le C y^{2\kappa+1}$ in Cauchy--Schwarz. This also bounds the error from cutting off $b_i$ on the unit strip by $O(w^8)(m^2+J(v))$.
+
+At zero tilt increment take $\delta=-c_0 w^2$. The fixed compact gain in the mass term of \eqref{totalform} is at least $c_1 w^2 m^2$ by the mean inequality and positivity of $f_i$ there. The adverse terms from the metric and shift on $C_Y$ are bounded by
+$C(c_0 w^2+w^3)(m^2+(1+\log Y)J(v))$.
+The combined boundary loss by \eqref{traces} is bounded by $C(c_0 w^2+w^3)(Y^{-1-2\kappa}m^2+J(v))$. Choose $c_0>0$ small and then $w$ small. This proves nonnegativity and \eqref{open0}.
+
+For a single component define
+\begin{equation}
+ \gamma=\frac{\int_Y f_i^2\langle b_i,\xi\rangle\,\dd V_0}{\int_Y f_i^2\,\dd V_0},\qquad
+ \delta=w(t\gamma+\varepsilon),\quad\varepsilon>0 ,
+ \label{gamma}
+\end{equation}
+where in these integrals $Y$ denotes the complete punctured surface, and $\xi$ has constant angular coefficients on the designated cusp ends. The numerator converges by exponential decay. The trace losses are $o(w)m^2+o(1)J(v)$, since $\kappa>0$. In the interior terms linear in $w$, replacement of $v$ by $m$ costs at most
+\[
+ C w\left(|m|\sqrt{(1+\log Y)J(v)}+(1+\log Y)J(v)\right)
+ \le o(w)m^2+o(1)J(v)
+\]
+where one can use Young's inequality with coefficient $w^{1/2}$ on $J$. The function $\langle b_i,\xi\rangle$ is bounded. The $w^2|\xi|^2$ cost is at most $C w^2 Y^2(m^2+(1+\log Y)J(v))$ since $|\dd x|=y$ in the old cusp. Replacing the metric by its lower bound in the mass term is valid because $\lambda+\delta>0$. Passing from truncated integrals of $f_i^2$ and $f_i^2\langle b_i,\xi\rangle$ to full ones costs $o(w)m^2$ in the linear terms. Thus \eqref{gamma} leaves $2\varepsilon w m^2\int f_i^2$ to dominate the remaining $o(w)m^2$, while \eqref{core} absorbs the remaining gradient errors. This proves the upper estimate for every fixed $\varepsilon$, hence \eqref{opent}.
+\end{proof}
+
+\paragraph{Why a positive $\lambda$ matters.}
+In \eqref{traces} the factor $Y^{-2\kappa}$ tends to zero even for very small fixed positive $\lambda$. At $\lambda=0$ this proof would lose a first-order boundary term. For zero surviving label and positive initial limiting energy, the ratio goes to zero. For vanishing initial energy, the separate cycle calculation in Sec.~\ref{ring} applies.
+\section{Integer periods and the only remaining boundary test}\label{integer}
+
+First close the components with no angular flux periods on the new necks. Cut the harmonic forms $\beta_i$ to zero on disks of radius $\exp(-c/w_e)$ as in Lemma~\ref{S} with $c=\pi/2$. Their total energy is $E_0+O(\exp(-c'/w))$. The handle periods are integral but the constants of the circle-valued primitives at the punctures need not agree across a new neck. On each component a circle primitive is defined up to one additive constant. Its value at a cusp is the value of the smooth extension on the filling. The cutoff can and will preserve this value by removing just the primitive difference from the center. Match the resulting circle maps by adding transverse increments $d_e$ on the central parts of the necks. A choice of increments making the endpoint values agree modulo one gives an integral flux on the closed surface.
+
+For fixed bounded $d_e$ we have
+\begin{equation}
+ E_{X_w}(k_w)\le E_0+\sum_e w_e d_e^2+o(w)
+ \label{resistance}
+\end{equation}
+and if $d_e=0$ on all principal pairs the excess is $O(w^4)+O(\exp(-c'/w))$. For the first bound cut the forms earlier, at heights $Y$ to $Y+1$ with $Y=C_0\log(1/w)$, so the energy error is $O(w^{10})$. The available flat length is $w_e^{-1}-2Y-O(1)$. Distribute the increment at constant slope there with arbitrarily small smoothing loss. The supports are disjoint. For the second bound one may instead use the exponentially small disks, leaving a fixed fraction of length on each smaller neck. These two cutoffs give the same cohomology class. Since the transverse trial has zero angular periods, $\ip{a^0}{k_w}=\sum\ip{a_i}{k_i}$ exactly. This follows by moving each tilt back to its fixed compact representative on the corresponding piece. The difference in transverse periods pairs to zero.
+
+\paragraph{Several components.}
+Use a spanning tree of the connected pairing graph as principal pairs. Shift one circle constant per vertex to match on each tree edge, so that all its increments vanish. For the other edges choose bounded increments that match the given residues modulo one. The resulting class is nonzero since $E_0>0$. With \eqref{open0}, the tilt $a^0$ and the second estimate after \eqref{resistance} give
+\begin{equation}
+ \sigh(s)>\frac{2\G_Y(s)}{A s^2 E_0}. \label{tree}
+\end{equation}
+Indeed the numerator gains at least $2cw^2$ while the denominator changes by at most $O(w^4)$ from above. If the new integral label has content larger than one divide it as in Sec.~\ref{rate}. Thus a disconnected finite positive energy limit cannot maximize.
+
+\paragraph{A single component.}
+The number $r$ of punctures is even and positive. Choose \emph{any} two of them as a principal pair, and pair the rest arbitrarily with smaller openings. Choose coordinates and orientations so adding transverse increment $d$ on this neck adds $d$ to the pairing with $\xi$. The allowable increments are
+\[
+ d=n+\delta,\qquad n\in\Z,\qquad 0\le\delta<1 ,
+\]
+where $\delta$ is the oriented difference of the values of the harmonic circle map at these two punctures, modulo one. The pairing with $\xi$ equals $d+\ell_0$ with $\ell_0$ fixed, independent of $n,w$. Indeed the integral of $\xi\wedge\beta$ converges on the complete component, and is unchanged by the cutoff of the local primitive, by Stokes and its vanishing at the puncture. Equivalently fix any one truncation with exactly constant circles near the ends and define $\ell_0$ by this integral. The secondary increments pair to zero.
+
+Using \eqref{open0} with any bounded increments and passing to $w\to0$ gives $\sigh(s)\ge 2\G_Y(s)/(A s^2 E_0)$. For $\delta=0$ take $d=0$ and the inequality is strict as in \eqref{tree}. In the remaining case suppose equality holds. Use the scalar offset $b=\ell_0-\gamma/s$, distinct from the gauge form $b_i$. Equations~\eqref{opent} and \eqref{resistance} with both signs of $t$ give, for every fixed integer $n$,
+\begin{equation}
+ \pi(1+\kappa)|n+\delta+b|\le
+ \tfrac12\,\sigh(s)A s(n+\delta)^2 . \label{inttest}
+\end{equation}
+Indeed the new dual value is at least $\G_Y(s)+tw(s(d+\ell_0)-\gamma)-o(w)$ for fixed $t$ in the permitted interval. Divide the comparison by $w$ and then let $|t|\uparrow\pi(1+\kappa)$. No uniform estimate as the endpoint is approached is required. Taking $n=0,-1$ and adding eliminates the unknown center and gives
+\begin{equation}
+ 1+\kappa\le K s\,\sigh(s)\,[\delta^2+(1-\delta)^2] . \label{pairtest}
+\end{equation}
+All cusp values must be distinct. These tests hold for every pair, since the other punctures can always be paired to restore genus $g$. For example if $1+\kappa>K s\,\sigh(s)/2$, all circular distances between them must be at most
+\begin{equation}
+ d_{\max}=\frac{1-\sqrt{2(1+\kappa)/(K s\,\sigh(s))-1}}2
+ \label{dmax}
+\end{equation}
+whenever the right hand side exists and is nonnegative. A larger ratio than one is impossible. The factor $\delta^2+(1-\delta)^2$ ranges from $1/2$ to arbitrarily close to one. Replacing it throughout by $1/2$ would double the unconditional speed interval incorrectly.
+
+\paragraph{Simultaneous condition at all punctures.}
+There is a stronger joint test. List the distinct circle values in cyclic order and write $d_1,\ldots,d_r>0$ for the successive forward gaps, including the last gap back to the first point. Put $D=\sum_j d_j^2$ and $y=K s\,\sigh(s)/(1+\kappa)$. Then
+\begin{equation}
+                    y D\ge1 .\label{cyclic}
+\end{equation}
+To see the cancellation, use the very same limiting tilt and functions $f,b_i$ in every separate opening. Angular forms for a pair can be chosen linearly in their signed residues by taking differences of forms with residues $+1$ at one puncture and $-1$ at a common base puncture. Such forms are closed, exact up to the indicated $\dd x$ terms on the ends, and can be fixed to those terms there. Existence follows by the boundary-period relation for the truncated surface. Orient them to pair positively with the corresponding increment. For the forward gaps, these forms sum to zero on the limiting component. Both $\ell_0$ and $\gamma$ are linear functionals of those forms, so the offsets $b_j$ in \eqref{inttest} sum to zero. This uses different smoothings of the \emph{same} limit one pair at a time. It does not require a simultaneous geometric neck for every consecutive gap. Thus
+\[
+ 1=\sum_j(d_j+b_j)\le\sum_j |d_j+b_j|\le y \sum_j d_j^2 .
+\]
+It follows in particular that the largest gap is at least $1/y$. For equally spaced cusp values this forces $y\ge r$.
+
+The bound is sharp as a system of inequalities with free additive offsets. At $y=1/D$, replace each forward gap by $d_j^2/D$. These new gaps still sum to one and prescribe real changes $b_j=d_j^2/D-d_j$ with sum zero. For any pair and any integer lift, the new signed increment is a sum of consecutive new gaps with a common sign, allowing multiple turns. Its modulus is at most the squared sum of the corresponding old gaps divided by $D$. Thus all of \eqref{inttest} hold. The first-order inequalities alone give exactly \eqref{cyclic} after elimination of free offsets. Smooth cusp data may impose further restrictions. In particular four equally spaced values pass every separate offset-free pair test at $y=2$ but fail the joint test for $y<4$.
+
+\section{Conclusion of the proof}\label{finish}
+
+Consider a maximizing sequence for fixed $s>0$. The upper bound at unbounded energy is $S_g$ by \eqref{debt}, and at vanishing energy it is $B(s)$ by Sec.~\ref{tiny}. Both are strictly beaten. At bounded positive energy either there is a convergent subsequence of surface-label pairs or the underlying surfaces pinch. In the latter case \eqref{upperY} implies $E_0>0$ and
+\begin{equation}
+ \sigh(s)\le\frac{2\G_Y(s)}{A s^2 E_*}
+ \le\frac{2\G_Y(s)}{A s^2 E_0}\le \sigh(s). \label{chain}
+\end{equation}
+We used Sec.~\ref{integer} in the last inequality. Thus there is no lost energy, $E_*=E_0$, and the punctured limit is connected, with the tests \eqref{inttest}--\eqref{cyclic}. Its genus is positive since the flux is nonzero on the filling. In particular $K s\,\sigh(s)>1$. This proves compactness whenever $K s\,\sigh(s)\le1$. The same argument applies to any sequence of speeds converging to $s>0$ by the comparison \eqref{squeeze} for each pair. For fixed positive $s$ both the attained and boundary cases give $\sigh(s)<1$. In the first case use strict decrease for the fixed pair and the bound one. In the boundary case use \eqref{strictY} and the lower comparison of Sec.~\ref{integer} at a smaller speed.
+
+In fact for any $s_1<s_2$ take a maximizing sequence at $s_2$. A compact subsequence gives $\sigh(s_1)>\sigh(s_2)$ by the fixed-pair inequality. A pinching subsequence gives the same result by \eqref{chain}, \eqref{strictY} and the lower comparison at $s_1$ on that same punctured surface. This avoids interchanging a pointwise strict inequality with a supremum. It completes Theorem~\ref{all}.
+
+\paragraph{An exact compactified alternative.}
+One can equivalently take the maximum of the closed-surface ratios and the numbers $2\G_Y(s)/(A s^2 E_0)$ for \emph{connected} punctured surfaces of genus $p\ge1$ with $2(g-p)$ punctures and nonzero integral flux on the filling. Here maximum means over the union of the two sets of values. In one direction use Sec.~\ref{integer} for each admissible punctured surface. In the other use the attaining subsequence or \eqref{chain}. If a boundary value attains, a sequence approaching it is obtained by plumbing the cusps and using the integral increments above. If an unnormalized label were divisible, division can only improve its ratio. The statement gives an alternative with fewer boundary types. It leaves open which of them, if any, can dominate in the remaining speed interval.
+\section{Reproducible checks}\label{checks}
+The comparison uses exact variational inequalities. The following calculations test constants, signs, and independent reductions.
+\paragraph{A constrained control.}
+If one fixes the current profile to be constant on $[0,1]$ instead of minimizing over profiles with prescribed integral, \eqref{cell} becomes $\min\int(f'^2+x^2/f^2)$. Its unique solution has $f^2=1+c u(1-u)$ with $c=2(\sqrt{1+x^2}-1)$. Indeed this function satisfies $f''=-x^2/f^3$ and strict convexity suffices. The first integral is $f'^2-x^2/f^2=-c$ and $\int_0^1 f^{-2}=\operatorname{arsinh}(x)/x$. Thus its ratio is
+\[
+ F_{\rm fixed}(x)=2\frac{x\operatorname{arsinh}x-\sqrt{1+x^2}+1}{x^2}>F(x)\qquad(x>0).
+\]
+Strictness follows from uniqueness in \eqref{cell} and the nonconstant optimal current. This comparison holds for the limiting interval problem. It does not give a second estimate of the smooth-surface maximum.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$ & $t$ at $2\pi s$ & $B(s)$ & $F_{\rm fixed}(2\pi s)$ & relative excess \\
+\midrule
+$1/8$&0.71844931&0.95478009&0.95613121&0.142\%\\
+$1/2$&1.71134852&0.69016689&0.72012335&4.340\%\\
+$1$&2.12521262&0.48317733&0.53599135&10.931\%\\
+$2$&2.42604814&0.30393137&0.36640126&20.554\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The half-neck test has a unique crossover.}
+At zero angular tilt, \eqref{wronsk} shows $z^{-2a}B'$ is strictly increasing. It is positive at $\pi/2$ and negative near zero by \eqref{sign}. Thus $D_{a,0}-a/z$ changes sign exactly once, from positive to negative as $z$ increases. This also shows why assuming its sign at an arbitrary finite cutoff could fail. The formula used for the checks is
+\begin{align}
+ V(z)&=(\sin z)^{a+1}{}_2F_1\left(\tfrac{a+1+\tau}2,\tfrac{a+1-\tau}2;\tfrac12;\cos^2 z\right).
+\end{align}
+It follows by substitution into \eqref{dnform}'s equation, with the value and derivative at $\pi/2$ fixed. The series has positive coefficients for the tested tilts. When $a+1/2$ is integral the difference between the denominator parameter and the sum of numerator parameters is exactly integral, including for the shifted derivative formula. This relation is passed explicitly to the ball evaluation even for a rounded enclosure of $\tau$.
+
+\begin{center}
+\includegraphics[width=.82\linewidth]{slopes.pdf}\\[-1pt]
+\parbox{.86\linewidth}{\small\textbf{Cutoff check.} Left, the vertical axis is linear near zero and logarithmic outside $10^{-7}$. Filled dots mark negative values at $a=0.01$. Right, dots mark eight bracketed roots. The dashed line only joins samples. The change of sign for $a=0.01$ occurs at $0.0435441243918\ldots$ and for $a=1/2$ at $0.8315774882494\ldots$.}
+\end{center}
+
+\paragraph{Evidence and scope.}
+The tabular checks use no random data. \texttt{scalar.py} bisects $t/\pi$ 156 times using sign-separated 288-bit Arb balls, then rounds down and up after multiplying by $10^{21}$. The 343 boundary rows include $s=2^{-12}$ and $s=256$. \texttt{comparison.py} evaluates the constrained control and profiles by ball arithmetic and separately tests the finite logarithmic term in 62-decimal-digit numerical quadrature. For instance at $s=1/2$, $\ell=2^{-112}$, circumference $1/4$, the additional half mass of $C_t$ divided by $P_0(t)w\log(1/w)$ is approximately $0.96523$. The logarithm converges slowly. These finite checks leave the unspecified constants of \eqref{improve} unspecified. \texttt{neck.py} uses 464 bits for 768 slope comparisons and 116 bisections for each of eight zero-tilt roots. \texttt{periods.py} uses exact rationals for 715 chord placements, 255 pairs of integer tests and 40 joint systems.
+
+\texttt{audit.py} reads the saved tables without loading the generators. It solves for $\tan(t/2)$, integrates both saddle profiles, and tests selected mass moments by changing to hyperbolic radius. It also evolves $e=zD$ from $z=\pi/2$ in $\log z$, using
+\[
+ \frac{\dd e}{\dd\log z}=e+e^2+\tau^2 z^2-a(a+1)(z/\sin z)^2.
+\]
+The numerical $e$ comparisons have absolute tolerance $8\cdot10^{-11}$. These are consistency checks. Only the scalar ball brackets and exact algebraic tests provide interval and symbolic evidence. The existence, nonattainment and compactness arguments are analytic. The program regenerates 32 symbolic identities, 3552 independent checks and 43 rejected alterations. No finite grid in moduli or nonlinear simulation has been used to identify a maximizing surface.
+\begin{thebibliography}{9}
+\bibitem{base} Research collection, problem 10, \emph{A uniform gap for integral Brownian currents on marked hyperbolic surfaces}, final section, \href{https://github.com/ZerooVector/ai-research-assets/tree/fbbb62cee0e572a11fd4380295b37d922c1bd633}{repository snapshot fbbb62c} (2026).
+\bibitem{GM} A. Galkin and M. Mariani, Asymptotic properties of random homology induced by diffusion processes, Sec.~3.3, \arx{2406.17683}.
+\bibitem{An} N. Anantharaman, \href{https://irma.math.unistra.fr/~anantharaman/article2-6.pdf}{Counting geodesics which are optimal in homology}, Remark 4.3.12, Ergodic Theory Dynam. Systems \textbf{23} (2003).
+\bibitem{GJ} Y. Gong and L. Jin, Sublinear lower bounds of eigenvalues for twisted Laplacian on compact hyperbolic surfaces, Prop.~4.2, \arx{2504.12666}.
+\bibitem{MM} D. Massart and B. Muetzel, On the intersection form of surfaces, Sec.~1, \arx{1302.4692}.
+\bibitem{MS} D. Massart and A. Sorrentino, Differentiability of Mather's average action and integrability on closed surfaces, Cor.~1, \arx{0907.2055}.
+\bibitem{RT} M. Rupflin and P. M. Topping, Horizontal curves of hyperbolic metrics, App.~A, \arx{1605.06691}.
+\bibitem{OW} K. Obitsu and S. A. Wolpert, Grafting hyperbolic metrics and Eisenstein series, Def.~2 and Thm.~4, \arx{0704.3169}.
+\end{thebibliography}
+\end{document}

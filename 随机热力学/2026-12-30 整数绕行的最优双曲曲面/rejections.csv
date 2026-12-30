@@ -1,0 +1,44 @@
+mutation,case,status
+wrong area factor,1/2048,rejected
+swapped endpoints,1/2048,rejected
+wrong area factor,15/32,rejected
+swapped endpoints,15/32,rejected
+wrong area factor,29/32,rejected
+swapped endpoints,29/32,rejected
+wrong area factor,187/160,rejected
+swapped endpoints,187/160,rejected
+wrong area factor,64,rejected
+swapped endpoints,64,rejected
+freeze the current,1/8,rejected
+freeze the current,1/2,rejected
+freeze the current,1,rejected
+freeze the current,2,rejected
+freeze the current,10,rejected
+omit cusp angular factor,1 0 3,rejected
+omit cusp angular factor,1/100 0 3,rejected
+omit cusp angular factor,1/2 0 3,rejected
+omit cusp angular factor,1/20 0 3,rejected
+omit cusp angular factor,1/4 0 3,rejected
+omit cusp angular factor,49/100 0 3,rejected
+omit cusp angular factor,5/2 0 3,rejected
+omit cusp angular factor,51/100 0 3,rejected
+erase matching period,2,rejected
+erase matching period,4,rejected
+erase matching period,6,rejected
+erase matching period,8,rejected
+erase matching period,10,rejected
+erase matching period,12,rejected
+erase matching period,14,rejected
+erase matching period,16,rejected
+erase matching period,18,rejected
+erase matching period,20,rejected
+assume midpoint,1/256,rejected
+assume midpoint,1/8,rejected
+assume midpoint,1/4,rejected
+replace joint by pairs,4 equal,rejected
+replace joint by pairs,6 equal,rejected
+replace joint by pairs,8 equal,rejected
+replace joint by pairs,10 equal,rejected
+replace joint by pairs,12 equal,rejected
+replace joint by pairs,14 equal,rejected
+replace joint by pairs,16 equal,rejected
