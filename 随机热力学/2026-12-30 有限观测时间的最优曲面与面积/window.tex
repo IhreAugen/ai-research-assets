@@ -1,0 +1,433 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Which surface minimizes winding fluctuations in a finite observation window?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\db}{\,\dd\beta}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\bS}{\mathbb S}
+
+\newcommand{\Ima}{\operatorname{Im}}
+
+\begin{document}
+\title{Which surface minimizes winding fluctuations in a finite observation window?}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+All harmonic winding currents of an equilibrium Brownian particle have
+the same variance after normalization. Their fourth moment detects
+where the particle spends time. We minimize the radial fourth-moment
+excess over all smooth unit areas in a fixed conformal class. At both
+short and long positive times a unique optimum exists, even allowing
+arbitrarily concentrated competitors. Its leading deformation measures
+curvature at one end and a Poisson potential at the other. In genus
+two, using a computer-assisted minimum of the Kawazumi--Zhang invariant,
+we find the exact optimizing conformal class at every sufficiently
+long finite time. It is the Bolza surface. Its canonical area is
+suboptimal at every positive duration. One spatial perturbation
+with a time-dependent amplitude improves it throughout, with the
+correct order of gain at both ends.
+\end{abstract}
+\maketitle
+
+\emph{An experiment with two choices.}---On a surface with two
+handles consider the four real harmonic winding currents of a Brownian
+particle. Their covariance matrix can be normalized to $T I$ in a
+movie of duration $T$. An experimenter wants the four-dimensional
+displacement to look as Gaussian as possible as judged by its
+radial fourth moment. She can change the conformal structure, or
+redistribute area while keeping the same harmonic coordinates.
+The second operation changes the speed at each point as well as
+the equilibrium distribution.
+
+At long times the leading signal is smallest on a highly symmetric
+surface with its canonical area~\cite{minimum}. The same area is
+optimal in the zero-duration limit within every conformal class.
+It is tempting to interpolate between those conclusions. We find
+that even on the symmetric surface a single area profile can
+improve on canonical area at \emph{all} positive times. For long
+but finite movies the preferred conformal structure stays exactly
+fixed, while its optimal area moves.
+
+Let $X$ have genus $p\ge2$. Use a smooth metric $g$ of area one,
+generator $\Delta_g/2$ with nonpositive Laplacian, and the
+stationary initial law. Take a real Hodge-orthonormal basis of
+harmonic one-forms $\eta_i$, $1\le i\le d=2p$. The observable in
+project item 07~\cite{original} is
+\begin{align}
+ Y_T^i&=\int_0^T\eta_i\circ\dd X_t,\qquad \E Y_T^iY_T^j=T\delta_{ij},
+ \nonumber\\
+ \alpha(T)&=\frac{d}{d+2}\frac{\E|Y_T|^4}{(\E|Y_T|^2)^2}-1 .
+ \label{obs}
+\end{align}
+It includes the fluctuations of total local diffusivity. For
+area $A_0$ and generator $D_0\Delta_g$ the dimensionless duration
+is $T=2D_0t/A_0$. A change of speed is familiar in Markov
+sampling~\cite{time}. Asymptotic winding rates probe sustained
+currents~\cite{gm}. Here both the measurement and its optimization
+are made at fixed duration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.975\columnwidth]{profile.pdf}
+\caption{Where to add area on the Bolza surface. Short- and
+long-time corrections are divided by their respective positive
+values at a branch point. Follow great circles on the base
+sphere from an octahedral vertex toward an edge midpoint (dashed)
+or a face center (solid). The short curve uses the exact
+curvature. The long curve uses a polynomial Poisson solution.
+Its pointwise derivatives are numerical estimates.}
+\label{prof}
+\end{figure}
+
+\emph{Area and winding.}---Choose holomorphic forms $\omega_j$
+with $(\ii/2)\int\omega_j\wedge\bar\omega_k=\delta_{jk}$.
+Their real and imaginary parts give the real basis. Write
+$\omega=a\,\dd w$ in a local coordinate. Define the probability
+area and rank-one projection
+\[
+ \dd\beta=\frac{\ii}{2p}\sum_j\omega_j\wedge\bar\omega_j,
+ \qquad P=\frac{aa^*}{a^*a}.
+\]
+The canonical metric is $g_\beta$. All other unit areas in this
+class give $g=r g_\beta$, with $r>0$ and $\int r\db=1$.
+Harmonicity and the form norms survive this conformal change.
+Introduce
+\begin{align}
+ A&=-\Delta_\beta/2,\qquad A_r=r^{-1}A,\qquad C=\frac{2p}{p+1},\nonumber\\
+ G&=\frac{pP-I}{\sqrt{p(p+1)}},\qquad W=(1,G),\qquad
+ s_r=(1-r,G).
+ \label{field}
+\end{align}
+In the trace inner product $|G|^2=C-1$ pointwise and $\int G\db=0$.
+Use brackets without subscripts for $\beta$ and subscript $r$ for
+$r\db$. With the time filter
+$H(x)=2\int_0^1(1-t)\e^{-xt}\dd t$ the observable satisfies
+\begin{align}
+ B_r(f)&=\frac T2\ip{f/r}{H(TA_r)f/r}_r,\nonumber\\
+ J_T(r)&=\tfrac T2\alpha_X(r,T)=B_r(s_r)=B_r(W)-T/2 .
+ \label{cost}
+\end{align}
+
+For the reduction, a unit complex vector $z$ specifies a real
+current $M$ with local variance $q=pz^*Pz/r$. Its fourth moment
+is $3\E(\int_0^Tq(X_t)\dd t)^2$. In the tilted semigroup the
+linear drift insertion annihilates constants on both sides of
+the stationary expectation, so only two quadratic insertions
+contribute at degree four. Average over $z$ and use the fourth
+moment of a uniform real direction. The result is the mean
+variance of $T^{-1}\int_0^Tq(X_t)\dd t$. The trace normalization
+in \eqref{field} comes from the second moment of $z^*Pz$.
+Integration of the stationary covariance gives \eqref{cost}
+without assuming Gaussian noise conditional on the local clock.
+
+\emph{The two optimal areas.}---Fix $X$. Set $K=K(g_\beta)$,
+$\bar K=4\pi(1-p)$, and let $U$ be the mean-zero solution of
+$AU=G$. With these conventions the energy is
+\begin{align}
+ E=\ip G U=\frac{\varphi(X)}{2\pi p(p+1)},\qquad V=\ip U U ,
+ \label{energy}
+\end{align}
+where $\varphi$ is the Kawazumi--Zhang invariant~\cite{wilms}.
+For a fixed metric, the long-time limit of $J_T$ is
+$E+\ip{1-r}{A^{-1}(1-r)}$. The short-time limit of $\alpha$
+is $C\int r^{-1}\db-1$. Both are uniquely minimized at $r=1$.
+
+For every sufficiently short or sufficiently long positive
+duration there is a unique minimizing density $\rho_T$ among
+\emph{all} smooth positive unit areas. It has the expansions
+\begin{equation}\label{two}
+ \rho_T-1=\begin{cases}
+ T h_0+O(T^2),& T\downarrow0,\\
+ T^{-1}h_\infty+O(T^{-2}),& T\to\infty,
+ \end{cases}
+\end{equation}
+where
+\begin{equation}
+ h_0=(K-\bar K)/6,\qquad h_\infty=A|U|^2/2 .
+ \label{first}
+\end{equation}
+The estimates hold in each fixed smooth norm, uniformly on
+compact sets of conformal classes. At the short end,
+\begin{align}
+ \alpha_X(\rho_T,T)&=C-1+\frac{C\bar K}6T
+ \nonumber\\
+ &\quad+C\left(\frac{\int K^2\db}{18}
+                 +\frac{\bar K^2}{36}\right)T^2+O(T^3).
+ \label{short}
+\end{align}
+The gain over canonical area is $C\Var_\beta(K)T^2/36+O(T^3)$.
+Item 07 obtained this gain for the trial $1+T h_0$ and optimized
+the coefficient over fixed smooth slopes~\cite{original}. The
+issue is whether choosing arbitrarily fine structure as $T$
+changes can do better. Equation~\eqref{short} excludes that
+possibility at this order.
+
+For long observations the gain appears one order later.
+The optimal value satisfies
+\begin{align}
+ J_T(\rho_T)&=E-\frac VT-\frac L{T^2}+O(T^{-3}),\nonumber\\
+ L&=\tfrac18\int |\nabla |U|^2|^2\db .
+ \label{long}
+\end{align}
+To see why, let $u_c$ be $A^{-1}s_r$ centered in $r\db$.
+The identity $H(x)=2(x-1+\e^{-x})/x^2$ gives
+\begin{align}
+ J_T(r)&=E+\ip{1-r}{A^{-1}(1-r)}\nonumber\\
+ &\quad-T^{-1}\ip{u_c}{(1-\e^{-TA_r})u_c}_r.
+ \label{variance}
+\end{align}
+At $r=1+h/T$ with fixed smooth mean-zero $h$, the coefficient
+of $T^{-2}$ is
+$\ip h{A^{-1}h}-\ip h{|U|^2}$. Completing the square yields
+$h_\infty$ and $-L$. At canonical area this coefficient is zero,
+so the decrease in $\alpha$ is $2L/T^3+O(T^{-4})$.
+Figure~\ref{prof} compares the two profiles.
+
+\emph{How to compare with a very irregular clock.}---A Taylor
+expansion near canonical area gives no uniform control of a
+competitor with arbitrarily slow mixing. We instead use an
+identity whose quadratic remainder employs the competitor's
+resolvent. Write $z=w/T$, $R_r=(A+zr)^{-1}$ and
+$\mathcal I_j[D]=\int_{\cal C}\e^w w^{-j}D(w)\dd w/(2\pi\ii)$.
+The contour goes from the lower ray at angle $-3\pi/4$ around
+the right side of zero on the unit circle, returning on the
+upper ray at $3\pi/4$. Scalar residues give
+$B_r(f)=\mathcal I_2[\ip f{R_r f}]$.
+
+Take a stationary candidate $\rho$, $d_0=r-\rho$,
+$u=R_\rho s_\rho$ and $e_0=(1,0)$. Completing a resolvent
+square gives
+\begin{align}
+ J_T(r)-J_T(\rho)&=\mathcal I_2[\ip b{R_r b}],\nonumber\\
+ b&=d_0(e_0+zu).
+ \label{exact}
+\end{align}
+The linear term vanishes by stationarity. Products inside the
+contour are bilinear. The term from $d_0 e_0$ alone gives
+\begin{equation}
+ B_r(d_0)\ge\tfrac12 N(d_0)^2,\qquad
+ N(f)^2=\ip f{(A+r/T)^{-1}f},
+ \label{control}
+\end{equation}
+since $H(x)\ge2/(2+x)$. For anyone beating the candidate,
+the same bound on $B_r(1-r)$ controls $N(d_0)$. Thus for a
+test function $a$ the mean $\int a\rho\db$ is controlled by its
+$r$ norm and $N(d_0)$ times its dual energy norm. Poincar\'e's
+inequality then gives
+$N(f a)\le c\sqrt T\norm a_{C^1}N(f)$ for $T\ge1$.
+Near the candidate $u$ stays bounded in $C^1$ because the source
+has zero mean. The factor $z=w/T$ therefore makes the integrated
+error $O(T^{-1/2})N(d_0)^2$. This proves strict comparison even
+with concentrated or oscillating densities.
+
+At the short end the fixed source $W$ plays the same role.
+Put $V_r=(r+TA/w)^{-1}$. The quadratic remainder for $J_T/T$
+is now $\mathcal I_3[\ip{d_0 v}{V_r d_0 v}]$ with
+$v=V_\rho W$. Replace $v$ by $W/\rho$ at cost
+$O(T)\ip{d_0}{(r+TA)^{-1}d_0}$. The scalar component of $W/\rho$
+controls this norm from below. In both regimes the candidate
+comes from a stationary equation. At long times apply $A$
+to the first variation. Its leading term is $2(\rho-1)$.
+At short times project off constants, apply $1+TA$ and use
+the derivative $C(1+TA)H(TA)+O(\sqrt T)$ at $\rho=1$.
+The principal operator is uniformly invertible even at high
+frequencies. The Supplement gives the functional estimates,
+regularity and differentiability in moduli.
+
+\emph{Which surface wins?}---Consider now the simultaneous choice
+of conformal class and area. Along a sequence of long windows with
+bounded $J_T$, \eqref{control} applied to the traceless part gives,
+for Hermitian test fields $M$,
+\begin{equation}\label{compact}
+ |\ip M G|^2\le J_T(r)
+ \left(\ip M{AM}+2T^{-1}\norm M_\infty^2\right).
+\end{equation}
+This rules out degeneration. Indeed a bounded test of vanishing
+energy would pair to zero. On a limiting component apply almost
+constant traceless tests. The limiting Gram matrix of the
+holomorphic forms would have to be scalar. Its rank is less than
+$p$, so it vanishes. The remaining mass would have to lie on
+constant Fourier modes of long conformal cylinders. Their nonzero
+rank-one matrices are detected by slowly varying traceless tests
+on the cylinders, a contradiction~\cite{directions,rtz}.
+This compactness argument works regardless of the varying area.
+
+The minimum is therefore attained at all sufficiently long times.
+Limiting conformal classes must minimize $E$ and, among these,
+maximize $V$. For genus two the result is stronger. The
+computer-assisted global minimum of Ref.~\cite{minimum} singles out
+the Bolza surface $B$ given by $y^2=x(x^4-1)$, with positive
+Hessian and $\varphi(B)=3\log(2)/4$. The optimized $J_T$ is
+$C^2$ close to $E$ near $B$. Its differential at $B$ vanishes
+by symmetry. On the three holomorphic quadratic differentials
+the quarter turn has eigenvalues $\ii,-1,-\ii$, leaving no fixed
+real covector. Thus the optimizing class for every sufficiently
+long finite movie is exactly $B$ and the optimal metric is
+unique up to isometry. The value is
+\begin{align}
+ \min_g\alpha(T)&=\frac{\log2}{8\pi T}
+          -\frac{2 V(B)}{T^2}-\frac{2 L(B)}{T^3}
+          +O(T^{-4}),\label{result}\\
+ 2 V(B)&=0.001149846599\ \ (\pm5\,10^{-13}),\nonumber\\
+ 2 L(B)&=6.9662122\,10^{-7}\ \ (\pm4\,10^{-15}).\nonumber
+\end{align}
+The errors enclose coefficients only. They come from a rational
+polynomial approximation to the Poisson solution. We enclose its
+relative source error over an entire spherical chamber and use
+the maximum principle and Dirichlet norm to bound the induced
+errors. The Supplement gives the calculation. Only the choice of
+global class in this argument requires the earlier interval
+search on moduli space.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.985\columnwidth]{signal.pdf}
+\caption{Response to a local area change at a branch point.
+The shaded interval is given by analytic bounds on the heat
+semigroup. The line uses a finite spectral estimate with the
+exact limiting value inserted. At $T=0.3$ the response is
+already above $92.17\%$ of its limit. This response is a
+derivative of the objective.}
+\label{response}
+\end{figure}
+
+\emph{An improvement at every duration.}---The six branch values
+are the vertices of a regular octahedron on the Riemann sphere.
+With coordinates $n=(2\Rea x,2\Ima x,1-|x|^2)/(1+|x|^2)$
+the field $G$ is isometric to $n/\sqrt3$.
+Put $r_j=\sqrt{1-n_j^2}$, $R=r_1r_2r_3$ and
+$Z=\int_{\bS^2}R^{-1}\dd\Omega$. Canonical area pushes forward
+to $\dd\Omega/(ZR)$ and $A=-ZR\Delta_{\bS^2}$ on the even
+sector. Here $K=-ZR$. At any branch point $w$,
+\begin{equation}\label{Hstar}
+ h_0(w)=\frac{2\pi}3,\qquad h_\infty(w)=H_*=
+ \frac{\log(1+\sqrt2)}{12\sqrt2\,\pi}.
+\end{equation}
+The latter value follows by descending the Green function to an
+elliptic quotient~\cite{jong,minimum}. The involution above
+$x\mapsto(x+1)/(x-1)$ pairs the six points into three distinct
+two-torsion images. Together with a fourth point the quotient
+coordinates are $-1,\infty,0,2(1-\sqrt2)$. The ratio
+$1/(3-2\sqrt2)$ gives the logarithm in \eqref{Hstar}. The
+supplement keeps track of the change of area in this descent.
+
+Let $\Gamma_T$ be the derivative density of $J_T$ at $r=1$
+with respect to $\beta$. With $P_t=\e^{-tA}$, the first
+resolvent variation inverted in time reads
+\[
+ \Gamma_T=-\frac1T\int_{s,t\ge0,\,s+t\le T}
+            P_s G\cdot P_t G\,\dd s\,\dd t .
+\]
+Select $w$ above the north pole. Symmetry forces
+$P_tG(w)=b(Zt)G(w)$ and $\nabla P_tG(w)=0$.
+Here $b(Zt)=P_t n_3(w)$. Reflection makes $P_t n_3$ zero on
+the equator. In the open northern half, both $n_3$ and $A n_3=2ZR n_3$
+are nonnegative and nonzero. The maximum principle implies
+$b>0$ and $b'<0$ at positive times. Applying $A$ at $w$ gives
+\begin{equation}\label{resp}
+ S(T)=-\frac T2 A\Gamma_T(w)
+ =\frac{1}{3Z}\int_0^{ZT} b(u)[1-b(ZT-u)]\dd u.
+\end{equation}
+It increases strictly from zero to $H_*$, as illustrated in
+Fig.~\ref{response}. In particular canonical area cannot be
+stationary for any finite positive movie.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.985\columnwidth]{basis.pdf}
+\caption{Resolving a branch point. Adding up to three smooth
+functions on the cover to a spherical harmonic approximation
+lowers the pole error in \eqref{Hstar} by several orders.
+The two-function trial is less accurate at the pole than the
+one-function trial despite improving the energy.}
+\label{modes}
+\end{figure}
+
+There is also a common direction of improvement. At a pole
+$S(T)\sim Z^2T^3/9$ for short times. The function
+$(1+T^3)A\Gamma_T/T^2$ extends continuously to the two ends and
+is strictly negative at the poles throughout. Take a nonnegative
+smooth bump $\psi$ in a small common neighborhood and put $h=A\psi$.
+For small fixed $\delta>0$ the area
+$r_T=1+\delta T h/(1+T^2)$ gives, for every $T>0$,
+\begin{equation}
+ \alpha_B(1,T)-\alpha_B(r_T,T)\asymp\frac{T^2}{(1+T)^5}.
+ \label{gain}
+\end{equation}
+Here the two constants are independent of $T$. By the two
+optimal expansions, this simple control captures a positive
+fraction of the best possible improvement on $B$ uniformly in
+duration. The numerical challenge in detecting this effect is
+that the branch values converge slowly in an ordinary spherical
+basis. Including functions smooth on the cover reduces
+the discrepancy in Fig.~\ref{modes}.
+
+\emph{A measurement without changing the surface.}---At canonical
+area a response along a smooth mean-zero $h$ can be measured
+using the successive positions in a single stationary movie.
+Define
+\[
+ D_h(T)=\left.\frac{\dd}{\dd a}\alpha_X(1+ah,T)\right|_{a=0}.
+\]
+For a two-sided stationary path the past and future are
+conditionally independent given $X_0$. Reversibility identifies
+their transition laws, so the preceding variation yields
+\begin{align}
+ D_h(T)&=-\frac2{T^2}\int_{\substack{s,t\ge0\\s+t\le T}}
+  \E_\beta[h(X_0) G(X_{-s})\cdot G(X_t)]\,\dd s\,\dd t.
+ \label{measure}
+\end{align}
+Thus one can sample a uniform pair in the triangle of lags,
+multiply the two fields at the outer times and weight by the
+proposed change at the middle time. On $B$ the product is just
+$n(X_{-s})\cdot n(X_t)/3$. With $h=A\psi$ and $\psi$ normalized
+to unit integral, $-T^2 D_h(T)/4$ tends to $S(T)$ as the bump
+shrinks to a pole. The derivative is taken first. A point mass
+is not an admissible area change.
+
+For each independent stationary movie, drawing the middle time
+at lag $s$ after the start avoids a need for negative recording
+times. The estimator uses the negative of this product, bounded by
+$(C-1)\norm h_\infty$. For $N$ independent movies Hoeffding's bound on the probability
+of an absolute error above $\epsilon$ in the sample mean is at
+most $2\exp[-N\epsilon^2/(2(C-1)^2\norm h_\infty^2)]$.
+This cost can be high for a narrow bump. Overlapping windows
+from one long trajectory need a correlation analysis for
+comparable error bars.
+
+The comparison for all times uses a fixed Bolza surface.
+It leaves open the globally best geometry at intermediate
+durations and the behavior of minimizing conformal classes
+as $T$ tends to zero. The optimal-density expansions also use the
+full fourth moment. Removing the scalar variance removes the
+coercive term that controls competing time changes.
+
+\begin{thebibliography}{10}
+\bibitem{original} Project item 07, Topology enforces non-Gaussian fluctuations of equilibrium winding currents, \href{https://github.com/ZerooVector/ai-research-assets/tree/63a48d05f7dfcc3f21c8cb0141899d0abb7cd3b2}{research archive}, December 2026.
+\bibitem{time} A. Bertazzi and G. Vasdekis, \href{https://arxiv.org/abs/2501.15155}{Sampling with time-changed Markov processes}, arXiv:2501.15155 (2025).
+\bibitem{gm} A. Galkin and M. Mariani, \href{https://arxiv.org/abs/2406.17683}{Asymptotic properties of random homology induced by diffusion processes}, arXiv:2406.17683 (2024).
+\bibitem{wilms} R. Wilms, \href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang--Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026), Lemmas 3.1 and 3.2.
+\bibitem{minimum} The least non-Gaussian winding signal on a surface of genus two, \href{https://github.com/ZerooVector/ai-research-assets/commit/63a48d05f7dfcc3f21c8cb0141899d0abb7cd3b2}{project manuscript and checks}, December 2026, Secs.~I, II and VII--IX of the derivations.
+\bibitem{directions} Project item 11, directional winding costs, \href{https://github.com/ZerooVector/ai-research-assets/commit/0c5205ecc2be9617bea9ceb6c98bb31b956e1c8c}{project manuscript}, December 2026, Sec.~VII of the derivations.
+\bibitem{rtz} M. Rupflin, P. M. Topping and M. Zhu, \href{https://arxiv.org/abs/1209.3783}{Asymptotics of the Teichm\"uller harmonic map flow}, arXiv:1209.3783, Appendix A.
+\bibitem{jong} R. de Jong, \href{https://arxiv.org/abs/1207.2949}{Special values of canonical Green's functions}, arXiv:1207.2949 (2012).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1425 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Which surface minimizes winding fluctuations in a finite observation window? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\db}{\,\dd\beta}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\bS}{\mathbb S}
+
+\newcommand{\Ima}{\operatorname{Im}}
+
+\begin{document}
+\title{Which surface minimizes winding fluctuations in a finite observation window?\\
+Derivations and checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We give two comparisons over all smooth positive area densities.
+They use a candidate near canonical area, an exact second-order identity
+with the competitor's resolvent, and the positive scalar part of the
+measured fourth moment. This avoids a uniform spectral gap or a
+regularity hypothesis on the competitors. We then study the choice of
+conformal structure at long finite times, a branch-point test at all
+times, and error bounds for the long-time coefficients on the Bolza
+surface. The global genus-two choice uses an earlier computer-assisted
+minimum. None of the fixed-class results requires that computation.
+\end{abstract}
+\maketitle
+
+\section{Observable, normalization and results}\label{start}
+\subsection{Which problem is optimized?}
+Let $X$ be a connected closed oriented surface of genus $p\ge 2$ with
+fixed complex structure. Use a Hodge-orthonormal basis of holomorphic
+one-forms $\omega=(\omega_1,\ldots,\omega_p)^t$, normalized by
+$(\ii/2)\int\omega_j\wedge\overline{\omega_k}=\delta_{jk}$.
+The real and imaginary parts give a real orthonormal basis
+$\eta_i$, $1\le i\le d=2p$. Write
+\begin{equation}\label{measure}
+ \dd\beta=\frac{\ii}{2p}\sum_j\omega_j\wedge\bar\omega_j,\qquad
+ g=r g_\beta,\qquad \dd\mu=r\db,\qquad
+ r>0,\qquad \int r\db=1,\qquad
+ A=-\Delta_\beta/2,\quad A_r=r^{-1}A .
+\end{equation}
+Here $g_\beta$ is the metric in this class with canonical area.
+There are no common zeros of all the differentials. Conformal
+invariance of the Hodge star in degree one preserves our basis.
+The density $r$ is smooth. There is no common lower bound, upper
+bound, or bound on any derivative in this optimization.
+
+Use Brownian motion with generator $-A_r$, initially in $\mu$.
+In the notation of project item 07~\cite{original}, let
+\begin{equation}\label{meas}
+ Y_T^i=\int_0^T\eta_i\circ\dd X_t,\qquad
+ \alpha_X(r,T)=\frac{d}{d+2}\frac{\E |Y_T|^4}{(\E |Y_T|^2)^2}-1,
+ \qquad J_T(r)=\frac T2\alpha_X(r,T).
+\end{equation}
+The basis uses harmonic representatives and the entire lifted
+increments are measured. In particular we keep the scalar
+contribution due to the fluctuating total local diffusivity.
+The selected density changes both the speed of the process
+and its initial law. Time changes have also been studied in
+sampling~\cite{time}, and asymptotic homology rates in
+Ref.~\cite{gm}. Here we minimize an equilibrium fourth moment with
+a prescribed observation time.
+
+In a chart with $\omega=a\,\dd w$ put
+\begin{align}
+ P&=aa^*/(a^*a),\quad F=pP-I,\quad
+ G=F/\sqrt{p(p+1)},\quad W=(1,G),\quad e_0=(1,0),\quad s_r=W-r e_0,\label{fields}\\
+ C&=2p/(p+1),\qquad |W|^2=C,\qquad |G|^2=C-1,\qquad
+ \int P\db=I/p,\qquad \int s_r\db=0.\nonumber
+\end{align}
+The letter $G$ denotes a normalized traceless field here. The real
+inner product on Hermitian matrices is $\tr(UV)$, extended by the
+scalar product on the first component of $W$. Denote the
+$L^2(\beta)$ pairing by $\ip{\cdot}{\cdot}$, and the $L^2(\mu)$
+pairing by $\ip{\cdot}{\cdot}_r$. All inverse powers of $A$ without
+a shift act on the $\beta$-mean-zero space. Define
+\begin{align}
+ K&=K(g_\beta),\qquad \bar K=\int K\db=4\pi(1-p),\qquad
+ U=A^{-1}G,\qquad h_0=(K-\bar K)/6,\quad h_\infty=A|U|^2/2,\label{hs}\\
+ E&=\ip G U=\frac{\varphi(X)}{2\pi p(p+1)},\qquad
+ V=\ip U U,\qquad
+ L=\ip{h_\infty}{A^{-1}h_\infty}
+   =\frac18\int |\nabla |U|^2|^2\db .\label{coeff}
+\end{align}
+We use the spectral normalization
+$\varphi(X)=4\pi\ip F{(-\Delta_\beta)^{-1}F}$ of item 07
+and Ref.~\cite{wilms}. The surface and $T$ are suppressed in
+several formulas. The symbol $L$ for the gain in \eqref{coeff}
+is called \texttt{W} in the machine-readable coefficients.
+
+\subsection{Statements and dependencies}\label{claims}
+\begin{thm}[Area selection]\label{areas}
+Fix a compact set of conformal classes at genus $p$. For every class
+in it, if $T>0$ is sufficiently small or sufficiently large, there
+is a unique minimizing density $\rho_T$ among all the densities
+in \eqref{measure}. It is smooth and invariant under all conformal
+automorphisms. As $T\downarrow0$,
+\begin{align}
+ \rho_T&=1+T h_0+O(T^2),\label{smallr}\\
+ \alpha_X(\rho_T,T)&=C-1+\frac{C\bar K}6 T+
+ C\left(\frac1{18}\int K^2\db+\frac{\bar K^2}{36}\right)T^2+O(T^3).
+ \label{smallv}
+\end{align}
+As $T\to\infty$,
+\begin{align}
+ \rho_T&=1+T^{-1} h_\infty+O(T^{-2}),\label{bigr}\\
+ J_T(\rho_T)&=E-T^{-1}V-T^{-2}L+O(T^{-3}).\label{bigv}
+\end{align}
+The density estimates hold in each fixed $C^k$ norm. The value
+expansions hold with two derivatives in local smooth moduli
+coordinates. At the two ends respectively one has
+\begin{equation}\label{dist}
+ \alpha_X(r,T)-\alpha_X(\rho_T,T)
+ \ \ge\ c\ip{r-\rho_T}{(r+TA)^{-1}(r-\rho_T)},\qquad
+ J_T(r)-J_T(\rho_T)
+ \ \ge\ c\ip{r-\rho_T}{(A+r/T)^{-1}(r-\rho_T)} .
+\end{equation}
+The constant $c>0$ can be taken uniform on the compact set.
+\end{thm}
+
+\begin{thm}[Selection at long finite time]\label{moduli}
+At fixed genus, the infimum of $J_T$ over all smooth metrics of area
+one is a minimum for all sufficiently large $T$. With
+$E_*=\min_X E(X)$ and $V_*=\max_{E(X)=E_*}V(X)$,
+\begin{equation}\label{select}
+ \min_{X,r}J_T=E_* -T^{-1}V_*+o(T^{-1}).
+\end{equation}
+All limiting conformal classes of minimizers achieve both selections.
+In genus two, using the global minimum and local nondegeneracy
+established by the computer-assisted argument of
+Ref.~\cite{minimum}, the minimizing class for every sufficiently
+large finite $T$ is exactly
+\[
+ B:\quad y^2=x(x^4-1).
+\]
+The minimizing metric is unique up to isometry and is
+$\rho_T g_\beta$ on $B$. Its $\alpha$ is
+$\log(2)/(8\pi T)-2V(B)/T^2-2L(B)/T^3+O(T^{-4})$.
+\end{thm}
+
+\begin{thm}[One spatial perturbation for all times]\label{all}
+On $B$ at any of the six Weierstrass points $w$,
+\begin{equation}\label{branchval}
+ h_0(w)=2\pi/3,\qquad h_\infty(w)=
+ H_*=\frac{\log(1+\sqrt2)}{12\sqrt2\,\pi}.
+\end{equation}
+For a smooth density $\Gamma_T$ of the first variation of $J_T$
+at $r=1$ with respect to $\beta$, the response
+$S(T)=-T A\Gamma_T(w)/2$ increases strictly from zero to $H_*$.
+There is a single smooth $\beta$-mean-zero function $h$ such that
+for all sufficiently small fixed $\delta>0$,
+$r_T^\delta=1+\delta T h/(1+T^2)$ is admissible for every $T>0$ and
+\begin{equation}\label{gain}
+ c_\delta\frac{T^2}{(1+T)^5}
+ \le \alpha_B(1,T)-\alpha_B(r_T^\delta,T)
+ \le \alpha_B(1,T)-\inf_r\alpha_B(r,T)
+ \le c'\frac{T^2}{(1+T)^5}.
+\end{equation}
+Both constants are strictly positive. The middle infimum is taken
+on $B$ alone. The support of $h$ can be confined to any given
+neighborhood of the six points.
+\end{thm}
+Theorem~\ref{all} does not use Theorem~\ref{moduli}. We obtain
+neither a numerical threshold for the two perturbative regimes
+nor a claim of global optimality of the class $B$ at every time.
+The short-time result is uniform over compact sets of classes,
+without a uniformity claim toward the moduli boundary.
+
+\section{Two positive quadratic forms and two exact differences}\label{identity}
+\subsection{From a Brownian movie to a filter}
+Here is the reduction in item 07~\cite{original} in our notation.
+For a unit complex vector $z$, $\eta=\Rea(z^*\omega)$ has unit
+Hodge norm and $q=|\eta|_g^2=(1+z^*Fz)/r$. The real current
+$M=\int\eta\circ\dd X$ is a martingale by harmonicity and
+$\E M_T^2=T$. Its tilted backward generator is
+$-A_r+\theta\eta^\sharp\cdot\nabla+\theta^2 q/2$.
+In the stationary expectation, either outermost insertion of
+$\eta^\sharp\cdot\nabla$ gives zero because this operator kills
+constants and is skew-adjoint. At degree four only two insertions of
+$q/2$ survive in Duhamel's formula. Thus
+$\E M_T^4=3\E(\int_0^T q(X_t)\dd t)^2$. This step needs no
+assumption of a conditionally Gaussian increment.
+
+A uniform $z$ gives a uniform direction in the real basis.
+The fourth moment of its projection on a vector $y$ is
+$3|y|^4/[d(d+2)]$, and
+$\E_z[(z^*D z)(z^*D'z)]=\tr(DD')/[p(p+1)]$ for traceless
+Hermitian matrices, by unitary invariance and normalization.
+Hence $\alpha$ is the directional mean of the variance of
+$T^{-1}\int_0^Tq(X_t)\dd t$. Integrating the two-time covariance
+gives two useful forms. The second includes the mean.
+\begin{align}
+ H(x)&=2\int_0^1(1-t)\e^{-tx}\dd t
+       =\frac{2(x-1+\e^{-x})}{x^2},\quad H(0)=1,\nonumber\\
+ B_r(f)&=\frac T2\ip{f/r}{H(TA_r)f/r}_r,\qquad
+ J_T(r)=B_r(s_r),\qquad \mathcal F_T(r)=\frac{1+\alpha_X(r,T)}2
+     =\frac1T B_r(W).\label{Bw}
+\end{align}
+For $x\ge0$,
+\begin{equation}\label{kernelb}
+ \frac{2}{2+x}\le H(x)\le\min(1,2/x).
+\end{equation}
+For the first inequality differentiate $x-2+(x+2)\e^{-x}$
+and use $\e^x\ge 1+x$. The upper bounds follow by integration.
+With $\tau=T^{-1}$ this implies
+\begin{align}
+ B_r(f)&\ge\ip f{(A+2\tau r)^{-1}f}
+        \ge\tfrac12\ip f{(A+\tau r)^{-1}f},\label{positive}\\
+ B_r(f)/T&\ge\tfrac12\ip f{(r+TA)^{-1}f}.\nonumber
+\end{align}
+In particular the moving scalar source $1-r$ controls a negative
+norm that changes with the competitor.
+
+\subsection{Sectorial formulas}
+Use the contour from infinity along $\arg w=-3\pi/4$ to modulus one,
+along the rightward arc through $1$ to $\arg w=3\pi/4$, then out
+on that ray. Abbreviate
+\[
+ {\cal I}_j[D]=\frac1{2\pi\ii}\int_{\cal C}\e^w w^{-j}D(w)\dd w,
+ \qquad z=\tau w,\qquad R_r=(A+zr)^{-1},\qquad
+ V_r=(r+TA/w)^{-1}=zR_r .
+\]
+These resolvents depend on $w$. Complexification of the
+\emph{bilinear} products is understood inside the contour.
+Bounds use the usual complex Hilbert-space norms. For a scalar
+$\lambda\ge0$ residues at $0$ and $-T\lambda$ give
+$\mathcal I_2[(\lambda+w/T)^{-1}]=T H(T\lambda)/2$,
+including the coalesced pole at $\lambda=0$. The spectral theorem
+in $L^2(\mu)$ therefore yields
+\begin{equation}\label{recover}
+ B_r(f)={\cal I}_2[\ip f{R_r f}],\qquad
+ B_r(f)/T={\cal I}_3[\ip f{V_r f}].
+\end{equation}
+To justify convergence, write
+$\mathfrak a(v)=\ip v{A v}=\int|\nabla v|^2\db/2$ for real $v$,
+and use its Hermitian extension for estimates. Define
+\[
+ D_\ell(v)^2=\mathfrak a(v)+\tau\norm v_r^2,\qquad
+ D_s(v)^2=T\mathfrak a(v)+\norm v_r^2,\qquad
+ N_j(f)=\sup_{v\ne0}\frac{|\ip f v|}{D_j(v)}
+ \quad(j=\ell,s).
+\]
+In particular $N_s^2$ and $N_\ell^2$ are the quadratic forms
+in \eqref{dist}. Rotation by half the argument gives
+$|\mathfrak a(v)+z\norm v_r^2|\ge
+\cos(3\pi/8)(\mathfrak a(v)+|z|\norm v_r^2)$. It follows that
+\begin{equation}\label{sector}
+ |\ip f{R_r g}|\le c_1N_\ell(f)N_\ell(g),\qquad
+ |\ip f{V_r g}|\le c_1|w|N_s(f)N_s(g).
+\end{equation}
+For example apply the first inequality on forms to $v=R_r g$,
+then bound the pairing with $g$ by duality. The formulas also
+hold componentwise, with squared norms summed over components.
+All polynomial moments in $|w|$ are integrable against the arc
+and the exponentially decreasing rays.
+
+Fix a reference density $\rho$, write $d_0=r-\rho$, and use
+$u=R_\rho s_\rho$, $v=V_\rho W$. Then the first variation
+densities at $\rho$ and the exact remainders are
+\begin{align}
+ \Gamma_\ell(\rho)&={\cal I}_2[-2u_0-z\,u\cdot u],&
+ \Gamma_s(\rho)&=-{\cal I}_3[v\cdot v],\label{gradients}\\
+ J_T(r)-J_T(\rho)-\ip{\Gamma_\ell(\rho)}{d_0}
+ &= {\cal I}_2[\ip{d_0(e_0+zu)}{R_r\,d_0(e_0+zu)}],\label{remL}\\
+ {\cal F}_T(r)-{\cal F}_T(\rho)-\ip{\Gamma_s(\rho)}{d_0}
+ &= {\cal I}_3[\ip{d_0v}{V_r\,d_0v}].\label{remS}
+\end{align}
+Here $u_0=e_0\cdot u$. To see \eqref{remL}, in
+$\ip{s_r}{R_r s_r}$ subtract $u$ from the solution,
+leaving source $s_r-(A+zr)u=-d_0(e_0+zu)$. The other terms are
+$2\ip{s_r}u-\ip u{(A+zr)u}$. Subtract their values at $\rho$
+to read off the linear term. The same operation with fixed right
+side $W$ gives \eqref{remS}. This also proves differentiability
+along smooth perturbations. In particular $T\Gamma_s(\rho)$ and
+$\Gamma_\ell(\rho)$ agree up to a constant, which drops out
+against $d_0$. Positivity at a real spectral parameter alone
+does not imply positivity of the remainders. We extract a real
+positive term and control the rest after integration.
+
+\subsection{Competitors with concentrated area}\label{competitors}
+Suppose first that $T\ge1$, $\rho$ stays in a fixed small smooth
+neighborhood of $1$, and $J_T(r)\le M$ for some fixed $M$. Then
+\begin{equation}\label{nL}
+ N_\ell(d_0)\le\sqrt{2M}+\ip{\rho-1}{A^{-1}(\rho-1)}^{1/2}.
+\end{equation}
+Indeed the scalar part of \eqref{positive} controls $1-r$, and
+a mean-zero source has dual norm bounded by the pure Dirichlet
+dual norm. If $0<T\le1$, $\rho-1=O(T)$ in $L^2(\beta)$ and
+$\mathcal F_T(r)\le M$, the corresponding estimate reads
+\begin{equation}\label{nS}
+ N_s(d_0)\le\sqrt{2M}+T^{-1/2}\ip{\rho-1}{A^{-1}(\rho-1)}^{1/2}.
+\end{equation}
+Here $J_T/T={\cal F}_T-1/2$. Constants below are uniform over
+the compact family by local smooth markings and the canonical
+Poincar\'e inequality. For either index,
+\[
+ \norm f_2\le c_2\big(\mathfrak a(f)^{1/2}+|\ip{\rho}{f}|\big),
+ \qquad
+ |\ip{\rho}{f}|\le\norm f_r+N_j(d_0)D_j(f).
+\]
+The first inequality follows by subtracting the $\beta$ mean,
+using the uniform $L^2$ bound for $\rho$ and its unit integral.
+In the two cases respectively,
+$\norm f_2\le c_3\tau^{-1/2}D_\ell(f)$ and
+$\norm f_2\le c_3 T^{-1/2}D_s(f)$. The product rule and duality give
+\begin{equation}\label{mult}
+ N_\ell(a f)\le c_4\tau^{-1/2}\norm a_{C^1}N_\ell(f),\qquad
+ N_s(a f)\le c_4\norm a_{C^1}N_s(f).
+\end{equation}
+The factor $\sqrt T$ in the short-time gradient cancels
+$T^{-1/2}$. The bounds hold also for vector multipliers.
+The constants depend on $M$ and the reference bounds, never on
+the derivatives or the extrema of the competitor.
+
+Once a candidate with bounded cost has been found, take $M$
+larger than twice the candidate bound plus one. Beyond $M$ the cost
+difference dominates half the cost. Equations \eqref{nL} and
+\eqref{nS} with the actual cost replacing $M$ bound $N_j(d_0)^2$
+by a fixed multiple of that cost plus one. This proves the desired
+comparison outside the sublevel as well.
+
+\section{Short windows in a fixed conformal class}\label{small}
+\subsection{A stationary density for every sufficiently short window}
+Fix an integer $s\ge6$ and take $H^s$ norms using $1+A$.
+On a compact family these norms are uniformly equivalent to
+local Sobolev norms. Write $\Pi f=f-\int f\db$.
+A stationary density for $\mathcal F_T$ has constant $\Gamma_s$,
+or equivalently
+\begin{equation}
+ \mathcal D_T(\rho)=(1+TA)\Pi\Gamma_s(\rho)=0 .
+ \label{DF}
+\end{equation}
+The dependence on $T$ in the multiplier matters for high
+frequencies. To estimate this map on a small $H^s$ ball about
+$1$ in the unit-mean hyperplane, use the norm
+$\norm f_{s,T}=\norm f_{H^s}+T\norm f_{H^{s+2}}$.
+The tame product estimate gives
+$\norm{fg}_{s,T}\le c_5\norm f_{s,T}\norm g_{s,T}$.
+For $0<T\le1$ and $w$ on the contour, the spectral bound
+$|w+x|\ge\cos(3\pi/8)(|w|+x)$ for $x\ge0$ implies
+\begin{equation}\label{scale}
+ \norm{V_1 f}_{s,T}\le c_6(1+|w|)\norm f_{H^s},\quad
+ \norm{V_1 f}_{H^s}\le c_6\norm f_{H^s},\quad
+ \norm{V_1 f}_{H^{s+1}}\le c_6(1+|w|/T)^{1/2}\norm f_{H^s}.
+\end{equation}
+Since $V_\rho=V_1(1+(\rho-1)V_1)^{-1}$, the same estimates
+hold there by a Neumann series in $H^s$. Density derivatives
+insert factors $-V_\rho b V_\rho$ for increments $b\in H^s$.
+Thus the maps to the weighted norm and their first several
+derivatives are polynomially bounded in $|w|$ after using the
+$H^s$ estimate for the interior factors. In particular
+$\mathcal D_T$ has a uniform second derivative bound on the ball.
+
+For the smooth fixed field $W$,
+$V_1 W-W=-(T/w)V_1 AW=O(T)$ in the weighted norm.
+Since $|W|^2=C$, this gives $\mathcal D_T(1)=O(T)$ in $H^s$.
+On mean-zero increments $b$, differentiation gives
+\[
+ \mathcal D_T'(1)b=2(1+TA)\Pi\mathcal I_3[
+             (V_1 W)\cdot V_1(b V_1 W)] .
+\]
+Replacing both occurrences of $V_1 W$ by $W$ costs $O(T)$
+in operator norm after integration. For a component $a$ of $W$,
+\[
+ [V_1,a]b=-(T/w)V_1[A,a]V_1 b,\qquad
+ \norm{[V_1,a]b}_{s,T}
+ \le c_7\sqrt T(1+|w|)^2\norm b_{H^s}.
+\]
+Here $[A,a]$ is first order, so \eqref{scale} controls the loss.
+Commuting the interior multiplier and summing yields
+\begin{equation}\label{iso}
+ \mathcal D_T'(1)=C(1+TA)H(TA)+O(\sqrt T)
+\end{equation}
+on $H^s$ of mean zero, using \eqref{recover}. The first operator
+and its inverse are bounded uniformly by \eqref{kernelb}.
+Denote it by $L_T$. Consequently
+$b\mapsto b-L_T^{-1}\mathcal D_T(1+b)$ is a contraction on a
+closed ball $\norm b_{H^s}\le c_8T$ for $c_8$ sufficiently large
+and $T$ sufficiently small. This follows by bounding its
+derivative by $O(\sqrt T+c_8T)$ and its value at zero by $O(T)$.
+The fixed point gives a positive stationary density
+$\rho_T=1+O(T)$.
+
+\subsection{Regularity and expansion}
+For fixed $T$ one has $v=V_{\rho_T}W\in H^{s+2}$,
+$Av=(w/T)(W-\rho_T v)$.
+Using $A(v\cdot v)=2v\cdot Av-\nabla v\cdot\nabla v$ and
+$A\Gamma_s=0$ gives
+\begin{equation}\label{regS}
+ 2\rho_T\mathcal I_2[v\cdot v]
+ =2\mathcal I_2[v\cdot W]-T\mathcal I_3[\nabla v\cdot\nabla v].
+\end{equation}
+The integrals use bilinear products as in \eqref{gradients}.
+The coefficient on the left tends uniformly to $2C$.
+Indeed $v-W=O(T)$ in $H^s$ by the resolvent identity at $\rho_T$.
+The right side belongs to $H^{s+1}$ and the coefficient belongs
+to $H^{s+2}$. Division improves regularity. Elliptic estimates
+in the equation for $v$ then improve $v$ by another derivative,
+with at most polynomial growth in $|w|$ for fixed $T$.
+Iteration proves smoothness. Repeating the contraction argument
+at any fixed higher Sobolev level gives uniform asymptotic estimates
+there for sufficiently small $T$. The solutions coincide by
+local uniqueness, since both approach $1$ and the contraction
+estimate gives uniqueness on a fixed small $H^s$ ball.
+
+In a smooth finite-dimensional family, the same bounds apply after
+a fixed number of parameter derivatives. Work in a local smooth
+marking with smooth orthonormal bases, obtained by harmonic
+projection of a cohomology basis and orthonormalization.
+Identify varying mean-zero hyperplanes by projection along constants.
+A derivative of $A$ maps $H^{s+2}$ to $H^s$ uniformly. In $V_\rho$
+it is accompanied by $T/w$ and hence controlled by the weighted
+norm. A derivative of $1+TA$ is bounded from this norm to $H^s$.
+The argument iterates, with polynomial dependence on $|w|$.
+In particular the inverse of $\mathcal D_T'(\rho_T)$ is uniformly
+bounded, so a smooth trial density with residual $O(T^j)$,
+also after two parameter derivatives, approximates the true one
+to that order. For the differentiated assertion first use the
+uniform inverse and nearby derivative estimates for the value
+difference. Then differentiate the residual equation once and twice,
+bounding differences of derivatives by the uniform higher derivative
+bounds above. Compactness makes the estimates uniform over finitely
+many local charts. These arguments require no operator-norm
+convergence of $V_1$ to the identity on $H^s$.
+
+At a smooth trial $1+T h$ with mean-zero $h$,
+$v=W-T(hW+AW/w)+O(T^2)$ in the weighted norm. Apply $V_\rho$
+to the residual in the defining equation to justify the error.
+Using $\mathcal I_j[1]=1/(j-1)!$ yields
+\begin{equation}\label{varshort}
+ \Gamma_s(1+T h)=-C/2+T(Ch+W\cdot AW/3)+O(T^2).
+\end{equation}
+At a point where the projective derivative is nonzero let $P_1$
+project onto the component of the holomorphic derivative $a'$
+perpendicular to $a$. Direct differentiation gives
+\begin{equation}\label{curvature}
+ AP=K(P_1-P),\quad W\cdot AW=-CK/2,\quad |AW|^2=CK^2 .
+\end{equation}
+Indeed at this point rotate the basis and take a local holomorphic
+lift of the projective line with first component one and the
+other components zero at that point. If the other derivatives
+form the vector $b$, then $\partial\bar\partial P$ in coefficient
+notation is $|b|^2(P_1-P)$, and
+$\partial\bar\partial\log(a^*a)=|b|^2$. Multiply by
+$-2$ divided by the metric factor. This also handles the zero
+derivative by setting the products with $K$ to zero. The trace
+identities use $\tr(P_1-P)^2=2$ and $\tr[P(P_1-P)]=-1$.
+
+Thus $h=h_0$ cancels the projected term in \eqref{varshort},
+giving \eqref{smallr}. To compute the value, expand
+$H(x)=1-x/3+x^2/12+O(x^3)$ in \eqref{Bw}. The scalar remainder
+bound holds on all $x\ge0$ by the integral formula, and third
+moments are uniformly bounded on the smooth trial family. Equivalently
+iterate $v=W/\rho-(T/w)V_\rho A(W/\rho)$ to any fixed order,
+which also gives the stated derivative bounds. At $r=1+Th$,
+\begin{align}
+ 1+\alpha_X(r,T)
+ &=C\int r^{-1}\db-\tfrac T3\ip{W/r}{A(W/r)}
+       +\tfrac{T^2}{12}\int |AW|^2\db+O(T^3)\nonumber\\
+ &=C\left[1+\tfrac{\bar K}6T+
+ T^2\int(h^2-Kh/3+K^2/12)\db\right]+O(T^3).\label{shortvalue}
+\end{align}
+The $O(T^2)$ correction to the density makes no contribution at
+this order by its zero mean and \eqref{varshort}. Taking $h=h_0$
+gives \eqref{smallv}. The gain over canonical area is
+$C\Var_\beta(K)T^2/36+O(T^3)$. The variance is positive. Constant
+curvature would be negative, and a local hyperbolic disk would
+express a positive multiple of $(1-|w|^2)^{-2}$ as a sum of $p$
+squared moduli of holomorphic functions. Its Taylor coefficients
+in $w,\bar w$ would give infinitely many nonzero pairwise
+orthogonal vectors in $\C^p$, an impossibility.
+
+\subsection{Exclusion of all other densities}
+Use the stationary $\rho=\rho_T$ in \eqref{remS}. Replace $v$ by
+$a=W/\rho$ in both factors. Since $v-a=-(T/w)V_\rho A a$,
+the error in $C^1$ is $O(T)$ uniformly along the contour,
+using \eqref{scale} at order $s-2$ and Sobolev embedding.
+For bounded-cost competitors, \eqref{mult} therefore bounds
+$N_s(d_0v-d_0a)$ by $O(T)N_s(d_0)$ and $N_s(d_0a)$ by
+$O(1)N_s(d_0)$. By \eqref{sector} the integrated error is at most
+$c_9 T N_s(d_0)^2$. The retained term is
+\[
+ B_r(d_0 a)/T\ \ge\ \tfrac12 N_s(d_0/\rho)^2
+ \ \ge\ c_{10}N_s(d_0)^2 .
+\]
+The first component supplies the first inequality. Multiplication
+by $\rho$ in \eqref{mult} gives the second. This proves strict
+global minimality and the first bound of \eqref{dist} by the
+last paragraph of Sec.~\ref{competitors}. Uniqueness forces the
+symmetry assertion, since pullback by a conformal automorphism
+preserves the measurement and $\beta$.
+
+\section{Long windows in a fixed conformal class}\label{long}
+\subsection{Removing the pole of the resolvent}
+The moving source $s_\rho$ has zero $\beta$ mean. For $\rho$ in
+the same small neighborhood of one, set
+\[
+ u(z)=(A+z\rho)^{-1}s_\rho,\qquad
+ u(0)=A^{-1}s_\rho-\int \rho A^{-1}s_\rho\db .
+\]
+The second definition is the smooth extension at zero because
+$\int\rho u(z)\db=0$. More explicitly solve for $u_\perp=\Pi u$,
+substituting $u=u_\perp-\int\rho u_\perp\db$ in
+$Au_\perp+z\rho u=s_\rho$. The resulting operator on the
+mean-zero space is a small bounded perturbation of $A$ from
+$H^{s+2}$ to $H^s$ for small $|z|$. Its inverse is analytic in
+$z$ there, with uniform bounds on derivatives on a smaller disk.
+For $|z|$ outside that disk and on the sector,
+\[
+ (A+z\rho)^{-1}=(A+z)^{-1}
+       [1+(\rho-1)z(A+z)^{-1}]^{-1}.
+\]
+The first factor is uniformly bounded from $H^s$ to $H^{s+2}$
+by the same sector bound as before. The second is bounded by a
+Neumann series since $z(A+z)^{-1}$ is uniformly bounded on $H^s$.
+These estimates give at most polynomial growth in $|w|$ also
+after fixed numbers of derivatives in $\rho$, local parameters
+of $X$, or $\tau$ for $z=\tau w$ and $0\le\tau\le1$. Indeed a
+$\tau$ derivative costs $w$ times a resolvent derivative in $z$,
+and derivatives of $A$ consume at most the two derivatives gained
+by the adjacent resolvent. The small disk construction handles the
+varying constant modes. In particular, the integral in
+\eqref{gradients} is smooth to the one-sided endpoint in $H^{s+2}$.
+
+The stationarity equation is now $A\Gamma_\ell(\rho)=0$.
+At $\tau=0$ it is exactly $2(\rho-1)=0$, with derivative $2I$
+on mean-zero variations. The implicit function theorem gives a
+positive solution $\rho_T=1+O(\tau)$, smooth in $\tau$ and the
+moduli parameters down to $\tau=0$. One can use the contraction
+with linear part $2I$ directly on the half interval.
+For fixed positive $\tau$, apply $A$ to $\Gamma_\ell$,
+using $Au=s_\rho-z\rho u$. The resulting equation is
+\begin{equation}\label{regL}
+ 2\rho\,\mathcal I_2[1+2zu_0+z^2 u\cdot u]
+ =\mathcal I_2[2+2z u\cdot W-z\nabla u\cdot\nabla u].
+\end{equation}
+The coefficient tends uniformly to $2$. This improves $\rho$
+by one derivative, since the right side is in $H^{s+1}$.
+The regularity argument from Sec.~\ref{small} gives smoothness.
+Applying the argument at higher $s$ gives the claimed estimates
+at each fixed order.
+
+\subsection{Expansion and sign of the design gain}
+At $\rho=1$, $u_0=0$, $u(0)=(0,U)$. Hence
+\[
+ A\Gamma_\ell(1)=-\tau A|U|^2+O(\tau^2)
+\]
+by $\mathcal I_1[1]=1$. The derivative $2I$ at zero proves
+\eqref{bigr}. We include a value check independent of the
+density equation. Put $u_c=A^{-1}s_\rho-\int\rho A^{-1}s_\rho\db$.
+Using $A_\rho u_c=s_\rho/\rho$ and the scalar formula for $H$ in
+\eqref{Bw} gives exactly
+\begin{equation}\label{variance}
+ J_T(\rho)
+ = E+\ip{1-\rho}{A^{-1}(1-\rho)}
+    -\tau\norm{u_c}_\rho^2+
+       \tau\ip{u_c}{\e^{-TA_\rho}u_c}_\rho .
+\end{equation}
+At $\rho=1+\tau h$ with $h$ bounded in the above ball of
+directions, $u_c$ has a scalar component of size $O(\tau)$ and
+traceless component $U-\tau\int h U\db$. Thus
+$\norm{u_c}_\rho^2=V+\tau\int h|U|^2\db+O(\tau^2)$.
+The last term of \eqref{variance} is exponentially small since
+$\rho$ stays between two positive constants and the canonical
+gaps are uniform on compact sets. Indeed the variance for
+$\rho\db$ is bounded by using the $\beta$ mean as a trial center.
+The quadratic coefficient is
+\begin{equation}\label{square}
+ \ip h{A^{-1}h}-\ip h{|U|^2}
+ =\ip{h-h_\infty}{A^{-1}(h-h_\infty)}-L.
+\end{equation}
+This proves \eqref{bigv}. For the expansion with moduli derivatives
+use the smoothness of the full contour
+$\mathcal I_2[\ip{s_\rho}{u(z)}]$ just proved. Its Taylor
+coefficients have been identified pointwise by \eqref{variance},
+so no differentiation of an exponentially small scalar estimate
+is needed.
+
+\subsection{Comparison with the entire admissible set}
+For bounded $J_T(r)$ use \eqref{remL} at $\rho_T$.
+In the two slots of the integral, retaining only $d_0 e_0$
+gives exactly $B_r(d_0)\ge N_\ell(d_0)^2/2$.
+For the other terms, \eqref{mult} and the bound on $u$ give
+\[
+ N_\ell(z d_0u)\le c_{11}\sqrt\tau\, |w|N_\ell(d_0).
+\]
+Use \eqref{sector} and integrate to bound the sum of the mixed
+terms and the term quadratic in $z u$ by
+$c_{12}\sqrt\tau\,N_\ell(d_0)^2$. For all sufficiently small
+$\tau$ this leaves a strictly positive multiple of $N_\ell(d_0)^2$.
+The sublevel argument in Sec.~\ref{competitors} completes the
+proof of Theorem~\ref{areas}. In particular fast oscillation,
+concentration and slow mixing induced by the competitor were
+all allowed. Only the candidate was expanded at large $T$.
+
+\section{Allowing the conformal class to vary}\label{classes}
+\subsection{Bounded cost prevents escape}
+The order of optimization and passage to the long-time limit
+requires a separate argument. Suppose $T_j\to\infty$ and
+$J_{T_j}(r_j)$ stays bounded as $X_j$ varies. For every traceless
+Hermitian test field $M_j$ the directional part of \eqref{positive}
+and Cauchy--Schwarz give
+\begin{equation}\label{noshrink}
+ \left|\int \tr(M_jG_j)\dd\beta_j\right|^2
+ \le J_{T_j}(r_j)\left[\mathfrak a_j(M_j)
+               +2T_j^{-1}\norm{M_j}_\infty^2\right] .
+\end{equation}
+Thus the pairing vanishes for every uniformly bounded family of
+tests with vanishing Dirichlet energy. The same property follows
+from a bound on $E(X_j)$ by unshifted Dirichlet duality.
+No convergence of the area densities is assumed.
+
+We recall why degeneration contradicts this property, adapting the
+argument for low speeds in item 11~\cite{directions}. Use
+Deligne--Mumford compactness and the hyperbolic conformal collars
+described in Ref.~\cite{rtz}, Appendix A. After passing to a
+subsequence, degeneration pinches a nonempty multicurve.
+There are finitely many limiting punctured components and conformal
+cylinders $(-D_j,D_j)\times(\R/2\pi\mathbb Z)$ with $D_j\to\infty$
+at each pinch. One can cut each collar at a fixed positive
+injectivity radius, so the two end bands of conformal width one
+and the remaining thick part are covered by compact regions of
+the converging component charts. This follows also from the
+collar metric factor $\ell/[2\pi\cos(\ell s/(2\pi))]$ for
+core length $\ell$. The Dirichlet energies of the tests and
+the $L^2$ norms of the differentials are conformally invariant.
+
+The global $L^2$ bounds and local holomorphic estimates give
+subsequential convergence of the differentials on compact subsets
+of each punctured component. The limiting forms extend across
+punctures by square integrability of their Laurent series.
+For a traceless constant matrix $D$,
+$\tr(DG)\db$ is a fixed nonzero multiple of the pairing of
+$D$ with the matrix of products of the differentials.
+Multiply $D$ by scalar cutoffs exhausting one component, tending
+to one with vanishing Dirichlet energy. Such cutoffs can be made
+linear in logarithmic radius on the ends with smoothed corners.
+Choose the exhaustion slowly along the converging subsequence,
+first ensuring convergence on the support of each fixed cutoff.
+Equation~\eqref{noshrink} implies that the limiting component
+Gram matrix is scalar. Each component has genus less than $p$.
+A nonseparating cycle in the dual graph decreases the sum of genera.
+In the remaining tree case there are at least two positive-genus
+leaves by stability. Thus the Gram matrix has rank less than $p$,
+so the scalar is zero.
+
+The full mass of the orthonormal basis must therefore occur
+on the long cylinders, away from their end bands. In the coordinate
+$w=s+\ii\theta$ expand the differential coefficients as
+$\sum_{k\in\mathbb Z} a_k\e^{kw}$. Orthogonality in $\theta$
+shows that the integrated squared norm of each nonconstant mode
+is at most $(1-\e^{-2})^{-1}$ times its mass in the unit band at
+the growing end. Only constant modes can retain mass. Some
+cylinder has a nonzero limiting rank-one matrix along a subsequence
+of $4\pi D_j a_0 a_0^*$. Multiply its traceless part by a fixed
+nonnegative cutoff of $s/D_j$, compactly supported in $(-1,1)$ and
+positive near zero. This has energy $O(1/D_j)$ and a strictly
+positive limiting pairing, since $p\ge2$. The contradiction proves
+compactness. The same reasoning proves properness of $E$.
+
+\subsection{Attainment and exact selection}
+A fixed test surface at canonical area has $J_T(1)\le E$.
+Consequently, for all sufficiently large $T$ any competitor with
+cost at most this fixed bound plus one has conformal class in a
+single compact set. Otherwise an exhaustion would give a sequence
+contradicting \eqref{noshrink}. Enlarge the compact set slightly
+to include a neighborhood of all minimizers of the proper function
+$E$. By Theorem~\ref{areas} the remaining optimization is over a
+continuous function of the conformal class on this compact set,
+and hence attains its minimum. Uniform convergence of the values
+in \eqref{bigv} forces limiting classes to minimize $E$. For a
+minimizing class $X_T$ comparison to a maximizer of $V$ on the
+minimum set gives
+\[
+ 0\le E(X_T)-E_*\le T^{-1}(V(X_T)-V_*)+O(T^{-2}).
+\]
+Passing to converging subsequences proves \eqref{select} and the
+second selection rule.
+
+For genus two the inputs from Ref.~\cite{minimum} are precisely
+the uniqueness of the minimizing orbit of $\varphi$, the value
+$\varphi(B)=3\log(2)/4$, and the positive real Hessian there
+in local marked coordinates. The value is analytic. The first
+and third inputs rely on the global and local interval checks,
+respectively. The marked period coordinates can be used at $B$
+as in Ref.~\cite{kkk}. In a small convex coordinate ball at a
+chosen lift of $B$, $E$ has a uniformly positive real Hessian.
+By \eqref{bigv} and its two-derivative estimate the same holds
+for the optimized $J_T$ for all sufficiently large $T$.
+
+For completeness the optimized function has zero differential
+at $B$ by symmetry. The cotangent space is the space of holomorphic
+quadratic differentials, generated by
+$(\dd x/y)^2(1,x,x^2)$ in this genus. Under
+$(x,y)\mapsto(\ii x,\sqrt{\ii}\,y)$ their multipliers are
+$\ii,-1,-\ii$. There is no invariant real covector. Change of
+marking leaves the optimization invariant, so the differential
+vanishes. Strict convexity makes $B$ the only critical point in
+the ball. The first selection rule places all global minima in
+its image for sufficiently large $T$. The uniqueness in
+Theorem~\ref{areas} and \eqref{bigv} now give
+Theorem~\ref{moduli}. This proof of exact selection at finite
+time uses the Hessian, beyond merely knowing the limiting class.
+
+\section{The Bolza surface at every positive duration}\label{branch}
+\subsection{Canonical sphere and three special values}
+Write $B$ as above, with hyperelliptic involution
+$\sigma(x,y)=(x,-y)$. Its canonical map has branch values
+$0,\infty,\pm1,\pm\ii$, giving the six coordinate poles in
+\[
+ n=(2\Rea x,2\Ima x,1-|x|^2)/(1+|x|^2)\in\bS^2.
+\]
+An orthonormal basis is a common multiple of
+$(\dd x/y,x\dd x/y)$. The quarter turn of Sec.~\ref{classes}
+implies orthogonality. Equality of norms follows from
+\begin{equation}\label{lift}
+ \iota(x,y)=\left(\frac{x+1}{x-1},\frac{2\sqrt2\,y}{(x-1)^3}\right),
+ \qquad \iota^*=\frac1{\sqrt2}
+             \begin{pmatrix}1&-1\\-1&-1\end{pmatrix}
+\end{equation}
+on this column of forms. Substitution proves the lift and
+$\iota^2=1$. The two maps generate the octahedral rotations on
+the sphere. With the Pauli matrices as a trace-orthogonal basis,
+$F=n\cdot\boldsymbol\sigma$, so $G$ can be identified isometrically
+with $n/\sqrt3$. Define
+\[
+ r_j=\sqrt{1-n_j^2},\quad R=r_1 r_2 r_3,\quad
+ Z=\int_{\bS^2}R^{-1}\dd\Omega,\quad z_3=n_3 .
+\]
+The $r_j$ in the sphere computations are fixed functions, unrelated
+to a variable area density. With $\dd\Omega$ the round area,
+the pushforward of $\beta$ is $\dd\Omega/(ZR)$. Indeed the
+planar density is proportional to $(1+|x|^2)/|x(x^4-1)|$,
+and $R=2|x(x^4-1)|/(1+|x|^2)^3$.
+On functions pulled back from the sphere,
+\begin{equation}\label{sphere}
+ A=-ZR\,\Delta_{\bS^2},\qquad K=-ZR,\qquad
+ \mathfrak a(f)=\int_{\bS^2}|\nabla_{\bS^2} f|^2\dd\Omega .
+\end{equation}
+Each of two sheets carries half the pushforward density, giving
+the displayed factor in $A$. The curvature follows from
+$AG=2ZR G$ and \eqref{curvature}. Near a pole $r_j$ that
+vanishes has the form $|w'|^2$ times a smooth positive function
+of a local square-root coordinate $w'$. Thus all the displayed
+$r_j$ lift smoothly. The operator identities extend by continuity
+when both sides are smooth. In particular $h_0(w)=2\pi/3$.
+
+Let $g_X$ be the logarithmic Green function with
+$\dd^c_{\!*}g_X(\cdot,v)=\delta_v-\beta$, where
+$\dd^c_{\!*}=(\ii/\pi)\partial\bar\partial$, and zero
+$\beta$ mean. Thus $-g_X$ is the kernel of $\pi A^{-1}$.
+The sign follows from the logarithmic singularity $\log|w'|$.
+By the pole stabilizer and transitivity,
+\[
+ \int g_X(w,v)n(v)\dd\beta(v)=\gamma n(w)
+\]
+at each pole $w$ with the same scalar $\gamma$.
+To compute it we use one elliptic quotient, retaining the
+linear potential terms that canceled in the complementary average
+of Ref.~\cite{minimum}. See also Ref.~\cite{jong} for the Green
+function conventions on hyperelliptic curves.
+
+Let $\pi_+:B\to D=B/\iota$. The invariant holomorphic line
+in \eqref{lift} gives genus one. Put $\nu=\pi_+^*\beta_D/2$.
+The positive eigenprojection in \eqref{lift} gives
+$\dd\nu=(1+e\cdot n)\db$ with $e=(-1,0,1)/\sqrt2$.
+Write $q(u)=\int g_X(u,v)\dd\nu(v)$. Then
+\begin{equation}\label{ellipse}
+ g_D(\pi_+u,\pi_+v)=g_X(u,v)+g_X(u,\iota v)
+            -2q(u)-2q(v)+2\int q\dd\nu.
+\end{equation}
+Indeed both sides have source $\delta_v+\delta_{\iota v}-2\nu$
+in the first variable and zero $\nu$ mean by invariance of $\nu$.
+
+The three pairs $\{0,-1\}$, $\{\infty,1\}$, $\{\ii,-\ii\}$
+give points $P_0,P_1,P_2$ of $D$ fixed by the induced $\sigma$.
+Take one as origin. The induced involution acts by $-1$,
+so these and one more point $P_3$ are its two-torsion.
+The values $x=1\pm\sqrt2$ are fixed by the fractional linear
+transformation in \eqref{lift}. The multiplier on $y$ is $+1$
+at the plus sign and $-1$ at the minus sign. Only the latter
+identifies the two sheets under $\iota$, giving $P_3$.
+The coordinate
+$\xi=x+(x+1)/(x-1)=(x^2+1)/(x-1)$ of $D/\sigma$
+takes the values $-1,\infty,0,2(1-\sqrt2)$ in this order.
+On $D$ the divisor of $\xi+1$ is $2[P_0]-2[P_1]$.
+Let $d_j=g_D(P_0,P_j)-g_D(P_1,P_j)$ for $j=2,3$.
+Translation by $P_1-P_0$ swaps $P_2,P_3$ and $P_0,P_1$,
+so $d_3=-d_2$. Subtracting the logarithms at $P_2,P_3$ gives
+\[
+ 4d_2=\log[1/(3-2\sqrt2)]=2\log(1+\sqrt2).
+\]
+In \eqref{ellipse} the first two terms cancel in this difference,
+since each compared pole is adjacent to both $\ii$ and $-\ii$.
+The values of $q$ at the first two pairs are
+$\gamma/\sqrt2,-\gamma/\sqrt2$. Therefore $d_2=-2\sqrt2\,\gamma$.
+Since $\sigma$ acts by $-1$ on the tangent at a branch point,
+$\nabla U(w)=0$ there by invariance. We conclude
+\begin{equation}\label{pole}
+ \gamma=-\frac{\log(1+\sqrt2)}{4\sqrt2},\qquad
+ U(w)=-\frac\gamma\pi G(w),\qquad
+ h_\infty(w)=U(w)\cdot G(w)=-\frac\gamma{3\pi}=H_* .
+\end{equation}
+This also proves $L(B)>0$, since $h_\infty$ is mean zero
+and nonzero. An independent quadrature check uses
+$g_X(0,v)-g_X(\infty,v)=\tfrac12\log |x(v)|+\text{constant}$.
+Thus $\gamma=\tfrac14\int z_3\log |x|\db$.
+
+\subsection{A first variation with a strict sign}
+Write $P_t=\e^{-tA}$ for the canonical heat semigroup in this
+subsection, distinct from the projection $P$ in \eqref{fields}.
+At $\rho=1$ the scalar component of $u$ in \eqref{gradients}
+vanishes. Inverting the product of Laplace transforms gives
+\begin{equation}\label{simplex}
+ \Gamma_T=\Gamma_\ell(1)
+   =-\frac1T\int_{\substack{s,t\ge0\\s+t\le T}}
+             (P_s G)\cdot(P_t G)\,\dd s\,\dd t.
+\end{equation}
+Indeed $R_1(z)G$ is the transform of $P_tG$ and the remaining
+factor for $T\Gamma_T$ after $w=zT$ is $1/z$. Smooth heat data
+and exponential decay on mean-zero fields justify these transforms,
+or one may first use finite spectral sums and pass to the limit.
+
+Choose $w$ above $n_3=1$. By octahedral symmetry,
+$P_tG(w)=b(Zt)G(w)$ where
+$b(u)=(P_{u/Z}z_3)(w)$. All these fields have zero differential
+at $w$ by the deck involution. The reflection across the equator
+lifts to an isometry since it is induced by $x\mapsto1/\bar x$,
+a composition of conjugation with an octahedral rotation.
+Deck-invariant odd functions vanish on the equator even if the
+lift interchanges sheets. Their evolution on the north half
+is the heat equation with zero boundary values. This comparison
+can also be applied on the preimage of the open hemisphere by
+the maximum principle with continuous zero boundary values at
+the equatorial ramification points. The north half is connected,
+as the cover branches at its pole. Now
+\begin{equation}\label{bdecay}
+ b(0)=1,\quad b(u)>0,\quad b'(u)=-2(P_{u/Z}(R z_3))(w)<0
+ \quad(u>0),\qquad \lim_{u\to\infty}b(u)=0 .
+\end{equation}
+The inequalities follow from strict positivity in the interior,
+and decay follows from zero mean. Applying $A$ in \eqref{simplex}
+at $w$, integrating $A P_s G=-\partial_s P_s G$ and using
+$|G|^2=1/3$, gives the response
+\begin{equation}\label{signal}
+ S(T)=\frac1{3Z}\int_0^{ZT} b(u)[1-b(ZT-u)]\dd u .
+\end{equation}
+It is strictly increasing by \eqref{bdecay}. Its limit equals
+$\int_0^\infty b(u)\dd u/(3Z)=G(w)\cdot U(w)=H_*$.
+This proves nonstationarity of canonical area for every $T>0$.
+
+\subsection{One profile for the entire positive axis}
+As $T\downarrow0$, \eqref{varshort} implies
+$A\Gamma_T/T^2\to-CAK/6$ uniformly. At a pole
+$AK=Z^2$, since $R$ is the distance to the pole to first order
+on the round sphere and $R\Delta_{\bS^2}R\to1$. At the other
+end $T A\Gamma_T\to-2h_\infty$ uniformly by Sec.~\ref{long}.
+Consequently $(1+T^3)A\Gamma_T/T^2$ extends continuously to both
+ends of the compactified time interval as a continuous spatial
+function. It is strictly negative at all six points at every time
+including both ends. Thus on a common neighborhood the expression
+is bounded above by a strictly negative constant. Choose a smooth
+nonnegative bump $\psi$ of positive integral supported there,
+averaging over the rotations if desired, and set $h=A\psi$.
+Then $\int h\db=0$ and
+$\partial_h J_T(1)\le-c_{13}T^2/(1+T^3)$.
+
+Along $1+a h$, for all sufficiently small $|a|$, the second
+$a$ derivative of $J_T$ is $O(\min(T,1))$ uniformly. This is
+the bounded derivative of $\mathcal F_T$ at the short end, the
+smooth resolvent bound at the long end, and ordinary smooth
+dependence on the intervening compact interval. Taking
+$a=\delta T/(1+T^2)$, the ratio of the Taylor remainder to the
+first-order decrease is bounded by a constant times $\delta$.
+After multiplication by $2/T$ this proves the lower bound of
+\eqref{gain}. Its upper bound follows from Theorem~\ref{areas}
+at the two ends, and $0\le\inf_r\alpha_B(r,T)\le\alpha_B(1,T)$
+in between. This proves Theorem~\ref{all}. The support restriction
+is compatible with zero integral because $A\psi$ changes sign.
+No numerical choice of bump width or amplitude is needed here.
+
+\subsection{Reading the derivative from stationary triples}
+For any $X$ at canonical area let $h$ be a fixed smooth mean-zero
+change of density. Conditional on the position at a middle time
+the past and future are independent, with the same transition law
+by reversibility. Consequently
+\[
+ \int h(P_sG)\cdot(P_tG)\db
+ =\E_\beta[G(X_0)\cdot G(X_{s+t})h(X_s)].
+\]
+Draw $s,t$ independently of the trajectory with joint density
+$2/T^2$ on $s,t\ge0$, $s+t\le T$. Equations \eqref{meas} and
+\eqref{simplex} give
+\[
+ \partial_h\alpha_X(1,T)=
+ \E_\beta[-G(X_0)\cdot G(X_{s+t})h(X_s)].
+\]
+The bound in the main text is Hoeffding's inequality for independent
+copies, since the range length is at most $2(C-1)\norm h_\infty$.
+This estimator uses the canonical field at three observed
+positions. It does not assume that winding endpoints alone reveal
+the local field. On $B$ take $h=A\psi$ for a smooth nonnegative
+$\psi$ of unit integral. Then $-T^2\partial_h\alpha_B(1,T)/4$
+is the $\psi\db$ average of $-T A\Gamma_T/2$. Shrinking the support
+to a pole gives \eqref{signal} at fixed $T$. The size of the
+admissible perturbation can depend on the support. This limiting
+measurement and the fixed-profile assertion in \eqref{gain}
+therefore have distinct quantifiers.
+
+\section{Explicit bounds between the two time limits}\label{bounds}
+The strict sign in \eqref{signal} can be quantified independently
+of a spectral discretization. Put
+\[
+ v=n_1^2+n_2^2,\quad a=n_1^2n_2^2,\quad
+ R^2=v(1-v+a),\quad
+ Q=11v-13v^2+(20v-5)a.
+\]
+Direct spherical differentiation gives
+\begin{equation}\label{Q}
+ -R\Delta_{\bS^2}(R z_3)=(Q-1)z_3,\quad
+ \Delta_{\bS^2}(v z_3)=(4-12v)z_3,\qquad
+ -2v\le Q\le5R .
+\end{equation}
+The first identity follows also from the product rule in
+Sec.~\ref{verification} below. Here is one rational verification
+of the inequalities. For $0\le v\le1$ take the two endpoints
+$a=0,v^2/4$. The lower inequality follows from affinity and
+$Q(v,0)+2v=13v(1-v)$,
+$Q(v,v^2/4)+2v=v(13-57v/4+5v^2)$.
+For the upper one $5R-Q$ is concave in $a$, so again only the
+two endpoints are needed. At $a=0$ the upper inequality is
+automatic for $v\ge11/13$. The two polynomials
+\[
+ 25-146v+286v^2-169v^3,\qquad
+ (400-2336v+5116v^2-5009v^3+2280v^4-400v^5)/16
+\]
+are $(25R^2-Q^2)/v$ at the two endpoints. Both start positive,
+and exact Sturm counts on $[0,11/13]$ and $[0,1]$, respectively,
+are zero. The small script \texttt{branch.py} verifies the
+identities and counts. At $v=0$ both sides of the inequality
+vanish.
+
+Write $P[f]=(P_{u/Z} f)(w)$ in this section. Since $b'=-2P[R z_3]$
+and $b''=2P[(Q-1)z_3]$, comparison on the north half yields
+\[
+ b''(0)=-2,\qquad b''+5b'+2b\le0.
+\]
+It follows that $S(T)=Z^2T^3/9+O(T^4)$.
+For $\lambda_\pm=(5\pm\sqrt{17})/2$ put
+\begin{equation}
+ D(u)=\frac{\lambda_+\e^{-\lambda_-u}-\lambda_-\e^{-\lambda_+u}}
+             {\lambda_+-\lambda_-},\qquad
+ D_0(u)=\exp[-2(2/3)^{3/2}u].
+\end{equation}
+Then $D_0\le b\le D$. The upper comparison follows by convolution
+against the positive impulse response
+$(\e^{-\lambda_- u}-\e^{-\lambda_+u})/(\lambda_+-\lambda_-)$
+with $b(0)=1$ and $b'(0)=0$. For the lower one use
+$R\le(2/3)^{3/2}$ by the arithmetic-geometric mean inequality,
+and hence $b'\ge-2(2/3)^{3/2}b$. A sharper small-time upper
+bound on $1-b$ follows from $e(u)=P[v z_3]$.
+Indeed $e(0)=0$ and
+$e'=P[(4-12v)R z_3]\le-2 b'$. Thus $e\le2(1-b)$.
+The other inequality in \eqref{Q} gives
+$b''\ge-2b-4e\ge6b-8$ and
+\[
+ 1-b(u)\le(\cosh(\sqrt6 u)-1)/3
+\]
+by the nonnegative convolution kernel of
+$\partial_u^2-6$ with zero initial data.
+
+With $x=ZT$ write $f*g(x)=\int_0^x f(u)g(x-u)\dd u$.
+In terms of elementary exponentials,
+\begin{align}
+ 3Z S(T)&\ge\max\left\{
+ (D_0*(1-D))(x),\
+ 3Z H_*-\int_x^\infty D(u)\dd u-(D*D)(x)\right\},\label{lowerS}\\
+ 3Z S(T)&\le\min\left\{
+ 3Z H_*,\ (D*(1-D_0))(x),\
+ \frac{\sinh(\sqrt6 x)/\sqrt6-x}{3}\right\}.\label{upperS}
+\end{align}
+The second term of \eqref{lowerS} uses the identity
+$3ZH_*=\int_0^\infty b$. All other terms follow directly from
+\eqref{signal}. These are continuum bounds on a specific derivative,
+without any conclusion on uniqueness at intermediate times.
+
+\begin{table}[ht]
+\centering
+\caption{Outward bounds on $S(T)/H_*$ at exact decimal times.
+The limiting value one as the upper bound at late times
+may be taken strict at every finite time. The machine-readable
+values at these times are in \texttt{comparison\_checks.json}.
+The log-spaced grid of 181 times is in \texttt{branch.csv}.}
+\label{example}
+\begin{tabular}{lrrrrrr}
+\toprule
+$T$&$0.01$&$0.05$&$0.1$&$0.3$&$0.5$&$1$\\
+\midrule
+Lower&0.00521&0.14561&0.32707&0.92172&0.99474&0.9999961\\
+Upper&0.00900&0.46181&0.93204&1&1&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{From a Poisson residual to continuum coefficients}\label{verification}
+This and the next section justify the numerical enclosures.
+They are unnecessary for the analytic statements above. We give
+the full comparison because a small residual on a finite mesh,
+or convergence of individual spectral eigenvalues, would not by
+itself verify the displayed coefficients.
+
+\subsection{The polynomial and its image}
+Identify $G=n/\sqrt3$ as in Sec.~\ref{branch}. Take the rational
+polynomial $f$ in \texttt{ansatz.csv}. Each row $i,j,k,p,q$
+represents $(p/q)r_1^i r_2^j r_3^k$ together with the term
+obtained by swapping $i,j$, counted just once for $i=j$.
+The denominator is $10^{18}$. The 157 rows give 290 monomials
+with total degree at most twelve. For each component $j$ take
+$f_j=f(r_{j+1},r_{j+2},r_j)$ with cyclic indices and put
+\[
+ \widehat U_j=\frac{n_j f_j}{Z\sqrt3},\qquad
+ m(r_1,r_2,r_3)=-\frac{R}{n_3}\Delta_{\bS^2}(n_3 f).
+\]
+The apparent division in $m$ cancels. To check this, use
+\begin{align}
+ -\Delta_{\bS^2} r_j^d&=d(d+1)r_j^d-d^2 r_j^{d-2},\nonumber\\
+ \nabla r_j\cdot\nabla r_k
+ &=-\frac{(1-r_j^2)(1-r_k^2)}{r_jr_k}\quad(j\ne k),\nonumber\\
+ -2\nabla n_3\cdot\nabla r_j^d/n_3
+ &=2d r_j^d-2d\,{\bf 1}_{j\ne3}r_j^{d-2}.
+ \label{prod}
+\end{align}
+These follow by projection of the Cartesian gradient onto the
+unit sphere. Zero-coefficient terms are omitted. Multiplication
+by $R$ clears all negative exponents for positive degrees.
+The result is a polynomial of degree at most 15 with 521 entries
+in the integer coefficient map. The code \texttt{comparison.py}
+uses \eqref{prod}, and \texttt{symbolic.py} verifies equality
+of this entire map to the alternate expansion in the search.
+The latter acts on each monomial of total degree $d$ by shifting
+all three powers up by one with coefficient $(d+1)(d+2)$,
+subtracting $i(2d-i+2)$, $j(2d-j+2)$ and $k(2d-k)$ at that
+shift with the respective power reduced by two, and adding
+$2ij,2ik,2jk$ at the corresponding double reductions.
+
+The trial was found by least squares at a tensor grid of
+24 nodes per coordinate per ordering, including the endpoints,
+with the singular value cutoff in \texttt{search.py}. Its
+provenance does not enter the bounds. The fixed input is
+regenerated by \texttt{witness.py}. On the entire sphere the
+verification of Sec.~\ref{intervals} gives
+\begin{equation}\label{eps}
+ \max_j |m(r_{j+1},r_{j+2},r_j)-1|\le\epsilon<7.94\,10^{-11},
+ \qquad \max_j|f_j|\le M<1.831 .
+\end{equation}
+
+\subsection{Comparison principle and energy error}
+By \eqref{sphere}, $A\widehat U_j=m_jG_j$.
+The solutions $U_j$ are odd in $n_j$ by symmetry and even
+under deck interchange. They vanish on the lifted equator
+$n_j=0$. The maximum principle on $n_j>0$ and odd reflection
+to the other half give the componentwise comparison
+\begin{equation}
+ |\widehat U_j-U_j|\le\epsilon |U_j|,\qquad n_j U_j\ge0 .
+ \label{relative}
+\end{equation}
+In particular, with $\widehat V=\int|\widehat U|^2\db$,
+\[
+ \frac{\widehat V}{(1+\epsilon)^2}\le V\le
+ \frac{\widehat V}{(1-\epsilon)^2}.
+\]
+If $e=\widehat U-U$, integration by parts now gives
+\[
+ \mathfrak a(e)=\int e\cdot A e\db\le
+ \epsilon^2\int U\cdot G\db=\epsilon^2 E .
+\]
+Write $m_0=M/(Z\sqrt3)$, so
+$\norm{\widehat U}_\infty\le m_0$ and
+$\norm{e}_\infty\le m_0\epsilon/(1-\epsilon)$.
+For $\widehat L=\mathfrak a(|\widehat U|^2)/4$,
+the product rule and the triangle inequality in Dirichlet norm give
+\begin{equation}\label{gainerr}
+ |\sqrt{\widehat L}-\sqrt L|
+ \le \norm{e}_\infty\sqrt E+
+         \norm{\widehat U}_\infty\sqrt{\mathfrak a(e)}
+ \le m_0\left(\frac{\epsilon}{1-\epsilon}+\epsilon\right)\sqrt E .
+\end{equation}
+Indeed the gradient difference after division by two is
+$e\cdot\nabla U+\widehat U\cdot\nabla e$. This step avoids a
+pointwise bound on derivatives of the unknown error. The input
+$E=\log(2)/(16\pi)$ on $B$ uses only the analytic special
+value, Sec.~II of Ref.~\cite{minimum}.
+
+\section{Interval checks on one octahedral chamber}\label{intervals}
+\subsection{Coordinates and analytic bounds}
+The variables of the spectral calculation in item 07 are
+particularly useful for the continuum check. Parametrize a
+chamber by $n=(1,s,st)/u$ with $s,t\in[0,1]$ and set
+\begin{align}
+ u&=\sqrt{1+s^2(1+t^2)},\quad a=\sqrt{1+t^2},\quad
+ b=\sqrt{1+s^2t^2},\quad c=\sqrt{1+s^2},\quad D=(abc)^{-1},\nonumber\\
+ (r_1,r_2,r_3)&=(s a,b,c)/u,\qquad
+ \dd\Omega=s u^{-3}\dd s\dd t,\qquad
+ R=s/(D u^3),\qquad R^{-1}\dd\Omega=D\dd s\dd t .
+ \label{chamber}
+\end{align}
+All signs and permutations give 48 chambers. Symmetry in the
+first two entries of $f$ and $m$ leaves three cyclic placements
+to check in \eqref{eps}. The integrands for the scalar
+coefficients below are fully symmetric.
+
+For the error bounds extend one variable at a time to the
+closed Bernstein ellipse of parameter two on $[0,1]$, keeping
+the other one real in that interval. Thus the absolute value
+of the complex variable is at most $9/8$, and its imaginary
+part has magnitude at most $3/8$. All four radicands have real
+part at least $46/64$. Their square roots use the positive
+branches. In particular $|u|^{-1}<2$, $|a|,|b|,|c|<2$,
+$|a|^{-1},|b|^{-1},|c|^{-1}<2$, and each $|r_j|<2$.
+For the last claim bound the numerator squared of the first
+by $\max(162/64,145/64)$ and the other two by $145/64$,
+then divide by $46/64$. The coefficient sums of $f,m$
+in absolute value are below $2^8,2^{16}$ respectively,
+checked as integers. Consequently $|f|,|m-1|<2^{35}$ there.
+
+For a function bounded by $B_0$ on this ellipse, the
+degree-$(n-1)$ Chebyshev truncation error on the interval
+is at most $4B_0\,2^{-n}$. Indeed the Laurent coefficients
+on the circle of radius two after the Joukowski substitution
+bound the Chebyshev coefficients by $2 B_0\,2^{-j}$
+for $j\ge1$. Interpolation at the $n$ roots of the degree-$n$
+Chebyshev polynomial has operator norm at most $2n$ in sup
+norm by the discrete cosine formula. It reproduces the
+truncation. Telescoping the two one-dimensional interpolations
+therefore costs at most
+\begin{equation}\label{tail}
+ (1+2n)^2\,4B_0\,2^{-n}.
+\end{equation}
+This proof uses separate ellipses, with no product of complex
+domains assumed. We take $n=116$, $B_0=2^{35}$, giving error
+below $9.0\,10^{-20}$. At the nodes
+$x_i=(1+\cos((2i+1)\pi/(2n)))/2$ the transform has rows
+$(2-{\bf1}_{k=0})\cos(k(2i+1)\pi/(2n))/n$.
+The sum of absolute bivariate coefficients bounds each interpolant
+on the real square. In \texttt{interpolation.csv} each bound
+adds \eqref{tail} to that sum, using ball arithmetic at 140 bits.
+Taking maxima gives \eqref{eps} including the edges and poles.
+
+\subsection{Scalar integrations}
+Write $H_0=\sum_j(1-r_j^2)f_j^2/3$, so that
+$|\widehat U|^2=H_0/Z^2$. With all integrals in the next
+display over the unit square in $\dd s\dd t$,
+\begin{align}
+ Z&=48\int D,\qquad Z^3\widehat V=48\int D H_0,\qquad
+ Z^{-1}\int_B K^2\db=48\int (s/u^3)^2/D,\nonumber\\
+ Z^4\widehat L
+ &=12\int\frac{s}{u}
+ \left((1+s^2)H_{0,s}^2-2t H_{0,s}\frac{H_{0,t}}s+
+ (1+t^2)\left(\frac{H_{0,t}}s\right)^2\right).
+ \label{integration}
+\end{align}
+For example the inverse round metric on the chamber is
+$u^2\left(\begin{smallmatrix}
+1+s^2&-t/s\\-t/s&(1+t^2)/s^2
+\end{smallmatrix}\right)$. In the derivative $H_{0,t}/s$ the
+factor cancels before evaluation, since
+\[
+ \partial_s r=\frac1u(a,st^2/b,s/c)-r\,s(1+t^2)/u^2,\quad
+ \partial_t r/s=\frac1u(t/a,st/b,0)-r\,st/u^2.
+\]
+The code uses the coarser common bound $2^{140}$ for the four
+integrands on the separate ellipses, including the prefactors.
+Here are explicit margins. One has $|D|,|1/D|<8$ and
+$|f_j|\le 2^{20}$, $|\partial_{r_i} f_j|\le2^{23}$ by degree
+and coefficient sums. Each displayed derivative of $r$ has
+components of magnitude below $32$ using the radicand lower
+bound. Thus $|H_0|<2^{43}$,
+$|\partial_{r_i}H_0|<2^{48}$ and
+$|H_{0,s}|,|H_{0,t}/s|<2^{55}$. Substitution gives the stated
+bound with room to spare.
+
+Tensor Gauss--Legendre quadrature with $n=116$ nodes per
+coordinate is exact through degree $2n-1$ in either coordinate.
+Both exact integration and each rule have norm one for a unit
+interval, by positivity of the weights. Applying the same
+Chebyshev truncation bound at $2n$ and telescoping gives a
+total error at most $16\cdot 2^{140-2n}<3.24\,10^{-27}$
+in each quantity before rescaling. The nodes and weights from
+Arb and the operations on them are enclosed. These four
+integrations and \eqref{relative}--\eqref{gainerr} give the
+following outward bounds in \texttt{coefficients.json}.
+\begin{align}
+ 35.89270325764&<Z<35.89270325765,\nonumber\\
+ 1.19780181228&<C\Var_\beta(K)/36<1.19780181229,\nonumber\\
+ 0.0011498465986&<2 V(B)<0.0011498465991,\nonumber\\
+ 6.96621218\,10^{-7}&<2 L(B)<6.96621223\,10^{-7}.
+ \label{numbers}
+\end{align}
+The bounds concern coefficients. They give no error bound for
+dropping later powers at a prescribed time. As a check, the
+trial value $f(1,1,0)/(3Z)$ differs from the exact $H_*$
+by less than $4.4\,10^{-15}$, consistent with \eqref{relative}.
+The constants used in Table~\ref{example} are evaluated with
+160-bit balls from the enclosed $Z,H_*$. The finite calculations
+depend on the mathematical error estimates, correct code and the
+ball arithmetic implementation. They are computer-assisted
+checks, without a proof-assistant verification.
+
+\section{Independent numerical diagnostics and failure modes}\label{tests}
+\subsection{What happens in the original spectral basis?}
+The following tests use floating point. The first repeats the
+sphere reduction of item 07 with a separate implementation of
+the normalized real harmonics. Use odd $\ell\le L_{\rm cut}$
+and cosines of orders $m=0,4,\ldots\le\ell$ for the source $z_3$,
+with real basis functions $\sqrt{2-{\bf1}_{m=0}}\Rea Y_{\ell m}$.
+Use the chamber placements for which $z_3$ is the first, second
+or third largest absolute coordinate. The round Gram matrix is
+checked against the identity. The stiffness matrix is diagonal
+with entries $\ell(\ell+1)$ by \eqref{sphere}, whereas the mass
+matrix uses the pushforward of $\beta$.
+
+At the pole, convergence of the Poisson solution in this basis is
+slow. The lifted solution is smooth upstairs, but its spherical
+representation can contain terms linear in the radial distance
+at a pole. Add successively the functions
+\[
+ z_3r_3,\qquad z_3(r_1+r_2),\qquad z_3 R .
+\]
+Their stiffness cross terms with harmonics are computed using the
+harmonic eigenvalues and independently checked by applying the
+operator to the added functions using \eqref{prod}. The discrepancy
+is below $10^{-9}$ in the saved run. An augmented basis can be
+nearly dependent. For stiffness $K_0$ and mass $M_0$, factor
+$K_0=CC^t$, diagonalize $C^{-1}M_0 C^{-t}$ and scale the eigenvectors
+to get the $M_0$-orthonormal generalized eigenvectors $v_j$ with
+rates $\lambda_j$. For the coefficient vector $a$ of $z_3$ use
+$a^t K_0 v_j/\lambda_j$ for its amplitude $b_j$, including the
+full first row of $K_0$. This avoids loss of accuracy from the
+smallest mass directions. We check $\sum b_j^2=1/3$ to $10^{-9}$
+and $\sum c_j=1$ to $10^{-7}$, with $c_j$ the amplitude times
+the value of the eigenfunction at the pole.
+
+By rotational symmetry $E$ and $V$ are approximated by
+$\sum b_j^2/\lambda_j$ and $\sum b_j^2/\lambda_j^2$.
+The heat approximation in physical time is
+$\widehat b(t)=\sum c_j\e^{-\lambda_j t}$.
+The pole value estimate is $\widehat H_*=\sum c_j/(3\lambda_j)$.
+We report both $\widehat S$ computed by inserting $\widehat b$
+into \eqref{signal} with the time change undone, and
+$\widehat S+H_*-\widehat H_*$. Only the latter uses the exact
+endpoint. The convolution uses
+$(\e^{-aT}-\e^{-bT})/(b-a)$ with limit $T\e^{-aT}$.
+The file \texttt{heat.csv} measures distances to the outer
+intervals of Sec.~\ref{bounds} after normalization by $H_*$.
+For $L_{\rm cut}=63$, 97 times and no added functions, the
+largest distance is $8.71\,10^{-3}$ to three significant digits.
+With all three functions the raw curve still misses the interval
+by up to $1.76\,10^{-9}$, and the endpoint-adjusted curve is
+inside on all 97 tests. Membership of an outer interval is a
+consistency check. It cannot validate a computed curve to its
+display precision.
+
+\begin{table}[ht]
+\centering
+\caption{Effect of augmenting the 272 harmonics at degree 63.
+The energy difference is signed. The last row is below useful
+floating-point resolution for this difference. The two-function
+basis gives a smaller energy defect than the one-function basis
+but a larger pole error. Data are from \texttt{modes.csv}.}
+\begin{tabular}{crrr}
+\toprule
+Additional functions& First rate&$E-\widehat E$& $H_*-\widehat H_*$\\
+\midrule
+0&23.940984&$1.17\,10^{-6}$&$1.44\,10^{-4}$\\
+1&23.937917&$1.41\,10^{-10}$&$3.06\,10^{-8}$\\
+2&23.937917&$2.38\,10^{-13}$&$3.75\,10^{-8}$\\
+3&23.937917&$-3.45\,10^{-16}$&$3.90\,10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+A separate check of \eqref{pole} integrates the logarithm after
+$s=y^6$ in \eqref{chamber}. At order 82 the absolute pole-value
+difference is below $2\,10^{-16}$. The displayed spatial profiles
+use \eqref{curvature} and
+$\widehat U\cdot G-|\nabla_\beta\widehat U|^2/2$
+as a diagnostic for $h_\infty$. The error estimate for $L$
+does not give pointwise gradient control. Individual profile
+samples are therefore labeled estimates.
+
+\subsection{A finite matrix check of the two differences}
+Let $m=5,7,9$, use uniform reference mass $1/m$ on a cycle, and
+write $A$ for its weighted graph Laplacian. For node
+$i=0,\ldots,m-1$ the edge to the previous node has weight
+$1+[(i^2+7i+3)\bmod 11]/6$. The field $W$ has first column one,
+with the remaining two coordinates on a circle of radius
+$1/\sqrt3$ at equally spaced angles in the order recorded in
+\texttt{models.csv}. Thus $|W|^2=4/3$ exactly in the underlying
+model. In the notation of \eqref{Bw} this defines a filtered
+quadratic objective. These cycles test the algebra of the
+time change. They do not discretize the Bolza surface.
+
+For $R_0=\operatorname{diag}(r)$ take $A v_i=\lambda_i R_0v_i$
+and $v_i^tR_0v_j=\delta_{ij}$. Put $x_i=T\lambda_i$ and
+$B_i=v_i^tW$. In Euclidean coordinates on the graph,
+\begin{align}
+ \alpha&=\sum_{\lambda_i>0} H(x_i)|B_i|^2/m,\nonumber\\
+ \Gamma_s(r)(k)&=-\sum_{ij}v_i(k)v_j(k)(B_i\cdot B_j)
+           \int_{a,b\ge0,\ a+b\le1}\e^{-a x_i-b x_j}\dd a\dd b .
+ \label{matrix}
+\end{align}
+The second sum includes the constant mode. This derivative is
+paired with perturbations using reference mass $1/m$.
+To verify \eqref{matrix} insert the spectral decomposition in
+\eqref{gradients}. The integral is the divided difference
+$(q(x_i)-q(x_j))/(x_j-x_i)$ for $q(x)=(1-\e^{-x})/x$.
+Use $-q'$ on the diagonal and its midpoint approximation
+for near coincidences. We evaluate the first formula with the
+known constant term removed. Direct subtraction of one from the
+uncentered formula lost relative accuracy in the smallest
+five-site gain at $T=4096$, changing its ratio to the predicted
+leading term from about $1.00007$ to $1.17543$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.84\linewidth]{networks.pdf}
+\caption{Checks of scaling in finite models. The plotted ratios
+use stationary candidates found by solving for a constant first
+variation. The leading gain in $\alpha$ is taken at each end of
+the time axis separately. The two extrapolations need not agree
+near $T=1$. No global minimization is inferred from the root solves.}
+\label{net}
+\end{figure}
+
+For a second calculation set $\rho_i=1+0.05\cos(2\pi i/m)$
+and take five normalized test densities with largest contrast
+$10^4$. At five times from $1/64$ to 64 evaluate
+\eqref{remL} and \eqref{remS} separately with 128 Gauss points
+on the arc and on each radial segment of radii one to 91.
+Compare the base value, the linear term, and the reconstructed
+value to \eqref{matrix}. The maximum discrepancy in 150 rows
+is below $6.85\,10^{-11}$. No bound on the quadrature error is
+claimed for this comparison. In another test solve
+$\Pi\Gamma_s=0$ at $T=2^j$, $-12\le j\le12$. The 75 solutions
+are positive and have gradient ranges below $1.4\,10^{-14}$.
+On a graph the short profile is
+$-\Pi(W\cdot AW)/(3C)$ by \eqref{varshort}, and the leading
+gain is $C$ times the squared norm of this profile times $T^2$.
+The long profile and gain follow \eqref{square}. In both tests
+the graph data use the computed graph norm. Figure~\ref{net} uses \texttt{response.csv}.
+
+\clearpage
+\subsection{Reproduction boundaries}
+The following separates the logical inputs from numerical tests.
+A reader checking the fixed-class theorem can stop at the end of
+Sec.~\ref{long}. The all-time improvement additionally uses
+Sec.~\ref{branch}, including the analytic special value there.
+The exact long-time genus-two class also needs the independent
+geometric argument in Sec.~\ref{classes} and its inputs.
+\begin{table}[h]
+\centering
+\caption{Reconstruction and audit. The computational inputs for the new checks are supplied here
+or given by explicit formulas.
+The search can be omitted in every verification run.}
+\begin{tabular}{lll}
+\toprule
+File or program&What is checked&Role\\
+\midrule
+\texttt{witness.py}&157 rational coefficients&Fixed input\\
+\texttt{symbolic.py}&Product rules, lifts, coordinates and matrix identities&Exact checks\\
+\texttt{comparison.py}&Three placements, four integrals and energy defect&Interval bounds\\
+\texttt{branch.py}&Scalar inequalities and 181 times&Exact and interval\\
+\texttt{sphere.py}&Logarithmic potential, 24 bases and two rays&Approximate\\
+\texttt{contours.py}&150 variations and 75 stationary candidates&Approximate\\
+\texttt{audit.py}&Exported claims and 35 negative tests&Consistency\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Run \texttt{python verify.py} followed by \texttt{python figure.py}
+from the research directory. Compile the two manuscripts after
+regenerating figures. The first command reconstructs the fixed
+rational input, checks 40 exact comparisons and the 13 elementary
+checks for Sec.~\ref{bounds}, runs the ball and floating-point
+calculations and verifies the exports. The 3270 CSV rows include
+the rational input. The 35 intentional corruptions rejected by
+\texttt{audit.py} are a test of the checking code. They provide
+no additional mathematical proof. No part of these commands
+reruns the earlier global moduli search. To check that separate
+input follow the instructions in Ref.~\cite{minimum}.
+
+\begin{thebibliography}{10}
+\bibitem{original} Project item 07, Topology enforces non-Gaussian fluctuations of equilibrium winding currents, \href{https://github.com/ZerooVector/ai-research-assets/tree/63a48d05f7dfcc3f21c8cb0141899d0abb7cd3b2}{research archive}, December 2026. See the fourth moment, conformal signal, short-time trial and spherical calculation in that draft.
+\bibitem{time} A. Bertazzi and G. Vasdekis, \href{https://arxiv.org/abs/2501.15155}{Sampling with time-changed Markov processes}, arXiv:2501.15155 (2025).
+\bibitem{gm} A. Galkin and M. Mariani, \href{https://arxiv.org/abs/2406.17683}{Asymptotic properties of random homology induced by diffusion processes}, arXiv:2406.17683 (2024).
+\bibitem{wilms} R. Wilms, \href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang--Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026), Lemmas 3.1 and 3.2.
+\bibitem{minimum} The least non-Gaussian winding signal on a surface of genus two, \href{https://github.com/ZerooVector/ai-research-assets/commit/63a48d05f7dfcc3f21c8cb0141899d0abb7cd3b2}{project manuscript and checks}, December 2026, especially the derivations in Secs.~I, II and VII--IX. Research draft for review.
+\bibitem{directions} Project item 11, directional winding costs, \href{https://github.com/ZerooVector/ai-research-assets/commit/0c5205ecc2be9617bea9ceb6c98bb31b956e1c8c}{project manuscript}, December 2026, Sec.~VII of the derivations.
+\bibitem{rtz} M. Rupflin, P. M. Topping and M. Zhu, \href{https://arxiv.org/abs/1209.3783}{Asymptotics of the Teichm\"uller harmonic map flow}, arXiv:1209.3783, Appendix A.
+\bibitem{kkk} C. Klein, A. Kokotov and D. Korotkin, \href{https://arxiv.org/abs/math/0511217}{Extremal properties of the determinant of the Laplacian in the Bergman metric on the moduli space of genus two Riemann surfaces}, arXiv:math/0511217 (2006), Sec.~3.1.
+\bibitem{jong} R. de Jong, \href{https://arxiv.org/abs/1207.2949}{Special values of canonical Green's functions}, arXiv:1207.2949 (2012).
+\end{thebibliography}
+\end{document}
