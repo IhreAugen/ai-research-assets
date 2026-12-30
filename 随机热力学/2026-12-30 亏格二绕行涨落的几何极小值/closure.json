@@ -1,0 +1,15 @@
+{
+  "by_rule": {
+    "empty": 0,
+    "local": 4895,
+    "phase": 1887,
+    "reduction": 102119,
+    "taylor": 548708,
+    "value": 494258
+  },
+  "leaves": 1151867,
+  "max_depth": 74,
+  "nodes": 2303733,
+  "partition": "midpoint binary recursion with clipping by 0 <= 2c <= a <= b",
+  "unresolved": 0
+}

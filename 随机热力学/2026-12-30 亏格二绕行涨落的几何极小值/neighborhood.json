@@ -1,0 +1,11 @@
+{
+  "constant_reference": "Pioline(77), symplectic image",
+  "coordinates": "a,b,c,x,y,t",
+  "finite_order": 24,
+  "finite_row_loss_lt": "0.018",
+  "lower_hessian": "0.03",
+  "matrices": 64,
+  "psd_margin": "1/20",
+  "radius": "1/1000",
+  "tail_per_entry_lt": "0.0001"
+}

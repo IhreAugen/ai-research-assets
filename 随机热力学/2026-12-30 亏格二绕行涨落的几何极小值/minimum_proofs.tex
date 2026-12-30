@@ -1,0 +1,1327 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The least non-Gaussian winding signal on a surface of genus two Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\db}{\,\dd\beta}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ddc}{\mathcal D}
+\newcommand{\KZ}{\varphi}
+\newcommand{\tX}{\mathcal X}
+\newcommand{\li}{\operatorname{Li}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\adj}{G_{\mathrm a}}
+\newcommand{\opp}{G_{\mathrm o}}
+\newcommand{\BE}{\mathcal B}
+\newcommand{\Zt}{\zeta(3)}
+\newcommand{\trc}{\operatorname{tr}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\bolds}{\boldsymbol}
+
+\begin{document}
+\title{The least non-Gaussian winding signal on a surface of genus two\\
+\large Exact value, global interval proof and verification notes}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We derive the value $3\log(2)/4$ of the Kawazumi--Zhang invariant
+of the Bolza surface using its two complementary elliptic quotients.
+A separate computer-assisted proof bounds the invariant from below
+on the full genus-two period domain. We specify the Fourier convention,
+the bounds on the infinite tails, the local positivity test and the
+branching and exclusion rules. The global argument uses stationarity
+on the marked space, including for representatives on a face of a
+fundamental region. We give the normalization that converts the
+geometric inequality into a sharp long-time winding amplitude.
+\end{abstract}
+\maketitle
+
+\section{Claims, evidence and normalization}\label{setup}
+Let $X$ be a smooth compact connected Riemann surface of genus two.
+Choose a column of holomorphic differentials $\omega$ orthonormal
+under $(\ii/2)\int\omega_j\wedge\overline{\omega_k}$.
+Write $\omega=f\,\dd w$ in a local coordinate. Use the canonical
+area probability, the evaluation projector and its traceless part
+\begin{equation}\label{def}
+ \dd\beta=\frac{\ii}4\sum_{j=1}^2\omega_j\wedge\overline{\omega_j},
+ \qquad P=\frac{ff^*}{f^*f},\qquad F=2P-I_2 .
+\end{equation}
+The real Laplacian $\Delta_\beta$ of the metric with area $\beta$
+in this conformal class is nonpositive. We use
+\begin{equation}\label{normal}
+ \KZ(X)=4\pi\int_X\tr\left(F(-\Delta_\beta)^{-1}F\right)\db .
+\end{equation}
+The inverse acts entrywise on zero-mean functions. This is the
+normalization of the winding problem~\cite{archive} and the matrix
+formula of Wilms~\cite{wilms}, Secs. 2 and 3, with positive
+Arakelov Laplacian $-\Delta_\beta/(2\pi)$.
+Put $B$ for the smooth completion of $y^2=x(x^4-1)$, also called
+the Bolza or Burnside curve, and set $K=3\log(2)/4$.
+
+\begin{thm}\label{main}
+For every such $X$, $\KZ(X)\ge K$, with equality exactly if
+$X$ is isomorphic to $B$. The Hessian at $B$ is positive definite
+on a marked period chart. More quantitatively, for the Siegel
+distance on periods with line element specified in
+Sec.~\ref{barrier},
+\begin{equation}\label{rigidity}
+ \KZ(X)-K\ \ge\
+ \min\{2^{-24},d_{\rm S}(X,B)^2/31\} .
+\end{equation}
+\end{thm}
+
+The evaluation at $B$ is analytic, in Sec.~\ref{special}.
+An independent check of the value by direct sums appears in
+Sec.~\ref{direct}. The global part of Theorem~\ref{main} is
+computer-assisted. Its dependencies are the genus-two period
+description and reduction~\cite{kkk}, the Fourier representation of
+Pioline~\cite{pioline}, regularity off the separating divisor
+\cite{dhoker}, and the verifications detailed below. In particular,
+a calculation at $B$ alone cannot show the claimed minimum.
+
+\subsection{The Brownian sign and factor of two}
+Let $g=r g_\beta$ with $r$ smooth positive, $\int r\db=1$.
+Start Brownian motion with generator $\Delta_g/2$ in area
+$\dd\mu=r\,\dd\beta$. Write $Y_T\in\R^4$ for the Stratonovich
+integrals of a real Hodge-orthonormal basis of harmonic one-forms
+up to time $T$, $C_T$ for the matrix of quadratic covariations, and
+$V_T=\tr C_T/4$. As in item 07 of Ref.~\cite{archive}, define
+\begin{equation}
+ \alpha_2(T)=\frac46\frac{\E |Y_T|^4}{(\E |Y_T|^2)^2}-1,\qquad
+ D(T)=\alpha_2(T)-\frac{\Var(V_T)}{T^2}.
+\end{equation}
+We record both consequences because their equality conditions differ.
+\begin{cor}\label{brown}
+Taking the long-time limit on each fixed surface first,
+\begin{align}
+ \lim_{T\to\infty}T D(T)&=\frac{\KZ(X)}{6\pi}\ge\frac{\log2}{8\pi},
+                 &&\text{with equality precisely on the class of }B,\label{brownD}\\
+ \lim_{T\to\infty}T\alpha_2(T)
+ &=4\norm{r-1}_{-1}^2+\frac{\KZ(X)}{6\pi}
+ \ge\frac{\log2}{8\pi},
+                 &&\text{with equality precisely on }B\text{ at }r=1,\label{brownA}
+\end{align}
+where $\norm{u}_{-1}^2=\int u(-\Delta_\beta)^{-1}u\db$.
+The corresponding mean directional excess kurtosis is $3\alpha_2$.
+If either limit is less than $\log(2)/(8\pi)+\epsilon$ with
+$6\pi\epsilon\le2^{-24}$, then $d_{\rm S}(X,B)<\sqrt{186\pi\epsilon}$.
+For the uncorrected amplitude the same hypothesis gives
+$\norm{r-1}_{-1}<\sqrt{\epsilon}/2$ as well.
+\end{cor}
+\begin{proof}
+For a uniform complex unit vector $z$ the real harmonic form
+$\eta_z=\Rea(z^*\omega)$ is uniform on the real unit sphere.
+Put $Q_z=2 z^*Pz$, $q_z=Q_z/r$, and $C_T^z=\int_0^T q_z(X_t)\,\dd t$.
+Then $\E C_T^z=T$. For the current $M_T^z$ in this direction
+the tilted generator is $\Delta_g/2+s\eta_z^\sharp\cdot\nabla+s^2 q_z/2$.
+In the stationary fourth-order Duhamel expansion the derivative
+operator annihilates constants on both ends by harmonicity.
+Only the pair of $s^2$ insertions remains, giving
+$\E (M_T^z)^4=3\E(C_T^z)^2$. Averaging over $z$ and using the
+fourth moment of the real sphere gives
+$\alpha_2(T)=\E_z\Var(C_T^z)/T^2$.
+Also $\E_z q_z=1/r$, so $V_T=\int_0^T r^{-1}(X_t)\dd t$.
+For fixed $g$ the correlation integral on the complement of constants
+satisfies
+\begin{equation}
+ \lim_{T\to\infty}\frac{\Var(C_T^z)}{T}
+ =2\ip{q_z-1}{(-\Delta_g/2)^{-1}(q_z-1)}_\mu
+ =4\norm{Q_z-r}_{-1}^2 .
+\end{equation}
+This follows by integrating the stationary semigroup covariance
+against $2(1-t/T)$ over $[0,T]$, using the positive spectral gap,
+then using $\Delta_g=r^{-1}\Delta_\beta$. No gap uniform in moduli
+is needed. The analogous expression for $V_T$ is $4\norm{1-r}_{-1}^2$.
+Since $Q_z-1=z^*Fz$ and the spherical second moment of two
+traceless Hermitian forms $U,V$ is $\tr(UV)/6$, Eq.~\eqref{normal}
+gives Eqs.~\eqref{brownD}--\eqref{brownA}.
+\end{proof}
+
+For the large deviation rate $G_g$ of the same currents, let
+$M_2(v)=\sup_g \E_z G_g(vh_z)$ in the notation of item 11~\cite{directions}.
+Its low-speed result gives the further consequence
+\begin{equation}\label{speed}
+ v^2/2-M_2(v)=\frac{\log2}{64\pi}v^4+O(v^6).
+\end{equation}
+The conformal optimizer remains $B$ for every sufficiently small positive
+speed, by the nondegeneracy and symmetry below and the corollary in
+Sec.~VIII of the derivations in Ref.~\cite{directions}.
+This claim uses the uniform optimization in that work. Neither the
+special value nor the global inequality here uses that optimization.
+The optimizing area at positive speed need not be the canonical one.
+
+\section{A value from two complementary elliptic quotients}\label{special}
+We first derive an energy formula for the six Weierstrass points.
+It is the genus-two identity of de Jong~\cite{jong}. We include the
+argument to fix every factor relative to Eq.~\eqref{normal} without
+converting spectral notation between sources.
+
+\subsection{Two transverse graphs}
+Use the logarithmic Green function $g_X(u,v)$, written $g(u,v)$
+in this section only. Let $\ddc=(\ii/\pi)\partial\bar\partial$.
+Then $\ddc\log|w|=\delta_0$ in a complex chart, and
+\[
+ \ddc_u g(u,v)=\delta_v-\beta,\qquad
+ \int g(u,v)\dd\beta(u)=0,\qquad g(u,v)=g(v,u).
+\]
+In particular $-g$ is the kernel of $2\pi(-\Delta_\beta)^{-1}$.
+On $X\times X$ write $\Delta$ for the diagonal and
+$\beta_1,\beta_2$ for the pullbacks of the area form.
+The diagonal curvature is
+\begin{align}
+ \ddc g&=[\Delta]-h,\qquad h=\beta_1+\beta_2-U,\nonumber\\
+ U&=\frac{\ii}{2}\sum_j\left(\omega_j(u)\wedge\bar\omega_j(v)+
+                                  \omega_j(v)\wedge\bar\omega_j(u)\right).
+ \label{diag}
+\end{align}
+This is the standard Green curvature formula~\cite{wilms}.
+Indeed the pure components are fixed by the one-variable equation.
+The remaining smooth mixed components are holomorphic in one variable
+and antiholomorphic in the other by closedness and type. Pairing
+with products of the basis forms in the class of the diagonal
+fixes their coefficients. A direct wedge product gives
+$h^2=2(1-4\tr(P_uP_v))\beta_1\wedge\beta_2$.
+Consequently
+\begin{equation}\label{wedge}
+ \int_{X^2}g h^2=-2\iint g(u,v)\tr(F_u F_v)\,\dd\beta(u)\dd\beta(v)
+               =\KZ(X).
+\end{equation}
+
+Let $\sigma$ be the hyperelliptic involution. It acts by $-1$
+on holomorphic differentials, so the pullback $h_\sigma$ under
+$(u,v)\mapsto(u,\sigma v)$ changes the sign of the mixed term.
+Write $g_\sigma$ for that pullback of $g$ and $\Gamma$ for the
+graph of $\sigma$. Then $h_\sigma^2=h^2$,
+$\int g h h_\sigma=-\KZ(X)$ and $\int g_\sigma h^2=\KZ(X)$.
+The restriction of $h$ to $\Delta$ is $-2\beta$ and to $\Gamma$
+is $6\beta$. Define $I=\int_X g(u,\sigma u)\dd\beta(u)$. Integration
+by parts on the product yields
+\begin{equation}\label{graph}
+ 6I+\KZ(X)=\int_{X^2} g\,h\,\ddc g_\sigma
+           =\int_{X^2}g_\sigma\,h\,\ddc g=-2I-\KZ(X).
+\end{equation}
+The graphs meet transversely at the six fixed points, since the
+local involution is $w\mapsto-w$. Thus the logarithms restrict
+integrably to the other graph. For instance one can replace a
+local $\log|w|$ by $\frac12\log(|w|^2+\epsilon^2)$ using smooth
+cutoffs and apply integration by parts to the regularizations.
+At a crossing use the two independent local defining coordinates
+for the graphs. Fubini and local $L^1$ convergence of each
+logarithm against smooth densities in its own coordinate give
+the displayed identity. Equivalently one can regularize using
+global defining sections and smooth norms. In either construction
+the singular currents have no common component.
+
+Let $W$ be the set of the six fixed points. Pulling back Eq.~\eqref{diag}
+to $\Gamma$ shows that $g(u,\sigma u)-\sum_{w\in W}g(u,w)$
+is constant with value $I$. Near a fixed point $w$, subtracting
+$g(u,w)$ from $g(u,\sigma u)$ leaves $\log2$ in the limit.
+By Eq.~\eqref{graph} every row therefore has sum
+\begin{equation}\label{energy}
+ \Psi=\sum_{v\in W\setminus\{w\}}g(w,v)=\log2+\KZ(X)/4 .
+\end{equation}
+
+\subsection{Two orbits of pairs on the octahedron}
+Now let $X=B$. The six branch values are $0,\infty,\pm1,\pm\ii$.
+We label points by their branch values. Their rotations lift to
+automorphisms. For explicit generators use
+\begin{align}
+ R(x,y)&=(\ii x,\sqrt{\ii}\,y),&
+ \tau(x,y)&=\left(\frac{x+1}{x-1},\frac{2\sqrt2\,y}{(x-1)^3}\right).
+ \label{lifts}
+\end{align}
+They preserve the equation and $\tau^2=1$.
+Acting on $(\dd x/y,x\dd x/y)^t$ their pullbacks have matrices,
+up to a scalar of modulus one,
+\[
+ \begin{pmatrix}1&0\\0&\ii\end{pmatrix},\qquad
+ \frac1{\sqrt2}\begin{pmatrix}1&-1\\-1&-1\end{pmatrix}.
+\]
+Invariance forces orthogonality by the first matrix and equal norms
+by the second. A common normalization gives a Hodge basis.
+Write $F=n_1\sigma_1+n_2\sigma_2+n_3\sigma_3$ for the standard
+Pauli matrices, $\tr(\sigma_i\sigma_j)=2\delta_{ij}$. In this basis
+\[
+ n=\frac{(2\Rea x,2\Ima x,1-|x|^2)}{1+|x|^2},\qquad |n|=1.
+\]
+The transformations induce a quarter turn about the third axis and
+a half turn exchanging the first and third coordinate axes up to
+sign. These generate the 24 orientation-preserving signed permutations.
+In particular
+\begin{equation}\label{cov}
+ -\iint g(u,v)n_i(u)n_j(v)\,\dd\beta(u)\dd\beta(v)
+                  =\frac{\KZ(B)}{12}\delta_{ij}.
+\end{equation}
+Indeed invariance under the quarter turn makes the first two
+diagonal entries agree and kills mixed entries of this symmetric
+matrix. The half turn gives the third diagonal entry and
+Eq.~\eqref{wedge} fixes the trace.
+
+Denote by $\adj,\opp$ the values of $g$ on adjacent and opposite
+vertices. Then $4\adj+\opp=\Psi$. The meromorphic function
+$x/(x-1)$ has divisor $2[0]-2[1]$. The difference
+$g(0,u)-g(1,u)$ therefore equals $\frac12\log|x(u)/(x(u)-1)|$
+up to an additive constant. Evaluate at $\infty$ and $-1$ and subtract,
+obtaining
+\begin{equation}\label{diff}
+ 2(\opp-\adj)=\tfrac12\log 2 .
+\end{equation}
+
+\subsection{The shift under an elliptic quotient}
+Both $\tau$ and $\sigma\tau$ are involutions with a one-dimensional
+fixed space of differentials. Their quotients $E_+,E_-$ have genus
+one and the fixed lines are orthogonal. Write $\pi_\pm$ for the
+degree-two maps and $\nu_\pm=\frac12\pi_\pm^*\beta_{E_\pm}$.
+Pulling back a unit differential and dividing by $\sqrt2$ gives
+a unit basis vector. Thus for some real unit vector $e$,
+\begin{equation}
+ \dd\nu_\pm=(1\pm e\cdot n)\dd\beta .
+\end{equation}
+For one quotient let $\iota$ be its involution and abbreviate
+$h_\nu(u)=\int g(u,v)\dd\nu(v)$. Away from its singularities,
+\begin{align}
+ g_E(\pi u,\pi v)
+  &= g(u,v)+g(u,\iota v)-2h_\nu(u)-2h_\nu(v)
+      +2\int h_\nu\dd\nu .\label{quot}
+\end{align}
+Apply $\ddc$ in the first variable. Both sides have source
+$\delta_v+\delta_{\iota v}-2\nu$, counting multiplicities.
+Their $\nu$ means vanish, since $\pi_\#\nu=\beta_E$ and $\nu$
+is invariant under $\iota$. This proves Eq.~\eqref{quot}.
+The two potentials cancel in the complementary average,
+but the final constants agree. By Eq.~\eqref{cov} each equals
+$-\KZ(B)/6$. Dropping these constants would change the result.
+
+The involutions have the same pairing on $W$,
+\[
+ \{0,-1\},\quad\{\infty,1\},\quad\{\ii,-\ii\}.
+\]
+They give two adjacent pairs and one opposite pair. On either
+elliptic curve the induced $\sigma$ has derivative $-1$ and fixes
+the three distinct images. Choosing one as origin identifies
+them with three of the four points of $E[2]$. For an elliptic
+curve, $\sum_{q\in E[2]\setminus\{0\}}g_E(0,q)=\log2$
+\cite{jong}. For completeness, the distribution relation
+$g_E(2u,0)=\sum_{q\in E[2]}g_E(u,q)$ follows by applying $\ddc$
+and comparing Haar means. Take the regularized limit at zero.
+The three unordered differences between any three distinct points
+of $E[2]$ run over the nonzero elements once. Thus the average row
+sum restricted to those three points is $2\log2/3$.
+
+Apply Eq.~\eqref{quot} to distinct pairs, average over the two
+quotients and then over the three rows. For a row the first two
+terms sum over all vertices other than the chosen one and its mate.
+There are two remaining quotient entries per row. We conclude
+\begin{equation}\label{last}
+ \tfrac23\log2=\Psi-\frac{2\adj+\opp}3-\frac{\KZ(B)}3 .
+\end{equation}
+Solving Eqs.~\eqref{energy}, \eqref{diff}, \eqref{last} and the row
+sum gives
+\begin{equation}\label{exact}
+ \boxed{\KZ(B)=\tfrac34\log2},\qquad
+ (\adj,\opp,\Psi)=\frac{\log2}{16}(3,7,19).
+\end{equation}
+The script \texttt{quotients.py} checks the lifts, the invariant
+matrix, the pair orbits and the linear system by exact algebra.
+No Fourier evaluation enters Eq.~\eqref{exact}.
+
+\section{From a curve to six real variables}\label{periods}
+
+Write
+\begin{equation}\label{omega}
+ \Omega=\begin{pmatrix}x+\ii a&t+\ii c\\t+\ii c&y+\ii b\end{pmatrix}
+        =X+\ii Y,\qquad D=\det Y=ab-c^2 .
+\end{equation}
+Here $X$ denotes the real part only within the period calculation.
+The coordinate order in the six-dimensional calculation is $(a,b,c,x,y,t)$.
+We use the standard genus-two Siegel description in
+Ref.~\cite{kkk}, Sec.~3.1. Off the orbit of the diagonal locus,
+periods are local coordinates on marked space, and the quotient
+by $\Sp(4,\Z)$ classifies the unmarked curves. Choose a representative
+of maximal $\det Y$ in the modular orbit, reduce the positive binary
+form by $\mathrm{GL}(2,\Z)$, then translate the real part by an
+integral symmetric matrix. In particular
+\begin{equation}\label{domain}
+ \sqrt3/2\le a\le b,\qquad 0\le 2c\le a,\qquad
+ |x|,|y|\le1/2,\quad 0\le t\le1/2,\qquad D\ge 9/16 .
+\end{equation}
+We used conjugation $\Omega\mapsto-\bar\Omega$ if necessary to
+choose the sign of $t$. This leaves $\KZ$ unchanged by
+Eq.~\eqref{normal}. The curve $B$ is defined over the reals, so
+this extra reduction creates no new equality case.
+
+Every such maximal representative satisfies
+\begin{equation}\label{unit}
+ |u^t\Omega u+n|\ge1,\qquad |\det(\Omega+S)|\ge1
+\end{equation}
+for primitive integral columns $u$, all integers $n$ and integral
+symmetric $S$. Indeed transform $u$ to a first basis vector by a
+unimodular completion, translate, then invert the first coordinate
+symplectically. The new imaginary determinant is $D/|u^t\Omega u+n|^2$.
+Translation followed by full inversion gives $D/|\det(\Omega+S)|^2$.
+In particular the first inequality with $u=(1,0)^t$ proves the lower
+bound on $a$ once $|x|\le1/2$. The computation uses a subset of
+these necessary inequalities, so omission of other faces is harmless.
+
+\subsection{The period and the critical point}
+The period given for $B$ in Ref.~\cite{pioline}, Eq.~(77), is
+$\Omega_0$ below. The reduced point used in the search is $\Omega_*$.
+\begin{equation}\label{point}
+ \Omega_0=\begin{pmatrix}
+ -1/2+\ii/\sqrt2 & 1/2\\1/2&-1/2+\ii/\sqrt2
+ \end{pmatrix},\qquad
+ \Omega_*=\frac13\begin{pmatrix}
+ -1+2\sqrt2\,\ii &1+\sqrt2\,\ii\\1+\sqrt2\,\ii&-1+2\sqrt2\,\ii
+ \end{pmatrix}.
+\end{equation}
+With the action $(A\Omega+B_0)(C\Omega+D_0)^{-1}$, the integral
+matrix
+\begin{equation}
+ \begin{pmatrix} A&B_0\\C&D_0\end{pmatrix}
+ =\begin{pmatrix}1&0&1&0\\0&1&0&0\\-1&0&0&0\\0&0&0&1\end{pmatrix}
+\end{equation}
+is symplectic and maps $\Omega_0$ to $\Omega_*$. This check is
+performed exactly in \texttt{period.py}. In particular $D$ changes
+from $1/2$ to $2/3$. Reversing the real signs of the two diagonal
+entries alone at $\Omega_*$ gives a different test point.
+The two small boxes in \texttt{controls} of \texttt{cover.c} ensure
+that this error would be detected.
+
+The differential of $\KZ$ in the marked chart at $B$ vanishes.
+One argument uses Theorem 5 of Ref.~\cite{kkk}. Directly, the
+cotangent space is the space of holomorphic quadratic differentials,
+with basis $x^j\dd x^2/y^2$, $j=0,1,2$. The pullback by $R$ of
+Eq.~\eqref{lifts} has eigenvalues $\ii,-1,-\ii$ on this space.
+There is no invariant real covector, yet the differential of a
+modular invariant must be fixed. The same argument works in either
+of the displayed charts.
+
+\section{Fourier convention and analytic continuation}\label{fourier}
+Use the abbreviations $P_0=2\pi$, $A=5/P_0^2$, $z_0=P_0/12$.
+Here $\tilde c(m)$ denotes a Fourier coefficient, unrelated to $c$
+in Eq.~\eqref{omega}. We take the convention of
+Eqs.~(39), (43), (64) and (70) of Ref.~\cite{pioline} and write
+\begin{equation}\label{jacobi}
+ \sum_{m\ge-1}\tilde c(m)q^m=
+ -q^{-1}\left(\sum_{j\in\Z}(-1)^j q^{j^2}\right)
+ \prod_{j\ge1}(1-q^{4j})^{-6}
+ =-q^{-1}+2-8q^3+12q^4-39q^7+\cdots .
+\end{equation}
+Set $\tilde c(m)=0$ for $m<-1$. For integers $i,j\ge0$,
+$n=i+j\ge1$, and $k\in\Z$, write
+\begin{equation}\label{indices}
+ m=4ij-k^2,\qquad
+ L=P_0(ia+jb+kc),\qquad \theta=P_0(ix+jy+kt),\qquad
+ w=\exp(-L+\ii\theta).
+\end{equation}
+The letters $i,j$ are integer indices. The imaginary unit is $\ii$.
+The ungrouped contribution to $\KZ$ is
+\begin{equation}\label{Li}
+ \tilde c(m)\Rea\left\{m\li_1(w)+\frac A D
+                        [\li_3(w)+L\li_2(w)]\right\}.
+\end{equation}
+Also include $i=j=0$, $k=1$, $m=-1$. All other ungrouped pure
+axis terms vanish. Expanding the polylogarithms and collecting
+integer multiples replaces $\tilde c(m)$ by
+\begin{equation}\label{coeff}
+ C_{ijk}=\sum_{d\mid\gcd(i,j,k)}\frac{\tilde c(m/d^2)}{d^3}.
+\end{equation}
+In particular negative $m<-1$ must be retained when $C_{ijk}\ne0$.
+The support satisfies $|k|\le n$ for $n\ge1$. Indeed for any ungrouped
+term $k^2\le 4ij+1\le n^2+1<(n+1)^2$ and this support property survives
+taking multiples.
+
+Define $F_0=D(\KZ-K)$ and, for $\tau=2^{-24}$, set
+$K_+=K+\tau$, $F_+=F_0-\tau D$. The local proof uses $F_0$.
+The outer and interior exclusions use the higher level $K_+$
+to prove the quantitative statement. The grouped
+series is
+\begin{align}
+ F_0={}&[z_0(a+b-c)-K]D-5z_0 c(a-c)(b-c)+A\Zt
+ \nonumber\\
+ &+\sum_{i,j,k} C_{ijk}\,\e^{-L}\cos\theta\,[mD+A(1+L)] .
+ \label{series}
+\end{align}
+The sum runs over $n\ge1$ as above and the pure axis
+$(0,0,k)$ for $k\ge1$, where $C_{00k}=-1/k^3$.
+Here and below all infinite-sum estimates are for the true function.
+The expression $\KZ-K$ requires division of \emph{all} of
+Eq.~\eqref{series} by $D$.
+
+\subsection{Why the expansion can be used on the search domain}
+The quoted Fourier expansion is absolutely convergent near the
+zero-dimensional cusp. We justify its use further in. For an integer
+$m\ge1$ choose $q=\e^{-s}$, $s=\pi/(2\sqrt m)$. In the product with
+absolute coefficients,
+\[
+ \log\prod_{j\ge1}(1-\e^{-4js})^{-6}
+ =6\sum_{l\ge1}\frac{1}{l(\e^{4ls}-1)}
+ \le\frac{\pi^2}{4s},\qquad
+ \sum_{j\in\Z}\e^{-s j^2}\le1+\sqrt{\pi/s}.
+\]
+Accounting for $q^{-1}$ gives
+$|\tilde c(m)|\le(1+\sqrt{2\sqrt m})\exp(\pi\sqrt m+\pi/(2\sqrt m))$.
+The cases $m=-1,0$ are explicit. Using $\sum d^{-3}<2$, for
+$n\ge1$ we can safely take
+\begin{equation}\label{coeffbound}
+ |C_{ijk}|\le 200n\exp(\pi\sqrt{m_+}),\qquad m_+=\max(m,0).
+\end{equation}
+On the open region
+\begin{equation}\label{cone}
+ c>0,\qquad 2\min(a,b)>\sqrt{1+4c^2}
+\end{equation}
+the exponent $\pi\sqrt{m_+}-L$ is bounded above by
+$-\pi n(2\min(a,b)-\sqrt{1+4c^2})$ by Cauchy--Schwarz using
+$\sqrt{m_+}\le\sqrt{n^2-k^2}$. Thus all polynomially weighted series
+converge locally uniformly and a small complexification of the six
+real variables still has exponential convergence. The pure axis
+converges locally uniformly there as well. This proves real analyticity
+of the right side. The region is convex and the complement of the
+separating divisor inside it is connected. One may perturb a path
+off that locally finite analytic set of real codimension two.
+The invariant is real analytic there, for instance by its analytic
+elliptic eigenfunction equation~\cite{dhoker}. Analytic continuation
+from the cusp proves Eq.~\eqref{series} throughout this complement.
+
+All reduced points with $c>0$ lie strictly in Eq.~\eqref{cone}
+since $4a^2-(1+4c^2)\ge3a^2-1>0$. At $c=0$ take a one-sided
+limit. The nonaxis series is locally normally convergent there
+for $2\min(a,b)>1$. The axis is evaluated by Eq.~\eqref{Li} and
+extends across $c=0$ when $t$ is not integral, using the branch
+continuous from $c>0$. This also justifies derivatives at
+$\Omega_0$. If $t=c=0$ the surface is decomposable, outside
+the smooth-curve problem.
+
+\subsection{A uniform tail used at admissible points}\label{tail}
+For Eq.~\eqref{domain} put $L_0=\pi\sqrt3(n+\min(k/2,0))$.
+Then $L\ge L_0$, $D\ge9/16$, and
+\begin{equation}\label{decay}
+ \pi\sqrt{m_+}-L_0\le
+ -\pi(\sqrt3-\sqrt{7/4})n<-1.28n .
+\end{equation}
+For a single nonaxis mode, bound its contribution to $F_0/D$ by
+\begin{equation}\label{term}
+ b_{ijk}=|C_{ijk}|\e^{-L_0}
+ \left(|m|+\frac{16A}{9}(1+L_0)\right).
+\end{equation}
+This uses monotonicity of $(1+L)\e^{-L}$. The bracket is at most
+$3n^2$, since $|m|\le n^2$, $L_0\le\pi\sqrt3 n$.
+There are at most $(n+1)(2n+1)\le6n^2$ terms per shell.
+Equations~\eqref{coeffbound} and \eqref{decay} thus give the
+deliberately loose total bound $4096 n^6\e^{-1.28n}$.
+
+For $a,b\le3/2$ one has $D\le9/4$, $|\partial D|\le 3/2$.
+Each first partial derivative of the corresponding term of
+$F_0$ is bounded by $b_{ijk}((9/4)P_0 n+2)$.
+For an imaginary derivative, differentiating $\e^{-L}(1+L)$
+gives $-\e^{-L} L\partial L$ and creates no extra constant.
+For a real derivative only the phase is differentiated.
+The code in \texttt{coeff.py} evaluates Eq.~\eqref{term} with Arb
+for $n\le54$ and adds for larger $n$ the preceding bound or
+$4096\cdot20 n^7\e^{-1.28n}$ for a first derivative.
+For all tails of the form $C\sum_{n\ge N} n^j\e^{-\gamma n}$
+we use the first term divided by $1-\e^{-\gamma}(1+1/N)^j$
+when this denominator is positive, summing any shorter prefix
+separately. For $N=0,\ldots,16$ the saved dyadics $T_N,T'_N$
+in \texttt{tails.csv} bound the nonaxis remainders of $\KZ-K$
+and of each derivative of $F_0$, respectively, after shell $N$.
+In particular,
+\begin{equation}\label{t03}
+ T_0<0.331,\qquad T_3<0.001581.
+\end{equation}
+The bounds are only used for admissible endpoints. The expansion
+of the \emph{finite} polynomial-exponential sum around a box center
+will also be used on segments leaving the reduced region.
+
+\section{Two direct checks in the unreduced chart}\label{direct}
+
+At $\Omega_0$ use Eq.~\eqref{Li} with $w=(-1)^{n+k}\e^{-\pi\sqrt2\,n}$.
+The $n=0$ contribution, including the polynomial and zeta terms
+in $\KZ$, is
+\begin{equation}\label{init}
+ \pi/(3\sqrt2)+35\Zt/(8\pi^2)-\log2 .
+\end{equation}
+The pure axis gives $-\log2$ and a positive multiple of
+$3\Zt/4$. Both are required. The arithmetic of the $\tilde c$
+is exact. If $p_6(l)$ is the coefficient of $q^l$ in
+$\prod_{d\ge1}(1-q^d)^{-6}$, its logarithmic derivative gives
+\[
+ p_6(0)=1,\qquad l p_6(l)=6\sum_{j=1}^l
+                   \left(\sum_{d\mid j}d\right)p_6(l-j).
+\]
+Then apply the signed theta sum of Eq.~\eqref{jacobi}.
+The program \texttt{bolza.py} groups the integer sums of
+$\tilde c(m)$ and $m\tilde c(m)$ by $n$ and parity of $n+k$.
+It includes 470,229 triples through $n=96$, counting the pure
+axis once. The two parity subtotals for $\tilde c$ add to zero and those
+for $m\tilde c$ add to four in every tested positive shell. These checks do not enter
+the tail bound.
+
+\subsection{Value and derivatives from ungrouped shells}
+For $n\ge1$ use $s=\pi/(2n)$ in the coefficient estimate to get
+$|\tilde c(m)|\le 3n\e^{\pi(n+1/(2n))}\le15 n\e^{\pi n}$.
+Write $q=\e^{-\pi\sqrt2 n}$. Each of $\li_s(\pm q)$ for
+$s=-1,0,1,2,3$ has modulus at most $2q$ by geometric comparison
+with $\sum_{d\ge1}d q^d$. There are at most $6n^2$ triples and
+$D^{-1}=2$ with $L<5n$. Thus the absolute shell contribution to
+$\KZ$ is bounded by $4096 n^6\e^{-\pi(\sqrt2-1)n}$.
+The last tail is below $10^{-34}$. We obtain
+\begin{equation}\label{decimal}
+ 0.5198603854199589820629240910936
+ \ <\ \KZ(B)\ <\
+ 0.5198603854199589820629240910937 .
+\end{equation}
+This encloses the exact expression of Eq.~\eqref{exact}.
+
+For a direct derivative check, let $H=\li_1(w)$,
+$G=\li_3(w)+L\li_2(w)$ at the real argument above.
+Then $H_L=-\li_0(w)$, $H_{LL}=-H_{\theta\theta}=\li_{-1}(w)$,
+and
+\[
+ G_L=-L H,\qquad G_{LL}=-H+L\li_0(w),\qquad
+ G_{\theta\theta}=-H-L\li_0(w).
+\]
+Real parts of mixed angular and length derivatives vanish.
+The pure axis $w=-1$ uses analytic continuation off the cut,
+in particular $\li_0(-1)=-1/2$ and $\li_{-1}(-1)=-1/4$.
+The one-sided polynomial in $c$ is differentiated together with
+this term. The apparent linear cusp cancels. Differentiating
+$D^{-1}$ costs at most three for each first partial and eight
+for each second at $\Omega_0$. Each derivative of $L$ or
+$\theta$ costs at most $7n$.
+For instance the $mH$ Hessian is bounded by $98n^4 q$ per
+term before $\tilde c$, and for the remaining part one may use
+$A(8+2\cdot3\cdot 7n+2(7n)^2)2q(1+5n)$.
+With the count and coefficient estimates,
+$2^{23}n^8\e^{-\pi(\sqrt2-1)n}$ dominates each shell in value
+and through order two. At $n=96$ the omitted tail per derivative
+is less than $10^{-28}$. In \texttt{hessian.py} the gradient intervals
+contain zero and both diagonal blocks of the Hessian of $\KZ$
+have Gershgorin margins greater than $1/5$. The mixed block
+vanishes by conjugation and integral translation of the real parts.
+This is a second, pointwise check of local minimality.
+
+\subsection{A rectangular cutoff and a published decimal}
+The independent evaluation in \texttt{boxes.py} constructs
+$p_6$ by multiplying the truncated binomial factors, directly
+enumerates $0\le i,j\le l$, $|k|\le l$ and uses the first 72 terms
+of the polylogarithm series for $n>0$ with remainder $2q^{73}$.
+Equation~\eqref{init} is used for the other terms. At $l=15$ the
+result is $0.519860385419958982067292661\ldots$ to the precision
+shown in \texttt{boxes.csv}, differing from Eq.~\eqref{decimal}
+by less than $5\cdot10^{-21}$. At $l=24$ this difference is below
+$2\cdot10^{-31}$ before rounding the displayed endpoints.
+
+The decimal printed in Ref.~\cite{pioline}, Eq.~(78), is
+$0.51986038541995901150\ldots$. Taking exactly the displayed
+digits gives a number above Eq.~\eqref{exact} by
+$2.94370759\ldots\,10^{-17}$. We report the difference for
+reproducibility. No cause is inferred. The earlier winding example
+\cite{archive} uses fewer digits, unaffected by this distinction.
+
+\section{Removing the noncompact end and the thin strip}\label{outside}
+This step provides compactness for the global argument and avoids
+slow convergence of the axis series for $c$ small. We first eliminate
+the phase of the pure axis \emph{before} bounding the other modes.
+
+\subsection{A sharp phase choice for the axis}
+Write $s=P_0 c$, $q=\e^{-s}$, $\theta=P_0 t$.
+In $\KZ-K_+$ the pure axis is
+\begin{equation}\label{pure}
+ W(\theta)=\Rea\left(\li_1(q\e^{\ii\theta})-
+           (A/D)[\li_3(q\e^{\ii\theta})+s\li_2(q\e^{\ii\theta})]\right).
+\end{equation}
+\begin{lem}\label{phase}
+On the reduced range the minimum of Eq.~\eqref{pure} is at $\theta=\pi$.
+\end{lem}
+\begin{proof}
+For $0<\theta<\pi$ the negative derivative of the first real part
+is $h(q)=q\sin\theta/(1-2q\cos\theta+q^2)$.
+For $\li_2$ the corresponding quantity is
+$\int_0^1 h(qr)\dd r/r$, and for $\li_3$ it is
+$\int_0^1\int_0^1 h(qru)\dd r\dd u/(ru)$.
+For $0\le r\le1$ the ratio
+\[
+ \frac{1-2q\cos\theta+q^2}{1-2qr\cos\theta+q^2r^2}
+ \le\frac{(1+q)^2}{(1+qr)^2}\le(1+q)^2
+\]
+is maximal at $\cos\theta=-1$. Thus the negative derivative
+of $W$ is positive if $(1+q)^2(1+s)<D/A$.
+On $0\le s\le 2.73$ the maximum of the left side is at an endpoint,
+because the derivative has sign $1-(1+2s)\e^{-s}$.
+Both endpoints are below $9\pi^2/20\le D/A$.
+For $s\ge2.73$ use $D\ge3c^2$, hence $D/A\ge3s^2/5$.
+The ratio of the left side to $s^2$ decreases and the comparison
+is strict at $2.73$. This also proves the result in the boundary
+limit $q=1$ where defined.
+\end{proof}
+Consequently
+\begin{equation}\label{amin}
+ W(\theta)\ge-\log(1+q)+\frac A D B(s),\qquad
+ B(s)=\sum_{j\ge1}\frac{(-1)^{j+1}}{j^3}(1+js)\e^{-js}.
+\end{equation}
+The sum is positive and bounded below by its first twelve terms
+by the alternating series test. It is decreasing since
+$B'(s)=-s\log(1+\e^{-s})$. This last sign allows evaluation of
+the positive term using the largest $c$ of a box, even if the
+negative logarithm uses the smallest one.
+
+\subsection{The large-period end}
+Set $\alpha=a-c$, $\beta'=b-c$, $\gamma=c$ and $s_0=a+b-c$.
+Then $D=\alpha\beta'+\beta'\gamma+\alpha\gamma$ and
+$s_0 D\ge9\alpha\beta'\gamma$ by arithmetic-geometric means.
+In particular the polynomial part of $\KZ$ is at least
+$(\pi/6)(4/9)s_0\ge2\pi b/27$ before the positive zeta term.
+Using Eqs.~\eqref{t03} and \eqref{amin} gives
+\begin{equation}
+ b\ge7\quad\Longrightarrow\quad
+ \KZ-K_+\ \ge\ 14\pi/27-\log 2-0.331-K_+>0 .
+\end{equation}
+
+\subsection{Two covers in three variables}
+For the remaining tests of this section, an interval for a coordinate
+is written $[a_-,a_+]$, and similarly for $b,c$. Start from the
+rectangles in Table~\ref{tab:outer}. Intersect each with the coordinate
+bounds implied by $2c\le a\le b$ using rational endpoints. The lower
+bound $433/500=0.866$ is rounded down. All estimates concern the
+admissible points inside a box. In particular $D\ge9/16$ continues
+to hold at these points even if a vertex of the larger box violates it.
+
+The function $R(a,b,c)=(a-c)(b-c)/D$ is nondecreasing in $a,b$
+and nonincreasing in $c$ for $a,b\ge c\ge0$ and $D>0$.
+For example its $a$ derivative is $c(b-c)^2/D^2$ and its $c$
+derivative is $-[a(b-c)^2+b(a-c)^2]/D^2$.
+Thus a lower bound on the polynomial part minus $K_+$ is
+\[
+ P_{\rm lo}=z_0[a_-+b_--c_+-5c_+ R(a_+,b_+,c_-)]-K_+ .
+\]
+If this exceeds $1.026$, use $1.026>\log2+0.331$ and stop.
+Otherwise add
+\[
+ \frac A{D_+}[\Zt+B_{12}(P_0 c_+)]-\log(1+\e^{-P_0c_-}),
+ \quad D_+=a_+b_+-c_-^2,\qquad
+ D_-=\max\{9/16,a_-b_--c_+^2\},
+\]
+where $B_{12}$ denotes the twelve-term lower sum. If the new bound
+exceeds $0.331$, stop by Eq.~\eqref{t03}. Otherwise subtract the
+following upper bound for the absolute contribution of each nonaxis
+mode through $n=3$ to $\KZ-K_+$, namely
+\begin{equation}
+ |C_{ijk}|\e^{-L_-}\max\left(
+  |m+A(1+L_-)/D_+|,\ |m+A(1+L_+)/D_-|\right).
+\end{equation}
+Use the extrema of the linear function $L$ on the box and raise
+the lower bound to at least $L_0$ of Sec.~\ref{tail}.
+If the result exceeds $0.001581$, stop. Otherwise bisect the
+coordinate with largest width after multiplying the $c$ width by
+two. A failed intermediate bound can go directly to subdivision.
+No box may be abandoned unresolved. This is \texttt{outer.py}
+with 144-bit Arb arithmetic for the bounds.
+\begin{table}[tb]
+ \caption{Outer covers for all phases. Each terminal box has a strict
+ value lower bound at every admissible point.}\label{tab:outer}
+ \begin{ruledtabular}
+ \begin{tabular}{lccc rr}
+ Region & $a$ & $b$ & $c$ & Leaves & Maximum depth\\ \hline
+ Large & $[0.866,7]$ & $[3/2,7]$ & $[0,7/2]$ & 730&22\\
+ Thin & $[0.866,3/2]$ & $[0.866,3/2]$ & $[0,1/8]$&1289&20
+ \end{tabular}
+ \end{ruledtabular}
+\end{table}
+
+\subsection{Existence of a stationary representative}
+The remaining closed box, subject to the reduction conditions, has
+\begin{equation}\label{root}
+ a,b\in[0.866,1.5],\qquad c\in[1/8,3/4],\qquad
+ x,y\in[-1/2,1/2],\qquad t\in[0,1/2].
+\end{equation}
+Inside the true reduced region every such period lies in a compact
+subset of the positive definite imaginary cone. A decomposable
+period cannot be an accumulation point of the sublevel $\KZ\le K_+$. Indeed, after a fixed symplectic change of coordinates it would approach
+a diagonal period with both elliptic parameters in the upper
+half-plane. The separating asymptotic of Ref.~\cite{pioline},
+Eq.~(69), diverges as the negative logarithm of the off-diagonal
+modulus. Equivalently, the continued series in Eq.~\eqref{cone}
+is locally bounded there, which rules out such a divisor in that
+open cone. Thus the entire sublevel $\KZ\le K_+$ is compact in
+moduli space. The candidate $B$ belongs to it, so a global
+minimum exists.
+
+Every global minimizer has zero gradient with respect to all six
+real period parameters. This is an unconstrained derivative in the
+open marked space, taken before selecting an orbit representative.
+A face of a fundamental region is a coordinate identification.
+Using an inward derivative alone at such a face would give a weaker
+test. In particular there is no need for a boundary search on lower
+dimensional faces. We will localize all stationary points with $\KZ\le K_+$.
+To control the entire sublevel we use a separate boundary
+argument in Sec.~\ref{barrier}.
+
+\section{Strict convexity on a full cube}\label{local}
+In this section $Z_*=(2h,2h,h,-1/3,-1/3,1/3)$ is the real
+coordinate vector of $\Omega_*$, where $h=\sqrt2/3$. Let
+$R=1/1000$. We prove
+\begin{equation}\label{hloc}
+ \nabla^2 F_0(Z_*+\delta)\succeq (3/100)I_6,\qquad
+ \norm\delta_\infty\le R .
+\end{equation}
+All points of this cube satisfy Eq.~\eqref{cone}. The proof can
+equally apply to the analytic series on the whole cube, regardless
+of the reduction conditions. At the center $F_0=\nabla F_0=0$
+by Eqs.~\eqref{exact} and \eqref{point} and criticality. Thus
+Eq.~\eqref{hloc} implies
+$F_0(Z_*+\delta)\ge(3/200)|\delta|^2$.
+In particular, if a candidate passes the local test, its entire
+intersection with the admissible sublevel is already decided.
+
+\subsection{The polynomial part and the first 24 shells}
+We compute the derivatives of the finite sum through order three,
+including the first 24 pure axis harmonics. Write $d=\nabla D$,
+$H=\nabla^2D$ in the imaginary block. At $Z_*$,
+\begin{equation}
+ D=2/3,\quad d=(2h,2h,-2h),\qquad
+ H=\begin{pmatrix}0&1&0\\1&0&0\\0&0&-2\end{pmatrix}.
+\end{equation}
+Extend $d,H$ by zeros to the remaining real coordinates.
+The finite part is denoted by $f$. Its polynomial contribution
+is given directly by the first line of Eq.~\eqref{series}.
+For each remaining term put $v=P_0(i,j,k)$,
+$B_0=mD+A(1+L)$, and use a complex exponential with derivative
+factors $(-v,\ii v)$. If $q$ imaginary derivatives act on the
+exponential and the factor $A(1+L)$ together, $B_0$ in the
+pure product term is replaced by $B_0-qA$. Add all product terms
+in which one or two imaginary derivatives hit $D$, with their
+factors replaced by $m d_j$ or $m H_{jk}$. This specifies the
+derivative rule including multiplicities for repeated indices.
+The sine and cosine of the phase are evaluated exactly up to
+the interval for $\sqrt3$ since $\theta=2\pi(k-i-j)/3$.
+The file \texttt{derivatives.csv} lists the 84 symmetric entries
+from order zero to three. The tiny finite value and gradient
+are diagnostics. Vanishing of the \emph{full} gradient is a
+symmetry statement.
+
+For each of the $2^6$ sign vectors $s$ form the matrix
+\begin{equation}\label{vertices}
+ \left(\partial_{ij} f(Z_*)+
+         R\sum_{l=1}^6 s_l\partial_{ijl}f(Z_*)\right)_{ij}
+                 -\frac1{20}I_6 .
+\end{equation}
+All six consecutive symmetric elimination pivots are positive
+in Arb arithmetic for each vertex. The pivot lower bounds across
+the vertices are $0.5218$, $0.5195$, $0.4236$, $0.0963$,
+$0.0936$, $0.0731$, rounded down. Convexity of the positive
+semidefinite cone extends this test to the \emph{affine part}
+of the Hessian on the cube by convex combinations of its vertices.
+For the full Hessian we must bound the nonlinear part.
+
+\subsection{A remainder on the entire cube}
+For a single mode define $w=(|v|,|v|)$ componentwise,
+$\ell=R\sum_{j=1}^3|v_j|$ and $r'=(R,R,2R,0,0,0)$.
+The change of the complex exponent is at most $2\ell$ in
+modulus. We have
+$|\delta D-d\cdot\delta|\le2R^2$ and $|\delta d_j|\le r'_j$.
+For a Hessian entry $i,j$ let $q$ be the number of its imaginary
+indices and put
+\begin{align}
+ M_0 &=
+ w_i w_j|B_0-qA|+|m|(w_i|d_j|+w_j|d_i|+|H_{ij}|),\nonumber\\
+ M_1 &=
+ w_i w_j(|m|R\norm d_1+A\ell)+|m|(w_i r'_j+w_j r'_i),\nonumber\\
+ M_2 &=2w_i w_j|m|R^2.
+\end{align}
+These bound the constant, linear and quadratic parts of the
+polynomial multiplying the exponential in that derivative.
+Thus after subtracting its constant and linear Taylor terms the
+absolute error is at most
+\begin{equation}\label{closs}
+ |C_{ijk}|\e^{-L+2\ell}
+ \left(2\ell^2 M_0+2\ell M_1+M_2\right),
+\end{equation}
+where in the prefactor $i,j,k$ denote the mode labels.
+Here the exponential remainder uses $|\e^z-1-z|\le
+|z|^2\e^{|z|}/2$. The polynomial part of Eq.~\eqref{series}
+has an affine Hessian already. The maximum absolute row sum
+of the errors accumulated from Eq.~\eqref{closs} is below
+$0.018$ by \texttt{center.py} and \texttt{variation.csv}.
+
+\subsection{Omitted derivatives}
+For $25\le n\le54$ bound the absolute contribution of a nonaxis
+mode to each Hessian entry by
+\begin{equation}\label{htail}
+ 256 n^2 |C_{ijk}|\e^{-L_-}(|m|+A(1+L_-)),\qquad
+ L_-=P_0[(2h-R)n+hk-R|k|] .
+\end{equation}
+Indeed $D<1$, $|\partial D|\le1$, $|\partial^2D|\le2$ on
+this cube, and $|v_l|\le7n$. The exponential term with $q$
+imaginary derivatives has coefficient bounded by
+$|m|+A(1+L)$ for $0\le q\le2$, $L\ge0$.
+The additional first and second derivative terms of $D$
+cost at most $(14n+2)|m|$. Use monotonicity of
+$(1+L)\e^{-L}$ once more. For axis order $k$ use the
+bound $256 k^2\e^{-P_0 k(h-R)}[1+A(1+P_0 k)]/k$.
+
+Above shell 54 the nonaxis decay exponent is at least
+$P_0(2h-R)-\pi\sqrt{1+4(h+R)^2}>1.55$ per shell by
+Cauchy--Schwarz. In Eq.~\eqref{htail} one has
+$|m|+A(1+L_-)\le3n^2$, using $L_-\le P_0\cdot3h n$.
+With Eq.~\eqref{coeffbound} and $6n^2$ terms, the shell bound
+is at most $256\cdot200\cdot6\cdot3\, n^7\e^{-1.55 n}$.
+The faster axis bound fits together with this inside
+$2^{21}n^8\e^{-1.55 n}$. Summing yields a total tail from
+order 25 of less than $10^{-4}$ per entry.
+Consequently the least eigenvalue of the full Hessian is at least
+$0.05-0.018-6\cdot10^{-4}>0.03$. This proves Eq.~\eqref{hloc}
+and the local assertion of Theorem~\ref{main}.
+
+\section{Exclusion rules for the interior cover}\label{interior}
+
+We give enough detail to implement the search independently.
+Let $z$ be a box midpoint, $r_j$ upper bounds on its six radii
+and $q=z+\delta$ any admissible point of this box. Truncate the
+nonaxis sum in Eq.~\eqref{series} at $n=N$ and the axis at $k=J$, using $K_+$ in place of $K$.
+Denote the resulting finite function by $f$, its gradient at $z$
+by $g$, and its tail at $q$ by $e(q)=F_+(q)-f(q)$.
+Use
+\begin{equation}\label{data}
+ |e(q)|\le E,\quad |\partial_i e(q)|\le E_1,\quad
+ R_i\ge\sum_j r_j\sup_{\rm box}|\partial_{ij} f|,\quad
+ Q=\tfrac12\sum_i r_iR_i,\quad L_1=\sum_i r_i|g_i|.
+\end{equation}
+All conclusions below use lower endpoints for quantities on
+the left of strict lower tests and upper endpoints for costs.
+
+\begin{lem}\label{exclude}
+Any one of the following conditions excludes a stationary point of $\KZ$
+of value at most $K_+$ in the box.
+\begin{enumerate}
+ \item $f(z)>L_1+Q+E$.
+ \item $f(z)>Q+E+E_1\sum r_i$ and
+       $D(z)>D_1+3D_2$, where
+       $D_1=b r_a+a r_b+2c r_c$ uses midpoint coordinates
+       and $D_2=r_a r_b+r_c^2$.
+ \item $|g_i|>R_i+E_1$ for some real-part index $i\in\{x,y,t\}$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+The first condition gives $F_+(q)>0$ by Taylor expansion.
+For the second, stationarity of $\KZ$ at the hypothetical $q$
+would give
+\begin{equation}\label{cancel}
+ F_+(q)-\nabla F_+(q)\cdot\delta=
+ (\KZ(q)-K_+)(D(q)-\nabla D(q)\cdot\delta)\le0 ,
+\end{equation}
+since the last factor is $D(z)-\delta_a\delta_b+\delta_c^2>0$.
+The determinant test used in code is stronger than necessary.
+Taylor expansion of the \emph{finite} sum from $q$ back to $z$
+bounds the left side below by $f(z)-Q-E-E_1\sum r_i$,
+a contradiction. Crucially, the gradient in Eq.~\eqref{cancel}
+is that at $q$. No bound on the infinite Hessian near an
+inadmissible corner is required. For the last rule,
+$\partial_i D=0$ for real-part indices, so at a stationary point
+$\partial_i F_+(q)=0$. The mean-value bound from Eq.~\eqref{data}
+contradicts this.
+\end{proof}
+
+\subsection{Tails and elementary derivatives}
+Use $D_+=a_+ b_+-c_-^2$, $q_0=\exp(-P_0 c_-)$ and
+\begin{align}
+ E_{\rm ax}&=(D_++1+7c_+)\frac{q_0^{J+1}}{(J+1)(1-q_0)},\nonumber\\
+ E&=D_+ T_N+E_{\rm ax},\qquad
+ E_1=T'_N+(7(J+4)+10)E_{\rm ax} .\label{tails}
+\end{align}
+Indeed an axis term is
+$\e^{-P_0kc}\cos(P_0kt)[D/k-A(1+P_0kc)/k^3]$.
+Its absolute value is at most $(D_++1+7c_+)q_0^k/k$.
+Angular and exponential derivatives cost at most $7k$ times
+this majorant and at most one such factor occurs in any partial.
+Derivatives of $D$ and the bracket cost at most ten further
+units of the same majorant. In the geometric tail after replacing
+$1/k$ by $1/(J+1)$ the mean $k$ is $J+1+q_0/(1-q_0)<J+4$
+since $c_-\ge1/8$. This proves Eq.~\eqref{tails}.
+
+For clarity the following formulas give a componentwise version
+of the Hessian calculation. For a mode of Eq.~\eqref{series}
+put $v=P_0(i,j,k)$ and let $u=|v|$ componentwise. Use
+$A_j$ to bound $|mD+A(1+L)-jA|$ throughout the box for
+$j=0,1,2$. The absolute value at the center plus
+$|m|(D_1+D_2)+A\, u\cdot r_Y$ suffices, where
+$r_Y=(r_a,r_b,r_c)$ and $r_X=(r_x,r_y,r_t)$.
+Use $M_l=|d_l(z)|+(r_b,r_a,2r_c)_l$ for the imaginary derivatives
+of $D$. Denote its constant Hessian by $H$ as before. With
+$L_-$ the minimum on the box, set
+\begin{align*}
+ V&=|C_{ijk}|\e^{-L_-},\\
+ C&=V\min(1,|\cos\theta(z)|+u\cdot r_X),\qquad
+ S=V\min(1,|\sin\theta(z)|+u\cdot r_X) .
+\end{align*}
+Then absolute bounds for second derivatives of this mode are
+\begin{align}
+ YY_{ln}&\le C[u_l u_n A_2+|m|(u_l M_n+u_n M_l+|H_{ln}|)],\nonumber\\
+ YX_{ln}&\le S u_n(u_l A_1+|m| M_l),\qquad
+ XX_{ln}\le C u_lu_n A_0 .\label{permode}
+\end{align}
+These follow by differentiating once in the two types of coordinates,
+which gives the two factors
+$\cos\theta[m d_l-v_l(B_0-A)]$ and $-\sin\theta\,v_l B_0$,
+apart from $C_{ijk}\e^{-L}$.
+The program contracts the bounds in Eq.~\eqref{permode} with
+the radii directly. In particular
+$\sum_l r_{Y,l}M_l=D_1+2D_2$. It forms $V$ by nonnegative
+powers at lower endpoints except for negative $k$, when the
+reciprocal uses $c_+$. The independent check in \texttt{recheck.py}
+instead constructs all 36 entries and evaluates the exponential
+and trigonometric functions of the full argument by Arb.
+
+For the polynomial part let $l=z_0(a+b-c)-K_+$, $e=5z_0$.
+Its only nonzero Hessian block is the symmetric matrix
+\[
+ \begin{pmatrix}
+ 2z_0 b & z_0(a+b)+l-ec & -z_0(b+2c)-e(b-2c)\\
+ * & 2z_0 a & -z_0(a+2c)-e(a-2c)\\
+ * & * & 4z_0 c-2l+2e(a+b-3c)
+ \end{pmatrix}.
+\]
+Each component varies by at most $6(r_a+r_b+r_c)$ from its
+center except the last diagonal component where $16$ replaces
+$6$. The larger factor covers $|6z_0-6e|=4\pi$.
+
+\subsection{Order of tests and subdivision}
+Starting with Eq.~\eqref{root}, clip the endpoints by the
+necessary ordering constraints and discard empty boxes. For
+Eq.~\eqref{unit} try $u=(1,0),(0,1)$ with no shift, then
+$u=(1,-1)$ with a nearest integral shift. For full inversions
+try the eight combinations of zero or a unit shift in each real
+entry taking its midpoint in the direction of the other side of zero.
+A rejection requires the \emph{upper bound} on the squared modulus
+to be less than one. Then accept as local any box entirely within
+distance $0.00099$ of $Z_*$ in maximum norm. This is strictly
+inside the radius of Sec.~\ref{local} including the rounding padding.
+
+For the other boxes use the largest radius $w$ to select $N$.
+If $w>0.251$ subdivide immediately. Otherwise the order is
+$3,5,7,9,11,13,16$ with lower thresholds
+$0.025,0.012,0.004,0.001,0.00025,0.00011,0$ respectively.
+Set $J$ to the integer part of $4/c_-$ plus one clipped to
+$[8,32]$. Only the chosen integers affect the bounds.
+Apply Lemma~\ref{exclude}. If no rule succeeds, split at
+the midpoint of a coordinate maximizing $r_i R_i+r_i^2$,
+taking $R_i=0$ for a box subdivided immediately.
+Both child boxes include the split face. The split score
+is a heuristic and can have arbitrary rounding error without
+affecting correctness. The recursion rejects termination at
+depth 90 and any midpoint that fails to split its interval.
+
+\section{Arithmetic and coverage of the interior}\label{arithmetic}
+The proof of coverage requires completing the recursion.
+Here we describe its arithmetic assumptions and give checks
+that can be made separately from the traversal.
+
+\subsection{Construction of the coefficients}
+The script \texttt{coeff.py} uses integers and exact rationals for
+Eqs.~\eqref{jacobi} and \eqref{coeff} and 192-bit Arb balls for the
+majorants. It generates all 2584 nonzero grouped nonaxis coefficients
+through order 16 and both tails at each order. A rational coefficient
+is rounded to a binary64 number $w$ only after checking
+$|C_{ijk}-w|<2^{-51}|w|$ by ball comparison. The input radius
+in C is $2^{-50}|w|$. An upper bound on a tail is rounded out
+and verified greater than the Arb enclosure. These numbers are
+transferred as a sign, an unsigned integer mantissa of at most
+53 bits and a signed binary exponent, so no decimal readback is
+required. The constants $P_0,A,\Zt,K,2h,h,1/3$ are checked
+in \texttt{period.py} and \texttt{audit.py} against the hexadecimal
+centers in the code, with absolute radius $2^{-50}$. To form $K_+$
+we add the exactly representable $2^{-24}$ with outward padding.
+The lower
+endpoint stored as binary64 $0.866$ lies below $\sqrt3/2$.
+The other endpoints of Eq.~\eqref{root} are dyadic.
+
+\subsection{Outward arithmetic}
+The file \texttt{cover.c} requires IEEE 754 binary64 elementary
+operations, rounding to nearest with gradual underflow, without
+reassociation, extended precision intermediates, contraction or
+fast-math transformations. It checks the radix, precision, size,
+evaluation method and representation of unity, sets the rounding
+mode, and checks the invalid, division by zero and overflow flags
+after the traversal. A nonfinite diagnostic gap fails the run.
+As usual in a computational proof these tests do not certify a
+compiler, the hardware or the interval library. The specific
+compiler flags appear in \texttt{cover.py}.
+
+Put $u=2^{-53}$ and $\rho=2^{-980}$. A finite rounded elementary
+operation with exact result $t$ has error at most $u|t|+2^{-1074}$.
+For a nonnegative intermediate the upward guard is the rounded
+evaluation of
+\[
+ \mathcal U(s)=s(1+16u)+\rho .
+\]
+Nonnegative sums and products receive this guard individually,
+or in the short radius formulas below. Even six successive relative
+losses and the two roundings of the guard are covered since
+$(1-u)^8(1+16u)>1$.
+
+For signed ball addition or multiplication with rounded center $z$,
+the respective radii before this guard are computed as
+\[
+ r_x+r_y+4u|z|,\qquad r_x|y|+r_y(|x|+r_x)+4u|z| .
+\]
+Here $x,y$ denote centers. A scalar has radius zero. The $4u|z|$
+term covers the center rounding with room for roundoff in its
+own evaluation. For an endpoint $z=\operatorname{fl}(x\pm r_x)$
+the outward adjustment is $\pm(8u|z|+\rho)$, evaluated by two
+successive operations with the same sign. This covers both the
+rounding to $z$ and that of the adjustment. Absolute magnitudes
+use $\mathcal U(|x|+r_x)$. Radii from midpoint and endpoint
+differences receive the same guard. The maximum of two candidate
+radii preserves the bound since the guard is monotone.
+
+For reciprocation we require a checked lower endpoint $a_0>0$.
+With $z=\operatorname{fl}(1/x)$ the radius before the upward
+guard is $r_xz/a_0+4uz$. Indeed the change from $1/x$ is
+at most $r_x/(x a_0)$ and using $z$ instead of $1/x$ in this
+estimate costs one relative rounding. The first product is
+normal or exact zero. Denominators here are positive integers
+through $32^3$, the axis geometric denominator, or positive
+exponential powers with centers below two. Any nonzero radius
+in these reciprocal inputs is at least $\rho$ by construction,
+so $z\ge2^{-16}$ suffices. Elsewhere in the radius formulas
+a product that incurs subnormal rounding error is followed only
+by additions and the guard. In $r_y(|x|+r_x)$ a subnormal inner
+sum is exact since the inputs are multiples of $2^{-1074}$.
+A small absolute error from center rounding, or from halving
+a scalar in the quadratic bound, is covered by the same pad.
+The absolute guard exceeds the sum of these absolute errors by
+more than $2^{89}$. Bare doublings are exact. All uses of the
+positive scalar arithmetic have nonnegative arguments.
+
+\subsection{Elementary functions}
+There is no dependence on an assumed accuracy for a transcendental
+function in the binary64 recurrence. For $0\le x<10$ compute
+$\exp(-x/16)$ by its degree-14 Taylor polynomial with absolute
+remainder bounded by $(5/8)^{15}/15!<10^{-14}$. Add this radius
+before squaring four times. For a real phase coordinate $x$,
+subtract an integer multiple of $1/4$ and multiply the remainder
+by $P_0$. Check that the resulting ball has magnitude below $0.786$.
+Use the degree-16 cosine and degree-17 sine polynomials with a
+$10^{-16}$ radius each since $0.786^{17}/17!<10^{-16}$.
+The strict estimates have slack for rounding of the decimal pads.
+Integer quarter turns restore the signs and the component order.
+All higher harmonics are products. Heuristic thresholds for
+subdivision and order selection do not appear in a proof inequality.
+The test for a local box has $10^{-5}$ of geometric slack.
+
+\subsection{Completion and independent checks}
+\begin{table}[tb]
+\caption{Interior traversal. The second column counts evaluated boxes,
+including parents that split. The last three columns are disjoint
+terminal counts for the three rules in Lemma~\ref{exclude}.}\label{tab:order}
+\begin{ruledtabular}
+\begin{tabular}{rrrrr}
+ $N$ & Evaluated & Value & Stationarity & Real derivative \\ \hline
+ 3  & 996137 & 369516 & 24167 & 0\\
+ 5  & 338258 & 113402 &107144 & 0\\
+ 7  & 174441 &   5875 & 85901 &18\\
+ 9  & 261535 &   2053 &122655 &227\\
+11  & 224291 &   2018 &105440 &652\\
+13  & 194366 &   1343 & 97294 &926\\
+16  &   7676 &     51 &  6107 &64\\ \hline
+ All & 2196704 & 494258 &548708 &1887
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+The two controls run first, with diagnostic recording disabled.
+On the surrounding box of $\Omega_*$ the reduction tests may
+not reject, the local test must accept, and no test of
+Lemma~\ref{exclude} at order 16 may succeed. On the box with
+the two real diagonal signs reversed, the reduction test and the
+first rule must both reject the putative minimizer and the local
+test must fail.
+
+For the traversal of Eq.~\eqref{root} we find 2,303,733 nodes
+and 1,151,867 leaves at depth at most 74. Clipping produces no
+empty boxes in this run. Equation~\eqref{unit} eliminates 102,119
+leaves and the local test covers 4895. Table~\ref{tab:order}
+accounts for the remaining leaves. No branch reaches the failure
+depth or ends without a decision. With $l_j$ leaves at depth $j$,
+the checks include the exact identity $\sum_j 2^{-j}l_j=1$.
+These weights count paths and do not give volumes after clipping.
+
+
+\subsection{A quantitative bound in the Siegel metric}\label{barrier}
+Normalize the metric on marked periods by
+\begin{equation}\label{metric}
+ \dd s^2=\tr(Y^{-1}\dd X Y^{-1}\dd X)
+         +\tr(Y^{-1}\dd Y Y^{-1}\dd Y).
+\end{equation}
+This is invariant under integral symplectic changes of basis.
+For instance the transformation formulas with $U=C\Omega+D_0$ are
+$\dd\Omega'=U^{-t}\dd\Omega U^{-1}$,
+$Y'=\bar U^{-t}YU^{-1}=U^{-t}Y\bar U^{-1}$.
+Substitution in $\tr(Y^{-1}\dd\Omega Y^{-1}\dd\bar\Omega)$ proves
+the assertion. Let $d_{\rm S}(X,B)$ be the ambient Siegel distance
+between the two period orbits, taking the infimum over representatives.
+Conjugation is isometric and preserves the orbit of $B$. We use
+no comparison with Teichm\"uller or Weil--Petersson distance.
+
+At the center the matrix of Eq.~\eqref{metric} is $G=G_3\oplus G_3$,
+where
+\[
+ G_3=\begin{pmatrix}
+ 2&1/2&-2\\1/2&2&-2\\-2&-2&5
+ \end{pmatrix},\qquad
+ Y_*^{-1}=\frac1{\sqrt2}\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+The loss established in Sec.~\ref{local} is strictly below $0.019$
+in operator norm. Write $H_s$ for the vertex matrix in
+Eq.~\eqref{vertices} \emph{before} the subtraction of $I_6/20$.
+For each vertex \texttt{stability.py} tests the seven matrices
+\begin{align}
+ H_s-0.019 I_6-0.044 G,\qquad
+ H_s-0.019 I_6-0.09 e_j e_j^t,\qquad 1\le j\le6 ,
+\end{align}
+where $e_j$ are the coordinate vectors. All six successive pivots
+for each of the 448 matrices exceed $0.01$, even starting with the
+outward decimal enclosures of the 84 symmetric derivatives.
+As in Sec.~\ref{local}, convexity and the uniform loss estimate give
+$\nabla^2 F_0\succeq0.044G$ and
+$\nabla^2 F_0\succeq0.09 e_j e_j^t$ on the entire cube.
+
+On the straight segment from $Z_*$ to $Z_*+\delta$ the spectral norm
+of the change of $Y$ is at most $2R$. Since $\lambda_{\min}(Y_*)=h$,
+we have $Y\succeq(199/200)Y_*$. Thus the length of this path in
+Eq.~\eqref{metric} is at most $(200/199)\sqrt{\delta^t G\delta}$.
+This follows by bounding both factors of
+$Y^{-1/2}Y_*^{1/2}$ in the Frobenius norm formula for the tangent.
+Also $D\le(2h+R)^2-(h-R)^2<0.67$. Integrating the Hessian twice
+therefore gives, throughout the cube,
+\begin{equation}\label{twonorms}
+ \KZ-K\ \ge\ \max\left\{\frac{9}{134}\norm\delta_\infty^2,
+                       \frac1{31}d_{\rm S}(X,B)^2\right\},
+\end{equation}
+using $0.044(199/200)^2/(2\cdot0.67)>1/31$.
+In particular every boundary point has excess at least
+$9/134000000>2^{-24}$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+By Sec.~\ref{outside}, the sublevel $\KZ\le K_+$ is compact and
+contains $B$. Every stationary point in that sublevel has a
+representative in the interior search region. At each split the
+clipping preserves every admissible point and the two closed
+children cover the clipped parent. The only terminal boxes that
+can contain this representative are the local ones. Thus every such
+stationary point lies in the projection of the open local cube,
+allowing also its conjugate.
+
+To pass from stationary points to arbitrary points, remove from
+the sublevel the images of this open cube and its conjugate in
+moduli space. If the remaining compact set is nonempty, minimize
+$\KZ$ on it. No minimizing point can be on the boundary of the
+removed open set. Indeed its closure is contained in the projection
+of the two closed cubes by compactness, and every boundary image
+has value greater than $K_+$ by Eq.~\eqref{twonorms}. Hence a
+minimizer on the remaining set is also a local minimum without
+constraints. This holds even at level $K_+$ since points outside
+the sublevel have larger value. Such a stationary point was
+excluded, a contradiction.
+
+Consequently the entire sublevel has a representative in these
+cubes. Equation~\eqref{twonorms} gives Eq.~\eqref{rigidity} there.
+Outside the sublevel the asserted bound is automatic. By
+Eq.~\eqref{point}, conjugation and the Torelli theorem the only
+equality class at $K$ is $B$. At the center
+$\nabla^2F_0=D\nabla^2\KZ$ with $D=2/3>0$, proving
+nondegeneracy as well.
+\end{proof}
+
+\subsection{Checks of the recorded margins}
+
+
+For each nonempty combination of rule and order the program
+records the box of smallest accepted diagnostic difference,
+using the successful derivative component for the third rule.
+Its endpoints, centers, radii and difference are in hexadecimal
+binary64 in \texttt{examples.csv}. The subtraction defining this
+last diagnostic is done \emph{after} the strict directed comparison.
+The smallest recorded difference is about $1.15\cdot10^{-12}$
+for the second rule at $N=13$. A second implementation in
+\texttt{recheck.py} reconstructs the 19 examples, using 216-bit
+Arb, unrounded rational coefficients, full phases, and all Hessian
+entries in Eq.~\eqref{permode}. It checks that the recorded center and radii enclose the box
+and that the corresponding strict inequality holds. Its difference for the
+preceding example is above $1.17\cdot10^{-12}$. This comparison
+shares the uniform tail bounds. The margins belong to different
+tests and do not estimate $\min(\KZ-K)$.
+
+The file \texttt{audit.py} checks the algebraic constants, the
+value, the derivative and pivot tables, coverage counts, examples
+and the curve underlying the illustration. It also reconstructs
+the affine vertex pivots in exact rational arithmetic from the
+listed decimal midpoints as a consistency test. The local test of Eq.~\eqref{vertices} uses the original balls.
+The audit reads 1090 data rows and seven JSON records and rejects
+41 selected in-memory corruptions.
+This is a regression test for particular edits.
+
+For the illustrative path set $a=b=2c=2\sqrt2/3$, $x=y=-t$,
+$t=j/360$ for $0\le j\le180$. The file \texttt{slice.py} groups
+the Fourier terms by $i+j-k$ and uses 54 shells and 54 axis
+harmonics. The beyond-54 bound in Sec.~\ref{local} still applies
+to the value of $F_0$ because it ignores the real phases and
+already dominates the value terms. Divide by $D=2/3$ to enclose
+$\KZ$. The error is below $10^{-15}$ before rounding the table.
+No conclusion about the intervals between these samples is used.
+
+\subsection{Scope}
+The result concerns smooth genus-two surfaces under the
+normalizations of Eq.~\eqref{normal}. The analytic value, the
+pointwise Hessian, the local cube and the global cover are
+separate steps. The global result requires the last two steps
+and the reductions, including the stated arithmetic assumptions.
+We do not assert a formal proof in a proof assistant, an extremum
+of the determinant of a Laplacian, or any corresponding genus-three
+inequality. For the winding application the time limit precedes
+the optimization. Uniform control at fixed observation time
+would require additional arguments.
+
+\begin{thebibliography}{10}
+\bibitem{archive} Topology enforces non-Gaussian fluctuations of equilibrium winding currents, item 07, \href{https://github.com/ZerooVector/ai-research-assets/tree/0c5205ecc2be9617bea9ceb6c98bb31b956e1c8c}{project archive}, research draft (2026).
+\bibitem{directions} How costly is a typical winding on a surface?, \href{https://github.com/ZerooVector/ai-research-assets/pull/23}{item 11, project archive}, research draft (2026). See the companion derivations, Sec.~VIII.
+\bibitem{wilms} R. Wilms, \href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang--Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026).
+\bibitem{kkk} C. Klein, A. Kokotov and D. Korotkin,
+\href{https://arxiv.org/abs/math/0511217}{Extremal properties of the determinant of the Laplacian in the Bergman metric on the moduli space of genus two Riemann surfaces}, arXiv:math/0511217 (2006).
+\bibitem{pioline} B. Pioline,
+\href{https://arxiv.org/abs/1504.04182}{A theta lift representation for the Kawazumi--Zhang and Faltings invariants of genus-two Riemann surfaces}, J. Number Theory \textbf{163}, 520 (2016). Equation numbers refer to arXiv:1504.04182.
+\bibitem{dhoker} E. D'Hoker, M. B. Green, B. Pioline and R. Russo,
+\href{https://arxiv.org/abs/1405.6226}{Matching the $D^6 R^4$ interaction at two-loops}, JHEP \textbf{01}, 031 (2015).
+\bibitem{jong} R. de Jong, \href{https://arxiv.org/abs/1207.2949}{Special values of canonical Green's functions}, arXiv:1207.2949 (2012), Theorems A and B.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,12 @@
+{
+  "barrier_value": "9/134000000",
+  "determinant_cap": "67/100",
+  "global_gap": "1/16777216",
+  "hessian_loss": "19/1000",
+  "local_coordinate": "9/134",
+  "local_metric": "1/31",
+  "matrices": 448,
+  "metric_comparison": "200/199",
+  "radius": "1/1000",
+  "tests": 7
+}

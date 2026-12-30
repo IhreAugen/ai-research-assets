@@ -1,0 +1,26 @@
+{
+  "absolute_tail_per_entry": "<1e-28",
+  "coordinates": [
+    "rho",
+    "sigma",
+    "off_diagonal"
+  ],
+  "criticality": "symmetry, independently checked for interval consistency",
+  "gershgorin_lower_bound": "1/5",
+  "imaginary_gradient": [
+    {
+      "value_hi": "0.0000000000000000000000000001",
+      "value_lo": "-0.0000000000000000000000000001"
+    },
+    {
+      "value_hi": "0.0000000000000000000000000001",
+      "value_lo": "-0.0000000000000000000000000001"
+    },
+    {
+      "value_hi": "0.0000000000000000000000000001",
+      "value_lo": "-0.0000000000000000000000000001"
+    }
+  ],
+  "max_total_index": 96,
+  "mixed_block": "exactly zero by conjugation and translation"
+}

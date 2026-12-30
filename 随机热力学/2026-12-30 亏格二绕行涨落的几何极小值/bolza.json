@@ -1,0 +1,13 @@
+{
+  "bolza_phi_hi": "0.5198603854199589820629240910937",
+  "bolza_phi_lo": "0.5198603854199589820629240910936",
+  "global_quartic_ceiling_hi": "0.003447431252385181146820",
+  "global_quartic_ceiling_lo": "0.003447431252385181146819",
+  "global_quartic_strict_floor_hi": "0.003315727981081152828519",
+  "global_quartic_strict_floor_lo": "0.003315727981081152828518",
+  "max_total_index": 96,
+  "relative_width_percent_hi": "3.972077083992",
+  "relative_width_percent_lo": "3.972077083991",
+  "tail_less_than": "1e-34",
+  "terms": 470229
+}

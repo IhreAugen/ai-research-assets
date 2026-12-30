@@ -1,0 +1,44 @@
+{
+  "convention": "(A Omega + B)(C Omega + D)^(-1)",
+  "reduced": [
+    [
+      "-1/3 + 2*sqrt(2)*I/3",
+      "1/3 + sqrt(2)*I/3"
+    ],
+    [
+      "1/3 + sqrt(2)*I/3",
+      "-1/3 + 2*sqrt(2)*I/3"
+    ]
+  ],
+  "stabilizer_eigenvalues": [
+    "i",
+    "-1",
+    "-i"
+  ],
+  "symplectic_matrix": [
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ]
+}

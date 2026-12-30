@@ -1,0 +1,444 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={The least non-Gaussian winding signal on a surface of genus two},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dmin}{\delta_{\rm top}}\newcommand{\mstar}{m_*}\newcommand{\sstar}{s_*}
+\newcommand{\ga}{\gamma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\bm{1}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\db}{\,\dd\beta}
+\newcommand{\dm}{\,\dd\mu}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ddc}{\mathcal D}
+\newcommand{\KZ}{\varphi}
+\newcommand{\tX}{\mathcal X}
+\newcommand{\li}{\operatorname{Li}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Ima}{\operatorname{Im}}
+\newcommand{\adj}{G_{\mathrm a}}
+\newcommand{\opp}{G_{\mathrm o}}
+\newcommand{\BE}{\mathcal B}
+\newcommand{\Zt}{\zeta(3)}
+\newcommand{\trc}{\operatorname{tr}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\bolds}{\boldsymbol}
+
+\begin{document}
+\title{The least non-Gaussian winding signal on a surface of genus two}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A Brownian particle on a surface with two handles has four harmonic
+winding currents. In an orthonormal basis their covariances at
+equilibrium look exactly Gaussian. We determine the smallest
+long-time amplitude of their radial fourth-moment excess over all
+smooth metrics of unit area. It is $\log(2)/(8\pi)$, attained on
+the Bolza surface with canonical area. Subtracting fluctuations of
+the total local diffusivity leaves the same minimum and frees the
+choice of area within that conformal class. The geometric result
+is a sharp lower bound on the genus-two Kawazumi--Zhang invariant.
+We evaluate it on the minimizing surface by two elliptic quotients
+and give a computer-assisted proof of global minimality with a
+quantitative bound on the distance from the optimizer.
+\end{abstract}
+\maketitle
+
+\emph{A winding experiment.}---Suppose one
+can measure winding but has no access to the position of a
+diffusing particle. On a flat torus the two windings can be
+independent Gaussian displacements. With two handles there are
+four windings, driven at each instant by only two noise components.
+At long times their normalized joint law still tends to a Gaussian.
+How small can the first measurable correction be if one can design
+the entire surface?
+
+Take a smooth closed connected oriented surface $X$ of genus two
+and area one. Use stationary Brownian motion with generator
+$\Delta_g/2$ for the nonpositive Laplacian. Let $Y_T$ denote
+the four Stratonovich integrals of any real Hodge-orthonormal
+harmonic basis and $C_T$ their quadratic covariation matrix.
+Then $\E Y_T=0$ and $\E Y_T Y_T^t=\E C_T=T I_4$.
+Following Ref.~\cite{archive}, set
+\begin{equation}
+ \alpha_2(T)=\frac{4}{6}\frac{\E |Y_T|^4}{(\E |Y_T|^2)^2}-1,\qquad
+ V_T=\frac{\tr C_T}4 .
+\end{equation}
+Thus $3\alpha_2$ is the mean excess kurtosis of the individual
+unit directions. $V_T$ measures how much local variance the
+particle has accumulated, averaged over directions.
+
+Take $T\to\infty$ first with the metric fixed. We find
+\begin{align}
+ \lim_{T\to\infty}T\alpha_2(T)
+ &\ge\lim_{T\to\infty}T\left(\alpha_2(T)-\frac{\Var V_T}{T^2}\right)
+ \nonumber\\
+ &\ge\frac{\log2}{8\pi}=0.0275794500\ldots .\label{answer}
+\end{align}
+Equality on the first line requires precisely the canonical
+area in the given conformal class. Equality on the second
+requires precisely the conformal class of the Bolza surface
+\begin{equation}\label{bolza}
+ B:\qquad y^2=x(x^4-1)
+\end{equation}
+with the point at infinity included. In particular, both inequalities
+can be equalities on one surface.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{phase.pdf}
+ \caption{\label{slice}A path through the minimizing surface. The
+ imaginary part of the period is fixed at that of Eq.~\eqref{period},
+ and the real part has diagonal $-t$ and off-diagonal $t$.
+ Right axis, long-time amplitude after subtracting the trace
+ contribution, in units of $10^{-3}$. The line joins 181 interval
+ evaluations. The minimum over the full six-dimensional domain
+ requires a separate argument.}
+\end{figure}
+
+To see why two equality conditions arise, take an orthonormal
+holomorphic basis $\omega=f\,\dd w$ and set
+\begin{equation}
+ \dd\beta=\frac{\ii}4\sum_j\omega_j\wedge\overline{\omega_j},\quad
+ P=\frac{ff^*}{f^*f},\quad F=2P-I_2 .
+\end{equation}
+Here $\beta$ has unit mass. Write $g=r g_\beta$, with area
+$r\dd\beta$. A direction can be written $\Rea(z^*\omega)$
+with $z$ a unit vector in $\C^2$. Its instantaneous variance
+rate is $q_z=(1+z^*Fz)/r$. For uniform $z$ its average at a
+point is $1/r$, the rate of $V_T$. At equilibrium the fourth
+moment of this directional current is three times the second
+moment of $\int_0^T q_z(X_s)\dd s$. Indeed in the fourth-order
+expansion of the tilted semigroup only the two insertions of
+$q_z/2$ survive. The first-order derivative has zero integral
+and annihilates constants~\cite{archive,sup}.
+
+Writing $\norm u_{-1}^2=\int u(-\Delta_\beta)^{-1}u\db$ for
+mean-zero $u$, the stationary covariance integral gives
+\begin{align}
+ \lim_{T\to\infty}T\alpha_2(T)
+ &=4\E_z\norm{1-r+z^*Fz}_{-1}^2\nonumber\\
+ &=4\norm{1-r}_{-1}^2+\frac{\KZ(X)}{6\pi},\label{sum}\\
+ \KZ(X)&=4\pi\int_X\tr[F(-\Delta_\beta)^{-1}F]\db .\label{def}
+\end{align}
+The first term of Eq.~\eqref{sum} measures the fluctuations of
+the clock, $\lim_{T\to\infty}\Var(V_T)/T$. The cross term
+vanishes because $F$ is traceless. The factor six comes from
+the fourth moment of the complex unit vector $z$.
+Equation~\eqref{def} fixes our convention for the
+Kawazumi--Zhang invariant. The general bound of
+Wilms~\cite{wilms} gives $\KZ>1/2$ in genus two. We find
+\begin{equation}\label{main}
+ \boxed{\KZ(X)\ge\KZ(B)=\tfrac34\log2}
+\end{equation}
+with a positive definite Hessian in a marked chart at the unique
+minimizing isomorphism class. We explain the value first.
+
+\emph{Two elliptic measurements.}---Write $g_X$ for the
+logarithmic Green function with zero $\beta$ mean and singularity
+$\log|u-v|$. The three pairs of opposite points among the six
+Weierstrass points of $B$ are visible in the branch values
+$0,\infty,\pm1,\pm\ii$ on the Riemann sphere.
+Their rotations lift to automorphisms, so $g_X$ takes just two
+off-diagonal values on these points. Denote them by $\adj$ for
+an edge of the octahedron and $\opp$ for opposite vertices.
+De Jong's energy identity~\cite{jong} and a ratio of meromorphic
+functions give
+\begin{align}
+ \Psi=4\adj+\opp&=\log2+\KZ(B)/4,\label{row}\\
+ \opp-\adj&=\tfrac14\log2.\label{pair}
+\end{align}
+For the second equation compare $g_X(0,u)-g_X(1,u)$
+with $\tfrac12\log|x(u)/(x(u)-1)|$. They differ by a constant,
+which drops out upon evaluation at $\infty$ and $-1$ followed
+by subtraction. A derivation of the first equation directly from
+Eq.~\eqref{def} uses the two transverse graphs of the identity
+and the hyperelliptic involution $\sigma$~\cite{sup}.
+
+We need one more equation. The involution
+\begin{equation}
+ \tau(x,y)=\left(\frac{x+1}{x-1},\frac{2\sqrt2\,y}{(x-1)^3}\right)
+\end{equation}
+and its partner $\sigma\tau$ give two degree-two maps $\pi_\pm$
+to elliptic curves. Both identify exactly the same pairs among
+the six points (Fig.~\ref{pairs}). A Green function on a quotient
+measures a sum over such a pair, with a correction because the
+canonical areas do not pull back to the same measure.
+
+\begin{figure}[t]
+ \includegraphics[width=.98\columnwidth]{fibers.pdf}
+ \caption{\label{pairs}The six branch values viewed as vertices
+ of an octahedron. Both elliptic maps identify the two green
+ edges and the orange diagonal, creating three distinct images
+ on each elliptic curve. The row sum at a vertex includes four
+ adjacent points and one opposite point.}
+\end{figure}
+
+In the normalized basis proportional to $(\dd x/y,x\dd x/y)$
+write $F=n\cdot\boldsymbol\sigma$ in Pauli matrices. Then $n$ is
+the unit spherical image of $x$. By octahedral invariance and
+Eq.~\eqref{def},
+\begin{equation}
+ -\iint g_X(u,v)n_i(u)n_j(v)\dd\beta(u)\dd\beta(v)
+       =\frac{\KZ(B)}{12}\delta_{ij} .
+\end{equation}
+The fixed lines of differentials for the two quotients are
+orthogonal. The two pullbacks of Haar area, divided by two,
+are $\dd\nu_\pm=(1\pm e\cdot n)\dd\beta$ for a unit vector $e$.
+For either quotient set $h_\nu(u)=\int g_X(u,v)\dd\nu(v)$.
+The Green equation and normalization on the elliptic curve give,
+with $\iota$ the corresponding involution,
+\begin{align}
+ g_E(\pi u,\pi v)&=g_X(u,v)+g_X(u,\iota v)\nonumber\\
+ &\quad-2h_\nu(u)-2h_\nu(v)+2\int h_\nu\dd\nu .
+\end{align}
+Averaging the two equations cancels the one-variable potentials
+but leaves the constant $-\KZ(B)/6$ in every entry.
+
+The three images on each elliptic curve are fixed by the
+induced hyperelliptic involution. Taking one as origin gives
+three points of order dividing two. Their three pairwise
+differences run once through the nonzero two-torsion. The sum
+of the three Green values is $\log2$ by the multiplication-by-two
+identity~\cite{jong}. Hence the average off-diagonal row sum
+is $2\log2/3$. On the original surface each row omits the chosen
+point and its mate. The average value at the mate is
+$(2\adj+\opp)/3$. There are two constant corrections per row,
+so
+\begin{equation}
+ \frac{2\log2}{3}=\Psi-\frac{2\adj+\opp}3-\frac{\KZ(B)}3.
+\end{equation}
+Together with Eqs.~\eqref{row} and \eqref{pair} this gives
+$(\adj,\opp,\Psi)=(3,7,19)\log(2)/16$ and the value
+in Eq.~\eqref{main}. No numerical recognition of a constant
+is involved.
+
+\emph{A second route to the value.}---Pioline gave a Fourier
+representation and evaluated it numerically at several symmetric
+curves~\cite{pioline}. At the period in his Eq.~(77) the moduli of
+the Fourier arguments depend only on the sum of two nonnegative
+indices $n$ and equal $\exp(-\pi\sqrt2\,n)$. Their phases are
+signs. An integer sum for each sign and shell, through $n=96$
+with a tail bound, gives
+\begin{equation}
+ \KZ(B)=0.5198603854199589820629240910936\ldots .
+\end{equation}
+The displayed decimal in his Eq.~(78) exceeds our result by
+about $2.94\times10^{-17}$. Repeating the rectangular truncation
+at 15 with a second implementation gives agreement with
+$3\log(2)/4$ within $5\times10^{-21}$~\cite{sup}.
+We use the analytic expression in the proof of the inequality.
+
+\emph{From the cusp to a compact search.}---Write a period
+matrix as
+\begin{equation}
+ \Omega=\begin{pmatrix}x+\ii a&t+\ii c\\ t+\ii c&y+\ii b\end{pmatrix},
+ \qquad D=ab-c^2 .
+\end{equation}
+Here $x,y$ denote period entries. By Siegel reduction and
+conjugation we may take~\cite{kkk}
+\begin{align}
+ &\sqrt3/2\le a\le b,\quad 0\le 2c\le a,\nonumber\\
+ &|x|,|y|\le\tfrac12,\quad 0\le t\le\tfrac12 .
+\end{align}
+Maximality of $D$ in the symplectic orbit also implies
+$|u^t\Omega u+n|\ge1$ and $|\det(\Omega+S)|\ge1$
+for primitive integral vectors $u$, integers $n$ and integral
+symmetric $S$. Using only a few of these inequalities enlarges
+the sets on which one has to prove the bound. The representative
+of $B$ used in the local proof is
+\begin{equation}\label{period}
+ \Omega_*=\frac13\begin{pmatrix}
+ -1+2\sqrt2\,\ii&1+\sqrt2\,\ii\\
+ 1+\sqrt2\,\ii&-1+2\sqrt2\,\ii
+ \end{pmatrix}.
+\end{equation}
+It is a symplectic image of the matrix used for the direct sum.
+The signs on the real diagonal matter.
+
+Set $K=3\log(2)/4$ and study $F_0=D(\KZ-K)$. With
+$A=5/(4\pi^2)$ the Fourier expansion~\cite{pioline} gives
+\begin{align}
+ F_0={}&\left[\tfrac\pi6(a+b-c)-K\right]D+A\zeta(3)
+ \nonumber\\
+ &-\tfrac{5\pi}6c(a-c)(b-c)\nonumber\\
+ &+\sum C_{ijk}\e^{-L}\cos\theta\,[mD+A(1+L)],\label{series}\\
+ L={}&2\pi(ia+jb+kc),\quad m=4ij-k^2,\nonumber\\
+ \theta={}&2\pi(ix+jy+kt).\nonumber
+\end{align}
+Here $i,j$ are nonnegative integers, with $|k|\le n=i+j$
+when $n>0$. At $n=0$ sum over $k\ge1$ with $C_{00k}=-1/k^3$.
+For the other modes $C_{ijk}$ includes all repetitions of a
+primitive mode with their inverse-cube weights~\cite{sup}.
+
+Two estimates make Eq.~\eqref{series} effective. First
+the Jacobi product and the reduction inequalities imply
+\begin{align}
+ |C_{ijk}|&\le200n\exp(\pi\sqrt{m_+}),\qquad m_+=\max(m,0),\nonumber\\
+ \pi\sqrt{m_+}-L&\le-\pi(\sqrt3-\sqrt{7/4})n<-1.28n
+\end{align}
+for $n>0$. The series is real analytic for $c>0$ under the
+weaker condition $2\min(a,b)>\sqrt{1+4c^2}$.
+The elliptic equation for the invariant away from decomposable
+periods~\cite{dhoker} therefore allows continuation from the cusp.
+At $c=0$ we use the limiting axis term.
+
+Second, that axis term divided by $D$ is minimized over the phase
+at $t=1/2$. To see the competition of signs, write $s=2\pi c$,
+$q=\e^{-s}$ and $w=q\e^{2\pi\ii t}$. We have to minimize
+\begin{equation}
+ \Rea\{\li_1(w)-(A/D)[\li_3(w)+s\li_2(w)]\}.
+\end{equation}
+The negative angular derivative of the first term is
+$q\sin(2\pi t)/|1-w|^2$. The next two derivatives are successive
+integrals with respect to $\dd q/q$. Each of their ratios to
+the first derivative is at most $(1+q)^2$ by the geometric
+kernel. On the reduced domain
+$(1+q)^2(1+s)<D/A$, using $D\ge\max(9/16,3c^2)$.
+This proves the sign and gives a phase-independent lower bound
+even close to the separating locus.
+
+We exclude stationary points up to the higher level
+$K_+=K+2^{-24}$. The polynomial part of $\KZ$ grows at least
+as $2\pi b/27$ and dominates all losses for $b\ge7$. Interval
+bounds through shell three now exclude $b\ge3/2$ or $c\le1/8$
+with 2019 terminal boxes in the three imaginary entries alone.
+The remaining region is compact in the positive imaginary cone.
+The logarithmic divergence at a separating period excludes
+a decomposable limit~\cite{pioline}. Hence $\KZ\le K_+$ defines a compact sublevel. Every minimizer is stationary in all six period
+coordinates, even if its representative is on a face of a
+fundamental region. Indeed the marked period chart is open.
+
+\emph{A neighborhood and its complement.}---At $\Omega_*$
+the differential vanishes by symmetry. The rotation $x\mapsto\ii x$
+on the curve acts on holomorphic quadratic differentials with
+eigenvalues $\ii,-1,-\ii$. Thus there is no invariant covector.
+In a cube of radius $10^{-3}$ around this point we find
+\begin{equation}\label{local}
+ \nabla^2 F_0\succeq 0.03 I_6.
+\end{equation}
+To prove this, retain 24 shells and 24 axis harmonics.
+The affine Taylor part of their Hessian, including the polynomial,
+exceeds $0.05 I_6$ at every one of the 64 vertices by interval
+elimination. The affine inequality holds on their convex hull.
+The nonlinear remainder costs less than $0.018$ in maximum
+absolute row sum, and the omitted tail costs less than $10^{-4}$
+per entry. Since $F_0=\nabla F_0=0$ at the center,
+Eq.~\eqref{local} gives strict quadratic growth.
+
+\begin{figure}[t]
+ \includegraphics[width=\columnwidth]{covering.pdf}
+ \caption{\label{coverage}Interior proof. (a) Terminal boxes in
+ thousands, grouped by depth and the first successful rule.
+ (b) For each occupied rule and shell order the smallest recorded
+ test difference is recomputed in 216-bit arithmetic. Circles,
+ squares and triangles mark value, stationarity and phase tests.
+ Points are offset horizontally for clarity.}
+\end{figure}
+
+On the remaining boxes write $F_+=D(\KZ-K_+)=f+e$ for a finite sum and
+its tail. A direct value bound loses a term linear in the box
+radii. Stationarity removes that loss. If a stationary point
+$q=z+\delta$ has $\KZ(q)\le K_+$, then
+\begin{align}
+ F_+(q)-\nabla F_+(q)\cdot\delta
+ ={}&(\KZ(q)-K_+)\nonumber\\[-2pt]
+ &\times[D(z)-\delta_a\delta_b+\delta_c^2]\le0
+\end{align}
+provided the bracket is positive, which is tested. Expand $f$
+from $q$ back to the midpoint $z$. For radii $r_i$ this excludes
+the box whenever
+\begin{equation}
+ f(z)>\tfrac12\sum_{ij}r_ir_j\sup|\partial_{ij}f|
+           +E+E_1\sum_i r_i ,
+\end{equation}
+where $E,E_1$ bound the tail and each partial derivative at the
+admissible point. In particular no infinite Hessian bound at
+an inadmissible corner is needed. A third test excludes zero
+for a real-part derivative. There $\partial_i D=0$.
+
+The recursive check covers the interior with 1,151,867 leaves
+(Fig.~\ref{coverage}). The only surviving candidates lie in
+the local cube. Equation~\eqref{local} proves uniqueness there.
+The three exclusion tests account for 494,258, 548,708
+and 1887 leaves, respectively. Of the rest, 102,119 lie outside
+the reduction constraints and 4895 pass the local test.
+The companion derivations and code give the tail estimates,
+outward arithmetic and the complete recursion~\cite{sup}.
+This global step is computer-assisted. Neither sampling a symmetric
+locus nor positive curvature at a single point suffices.
+
+\emph{How close must a near minimizer be?}---Use the Siegel
+distance $d_{\rm S}$ between period orbits, with line element
+$\dd s^2=\tr(Y^{-1}\dd\Omega Y^{-1}\dd\bar\Omega)$,
+$Y=\Ima\Omega$. We obtain the quantitative estimate
+\begin{equation}
+ \KZ(X)-K\ge \min\{2^{-24},d_{\rm S}(X,B)^2/31\}.
+\end{equation}
+In the local cube, 448 further matrix tests give lower bounds
+$d_{\rm S}^2/31$ and $9\norm\delta_\infty^2/134$ for displacement
+$\delta$ from the center~\cite{sup}. The latter bound exceeds
+$2^{-24}$ on the boundary. If the compact sublevel had any points
+outside the projected cube and its conjugate, minimizing over
+that remainder would give a stationary point there. The boundary
+bound makes the minimizer interior to the complement, and all
+such stationary points were excluded. Thus the local estimates
+apply to every near minimizer in the sublevel.
+
+\emph{Implications.}---For each fixed metric the four winding
+currents retain a measurable departure from Gaussian statistics
+at order $T^{-1}$. A change of clock can remove the scalar
+contribution in Eq.~\eqref{sum}. The remaining integrated
+directional fluctuation has the sharp minimum in Eq.~\eqref{answer}.
+This does not optimize a finite duration. Indeed on a fixed
+surface a nonconstant area can improve on the canonical one
+at short positive times~\cite{archive}.
+
+There is also a consequence for rare currents. Write $M_2(v)$
+for the supremum over unit-area metrics of the mean winding
+rate function at speed $v$, averaging over the unit sphere
+before optimizing. The small-speed theorem in Ref.~\cite{directions}
+now gives
+\begin{equation}
+ v^2/2-M_2(v)=\frac{\log2}{64\pi}v^4+O(v^6).
+\end{equation}
+Nondegeneracy and the same symmetry fix the optimal conformal
+class at $B$ for sufficiently small positive speeds. That
+conclusion uses uniform optimization from Ref.~\cite{directions}.
+The equilibrium bound here has no dependence on it.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{archive} Topology enforces non-Gaussian fluctuations of equilibrium winding currents, item 07, \href{https://github.com/ZerooVector/ai-research-assets/tree/0c5205ecc2be9617bea9ceb6c98bb31b956e1c8c}{project archive}, research draft (2026).
+\bibitem{directions} How costly is a typical winding on a surface?, \href{https://github.com/ZerooVector/ai-research-assets/pull/23}{item 11, project archive}, research draft (2026). See the companion derivations, Sec.~VIII.
+\bibitem{wilms} R. Wilms, \href{https://arxiv.org/abs/2609.35736}{A uniform lower bound for the Zhang--Kawazumi invariant and applications to the Bogomolov conjecture}, arXiv:2609.35736 (2026).
+\bibitem{kkk} C. Klein, A. Kokotov and D. Korotkin,
+\href{https://arxiv.org/abs/math/0511217}{Extremal properties of the determinant of the Laplacian in the Bergman metric on the moduli space of genus two Riemann surfaces}, arXiv:math/0511217 (2006).
+\bibitem{pioline} B. Pioline,
+\href{https://arxiv.org/abs/1504.04182}{A theta lift representation for the Kawazumi--Zhang and Faltings invariants of genus-two Riemann surfaces}, J. Number Theory \textbf{163}, 520 (2016). Equation numbers refer to arXiv:1504.04182.
+\bibitem{dhoker} E. D'Hoker, M. B. Green, B. Pioline and R. Russo,
+\href{https://arxiv.org/abs/1405.6226}{Matching the $D^6 R^4$ interaction at two-loops}, JHEP \textbf{01}, 031 (2015).
+\bibitem{jong} R. de Jong, \href{https://arxiv.org/abs/1207.2949}{Special values of canonical Green's functions}, arXiv:1207.2949 (2012), Theorems A and B.
+\bibitem{sup} See the accompanying \emph{Exact value, global interval proof and verification notes} and the verification scripts in this directory.
+\end{thebibliography}
+\end{document}
