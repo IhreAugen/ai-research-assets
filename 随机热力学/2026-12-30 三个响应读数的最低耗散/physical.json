@@ -1,0 +1,7 @@
+{
+  "max_cost_error": 1.7763568394002505e-15,
+  "max_response_error": 9.020562075079397e-17,
+  "min_mobility": 0.10175490931512735,
+  "tilts": 594,
+  "trials": 400
+}

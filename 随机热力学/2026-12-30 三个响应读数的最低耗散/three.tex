@@ -1,0 +1,239 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={When does a fourth response measurement improve a dissipation bound?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\kk}{\kappa}
+\newcommand{\ggap}{\mathcal D}
+\newcommand{\emin}{\varepsilon_{\dagger}}
+\newcommand{\emax}{\varepsilon_{\rm max}}
+\newcommand{\sg}{\sigma}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ssup}{\mathcal V}
+\begin{document}
+\title{When does a fourth response measurement improve a dissipation bound?}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A scalar Ornstein--Uhlenbeck record can look like equilibrium while its response carries a small oscillation. We find the least dissipation compatible with three Laplace readings of this oscillation as its amplitude goes to zero. A variational comparison at the middle reading reduces arbitrary hidden dimension to two modes and a strictly convex scalar minimum. Without error, rates $3,6,12$ recover the full-curve cost of two in units of the passive decay rate. With positive relative error, any informative optimal triple requires the last rate to diverge. A fourth reading improves on the supremum over triples exactly for tolerances between zero and $1.75589623\ldots\%$. Above this transition the best three-rate guarantee equals that of the entire noisy response. For fixed informative triples, two modes remain sufficient for all sufficiently small positive amplitudes.
+\end{abstract}
+\maketitle
+
+A particle in a harmonic trap relaxes in one time unit. Its undisturbed position has the equilibrium Gaussian law at every collection of times. A weak pulse reveals a departure from that prediction. Suppose that only three exponentially weighted integrals of the response can be retained. How much of the dissipation follows from those integrals alone? Would a fourth make a difference even after optimizing the first three?
+
+The relation between the violation of fluctuation-response theory and heat dissipation is established for Langevin dynamics~\cite{HS}. When some coordinates are inaccessible, a measured response does not specify the currents in those coordinates. Related work concerns stationary currents of linear diffusions~\cite{GL}, minimum dissipation from passive spectra~\cite{rod}, certification of equilibrium under calibrated interventions~\cite{ral} and spectral inequalities for jump systems~\cite{gu}. Here even the number of inaccessible coordinates and their mobilities are unknown. The target and its relative error threshold come from Ref.~\cite{prev}. That threshold distinguishes a positive lower bound from a vanishing one. Finding the value above zero will lead to a different placement of the measurements and a second, lower threshold.
+
+\emph{Experiment.}---Consider stable linear diffusions in finite dimension with drift $-AX$, diffusion $D>0$, and scalar output $CX$. Every coordinate is even under time reversal. The noise covariance per unit time is $2D$. A force conjugate to the output adds $DC^\top h(t)$ to the drift in thermal units. The exact passive covariance and target impulse response for $t\ge0$ are
+\begin{equation}
+ K(t)=\ee^{-t},\qquad R_r(t)=\ee^{-t}(1-2r\sin t).
+ \label{e:target}
+\end{equation}
+We vary the departure $0<r<1$ across sources. It is distinct from the infinitesimal probing force. For a competitor let $\widehat R(s)=\int_0^\infty\ee^{-st}R(t)\,\dd t$. Define
+\begin{align}
+ Z(s)&=\tfrac12[1-(1+s)\widehat R(s)],\nonumber\\
+ f(s)&=1+s+\frac1{1+s},\qquad
+ \left|\frac{Z(s)f(s)}r-1\right|\le\eps .
+ \label{e:read}
+\end{align}
+The last inequality is the allowed error at each measured $s>0$. In particular it is the departure $Z$ that has relative error $\eps$. At fixed absolute error the baseline eventually passes every finite test.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{readings.pdf}
+\caption{Cost of finite choices. The three sets of Laplace rates give different weak-signal guarantees. The dotted curve is the earlier bound~\cite{prev} for $(1/2,1,2)$. Exact readings favor $(3,6,12)$ among these designs. At one percent error this same triple admits a vanishing cost.}
+\label{fig:fixed}
+\end{figure}
+
+Minimize the stationary entropy rate without the pulse, then take $r\downarrow0$ for a fixed set of tests. Call this value $L$ and its supremum over sets of $n$ rates $\ssup_n$. Write $\ssup_{\rm all}$ for the limiting value when \eqref{e:read} holds on the entire positive axis. A passive decay rate $\lambda$ in physical units multiplies both the displayed measurement rates and the inferred entropy rates by $\lambda$.
+
+\emph{Main result.}---For exact measurements one or two fixed rates give zero limiting cost. Three can recover $\ssup_{\rm all}=2$. For $0<\eps<(4\sqrt2-5)/7$ the best three-reading value is strictly positive and approached only when the largest rate goes to infinity. The other two converge to a unique pair. There is a critical value
+\begin{equation}
+ \emin=0.0175589623293146\ldots
+ \label{e:tie}
+\end{equation}
+such that
+\begin{align}
+ \ssup_3&<\ssup_4\le\ssup_{\rm all}
+               &&(0<\eps<\emin),\nonumber\\
+ \ssup_3&=\ssup_4=\ssup_{\rm all}
+               &&(\emin\le\eps<1).
+ \label{e:result}
+\end{align}
+The common bound vanishes at and above $(4\sqrt2-5)/7$. The extra measurement helps only inside the specified interval.
+
+\emph{From currents to inverse readings.}---Whiten the stationary covariance to identity. Then $D=(A+A^\top)/2$ and the stationary entropy rate is the mean squared $D^{-1}$ norm of the current velocity $-(A-D)X$. Projecting out unobservable coordinates preserves the calibrated response and can only reduce this cost~\cite{prev}. In the remaining space the identity $C\ee^{-At}(A-I)C^\top=0$ forces $AC^\top=C^\top$. Take the first coordinate as output and write $z=Z/r$. Then
+\begin{align}
+ A&=\begin{pmatrix}1&2\sqrt r\,g^\top\\0&B\end{pmatrix},
+ & B&=S+J,\quad S>rgg^\top,\nonumber\\
+ S&=S^\top,\ J=-J^\top,
+ &z(s)&=g^\top(B+sI)^{-1}g .
+ \label{e:tri}
+\end{align}
+Every such realization is allowed. Write $p=g^\top S^{-1}g$. The physical cost has the decomposition
+\begin{equation}
+ \sg=e(B)+r\,\frac{p+\norm{BS^{-1}g}^2}{1-rp},
+ \quad e(B)=\tr(J^\top S^{-1}J).
+ \label{e:cost}
+\end{equation}
+Every fixed $S>0,J,g$ compatible with the normalized data works for sufficiently small $r$. It follows in both directions that $L$ is the infimum of $e(B)$ over those triples. At $r=0$ itself a single equilibrium coordinate suffices. The lower bound in \eqref{e:cost} is valid for every positive amplitude.
+
+Consider shifts $a<w<d$ and set $y_s=1/z(s)$. The reciprocal transfer has a variational representation
+\begin{equation}
+ y_s=\min_{g^\top v=1}v^\top[S+sI-J(S+sI)^{-1}J]v .
+ \label{e:ray}
+\end{equation}
+Indeed the inverse of the matrix in brackets is the symmetric part of $(B+sI)^{-1}$. Take the direction $u$ of the minimizer at $w$, normalized to unit length. Holding that direction fixed gives a curve touching the data at $w$ and bounding the other two readings from above,
+\begin{equation}
+ y_s\le\bar y_s=\frac{s+b_u+\sum_i p_i/(s+\lambda_i)}{\rho_u}.
+ \label{e:cap}
+\end{equation}
+Here $b_u=u^\top Su$, $\rho_u=(u^\top g)^2$, $\lambda_i$ are the eigenvalues of $S$, and $p_i=|(Ju)_i|^2$ in its eigenbasis. The same coefficients control the current:
+\begin{equation}
+ e(B)\ge\sum_i p_i(1/\lambda_i+1/b_u).
+ \label{e:columns}
+\end{equation}
+The column along $u$ contributes the first term. For each remaining column $Jv$ use $\norm{S^{-1/2}Jv}^2\ge |u^\top Jv|^2/b_u$ and sum over the orthogonal complement.
+
+This selects a single active relaxation rate. Put $P(c)=(a+c)(w+c)(d+c)$, $N=\sum_i p_i/P(\lambda_i)$. When the data force positive second divided difference, $N>0$. Give $\lambda_i$ weight $p_i/[NP(\lambda_i)]$, with mean $c$ and variance $V$. Since $P(\lambda)/(s+\lambda)$ is quadratic at the three readings,
+\begin{equation}
+ \rho_u\bar y_s=s+b+\frac{m}{s+c},\quad
+ b=b_u+NV,\quad m=NP(c).
+ \label{e:aver}
+\end{equation}
+Both $P(\lambda)$ and $P(\lambda)/\lambda$ are strictly convex on $\lambda>0$. Jensen's inequality in \eqref{e:columns} gives $e(B)\ge m(1/b+1/c)$.
+
+\emph{Exact value for a triple.}---Take the allowed inverse readings
+\begin{equation}
+ y^*=\left(\frac{f(a)}{1+\eps},\frac{f(w)}{1-\eps},
+                         \frac{f(d)}{1+\eps}\right).
+ \label{e:corner}
+\end{equation}
+Use the second divided difference $\delta=y^*[a,w,d]$, the endpoint slope $k=y^*[a,d]$ and endpoint intercept $l=y^*_a-ak$. When $\delta\le0$, the earlier affine fit~\cite{prev} has zero limiting cost. Otherwise define
+\begin{align}
+ q&=w+k/\delta,\quad v=l/\delta-w(a+d),\nonumber\\
+ W(c)&=v-(a+w+d)c-c^2.
+ \label{e:par}
+\end{align}
+Then $q>d$ and $v>0$. The answer is
+\begin{equation}
+ L=\min_{c>0,\ W(c)>0}
+ \underbrace{\left[\frac{P(c)}{c(q+c)}+\frac{P(c)}{W(c)}\right]}_{E(c)}.
+ \label{e:e}
+\end{equation}
+To see the role of the error signs, first fit \eqref{e:aver} at any triple of inverse readings with these parameters. Interpolation gives
+\begin{equation}
+ b=\frac{W(c)}{q+c},\quad m=\frac{P(c)}{q+c},
+ \quad \rho=\frac1{\delta(q+c)} .
+ \label{e:pars}
+\end{equation}
+Hence $m(1/b+1/c)=E(c)$. Moving from $y^*$ to $\bar y$ raises the endpoints and lowers the middle. Each change at $s$ adds a nonnegative amount $\Delta$ to $\delta$, adds $s\Delta$ to $\delta q$, and subtracts $s(a+w+d-s)\Delta$ from $\delta v$. Thus both $q,v$ are smaller for any nonzero changes. Returning to $y^*$ lowers the cost at fixed $c$. Conversely the corner is realized exactly by
+\begin{equation}
+ B_0=\begin{pmatrix}b&\sqrt m\\-\sqrt m&c\end{pmatrix},
+ \qquad g_0=\binom{\sqrt\rho}{0}.
+ \label{e:attain}
+\end{equation}
+The first summand of \eqref{e:e} is affine plus positive multiples of $1/c$ and $1/(q+c)$ since $P(-q)<0$. The second is strictly convex and increasing. The sum diverges at both ends and has one minimizer. Equality in \eqref{e:columns} and in Jensen forces precisely \eqref{e:attain} up to rotations and silent symmetric modes. In particular all equality models have the same response away from the measured rates.
+
+At $a=1/2,w=1,d=2$, exact data give $(q,v)=(8,27/2)$ and $L=1.14460147532\ldots$. This sharpens the uniform bound of about $0.13279$ in Ref.~\cite{prev}. At one percent error the sharp value falls to $0.11383016$. Changing to $(0.5,3.5,100)$ gives $1.28962166$ at the same tolerance (Fig.~\ref{fig:fixed}).
+\begin{figure*}[t]
+\includegraphics[width=.98\textwidth]{frontier.pdf}
+\caption{Optimizing the three measurement rates for positive tolerance. (a) The upper curve gives the sharp supremum. The finite designs use the limiting first two locations and replace the last by 10 or 100. (b) The optimal limiting pair. The vertical line marks the transition at which a fourth measurement ceases to improve the best three-rate guarantee.}
+\label{fig:opt}
+\end{figure*}
+
+\emph{Matching the exact curve at positive amplitude.}---With $\eps=0$, the choice $c=1$ in \eqref{e:pars} gives $b=m=\rho=1$. It fits the entire response at hidden cost two. Put $A_1=a+w+d$, $A_2=aw+ad+wd$, $A_3=awd$. Differentiation gives $P(1)E'(1)=6+4A_1+A_2-A_3$. Thus every triple with
+\begin{equation}
+ awd=aw+ad+wd+4(a+w+d)+6
+ \label{e:match}
+\end{equation}
+captures the entire limiting cost, and only such triples do. Every fixed ratio of positive rates admits exactly one such rescaling. For $1:2:4$ the rates are $3,6,12$. A line through two exact data has positive intercept and slope, so two readings can always be explained by a single hidden equilibrium relaxation at zero limiting cost.
+
+For any fixed informative triple and tolerance, two hidden coordinates continue to suffice for all sufficiently small positive $r$. In this range
+\begin{equation}
+ \sg_{\min}=L+r\rho(1+1/b+m/b^2)+O(r^2),
+ \label{e:linear}
+\end{equation}
+with parameters from the weak minimum. A finite-amplitude optimizer may tilt the hidden covariance relative to the input. The supplement gives an explicit minimization at fixed pole followed by a scalar optimization. A proof that this is exact must exclude a third coordinate even when its relaxation rate diverges or vanishes.
+
+The first step projects the hidden space onto the span of the three resolvent vectors in \eqref{e:tri}. Any putative improvement at small $r$ then approaches a weak equality model by \eqref{e:cost}. For a third coordinate at finite rate, align it with the kernel of the skew matrix. In this frame the column and Jensen losses are strictly quadratic in deviations from the silent mode. At an escaping rate the cost of a skew coupling controls its change in the readings, and a separate symmetric mode makes the reciprocal fit worse to first order in its spectral weight. The supplement gives the uniform estimates and shows analyticity near every fixed informative triple.
+
+As a result a triple that retains the full minimum at finite amplitude can be designed without measuring the entire curve. Write its rates as $(3t,6t,12t)$. The condition of stationarity at $c=1$ in the finite-amplitude minimum has an analytic solution
+\begin{equation}
+ t(r)=1+\frac{239}{312}r+O(r^2).
+ \label{e:tune}
+\end{equation}
+For this solution and all sufficiently small positive $r$, the three rates give exactly the complete-curve minimum. Leaving $t=1$ loses $(57121/370976)r^2+O(r^3)$. This is a local statement without a certified numerical radius. It does not make the high-rate design robust. The error threshold at which its limiting bound vanishes is $9/2609$ for $(3,6,12)$ and $1/91$ for $(1/2,1,2)$.
+
+\emph{Optimal rates with positive tolerance.}---Write $h=2\eps/(1-\eps)$. The condition $\delta>0$ is equivalent to
+\begin{equation}
+ h<\frac{(w-a)(d-w)}{(1+a)(1+d)[1+(1+w)^2]} .
+ \label{e:tolerance}
+\end{equation}
+Maximizing this condition alone puts $a$ near zero, $w$ near $\sqrt2$ and $d$ near infinity~\cite{prev}. The actual cost optimum (Fig.~\ref{fig:opt}) only takes the last of these limits.
+
+To see why no finite optimum survives, fix the optimal $c$ and fit the function $(s+b+m/(s+c))/\rho$ to \eqref{e:corner}. When a measurement moves, the first-order effect on the coefficients equals that of changing its datum by the difference of the target and fitted slopes times the movement. The data derivatives of the cost have strict signs $(+,-,+)$. Thus at a finite stationary design the fit must be tangent to $f(s)/(1+\eps)$ at both endpoints. The numerator of their difference is at most cubic. Two distinct double zeros force identity, which misses the middle reading. The supplement rules out a positive maximum on the other boundaries, including simultaneous $a,c\to0$.
+
+At $d\to\infty$ put $F(s)=s+b+m/(s+c)$. Write $F/f=1+H$. The limiting conditions are $\rho=1+\eps$, $F(a)=f(a)$, $F(w)=(1+h)f(w)$. The limiting objective is again $m(1/b+1/c)$. Tangency at $a$ gives
+\begin{align}
+ b&=1+\frac{1-c}{(1+a)^2},& m&=\frac{(a+c)^2}{(1+a)^2}.\nonumber
+\end{align}
+\begin{equation}
+ H(s)=\frac{(1-c)(s-a)^2}
+ {(1+a)^2(s+c)[(1+s)^2+1]} .
+ \label{e:shape}
+\end{equation}
+For the two remaining conditions use tangency at $w$ and pole optimality at fixed rates,
+\begin{align}
+ H(w)&=h,\qquad H'(w)=0,\nonumber\\
+ (aw-c^2)b^2&=c^2[(a+w+2c)b+m].
+ \label{e:super}
+\end{align}
+There is a unique solution with $0<a<w$ and $0<c<1$. The peak for $s>a$ decreases strictly with both $a,c$. Along the path of tangencies the location Hessian at fixed pole is negative definite. The reduced derivative in the pole therefore increases strictly by the Schur complement formula. These facts reduce finding the optimal pair to a monotone root.
+
+\begin{figure}[t]
+\includegraphics[width=\linewidth]{fourth_test.pdf}
+\caption{Testing the model that attains the limiting three-rate cost. The band is the permitted relative deviation in units of the tolerance. At one percent a low-rate measurement rules out the model. At two percent even the full curve is compatible with it.}
+\label{fig:low}
+\end{figure}
+
+\emph{What a fourth reading can reveal.}---The relative reading of the limiting model is $(1+\eps)/(1+H(s))$. It meets every test above $a$ since the single peak there has height $h$. Below $a$ the function $H$ decreases strictly. Thus the model is allowed for the whole band precisely if
+\begin{equation}
+ H(0)=\frac{(1-c)a^2}{2c(1+a)^2}\le h .
+ \label{e:test}
+\end{equation}
+When equality holds, the cubic obtained by clearing denominators in $H(s)-H(0)$ has roots $0,w,w$. Matching coefficients and imposing \eqref{e:super} leaves one admissible positive solution. The supplement locates it by polynomial elimination and interval arithmetic. Inequality \eqref{e:test} holds above the transition.
+
+Below it, choose a positive $s<a$ with $H(s)>h$. At one percent error the optimal limiting pair is about $(0.506,3.475)$, with three-rate supremum $1.313421$. Adding $s=a/8$ rejects the limiting model by giving a relative deviation of about $-1.819\%$ (Fig.~\ref{fig:low}). Rejection of a single realization would be insufficient. If a sequence of four-rate models approached the three-rate cost as $d\to\infty$, compress it to four hidden coordinates and diagonalize its symmetric part. The last reading bounds the squared input norm of the finite-rate block by $1+\eps$ in the limit. Faster modes vanish from every fixed positive reading. A zero-rate mode can survive in the readings but has no skew coupling at bounded cost. Applying the middle comparison to the limit forces equality throughout, including saturation of the input norm. Hence the entire limiting response is the one in \eqref{e:shape}. Its failure at the extra rate proves a strict gap for sufficiently large finite $d$.
+
+The distinction in \eqref{e:result} concerns the best guarantee from a specified number of measurements. It does not assert that an arbitrary fourth point improves an arbitrary triple. The exact four-rate optimum below the transition and a design with a physical upper cutoff on the rates remain open. For a very large last rate, the allowed error in the raw transform scales as $2r\eps/s^2$. A practical experiment may therefore benefit from a lower last rate even when the normalized bound favors a higher one.
+
+\emph{Reproduction.}---The supplement gives proofs and interval tests, along with the construction for positive signals. Source tables include rational settings, the measured residuals from direct OU realizations and the limiting design curves. The error model is deterministic throughout.
+\begin{thebibliography}{10}
+\bibitem{prev} Project draft, \emph{How much dissipation can a weak response certify?},
+\href{https://github.com/ZerooVector/ai-research-assets/tree/ba031d5f31376421bbf8eae97c180ccdb32bc8f0}{research archive}
+(December 2026). Sections on a single passive rate and relative error in the accompanying derivations.
+\bibitem{HS} T. Harada and S.-i. Sasa, \href{https://doi.org/10.1103/PhysRevLett.95.130602}{Phys. Rev. Lett. \textbf{95}, 130602 (2005)}.
+\bibitem{GL} C. Godr\`eche and J.-M. Luck,
+\href{https://doi.org/10.1088/1751-8121/aaf190}{J. Phys. A \textbf{52}, 035002 (2019)}.
+\bibitem{rod} J. Rodgers, \href{https://www.academia.edu/173608272/Minimum_Dissipation_from_Scalar_Gaussian_Spectra_and_Finite_Lag_Bounds_for_Incomplete_Observations}{Minimum dissipation from scalar Gaussian spectra and finite-lag bounds for incomplete observations}, online manuscript (2026).
+\bibitem{ral} L. Ralsin, \href{https://www.academia.edu/182073577/The_geometry_of_thermodynamic_equilibrium_Exact_limits_of_experimental_certification_in_linear_Langevin_systems}{The geometry of thermodynamic equilibrium}, online manuscript (2026).
+\bibitem{gu} J. Gu, \href{https://arxiv.org/abs/2604.20362}{Spectral fluctuation-dissipation-response inequalities}, arXiv:2604.20362 (2026).
+\end{thebibliography}
+\end{document}

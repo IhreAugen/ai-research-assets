@@ -1,0 +1,662 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={When does a fourth response measurement improve a dissipation bound? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\kk}{\kappa}
+\newcommand{\ggap}{\mathcal D}
+\newcommand{\emin}{\varepsilon_{\dagger}}
+\newcommand{\emax}{\varepsilon_{\rm max}}
+\newcommand{\sg}{\sigma}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\bmu}{\boldsymbol\mu}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ssup}{\mathcal V}
+\begin{document}
+\title{When does a fourth response measurement improve a dissipation bound?\\Derivations and checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We derive the sharp dissipation inferred from three noisy Laplace readings of a scalar response with a single passive relaxation rate. An arbitrary-dimensional comparison touches the reciprocal curve at the middle reading. It reduces the weak-signal problem to a strictly convex function of one variable. The equality case, including fast and slow limits, decides when four readings can outperform every triple. We also show that two hidden variables give the exact minimum for fixed triples at sufficiently small positive amplitudes. Numerical enclosures locate the transition in the design problem. The proofs of the reduction and the local positive-amplitude theorem do not use numerical optimization.
+\end{abstract}
+\maketitle
+
+\section{Convention, limits and results}\label{s:model}
+
+A real finite-dimensional stationary Ornstein--Uhlenbeck process has drift $-A X$, positive definite diffusion $D$ (noise covariance $2D\,\dd t$), stable $A$ and observation $C X$ with one row $C$. All coordinates are even under time reversal. The force is conjugate to the observed quantity and adds $DC^\top h(t)$ to the drift in thermal units. The diffusion, dimension and drift are unknown. A calibrated instantaneous displacement would give a different input. With stationary covariance $P$ we measure
+\begin{equation}
+ K(t)=C\ee^{-At}PC^\top=\ee^{-t},\qquad
+ R(t)=C\ee^{-At}DC^\top,\qquad
+ Z(s)=\frac{1-(1+s)\widehat R(s)}2,\quad
+ \widehat R(s)=\int_0^\infty\ee^{-st}R(t)\,\dd t .
+ \label{e:data}
+\end{equation}
+The passive record is exact for all $t\ge0$. The target, with deviation amplitude $0<r<1$, is
+\begin{equation}
+ R_r(t)=\ee^{-t}(1-2r\sin t),\qquad
+ f(s)=1+s+\frac1{1+s},\qquad
+ \frac{1-\eps}{f(s)}\le z(s):=\frac{Z(s)}r\le\frac{1+\eps}{f(s)},\quad 0\le\eps<1 .
+ \label{e:target}
+\end{equation}
+We impose this interval at every rate in the chosen set. The tolerance acts on the departure from equilibrium, after subtraction. Equivalently the tolerable absolute error in $\widehat R$ is $2r\eps/[(1+s)f(s)]$. Neither independent noise nor a confidence level is assumed. A large positive Laplace rate concentrates the measurement near time zero. It is not an imaginary frequency.
+
+Let $\sigma_{\mathcal S}(r,\eps)$ be the infimum of the unperturbed stationary entropy production over the sources that pass these tests. Set
+\begin{equation}
+ L_{\mathcal S}(\eps)=\lim_{r\downarrow0}\sigma_{\mathcal S}(r,\eps),\qquad
+ \ssup_n(\eps)=\sup_{|\mathcal S|=n}L_{\mathcal S}(\eps),\qquad
+ \ssup_{\rm all}(\eps)=L_{(0,\infty)}(\eps).
+ \label{e:limits}
+\end{equation}
+Rates are distinct, finite and positive. We optimize \emph{after} taking the weak-signal limit for a fixed set. The complete band is a separate test imposed before the limit. We use the normalized rate of the passive decay as the unit of inverse time. A passive covariance $K_0\ee^{-\lambda t}$ requires whitening the output, transforming its conjugate force, dividing physical Laplace rates by $\lambda$ and multiplying reported entropy rates by $\lambda$.
+
+For orientation, Ref.~\cite{prev} found the positive lower-bound threshold for this example and a formula for the entire exact response. It left the value for three rates open. The present calculations use the Langevin response convention of Ref.~\cite{HS}, the stationary current of Ref.~\cite{GL} and related questions of partial observation \cite{rod,ral,gu}. The principal results are as follows.
+\begin{enumerate}
+\item For a fixed triple, Theorem~\ref{t:fixed} gives $L$ by one unique critical point whenever $L>0$. Two hidden variables suffice. The response of an equality model is unique.
+\item Theorems~\ref{t:design} and \ref{t:four} determine the best three rates in the limit and the exact range of tolerances where a fourth can improve that guarantee.
+\item Theorem~\ref{t:finite} continues the two-variable reduction to an interval of positive amplitudes. Section~\ref{s:tune} uses it to tune a three-rate experiment to the entire exact curve. No numerical endpoint of this interval is assumed.
+\end{enumerate}
+
+\subsection{Physical reduction and the limiting cost}
+
+Here are the needed reductions with their justification. Whitening the state gives $P=I$, $D=(A+A^\top)/2$ by stationarity and
+\begin{equation}
+ \sg=\tr(\Omega^\top D^{-1}\Omega),\qquad \Omega=(A-A^\top)/2 .
+ \label{e:rate}
+\end{equation}
+Indeed the stationary current divided by density is $-\Omega X$ and the entropy rate is its mean squared $D^{-1}$ norm. A principal compression of $A$ cannot raise \eqref{e:rate}. For each retained column use the minimum of $v^\top D^{-1}v$ over its omitted coordinates, then drop omitted columns. Equivalently, if $D_{11}$ is the retained block then this minimum is $v_1^\top D_{11}^{-1}v_1$. This also proves the claim after any orthogonal rotation.
+
+The subspace $\bigcap_{k\ge0}\ker CA^k$ is invariant under $A$. In a basis ending with that subspace the top right block of $A$ vanishes, and deleting the subspace preserves both functions in \eqref{e:data}, including the input $DC^\top$. In the resulting observable system, differentiating $K$ gives $C\ee^{-At}(A-I)C^\top=0$, hence $(A-I)C^\top=0$. Since $\norm{C}=1$ we may choose $C=(1,0,\ldots,0)$. Thus, with hidden matrices $B=S+J$, $S^\top=S$, $J^\top=-J$, and a column $g$, we have
+\begin{equation}
+ A=\begin{pmatrix}1&2\sqrt r\,g^\top\\0&B\end{pmatrix},\qquad
+ D=\begin{pmatrix}1&\sqrt r\,g^\top\\\sqrt r\,g&S\end{pmatrix},\qquad
+ S-rgg^\top>0,\qquad z(s)=g^\top(sI+B)^{-1}g .
+ \label{e:block}
+\end{equation}
+The last identity follows by applying $(sI+A)^{-1}$ to $DC^\top$. Conversely every such triple is admissible. The target itself has $g=(1,0)^\top$, $S=I_2$ and $J_{12}=1$.
+
+Put $p=g^\top S^{-1}g$, $H=S-rgg^\top$. Block inversion of $D$, followed by a rank-one update, gives
+\begin{align}
+ \sg&=\tr[H^{-1}(B^\top B+rgg^\top)]-\tr B \nonumber\\
+ &=e(B)+\frac{r}{1-rp}\left[p+\norm{BS^{-1}g}^2\right],
+ \qquad e(B)=\tr(J^\top S^{-1}J),\qquad rp<1 .
+ \label{e:cost}
+\end{align}
+For instance $\tr(S^{-1}B^\top B)-\tr B=e(B)$, and the term from updating $S^{-1}$ in this trace is $r\norm{BS^{-1}g}^2/(1-rp)$. Thus $L_{\mathcal S}$ exists and equals the infimum of $e(B)$ under $S>0$ and the normalized tests in \eqref{e:target}. The lower bound follows for each $r$ separately. Conversely any fixed feasible $B,g$ for the limiting problem works for all sufficiently small $r>0$, with $\sg\to e(B)$. This also works for an infinite set of readings. The limiting objective is not the equilibrium cost at $r=0$, which is zero.
+
+For finitely many shifts project the hidden coordinates onto the span of $(B+sI)^{-1}g$ for $s\in\mathcal S$. Projecting each defining equation preserves all its readings. Compression decreases both \eqref{e:rate} and the hidden cost separately. Hence at most $|\mathcal S|$ hidden coordinates need to be considered, in either problem. For the exact whole response a projection onto the span of all $B^kg$ also works. One can next delete the hidden unobservable subspace using $g^\top$ as output, preserving the input as its transpose. Repeating until stable gives a reachable, observable representation. This argument uses finite dimension and the scalar input-output calibration.
+\section{Three fixed readings}\label{s:fixed}
+
+Write $x=(a,w,d)$ with $0<a<w<d$ and use the inverse readings $y_s=1/z(s)$. For any positive tuple $y$ let
+\begin{align}
+ P(c)&=(a+c)(w+c)(d+c),\qquad A_1=a+w+d,\qquad A_2=aw+ad+wd,\qquad A_3=awd,\nonumber\\
+ \delta&=\frac1{d-a}\left(\frac{y_d-y_w}{d-w}-\frac{y_w-y_a}{w-a}\right),\qquad
+ q=w+\frac{y_d-y_a}{(d-a)\delta},\qquad
+ v=\frac{dy_a-ay_d}{(d-a)\delta}-w(a+d).
+ \label{e:par}
+\end{align}
+We work first on the open domain $\delta>0,\ q>d,\ v>0$. The last two quantities use the line through $a,d$. They are unchanged if one uses the other two pairs, replacing $w$ by the omitted rate and $a+d$ by the sum of the pair. Indeed
+\begin{equation}
+ y_s=\delta\left[v+A_2+s(q-A_1+s)\right],\qquad s=a,w,d .
+ \label{e:interp}
+\end{equation}
+The corner of the allowed box used below is
+\begin{equation}
+ y^*=\left(\frac{f(a)}{1+\eps},\frac{f(w)}{1-\eps},\frac{f(d)}{1+\eps}\right).
+ \label{e:corner}
+\end{equation}
+All feasible $y$ are obtained by raising the two endpoints and lowering the middle of $y^*$. Only these three one-sided inequalities will enter the lower bound.
+
+\begin{thm}[Three-rate formula]\label{t:fixed}
+For the target \eqref{e:target}, put
+\begin{equation}
+ t_*=\frac{(w-a)(d-w)}{2(1+a)(1+d)[1+(1+w)^2]+(w-a)(d-w)} .
+ \label{e:crit}
+\end{equation}
+For $\eps\ge t_*$ the limiting minimum is zero. Otherwise evaluate \eqref{e:par} at $y^*$. The answer is
+\begin{equation}
+ L_x(\eps)=\min_{c>0,\ V(c)>0} E(c),\quad
+ E(c)=\frac{P(c)}{c(q+c)}+\frac{P(c)}{V(c)},\qquad
+ V(c)=v-A_1c-c^2 .
+ \label{e:weak}
+\end{equation}
+There is just one critical point and $E''>0$. The formula holds also for exact data $y$ anywhere in the open domain above, or for a positive box with that corner. At the minimizing $c$ put
+\begin{equation}
+ b=\frac{V(c)}{q+c},\qquad
+ m=\frac{P(c)}{q+c},\qquad
+ \rho=\frac1{\delta(q+c)} .
+ \label{e:one}
+\end{equation}
+All minimizers of the hidden problem in \eqref{e:cost} give the same normalized readings at \emph{every} $s>0$. Up to an orthogonal change of coordinates they have the active block
+\begin{equation}
+ B_0=\begin{pmatrix}b&\sqrt m\\-\sqrt m&c\end{pmatrix},\qquad
+ g_0=\binom{\sqrt\rho}{0},\qquad
+ \frac1{z_0(s)}=\frac{s+b+m/(s+c)}{\rho}
+ \label{e:min}
+\end{equation}
+and possibly a decoupled symmetric block with zero coupling to the output.
+\end{thm}
+
+\subsection{Comparison at one measured rate}
+
+For any positive $S$ and skew $J$ put $Q_s=S+sI-J(S+sI)^{-1}J$. Then
+\begin{equation}
+ z(s)=g^\top Q_s^{-1}g,\qquad \frac1{z(s)}=\min_{g^\top h=1}h^\top Q_s h .
+ \label{e:ray}
+\end{equation}
+The first equality follows by taking the symmetric part of $(S+sI+J)^{-1}$, or by solving the pair of transposed equations for the average and difference of the two solutions. Positivity gives the second equality and the unique minimizing vector. Normalize the minimizer at $w$ to a Euclidean unit vector $u$, with $u^\top g>0$. Hold it fixed when varying $s$. In an eigenbasis of $S$, write $\lambda_i>0$ for the eigenvalues and $p_i=|(Ju)_i|^2$. Set $b_u=u^\top Su$, $\rho_u=(u^\top g)^2$. The resulting upper bound, with equality at $w$, is
+\begin{equation}
+ y_s\le \bar y_s=\frac{1}{\rho_u}
+ \left(s+b_u+\sum_i\frac{p_i}{s+\lambda_i}\right).
+ \label{e:cap}
+\end{equation}
+In particular $\bar y_a,\bar y_d$ can only move away from their lower constraints, and $\bar y_w=y_w$.
+Complete $u$ to an orthonormal basis with vectors $u_k'$. Column by column,
+\begin{align}
+ e(B)&=\norm{S^{-1/2}Ju}^2+\sum_k\norm{S^{-1/2}Ju_k'}^2 \nonumber\\
+ &\ge \norm{S^{-1/2}Ju}^2+\frac1{b_u}\sum_k|u^\top J u_k'|^2
+ =\sum_i p_i\left(\frac1{\lambda_i}+\frac1{b_u}\right).
+ \label{e:columns}
+\end{align}
+This uses Cauchy--Schwarz against $S^{1/2}u$ and skew symmetry. There is no dimension factor. At equality every $J u_k'$ is parallel to $Su$. If $Ju\ne0$, all vectors perpendicular to $u,Ju$ are then killed by $J$. Skew symmetry implies $J(Ju)=-\norm{Ju}^2u$, hence $Su=b_u u$.
+
+\subsection{Combining the rates and moving back to the allowed corner}
+
+The divided difference of $\bar y$ is positive whenever that of $y^*$ is positive. Consequently $N=\sum_i p_i/P(\lambda_i)>0$. Give $\lambda_i$ weight $p_i/[N P(\lambda_i)]$, and let $\bar c$ and $V_\lambda$ be their mean and variance. At a measured $s$,
+$P(\lambda)/(s+\lambda)$ is the product of the other two linear factors. Thus
+\begin{equation}
+ \rho_u\bar y_s=s+\bar b+\frac{\bar m}{s+\bar c},\qquad
+ \bar b=b_u+N V_\lambda,\qquad
+ \bar m=N P(\bar c).
+ \label{e:combine}
+\end{equation}
+Both $P(\lambda)$ and $P(\lambda)/\lambda$ are strictly convex on the positive axis. Applying Jensen to \eqref{e:columns} gives
+\begin{equation}
+ e(B)\ \ge\ \sum_i p_i(1/\lambda_i+1/b_u)
+ \ \ge\ \bar m(1/\bar c+1/b_u)
+ \ \ge\ \bar m(1/\bar c+1/\bar b).
+ \label{e:jensen}
+\end{equation}
+In particular equality requires $SJu=\bar c Ju$. For later use, on any fixed compact subinterval of positive eigenvalues, with $b_u$ bounded above, the Jensen loss is bounded below by a positive constant times $\norm{(S-\bar c I)Ju}^2$. Indeed $P''\ge2A_1$, and $P$ is bounded above on that subinterval. These bounds are uniform when the shifts stay close to the specified triple.
+
+Substitution into \eqref{e:interp} shows that $(\bar b,\bar m,\rho_u)$ are given by \eqref{e:one} for $\bar y$ at $\bar c$. This is an interpolation identity. To return to $y^*$, change one inverse reading at a time, starting at $y^*$ and ending at $\bar y$. Each change has positive increment $\Delta$ in $\delta$ unless zero. If the changed rate is $s$, the omitted-rate formulas give
+\begin{equation}
+ q'=\frac{\delta q+\Delta s}{\delta+\Delta},\qquad
+ v'=\frac{\delta v-\Delta s(A_1-s)}{\delta+\Delta}.
+ \label{e:monotone}
+\end{equation}
+Starting from $q>d,v>0$, the final $\bar q,\bar v$ are both strictly smaller than their starting values for any nonzero changes, by summing the numerators. No assumption on intermediate slopes is required. The final denominators at $\bar c$ are positive by \eqref{e:combine}. Hence the last expression in \eqref{e:jensen} is at least $E(\bar c)$ at the starting corner, strictly so unless $\bar y=y^*$. This proves the lower bound, including the fact that $\bar c$ is feasible for \eqref{e:weak}. Conversely \eqref{e:min} gives exactly $y^*$ at the three shifts and has $e(B_0)=E(c)$. This proves sharpness.
+
+For strict convexity observe that
+\begin{equation}
+ \frac{P(c)}{c(q+c)}=c+A_1-q+\frac{A_3}{qc}
+                         -\frac{P(-q)}{q(c+q)} .
+ \label{e:split}
+\end{equation}
+Here $P(-q)<0$. The second summand in \eqref{e:weak} is a product of strictly positive increasing convex functions, with positive second derivative. The two ends of the feasible interval give infinite cost. This proves uniqueness and smooth dependence on the data, in fact real analyticity by the implicit function theorem. Write $\mathcal L_x(y)$ for the resulting exact-data minimum. Its partial derivatives have strict signs $(+,-,+)$ by \eqref{e:monotone} at $y$ and differentiation at the optimum. Equality in the column and Jensen steps leaves only the plane spanned by $u,Ju$. The equality equation $Q_w u\parallel g$ then forces $g\parallel u$. This proves the equality assertion, including when $b=c$.
+\subsection{Checking the target and the zero side}
+
+At zero error $q=P(1)-1>d$, $\delta=1/P(1)$ and $v=P(1)+A_1+1$. Write
+\begin{equation}
+ U=1+\eps,\qquad \kk=\frac{1+\eps}{1-\eps},\qquad h=\kk-1 .
+ \label{e:k}
+\end{equation}
+Multiplying $y^*$ by $U$ preserves $q,v$ and gives $f(a),\kk f(w),f(d)$. The second divided difference of this scaled triple is
+\begin{equation}
+ D_2=U\delta=\frac1{P(1)}-\frac{h f(w)}{(w-a)(d-w)}.
+ \label{e:D}
+\end{equation}
+It is positive precisely below \eqref{e:crit}. In that range $q,v$ only increase with $\eps$, since the endpoint chord has positive slope $D_1=1-1/[(1+a)(1+d)]$ and positive intercept
+$D_0=1+1/(1+a)+1/(1+d)-1/[(1+a)(1+d)]$.
+At equality in \eqref{e:crit}, $(D_0+D_1 s)/U$ gives the corner exactly. The reciprocal of this affine curve is a one-dimensional symmetric realization with $B=D_0/D_1$, $g^2=U/D_1$. Above the threshold keep that same realization from equality. Its hidden cost is zero. This completes Theorem~\ref{t:fixed}. At fixed shifts the cost vanishes linearly from below. In detail, as $D_2\downarrow0$,
+\begin{equation}
+ L_x(\eps)=D_2\min_{c>0}P(c)\left(\frac1{D_1c}+\frac1{D_0}\right)+O(D_2^2).
+ \label{e:linear}
+\end{equation}
+Divide each term in \eqref{e:weak} by $D_2$. The denominators then involve $D_1+D_2(w+c)$ and $D_0-D_2[w(a+d)+A_1c+c^2]$. The second term excludes $c\to\infty$ on any bounded sublevel, and the first then excludes $c\to0$. Uniform expansion on that compact interval proves the claim.
+
+\subsection{Comparison with the earlier lower bound}
+
+In Ref.~\cite{prev} the comparator removes all of $J$ while retaining $g,S$. Its reciprocal is concave, since \eqref{e:ray} then minimizes an affine function of $s$. It gives the uniform lower bound obtained by solving
+\begin{equation}
+ \frac{d-w}{d-a}\frac{f(a)}{1+\sg/(8a)}
+ +\frac{w-a}{d-a}\frac{f(d)}{1+\sg/(8d)}
+ =\kk f(w)
+ \label{e:old}
+\end{equation}
+below threshold. Formula \eqref{e:weak} retains the component of the irreversible current seen by the middle direction. At $x=(1/2,1,2)$ and $\eps=0$, the old bound is about $0.13279$. Here $q=8$, $v=27/2$ and
+\begin{equation}
+ L_x(0)=\min_{c>0,\ 2c^2+7c<27}
+ (c+\tfrac12)(c+1)(c+2)
+ \left[\frac1{c(8+c)}+\frac2{27-7c-2c^2}\right].
+ \label{e:orig}
+\end{equation}
+The optimum has $0.34841782623<c<0.34841782624$, $1.14460147532<L_x(0)<1.14460147533$. For $\eps=0.01$ we instead obtain $0.11383016087<L_x(\eps)<0.11383016088$. Bounds in this paragraph use signed derivative brackets as described in Sec.~\ref{s:checks}.
+
+\section{Choosing three rates}\label{s:choose}
+
+For exact readings the full curve has limiting minimum $2$. In fact $\eqref{e:min}$ with $b=m=c=\rho=1$ realizes the whole curve at that cost. In \eqref{e:weak} the parameter $c=1$ gives this model at every triple. Direct differentiation gives
+\begin{equation}
+ E'(1)=\frac{6+4A_1+A_2-A_3}{P(1)} .
+ \label{e:match}
+\end{equation}
+By strict convexity, precisely the triples $A_3=A_2+4A_1+6$ are lossless. The example $(3,6,12)$ proves the full-curve lower bound. A single positive rescaling of any fixed positive shape achieves the criterion, since after division by the cube of the scale its right side decreases from infinity to zero. By contrast, any two exact readings of \eqref{e:target} have a positive affine inverse fit, hence zero limiting cost.
+
+Consider now positive error. By \eqref{e:D}, positive cost requires
+\begin{equation}
+ h<\frac{(w-a)(d-w)}{(1+a)(1+d)[1+(1+w)^2]}
+   <\frac{w}{1+(1+w)^2}\le\frac{\sqrt2-1}{2}.
+ \label{e:globalcrit}
+\end{equation}
+The last function peaks at $w=\sqrt2$. The endpoint supremum corresponds to $a\to0,d\to\infty$. Let $\emax=(4\sqrt2-5)/7$, the equivalent threshold in $\eps$. At and above it the whole band has zero limiting minimum. Indeed for $U=1+\emax$, take $\rho=U$, $b=2$ and $m=0$. Then $(s+2)/f(s)=1+s/[1+(1+s)^2]$ and the model is allowed for every $s>0$.
+
+\begin{thm}[Design with positive tolerance]\label{t:design}
+For $0<\eps<\emax$, the supremum $\ssup_3(\eps)$ is approached only with $d\to\infty$ and $(a,w)$ tending to a unique finite positive ordered pair. The limiting parameters solve
+\begin{align}
+ b&=1+\frac{1-c}{(1+a)^2},\qquad m=\frac{(a+c)^2}{(1+a)^2},\qquad
+ H(s)=\frac{(1-c)(s-a)^2}{(1+a)^2(s+c)[(1+s)^2+1]},\nonumber\\
+ H(w)&=h,\qquad H'(w)=0,\qquad
+ (aw-c^2)b^2=c^2\big[(a+w+2c)b+m\big],
+ \label{e:system}
+\end{align}
+with $0<c<1$, $0<a<w$. There is exactly one such triple of unknowns $a,w,c$. Then
+\begin{equation}
+ \ssup_3=m(1/b+1/c),\qquad
+ \frac{s+b+m/(s+c)}{f(s)}=1+H(s).
+ \label{e:systemvalue}
+\end{equation}
+The limiting model uses $\rho=U$. At no finite triple is the supremum attained.
+\end{thm}
+
+\subsection{The boundary at infinity}
+
+We first compactify the set of relevant designs. Fix $h>0$. Inequality \eqref{e:globalcrit} keeps $w$ in a compact subset of $(0,\infty)$, and $w-a$ and $d-w$ bounded below. Thus only $a=0$ and $1/d=0$ need examination, besides the zero-cost boundary.
+
+At $d=\infty$ the condition is $h<(w-a)/[(1+a)(1+(1+w)^2)]$. Put
+\begin{equation}
+ L=1-\frac{\kk f(w)-f(a)}{w-a},\qquad
+ m_c=(a+c)(w+c)L,\qquad b_c=f(a)-a-(w+c)L .
+ \label{e:infty}
+\end{equation}
+In this range $0<L<1/[(1+a)(1+w)]$. The extended value is the minimum of
+\begin{equation}
+ \Phi(c,a,w)=m_c(1/c+1/b_c),\qquad c>0,\quad b_c>0 .
+ \label{e:phi}
+\end{equation}
+These formulas result from fitting $F_c(s)=s+b_c+m_c/(s+c)$ to $f(a)$ and $\kk f(w)$ with $\rho=U$. The objective is strictly convex in $c$ by expanding $m_c/c=L[c+a+w+aw/c]$ and using the positive decreasing affine denominator $b_c$. At $a=0$ interpret $m_c/c$ by continuity and take $c=0$ as a possible boundary point.
+
+For rigor, let $\eta=1/d$. Write $D_2=\eta D_3$ in \eqref{e:D}, where $D_3$ tends to $L$ by direct substitution. Multiply $P,q+c,V(c)$ in \eqref{e:weak} by $\eta$ to obtain, respectively,
+\begin{equation}
+ (a+c)(w+c)(1+\eta c),\qquad
+ D_1/D_3+\eta(w+c),\qquad
+ D_0/D_3-w(1+a\eta)-c[1+(a+w+c)\eta].
+ \label{e:limitden}
+\end{equation}
+Here $D_1\to1$ and $D_0\to f(a)-a$. Consequently the limit of \eqref{e:weak} at fixed $c$ is \eqref{e:phi}. For $D_3$ bounded below by a positive constant the last denominator confines minimizing $c$ to a bounded interval and bounded cost excludes approach to its zero. Near $c=0$ the last denominator is uniformly positive. For $a$ bounded below, the first cost term excludes that endpoint as well. These statements also hold at finite $d$ by the original formula. On the zero-cost boundary $D_3\to0$ a fixed $c>0$ gives an upper bound tending to zero by \eqref{e:limitden} and nonnegativity supplies the reverse bound.
+
+If $a\to0$ the first term has the extra nonnegative factor $1+a/c$. Removing it gives the correct lower limit at zero, and $c=\sqrt a$ gives the matching test. At $a=0$ and finite $d$ the first term becomes $(w+c)(d+c)/(q+c)$, with positive first derivative even at zero since $q>d$. The second term vanishes at zero and increases. At $d=\infty$ the same statements follow directly from \eqref{e:phi}. Thus at $a=0$ the unique minimum is $c=0$. This proves continuity of the optimized value on the compactification, allowing zero-cost designs.
+
+No positive maximizing design can have $a=0$. To see this, keep $w,d$ fixed, including $d=\infty$. Near $a=c=0$ write the objective as $(1+a/c)U_1(a,c)+U_2(a,c)$ with $U_1(0,0)>0$ and both functions smooth. The derivative in $c$ of $U_1+U_2$ is positive at the origin as just shown. Since minimizers approach zero, their values for small $a>0$ exceed the boundary value by at least $K_1(c+a/c)-K_2 a>0$ for fixed positive constants. A positive maximum exists by \eqref{e:globalcrit} and is therefore away from this edge.
+\subsection{First variation of the measured locations}
+
+At a finite interior optimum fix the minimizing $c$. A fit has the form $Y(s)=(s+b+m/(s+c))/\rho$. Its three coefficients as a linear combination of $s,1,1/(s+c)$ are determined by the data, with invertible interpolation matrix since the shifts are distinct. Move just one shift $s$. The induced first-order response of the fitted coefficients is exactly that of changing just the corresponding datum by $(y_s^{*\prime}-Y'(s))\dd s$ with shifts held fixed. This follows by differentiating the three fit equations. At fixed $c$ the objective has nonzero derivatives in all three data by \eqref{e:monotone}. The envelope theorem here is just the chain rule, since $E'(c)=0$. Thus stationarity would require tangency at both endpoints to $f(s)/U$. After multiplication by $(s+1)(s+c)$ the difference is a polynomial of degree at most three with two distinct double roots. Identical vanishing would contradict the middle constraint at $h>0$. The global maximum therefore has $d=\infty$.
+
+At $d=\infty$, consider the same calculation with $F_c$ and the two scaled data. Increasing the datum at $a$ increases $L$ and $m_c$ and decreases $b_c$ since $1-(w+c)/(w-a)<0$. Increasing the datum at $w$ reverses these signs. Both derivatives of the objective are strict. Thus $F_c$ must be tangent to $f$ at $a$ and to $\kk f$ at $w$. The first tangency gives $b_c=b,m_c=m$ in \eqref{e:system}. Subtracting $f$ then gives \eqref{e:systemvalue}, so $H(w)>0$ forces $c<1$. The second tangency gives $H(w)=h, H'(w)=0$. Finally
+\begin{equation}
+ \frac{\partial_c\Phi}{L}
+ =1-\frac{aw}{c^2}+\frac{a+w+2c}{b_c}+\frac{m_c}{b_c^2}.
+ \label{e:der}
+\end{equation}
+The derivative is taken at fixed readings and locations, before replacing $b_c,m_c$ by their tangency formulas. This yields the last equation of \eqref{e:system}.
+
+\subsection{Uniqueness of the limiting pair}
+
+For fixed $a\ge0$ and $0<c<1$, $H$ has just one maximum on $s>a$ and it is nondegenerate. In fact, with $t=s-a$, let
+$(a+t+c)[(1+a+t)^2+1]=D_0'+D_1't+D_2't^2+t^3$. The derivative has the sign of $2D_0'+D_1't-t^3$, whose positive zero is simple and unique. The maximum decreases strictly with both $a$ and $c$, by differentiation at the maximizing $s$. At $a=0$ this maximum decreases from $(\sqrt2-1)/2$ to zero as $c$ goes from zero to one. For $c\downarrow0$ this follows by the upper bound $H(s)\le s/[1+(1+s)^2]$ and evaluation at $\sqrt2$. For fixed $c>0$ the maximum goes to zero as $a$ increases to infinity. Hence the two tangencies at height $h$ parametrize one smooth path $(a(c),w(c))$ on a single open interval $0<c<c_h$. Conversely each of its points gives the prescribed data, with $L=m/[(a+c)(w+c)]>0$ and $b_c>0$.
+
+Let $\xi=(a,w)$. On that path $\Phi_\xi=0$. Its Hessian $\Phi_{\xi\xi}$ is diagonal and negative definite. Indeed when a location is moved at tangency both fitted coefficients have zero first derivative by the interpolation argument. Thus the mixed derivative vanishes. The diagonal entries are the corresponding signed data derivatives times the second derivative of the target minus the fit. At $a$ the ratio $F_c/f$ has a strict quadratic minimum and the data derivative is positive. At $w$ the ratio has a strict quadratic maximum and the data derivative is negative. Both products are negative. It follows that
+\begin{equation}
+ \frac{\dd}{\dd c}\Phi_c(c,\xi(c))
+ =\Phi_{cc}-\Phi_{c\xi}\Phi_{\xi\xi}^{-1}\Phi_{\xi c}>0 .
+ \label{e:inc}
+\end{equation}
+Existence of a maximum already gave one zero. There cannot be another. This proves Theorem~\ref{t:design}, including convergence of every maximizing sequence by compactness. It also gives smooth dependence on $h$ throughout the positive range by the implicit function theorem.
+
+\section{A fourth reading and the full noisy curve}\label{s:four}
+
+The limiting model from Theorem~\ref{t:design} can be tested at an arbitrary positive rate. Its normalized reading relative to the target is $U/[1+H(s)]$. For $s>a$ the entire error band is satisfied. On $0\le s<a$ the function $H$ is strictly decreasing, so the only additional test needed for this model is the limiting value at the left edge,
+\begin{equation}
+ H(0)=\frac{(1-c)a^2}{2c(1+a)^2}.
+ \label{e:left}
+\end{equation}
+
+\begin{thm}[Fourth-reading transition]\label{t:four}
+There is a unique $\emin$ in $(0,\emax)$ with $H(0)=h$. It satisfies
+\begin{equation}
+ 0.01755896232931463<\emin<0.01755896232931464 .
+ \label{e:cross}
+\end{equation}
+The following alternatives exhaust the tolerance range.
+\begin{enumerate}
+\item At zero tolerance $\ssup_3=\ssup_4=\ssup_{\rm all}=2$.
+\item If $0<\eps<\emin$, then $\ssup_3<\ssup_4\le\ssup_{\rm all}$. With $a,w$ as in \eqref{e:system}, choose any $0<t<a$ for which $H(t)>h$. Every sufficiently large finite $d$ gives a quadruple $(t,a,w,d)$ whose limiting minimum exceeds $\ssup_3$.
+\item If $\emin\le\eps<\emax$, then $\ssup_3=\ssup_4=\ssup_{\rm all}>0$. At $\eps\ge\emax$ all three quantities vanish.
+\end{enumerate}
+The strict part does not specify the smallest usable $d$ or the exact optimum among four readings.
+\end{thm}
+
+\subsection{Why excluding the equality model gives a strict gap}
+
+If $H(0)\le h$, the model itself fits the whole band. Since any finite selection relaxes the whole band, all the values agree. Conversely suppose $H(t)>h$ for some $0<t<a$. It is essential to rule out arbitrarily cheap sequences with divergent relaxation rates. Suppose there were $d_n\to\infty$ and quadruple models of hidden costs at most $\ssup_3+o(1)$. By compression take dimension at most four and diagonalize $S_n$ with eigenvalues $\lambda_i$. Take a subsequence of fixed dimension on which each eigenvalue converges in $[0,\infty]$. For bounded hidden cost $C_0$,
+\begin{equation}
+ |J_{ik}|^2\le C_0\min(\lambda_i,\lambda_k),\qquad
+ Q_s\le (1+C_0/s)(S+sI),\qquad
+ \sum_i\frac{g_i^2}{\lambda_i+s}\le(1+C_0/s)z(s).
+ \label{e:esc}
+\end{equation}
+The middle bound follows from $\norm{(S+sI)^{-1/2}J(S+sI)^{-1/2}}_{\rm F}^2\le C_0/s$. The last one uses \eqref{e:ray}. At $s=d_n$ it implies a limiting squared norm of at most $U$ for the components of $g$ with finite limiting eigenvalues. Moreover for any fixed $s>0$ a component with $\lambda_i\to\infty$ has
+\[
+ \frac{g_i^2}{s+\lambda_i}
+ \le \frac{U(1+C_0/d_n)}{f(d_n)}
+                   \frac{\lambda_i+d_n}{s+\lambda_i}\longrightarrow0 .
+\]
+In the normalized resolvent with diagonal factors $(s+\lambda_i)^{-1/2}$ on each side of $J$, entries touching an infinite or zero limiting eigenvalue vanish by \eqref{e:esc}. Taking subsequences of all retained entries now gives a system with $S\ge0$, $J$ zero on its kernel, $g^\top g\le U$ and the three finite tests at $t,a,w$. The discarded fast components contribute zero. Its cost $\tr(J^\top S^+J)$, with inverse only on the positive subspace, is at most $\ssup_3$ by nonnegativity of the individual terms. Zero modes in this comparison may retain a nonzero $g$.
+
+Apply \eqref{e:cap} to this limit. All shifts used are strictly positive. Write $\rho_u=(u^\top g)^2\le U$. The slope between $a,w$ of $\bar y$ is bounded above by $[\kk f(w)-f(a)]/[U(w-a)]$, which is positive. Thus
+\begin{align}
+ L_u&=\sum_i\frac{p_i}{(\lambda_i+a)(\lambda_i+w)}
+ =1-\rho_u\frac{\bar y_w-\bar y_a}{w-a}\ \ge L>0 ,
+ \label{e:Lu}\\
+ b_u&=\rho_u\bar y_w-w-\sum_i\frac{p_i}{\lambda_i+w}
+ \le \kk f(w)-w-L_u(a+c_u),\qquad
+ c_u=\frac1{L_u}\sum_i\frac{\lambda_i p_i}{(\lambda_i+a)(\lambda_i+w)} .
+ \nonumber
+\end{align}
+Here $L$ is \eqref{e:infty}. Since $Ju\ne0$, $b_u>0$. Only positive eigenvalues have positive weight. Inequality \eqref{e:columns} holds with $S^+$ since every column of $J$ lies in the range of $S$. Jensen now uses $(a+\lambda)(w+\lambda)$ and its quotient by $\lambda$. It gives
+\begin{equation}
+ \tr(J^\top S^+J)\ \ge L_u(a+c_u)(w+c_u)(1/b_u+1/c_u)
+ \ \ge\Phi(c_u,a,w)\ \ge\ssup_3.
+ \label{e:gap}
+\end{equation}
+All inequalities must be equalities. In particular $\rho_u=U$, $g\parallel u$, and equality in the column estimate forces $Su=b_u u$. For the last implication the equality vectors $S^{+1/2}J u_k'$ must be parallel to $S^{1/2}u$ and multiplication by $S^{1/2}$ recovers $Ju_k'$. Jensen and uniqueness of the minimizer in \eqref{e:phi} give precisely \eqref{e:systemvalue}. The reading at $t$ violates its allowed interval, a contradiction. This proves a strict separation in the limit inferior, hence for all sufficiently large finite $d$. No interchange between a minimum and the infinite last rate is needed.
+\subsection{Locating the only transition}
+
+Here is an exact elimination with one numerical enclosure. At a tie the cubic
+\begin{equation}
+ a^2(s+c)[(1+s)^2+1]-2c(s-a)^2=a^2s(s-w)^2
+ \label{e:cubic}
+\end{equation}
+has a root at zero and a double root at $w$ since the peak is stationary. Comparing coefficients gives
+\begin{equation}
+ a^2(2+c+2w)=2c,\qquad a(w^2-2-2c)=4c .
+ \label{e:tie}
+\end{equation}
+Substitute $c_0=a(w^2-2)/(2a+4)$ into the first equality and into the last equation of \eqref{e:system}. Write $X=(1+a)^4[(aw-c^2)b^2-c^2((a+w+2c)b+m)]$, substituting the displayed tangency expressions for $b,m$. Define
+\begin{align}
+ T&=(a^2-2)w^2+4a(a+2)w+2a^2+8a+4,\qquad
+ Q=\frac{16(a+2)^3}a X(a,w,c_0),\nonumber\\
+ R_{20}(a)&=\frac{\operatorname{Res}_w(T,Q)}{512(a+2)^6(a^2+2a+2)^2}.
+ \label{e:resultant}
+\end{align}
+The coefficients of $R_{20}$ in descending order are
+\begin{align*}
+ (&17,240,1564,6096,14604,15648,-27976,-160160,-355536,-477376,\\
+  &-400736,-182144,3648,81920,104192,104448,72448,25600,-1024,-4096,-1024).
+\end{align*}
+There are three sign changes, and direct rational evaluation gives opposite signs at the ends of each of
+\[
+ (0.336,0.337),\quad(0.772,0.773),\quad(2.238,2.240).
+\]
+Thus there is exactly one positive zero per interval and no others. The last gives no positive solution for $T=0$. In the middle interval $T(a,6)>0$, so the unique positive root exceeds six and $c_0>1$. In the first interval $T$ has at most one positive root, so there is at most one tie. No sign or discriminant ambiguity is needed to recover the physical solution.
+
+The interval test of Sec.~\ref{s:checks} verifies a solution of the original four equations and \eqref{e:cross}. It gives $a\simeq0.336206565$, $w\simeq2.920093301$, $c\simeq0.469650619$. The strict inequalities $H(0)>h$ at $\eps=0.01$ and $H(0)<h$ at $\eps=0.02$ can be verified with the same three-equation test. The solution varies continuously by \eqref{e:inc}, so this establishes the signs throughout and finishes Theorem~\ref{t:four}. A direct analytic existence check is also available. As $h$ increases to the upper threshold, \eqref{e:globalcrit} forces $a\to0$ and $w\to\sqrt2$. Equation \eqref{e:der} then gives $a=O(c^2)$, so $H(0)\to0$. As $h\downarrow0$, parameter $c$ must tend to one: at the peak $w$ stays bounded whenever $a$ stays bounded, and \eqref{e:der} bounds $a$ because $b\ge1$, $m\le1$, $c<1$, $w>a$. Here the expression $H(w)$ precludes $c$ bounded away from one, for example by evaluating $H$ at $s=a+1$. Equation \eqref{e:der} then gives $aw=a+w+4$ in the limit. In particular $a>1$ there. Consequently $H(0)/(1-c)$ exceeds $H(w)/(1-c)$ for sufficiently small $h>0$, since $a^2/2>1/2$ and $(w-a)^2/[(w+c)((w+1)^2+1)]<w/[1+(1+w)^2]<1/2$.
+
+\section{Positive signal at a fixed triple}\label{s:finite}
+
+We now prove exactness of a two-coordinate calculation before taking a limit. The proof is local in data and in $r$ but global over sources. Throughout this section $y$ refers to the normalized inverse readings. For the box problem we evaluate it at $y^*$. The optimization variables below include the drift and the calibrated coupling. Simply rescaling the limiting minimizer need not optimize the first nonconstant orders.
+
+\begin{thm}[Two coordinates for an interval of amplitudes]\label{t:finite}
+Fix an ordered positive triple and an exact inverse tuple in the open domain of Sec.~\ref{s:fixed}. For all sufficiently small $r>0$ the lowest physical rate equals the minimum over
+\[
+ c>0,\qquad b>r\rho
+\]
+of \eqref{e:two} below with \eqref{e:one}. It is achieved by a two-coordinate hidden bath and depends analytically on $(r,x,y)$ up to $r=0$ on the positive side. The amplitude assertion holds uniformly near any such $(x,y)$. For the interval problem \eqref{e:target} with $\eps<t_*$ the same formula is evaluated at $y^*$, with the same local uniformity. For fixed intervals the expansion is
+\begin{equation}
+ \sigma_x(r,\eps)=E(c_*)+r\rho_*
+       \left(1+\frac1{b_*}+\frac{m_*}{b_*^2}\right)+O(r^2),
+ \label{e:amplitude}
+\end{equation}
+where stars refer to the unique minimizer of \eqref{e:weak} and its parameters. The result gives neither an effective amplitude radius nor a uniform assertion as $\eps$ approaches the zero-cost threshold.
+\end{thm}
+
+\subsection{Two-coordinate realization at finite $r$}
+
+In two hidden dimensions rotate $g=\sqrt\rho\,e_1$ and write $S_{11}=b$, $S_{22}=c$, $S_{12}=u j$, $J_{12}=j$. The Schur complement of $B+sI$ gives $1/z(s)=(s+b+m/(s+c))/\rho$ with $m=j^2(1-u^2)$. Positive curvature forces $m>0$, so the notation is valid and $j>0$ by a reflection. All fits are \eqref{e:one}. Put
+\begin{equation}
+ R_0=r\rho,\qquad p_0=m/c,\qquad W=p_0/(1-u^2),\qquad
+ \tau=b-R_0-u^2 W,\qquad j=\sqrt{cW}.
+ \label{e:twoaux}
+\end{equation}
+The mobility condition is $b>R_0$, $u^2<(b-R_0)/(b-R_0+p_0)$. By \eqref{e:cost} the cost and the minimizing $u$ are
+\begin{align}
+ \mathcal F(c,r)&=R_0+W+\frac{R_0+(R_0-u W)^2+cW}{\tau},\nonumber\\
+ K_0&=(b+c)(b+p_0)+R_0(1-c-p_0-2b)+2R_0^2,\nonumber\\
+ u&=\frac{2R_0(b-R_0)}
+ {K_0+\sqrt{K_0^2-4R_0^2(b-R_0+p_0)(b-R_0)}} .
+ \label{e:two}
+\end{align}
+Indeed the derivative in $u$ of the first line is $-2p_0$ times
+\[
+ R_0(b-R_0+p_0)u^2-K_0u+R_0(b-R_0)
+\]
+divided by $[(b-R_0)-(b-R_0+p_0)u^2]^2$. For $R_0>0$ it starts negative at zero and the objective diverges at both feasibility endpoints. The quadratic therefore has a positive root in the interior. The product of its roots is the squared endpoint, giving the smaller root and a unique minimum. At $R_0=0$ take $u=0$. The optimizer is analytic locally at zero and the first line reduces to $E(c)$. Differentiating at fixed $c$ gives the coefficient in \eqref{e:amplitude}.
+
+Since the physical cost is at least the hidden cost, which in these coordinates is at least $E(c)$, sublevels near the weak optimum stay in a compact $c$ interval. This also holds for nearby triples and tuples. As $E''(c_*)>0$ the implicit function theorem yields a unique analytic minimizing branch $c_*(r,x,y)$ near $r=0$. The global two-coordinate minimum must lie on it by compactness and strictness at $r=0$. Call the two-coordinate value $V_r(x,y)$. Its data derivatives retain signs $(+,-,+)$ locally. A one-coordinate realization is ruled out by strict curvature.
+
+\subsection{Localization of low-cost sequences}
+
+Suppose there were failures of the asserted formula at positive amplitudes tending to zero, allowing the shifts and specified data, or box corners, to converge to the given interior data. Choose competitors of strictly lower cost than the two-coordinate value at the specified tuple or corner. Projection leaves at most three hidden coordinates. To keep notation readable we suppress the sequence index below. From the lower bound for the hidden cost and the two-coordinate expansion,
+\begin{equation}
+ e(B)-\mathcal L_x(y^*)=O(r),\quad
+ p=g^\top S^{-1}g=O(1),\quad \norm{BS^{-1}g}=O(1),\quad \norm g=O(1).
+ \label{e:localize}
+\end{equation}
+For exact data $y^*$ denotes that tuple. The last bound follows, for example, from
+$\norm{JS^{-1}g}\le\sqrt{e(B)p}$ since $\norm{JS^{-1/2}}_{\rm F}^2=e(B)$. These estimates hold for changing $x,y^*$ since their two-coordinate expansions are locally uniform.
+
+Diagonalize $S$ and pass to limits of its eigenvalues in $[0,\infty]$. Components of $g$ on vanishing eigenvalues go to zero by the bound on $p$. Components belonging to diverging eigenvalues disappear in the normalized resolvent at every fixed positive shift by bounded $\norm g$. As in \eqref{e:esc}, couplings to discarded components vanish after normalization. Passing to subsequences of bounded entries, the finite positive block therefore realizes the limiting tests at no greater limiting hidden cost. By Theorem~\ref{t:fixed} it is an equality model, so it contains the two active coordinates and the inverse readings converge to the specified tuple, even for the interval problem. All unused nonnegative column costs go to zero. In dimension two this is already impossible, by exact two-coordinate optimality and the local signs of $\partial_y V_r$. In dimension three exactly one of the following cases occurs.
+\begin{enumerate}
+\item All eigenvalues have finite positive limits. Up to rotation the limit is \eqref{e:min} plus a silent coordinate of rate $D>0$.
+\item One eigenvalue $D$ tends to zero or infinity. On a subsequence the other two coordinates converge, after rotation, to \eqref{e:min}. Their skew coupling to the last coordinate is a vector $k$ with $(1+1/D)\norm{k}^2\to0$.
+\end{enumerate}
+Here and below $D$ in a block calculation denotes the third hidden relaxation rate, distinct from the full mobility in \eqref{e:block}.
+\subsection{A third coordinate at a finite positive rate}
+
+Use a local orthonormal frame in which the third coordinate is the kernel of the three-dimensional skew matrix. Such a frame exists since the limiting skew block has nonzero norm, even if the symmetric part has repeated eigenvalues. In that frame write
+\begin{equation}
+ S=\begin{pmatrix}S_2&l\\l^\top&D\end{pmatrix},\qquad
+ J=\diag(J_2,0),\qquad g=(g_2^\top,h_3)^\top .
+ \label{e:slice}
+\end{equation}
+The two-dimensional block tends to \eqref{e:min}, $l\to0,h_3\to0$. Let $z_2,y_2$ denote the tuple and its reciprocal in the principal two-coordinate system. The true tuple is $z,y$. The following difference is nonnegative near this limiting system:
+\begin{equation}
+ \mathcal R_r=\sg(B,g)-\sg(B_2,g_2)
+                   -\big[V_r(x,y)-V_r(x,y_2)\big] .
+ \label{e:resid}
+\end{equation}
+Here $\sg(B,g)$ denotes \eqref{e:cost} and $B_2=S_2+J_2$. To prove the claim, regard $l,h_3$ as the perturbations. At zero both differences vanish, and for fixed $S_2,J_2,g_2,D$ the functions are analytic and invariant under simultaneous reflection $(l,h_3)\mapsto(-l,-h_3)$. At $r=0$ and the limiting block, \eqref{e:resid} is $e(B)-\mathcal L_x(y)$ because the two-coordinate block attains its own weak value. We show its Hessian on this slice is positive definite. Continuity then proves the claim in a neighborhood, with strictness away from the origin.
+
+Take $l=t(l_1,l_2)^\top$, $h_3=t\gamma$ along a fixed line. The unit minimizing direction from \eqref{e:cap} has $u=e_1+t\eta e_3+O(t^2)$ by reflection symmetry. The column loss in \eqref{e:columns} expands as
+\begin{equation}
+ e(B)-\norm{S^{-1/2}Ju}^2-\norm{Ju}^2/b_u
+   =t^2 m\left[\frac{(l_1+D\eta)^2}{b^2D}+\frac{\eta^2}{c}\right]+O(t^3).
+ \label{e:square}
+\end{equation}
+To verify the coefficient, the upper left block of $S^{-1}$ is
+$S_2^{-1}+t^2 S_2^{-1}ll^\top S_2^{-1}/D+O(t^4)$, using $l=(l_1,l_2)^\top$ here for the fixed direction. Normalization gives $u_1=1-t^2\eta^2/2+O(t^3)$ and $u_2=O(t^2)$. Also $b_u=b+t^2[2l_1\eta+(D-b)\eta^2]+O(t^3)$. The two $l_2^2$ terms cancel. The Jensen loss controls $\norm{(S-\bar c I)Ju}^2$ by Sec.~\ref{s:fixed}. The third component of this latter vector is $-t\sqrt m\,l_2+O(t^2)$. All subsequent losses are nonnegative for the true tuple $y$ in the open domain. Hence vanishing of the quadratic coefficient forces $\eta=l_1=l_2=0$. When $l=0$ the new component of $Q_w^{-1}g$ is $t\gamma/(D+w)$. Thus $\eta=0$ also forces $\gamma=0$. This proves strict positive definiteness without an eigenvalue separation within the active pair.
+
+Combining \eqref{e:resid} with $\sg(B_2,g_2)\ge V_r(x,y_2)$ now gives $\sg(B,g)\ge V_r(x,y)\ge V_r(x,y^*)$. The last step uses the local derivative signs and the already established convergence of the tuples. It remains to make the comparison uniform when the third rate escapes.
+
+\subsection{A third coordinate at either escaping rate}
+
+We need a sign for perturbations made by a separate symmetric mode. Regard the weak value as a function of the direct tuple $z$, and denote its differential at the limiting optimum by $\ell$. Then
+\begin{equation}
+ -\ell\big((1/(s+D))_s\big)>0\quad(D\ge0),\qquad
+ -\ell\big((1)_s\big)>0 .
+ \label{e:sign}
+\end{equation}
+Only the values at $D=0,\infty$ after normalization are needed. For a proof, append a mode with drift $D>0$ and input $\sqrt t$ to the limiting pair. The exact new tuple is $z_s+t/(s+D)$ and the cost $e(B)$ stays fixed. In the constrained minimum \eqref{e:ray}, use the fixed minimizer at $w$ in place of the new one at $s$. The first two components of these vectors differ by $O(t)$ since they agreed at zero. Their third components are $\sqrt t\,y_w/(w+D)+O(t^{3/2})$ and $\sqrt t\,y_s/(s+D)+O(t^{3/2})$. By completing the square the increase in each endpoint reciprocal to first order is
+\begin{equation}
+ t(s+D)\left[\frac{y_w}{w+D}-\frac{y_s}{s+D}\right]^2 .
+ \label{e:symmetric}
+\end{equation}
+The middle increase is zero. The comparison bound applied to this upper tuple still gives a weak minimum at most the fixed hidden cost by \eqref{e:jensen}. Thus the left side of the first inequality in \eqref{e:sign} is at least the sum of the endpoint coefficients in \eqref{e:symmetric} weighted by the strictly positive endpoint derivatives of $\mathcal L_x$. Pass to $D=0$, or multiply by $D$ and take $D\to\infty$. In the latter case the two squares become $(y_w-y_s)^2$. Simultaneous vanishing in either case, or at any finite $D>0$, contradicts strict curvature. This proves \eqref{e:sign}.
+
+Use instead of \eqref{e:slice} the frame of the diagonalized symmetric part, allowing an orthogonal change within the first two coordinates,
+\begin{equation}
+ S=\diag(S_2,D),\qquad J=\begin{pmatrix}J_2&k\\-k^\top&0\end{pmatrix},
+ \qquad g=(g_2^\top,h_3)^\top .
+\end{equation}
+Write $W_s=(B_2+sI)^{-1}$. Schur complementation gives the exact increments
+\begin{align}
+ z(s)-z_2(s)&=\frac{(h_3-g_2^\top W_s k)(h_3+k^\top W_s g_2)}
+                              {D+s+k^\top W_s k},\nonumber\\
+ e(B)-e(B_2)&=k^\top S_2^{-1}k+\norm{k}^2/D .
+ \label{e:escapeinc}
+\end{align}
+Use $K=(1+1/D)^{1/2}k$ and $H_3=h_3/\sqrt{1+D}$. Both tend to zero, by \eqref{e:localize} and the localization of the hidden costs. For $D\to0$ or $D\to\infty$ the data difference is
+\begin{equation}
+ z-z_2=H_3^2\,v+o(\norm K^2+H_3^2),\qquad
+ v=(1/s)_s\text{ or }(1)_s,\quad\text{respectively}.
+ \label{e:escdata}
+\end{equation}
+Indeed the coefficients of the mixed terms in the new variables tend to zero at least as $\sqrt D$ or $1/\sqrt D$, respectively. The pure $K$ terms decay at least as fast as $D$ or $1/D$. The denominator is positive. The hidden cost increment in \eqref{e:escapeinc} bounds $\norm K^2$ from below with a uniform positive factor.
+
+For completeness the positive-amplitude correction in \eqref{e:cost} may decrease on adding a coordinate, but its decrease is at most $O(r)\norm K^2$. Put $p_2=g_2^\top S_2^{-1}g_2$, $q_2=B_2 S_2^{-1}g_2$. In the square bracket of \eqref{e:cost}, the increment is
+\begin{equation}
+ \frac{h_3^2}{D}+\frac{2h_3 q_2^\top k}{D}
+ +\frac{\norm k^2h_3^2}{D^2}+
+ (h_3-k^\top S_2^{-1}g_2)^2
+ \ \ge -\frac{\norm{q_2}^2\norm{k}^2}{D}.
+ \label{e:leak}
+\end{equation}
+Also $1-rp\le1-rp_2$ and both approach one. This proves the claimed bound. Finally apply the mean-value formula to $V_r(x,1/z)$ as a function of direct readings along the segment between $z_2$ and $z$. Its derivative tends to $\ell$. By \eqref{e:sign}--\eqref{e:leak}, $\mathcal R_r$ is bounded below by a positive multiple of $\norm K^2+H_3^2$, for sufficiently large sequence index, with equality allowed at zero. This excludes the two escaping cases just as in the finite case. The contradiction for every such convergent sequence proves the local uniform assertion of Theorem~\ref{t:finite}. In particular the proof compares with all feasible systems and needs no assumed existence of a minimizing sequence with bounded relaxation rates.
+
+\section{Tuning a finite-amplitude experiment}\label{s:tune}
+
+For the full target $z(s)=1/f(s)$ the minimal hidden realization has dimension two. One way to see this is to apply the reachable and observable cuts of Sec.~\ref{s:model}. The reduced transfer has denominator equal to the characteristic polynomial, with no cancellation by reachability and observability. For an elementary justification, any shorter recurrence of the scalar sequence $g^\top B^n g$ would, by observability, give the same recurrence of $B^n g$, contradicting reachability. Thus $b=c=m=\rho=1$ are forced by the reciprocal transfer. The cost at arbitrary $0<r<1$ is \eqref{e:two} at those parameters, or equivalently \cite{prev}
+\begin{equation}
+ \sg_{\rm full}(r)=
+ \frac{2[(1-2r)x^2+(4r+2)x+1]}{(6-4r)x-x^2-1},\qquad
+ x=\frac4{r+\sqrt{17r^2-24r+16}} .
+ \label{e:full}
+\end{equation}
+Substituting $u=(x-1)/(x+1)$ in the two-variable quotient gives this formula. It tends to $2$ as $r\downarrow0$.
+
+For a geometric triple $(3t,6t,12t)$ and exact data, write $\mathcal F(c,r,t)$ for \eqref{e:two}. At $(c,r,t)=(1,0,1)$,
+\begin{align}
+ \mathcal F_c&=0,\qquad
+ \mathcal F_{cc}=11593/8281,\qquad
+ \mathcal F_{ct}=-6/7,\qquad
+ \mathcal F_{cr}=239/364 .
+ \label{e:partials}
+\end{align}
+The last derivative comes from differentiating the right-hand coefficient $\rho(1+1/b+m/b^2)$ before minimizing in $c$. At $c=1$ it gives $(8+5A_1+A_2)/P(1)$ for any triple. The mixed scale derivative follows from \eqref{e:match}. Theorem~\ref{t:finite} allows a simultaneous change of signal and shifts. Consequently the analytic solution of $\mathcal F_c(1,r,t(r))=0$ near $(r,t)=(0,1)$ gives
+\begin{equation}
+ t(r)=1+\frac{239}{312}r+O(r^2),\qquad
+ \sigma_{(3t(r),6t(r),12t(r))}(r,0)=\sigma_{\rm full}(r) .
+ \label{e:tune}
+\end{equation}
+This equality uses the full implicit solution, not merely its linear approximation. If the rates are left fixed, minimization of the quadratic expansion around $c=1$ gives
+\begin{equation}
+ \sg_{\rm full}(r)-\sg_{(3,6,12)}(r,0)
+ =\frac{\mathcal F_{cr}^2}{2\mathcal F_{cc}}r^2+O(r^3)
+ =\frac{57121}{370976}r^2+O(r^3).
+ \label{e:fixedloss}
+\end{equation}
+The nonzero coefficient explains why a triple that captures the limiting cost can lose information at arbitrarily small positive amplitude. The comparison is with the noiseless complete curve only.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.89\linewidth]{retune.pdf}
+\caption{The stationary scale from \eqref{e:tune} and the cost difference evaluated with the two-mode trial at the unadjusted triple. The sampled branch is continued to $r=0.12$ for illustration. The analytic local theorem does not establish a global minimum up to that particular radius.}
+\label{fig:tune}
+\end{figure}
+\section{Reproduction and limits of the numerical evidence}\label{s:checks}
+
+The analytical comparison applies to every finite dimension. Computer arithmetic is used to locate particular parameters, verify the signs selecting a branch, and check that the fitted matrices represent the physical experiment. Run \texttt{python -B verify.py} and \texttt{python -B figure.py} in this directory. The former recreates the tables, tests and enclosures. The latter only reads the tables. Use Python with assertions enabled.
+
+\subsection{Exact and interval calculations}
+
+The algebra in \texttt{symbolic.py} checks 27 identities, including the interpolation formula, direct mobility trace, the square in \eqref{e:square}, the angle extremum, \eqref{e:partials} and the cubic at the crossover. It computes the resultant in \eqref{e:resultant}, counts sign changes and verifies the six rational endpoint signs and the two exclusions. The coefficients are saved as integers in \texttt{identities.json}.
+
+The scalar minima are enclosed with 384-bit Arb balls. Formula \eqref{e:weak} is evaluated on a bracket checked to be inside $c,V(c)>0$. The signs of $E'$ are checked separately at its ends, using the numerator after multiplication by $(c(q+c)V(c))^2$. The existence and uniqueness proof allows ordinary bisection. Even if a trial point is an exact root, the procedure finishes only after checking a strict two-sided bracket. Inactive entries of \texttt{fixed\_boxes.csv} and \texttt{curves.csv} use zero placeholders for unused model parameters and derivatives. No nonzero linear coefficient is inferred from those placeholders.
+
+For \eqref{e:system}, use the variables $X=(a,w,c)$ and equations
+\begin{align}
+ F_1&=(1-\eps)(1-c)(w-a)^2-2\eps(1+a)^2(w+c)[(1+w)^2+1],\nonumber\\
+ F_2&=2(w+c)[(1+w)^2+1]-(w-a)[(1+w)^2+1+2(w+c)(w+1)],\nonumber\\
+ F_3&=(aw-c^2)b^2-c^2[(a+w+2c)b+m] .
+ \label{e:boxes}
+\end{align}
+At the crossover append $\eps$ to $X$ and $F_4=(1-c)(1-\eps)a^2-4\eps c(1+a)^2$. Here $b,m$ use the first line of \eqref{e:system}. A multiprecision solve only proposes a decimal center $x$. The interval test uses the box $\mathcal X=x+[-R,R]^n$ with $R=10^{-51}$. With $M=F'(x)^{-1}$ enclosed independently of $\mathcal X$, verify
+\begin{equation}
+ \max_i \left\{ |(M F(x))_i|+R\sum_j\sup_{\mathcal X}
+                     |(I-MF')_{ij}|\right\}<R/10 .
+ \label{e:newton}
+\end{equation}
+The inclusion is strict. The map $y\mapsto y-MF(y)$ sends the box into itself and contracts, so a unique root lies inside. All operations used for acceptance, including the Jacobian evaluation, are ball operations with integer constants and rational input tolerances. The inverse and the strict bound must both succeed. Each certified box has $0<a<w$, $0<c<1$, $b,m>0$. Output \texttt{transition.json} gives the four-dimensional test, and \texttt{design\_boxes.csv} contains 137 three-dimensional tests. Arithmetic assumes correct software implementations. No formal proof assistant is used.
+
+\begin{table}[ht]
+\centering
+\caption{Some values from \texttt{placement.csv}. The first two rates are those of the limiting optimum for the indicated error. Finite last rates use those same first two rates. None of the finite columns is asserted optimal under a rate cap.}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\eps$ (\%)& $a$ & $w$ & $d=10$ & $d=100$ & $d=1000$ & $\ssup_3$\\
+\midrule
+0.1 & 1.260185 & 5.865020 & 1.656303 & 1.856679 & 1.867047 & 1.868147\\
+1 & 0.505820 & 3.475489 & 1.012259 & 1.289696 & 1.311088 & 1.313421\\
+2 & 0.299691 & 2.797366 & 0.701530 & 0.963331 & 0.984798 & 0.987148\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At each design the finite last rates $10,100,1000$ give 411 additional checks. For exact rational instrument settings, \texttt{rounded.csv} evaluates 12 triples separately. At one percent tolerance, $(0.506,3.475,100)$ gives $1.28969545269$ and $(0.5,3.5,100)$ gives $1.28962165554$ to the shown precision. At the same error the limiting witness has a relative deviation of about $-1.819\%$ at $t=a/8\simeq0.0632275$. That disqualifies the witness. The compactness and equality proof in Sec.~\ref{s:four} is needed to conclude strict improvement over all triples.
+
+\subsection{Physical and numerical stress tests}
+
+\texttt{finite.py} constructs the matrices \eqref{e:block} directly. It checks the minimum eigenvalue of the mobility, the passive column $A C^\top=C^\top$, the three transforms of $(sI+A)^{-1}DC^\top$ and the stationary entropy from \eqref{e:rate} for 400 models. In \texttt{physical.json} the smallest mobility eigenvalue exceeds $0.1017$, the maximum absolute reading error in $Z$ is below $10^{-16}$ and the maximum absolute cost error is below $2\times10^{-15}$ on the reference run. An additional 594 feasible covariance tilts at fixed reciprocal pole compare with \eqref{e:two}. The values in \texttt{stress.csv} are two-coordinate upper bounds. For example at $r=0.999$ the reference triple admits a trial near $7.05$ while the full curve costs about $2998.67$. None of the large-amplitude trials is used as a proof of global optimality.
+
+\texttt{comparison.py} uses NumPy's default generator with seed 70991 to test 432 systems in dimensions 2 through 49, including compression, the middle contact and the convexity comparisons. The table \texttt{extra.csv} adds slow, fast or silent third coordinates and records the difference between their cost and the sharp minimum for the perturbed readings. The comparison plots use \texttt{curves.csv} and \texttt{witness.csv}. An analytic reduction is necessary for the continuum in every design result. A plot or a dense grid alone would not control the unmeasured tail.
+
+The audit reloads 6143 rows and rejects 37 adverse changes or invalid calls, including a shifted root proposal, singular mobility and loss of curvature. Floating-point checks of the experiments are separate from the certified scalar brackets and the interval inclusion. Among the remaining questions are the exact four-reading value below \eqref{e:cross}, design under a prescribed finite maximum rate, a quantitative small-amplitude radius, and the effect of uncertainty in the passive calibration.
+\begin{thebibliography}{10}
+\bibitem{prev} Project draft, \emph{How much dissipation can a weak response certify?},
+\href{https://github.com/ZerooVector/ai-research-assets/tree/ba031d5f31376421bbf8eae97c180ccdb32bc8f0}{research archive}
+(December 2026). Sections on a single passive rate and relative error in the accompanying derivations.
+\bibitem{HS} T. Harada and S.-i. Sasa, \href{https://doi.org/10.1103/PhysRevLett.95.130602}{Phys. Rev. Lett. \textbf{95}, 130602 (2005)}.
+\bibitem{GL} C. Godr\`eche and J.-M. Luck,
+\href{https://doi.org/10.1088/1751-8121/aaf190}{J. Phys. A \textbf{52}, 035002 (2019)}.
+\bibitem{rod} J. Rodgers, \href{https://www.academia.edu/173608272/Minimum_Dissipation_from_Scalar_Gaussian_Spectra_and_Finite_Lag_Bounds_for_Incomplete_Observations}{Minimum dissipation from scalar Gaussian spectra and finite-lag bounds for incomplete observations}, online manuscript (2026).
+\bibitem{ral} L. Ralsin, \href{https://www.academia.edu/182073577/The_geometry_of_thermodynamic_equilibrium_Exact_limits_of_experimental_certification_in_linear_Langevin_systems}{The geometry of thermodynamic equilibrium}, online manuscript (2026).
+\bibitem{gu} J. Gu, \href{https://arxiv.org/abs/2604.20362}{Spectral fluctuation-dissipation-response inequalities}, arXiv:2604.20362 (2026).
+\end{thebibliography}
+\end{document}
