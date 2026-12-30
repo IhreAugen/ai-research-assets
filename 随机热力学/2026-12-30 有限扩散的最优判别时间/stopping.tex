@@ -1,0 +1,177 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,prl,reprint,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How much is a time stamp worth in deciding the arrow of time?},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newcommand{\ttm}{\mathcal T}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Tor}{\mathbb T}
+\newcommand{\sg}{\sigma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\ex}{\operatorname{exp}}
+\newcommand{\lam}{\lambda}
+\newcommand{\slab}{\mathcal S}
+\newcommand{\Occ}{\mathcal W}
+\newcommand{\End}{\mathcal E}
+\newcommand{\filt}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\title{How much is a time stamp worth in deciding the arrow of time?}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+A particle moves forward or backward while a fluctuating clock sets the price of another observation. At a fixed error budget, how fast can a viewer identify the direction? We give the unique optimal stopping surface for the full record through an elliptic obstacle problem and a scalar constraint. A continuously time-stamped longitudinal trace attains the same optimum for analytic clocks in two transverse dimensions. A smooth plateau can destroy this equivalence. In a finite stationary example with mean entropy production rate 32 and error 20\%, the optimal mean laboratory time lies between 0.20602 and 0.20780. Keeping the same displacement in Brownian time alone raises it to 0.37243--0.37304. The best distribution over preselected thresholds costs 0.38688. The time intervals follow from independent continuous-time comparisons.
+\end{abstract}
+\maketitle
+
+Two movies display identical odds for a direction of motion. In one, the next increment of evidence will be expensive. In the other, a short wait buys many increments. Must one stop at the same odds? The likelihood ratio answers the question of which way to call. The price of another observation enters a different decision, whether to call now.
+
+This distinction arises already in a smooth stationary diffusion with a fixed time change. In a finite example from problem 19 of Ref.~\cite{base}, an initial random choice of two positive evidence thresholds beats the usual fixed threshold. The unrestricted minimum was left open. We determine the optimizing rule and enclose that minimum. We also ask what can be achieved if one erases the transverse coordinates of the movie, then erases the laboratory timestamps as well.
+
+Classical optimality of the sequential probability ratio test \cite{wald} concerns its specified sampling cost. Entropy production supplies a natural likelihood for time-direction decisions \cite{roldan}. Brownian drift tests can be analyzed through posterior stopping boundaries \cite{brown}. In the experiment below, the longitudinal dynamics in Brownian time are particularly simple. The stationary laboratory preparation and the cost of sampling make the problem spatial.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.986\columnwidth]{records.pdf}
+\caption{Mean laboratory time under either direction at 20\% error. Points denote preselected threshold rules. Intervals bound the optima over all policies for two records. The original pair is the rule in Ref.~\cite{base}. The last two rows differ only in which clock accompanies the longitudinal evidence.}\label{fig:records}
+\end{figure}
+
+\emph{One trajectory, two times.}---In Brownian time $s$ let $X_s=Hvs+B_s$ denote the lifted displacement in the first coordinate of a unit three-torus. The sign $H=\pm1$ has equal prior weights and $v>0$. The two transverse coordinates $Y_s$ are independent standard Brownian motion on the unit two-torus, independent of the longitudinal Brownian noise and of $H$. Laboratory time is
+\begin{equation}
+ t=A_s=\int_0^s r(Y_u)\,\dd u .
+\end{equation}
+The smooth positive price $r$ integrates to one. Initially $Y_0$ has density $r$, and the absolute longitudinal start is independent uniform. This gives the stationary laboratory law. The two directions with generators $r^{-1}(\Delta/2\pm v\partial_1)$ are time reversals with even coordinates. Their log likelihood ratio is $2vX_s$ and the stationary entropy production rate is $2v^2$. The initial longitudinal position can provide an independent seed for any mixtures.
+
+We minimize $\E A_\tau$ over arbitrary finite-mean sequential rules with mean error at most $\eps$. We also consider minimizing the larger of the two means with each error at most $\eps$. Sign reversal and equal mixing equate these two optima, denoted by $\ttm(\eps)$. The optimal terminal call is the sign of $X_\tau$, with conditional error $\ell(x)=(1+\exp(2v|x|))^{-1}$. A requirement that \emph{every} terminal posterior have error at most $\eps$ would force the fixed log-odds exit $\log[(1-\eps)/\eps]$. A budget averaged across trials permits different decisions.
+
+We use three records. The full one gives $X,Y$ continuously. Its stamped projection is just $X_{A^{-1}_t}$ in laboratory time. The stripped version gives $X_s$ alone on the original Brownian clock. In the latter case the experimenter can use elapsed $s$ but has no laboratory alarm or readout. All bills use $A_\tau$.
+
+\emph{Optimal stopping with a local price.}---Charge $\lam>0$ for a wrong call and let $I(\lam)$ be the minimum expected bill including that penalty. For each record the value is understood as an infimum if needed. A supporting line to the convex constrained cost gives
+\begin{equation}\label{eq:main}
+ \ttm(\eps)=\max_{\lam\ge0}\{ I(\lam)-\lam\eps\}.
+\end{equation}
+Indeed a fixed threshold achieves finite cost at every positive error. The value is convex by randomization and decreasing, so a finite supporting slope exists for $0<\eps<1/2$.
+
+For the full record, under the mixture the displacement has conditional drift $v\tanh(vx)$. Put $g=\cosh(vx)$, $O=\lam\ee^{-v|x|}/2$ and $A=(v^2-\Delta)/2$. Multiplication by $g$ turns the negative mixture generator into $A$ and the terminal penalty into $O$. Solve
+\begin{align}
+ q\le O,\quad A q\le gr,\quad A q=gr\ \text{where }q<O .
+ \label{eq:ob}
+\end{align}
+Use periodic transverse coordinates and $q=O$ at $|x|=B$. To choose $B$, define $a_d>0$ by
+\begin{equation}
+ a_d+\sinh a_d=\lam v^2/d .
+\end{equation}
+At constant price $d$ the continuation region is $2v|x|<a_d$. This follows by matching $q=c_0g-dx\sinh(vx)/v$ in value and slope to $O$. Comparing with $d=\max r$ and $\min r$ gives two nested slabs bounding the general continuation set. Any $2vB>a_{\min r}$ suffices.
+
+An elliptic penalty construction gives a unique $C^1$ solution, with $Aq=gr\ind_{\{q<O\}}$ almost everywhere. For $x>0$ let $U=O-q$. In continuation,
+\begin{equation}
+ (\Delta-v^2)U_x=2g'r>0 .
+\end{equation}
+Its boundary data are $-\lam v/2$ at zero and zero on contact. Thus $U_x<0$ in continuation. The same argument above a small positive cross section applies to $U_x+\alpha\partial_e U$ for every transverse direction $e$ and sufficiently small $\alpha>0$. It gives a Lipschitz boundary $|x|=b_\lam(y)$. The exact rule is to call at first contact with this boundary.
+
+Write $\Ct=\{q<O\}$ for the continuation set. Put $J=\int r(y)q(0,y)\dd y$. For any rule that uses the posterior sign, It\^o's formula gives
+\begin{align}
+ &\E[A_\tau+\lam\ell(X_\tau)]-J \nonumber\\
+ &\quad=\E\left[\frac{U(X_\tau,Y_\tau)}{g(X_\tau)}\right]
+   +\E\int_0^\tau r(Y_s)\ind_{\Ct^c}(X_s,Y_s)\,\dd s .
+ \label{eq:reg}
+\end{align}
+At first contact both terms vanish, giving $I=J$. Stopping earlier leaves a strictly positive gap. After first contact Brownian motion enters the open stopping cone immediately, accumulating positive cost in every subsequent time interval. The stopping time $\tau_\lam$ is unique. In fact, vanishing excess implies convergence in probability to it. Compare on each trajectory with the minimum gap up to a fixed time before contact and the occupation cost in a fixed interval following contact.
+
+A useful global check on the boundary follows from $AU=(\lam v/2)\delta_0-gr\ind_{\Ct}$. Testing against $\cosh(vx)$ and putting $a(y)=2vb_\lam(y)$ gives
+\begin{equation}
+  \int r(y)\,[a(y)+\sinh a(y)]\,\dd y=\lam v^2 .
+ \label{eq:moment}
+\end{equation}
+Testing against $\cosh(\kappa_m x)\exp(2\pi\ii m\cdot y)$ with $\kappa_m^2=v^2+4\pi^2|m|^2$ and $m\ne0$ gives zero for the weighted integral of $gr$ over continuation against this test. A constant boundary would imply all nonconstant Fourier coefficients of $r$ vanish.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.99\columnwidth]{boundary.pdf}
+\caption{(a) Price along $(y,0)$, $(y,y)$ and $(y,1/2)$ for the finite clock. (b) Estimated evidence threshold at $\lam=1.425$ on a grid of 256 intervals per axis. The horizontal variable uses an inverse hyperbolic sine scale. These nodal estimates give 1.3985 in Eq.~\eqref{eq:moment} after division by $v^2$, instead of 1.425. They illustrate the stopping geometry. The bounds use a continuous residual test.}\label{fig:threshold}
+\end{figure}
+
+Equation~\eqref{eq:moment} separates different penalties. Distinct continuous surfaces produce different stopping times with positive probability, by keeping $Y$ in a small ball while $X$ rises between the two surfaces. Stability from Eq.~\eqref{eq:reg} implies that the optimal error varies continuously with $\lam$. Comparing neighboring penalties gives $I'(\lam)=\E\ell(X_{\tau_\lam})$. Equal slopes at distinct penalties would make one policy optimal for both, contradicting uniqueness. The two constant-price comparisons give endpoint errors $1/2$ and zero. Thus the single equation $I'(\lam)=\eps$ selects the unique optimal rule without mixing. Reflection ensures equality of the two individual errors and times.
+
+\emph{What a time stamp reveals.}---A continuous stamped displacement has quadratic variation $A^{-1}_t$. Its left derivative recovers $1/r(Y_{A^{-1}_t})$. One can therefore observe the price in Brownian time. Does this reveal the needed boundary value? Isometries can make position recovery impossible \cite{obs}. We show that for analytic $r$ in two transverse dimensions the answer for the decision is affirmative, even when that for the position is negative.
+
+From observed functions $u,w$ one obtains $\Gm(u,w)=\nabla u\cdot\nabla w$ by differentiating the quadratic covariation. Generate this countable family starting with $r$. If $F=(r,\Gm(r,r))$ has full rank somewhere, it is a coordinate system almost everywhere. Its inverse metric $M_{ij}=\Gm(F_i,F_j)$ is observed. The formula
+\[
+ \partial_{F_i} w=\sum_j(M^{-1})_{ij}\Gm(F_j,w)
+\]
+recovers every metric derivative by iteration. Regular points with identical data have identical analytic metric germs. The local transition is an affine Euclidean isometry on the covering plane. It preserves the price everywhere by analytic continuation. The two future experiments can therefore be coupled with identical prices and longitudinal paths, so their stopping boundaries agree.
+
+In the rank-deficient case $|\nabla r|^2$ locally depends only on $r$ at regular points. The normal lines to the level curves are straight there. By analytic continuation the perpendicular directional derivative vanishes along each entire lifted normal line. Irrational directions would be dense on the torus and force a constant price. Rational directions vary continuously only by remaining fixed locally. This reduces the observation problem to one dimension, where the same inverse metric argument applies. Continuity and reconstruction at rational times give the observable boundary process. The accompanying proofs include a smooth price with a flat open band on which the optimal boundary varies. Before leaving that band the time stamps cannot distinguish the relevant positions. Thus smoothness alone does not guarantee sufficiency.
+
+Stripping the clock has a strictly positive cost for any nonconstant price. Equality would force a sequence of stripped policies to converge in probability to the full optimal time by Eq.~\eqref{eq:reg}. Consider paths of the displacement whose running maximum in absolute value lies between two separated boundary heights. With positive conditional probability $Y$ stays near either height. The optimal stopping event is therefore not measurable even from the entire stripped trajectory and a seed.
+
+\emph{A finite experiment.}---Take $v=4$, $\eps=1/5$ and
+\begin{align}
+ r(y)&=\tfrac18+\tfrac78 F_{32}(y_1)F_{32}(y_2),\nonumber\\
+ F_N(z)&=N^{-1}\left|\sum_{j=0}^{N-1}\ee^{2\pi\ii jz}\right|^2 .
+\end{align}
+This price ranges from $1/8$ to $896+1/8$ and is analytic. Figure~\ref{fig:threshold} shows sections of the stopping surface. A viewer can leave the expensive region with little evidence, yet demand substantially more confidence elsewhere. The ensemble error is the same in each comparison.
+
+Let $r_m$ denote the Fourier coefficients and $\beta_m=2\pi^2|m|^2$. In the stripped experiment, independence of the hidden clock gives an expected bill $\E K(\tau)$ with
+\[
+ K(s)=s+\sum_{m\ne0}\frac{|r_m|^2}{\beta_m}(1-\ee^{-\beta_m s}).
+\]
+The square reflects the stationary bias of the starting law. For a threshold $a$ on $|2vX|$, the mean is \cite{base}
+\begin{align}
+ M(a)={}&\frac{a\tanh(a/2)}{32}
+ +\sum_{m\ne0}\frac{|r_m|^2}{\beta_m}
+ \left[1-\frac{\cosh(a/2)}{\cosh(k_m a)}\right],
+ \nonumber\\[-3pt]
+ & k_m=\tfrac12\sqrt{1+\beta_m/8}.
+\end{align}
+A fixed threshold $\log4$ costs $0.43158916$. The original pair $\log(11/9),\log19$ with weights $3/8,5/8$ costs $0.40147439$. We optimized over every distribution of thresholds chosen independently before seeing the increments or price. A common supporting line touches the cost versus error curve at precisely two thresholds, $0.03329720$ and $2.79491917$ to eight decimals. The low fraction is $0.32805380$ and the mean time $0.3868821173$. An interval calculation isolates both contacts and excludes all other thresholds, including the infinite tail.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.985\columnwidth]{certification.pdf}
+\caption{Enclosing the constrained optimum. Upward and downward triangles are bounds from below and above at individual penalties. Horizontal segments bound the maximum over each interval by extrapolating exterior secants of a concave function. Shading encloses the global maximum. Only the finer of repeated samples is shown.}\label{fig:cert}
+\end{figure}
+
+\emph{Controlling the stopping error.}---We check the full value with a piecewise tricubic function $P$ whose first derivatives agree across cells. The comparison functions put the stopping surface inside the slab $|x|\le7/8$ at all sampled penalties. Write $D=AP-gr$ for the residual and $z=(O-P)/g$ for the terminal discrepancy. Let $J_P=\int r(y)P(0,y)\dd y$. The occupation density before any killing, divided by $g$, is
+\[
+ \Occ(x,y)=\sum_m r_m\frac{\ee^{-\kappa_m|x|}}{\kappa_m}
+                         \ee^{2\pi\ii m\cdot y}.
+\]
+This follows by integrating the discounted heat kernel. Applying It\^o's formula first to the true optimal rule and then to the first time $z\le\eta$ gives
+\begin{align}
+ I&\ge J_P-\sup(-z)_+-\int \Occ D_+ ,\nonumber\\
+ I&\le J_P+\eta+\int_{\{z>\eta\}}\Occ(-D)_+ .
+\end{align}
+Choose $\eta$ so that the second rule stops by the end faces. The free occupation bound works even though the time of stopping depends on the price. Integrals run over the slab. Positive Bernstein weights, one-sided interpolation errors and subdivision near the trial surface control the integrals on $63\,700\,992$ cells over eight grids. The calculation treats the proposed polynomial as exact data. It does not estimate its error by comparing successive grids.
+
+For the stripped value the two bounds come from different experiments. The lower one postpones the fee for each deterministic time step until the decision to continue at the next step. A continuous rule can round its decision up and retain its answer without an increased fee. Lower chords in the posterior give a rigorous spatial discretization since every fixed policy has affine risk in the prior. The upper experiment allows decisions only after exits by a fixed displacement and uses the sequence of exit signs. Durations are independent of signs, with the same law under both hypotheses. Therefore the expected price of each additional move is explicit, despite the nonlinear clock.
+
+The last step in both problems matters. A small upper value at a single $\lam$ cannot bound the maximum in Eq.~\eqref{eq:main}. Instead, extend each secant beyond an upper sample and away from a lower sample. The resulting affine majorants give the two enclosures in Fig.~\ref{fig:cert}. The supplementary derivations detail the numerical comparisons, arithmetic assumptions and a separate convergent prescription for the exact full value.
+
+\emph{Conclusion.}---For this finite diffusion the stamped and full optimal times lie in $[0.20602478,0.20779854]$. The stripped optimum lies in $[0.37243762,0.37303377]$. The stamped trace saves at least $44.20\%$ relative to the best stripped policy. The decision sign uses only the evidence. The time to decide depends on what the record says about the cost of collecting more. These comparisons require ideal continuous observation. They do not give the value of a noisy or intermittently updated clock.
+\begin{thebibliography}{9}
+\bibitem{base} Research collection, problem 19, \emph{Optimal decision times under intermittent entropy production}, Sec.~VII of the proof manuscript,
+\href{https://github.com/ZerooVector/ai-research-assets/tree/17636939b497e30c611f32b1b8ce3c7880a438f0}{repository snapshot 1763693} (2026).
+\bibitem{wald} A. Wald and J. Wolfowitz, \href{https://doi.org/10.1214/aoms/1177730197}{Optimum character of the sequential probability ratio test}, Ann. Math. Statist. \textbf{19}, 326 (1948).
+\bibitem{roldan} \'E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision making in the arrow of time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+\bibitem{brown} E. Ekstr\"om and J. Vaicenavicius, \href{https://arxiv.org/abs/1509.00675}{Bayesian sequential testing of the drift of a Brownian motion}, preprint (2015), arXiv:1509.00675.
+\bibitem{obs} J. M. C. Clark and D. Crisan, \href{https://doi.org/10.1007/s00440-025-01454-w}{The identification of diffusions from imperfect observations}, Probab. Theory Relat. Fields \textbf{194}, 2025 (2026).
+\end{thebibliography}
+\end{document}

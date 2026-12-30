@@ -1,0 +1,10 @@
+check,count,max_error,limit
+"nonperiodic convolution, endpoint included",591,1.665e-16,1.0e-11
+exit signs on the doubled lattice,168,0.000e+00,1.0e-11
+hat quadrature,67,8.327e-17,1.0e-11
+signed Fourier square,3969,0.000e+00,1.0e-11
+direct occupation samples inside cell bounds,240,0.000e+00,1.0e-11
+"initial mass, exact polynomial rule",1,0.000e+00,1.0e-11
+"modal weights, 32 point Gauss comparison",516,6.939e-18,1.0e-11
+"64-term Hermite controls, signed volume",108,0.000e+00,1.0e-11
+constant clock reference,12,4.441e-16,1.0e-11

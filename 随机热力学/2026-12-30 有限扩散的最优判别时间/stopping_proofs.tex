@@ -1,0 +1,524 @@
+% AI-assisted research draft for review. No authorship or submission assigned.
+\documentclass[aps,pre,onecolumn,10pt,amsmath,amssymb,nofootinbib,nobibnotes,floatfix]{revtex4-2}
+\usepackage{amsthm,graphicx,booktabs,xcolor,bm}
+\definecolor{ink}{RGB}{24,64,100}
+\definecolor{sea}{RGB}{0,100,101}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={How much is a time stamp worth in deciding the arrow of time? Derivations and checks},pdfauthor={}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\setlength{\emergencystretch}{1.65em}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\ttm}{\mathcal T}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Tor}{\mathbb T}
+\newcommand{\sg}{\sigma}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\Ct}{\mathcal C}
+\newcommand{\ex}{\operatorname{exp}}
+\newcommand{\lam}{\lambda}
+\newcommand{\slab}{\mathcal S}
+\newcommand{\Occ}{\mathcal W}
+\newcommand{\End}{\mathcal E}
+\newcommand{\filt}{\mathcal F}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\title{How much is a time stamp worth in deciding the arrow of time?\\Derivations and checks}
+\date{Research draft for review, December 2026}
+\begin{abstract}
+We solve an optimal stopping problem in which the quantity being minimized is an additive functional of a second, observed diffusion. The log odds are those of a Brownian drift test. The clock sets the price of future evidence. We give a single optimal rule for two risk conventions, characterize it by a spatial boundary and a scalar equation, and identify exactly which record suffices in a finite smooth example. Removing laboratory time stamps has a strictly positive cost. For analytic clocks in two transverse dimensions the time stamps alone recover all the spatial information needed for the decision. A smooth plateau gives a counterexample to this last assertion. We supply continuous-time enclosures and a separate global optimization over preselected thresholds. Numerical statements are computer-assisted and include explicit arithmetic assumptions.
+\end{abstract}
+\maketitle
+
+\section{The record, the cost and three filtrations}\label{sec:experiment}
+Problem 19 of the collection \cite{base} considers time-changed nonequilibrium diffusions. In its finite example one can do better than a constant sequential likelihood threshold under a mean error constraint. This leaves the infimum over \emph{all} stopping times open. We keep the fixed example, including its initial law. No concentration limit is taken. We use the following notation throughout.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Variable & Meaning\\
+\midrule
+$s,\ t$ & Original Brownian time and laboratory time, respectively\\
+$H$ & Direction, equally likely to be $+1$ or $-1$\\
+$X_s$ & Lifted displacement of the longitudinal coordinate, $Hv s+B_s$\\
+$Y_s$ & Transverse position in the unit flat torus $\Tor^2$\\
+$r(y)$ & Cost in laboratory time per unit $s$, smooth, positive, $\int r=1$\\
+$A_s$ & Accumulated laboratory time $\int_0^s r(Y_u)\,\dd u$\\
+$S_s$ & Evidence $2vX_s$ in natural log units\\
+$\tau$ & Stopping time in Brownian units, with laboratory bill $T=A_\tau$\\
+$\eps$ & Admissible probability of identifying the wrong direction\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $v>0$, $B$ is a standard Brownian motion and $Y$ is independent standard Brownian motion on the torus, initially distributed as $r(y)\dd y$ and independent of $H$. The absolute longitudinal starting coordinate is independent uniform. This is the stationary laboratory observation for the generator
+$r^{-1}(\Delta/2+Hv\partial_1)$, with all coordinates even under reversal. Its stationary adjoint changes the drift sign. A continuous path on the circle has a unique lift once the initial representative is fixed. The displacement does not depend on that choice. We work with the usual augmentation of each record. An independent random seed is allowed, and can also be supplied by the unused absolute longitudinal start.
+
+\begin{enumerate}
+\item The \emph{full record} has $X,Y$ and the clock. Continuous monitoring and $0<c=\min r\le r\le C=\max r$ give the same policies in either time parameter.
+\item The \emph{stamped record} gives the longitudinal displacement $X_{A^{-1}_t}$ as a continuous function of the elapsed laboratory time $t$. It does not display the transverse coordinates.
+\item The \emph{stripped record} has $X_s$ in Brownian time only. It can schedule observations by $s$. It cannot use laboratory timestamps, an alarm in laboratory units, or the starting transverse coordinates. Its performance is still charged in laboratory time.
+\end{enumerate}
+
+This distinction is essential. Watching the evidence continuously in laboratory time already reveals a clock through quadratic variation. Removing that clock is a genuine restriction of the statistical experiment. We compare what these records can accomplish under the same error requirement. The stationary initial bias also matters. A uniform transverse start would change the stripped problem.
+
+For a decision $D\in\{+1,-1\}$ measurable when stopping, write $\End=\Pp(D\ne H)$, with $\Pp$ the equal mixture, and minimize $\E T$ subject to $\End\le\eps$. We also minimize the worse of $\E_\pm T$ subject to \emph{each} error being at most $\eps$. We require finite means. The two values coincide in each record. Indeed a rule and its image under sign reversal can be mixed equally. Their mixture has the same mean cost and error and gives them under each hypothesis. For the full record the optimizer below already has this symmetry and uses no seed. The two hypotheses at time $s$ have likelihood ratio $\exp(2vX_s)$ in all records. At finite random times this follows by restricting to $\{\tau\le n\}$ and increasing $n$. Hence the optimal terminal decision is the sign of $X_\tau$ and its conditional error is
+\begin{equation}
+ \ell(x)=\frac{1}{1+\exp(2v|x|)} .
+\end{equation}
+Ties can be split fairly. A requirement on \emph{each path's} posterior would force waiting until $|S_s|\ge\log((1-\eps)/\eps)$. It is distinct from the two error conventions above.
+
+For any of the records define the penalized risk $I(\lam)=\inf_\tau\E[A_\tau+\lam\ell(X_\tau)]$, and denote its constrained value by $\ttm(\eps)$. For $0<\eps<1/2$,
+\begin{equation}\label{eq:dual}
+ \ttm(\eps)=\max_{\lam\ge0}\{I(\lam)-\lam\eps\}.
+\end{equation}
+To see this, the constrained infimum is decreasing and convex by randomization. It is finite at every positive error by a fixed symmetric threshold. Thus it has a finite supporting slope $-\lam\le0$ at each interior point. Every rule lies above this support and a minimizing sequence at $\eps$ yields the reverse inequality. Equivalently one can restrict to a compact penalty interval. A strategy of error $\eta<\eps$ and cost $m$ bounds the objective by $m-\lam(\eps-\eta)$. At zero penalty it is zero. The penalized value is concave and $1/2$-Lipschitz since one can always decide by the terminal sign. These statements do not assume existence of an optimal policy.
+
+\section{An exact continuous-time solution}\label{sec:solution}
+Use the notation
+\[
+ g(x)=\cosh(vx),\qquad O(x)=\lam\ee^{-v|x|}/2,\qquad
+ \mathcal A=(v^2-\Delta)/2,\qquad f(x,y)=g(x)r(y).
+\]
+The Laplacian acts on the displacement and both transverse coordinates. Let $a_d$ be the positive solution of
+\begin{equation}\label{eq:scalar}
+ a_d+\sinh a_d=\lam v^2/d,\qquad b_d=a_d/(2v)
+\end{equation}
+for a constant price $d>0$ and $\lam>0$. Set $B>b_c$ and work in the periodic slab $\slab=(-B,B)\times\Tor^2$.
+\begin{thm}\label{th:main}
+There is a unique function $q$ solving
+\begin{equation}\label{eq:q}
+ q\le O,\qquad \mathcal A q\le f,\qquad \mathcal A q=f\ \text{on }\{q<O\},
+ \qquad q|_{|x|=B}=O .
+\end{equation}
+Use the weak inequalities, with $q$ continuous and in $H^1$. Its extension by $O$ is independent of $B$. The continuation set is $|x|<b_\lam(y)$, with a Lipschitz boundary satisfying $b_C\le b_\lam\le b_c$. The first contact
+\[
+ \tau_\lam=\inf\{s:|X_s|\ge b_\lam(Y_s)\}
+\]
+is the unique penalized optimal stopping time, up to null events. Moreover
+\begin{align}
+ I(\lam)&=\int_{\Tor^2}r(y)q(0,y)\,\dd y,\label{eq:I}\\
+ I'(\lam)&=\E\ell(X_{\tau_\lam})\quad\text{is continuous, strictly decreasing from }1/2\text{ to }0.\label{eq:dI}
+\end{align}
+For either error convention the optimal decision is $\operatorname{sign}(X_{\tau_\lam})$ with the unique penalty solving $I'(\lam)=\eps$. Its mean bill is $I(\lam)-\lam\eps$ under each direction.
+\end{thm}
+
+\subsection{The constant-price comparison functions}
+For constant cost $d$, define $q_d=O$ on $|x|\ge b_d$, and in the remaining slab put
+\begin{equation}\label{eq:qd}
+ q_d=g(x)\left(\frac{d\,a_d\tanh(a_d/2)}{2v^2}
+       +\frac{\lam}{1+\exp a_d}\right)-\frac{d}{v}x\sinh(vx).
+\end{equation}
+The identity $\mathcal A(x\sinh(vx))=-vg(x)$ gives the equation there. The values match at $b_d$. In $0\le x\le b_d$ the gap $(O-q_d)/g$ is $H_d(x)-H_d(b_d)$, where
+\[
+ H_d(x)=\frac{\lam}{1+\exp(2vx)}+\frac{d}{v}x\tanh(vx),\qquad
+ H'_d(x)=\frac{d[2vx+\sinh(2vx)]-\lam v^2}{2v\cosh^2(vx)}.
+\]
+Hence the gap is positive up to the boundary, where it and its derivative vanish. These are $C^1$ comparison functions with bounded second weak derivatives.
+
+\subsection{Existence, comparison and the contact density}
+Here are details of the obstacle argument to handle the cusp in $O$. For $j\ge1$ solve
+\[
+ \mathcal A q_j+j(q_j-O)_+=f,\qquad q_j=O\text{ on the end faces}.
+\]
+The solution is the unique minimizer of the coercive strictly convex functional
+\[
+ \int_{\slab}\Big[\tfrac14(|\nabla u|^2+v^2u^2)-fu
+                       +\tfrac j2(u-O)_+^2\Big]
+\]
+with the prescribed trace. Testing with positive parts gives $q_j\ge0$ and $q_j\le O+\|f\|_\infty/j$, since $\mathcal A O=(\lam v/2)\delta_0$ as a distribution in $x$. In particular $0\le f-\mathcal A q_j\le\|f\|_\infty$. Uniform elliptic $W^{2,p}$ estimates for finite $p>1$ on this slab with periodic sides and smooth end data give a subsequential $C^1$ limit and weak $W^{2,p}$ convergence. On every compact subset of $\{q<O\}$ the penalty is eventually zero. This proves existence for \eqref{eq:q} without requiring a differentiable obstacle at zero.
+
+For comparison, if $f_1\le f_2$ and the obstacles and end values are ordered the same way, use $(q_1-q_2)_+$ as test function. Where it is positive $q_2$ is strictly below its obstacle and solves its equation. The integrated coercive form of the positive part is at most zero. One may localize first to $q_1>q_2+\eta$ and let $\eta\downarrow0$. This proves uniqueness and
+\[
+ 0\le q_c\le q\le q_C,\qquad
+ \{|x|<b_C\}\subset\{q<O\}\subset\{|x|<b_c\}.
+\]
+Reflection in $x$ leaves $q$ invariant. The extension coincides with $O$ near both end faces, hence also solves the problem on any larger slab. On the contact set the first and second derivatives agree almost everywhere with those of $O$ by the vanishing of weak derivatives on level sets, applied twice. Consequently
+\begin{equation}\label{eq:density}
+ \mathcal A q=g r\,\ind_{\{q<O\}}\quad\text{almost everywhere}.
+\end{equation}
+In particular there is no surface source on the stopping boundary.
+
+\subsection{Why the boundary is a Lipschitz graph}\label{sec:cone}
+Let $U=O-q$. In the open part of the positive half-slab where $U>0$,
+\[
+  (\Delta-v^2)U=2gr,\qquad
+  (\Delta-v^2)\partial_x U=2g'r>0 .
+\]
+All interior derivatives here are classical. On the zero set away from $x=0$ the gradient of $U$ vanishes. At $x=0+$ we have $U_x=-\lam v/2$ by evenness and differentiability of $q$. The maximum principle applied to $U_x$ gives $U_x<0$ in the positive continuation region. This uses compactness, continuity up to its boundary, and the impossibility of a nonnegative interior maximum. Thus the continuation intervals have no holes.
+
+Set $x_0=b_C/2$. Uniformly on this cross section $U_x<0$. For any transverse unit vector $e$, in the continuation region above $x_0$ we have
+\[
+ (\Delta-v^2)(U_x+\alpha\partial_e U)
+      =2g\big[v\tanh(vx)r+\alpha\partial_e r\big]>0
+\]
+for some $\alpha>0$ independent of $e$. Choose it small enough also to preserve negativity on $x=x_0$. The same maximum argument shows that $U$ is nonincreasing along $(1,\alpha e)$, including across contact. The forward cone of each contact point lies in contact, so $|b_\lam(y)-b_\lam(z)|\le\alpha^{-1}\operatorname{dist}(y,z)$. This step avoids assuming smoothness of a free boundary.
+
+\subsection{Verification, strictness and stability}
+Under the equal mixture the generator of $(X,Y)$ conditional on its past is
+\[
+ \mathcal L=\Delta/2+v\tanh(vx)\partial_x.
+\]
+Indeed the conditional mean of $H$ is $\tanh(vx)$. Multiplication by $g$ conjugates $-\mathcal L$ to $\mathcal A$. Put $V=q/g$ and $\Ct=\{q<O\}$. For every admissible stopping time,
+\begin{align}
+ \E[A_\tau+\lam\ell(X_\tau)]-I_0
+ &=\E\left[\frac{(O-q)(X_\tau,Y_\tau)}{g(X_\tau)}\right]
+   +\E\int_0^\tau r(Y_s)\ind_{\Ct^c}(X_s,Y_s)\,\dd s,\label{eq:regret}\\
+ I_0&=\int r(y)V(0,y)\,\dd y .\nonumber
+\end{align}
+Apply It\^o's formula using \eqref{eq:density}. To justify it directly, smooth on a slightly larger slab, stop at a deterministic horizon and localize first. In the only region needing smoothing the second derivatives are in $L^p$ for arbitrarily large finite $p$. For bounded time, integrating an $L^p$ error against the heat density costs at most a constant times $s^{-3/(2p)}$ near zero, which is integrable. This follows from the Gaussian transition law for each sign. The first derivatives converge uniformly. The exterior is explicit and $V$ and its first derivatives are bounded, so the localizations and horizon can be removed using finite mean. The first exit has finite mean by comparison with the drifted exit at $b_c$. At this exit both terms on the right vanish. This proves \eqref{eq:I}.
+
+At a contact point the process enters the interior of the stopping cone at arbitrarily small positive times almost surely. Indeed the cone has positive solid angle, so the probability of entry before any small time has a uniform positive lower bound by Brownian scaling. The germ zero-one law makes the probability one. Drift does not alter it by local absolute continuity. Use the strong Markov property at first contact under each sign. Every interval of positive length starting at first contact thus has positive occupation of the stopping set. An earlier terminal point has positive gap. This proves uniqueness in \eqref{eq:regret}.
+
+More generally, if the left side tends to zero, then $\tau_n\to\tau_\lam$ in probability. On $\{\tau_\lam\ge h\}$ the minimum of the continuous gap divided by $g$ over $[0,\tau_\lam-h]$ is strictly positive. The integral over $[\tau_\lam,\tau_\lam+h]$ of the contact charge is strictly positive almost surely. These two random lower bounds and Markov's inequality exclude deviations in either direction by $h>0$. The argument holds with arbitrary independent seeds by placing them on one product space.
+
+\subsection{The flux identities and the penalty}
+Because $U$ is compactly supported in $x$, test its distributional equation
+$\mathcal A U=(\lam v/2)\delta_0-gr\ind_{\Ct}$ against
+$\exp(-2\pi\ii m\cdot y)\cosh(\kappa_m x)$, where $\kappa_m=\sqrt{v^2+4\pi^2|m|^2}$, $m\in\Z^2$. These test functions solve the homogeneous equation on a neighborhood of the support. One obtains the entire family
+\begin{equation}\label{eq:flux}
+ \int_{\Tor^2}\ee^{-2\pi\ii m\cdot y}r(y)
+     \int_{-b_\lam(y)}^{b_\lam(y)}g(x)\cosh(\kappa_m x)\,\dd x\,\dd y
+       =\tfrac12\lam v\,\ind_{\{m=0\}} .
+\end{equation}
+In particular the local evidence threshold $a(y)=2v b_\lam(y)$ satisfies
+\begin{equation}\label{eq:zero}
+ \int r(y)\,[a(y)+\sinh a(y)]\,\dd y=\lam v^2 .
+\end{equation}
+The inner integral at every nonzero mode is strictly positive when the boundary is constant. Hence a constant boundary requires a constant $r$. This argument uses all transverse modes, even when $r$ itself has finite Fourier support. Knowledge of the scalar identity alone is insufficient to reconstruct the boundary.
+
+Let $\lam_n\to\lam>0$. The regret at $\lam$ of using $\tau_{\lam_n}$ is at most $|\lam_n-\lam|$ by the Lipschitz estimate on $I$. Stability gives convergence of the stopping times in probability. Path continuity and boundedness of $\ell$ imply continuity of their errors. The two active affine supports of $I$ at the endpoints of a difference quotient now give \eqref{eq:dI} with a nonincreasing derivative. If two penalties have the same derivative, a rule optimal at one is optimal at both. Distinct penalties cannot have identical boundaries by \eqref{eq:zero}. Two continuous boundaries differing on a transverse ball give distinct first exits with positive probability. Keep $Y$ inside a smaller ball and let $X$ follow a narrow tube about a path rising from zero to a height strictly between the two thresholds throughout that ball. Both requirements have positive probability. This contradicts uniqueness. Finally \eqref{eq:scalar} squeezes the exit errors at both endpoints of the penalty range. Symmetry makes each individual risk equal to its mixture value. This proves Theorem~\ref{th:main}.
+
+\subsection{An effective formula independent of free boundary computation}\label{sec:converge}
+There is also a convergent prescription using smooth integrals and finite minima. Let $P_h$ be the mixture transition operator and $c_h(y)=\int_0^h P_s^Y r(y)\,\dd s$. Explicitly, with $\phi_h$ the Gaussian density of variance $h$,
+\[
+ P_h D(x,y)=\frac{\ee^{-v^2h/2}}{g(x)}
+ \int_{\R}\phi_h(z-x)g(z)\,P_h^Y D(z,\cdot)(y)\,\dd z .
+\]
+Starting at $D_0=\lam\ell$, iterate $D_{j+1}=\min\{\lam\ell,c_h+P_hD_j\}$. The value $I_h^J=\int r(y)D_J(0,y)\dd y$ is the optimum on $J$ intervals with forced termination. For a compact range $0\le\lam\le K$,
+\begin{equation}
+ 0\le I_h^J-I(\lam)\le Ch+\tfrac K2\Pp\{\zeta_{b_c(K)}>Jh\},
+ \qquad \zeta_b=\inf\{s:|X_s|\ge b\}. \label{eq:scheme}
+\end{equation}
+Round the optimal time up to a mesh point. A delayed decision can retain the earlier answer, so the posterior sign there is at least as good on average. For paths surviving the horizon, the extra error cost is at most $K/2$. Conditional on the earlier history between mesh points, future increments depend only on the present state with its updated posterior. Thus decisions based on stored information at the mesh points cannot lower the recursion's optimal value. The survival probability is bounded by $\Pp(|X_{Jh}|<b_c(K))$, an explicit Gaussian integral.
+
+For the finite trigonometric clock all of these integrals admit deterministic quadrature to arbitrary precision. For example the Gaussian tails can be dropped with an error at most $K/2$ times their mixture mass. In the transverse variables a uniform Lipschitz constant for each iterate is $Jh\|\nabla r\|_\infty$, by coupling the same increments. In $x$ use the two Gaussian translates with weights $(1\pm\tanh(vx))/2$. Each step increases a Lipschitz bound by at most $Kv/4$, starting at $Kv/2$. Cell oscillation times mass then bounds the quadrature error. Errors add over the finitely many steps by the sup-norm contraction with constant one. Maximizing on a penalty grid of spacing $\Delta$ loses at most $(1/2+\eps)\Delta$. Together with \eqref{eq:dual} this determines the exact optimum as a limit with effective error control. Sections below give a tighter finite enclosure by another method.
+
+\section{Which part of the movie is needed?}\label{sec:observed}
+\begin{thm}\label{th:observe}
+For any smooth nonconstant price on the transverse torus, removing both transverse positions and laboratory timestamps strictly increases the constrained optimum at every $0<\eps<1/2$. For real-analytic prices, observing the continuously stamped longitudinal trace alone attains the full optimum. The second assertion can fail for a positive $C^\infty$ price.
+\end{thm}
+
+\subsection{Strict loss after stripping the clock}
+Fix the penalty of Theorem~\ref{th:main}. For nonconstant $r$, \eqref{eq:flux} gives two balls on which the boundaries are separated. At a positive deterministic time $s_*$ there is a positive-probability tube of longitudinal paths whose running maximum in absolute value up to $s_*$ lies strictly between the two ranges. Condition on an entire such path and a random seed. The transverse path independently has positive probabilities to stay in either ball up to $s_*$. In one case the optimal rule stopped, in the other it did not. Thus $\tau_\lam$ is not even measurable with respect to the whole stripped trajectory and its seed. Equality of the two constrained infima would give a sequence of stripped admissible policies with vanishing regret in \eqref{eq:regret}, by \eqref{eq:dual}. An almost surely convergent subsequence would give precisely this impossible measurability. The argument covers unlimited memory and time-dependent or randomized rules.
+
+\subsection{An analytic clock reveals the relevant orbit}
+Results on recovering diffusions from functions of their paths include the isometry criterion of Clark and Crisan \cite{obs}. Our clock has genuine reflections, periodic translations and exchange symmetry in the finite example. Exact recovery of the underlying position is unnecessary. We give the argument for recovering the \emph{decision}, including the case of rank loss.
+
+The quadratic variation of the stamped lift to time $t$ equals $A^{-1}_t$. Its continuous positive derivative is $1/r(Y_{A^{-1}_t})$. Hence one sees $r(Y_s)$ on converting back to $s$. For any two observed smooth scalar functions $u(Y_s),w(Y_s)$ the derivative of their quadratic covariation in $s$ is
+\[
+       \Gm(u,w)(Y_s)=\nabla u(Y_s)\cdot\nabla w(Y_s).
+\]
+This quantity is observed by left derivatives for $s>0$. One can take simultaneous versions of the path functionals via convergence on deterministic subdivisions, passing to an almost surely convergent subsequence on compact time intervals. The quadratic variations are continuous and the densities here are continuous. Countably many such operations determine at positive times all the functions in the family $\mathcal H$ generated from $r$ by repeated $\Gm$. At $0$ the right-continuous observation filtration suffices. The rule cannot stop at $0$.
+
+Suppose first $H=(r,\Gm(r,r))$ has rank two somewhere. Its determinant is a nonzero real-analytic function, so it has rank two off a null set. Suppose two regular points in the lifted plane have identical values for every function in $\mathcal H$. In the local coordinates $u=H(y)$ the inverse metric has entries $M_{ij}=\Gm(H_i,H_j)$ and
+\[
+ \partial_{u_i}w=\sum_j (M^{-1})_{ij}\Gm(H_j,w).
+\]
+The right-hand side uses only the observed values and arithmetic. Repeating the operation by the quotient and product rules recovers every derivative of the inverse metric in these coordinates. The two Taylor expansions agree. Analyticity implies that the local coordinate transition between the two lifted neighborhoods is a Euclidean isometry. For clarity its derivative is orthogonal. Differentiating the preserved inner products and using symmetry of second derivatives gives zero second derivatives. The transition is the restriction of an affine isometry $\psi$ of the plane. Locally $r\circ\psi=r$, hence globally by analytic continuation.
+
+The affine isometry need not preserve a chosen fundamental cell. It suffices that it preserves the lifted price, since Brownian increments in the plane are invariant under orthogonal maps. Starting at either lift, the entire future experiment with full observation can be coupled by this map. Lift and projection lose no path information given the starting position. The value for each possible displacement and thus $b_\lam$ agree at the two points. This conclusion also follows from the verification argument for a fixed initial state with the corresponding posterior.
+
+If the rank is everywhere below two, take a point of nonzero gradient. Locally $|\nabla r|^2$ is a function of $r$, so the direction $n=\nabla r/|\nabla r|$ satisfies $(n\cdot\nabla)n=0$. Its integral curves are straight segments. In the lift, the derivative perpendicular to the fixed direction $n$ vanishes along the segment and therefore along the entire line by analyticity. An irrational direction would make this line dense modulo the lattice, forcing the perpendicular derivative to vanish everywhere. The Fourier series would then have no nonconstant mode, a contradiction. Thus every regular direction is rational in slope (including the vertical direction). Continuity forces a fixed direction on a small connected regular ball. Again by analyticity the perpendicular derivative vanishes globally. We have reduced to $r(y)=R(n\cdot y)$ for a fixed unit vector. At regular points the observed $R,(R')^2$ determine the local inverse metric in the coordinate $R$. The same derivative argument in one dimension gives a local translation or reflection, which extends to a global symmetry. The constant price has a constant boundary and needs no recovery.
+
+For measurability, exhaust the regular set by compact sets with determinant bounded away from zero, or with $|\nabla r|$ bounded away from zero in the rank-one case. The continuous map to the countable family of values has compact image on each. A continuous function constant on its fibers factors through it continuously there. The resulting maps for $b_\lam$ agree on overlaps, hence give a Borel factor. The regular set has full measure at each positive deterministic Brownian time. Reconstruction on positive rational times and continuity recover the boundary process at all positive times, with the usual augmentation after time change. First contact is an observable stopping time. This proves the analytic assertion for the complete class of prices stated.
+
+\subsection{A smooth positive plateau can destroy sufficiency}
+Let $r$ attain its minimum $c$ on an open connected band $J$ and be strictly larger on another open set. An example is $1+\chi(\cos(2\pi y_1))$, normalized by its integral, where $\chi(z)=\exp(-1/z)$ for $z>0$ and $0$ otherwise. We claim that $b_\lam$ cannot be constant throughout $J$. Otherwise write $b_\lam=d$ there. In $(0,d)\times J$ the function $U$ satisfies
+\[
+ (\Delta-v^2)U=2c g(x),\qquad U(d,y)=U_x(d,y)=0 .
+\]
+Subtract the one-dimensional solution with these Cauchy data. Extend the difference by zero across the face. Value and derivative matching imply a homogeneous equation distributionally in a neighborhood, so analyticity for this constant-coefficient equation makes the difference zero throughout the cylinder. The condition at $x=0+$ forces $d=b_c$, either by solving the scalar equation or by integrating it against $g$. Thus $q=q_c$ on this cylinder. Yet in the connected region $\Ct$ the nonnegative function $q-q_c$ solves $\mathcal A(q-q_c)=(r-c)g$ and is strictly positive by the strong minimum principle. Indeed $\Ct\subset\{|x|<b_c\}$, is connected through its central strip, and intersects an open set where $r>c$. This contradiction proves the claim.
+
+Choose two small balls compactly inside $J$ with separated thresholds. On the two positive-probability events of remaining inside the corresponding balls until $s_*+\eta$, the clock is exactly $cs$ and the law of the stamped longitudinal trace up to $c(s_*+\eta)$ is identical. A positive-probability tube as before makes $\{\tau_\lam\le s_*\}$ different between the events. Equivalently the full laboratory stopping event $\{A_{\tau_\lam}\le cs_*\}$ differs. This cannot be a stamped decision even with the small right extension of the record. An approximating sequence with equal infimum would converge in probability in laboratory time since $A$ is Lipschitz. Almost sure limits of stopping times are stopping times for the completed right-continuous filtration. This gives the same contradiction and proves strict loss. This counterexample is about regularity of the clock and makes no assertion about the amount of loss with noisy or discretely sampled time stamps.
+
+\section{The finite price and the threshold benchmark}\label{sec:threshold}
+For the rest of the paper take $v=4$, $\eps=1/5$, $N=32$ and
+\begin{equation}\label{eq:clock}
+ r(y)=\tfrac18+\tfrac78 F_N(y_1)F_N(y_2),\qquad
+ F_N(t)=N^{-1}\Big|\sum_{j=0}^{N-1}\ee^{2\pi\ii jt}\Big|^2.
+\end{equation}
+Thus $c=1/8$, $C=896+1/8$. The stationary entropy production rate is $2v^2=32$. The price has Fourier coefficients
+$r_0=1$, $r_m=(7/8)\prod_{i=1}^2(1-|m_i|/32)_+$ for $m\ne0$.
+Let $\beta_m=2\pi^2|m|^2$. The unconditional mean price at Brownian time $s$ is
+\begin{equation}\label{eq:mean}
+  R(s)=1+\sum_{m\ne0}w_m\ee^{-\beta_m s},\qquad w_m=|r_m|^2.
+\end{equation}
+One factor of $r_m$ comes from the initial law and the other from the bill. A stripped stopping time is independent of $Y$, so its expected cost is the expectation of the deterministic function
+\[
+ K(\tau)=\tau+\sum_{m\ne0}\frac{w_m}{\beta_m}(1-\ee^{-\beta_m\tau}).
+\]
+The complete sum groups into 430 distinct positive frequencies $\beta$. The sum of their weights is $23355171840/2^{26}$. We retain $m$ for the individual frequencies in formulas.
+
+A preselected threshold $a$ calls the sign on first reaching $|X_s|=a/8$. For constant drift $+4$ or $-4$ the Laplace transform of that exit time at $\beta$ is
+$\cosh(a/2)/\cosh((a/2)\sqrt{1+\beta/8})$.
+This follows by solving $\tfrac12 u''\pm4u'=\beta u$ with unit boundary values. At $\beta=0$ differentiation gives $a\tanh(a/2)/32$. Thus, as in Sec.~VII of \cite{base}, the error $e(a)$ and mean bill $M(a)$ are
+\begin{equation}\label{eq:thresh}
+ e(a)=(1+\ee^a)^{-1},\quad
+ M(a)=\frac{a\tanh(a/2)}{32}
+  +\sum_{m\ne0}\frac{w_m}{\beta_m}
+     \left[1-\frac{\cosh(a/2)}{\cosh(k_m a)}\right],
+ \qquad k_m=\tfrac12\sqrt{1+\beta_m/8}.
+\end{equation}
+An independent seed may choose any $a\ge0$ before the experiment, with a fair tie at zero. Neither the transverse start nor subsequent increments may affect this choice. The fixed rule $a=\log4$ gives $0.43158915845644\ldots$. The mixture with probabilities $3/8,5/8$ at $\log(11/9),\log19$ gives $0.40147438504692\ldots$.
+
+\begin{prop}\label{prop:mixture}
+Among all such mixtures the unique optimal distribution has exactly two atoms. Its mean bill belongs to $(0.386882117284621,0.386882117284622)$. The low threshold $a_-$, the high threshold $a_+$ and the low fraction $\omega$ satisfy
+\[
+\begin{array}{rcl}
+ 0.033297203898666 &<a_-<&0.033297203898667,\\
+ 2.794919172585855 &<a_+<&2.794919172585856,\\
+ 0.328053800496543 &<\omega<&0.328053800496544 .
+\end{array}
+\]
+\end{prop}
+\begin{proof}
+Use a supporting line by minimizing $F(a,\lam)=M(a)+\lam(e(a)-1/5)$. We give the interval algorithm for the numerical part. It uses 192-bit Arb ball arithmetic in \texttt{thresholds.py}. With $t=\tanh(a/2)$, $q_1=(1-t^2)/2$ and $R_k=\cosh(a/2)/\cosh(ka)$, the calculation uses
+\[
+ R_k'=R_k y_k,\qquad
+ R_k''=R_k[y_k^2+q_1/2-k^2(1-\tanh^2(ka))],\qquad
+ y_k=t/2-k\tanh(ka).
+\]
+The seed is obtained by five joint Newton iterations. Only the subsequent interval tests count. Place a ball of radius $2^{-78}$ about the resulting penalty and use the two intervals $J_-=[1/64,3/64]$, $J_+=[21/8,3]$. On each $J$ verify $F_{aa}>0$ for the entire penalty ball and opposite signs of $F_a$ at the endpoints. On the complement in $[0,24]$ verify $F>0.386883$ with the centered mean-value form on each subinterval. The seed witnesses inside the two intervals both cost less than this. Bisect until each test succeeds. There are 85 accepted pieces and no uncovered subinterval. For $a\ge24$ the first term of $M$ alone, less $\lam/5$, already exceeds the test value.
+
+At each endpoint of the penalty ball isolate the two derivative zeros by 92 bisections with strict derivative signs. The differences of the two minima have opposite signs. Their difference increases strictly with $\lam$ because the derivative is $e(a_-)-e(a_+)>0$. Each minimizer moves right since $e'<0$ and $F_{aa}>0$. This brackets both minimizers at the unique crossing, whose penalty lies in $(1.306773453296870,1.306773453296871)$. Interval substitution gives $\omega=(1/5-e(a_+))/(e(a_-)-e(a_+))$ and the stated cost. Integrating the supporting inequality against any law gives the lower bound. Equality requires exactly the two minimizing thresholds in the specified proportions. The cover and the integer endpoints are recorded separately.
+\end{proof}
+
+\section{Continuous-time enclosures for the full record}\label{sec:cert}
+We use a deterministic residual estimate. It concerns a continuous trial function, and neither assumes the correctness of a finite-difference solver nor identifies its active nodes with the true stopping set. It is useful here because a small uniform mesh defect at the free boundary need not imply a small uniform differential residual.
+
+\subsection{A free occupation bound}
+For the prices in \eqref{eq:clock}, define the nonnegative weight
+\begin{equation}\label{eq:kernel}
+ \Occ(x,y)=\sum_{m}\frac{r_m}{\kappa_m}
+       \ee^{-\kappa_m |x|}\ee^{2\pi\ii m\cdot y},
+ \qquad \kappa_m=(16+4\pi^2|m|^2)^{1/2}.
+\end{equation}
+For every nonnegative measurable $D$,
+\begin{equation}\label{eq:occupy}
+ \E\int_0^\tau \frac{D(X_s,Y_s)}{g(X_s)}\,\dd s
+ \le \int_{\R\times\Tor^2} D(x,y)\Occ(x,y)\,\dd x\,\dd y .
+\end{equation}
+Extend the time integral to infinity. The mixture density at $x$ is $g(x)\ee^{-8s}\phi_s(x)$ and the independent transverse density is $P_s^Y r$. The time integral is exactly \eqref{eq:kernel} by the resolvent of the one-dimensional heat kernel. The formula proves positivity despite the oscillating Fourier terms. In particular $\int\Occ=1/8$, a useful normalization check.
+
+In the computations $B=7/8$. For $\lam\le1.6$, \eqref{eq:scalar} gives $b_c<7/8$ since $(7+\sinh7)/128>1.6$. Values outside the sampled penalty range will be eliminated by concavity. For a piecewise $C^2$, globally $C^1$ trial $P$ on the slab with bounded second derivatives, define
+\[
+ J=\int r(y)P(0,y)\,\dd y,\qquad
+ z=\frac{O-P}{g},\qquad D=\mathcal A P-gr.
+\]
+For $e_0\ge\sup(-z)_+$ and $\eta>0$ with $z\le\eta$ on the end faces, we have
+\begin{equation}\label{eq:res}
+ J-e_0-\int_{\slab}\Occ D_+
+ \ \le\ I(\lam)\ \le\
+ J+\eta+\int_{\slab\cap\{z>\eta\}}\Occ(-D)_+ .
+\end{equation}
+For the lower bound use the optimal stopping time which stays inside the slab. It\^o's formula for $P/g$ leaves the terminal discrepancy $z$ and the running discrepancy $-D/g$. Bound them by $-e_0$ and \eqref{eq:occupy}. For the upper bound stop the first time $z\le\eta$, using the face condition to guarantee finite mean. This proves the stated inequality with no independence assumption on those stopping times. A kink in a normal derivative would require another term, which is why we use a $C^1$ trial.
+
+\subsection{From a proposed array to a continuous trial}
+We use the wedge $[0,7/8]\times[0,1/2]^2$, reflecting in the three coordinate planes and periodically in the transverse coordinates. In each direction the grid is
+\[
+ s_i=\rho\,\sinh((i/n)\operatorname{arsinh}(L/\rho)),
+ \qquad (\rho,L)=(0.085,7/8)\quad\text{or}\quad(0.040,1/2).
+\]
+Knots are rounded to multiples of $2^{-33}$. The program checks both end faces and the spacings. For orientation, the proposal solves a seven-point difference equation with projected red-black overrelaxation. In a direction with spacings $h_-,h_+$ its two off-center second derivative weights are $2/[h_\pm(h_-+h_+)]$. Interior corrections are smoothed at several resolutions, with the coarse defect scaled by $0.76$. This choice speeds up convergence and carries no proof weight. Keeping it at unity in an exploratory run at $n=128$ left a nodal defect near $8\times10^{-5}$, failing the iteration test. The accepted runs require nodal defect below $9\times10^{-11}$.
+
+One further average in each direction gives weight $2/3$ to the center and $1/3$ to the linear interpolant from both neighbors, reflecting at symmetry faces and keeping the last longitudinal face fixed. Interior slopes are obtained by clamped cubic splines applied along each axis, including mixed slopes by successive application. We interpret the resulting \emph{binary numbers} at the vertices as exact data. They define a tensor cubic Hermite polynomial in each cell. They need not be the derivatives of any particular exact spline. At each common face both the value and the normal derivative are shared bicubics. The odd data on reflection planes are checked to vanish exactly. Hence the trial is $C^1$ and the second derivatives have no singular surface part. At the longitudinal end we explicitly check $z\le\eta$.
+
+For a univariate Hermite piece on an interval of width $h$, the cubic Bernstein control values are
+\[
+ P_0,\qquad P_0+hP'_0/3,\qquad P_1-hP'_1/3,\qquad P_1.
+\]
+Tensor products give $64$ coefficients. For the term $-\partial_{xx}P/2$ take the two successive second differences multiplied by $-3/h^2$ and elevate the resulting linear polynomial to a cubic. Thus if the coefficients are $p,q$ the elevated sequence is $p,(2p+q)/3,(p+2q)/3,q$. Add the three contributions to $8P$. This is the polynomial $\mathcal A P$ exactly in real arithmetic.
+
+\subsection{Bounds on every cell}
+We enclose $F_N$, $g$ and $O$ by their one-sided cubic Hermite interpolants with uniform remainder $h^4\sup |f^{(4)}|/384$. For the Fej\'er polynomial the bound on $F_N^{(4)}$ uses the Taylor expansion at the midpoint through order eight, summed over modes before taking absolute values, with the order-nine remainder bounded by
+\[
+ \sum_{m=1}^{31}2(1-m/32)(2\pi m)^{13}(h/2)^9/9! .
+\]
+Endpoint quantities and these remainders are computed with Arb at 160 bits. The center conversion errors are included. Write $E_g,E_O,E_j,E_k$ for the resulting absolute errors, and $f_j,f_k,G$ for the largest absolute Bernstein coefficients of the respective transverse factors and of $g$. The error of the factored source is at most
+\begin{equation}\label{eq:priceerr}
+ \tfrac78(E_j f_k+E_k f_j+E_j E_k)(G+E_g)
+       +E_g(\tfrac18+\tfrac78 f_j f_k).
+\end{equation}
+The factors use distinct variables, so the cubic product on the cell has coefficients given directly by multiplication. A constant is represented by a repeated control value. With $G_i\ge1$ the individual coefficients of the longitudinal factor, we upper-bound $e_0$ by the largest positive $(P_i-O_i)/G_i$ over all coefficients plus the local error $E_O+0.01 E_g$ and rounding allowance. Here and below the longitudinal subscript on a coefficient is repeated across the two transverse coordinates. The factors $0.01$ are valid since all tested $\eta$ and computed excesses are less than $0.001$. More precisely the inequality $P\le O+e_0 g$ is tested by majorizing $P-O-e_0g$, which avoids dividing a possible enclosure of a difference by a small interval. For the terminal face the sign is reversed.
+
+For any tensor cubic $D$ with coefficients $d_\alpha$,
+\[
+ \frac{1}{|K|}\int_K D_+\le\frac{1}{64}\sum_\alpha(d_\alpha)_+ .
+\]
+This follows from convexity, nonnegative basis functions and their integrals. For the first integral in \eqref{eq:res} add \eqref{eq:priceerr} and the arithmetic bound below, then multiply by a cell upper bound for $\Occ$ and the cell volume. For the second, discard a cell when all the upper coefficients of $O-P-\eta g$ are nonpositive. Otherwise charge the positive part bound for $-D$. At ambiguous cells we may bisect the Bernstein arrays for the latter two polynomials at the midpoint of a chosen axis and repeat up to seven levels. All subdivision weights are nonnegative. The axis heuristic and early termination with a full charge only affect tightness. Multiply by eight for reflection in the wedge. The coefficient summation and volume factor in \texttt{kernels.c} therefore use $8/64=1/8$.
+
+To bound $\Occ$ we evaluate \eqref{eq:kernel} at the eight corners and use the largest corner value plus
+\begin{equation}
+ \tfrac18\left[h_x^2\sum_m r_m\kappa_m\ee^{-\kappa_m x_{\min}}+
+ (h_y^2+h_z^2)\sum_m r_m(2\pi m_1)^2\ee^{-\kappa_m x_{\min}}/\kappa_m\right].
+\end{equation}
+This is the sum of the three linear interpolation errors. The transverse sums coincide by exchange symmetry. The longitudinal derivatives at zero are right derivatives. All $r_m$ are nonnegative in this example.
+
+Finally $J$ is integrated directly with the two transverse Hermite bases at zero. For a local interval $[a,a+h]$ use the four moments of $1$ and of $F_N(a+hu)$ against $u^j$ on $0\le u\le1$. The moments of an exponential mode with frequency $\xi\ne0$ start at $(\ee^{\ii\xi(a+h)}-\ee^{\ii\xi a})/(\ii\xi h)$ and obey
+$M_j=(\ee^{\ii\xi(a+h)}-jM_{j-1})/(\ii\xi h)$. Combining these moments with the two endpoint value and two derivative basis functions gives the arrays in \texttt{modal\_weights}. Contracting the vertex data against their tensor squares with weights $4/8$ and $4\cdot7/8$ gives $J$ including reflection.
+
+\subsection{Arithmetic assumptions and budgets}\label{sec:arith}
+The enclosures are computer-assisted. They assume correct Arb balls, IEEE binary64 round-to-nearest for elementary operations, ordinary binary64 dot products and a compiler respecting these operations. No fast math, flush-to-zero, reduced precision, or reassociation is used in the proof kernels. The code checks the mesh, symmetry, coefficient bounds, finite sums and the number of processed cells. It uses neither arbitrary-precision claims from the proposal solver nor a convergence-based estimate of the truncation error. Here are the budgets used to reproduce the calculation. Put $u=2^{-53}$, $\gamma_k=ku/(1-ku)$. For $k$ consecutive roundings along a path of additions and multiplications, expand the expression into its terms and multiply their absolute sum by $\gamma_k$, with the analogous factor for a rounded reciprocal. The elementary bound follows by expanding the product of $1+\delta_i$, $|\delta_i|\le u$. The budgets below have slack for gradual underflow, whose absolute per-operation error is below $10^{-320}$.
+
+\begin{enumerate}
+\item For the corner values of $\Occ$, the cosine and decaying coefficient tables are checked to absolute $2\cdot10^{-16}$ per entry. The latter table has entries at most $1/2$. Two ordinary products with inner dimension 32 have error at most $1024(0.51)\gamma_{132}$ plus $1024\cdot10^{-15}$ for inputs. The added $2\cdot10^{-10}$ also covers the interpolation terms, whose curvature bounds use Arb with upward slack $10^{-8}$ and whose final sum is below 64.
+\item All widths lie in $[0.00048,0.021]$. The vertex data, in order of derivative flags $0,x,y,xy,z,xz,yz,xyz$, are bounded by $(1,4,15,1000,15,1000,1000,300000)$. Thus the absolute term sum for one trial control is at most $1+34t+3000t^2+300000t^3<1.5$, $t=0.021/3$. A control value error is bounded by $1.5\gamma_{20}$. The absolute term sum for one second difference contribution is at most $18/h^2$, including elevation. The three contributions, mass term and source require fewer than 64 roundings along a path before subdivision. The source coefficient is below $17(1/8+7\cdot33^2/8)$ in absolute value. Even allowing 120 roundings per path through midpoint subdivision, a sufficient additive allowance per coefficient is
+\[
+  8\cdot10^{-13}(h_x^{-2}+h_y^{-2}+h_z^{-2})+10^{-8}.
+\]
+Indeed $18\gamma_{120}<2.5\cdot10^{-13}$, and the bounded terms including \eqref{eq:priceerr} contribute less than $10^{-9}$. The corresponding allowance for an obstacle comparison is $5\cdot10^{-12}$. Before subdivision it covers the division and face tests. After subdivision it covers every midpoint operation as well. Any omitted subcell has a nonpositive upper polynomial. Summing positive controls is charged separately.
+\item For $J$, each endpoint value weight has conversion error at most $2\cdot10^{-16}$ per adjacent piece, each derivative weight $5\cdot10^{-20}$. After at most two additions the errors are below $5\cdot10^{-16}$ and $2\cdot10^{-19}$. The checked weight magnitudes are below $0.1$ and $0.0003$. Even termwise with $257^2$ nodes, vertex bounds $1,15,15,1000$, and both squared arrays, the input and product rounding contribution is below $10^{-9}$. The final summation uses \texttt{math.fsum}, assumed accurate to two ulps of its result.
+\item Each nonnegative accumulation over a longitudinal layer has at most $256^2$ cells with at most 64 positive coefficients per local mean and seven levels of averaging. Its rounding factor including final layer combination is bounded by $\gamma_{67000}$ applied to the final nonnegative integral bound. The retained integral bounds are less than one. We additionally subtract or add $5\cdot10^{-8}$ before rounding out to multiples of $10^{-9}$. These margins include the rounding of $J$, scalar operations, and converting the chosen $\eta$ between binary and exact units.
+\end{enumerate}
+
+\subsection{Results of the full-record calculation}
+Table~\ref{tab:full} concerns $I(\lam)-\lam/5$ at fixed penalties. The data include one repeated penalty as a lower-resolution comparison. Each row comes from its own proposed trial. We use no extrapolation in resolution.
+\begin{table}[h]
+\caption{Outward-rounded bounds for the full penalized objective. The last column gives the nodal proposal after integrating at $x=0$ and subtracting $\lam/5$. It is diagnostic.}\label{tab:full}
+\begin{ruledtabular}
+\begin{tabular}{rcccc}
+$n$ & $\lam$ & Lower & Upper & Nodal proposal\\
+\hline
+128 & 1.425 & 0.204766 & 0.208882 & 0.206604\\
+160 & 1.305 & 0.202380 & 0.204972 & 0.203495\\
+192 & 1.365 & 0.205019 & 0.206852 & 0.205826\\
+224 & 1.395 & 0.205759 & 0.207154 & 0.206396\\
+256 & 1.425 & 0.206024 & 0.207157 & 0.206571\\
+224 & 1.455 & 0.205726 & 0.207122 & 0.206375\\
+192 & 1.485 & 0.204998 & 0.206827 & 0.205825\\
+160 & 1.545 & 0.202609 & 0.205162 & 0.203758\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+For instance at $n=256$ the smoothed center is $0.206538316$ to the shown precision. The excess, integrated positive residual, source allowance and arithmetic charge are about $5.49,496.45,11.36,0.19$ in units of $10^{-6}$. The largest contribution is the positive part of the differential residual. All eight grids cover $63\,700\,992$ cells before subdivision. The nodal threshold inferred from the first contact node has a zero-mode moment in \eqref{eq:zero}, divided by $v^2$, of about $1.3985$ at $n=256$, against $1.425$ required for the exact boundary. At $n=128$ the moment is $1.3651$. This discrepancy is a reason to treat the pictured boundary as an illustration only. The enclosure \eqref{eq:res} uses the entire continuous polynomial and its residual, so it does not require a certified boundary location.
+
+\section{Independent bounds when only Brownian time is retained}\label{sec:strip}
+The price is now the deterministic $R(s)$ in \eqref{eq:mean}. We bound the constrained value by two different comparisons and reuse \eqref{eq:dual}. In particular an upper bound for a penalized objective at one penalty is not by itself an upper bound for the constrained problem.
+
+\subsection{A lower comparison using fees in arrears}
+Partition $[0,t_M]$ at $0=t_0<t_1<\cdots<t_M=1/4$. Write $c_i=K(t_{i+1})-K(t_i)$, $c_{-1}=0$. At node $i<M$ allow a decision and charge $c_{i-1}$ only on continuation to the next node. At $M$ offer a choice between stopping for free and paying $c_{M-1}$ to enter a constant-price test with price one. All terminal calls pay their usual error penalty. This is a relaxation. Given a continuous rule, wait to the first node at or after its decision, retaining its answer if desired. Every charged interval before that node was fully observed in the original rule. If the original rule is still active past $M$, pay the last arrear and continue with the cheaper price one. Observing the full intervening trajectory at each node cannot improve the optimum relative to acting on $X_{t_i}$, by posterior and independent increments. This argument avoids an assumption that the original rule makes decisions only at a grid of times.
+
+Multiply values by $g$. With $q_1$ from \eqref{eq:qd}, and $d_i=t_{i+1}-t_i$, the relaxed recursion is
+\begin{align}
+ U_M&=\min\{O,c_{M-1}g+q_1\},\nonumber\\
+ U_i&=\min\{O,c_{i-1}g+\ee^{-8d_i}\phi_{d_i}*U_{i+1}\}.\label{eq:delay}
+\end{align}
+Each normalized $U_i/g$ is concave in the prior $p(x)=(1+\tanh(4x))/2$. Indeed every fixed policy including its terminal decisions has risk affine in that prior, and the admissible family is common. On a uniform displacement mesh of step $h$ the lower chord in $p$, multiplied by $g(x)$, becomes
+\begin{equation}\label{eq:hats}
+ U_i(x)\ \ge\
+ \frac{\sinh(4(x_{j+1}-x))U_i(x_j)+\sinh(4(x-x_j))U_i(x_{j+1})}{\sinh(4h)} .
+\end{equation}
+The half-line computation uses reflection. The chord construction includes both endpoints. Outside the last node take zero. Extending the final two boundary hats by one interval \emph{linearly in the prior towards zero} is valid as well, by nonnegativity of the omitted endpoint values. This convention is the one in the convolution code. The lower array need not itself be concave. Positivity of every coefficient allows induction against the exact relaxed value.
+
+To reproduce the kernel, put $D=kh$ and let $\Phi$ denote the standard normal cumulative distribution function. For a time step $d$ define
+\[
+ H(D)=\frac{1}{2\sinh(4h)}
+  \sum_{u=\pm4}\frac{u}{4}\,\ee^{u(D+h)}
+ \left[\Phi\left(\frac{D+h+ud}{\sqrt d}\right)-
+       \Phi\left(\frac{D+ud}{\sqrt d}\right)\right].
+\]
+This integrates the right half of a hat against the discounted Gaussian by completing the square. Its left half contributes $H(-D)$. The discount cancels $\exp(u^2d/2)$. All weights $H(D)+H(-D)$ are nonnegative. Dropping those with $|D|-h>10\sqrt d$ and rounding the retained weights down preserves a lower bound. Their total is at most $\exp(-8d)$ since the sum of the hyperbolic hats is at most one. The code verifies this last inequality independently on each retained kernel.
+
+We split each of $[0,2^{-15}]$ and $[2^j,2^{j+1}]$, $-15\le j\le-3$, into $m$ equal steps, and use $n$ equal intervals on $[0,5/8]$. The cost tables, Gaussian weights, constant boundary and terminal values use 160-bit Arb with directed conversion. The constant root in \eqref{eq:scalar} is isolated by 96 bisections. In \texttt{lower.c} the array for $x\ge0$ is reflected at zero once, with no wraparound or duplicate value at the origin. Every step uses nonnegative operations, minimum and at most $4n+10$ elementary roundings along a path. For $m=256$, $n=4096$, $(14m)(4n+10)u<2\cdot10^{-8}$. The minimum preserves a common relative error bound, and the obstacle is less than one. Subtract $4\cdot10^{-8}$ before outward rounding. With $\lam=1.285$ this gives $0.372437621$ after subtracting $\lam/5$. The coarser $(m,n)=(64,1024)$ gives $0.371285994$. The other two fine-grid lower bounds enter the penalty elimination.
+
+\subsection{An upper comparison using random exits}
+An implementable restriction observes successive signs when the displacement moves by $h$ from its most recent node. It bases decisions on signs and the number of moves, ignoring the durations. Under either drift the signs are independent of the exit durations, and the latter have the same law for both signs of the drift. Indeed relative to zero drift the stopped likelihood at each move factors into $\exp(\pm4h)$ for its sign and $\exp(-8\Delta s)$ for its duration. Under zero drift independence follows from reflection. The strong Markov property proves the assertion for the whole sequence. Consequently the expected marginal bill for continuing after $j$ exits is
+\begin{equation}\label{eq:exitfee}
+ C_j=\frac h4\tanh(4h)+\sum_{m\ne0}\frac{w_m}{\beta_m}\rho_m^j(1-\rho_m),
+ \qquad \rho_m=\frac{\cosh(4h)}{\cosh(h\sqrt{16+2\beta_m})}.
+\end{equation}
+It is decreasing. We replace it by upper values constant on consecutive groups of indices. At displacement $ih$, the conditional jump probabilities are $g((i\pm1)h)/(2g(ih)\cosh(4h))$. Multiplying the recursion by $g$ gives
+\begin{equation}\label{eq:upper}
+ B_{j,i}=\min\left\{ O(ih),\ \widehat C_j g(ih)
+     +\frac{B_{j+1,i-1}+B_{j+1,i+1}}{2\cosh(4h)}\right\}.
+\end{equation}
+Force a call at $|i|=n$ or $j=2n^2$ and take $h=5/(8n)$, $n=448$. This gives a finite upper bound, independent of the lower comparison. Decisions between the allowed stops could only improve it.
+
+The groups start at $j=0$ and have length $\max(1,\lfloor j/2000\rfloor)$ clipped at the horizon. We used 13\,755 groups and 401\,408 steps. The grouped table \texttt{fees.csv} records every fee. For each frequency round the positive coefficient and $\rho_m$ upwards, then multiply repeatedly. The $4\cdot10^{-10}$ relative padding exceeds the error of at most $2n^2+432$ sequential roundings. If a positive term underflows, the possible absolute loss over all terms and steps is below $10^{-295}$ and the price has its strictly positive constant component. The jump coefficient and the exponential tables are rounded up with Arb. The remaining nonnegative recurrence uses fewer than eight operations per step, with obstacle below one. We add $3\cdot10^{-9}$ before rounding the result up to a multiple of $10^{-9}$. The bound is computed at 26 penalties from $1.260$ through $1.310$ in steps of $0.002$.
+
+\section{Eliminating the penalty}\label{sec:eliminate}
+Let $F(\lambda)=I(\lambda)-\lambda/5$, with $l_y\le F(y)$ and $F(x)\le u_x$. For a point $t$ \emph{outside} the segment from $x$ to $y$, on the side of $x$,
+\begin{equation}\label{eq:lines}
+ F(t)\le u_x+(t-x)\frac{u_x-l_y}{x-y},\qquad
+ y<x\le t\quad\text{or}\quad t\le x<y .
+\end{equation}
+This extrapolates a secant of a concave function. Between its two data points the inequality would have the wrong direction. Upper samples below an interior lower sample eliminate exterior half-lines. On each remaining interval between sampled upper points take the minimum of all valid affine bounds. Its maximum occurs at an endpoint or at an intersection of two lines. We enumerate these using rational arithmetic in \texttt{bounds.py}. The resulting $6+18$ intervals are listed in \texttt{panels.csv}. The optimization uses bounds rounded out to $10^{-9}$, including all arithmetic allowances. For the two records, respectively,
+\begin{align}
+ \frac{206024787}{10^9}\ \le\ \ttm_{\rm full}(1/5)
+ &\ \le\ \frac{1664542525952907}{8010367000000000}<0.207798535,\label{eq:allfinal}\\
+ \frac{372437621}{10^9}\ \le\ \ttm_{\rm strip}(1/5)
+ &\ \le\ \frac{340883586253899}{913814300000000}<0.373033763 .\label{eq:blindfinal}
+\end{align}
+The full optimal penalty is between $1.305$ and $1.545$. The stripped maximum is between $1.270$ and $1.306$. These brackets locate maxima, without claiming that their midpoints solve the constraints. Even the upper full time is less than $51.76\%$ of the original two-threshold cost. The full gain over the stripped optimum lies between $44.20\%$ and $44.78\%$. This is a pair of inequalities for two infima. It is not the measured gain of an interpolated threshold curve.
+
+\section{From a bound to an admissible policy}\label{sec:implement}
+For the exact solution no endpoint calibration by simulation is needed in principle. The full optimal surface is specified by Theorem~\ref{th:main}. There is also a way to use only the finite collection of trial rules in the upper-bound calculation. It clarifies what would have to be calibrated if these were used instead of solving the continuous problem.
+
+\begin{prop}
+For the full record, some mixture of at most two of the trial contact policies used in Table~\ref{tab:full} has error exactly $1/5$ and time at most the right side of \eqref{eq:allfinal}. The same statement holds for the stripped lattice policies and \eqref{eq:blindfinal}. The choice and mixing fraction depend on their individual errors. At each sampled upper point one may use any policy giving that upper value or a smaller penalized risk.
+\end{prop}
+\begin{proof}
+Write an upper policy's affine objective as $A_i(t)=m_i+t(e_i-1/5)$ with $e_i$ its true direction-averaged error and $m_i$ its actual mean bill. Call the sampled penalty $x_i$. Then $A_i(x_i)\le u_{x_i}$ and $A_i(y)\ge l_y$ for every lower sample. Consequently the very same line in \eqref{eq:lines} bounds $A_i(t)$ from above on the exterior side of $x_i$. Each panel and both exterior bounds thus control $\min_i A_i(t)$ as well as the unrestricted infimum. At the two outside upper samples below an interior lower sample, the associated policies have errors on opposite sides of $1/5$ by their slopes. The maximum of the finite lower envelope is attained in the interior at active lines whose slopes bracket zero, or on a flat line. Mix the two active policies to give slope zero. The resulting bill is exactly the height there and obeys the stated bound. Reflection makes each policy symmetric, so the two conditional errors agree.
+\end{proof}
+
+One may avoid measuring the means to carry out the calibration. For any two policies whose errors satisfy $e_i>1/5>e_j$ set $\omega=(1/5-e_j)/(e_i-e_j)$. Their bill at that fraction is at most
+\begin{equation}
+ \omega[u_{x_i}-x_i(e_i-1/5)]+(1-\omega)[u_{x_j}-x_j(e_j-1/5)].
+\end{equation}
+Minimize these finitely many expressions, including an individual policy in case of a zero slope. The same proof works with the affine functions shifted up until $A_i(x_i)=u_{x_i}$. This recipe depends on exact error probabilities. A measured error with uncertainty would require an additional margin.
+
+The trial rules use the polynomial and the selected margin, including all signs in \eqref{eq:res}. If transverse positions are hidden, replace a full trial by its conditional randomization over equivalent lifts. More directly for \eqref{eq:clock}, the price has isolated maxima precisely on $\Z^2$ in the lift. A Euclidean isometry preserving the price must preserve that lattice and so is a signed permutation followed by an integer translation. The Hermite data need not have exact exchange symmetry in floating point. For the policy bound use the full conditional law as follows. The quotient trajectory is observed by Sec.~\ref{sec:observed}. At fixed times all future quotient transition probabilities are identical from any representative. Consequently the conditional law of any past full-record decision given the quotient history is unchanged by conditioning also on the future quotient. This follows from Brownian independence, the invariance just proved, and the posterior depending only on $X$. Conditional on the entire quotient and evidence history, the distribution function of the stopping time therefore has an adapted version. Use rational times, a common right-continuous modification and a uniform seed to invert this conditional distribution. The simulated policy has the same joint law with the stamped trajectory, hence the same cost and posterior error. This observation concerns the finite trial rules. The exact optimal policy already uses only the observable boundary and needs no seed.
+
+\subsection{Independent checks and reproducibility}
+The scripts solve the problem with $L=1000\lam$ stored as an integer. The columns ending in \texttt{nano} are integers in units of $10^{-9}$. The control arrays are generated from source with one BLAS thread. The numerical reference used Python 3.12.16, NumPy 2.5.5, SciPy 1.18.1, python-flint 0.9.0 and Zig 0.13.0 as the C compiler. Rebuild the tables with \texttt{python verify.py} and plots with \texttt{python figure.py}. All tabular inputs are generated from the specified parameters. The seed for independent test arrays is 190032. The main bounds use no random samples.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Independent checks in \texttt{audit.py} & Items\\
+\midrule
+Nonperiodic convolution, including the last kernel index & 591\\
+Exit recursions on both halves of the lattice & 168\\
+Gaussian hat quadrature and signed Fourier array & $67+3969$\\
+Direct occupation evaluations, initial mass and modal quadrature & $240+1+516$\\
+Hermite cell integrals and the constant-price formula & $108+12$\\
+\midrule
+Total & 5672\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thirty-one symbolic identities check the normalization and differentiation rules. The audit also verifies the active slopes of all 24 panel maxima using fractions. The file \texttt{rejections.csv} records 37 deliberate corruptions of data, symmetry and mesh checks. One early implementation of the nonperiodic convolution double-counted the endpoint at kernel radius exactly $n$. The corrected loop is tested also at $n+1$ and $2n$. The largest actual retained radius divided by $n$ in the 56 tabulated kernels was below $0.71$. Recomputing the bounds after correction left all six affected output tables byte-identical.
+
+The numeric intervals here are conditional on the specified floating-point model and interval primitives. Sampling the trial surface and independently integrating test polynomials are cross-checks only. The limits on the analytic statements include a strictly positive clock, the stationary initialization for the numerical example, and continuous observation of perfect timestamps. The present calculations give no finite sampling rate at which the stamped trace becomes sufficient.
+\begin{thebibliography}{9}
+\bibitem{base} Research collection, problem 19, \emph{Optimal decision times under intermittent entropy production}, Sec.~VII of the proof manuscript,
+\href{https://github.com/ZerooVector/ai-research-assets/tree/17636939b497e30c611f32b1b8ce3c7880a438f0}{repository snapshot 1763693} (2026).
+\bibitem{wald} A. Wald and J. Wolfowitz, \href{https://doi.org/10.1214/aoms/1177730197}{Optimum character of the sequential probability ratio test}, Ann. Math. Statist. \textbf{19}, 326 (1948).
+\bibitem{roldan} \'E. Rold\'an, I. Neri, M. D\"orpinghaus, H. Meyr and F. J\"ulicher, \href{https://doi.org/10.1103/PhysRevLett.115.250602}{Decision making in the arrow of time}, Phys. Rev. Lett. \textbf{115}, 250602 (2015).
+\bibitem{brown} E. Ekstr\"om and J. Vaicenavicius, \href{https://arxiv.org/abs/1509.00675}{Bayesian sequential testing of the drift of a Brownian motion}, preprint (2015), arXiv:1509.00675.
+\bibitem{obs} J. M. C. Clark and D. Crisan, \href{https://doi.org/10.1007/s00440-025-01454-w}{The identification of diffusions from imperfect observations}, Probab. Theory Relat. Fields \textbf{194}, 2025 (2026).
+\end{thebibliography}
+\end{document}
